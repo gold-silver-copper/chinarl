@@ -164,8 +164,8 @@ class Builder {
       const line = lines[side];
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
-    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), all = [...(has ?? what.has)];
-    let room = Math.max(Math.floor(walls.length * 0.5), 1);
+    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), all = [...(has ?? what.has), ...this.stock(kind)];
+    let room = Math.max(Math.floor(walls.length * 0.62), 1);
     for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
@@ -252,6 +252,12 @@ class Builder {
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
     const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
     if (young) for (let i = 0; i < 2; i++) { const a = this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3)); if (a) a.kept = true; }
+  }
+
+  // What a house of a kind has from its stores, different in each.
+  stock(kind) {
+    const pools = HOUSES[kind]?.stock ?? [];
+    return pools.flatMap(pool => this.shuffled(STOCK[pool]).slice(0, pools.length > 1 ? 3 : 5));
   }
 
   // Someone who is met in such a place (life.js).

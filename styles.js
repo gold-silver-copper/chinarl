@@ -76,5 +76,10 @@ const PRAISE = {
   caravanserai: ['沙海孤店，驼铃声声。', 'A lone inn in the sea of sand, and camel bells.'],
   bath: ['热泉如汤，猴子也来洗澡。', 'The spring is hot as soup, and the monkeys come to bathe too.'],
   lodge: ['林中木屋，猎人围火。', 'A log house in the woods, and hunters round the fire.'],
+  town: ['四方小镇，天天赶集。', 'A square little town, with a market every day.'],
+  roundtown: ['镇中一棵老榕树，家家围着它。', 'An old banyan in the middle, and every house about it.'],
+  stud: ['骊骢骝骠，各色骏马。', 'Black, dapple, bay and cream: fine horses of every coat.'],
+  orchard: ['四季有果，鸟比人先尝。', 'Fruit in every season, and the birds taste it before anyone.'],
+  steles: ['石碑成林，字字千年。', 'A forest of stones, and every word a thousand years old.'],
   star: ['城墙多角，如一颗星。', 'Its walls have many points, like a star.'],
 };

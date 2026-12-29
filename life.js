@@ -87,6 +87,20 @@ const PLANTS = `
   柽 chēng  tamarisk           desert/shore/loess 10 70 3 p
   梭 suō    saxaul             desert 0 80 5 n
 
+  槲 hú     daimyo_oak         wood 6 48 3 n
+  柞 zuò    oak_of_the_tussah_moth wood 12 52 2 g
+  楷 jiē    Chinese_pistache   wood 34 70 3 r
+  枞 cōng   Chinese_fir        wood -40 34 3 g
+  桕 jiù    tallow_tree        wood 48 90 3 r
+  榔 láng   Chinese_elm        wood 36 74 2 g
+  榈 lǘ     fan_palm           wood 70 130 3 y
+  檵 jì     fringe_flower      under/open 48 90 3 p
+  杞 qǐ     wolfberry          open/loess/shore 0 60 3 r
+  樆 lí     rowan              wood/alpine -20 36 2 r
+  枥 lì     stable_oak         wood 16 50 2 n
+  篁 huáng  bamboo_thicket     wood 46 120 3 y
+  箬 ruò    broad-leaved_bamboo under 48 110 3 g
+  筱 xiǎo   dwarf_bamboo       under 20 90 3 y
   // On the forest floor.
   =mushroom   under -60 130 5
   =fern       under 0 130 6
@@ -117,6 +131,15 @@ const PLANTS = `
   鹃 juān   azalea             under/rock/alpine 26 90 5 p
   芨 jí     hyacinth_orchid    under 50 110 2 v
 
+  蘑 mó     field_mushroom     under/steppe -30 80 3 w
+  莽 mǎng   star_anise_bush    under 44 100 1 k
+  莪 é      zedoary            under 56 120 1 a
+  蘖 niè    new_shoot          under -20 120 2 y
+  荏 rěn    perilla            under/farm 20 80 2 v
+  荪 sūn    sweet_grass        shore/under 30 90 2 g
+  蔹 liǎn   creeping_vine      under 30 90 2 r
+  萚 tuò    fallen_leaves      under -40 60 4 n
+  桠 yā     forked_branch      under -40 90 1 n
   // In the open.
   =flower        open -10 130 4
   =chrysanthemum open 14 66 4
@@ -144,6 +167,12 @@ const PLANTS = `
   苁 cōng   desert_broomrape   desert -10 70 2 v
   =thorn    desert/steppe/loess -20 90 4
 
+  苗 miáo   seedling           open 0 110 2 y
+  蕾 lěi    flower_bud         open 10 110 3 p
+  葩 pā     great_blossom      open 30 120 2 r
+  稂 láng   wild_millet        open/steppe -10 70 2 y
+  稊 tí     tares              open/loess 0 70 2 y
+  菁 jīng   leek_flower        open/steppe -10 60 2 w
   // By the water, and on it.
   =willow   shore -60 90 9
   =reed     shore/marsh -60 130 8
@@ -164,6 +193,15 @@ const PLANTS = `
   藻 zǎo    waterweed          pond/reef -20 130 3 g
   珊 shān   coral              reef 50 140 9 r
 
+  苕 tiáo   great_reed         marsh 10 90 3 n
+  葭 jiā    young_reed         marsh/shore 0 80 3 y
+  蒹 jiān   reed_without_ears  marsh/shore 0 80 3 s
+  萑 huán   silver_reed        marsh 0 70 2 s
+  蒯 kuǎi   mat_rush           marsh/shore 0 80 2 n
+  蒻 ruò    young_cattail      marsh 10 90 2 y
+  菡 hàn    lotus_in_bud       pond 34 120 3 p
+  蕖 qú     lotus_in_flower    pond 34 120 3 r
+  莙 jūn    river_weed         pond 0 80 2 g
   // Sown.
   =wheat farm -20 58 6
   =rice farm 44 130 7
@@ -195,6 +233,19 @@ const PLANTS = `
   茴 huí    fennel             farm 10 70 2 y
   芫 yán    coriander          farm 10 90 2 g
   苋 xiàn   amaranth           farm 24 120 3 r
+  稗 bài    barnyard_millet    farm/marsh 10 90 2 y
+  秧 yāng   rice_seedlings     farm 50 130 4 g
+  糯 nuò    sticky_rice        farm 54 130 3 w
+  粳 jīng   short-grained_rice farm 40 90 3 y
+  籼 xiān   long-grained_rice  farm 64 130 3 a
+  稷 jì     foxtail_millet     farm -10 46 3 y
+  禾 hé     standing_grain     farm 0 80 3 y
+  蓖 bì     castor_bean        farm 20 90 2 r
+  苴 jū     seed_hemp          farm 0 70 1 g
+  瓠 hù     calabash           farm 20 110 2 w
+  匏 páo    drinking_gourd     farm 30 110 1 a
+  瓞 dié    little_melons      farm 20 100 2 g
+  藕 ǒu     lotus_root         farm 44 120 2 p
   葫 hú     bottle_gourd       farm 20 110 3 y
 `;
 
@@ -280,6 +331,29 @@ const ANIMALS = `
   羱 羱羊 yuányáng ibex 只 5 rock:4x5,alpine:3x5 n shy
   獒 獒犬 áoquǎn mastiff 条 6 alpine:1 k
   鲵 娃娃鱼 wáwayú giant_salamander 条 4 shallow:1,cave:3 n
+  犬 犬 quǎn hound 条 4 grass:1x2 n
+  猩 猩猩 xīngxing orangutan 只 9 jungle:2 o shy
+  猹 猹 chá wild_brock 只 4 grass:1 k shy
+  麖 水鹿 shuǐlù sambar 头 6 jungle:2x3 n shy
+  麃 麃 páo red_deer 头 7 taiga:2x4 r shy
+  罴 棕熊 zōngxióng brown_bear 头 16 taiga:1,alpine:1 n foe
+  羝 公羊 gōngyáng ram 只 4 alpine:2x3 w
+  牂 母羊 mǔyáng ewe 只 3 steppe:1x4 w
+  犛 黑牦牛 hēimáoniú black_yak 头 9 alpine:2x4 k
+  荦 花牛 huāniú brindled_ox 头 7 grass:1x3 o
+  牤 公牛 gōngniú bull 头 9 steppe:1 r
+  驮 驮马 tuómǎ packhorse 匹 6 steppe:1x2 n
+  // Horses by their coats.
+  骊 黑马 hēimǎ black_horse 匹 6 steppe:2x3 k
+  骢 青骢马 qīngcōngmǎ dappled_grey 匹 6 steppe:2x3 s
+  骝 骝马 liúmǎ bay_with_black_mane 匹 6 steppe:2x3 r
+  骠 黄骠马 huángbiāomǎ cream_horse 匹 6 steppe:2x3 a
+  骅 骅骝 huáliú chestnut_steed 匹 7 steppe:1x2 o
+  骐 骐 qí mottled_horse 匹 6 steppe:1x3 k
+  骓 骓 zhuī piebald_horse 匹 6 steppe:1x3 w
+  骏 骏马 jùnmǎ fine_steed 匹 8 steppe:1 a
+  骥 千里马 qiānlǐmǎ thousand-li_horse 匹 9 steppe:1 c
+  驽 驽马 númǎ old_nag 匹 4 grass:1 n
   // Birds.
   鸽 鸽子 gēzi pigeon 只 1 grass:2x5,rock:2x4 s flies
   鹑 鹌鹑 ānchún quail 只 1 grass:3x4,loess:3x4 n shy
@@ -307,6 +381,18 @@ const ANIMALS = `
   凫 野鸭 yěyā wild_duck 只 1 lake:3x6,shallow:2x4 g flies
   鸨 大鸨 dàbǎo great_bustard 只 3 steppe:3x4 n shy
   戴 戴胜 dàishèng hoopoe 只 1 loess:3,grass:2 o flies
+  鸫 画眉鸟 huàméiniǎo thrush 只 1 trees:3,bamboo:2 n flies
+  鹪 鹪鹩 jiāoliáo wren 只 1 taiga:2x2,trees:2 n flies
+  鹞 鹞鹰 yàoyīng sparrowhawk 只 2 grass:1,trees:1 k flies
+  鸱 角鸮 jiǎoxiāo scops_owl 只 1 jungle:2,trees:1 n flies
+  鸮 雕鸮 diāoxiāo eagle_owl 只 3 rock:1,taiga:1 n flies
+  鹜 家鸭 jiāyā tame_duck 只 1 paddy:4x4 w
+  翟 长尾雉 chángwěizhì long-tailed_pheasant 只 1 trees:2x2 a shy
+  翚 锦鸡 jǐnjī golden_pheasant 只 1 bamboo:3x2,alpine:2x2 r shy
+  鹲 鹲 méng tropicbird 只 1 reef:3x2,beach:1 w flies
+  鹯 鹯 zhān kestrel 只 1 loess:2,steppe:1 o flies
+  鹢 鹢 yì sea_heron 只 1 tidal:2x2 s flies
+  鴳 鴳雀 yànquè button-quail 只 1 steppe:2x4 n shy
   // Fish, and what else is in the water.
   鲫 鲫鱼 jìyú crucian_carp 条 1 lake:4x4 s swims
   鲢 鲢鱼 liányú silver_carp 条 1 clear:4x4 s swims
@@ -335,6 +421,26 @@ const ANIMALS = `
   蛤 蛤蜊 gélí clam 只 1 tidal:8x3 w
   蚌 河蚌 hébàng river_mussel 只 1 shallow:3 k
   蚝 生蚝 shēngháo oyster 只 1 tidal:5x3 s
+  鲮 鲮鱼 língyú mud_carp 条 1 clear:3x4 s swims
+  鲂 鲂鱼 fángyú triangular_bream 条 1 clear:2x3,lake:2x3 b swims
+  鳊 鳊鱼 biānyú white_bream 条 1 lake:3x3 w swims
+  鲩 草鱼 cǎoyú grass_carp 条 1 lake:3x2 g swims
+  鲋 鲋 fù pond_carp 条 1 lake:2x4 a swims
+  鯮 鯮鱼 zōngyú spiky_carp 条 1 great:3x2 y swims
+  鰅 鰅 yú striped_fish 条 1 reef:4x5 a swims
+  鰦 鰦 zī black_fish 条 1 reef:3x4 k swims
+  鱾 鱾鱼 jǐyú rudderfish 条 1 reef:3x4 b swims
+  䲟 䲟鱼 yìnyú shark_sucker 条 1 deep:1x2 k swims
+  魦 小鲨 xiǎoshā dogfish 条 5 deep:1x2 s swims
+  鲛 大白鲨 dàbáishā great_white_shark 条 18 deep:1 w swims
+  鼋 鼋 yuán giant_softshell 只 9 great:2 g swims
+  鼂 海龟 hǎiguī sea_turtle 只 8 reef:2,beach:1 g
+  蚶 蚶子 hānzi ark_clam 只 1 tidal:4x3 r
+  蚬 蚬子 xiǎnzi basket_clam 只 1 shallow:2x3 y
+  蛎 牡蛎 mǔlì rock_oyster 只 1 tidal:3x4 k
+  蚵 蚵仔 ézi small_oyster 只 1 tidal:3x4 s
+  蜃 砗磲 chēqú giant_clam 只 6 reef:2 v
+  蛑 蝤蛑 yóumóu blue_crab 只 2 mangrove:4x2,beach:2 b
   // That creep.
   蜥 蜥蜴 xīyì lizard 只 1 desert:4,rock:2,jungle:2 y shy
   蟒 蟒蛇 mǎngshé python 条 9 jungle:1 g foe
@@ -353,6 +459,22 @@ const ANIMALS = `
   蜣 蜣螂 qiāngláng dung_beetle 只 1 desert:2,steppe:2 k
   蚯 蚯蚓 qiūyǐn earthworm 条 1 loess:2,paddy:2 p
   蛭 水蛭 shuǐzhì leech 条 1 paddy:2,marsh:2 k
+  蚊 蚊子 wénzi mosquito 只 1 marsh:4x5,paddy:2x4 s flies
+  蝇 苍蝇 cāngying fly 只 1 grass:1x3 k flies
+  虱 虱子 shīzi louse 只 1 cave:1x3 w
+  蚤 跳蚤 tiàozao flea 只 1 cave:1x3 n
+  蠹 蠹虫 dùchóng bookworm 只 1 cave:1 n
+  螟 螟虫 míngchóng stem_borer 只 1 paddy:3x3 y
+  蝻 蝗蝻 huángnǎn young_locust 只 1 steppe:1x7 g
+  蚴 幼虫 yòuchóng larva 只 1 trees:2x2 w
+  蜩 蜩 tiáo great_cicada 只 1 trees:3,bamboo:2 g
+  螓 螓 qín small_cicada 只 1 trees:2,jungle:2 y
+  螀 寒蝉 hánchán autumn_cicada 只 1 taiga:1,trees:1 s
+  蝈 蝈蝈 guōguo katydid 只 1 grass:3x2 g
+  蠮 蠮螉 yēwēng thread-waisted_wasp 只 1 loess:2,grass:1 k flies
+  蛊 蛊虫 gǔchóng poison_worm 条 4 jungle:1 v foe
+  蟥 马蟥 mǎhuáng horse_leech 条 1 marsh:2x2 k
+  虺 虺 huǐ young_viper 条 2 rock:1,loess:1 g foe
   // Young ones, among the herds.
   羔 羊羔 yánggāo lamb 只 1 kept:4 w
   犊 牛犊 niúdú calf 头 2 kept:3 n
@@ -398,6 +520,29 @@ const PEOPLE = `
   寡 寡妇 guǎfu widow 位 village:1 s
   娘 新娘 xīnniáng bride 位 street:1 r
   郎 新郎 xīnláng bridegroom 位 street:1 r
+  夫 丈夫 zhàngfu husband 位 village:2 b
+  妻 妻子 qīzi wife 位 village:2 p
+  妾 妾 qiè concubine 位 street:1 p
+  嫂 嫂子 sǎozi elder_brother's_wife 位 village:2 p
+  婿 女婿 nǚxu son-in-law 位 village:1 c
+  媳 媳妇 xífù daughter-in-law 位 village:2 r
+  叔 叔叔 shūshu uncle 位 village:2,street:1 b
+  婶 婶婶 shěnshen aunt 位 village:2 o
+  姑 姑姑 gūgu father's_sister 位 village:1,street:1 v
+  舅 舅舅 jiùjiu mother's_brother 位 village:1 g
+  侄 侄子 zhízi nephew 个 village:1 y
+  甥 外甥 wàishēng sister's_son 个 village:1 y
+  孙 孙子 sūnzi grandson 个 village:2 w
+  娃 娃娃 wáwa little_one 个 village:2 w
+  妞 小妞 xiǎoniū lass 个 village:2,street:1 p
+  孤 孤儿 gū'ér orphan 个 street:1,ruin:1 s
+  孀 孀妇 shuāngfù old_widow 位 village:1 k
+  耆 耆老 qílǎo village_elder 位 village:1 w
+  侏 侏儒 zhūrú dwarf 位 market:1,street:1 o
+  瞎 瞎子 xiāzi blind_man 位 street:1,road:1 s
+  聋 聋子 lóngzi deaf_man 位 village:1 n
+  哑 哑巴 yǎba mute 位 village:1 n
+  疯 疯子 fēngzi madman 位 street:1,ruin:2,wild:1 v
   // Who work for others, and for themselves.
   仆 仆人 púrén servant 名 street:2,palace:2 n
   婢 丫鬟 yāhuan maid 名 street:2,palace:3 p
@@ -415,6 +560,13 @@ const PEOPLE = `
   胡 胡商 húshāng merchant_from_the_west 位 market:3,road:2,desert:6 o
   账 账房 zhàngfáng bookkeeper 位 market:1,street:1 k
   牙 牙人 yárén broker 名 market:2 a
+  贾 坐贾 zuògǔ shopkeeper 位 market:4,street:2 v
+  奴 奴隶 núlì slave 名 market:1,palace:1 n
+  俗 俗人 súrén layman 位 temple:2 n
+  厮 小厮 xiǎosī errand_boy 名 street:2,palace:1 y
+  僮 书僮 shūtóng scholar's_page 个 street:2 c
+  工 工匠 gōngjiàng artisan 名 street:2,market:1 n
+  掌 掌柜 zhǎngguì innkeeper 位 market:2,street:1 a
   // Who amuse, foretell and heal.
   乐 乐师 yuèshī musician 位 street:2,palace:2 v
   舞 舞女 wǔnǚ dancer 名 street:1,palace:2 p
@@ -432,6 +584,18 @@ const PEOPLE = `
   官 官员 guānyuán official 位 street:2,palace:3,road:1 v
   吏 小吏 xiǎolì clerk 名 street:2 k
   捕 捕快 bǔkuài constable 名 street:2,market:1 b
+  帝 太上皇 tàishànghuáng retired_emperor 位 palace:1 a
+  嫔 嫔妃 pínfēi imperial_concubine 位 palace:3 p
+  驸 驸马 fùmǎ emperor's_son-in-law 位 palace:1 c
+  侯 侯爷 hóuye marquis 位 palace:1,street:1 r
+  爵 伯爵 bójué earl 位 palace:1 v
+  卿 公卿 gōngqīng high_minister 位 palace:2 v
+  尹 府尹 fǔyǐn city_prefect 位 street:1 b
+  使 使者 shǐzhě envoy 位 palace:1,road:2 c
+  史 史官 shǐguān court_historian 位 palace:1 k
+  尉 校尉 xiàowèi captain 名 fort:2 r
+  帅 元帅 yuánshuài marshal 位 fort:1 a
+  倭 倭寇 wōkòu raider_from_the_isles 名 coast:1 k foe
   // Of war.
   弓 弓手 gōngshǒu archer 名 fort:4 g
   骑 骑兵 qíbīng cavalryman 名 fort:3,steppe:2 o
@@ -527,9 +691,434 @@ const GOODS = `
   毯 tǎn   rug r
 `;
 
+// ------------------------------------------------------------ kinds of ground
+// character, reading, name, the grounds it is a kind of, how often.
+const TERRAIN = `
+  岭 lǐng   mountain_range    mountain 0
+  岳 yuè    great_mountain    mountain 0
+  巅 diān   summit            peak 0
+  洋 yáng   ocean             deep 0
+  波 bō     wave              deep 0
+  河 hé     river             water 0
+  浪 làng   breaker           great 0
+  砂 shā    coarse_sand       sand 0
+  卤 lǔ     brine             saltpan 0
+  碎 suì    broken_stone      rubble 0
+  璃 lí     glazed_tile       gilded 0
+  岫 xiù    peak_with_a_cave  karst 0
+  嶂 zhàng  screen_of_cliffs  mountain/cliff 2
+  岑 cén    small_high_hill   karst/hill 3
+  岵 hù     wooded_hill       hill 2
+  屺 qǐ     bare_hill         rock/loess 1
+  冈 gāng   ridge             ridgeway/hill 2
+  峤 jiào   sharp_peak        peak/karst 2
+  崮 gù     flat-topped_hill  loess/mountain 1
+  嵎 yú     mountain_fold     mountain 1
+  峪 yù     mountain_glen     valley/mountain 1
+  麓 lù     foot_of_a_hill    slope 2
+  阪 bǎn    hillside          slope 2
+  坳 ào     hollow_in_a_hill  valley 2
+  坪 píng   level_ground      alpine 2
+  壑 hè     deep_gully        gully/valley 2
+  堑 qiàn   chasm             gully 2
+  磴 dèng   rock_ledge        cliff 1
+  矶 jī     rock_over_water   rock 1
+  砾 lì     gravel            rock/rubble 2
+  碛 qì     stony_desert      desert 2
+  壤 rǎng   loam              soil/field 3
+  尘 chén   dust              desert/loess 1
+  埃 āi     fine_dust         loess 1
+  坷 kě     rough_ground      loess/soil 1
+  圹 kuàng  open_waste        waste/steppe 1
+  垠 yín    boundless_plain   steppe 1
+  隰 xí     low_wet_ground    moss/marsh 2
+  泽 zé     wetland           marsh 3
+  洼 wā     sunken_ground     marsh/moss 2
+  薮 sǒu    reedy_swamp       marsh 2
+  淖 nào    mire              marsh 2
+  淤 yū     silt              clay/tidal 3
+  滨 bīn    water's_edge      beach 2
+  湄 méi    grassy_bank       shallow 1
+  浒 hǔ     waterside         sand/shallow 1
+  汀 tīng   sandspit          sand/islet 2
+  渚 zhǔ    small_island      islet 3
+  汐 xī     evening_tide      tidal 3
+  涛 tāo    great_wave        deep/great 3
+  澜 lán    billow            deep/lake 2
+  溟 míng   dark_sea          deep 2
+  漪 yī     ripple            lake/pond 3
+  涟 lián   ripples           lake/pond 2
+  泊 pō     still_lake        lake 2
+  淀 diàn   shallow_lake      lake 2
+  渊 yuān   abyss             pool/lake 2
+  涡 wō     eddy              great/water 2
+  漩 xuán   whirlpool         great/bay 1
+  流 liú    current           water/great 3
+  湍 tuān   rapids            ravine/water 3
+  涓 juān   trickle           brook/spring 3
+  沫 mò     foam              falls/shallow 1
+  汊 chà    side_channel      shallow/brook 1
+  渍 zì     flooded_field     paddy 2
+  塍 chéng  bank_of_a_paddy   paddy 1
+  畦 qí     vegetable_bed     field 3
+  圃 pǔ     kitchen_garden    field 2
+  畴 chóu   farmland          field 1
+  霰 xiàn   sleet             snow 1
+  皑 ái     white_snow        snow 1
+  凌 líng   ice               glacier/snow 1
+  冽 liè    bitter_cold       tundra 1
+  陌 mò     path_in_the_fields path 2
+  辙 zhé    wheel_rut         road/highway 2
+  途 tú     way               road 2
+  衢 qú     great_crossroads  street 2
+  磡 kàn    sea_cliff         reef/cliff 1
+  垣 yuán   low_wall          wall/earth 2
+  墉 yōng   fortified_wall    rampart 2
+  堞 dié    battlement        rampart 3
+  甍 méng   ridge-pole        ridge 2
+  椽 chuán  rafter            shingle 0
+  甓 pì     glazed_brick      plaza 2
+  墀 chí    palace_courtyard  slab/terrace 2
+  陛 bì     palace_steps      stairs 3
+  牖 yǒu    lattice_window    window 3
+  庭 tíng   courtyard         slab 1
+  棂 líng   window_bars       window 2
+  窟 kū     den               cavern 2
+  罅 xià    crack_in_the_rock cavern/stone 1
+  隧 suì    tunnel            cavern/crypt 1
+  茔 yíng   burial_ground     crypt 2
+  圬 wū     plaster           slabs 1
+`;
+
+// ------------------------------------------------------------ stores
+// Goods by where they are kept: character, reading, name, shade, whether it
+// stands in the way, and the stores it is found in. A house is stocked from
+// the stores of its kind (trades.js), a tomb from the tomb's.
+const STORES = `
+  // In the kitchen and at table.
+  =锅 kitchen
+  =bowl kitchen
+  =盘 kitchen
+  =杯 kitchen
+  =勺 kitchen
+  =盆 kitchen
+  =桶 kitchen,farm
+  =knife kitchen,weapons
+  =蛋 kitchen,market
+  =肉 kitchen
+  =饼 kitchen,market
+  =糕 kitchen,market
+  盒 hé     small_box a - kitchen,ladies
+  盏 zhǎn   little_cup w - kitchen,temple
+  盅 zhōng  handleless_cup b - kitchen
+  瓯 ōu     tea_bowl c - kitchen
+  瓮 wèng   great_urn n solid kitchen,cellar
+  甑 zèng   rice_steamer n solid kitchen
+  釜 fǔ     cauldron k solid kitchen
+  屉 tì     steamer_tray y - kitchen
+  筛 shāi   sieve y - kitchen,farm
+  箅 bì     steaming_grid y - kitchen
+  笊 zhào   wicker_ladle y - kitchen
+  帚 zhǒu   broom y - kitchen,temple
+  箕 jī     winnowing_basket y - farm,kitchen
+  米 mǐ     rice w - kitchen,market
+  饭 fàn    cooked_rice w - kitchen
+  粥 zhōu   porridge w - kitchen
+  羹 gēng   thick_soup o - kitchen
+  馍 mó     steamed_bun w - kitchen,market
+  粽 zòng   rice_dumplings_in_leaves g - kitchen,market
+  粑 bā     sticky_cake p - market
+  馄 hún    wonton w - kitchen
+  腊 là     cured_meat r - kitchen,cellar
+  脯 fǔ     jerky r - market,hunt
+  脍 kuài   sliced_raw_fish p - kitchen
+  酱 jiàng  soybean_paste n solid cellar,market
+  腌 yān    pickles g solid cellar
+  醪 láo    unstrained_wine y solid cellar
+  醴 lǐ     sweet_wine a - cellar,palace
+  酎 zhòu   strong_wine o solid cellar
+  斛 hú     grain_measure n solid farm,market
+  升 shēng  pint_measure n - market
+  柴 chái   firewood n solid kitchen,hunt
+  // For the house, and to wear.
+  =枕 ladies
+  =镜 ladies
+  =梳 ladies
+  =扇 ladies,market
+  =衣 ladies
+  =毯 ladies,palace
+  帘 lián   door_curtain b - ladies
+  幔 màn    hangings v - ladies,palace
+  帷 wéi    curtain r - palace
+  褥 rù     mattress r - ladies
+  几 jī     low_table n solid study,ladies
+  榻 tà     couch n solid ladies,study
+  匣 xiá    casket a - ladies,tomb
+  箧 qiè    travelling_case n solid study,ladies
+  篦 bì     fine_comb y - ladies
+  钗 chāi   hairpin a - ladies,jewels
+  簪 zān    jade_hairpin g - ladies,jewels
+  镯 zhuó   bracelet g - jewels
+  环 huán   ring c - jewels,tomb
+  佩 pèi    girdle_pendant g - jewels,tomb
+  璎 yīng   bead_necklace r - jewels
+  裙 qún    skirt p - ladies,market
+  袍 páo    robe b - ladies,palace
+  袖 xiù    sleeve v - ladies
+  襦 rú     short_jacket o - ladies
+  裤 kù     trousers k - market
+  袜 wà     socks w - market
+  裘 qiú    fur_coat n - hunt,market
+  履 lǚ     cloth_shoes r - ladies
+  屐 jī     wooden_clogs n - market
+  笠 lì     rain_hat y - farm,boats
+  蓑 suō    straw_raincoat y - farm,boats
+  绢 juàn   thin_silk p - cloths
+  绫 líng   patterned_silk c - cloths
+  缎 duàn   satin r - cloths
+  绡 xiāo   raw_silk w - cloths
+  纱 shā    gauze w - cloths
+  绒 róng   velvet v - cloths
+  绣 xiù    embroidery r - cloths,ladies
+  帛 bó     silk_roll a - cloths,palace,tomb
+  缯 zēng   heavy_silk o - cloths
+  线 xiàn   thread r - cloths
+  针 zhēn   needle s - cloths
+  杼 zhù    weaver's_shuttle n - cloths
+  纺 fǎng   spun_silk w - cloths
+  // For the scholar.
+  =writing_brush study
+  =ink study
+  =inkstone study
+  =paper study
+  =painting study
+  =chessboard study
+  =zither study,music
+  卷 juàn   scroll y - study,temple
+  册 cè     bamboo_book y - study,tomb
+  简 jiǎn   bamboo_slips y - study,tomb
+  印 yìn    seal r - study,palace
+  帖 tiè    model_calligraphy w - study
+  笺 jiān   fine_notepaper p - study
+  弈 yì     game_of_go w solid study
+  骰 tóu    dice w - games
+  筹 chóu   tally_sticks y - games
+  壎 xūn    ocarina n - music
+  // To play on.
+  =笛 music
+  =琵 music
+  =锣 music
+  =drum music
+  =铃 music,temple
+  箫 xiāo   end-blown_flute y - music
+  笙 shēng  mouth_organ y - music
+  瑟 sè     great_zither n solid music,tomb
+  筝 zhēng  plucked_zither o solid music
+  阮 ruǎn   moon_lute o - music
+  笳 jiā    reed_pipe y - music
+  唢 suǒ    shawm a - music
+  钹 bó     cymbals a - music,temple
+  磬 qìng   stone_chime c solid music,temple,tomb
+  铎 duó    great_hand_bell a - music,tomb
+  // To fight with.
+  =弩 weapons
+  =箭 weapons,hunt
+  =spear weapons
+  =halberd weapons
+  =shield weapons
+  =armour weapons
+  =helmet weapons
+  =sword weapons
+  戈 gē     dagger-axe s - weapons,tomb
+  枪 qiāng  long_spear s - weapons
+  戚 qī     battle_axe s - weapons,tomb
+  钺 yuè    great_axe a - weapons,tomb
+  棍 gùn    staff n - weapons
+  棒 bàng   cudgel n - weapons
+  杖 zhàng  walking_staff n - temple,weapons
+  匕 bǐ     dagger s - weapons
+  鞘 qiào   scabbard k - weapons
+  锏 jiǎn   iron_mace s - weapons
+  铠 kǎi    iron_mail s solid weapons
+  胄 zhòu   war_helm s - weapons,tomb
+  韬 tāo    bow-case n - weapons,hunt
+  弦 xián   bowstring w - weapons
+  帜 zhì    pennant r solid weapons
+  旌 jīng   feathered_banner p solid weapons,palace
+  麾 huī    commander's_flag r solid weapons
+  // For fields and beasts.
+  =锄 farm
+  =镰 farm
+  =耙 farm
+  =篮 farm,market
+  =袋 farm,cellar
+  =plough farm
+  耒 lěi    wooden_spade n - farm
+  耜 sì     ploughshare s - farm
+  锹 qiāo   shovel s - farm
+  镐 gǎo    pickaxe s - farm,mine
+  铲 chǎn   scraper s - farm,mine
+  箩 luó    grain_basket y solid farm,market
+  畚 běn    earth_basket y - farm,mine
+  扁 biǎn   carrying_pole n - farm
+  绳 shéng  rope y - farm,boats,tack
+  种 zhǒng  seed_corn a - farm
+  秆 gǎn    straw y solid farm,tack
+  糠 kāng   chaff y - farm,tack
+  =saddle tack
+  =鞭 tack
+  缰 jiāng  bridle_rope n - tack
+  辔 pèi    reins n - tack
+  镫 dèng   stirrup s - tack
+  轭 è      yoke n - tack,carts
+  鞯 jiān   saddle_blanket r - tack
+  辕 yuán   cart_shaft n solid carts
+  辐 fú     spokes n - carts
+  毂 gǔ     hub k - carts
+  舆 yú     carriage_body r solid carts,palace
+  辇 niǎn   hand-drawn_carriage a solid palace,carts
+  轺 yáo    light_gig n solid carts
+  // For the river and the hunt.
+  =net boats
+  =creel boats
+  =oar boats
+  =缆 boats
+  =锚 boats
+  篙 gāo    punting_pole y - boats
+  舵 duò    rudder n - boats
+  橹 lǔ     sculling_oar n - boats
+  罾 zēng   lift_net w solid boats
+  罟 gǔ     drag_net w - boats
+  笱 gǒu    fish_trap y - boats
+  钩 gōu    hook s - boats
+  竿 gān    fishing_rod y - boats
+  篷 péng   boat_awning n solid boats
+  =hide hunt
+  夹 jiā    snare s - hunt
+  罝 jū     hare_net w - hunt
+  犄 jī     horns w - hunt
+  革 gé     tanned_leather n solid hunt,tack
+  // In temples.
+  =incense temple
+  =candle temple
+  =幡 temple
+  =符 temple,alchemy
+  钵 bō     alms_bowl k - temple
+  杵 chǔ    pestle a - temple,alchemy
+  铙 náo    great_cymbals a - temple
+  偈 jì     hymn_board n - temple
+  舍 shè    relic_box a - temple
+  祭 jì     offerings r solid temple
+  =丹 alchemy
+  =medicine alchemy
+  汞 gǒng   quicksilver s - alchemy
+  硫 liú    sulphur y - alchemy
+  砒 pī     arsenic w - alchemy
+  矾 fán    alum w - alchemy
+  铅 qiān   lead k - alchemy,mine
+  硝 xiāo   saltpetre w - alchemy,mine
+  // Precious stones.
+  =珠 jewels,tomb
+  =冠 jewels,palace,tomb
+  珂 kē     white_agate w - jewels
+  琥 hǔ     amber o - jewels
+  玛 mǎ     agate r - jewels
+  碧 bì     green_jasper g - jewels
+  瑙 nǎo    banded_agate o - jewels
+  琅 láng   blue_coral_stone b - jewels
+  瑶 yáo    precious_jade g - jewels,palace
+  璞 pú     uncut_jade n - jewels,mine
+  翡 fěi    kingfisher_jade g - jewels
+  瑜 yú     flawless_jade c - jewels
+  玑 jī     uneven_pearl w - jewels
+  璇 xuán   star_jade c - jewels
+  // In palaces.
+  =玺 palace
+  =screen palace
+  冕 miǎn   crown_of_beads a - palace,tomb
+  笏 hù     court_tablet w - palace
+  帑 tǎng   treasure_of_state a solid palace
+  贡 gòng   tribute r solid palace
+  // What is laid with the dead: bronzes and jades.
+  尊 zūn    wine_vase g solid tomb
+  彝 yí     sacrificial_bronze g solid tomb
+  觚 gū     trumpet_goblet g - tomb
+  斝 jiǎ    three-legged_goblet g - tomb
+  卣 yǒu    wine_bucket g solid tomb
+  罍 léi    great_wine_urn g solid tomb
+  簋 guǐ    food_tureen g - tomb
+  簠 fǔ     square_dish g - tomb
+  鬲 lì     hollow-legged_pot n - tomb
+  甗 yǎn    bronze_steamer g solid tomb
+  盉 hé     wine_kettle g - tomb
+  觥 gōng   beast-shaped_ewer g - tomb
+  瓿 bù     squat_jar n - tomb
+  璧 bì     jade_disc g - tomb
+  琮 cóng   jade_tube y solid tomb
+  圭 guī    jade_tablet c - tomb
+  璋 zhāng  jade_blade w - tomb
+  璜 huáng  jade_half-ring g - tomb
+  玦 jué    broken_ring_of_jade w - tomb
+  珩 héng   girdle_jade c - tomb
+  琛 chēn   heirloom_treasure a - tomb
+  // Underground, and at the pit.
+  =orecart mine
+  =charcoal mine
+  =timber mine
+  =hammer mine
+  钻 zuàn   drill s - mine
+  楔 xiē    wedge n - mine
+  // In the market.
+  =筐 market,cellar
+  =伞 market
+  =鞋 market
+  =帽 market
+  =糖 market
+  果 guǒ    fruit r - market
+  茗 míng   fine_tea g - market,study
+  玩 wán    toy r - market
+  饴 yí     malt_sugar a - market
+  钉 dīng   nails s - market
+`;
+
+// ------------------------------------------------------------ landmarks
+// Small scenes that stand by themselves in the wild: the country, how common,
+// the name in both languages, a plan, and what its letters are (a thing, or
+// a ground after \`_\`).
+const LANDMARKS = [
+  ['steppe', 4, '敖包', 'Cairn', ['. o .', 'o B o', 'ooooo'], { o: 'boulder', B: '幡' }],
+  ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
+  ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
+  ['desert', 3, '枯井', 'Dry Well', ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
+  ['desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 .', '辕 筐 b', '. 袋 骨'], { b: 'bones', 骨: 'skull' }],
+  ['desert', 2, '烽燧', 'Beacon Tower', ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
+  ['grass', 3, '古树', 'Ancient Tree', ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
+  ['grass', 3, '土地庙', 'Shrine of the Earth God', [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
+  ['grass', 2, '蜂场', 'Bee Yard', ['h h h', ' f f ', 'h h h'], { h: 'hive', f: 'flower' }],
+  ['grass', 2, '柴堆', 'Woodpile', ['柴柴柴', ' s a'], { s: 'stump', a: 'axe' }],
+  ['grass', 2, '野冢', 'Nameless Graves', ['g s g', '. . .', 'g . g'], { g: 'grave', s: 'stele' }],
+  ['trees', 3, '猎人陷阱', "Hunter's Trap", ['. 夹 .', '夹 肉 夹', '. 罝 .'], {}],
+  ['trees', 2, '炭窑', "Charcoal Burner's Kiln", [' 柴柴 ', ' k c ', ' a s '], { k: 'kiln', c: 'charcoal', a: 'axe', s: 'stump' }],
+  ['trees', 2, '倒树', 'Fallen Giant', ['m TTTT f', ' f TTTTT'], { T: 'timber', m: 'mushroom', f: 'fern' }],
+  ['trees', 2, '仙人圈', 'Fairy Ring', [' m m ', 'm   m', 'm l m', 'm   m', ' m m '], { m: 'mushroom', l: 'lingzhi' }],
+  ['taiga', 3, '雪屋', "Trapper's Shelter", ['LLLL', 'L bL', 'L  L', 'LL L'], { L: '_logs', b: 'hide' }],
+  ['taiga', 2, '狼窝', 'Wolf Den', ['oboo', 'o  b', 'oo o'], { o: 'boulder', b: 'bones' }],
+  ['bamboo', 3, '竹亭', 'Bamboo Arbour', ['b b b', ' p t ', 'b b b'], { b: 'bamboo', p: 'pavilion', t: 'teapot' }],
+  ['jungle', 3, '藤蔓古像', 'Idol in the Vines', ['v o v', 'o B o', 'v i v'], { v: 'vine', o: 'boulder', B: 'buddha', i: 'incense' }],
+  ['alpine', 3, '经幡', 'Prayer Flags', ['幡 幡 幡', ' o o ', '幡 幡 幡'], { o: 'boulder' }],
+  ['rock', 3, '石阵', 'Ring of Stones', [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
+  ['loess', 3, '窑洞', 'Cave Dwelling', ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
+  ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', '箕 . w'], { h: 'hay', w: 'wheat' }],
+  ['beach', 4, '搁浅的船', 'Beached Boat', [' 桅 ', ' b b', ' 缆 锚'], { b: 'boat' }],
+  ['beach', 2, '晒鱼架', 'Drying Racks', ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
+  ['beach', 1, '鲸骨', 'Whale Bones', ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
+  ['tundra', 3, '鹿角堆', 'Pile of Antlers', [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],
+  ['marsh', 3, '渔梁', 'Fish Weir', ['笱 r 笱', ' r 罾 r', '笱 r 笱'], { r: 'reed' }],
+];
+
 // ------------------------------------------------------------ told apart
 
-const FLORA = {}, FAUNA = {}, FOLK = {};
+const FLORA = {}, FAUNA = {}, FOLK = {}, STOCK = {};
 const put_ = (map, place, entry) => (map[place] ??= []).push(entry);
 for (const [head, ...r] of rows(PLANTS)) {
   const known = head.startsWith('='), key = known ? head.slice(1) : head;
@@ -541,9 +1130,26 @@ for (const [head, ...r] of rows(PLANTS)) {
   }
   for (const place of r[0].split('/')) put_(FLORA, place, { key, lo: +r[1], hi: +r[2], often: +r[3] });
 }
+// The kinds of each ground go in among its own characters, and have words of
+// their own.
+const KIND_OF = {};
+for (const g of Object.values(GROUND)) g.drawn = g.drawn.repeat(5);
+for (const [char, pinyin, en, grounds, often] of rows(TERRAIN)) {
+  KIND_OF[char] = noun(char, pinyin, spaced(en));
+  for (const g of grounds.split('/')) GROUND[g].drawn += char.repeat(+(often ?? 1));
+}
 for (const [key, pinyin, en, letter, ways] of rows(GOODS)) {
   THING[key] = ways ? solid(key, pinyin, spaced(en)) : noun(key, pinyin, spaced(en));
   COLOURS.thing[key] = shade(letter, key);
+}
+for (const [head, ...r] of rows(STORES)) {
+  const known = head.startsWith('='), key = known ? head.slice(1) : head;
+  if (!known) {
+    const [pinyin, en, letter, ways] = r.splice(0, 4);
+    THING[key] = ways === 'solid' ? solid(key, pinyin, spaced(en)) : noun(key, pinyin, spaced(en));
+    COLOURS.thing[key] = shade(letter, key);
+  }
+  for (const pool of r[0].split(',')) put_(STOCK, pool, key);
 }
 const homes = (map, key, text) => {
   for (const one of text.split(',')) {
@@ -577,6 +1183,8 @@ function drawn_(list, roll) {
   let left = roll * list.reduce((n, e) => n + e.often, 0);
   return list.find(e => (left -= e.often) < 0) ?? list.at(-1);
 }
+// The character a ground is drawn with at a place.
+const drawnAs = (seed, ground, x, y) => { const { drawn } = GROUND[ground]; return drawn[hash(seed, 21, x, y) % drawn.length]; };
 // What grows at a place of such warmth (in hundredths).
 const suited = new Map();
 function flora(place, warm, roll) {

@@ -130,3 +130,33 @@ Object.assign(HOUSES.manor, { has: ['bed', 'screen', '椅', '瓶', '毯', 'book'
 const BUILT = {
   forest: ['logs', ['shingle', 'shingle', 'sod']], heights: ['masonry', ['slate', 'slate', 'sod']], loess: ['earth', ['sod', 'thatch']], south: ['wattle', ['thatch', 'thatch', 'tiles']],
 };
+
+// Houses that are all store.
+Object.assign(HOUSES, {
+  ancestors: { has: ['censer', 'candle', 'incense', 'screen'], who: ['耆', 'elder'], roof: ['tiles'], stock: ['temple'] },
+  cellar: { has: ['vat', 'jar'], who: ['brewer'], roof: thatch, stock: ['cellar'] },
+  grocer: { has: ['shelf', 'scales'], who: ['贾', '厮'], roof: ['tiles'], stock: ['market', 'kitchen'], sign: '果' },
+  armourer: { has: ['shelf', 'forge'], who: ['smith', '卫'], roof: ['tiles'], stock: ['weapons'], sign: 'shield' },
+  saddler: { has: ['hide'], who: ['工', 'horse'], roof: thatch, stock: ['tack'], sign: 'saddle' },
+  cartwright: { has: ['wheel', 'timber', 'saw'], who: ['木', '车'], roof: thatch, stock: ['carts'], sign: 'wheel' },
+  drapers: { has: ['shelf', 'cloth'], who: ['贾', 'woman'], roof: ['tiles'], stock: ['cloths'], sign: 'satin' },
+  embroidery: { has: ['loom', 'bench'], who: ['weaver', '妞'], roof: ['tiles'], stock: ['cloths', 'ladies'] },
+  goldsmith: { has: ['forge', '柜'], who: ['工', '贾'], roof: ['tiles'], stock: ['jewels'], sign: '簪' },
+  furrier: { has: ['hide', 'hide'], who: ['hunter', '贾'], roof: thatch, stock: ['hunt'], sign: '裘' },
+  printer: { has: ['ink', 'paper', 'shelf'], who: ['工', 'scholar'], roof: ['tiles'], stock: ['study'], sign: 'paper' },
+  musichall: { has: ['screen', 'drum'], who: ['乐', '舞', 'actor'], roof: ['tiles'], stock: ['music'], sign: 'drum' },
+  dicehouse: { has: ['table', 'wine', '钱', 'bench'], who: ['贩', '俗', 'beggar'], roof: thatch, stock: ['games'], sign: 'wine' },
+  apothecary: { has: ['medicine', 'mortar', 'shelf'], who: ['healer', '掌'], roof: ['tiles'], stock: ['alchemy'], sign: 'medicine' },
+  tacklehouse: { has: ['net', 'boat'], who: ['fisher'], roof: thatch, stock: ['boats'], sign: '钩' },
+  bower: { has: ['screen', '镜', 'bed'], who: ['妾', '婢'], roof: ['tiles'], stock: ['ladies'] },
+  treasury: { has: ['chest', '钱', 'gold'], who: ['卫', '账'], roof: ['tiles'], stock: ['palace', 'jewels'] },
+  tithe: { has: ['granary', '袋'], who: ['吏', '佣'], roof: ['thatch'], stock: ['farm'] },
+  minehouse: { has: ['bed', 'stove'], who: ['miner'], roof: ['thatch'], stock: ['mine'] },
+});
+const KEEPS = {
+  home: ['kitchen', 'ladies'], manor: ['study', 'ladies'], inn: ['kitchen'], kitchen: ['kitchen'], cookhouse: ['kitchen'], noodles: ['kitchen'], barn: ['farm', 'tack'], toolshed: ['farm'], stables: ['tack'],
+  school: ['study'], study: ['study'], library: ['study'], shop: ['market'], teahouse: ['music'], barracks: ['weapons'], arsenal: ['weapons'], armory: ['weapons'], armoury: ['weapons'], den: ['weapons', 'cellar'],
+  cells: ['temple'], godhouse: ['temple'], alchemist: ['alchemy'], jeweller: ['jewels'], tailor: ['cloths'], silkhouse: ['cloths'], weaver: ['cloths'], boatyard: ['boats'], fishhouse: ['boats'], sailmaker: ['boats'],
+  brewery: ['cellar'], warehouse: ['market', 'cellar'], pawnshop: ['jewels', 'ladies'], instruments: ['music'], theatre: ['music'], cabin: ['hunt'], hut: ['study'], post: ['tack', 'kitchen'], court: ['palace'], worship: ['temple'], elixirs: ['temple', 'alchemy'], command: ['weapons'],
+};
+for (const [kind, stock] of Object.entries(KEEPS)) HOUSES[kind] = { has: [], who: [], roof: ['tiles'], ...HOUSES[kind], stock };

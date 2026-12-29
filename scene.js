@@ -128,10 +128,10 @@ class Scene {
       const ground = covers(x, y), bare = ground !== GROUNDS[world.ground[i]];
       const thing = bare ? null : THINGS[world.thing[i] - 1] ?? null, what = THING[thing];
       const h = hash(world.seed, 21, x, y), a = !bare && world.standing(x, y);
-      const { drawn, wet } = GROUND[ground];
+      const { wet } = GROUND[ground];
       // On clear cold nights there is frost on the grass.
       const frost = !what && GREEN[ground] !== undefined && sky.night > 0.8 && !sky.rain && world.land.warmth[i] < 0.42 && (h >>> 12) % 5 < 2;
-      const c = what ? what.zh : frost ? '霜' : drawn[h % drawn.length];
+      const c = what ? what.zh : frost ? '霜' : drawnAs(world.seed, ground, x, y);
       const [gu, gv] = (a && world.sees(x, y)) || ground === 'void' ? [0xffff, 0] : glyphs.get('full', c);
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.

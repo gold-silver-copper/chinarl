@@ -152,6 +152,21 @@ to the pre-supplement discovery pool. Semantic overlap with other words
 is reviewed separately. The counts describe spellings, not unique objects,
 a frequency sample or a guarantee that a term fits any historical era.
 
+### Quality sampling
+
+The stratified spot check uses the 439 verified rows of `batches.tsv` at
+`11ef201`. Within each batch, sort by ascending SHA-256 digest of UTF-8
+`11ef201:` followed by the Simplified word and take the first ten. Sample
+before applying any corrections. See the PR for the frozen list and findings.
+Review the exact raw source sense, reading, context and possible aliases in
+`catalogue.js`, `trades.js` and the earlier shortlist. A substring in a
+historical work is not enough: 瓜子金 and 银鱼袋 do not corroborate a food.
+
+A term may move to `uncertain` because it would duplicate an object or
+needs stronger period evidence even when its dictionary sense is exact.
+A qualified name can still be useful for an existing object. Check the
+reason rather than treating verified spellings as a count of inventory slots.
+
 `families.py` searches glosses, compounds and Chinese definition cues;
 `sources.py` also follows Princeton noun hypernyms from Chinese Open WordNet.
 Automatic categories overlap, miss terms and include false positives. Counts

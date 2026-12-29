@@ -43,3 +43,6 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert details(db, '元宵')['shortlist'][0]['gloss'] == 'sticky rice dumplings'
     assert details(db, '牙粉')['shortlist'][0]['batch'] == 'Original'
     assert details(db, '剑鞘')['shortlist'][0]['source'] == 'kaikki'
+    assert search(db, view='shortlist', batch='Workshop', status='uncertain', q='木料')['rows'][0]['word'] == '木料'
+    assert details(db, '印台')['shortlist'][0]['status'] == 'uncertain'
+    assert details(db, '竹篾')['shortlist'][0]['status'] == 'verified'

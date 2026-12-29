@@ -26,7 +26,7 @@ Workshop	白瓷	báicí	blanc de chine (porcelain)	materials	uncertain	cedict	Wh
 Workshop	瓷砖	cízhuān	ceramic tile	materials	verified	cedict	Ceramic tile, without assuming roofing use.
 Workshop	瓷瓶	cípíng	porcelain bottle	containers	verified	cedict	Porcelain bottle, not a generic ceramic vessel.
 Workshop	瓷碗	cíwǎn	porcelain bowl	containers	verified	cedict	Bowl distinguished by material, not contents.
-Workshop	瓦片	wǎpiàn	tile	materials	verified	cedict	Tile as an individual construction piece.
+Workshop	瓦片	wǎpiàn	tile	materials	verified	cedict	Individual roof tile. Broken tiles can form a patterned garden path (园冶, 卷三, 铺地).
 Workshop	砖瓦	zhuānwǎ	tiles and bricks	materials	verified	cedict	Collective building supplies, not the name of one brick.
 Workshop	石膏	shígāo	gypsum CaSO4·2(H2O)	materials	verified	cedict	Gypsum mineral, not a claim that plaster has already been made.
 Workshop	磨刀石	módāoshí	whetstone (for honing knives)	tools	verified	cedict	Knife-specific sharpening stone rather than any whetstone.
@@ -39,7 +39,7 @@ Workshop	铁板	tiěbǎn	iron panel	materials	verified	cedict	Flat iron stock, n
 Workshop	铁环	tiěhuán	an iron ring	equipment	verified	cedict	An iron ring; no assumption that it is worn as jewellery.
 Workshop	铁皮	tiěpí	galvanized iron sheet (for building construction)	materials	rejected	cedict	Galvanized sheet is an unsuitable default for a preindustrial forge.
 Workshop	铁棒	tiěbàng	iron club	weapons	verified	cedict	Select the club sense, not a steel rod as workshop stock.
-Workshop	钢铁	gāngtiě	steel	materials	verified	cedict	Steel as stock, not figurative strength.
+Workshop	钢铁	gāngtiě	steel	materials	verified	cedict	Steel in a smithy, not figurative strength. The refining passage in 天工开物, 五金 supports the setting.
 Workshop	铜器	tóngqì	copper ware	household	verified	cedict	Select copperware rather than bronze ware; this is a set of finished articles.
 Workshop	青铜	qīngtóng	bronze (alloy of copper 铜 and tin 锡[xi1])	materials	verified	cedict	Bronze alloy, not an individual ritual vessel.
 Workshop	黄铜	huángtóng	brass (alloy of copper 铜[tong2] and zinc 锌[xin1])	materials	verified	cedict	Brass is distinct from bronze.
@@ -57,7 +57,7 @@ Workshop	朱砂	zhūshā	cinnabar	materials	verified	cedict	Cinnabar as a minera
 Workshop	原煤	yuánméi	raw coal	materials	verified	cedict	Coal before grading or processing.
 Workshop	褐煤	hèméi	lignite	materials	verified	cedict	Lignite as a specific coal type.
 Workshop	煤球	méiqiú	charcoal briquette	materials	rejected	cedict	Kaikki and MOE specify coal, not charcoal. Do not use this edition's gloss for charcoal fuel.
-Workshop	木料	mùliào	lumber	materials	verified	cedict	Lumber for a carpenter rather than living trees.
+Workshop	木料	mùliào	lumber	materials	uncertain	cedict	Valid lumber term, but the carpenter already has 材 and the shortlist has 木材. Prefer a contextual name, not another stack.
 Workshop	树皮	shùpí	tree bark	materials	verified	cedict	Bark on or from a tree; removal is not inherent in the word.
 Workshop	树脂	shùzhī	resin	materials	verified	cedict	Tree resin rather than sap in general.
 Workshop	锯条	jùtiáo	saw blade	tools	verified	cedict	The saw blade, not the entire saw.
@@ -67,7 +67,7 @@ Workshop	木工	mùgōng	woodwork	tools	rejected	cedict	Woodwork denotes the tra
 Workshop	石匠	shíjiàng	stonemason	tools	rejected	cedict	A stonemason is a person, not quarry equipment.
 Workshop	板凳	bǎndèng	wooden bench or stool	furniture	verified	cedict	Wooden bench or stool without assuming a backrest.
 Workshop	竹竿	zhúgān	bamboo pole	materials	verified	cedict	Bamboo pole, not automatically a fishing rod.
-Workshop	竹篾	zhúmiè	bamboo strip	materials	verified	cedict	Narrow strip for weaving baskets.
+Workshop	竹篾	zhúmiè	bamboo strip	materials	verified	cedict	Thin bamboo strip woven into a basket for tea utensils (茶经, 四之器).
 Workshop	箩筐	luókuāng	large wicker basket	containers	verified	cedict	Large wicker basket; no particular contents implied.
 Workshop	藤条	téngtiáo	rattan	materials	verified	cedict	Rattan used in weaving, not a finished chair.
 Workshop	渔船	yúchuán	fishing boat	equipment	verified	cedict	A fishing boat rather than a cargo vessel.
@@ -77,7 +77,7 @@ Workshop	渔具	yújù	fishing gear	equipment	verified	cedict	Fishing gear as a 
 Workshop	鱼饵	yú'ěr	fish bait	equipment	verified	cedict	Bait, not the hook or the catch.
 Workshop	鱼苗	yúmiáo	newly hatched fish	materials	rejected	cedict	Newly hatched fish are live fauna, not a manufactured material.
 Workshop	鱼卵	yúluǎn	fish eggs; roe	ingredients	verified	cedict	Select the roe sense for food rather than a living fry.
-Workshop	紫菜	zǐcài	edible seaweed of genus Porphyra or genus Pyropia, esp. one used to make dried sheets of nori	ingredients	verified	cedict	Edible laver, not just any marine vegetation.
+Workshop	紫菜	zǐcài	edible seaweed of genus Porphyra or genus Pyropia, esp. one used to make dried sheets of nori	ingredients	verified	cedict	Edible laver, not just any aquatic vegetation. This word alone does not imply a raw or unprocessed state.
 Workshop	食盐	shíyán	edible salt; table salt	ingredients	uncertain	cedict	Edible salt overlaps 盐巴. Prefer one headword for the commodity.
 Workshop	盐水	yánshuǐ	brine	materials	verified	cedict	Brine at the saltworks rather than open seawater.
 Workshop	盐田	yántián	saltpan	equipment	rejected	cedict	Saltpan is a production site, not portable gear.
@@ -100,7 +100,7 @@ Workshop	犁头	lítóu	plowshare	tools	uncertain	cedict	Potential overlap with 
 Workshop	石磨	shímò	grindstone	tools	uncertain	cedict	The noun can denote a stone mill rather than only its grinding surface.
 Workshop	风车	fēngchē	windmill	equipment	verified	cedict	Select the mill mechanism, not the pinwheel toy.
 Harvest	秧苗	yāngmiáo	seedling; (esp.) rice seedling	materials	rejected	cedict	Living seedlings belong in crop growth stages rather than bulk raw materials.
-Harvest	谷壳	gǔké	husk (of rice etc); chaff	materials	verified	cedict	Husk discarded during milling, not the edible grain.
+Harvest	谷壳	gǔké	husk (of rice etc); chaff	materials	uncertain	cedict	The husk sense overlaps 糠. Distinguish husks from bran in the milling process before proposing a second byproduct.
 Harvest	稻谷	dàogǔ	unhusked rice	ingredients	verified	cedict	Paddy here means grain before husking, not the field.
 Harvest	谷粒	gǔlì	grain (of cereal)	ingredients	verified	cedict	A grain of cereal, not a measure of weight.
 Harvest	大麦	dàmài	barley	ingredients	verified	cedict	Barley rather than wheat at the mill.
@@ -127,7 +127,7 @@ Harvest	书信	shūxìn	letter	scholarly	verified	cedict	A letter as a physical 
 Harvest	笔墨	bǐmò	pen and ink	scholarly	verified	cedict	Physical writing implements, not the figurative words sense.
 Harvest	画笔	huàbǐ	painting brush	scholarly	verified	cedict	A brush for painting rather than a mark made with it.
 Harvest	笔筒	bǐtǒng	pen container; brush pot	containers	verified	cedict	Brush pot on the scholar's desk, not a brush itself.
-Harvest	笔架	bǐjià	pen rack	scholarly	verified	cedict	Rack for resting writing implements.
+Harvest	笔架	bǐjià	pen rack	scholarly	verified	cedict	Rest for a writing brush on a scholar’s desk. The occurrence in 园冶 describes a shape, not an actual desk object.
 Harvest	毛刷	máoshuā	brush	tools	verified	cedict	A bristle brush for workshop use; function unspecified.
 Harvest	砚池	yànchí	(concave) ink stone or ink slab	scholarly	uncertain	cedict	Check inkstone versus the depression that holds the ink.
 Harvest	印泥	yìnní	red ink paste used for seal	scholarly	verified	cedict	Red seal paste, not the carved seal.
@@ -198,7 +198,7 @@ Harvest	米汤	mǐtāng	water in which rice has been boiled and then strained ou
 Harvest	年糕	niángāo	nian gao, New Year cake, typically a sweet, steamed cake made with glutinous rice flour	foods	verified	cedict	New Year cake as a food, not a date or calendar event.
 Harvest	月饼	yuèbǐng	mooncake (esp. for the Mid-Autumn Festival)	foods	verified	cedict	Festival pastry rather than any round cake.
 Harvest	汤圆	tāngyuán	boiled or deep-fried balls of glutinous rice flour, usually eaten during Lantern Festival	foods	verified	cedict	Glutinous rice balls, not a generic bowl of soup.
-Harvest	元宵	yuánxiāo	sticky rice dumplings	foods	verified	cedict	Select the sticky rice dumpling sense, not the festival date.
+Harvest	元宵	yuánxiāo	sticky rice dumplings	foods	verified	cedict	Select the dumpling, not the date. Show filling rolled in flour if distinguishing it from 汤圆; usage can overlap.
 Provisioning	山药	shānyao	Chinese yam (Dioscorea polystachya)	ingredients	verified	cedict	Chinese yam, not the regional sweet potato sense.
 Provisioning	当归	dāngguī	Angelica sinensis	medicine	verified	cedict	The Angelica species associated with the herb trade, not the verb sequence.
 Provisioning	甘草	gāncǎo	licorice root	medicine	verified	cedict	Root rather than prepared licorice sweets.
@@ -268,7 +268,7 @@ Provisioning	衣柜	yīguì	wardrobe	furniture	verified	cedict	Wardrobe for clot
 Provisioning	摇篮	yáolán	cradle (for a baby)	furniture	verified	cedict	Physical infant cradle, not the figurative birthplace.
 Provisioning	梳妆台	shūzhuāngtái	dressing table	furniture	verified	cedict	Dressing table with personal effects.
 Provisioning	书柜	shūguì	bookcase	furniture	verified	cedict	Enclosed book storage rather than an open shelf.
-Provisioning	货架	huòjià	shop shelf	furniture	verified	cedict	Shelf in a shop for displaying goods.
+Provisioning	货架	huòjià	shop shelf	furniture	uncertain	cedict	The shop already stocks 架 as its shelf. Use the compound for that fixture, not a second shelf type.
 Provisioning	茶几	chájī	small side table	furniture	verified	cedict	Side table for a tea service; not necessarily a modern coffee table.
 Provisioning	火盆	huǒpén	brazier	household	verified	cedict	Brazier as a portable heat source.
 Provisioning	燧石	suìshí	flint	materials	verified	cedict	Flint as stone rather than a finished fire-making implement.
@@ -288,7 +288,7 @@ Provisioning	汤匙	tāngchí	soup spoon	household	verified	cedict	Select the ut
 Provisioning	碗筷	wǎnkuài	bowl and chopsticks	household	verified	cedict	A bowl and chopsticks together as one place setting.
 Provisioning	托盘	tuōpán	tray	household	verified	cedict	A serving tray, not the act of supporting something.
 Provisioning	水壶	shuǐhú	canteen	containers	verified	cedict	A traveller's canteen, not a kettle for boiling water.
-Provisioning	水桶	shuǐtǒng	bucket	containers	verified	cedict	Water bucket for a well. Distinguish its intended use from a generic barrel.
+Provisioning	水桶	shuǐtǒng	bucket	containers	uncertain	cedict	The bathhouse already has 桶 as a bucket. Specify its use for water without duplicating the vessel.
 Provisioning	浴盆	yùpén	bathtub	household	verified	cedict	Bathing tub, distinct from a washbasin.
 Provisioning	案板	ànbǎn	kneading or chopping board	household	verified	cedict	Preparation board used for chopping or kneading.
 Provisioning	菜刀	càidāo	kitchen knife	tools	verified	cedict	The kitchen knife sense rather than a combat blade.
@@ -304,11 +304,11 @@ Specialties	蚕匾	cánbiǎn	utensil for holding mulberry leaves and silkworms	e
 Specialties	粗布	cūbù	coarse cloth	materials	verified	kaikki	Coarse cloth; do not claim that all of it is homespun.
 Specialties	瓷土	cítǔ	potter's clay; kaolin; china clay	materials	uncertain	kaikki	Overlap with both potter's clay and kaolin; do not count as a third distinct clay.
 Specialties	瓷盘	cípán	ceramic plate	household	verified	kaikki	Ceramic plate at the kiln or dining table.
-Specialties	铁钉	tiědīng	iron nail; wire nail	materials	verified	kaikki	Iron fastening, without assuming a particular manufacturing method.
+Specialties	铁钉	tiědīng	iron nail; wire nail	materials	verified	kaikki	Iron variant of 钉. Use for fastening panels of a salt pan (天工开物, 作咸), without assuming modern wire manufacture.
 Specialties	铜壶	tónghú	copper pot (for containing water)	containers	verified	kaikki	Water vessel distinguished by copper construction.
 Specialties	辉石	huīshí	pyroxene; augite	materials	uncertain	kaikki	Augite is a member of the pyroxene group rather than its complete synonym.
 Specialties	木雕	mùdiāo	wood carving	curiosities	verified	kaikki	Wood carving as an art object rather than action.
-Specialties	木梳	mùshū	wooden comb	personal	verified	kaikki	Comb with a wooden body, not a material inference from 梳 alone.
+Specialties	木梳	mùshū	wooden comb	personal	verified	kaikki	Material-specific label for 梳 at a dressing table. Apply only when the comb is wooden.
 Specialties	竹材	zhúcái	bamboo (as a material)	materials	verified	kaikki	Harvested bamboo as a construction material rather than a plant.
 Specialties	竹笛	zhúdí	bamboo dizi	instruments	verified	kaikki	Bamboo construction is explicit, unlike an unspecified flute.
 Specialties	草绳	cǎoshéng	straw rope	equipment	verified	kaikki	Straw rope for binding a load of grain.
@@ -319,7 +319,7 @@ Specialties	马奶	mǎnǎi	mare's milk	drinks	verified	kaikki	Milk from a mare, 
 Specialties	皮靴	píxuē	leather shoe	footwear	uncertain	kaikki	The gloss says shoe rather than specifying a boot.
 Specialties	麦秆	màigǎn	wheat straw	materials	verified	kaikki	Straw from a wheat crop rather than rice stalks.
 Specialties	水轮	shuǐlún	millwheel	equipment	verified	cedict	Select the millwheel rather than an irrigation lift or water delivery vehicle.
-Specialties	稻秆	dàogǎn	paddy stalk; rice stalk	materials	verified	kaikki	The stalk itself, not threshed grain.
+Specialties	稻秆	dàogǎn	paddy stalk; rice stalk	materials	verified	kaikki	Crop-specific variant of 秆 near a paddy after harvesting rice, not a new generic straw commodity.
 Specialties	高粱米	gāoliángmǐ	husked sorghum	ingredients	verified	kaikki	Sorghum after the husk has been removed.
 Specialties	酒瓶	jiǔpíng	bottle for any kind of alcoholic beverage	containers	verified	kaikki	A bottle for alcohol; no particular beverage is guaranteed.
 Specialties	普洱茶	pǔ'ěrchá	pu'er tea	drinks	verified	kaikki	Named tea for a regional trade route, not a label for all compressed tea.
@@ -333,7 +333,7 @@ Specialties	菌类	jùnlèi	mushroom	ingredients	rejected	kaikki	The general cat
 Specialties	绿豆汤	lǜdòutāng	thin mung bean porridge	foods	uncertain	kaikki	The porridge gloss is questionable for a mung bean soup. Do not collapse 汤 into 粥.
 Specialties	米糕	mǐgāo	rice cake; rice pudding	foods	verified	kaikki	Rice cake; not restricted to the New Year festival variety.
 Specialties	豆沙	dòushā	bean paste (especially red bean paste)	ingredients	verified	kaikki	Bean paste as a filling, not restricted to one bean variety.
-Specialties	粉丝	fěnsī	cellophane noodles; Chinese vermicelli (transparent noodle made from starch) (Classifier: 把 m)	foods	verified	kaikki	Noodles rather than the unrelated fan or enthusiast reading.
+Specialties	粉丝	fěnsī	cellophane noodles; Chinese vermicelli (transparent noodle made from starch) (Classifier: 把 m)	foods	uncertain	kaikki	The noodle sense is real, but Chinese Wiktionary also treats 粉条 as an alias. Avoid two items without a visible distinction.
 Specialties	米线	mǐxiàn	mixian (a type of rice noodle from Yunnan, China, made from ordinary non-glutinous rice, and generally sold fresh rather than dried)	foods	verified	kaikki	Rice noodles for the Yunnan food trade.
 Specialties	拉面	lāmiàn	lamian (a type of Chinese noodle made by pulling the dough by hand); hand-pulled noodles	foods	verified	kaikki	Hand-pulled noodles, not the restaurant that sells them.
 Specialties	刀削面	dāoxiāomiàn	hand-cut noodles; knife-cut noodles; shaved noodles	foods	verified	kaikki	Noodles cut with a knife rather than pulled by hand.
@@ -353,7 +353,7 @@ Specialties	肉馅	ròuxiàn	mince; meat stuffing (finely chopped meat)	ingredie
 Specialties	熏肉	xūnròu	smoked meat; bacon	foods	verified	kaikki	Smoked meat, not necessarily pork.
 Specialties	鸭蛋	yādàn	duck egg	ingredients	verified	kaikki	Duck egg before curing.
 Specialties	咸鸭蛋	xiányādàn	salted egg; salted duck egg	foods	verified	kaikki	Salted duck egg, distinct from an uncured egg.
-Specialties	皮蛋	pídàn	century egg (Classifier: 顆／颗 m; 枚 m; 隻／只 c)	foods	verified	kaikki	Preserved egg; do not infer an age of one hundred years.
+Specialties	皮蛋	pídàn	century egg (Classifier: 顆／颗 m; 枚 m; 隻／只 c)	foods	verified	kaikki	Preserved egg at a mill-side food stall. MOE lists rice husks among traditional preserving materials; no literal century implied.
 Specialties	蛋白	dànbái	egg white; albumen	ingredients	verified	kaikki	Egg white as a cooking ingredient rather than the nutrient protein.
 Specialties	酸梅汤	suānméitāng	suanmeitang; sour prune drink (traditional Chinese beverage made from sour plums)	drinks	verified	kaikki	Sour plum drink for a summer stall.
 Specialties	糖水	tángshuǐ	sugar water; sugar solution	drinks	verified	kaikki	Sugar dissolved in water, not an arbitrary dessert.
@@ -397,11 +397,11 @@ Specialties	宝刀	bǎodāo	rare or expensive sword or dagger	weapons	uncertain	
 Specialties	武器	wǔqì	weapon; arms	weapons	rejected	kaikki	Generic category, not the identity of a specific weapon.
 Specialties	铁索	tiěsuǒ	iron chain	equipment	uncertain	kaikki	Iron chain overlaps 铁链; check register rather than spawning a new material.
 Specialties	投枪	tóuqiāng	javelin; (throwing) spear	weapons	verified	kaikki	A thrown spear rather than a firearm.
-Specialties	剑鞘	jiànqiào	scabbard; sheath of a sword	weapons	verified	kaikki	A sword's sheath distinct from the sword or knife scabbard.
+Specialties	剑鞘	jiànqiào	scabbard; sheath of a sword	weapons	verified	kaikki	Use for 鞘 paired with a sword. Differentiate by the weapon it fits, not by adding a second generic sheath.
 Specialties	刀柄	dāobǐng	hilt, handle of a knife or a sword	weapons	verified	kaikki	Blade grip, not the blade itself.
 Regions	雪莲	xuělián	snow lotus herb	medicine	verified	cedict	Alpine herb, not an aquatic lotus; no claim of medicinal efficacy.
 Regions	酥油茶	sūyóuchá	butter tea (Tibetan, Mongolian etc drink derived from milk)	drinks	verified	cedict	Butter tea as a drink rather than a portion of butter.
-Regions	糌粑	zānba	tsampa; tsamba (Tibetan staple food)	foods	verified	cedict	Highland staple, not an arbitrary cake made from rice.
+Regions	糌粑	zānba	tsampa; tsamba (Tibetan staple food)	foods	verified	cedict	Plateau staple for a barley mill. CEDICT uses zānba; MOE also attests zánbā.
 Regions	马奶酒	mǎnǎijiǔ	kumis, a fermented dairy product	drinks	verified	kaikki	Fermented milk drink rather than plain mare's milk.
 Regions	貂皮	diāopí	mink fur	materials	uncertain	cedict	The kind of mustelid fur is not clear enough to require mink.
 Regions	牧草	mùcǎo	pasture grass; fodder	materials	verified	cedict	Fodder for the stable rather than a grassland landform.
@@ -432,7 +432,7 @@ Regions	矿物质	kuàngwùzhì	mineral, esp. dietary mineral	materials	rejected
 Regions	焦炭	jiāotàn	coke (processed coal used in blast furnace)	materials	uncertain	cedict	Processed furnace fuel requires an appropriate smelting technology.
 Regions	煤渣	méizhā	slack	materials	uncertain	cedict	Coal residue and coal fines must be distinguished before choosing a material.
 Regions	草木灰	cǎomùhuī	plant ash	materials	verified	cedict	Plant ash from a hearth or kiln, not unburned fuel.
-Regions	海苔	hǎitái	nori	ingredients	verified	cedict	Prepared nori sheets, distinct from the raw laver in the fishing batch.
+Regions	海苔	hǎitái	nori	ingredients	verified	cedict	Nori can overlap 紫菜 (Workshop). Drying and seasoning may distinguish a prepared product; the word alone does not guarantee sheets.
 Regions	蟹肉	xièròu	crab meat	ingredients	verified	cedict	Meat removed from the shell rather than a live crab.
 Regions	鱼鳞	yúlín	fish scales	materials	verified	cedict	Scales from a fish, not a weighing device.
 Regions	鱼骨	yúgǔ	fish bone	materials	verified	cedict	A fish bone, distinct from the backbone of a large mammal.
@@ -444,7 +444,7 @@ Regions	鱼片	yúpiàn	fish fillet	ingredients	verified	cedict	Fillet from a fi
 Regions	河鲜	héxiān	freshwater fish, shrimp, crabs and clams etc	ingredients	verified	cedict	Collective freshwater catch, not marine shellfish.
 Regions	茶叶蛋	cháyèdàn	tea egg (egg boiled with flavorings which may include black tea)	foods	verified	cedict	Egg cooked with tea and spices for a roadside stall, not a fresh egg.
 Regions	帆布	fānbù	sailcloth	materials	verified	cedict	Canvas selected for sails rather than the complete sail.
-Regions	舢板	shānbǎn	sampan	equipment	verified	cedict	Small traditional boat rather than its name in an alternate spelling.
+Regions	舢板	shānbǎn	sampan	equipment	verified	cedict	Small flat-bottomed boat for short coastal fishing trips or cargo transfer near a harbour.
 Regions	钓钩	diàogōu	fishhook	tools	uncertain	cedict	Shares the fishhook referent with 鱼钩; avoid a second object.
 Regions	船头	chuántóu	the bow or prow of a ship	equipment	verified	cedict	The prow is a vessel component rather than a separate ship.
 Regions	冰晶	bīngjīng	ice crystals	materials	verified	cedict	Ice crystals on a freezing peak rather than mineral crystals.
@@ -471,7 +471,7 @@ Regions	竹荪	zhúsūn	bamboo fungus; veiled lady mushroom (Phallus indusiatus)
 Regions	平菇	pínggū	oyster mushroom (Pleurotus ostreatus)	ingredients	verified	cedict	Oyster mushroom is a forest product, not coastal seafood.
 Regions	蘑菇汤	mógutāng	mushroom soup	foods	verified	cedict	Mushroom soup, distinct from gathered mushrooms.
 Regions	竹签	zhúqiān	bamboo skewer	tools	verified	cedict	Select the kitchen skewer rather than a divination slip.
-Regions	蒜头	suàntóu	garlic bulb	ingredients	verified	cedict	A whole bulb, not a single garlic clove or green shoot.
+Regions	蒜头	suàntóu	garlic bulb	ingredients	verified	cedict	The whole bulb of 蒜 at harvest, in contrast to green shoots 蒜苗. Avoid another generic garlic entry.
 Regions	桐油	tóngyóu	tung oil	materials	verified	kaikki	Tung oil for woodwork; the name alone does not establish the tree species.
 Regions	菜籽油	càizǐyóu	rapeseed oil; canola oil	ingredients	verified	cedict	Rapeseed oil distinguished from the seeds at the press.
 Regions	紫草	zǐcǎo	flowering plant whose roots provide purple dye	materials	verified	cedict	A plant providing a purple dye, not the processed dye itself.
@@ -506,7 +506,7 @@ Markets	乳饼	rǔbǐng	rubing (a goat milk cheese made by the Bai people of Yun
 Markets	兔肉	tùròu	rabbit meat	ingredients	verified	kaikki	Meat from a rabbit, not the live animal.
 Markets	剪子	jiǎnzi	clippers	tools	uncertain	cedict	The clippers sense requires visual distinction from 剪刀.
 Markets	卤肉	lǔròu	stewed meat; braised meat	foods	verified	kaikki	Select the braised meat sense rather than duplicating generic stewed meat.
-Markets	印台	yìntái	ink pad	scholarly	verified	cedict	An ink pad for stamping, distinct from loose seal paste.
+Markets	印台	yìntái	ink pad	scholarly	uncertain	cedict	A pad or ink case is attested but its intended historical form is unclear. Prefer 印泥 for the paste used with a seal.
 Markets	咸菜	xiáncài	salted vegetables	foods	verified	cedict	Salt-preserved vegetables, without specifying one variety.
 Markets	围脖	wéibó	muffler	clothing	uncertain	cedict	A neck scarf overlaps 围巾; the muffler sense does not specify any technology.
 Markets	图章	túzhāng	stamp	scholarly	uncertain	cedict	Stamp or seal overlaps the already verified 印章.
@@ -571,7 +571,7 @@ Markets	船锚	chuánmáo	anchor (of a ship or boat)	equipment	uncertain	kaikki	
 Markets	花生油	huāshēngyóu	peanut oil	ingredients	uncertain	cedict	Peanut oil requires a historically appropriate supply of the crop.
 Markets	芸豆	yúndòu	kidney bean	ingredients	uncertain	cedict	Check regional sense and period for the common bean.
 Markets	茅台酒	máotáijiǔ	maotai (a strong spirit produced in Guizhou)	drinks	uncertain	cedict	Named regional product; the modern branded association needs historical review.
-Markets	茶汤	chátāng	chatang (a kind of sweetened gruel made from millet or sorghum flour, hot water, and sugar)	foods	verified	kaikki	Select the northern gruel sense; the spelling alone need not mean brewed tea.
+Markets	茶汤	chátāng	chatang (a kind of sweetened gruel made from millet or sorghum flour, hot water, and sugar)	foods	verified	kaikki	At a northern grain stall, select the sweet gruel sense. In a tea shop the same spelling can denote brewed tea.
 Markets	荞麦面	qiáomàimiàn	buckwheat flour	ingredients	uncertain	kaikki	Could refer to buckwheat noodles instead of flour. Require workshop or kitchen context.
 Markets	药茶	yàochá	herbal tea; decoction of herbal medicine	drinks	verified	kaikki	Herbal drink as an object, not a therapeutic claim.
 Markets	药酒	yàojiǔ	medicinal liquor; tincture	medicine	verified	kaikki	Infused medicinal liquor in an apothecary, not a recommendation for use.

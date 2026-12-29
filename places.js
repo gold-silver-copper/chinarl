@@ -275,43 +275,77 @@ class Places extends Builder {
     }
   }
 
-  // A cave worn by water: noise made smooth, and only the greatest hollow
-  // of it kept. Its way out is where the answer says.
+  // A ring round a mass of bedrock, a winding gorge, or the branches of
+  // an underground river. Each chamber wears into the one before it.
   cavern({ x, y, w, h }) {
-    const { world } = this, seed = world.seed + this.below * 101;
-    let open = Array.from({ length: h }, (_, v) => Array.from({ length: w }, (_, u) => u > 1 && v > 1 && u < w - 2 && v < h - 2 && chance(seed, 81, u, v) < 0.56));
-    for (let round = 0; round < 5; round++) open = open.map((row, v) => row.map((_, u) => {
-      let n = 0;
-      for (let dv = -1; dv <= 1; dv++) for (let du = -1; du <= 1; du++) n += open[v + dv]?.[u + du] ? 1 : 0;
-      return n >= 5;
-    }));
-    let hollow = [];
-    const been = new Set();
-    for (let v = 0; v < h; v++) for (let u = 0; u < w; u++) {
-      if (!open[v][u] || been.has(v * w + u)) continue;
-      const all = [[u, v]];
-      been.add(v * w + u);
-      for (const [a, b] of all) for (const [da, db] of WAYS) if (open[b + db]?.[a + da] && !been.has((b + db) * w + a + da)) (been.add((b + db) * w + a + da), all.push([a + da, b + db]));
-      if (all.length > hollow.length) hollow = all;
+    const { world } = this, seed = world.seed + this.below * 101, form = (seed >>> 0) % 3;
+    const site = this.sites.at(-1), mouthX = site.mx, mouthY = site.y + (site.kind === 'mine' ? 3 : 5);
+    const open = new Uint8Array(w * h), hollow = [];
+    const wear = (a, b, r) => {
+      if (!hollow.length) hollow.push([a, b]);
+      const reach = Math.ceil(r * 1.4);
+      for (let v = Math.max(2, b - reach); v <= Math.min(h - 3, b + reach); v++) for (let u = Math.max(2, a - reach); u <= Math.min(w - 3, a + reach); u++) {
+        if (open[v * w + u]) continue;
+        const edge = r * (1 + 0.24 * noise(seed, 81, u / 5, v / 5, 2));
+        if ((u - a) ** 2 + (v - b) ** 2 <= edge * edge) open[v * w + u] = 1;
+      }
+    };
+    const channel = points => points.forEach(([u, v], i) => {
+      const [a, b] = points[i - 1] ?? points[0], steps = Math.max(Math.abs(u - a), Math.abs(v - b));
+      for (let k = 1; k < steps; k++) wear(Math.round(lerp(a, u, k / steps)), Math.round(lerp(b, v, k / steps)), form === 1 ? 4 : 2.5);
+      wear(u, v, 6 + 6 * chance(seed, 86, u, v));
+    });
+    if (!form) {
+      const ring = Array.from({ length: 12 }, (_, i) => {
+        const angle = i * Math.PI / 6, r = 0.8 + 0.4 * chance(seed, 87, i);
+        return [Math.round(w * (0.5 + 0.34 * r * Math.cos(angle))), Math.round(h * (0.5 + 0.31 * r * Math.sin(angle)))];
+      });
+      channel([...ring, ring[0]]);
+    } else {
+      const spine = Array.from({ length: 7 }, (_, i) => [10 + i * 13, 32 + Math.round((form === 1 ? 19 : 7) * Math.sin(i * 1.6 + seed % 6))]);
+      channel(spine);
+      if (form === 2) for (let i = 1; i < 6; i++) channel([spine[i], [spine[i][0] + 8, i % 2 ? 10 : h - 11]]);
     }
-    for (const [u, v] of hollow) {
-      const pool = noise(seed, 82, u / 9, v / 9, 2), c = chance(seed, 83, u, v);
-      const thing = c < 0.03 ? 'mushroom' : c < 0.045 ? 'boulder' : c < 0.053 ? 'bones' : null;
-      this.put(x + u, y + v, pool > 0.72 ? 'lake' : pool > 0.6 ? 'shallow' : 'cavern', pool > 0.6 ? null : thing);
-      // The walls round it are full of what the mountain is made of.
-      for (const [du, dv] of WAYS) if (!open[v + dv]?.[u + du]) {
-        const d = chance(seed, 84, u + du, v + dv), vein = Math.floor((noise(seed, 85, u / 12, v / 12, 1) * 0.4 + 0.5) * 8);
-        if (d < 0.2) this.stand(x + u + du, y + v + dv, d < 0.055 ? 'crystal' : ['iron', 'copper', 'gold', 'silver', 'jade', 'tin', 'coal', 'salt'][clamp(vein, 0, 7)]);
+    // Only the connected hollow, not any isolated pockets on a ragged edge.
+    open[hollow[0][1] * w + hollow[0][0]] = 2;
+    for (const [a, b] of hollow) for (const [da, db] of WAYS) {
+      const i = (b + db) * w + a + da;
+      if (open[i] === 1) (open[i] = 2, hollow.push([a + da, b + db]));
+    }
+    // Leave the landing dry. Deep water and fallen rocks must not cut a way off.
+    const [u, v] = hollow.reduce((top, p) => p[1] < top[1] && open[(p[1] + 1) * w + p[0]] === 2 ? p : top, [0, h]);
+    const dry = [], pools = [], walls = new Set();
+    for (const [a, b] of hollow) {
+      const damp = noise(seed, 82, a / 11, b / 9, 2), c = chance(seed, 83, a, b);
+      if (Math.abs(a - u) <= 1 && b <= v + 2) this.put(x + a, y + b, 'cavern');
+      else if (damp > 0.56) {
+        this.put(x + a, y + b, 'shallow');
+        if (damp > 0.78) pools.push([a, b]);
+      } else {
+        const thing = c < 0.008 ? 'bones' : c < (damp > 0.25 ? 0.14 : 0.023) ? 'mushroom' : null;
+        this.put(x + a, y + b, 'cavern', thing);
+        dry.push([a, b]);
+      }
+      for (const [da, db] of WAYS) if (!open[(b + db) * w + a + da]) walls.add((b + db) * w + a + da);
+    }
+    for (const [a, b] of pools) if (this.spare(x + a, y + b)) this.put(x + a, y + b, 'lake');
+    for (const [a, b] of dry) if (chance(seed, 88, a, b) < 0.016) this.set(x + a, y + b, 'boulder');
+    // Seams follow the rock above the cave, crystals grow in pockets.
+    let best = -Infinity;
+    this.heart = [x + u, y + v + 1];
+    for (const i of walls) {
+      const a = i % w, b = (i - a) / w, seam = noise(seed, 84, a / 12, b / 4, 2);
+      if (seam < 0.36) continue;
+      const shine = noise(seed, 85, a / 8, b / 8, 2);
+      const ore = surfaceOre(world.seed, mouthX + Math.round((a - u) / 3), mouthY + Math.round((b - v) / 3));
+      this.stand(x + a, y + b, shine > 0.32 ? 'crystal' : ore);
+      if (shine > best) {
+        const step = WAYS.find(([da, db]) => open[(b + db) * w + a + da] && world.open('me', x + a + da, y + b + db));
+        if (step) (best = shine, this.heart = [x + a + step[0], y + b + step[1]]);
       }
     }
-    const dry = hollow.filter(([u, v]) => world.tile(x + u, y + v).ground === 'cavern');
-    for (let i = 0; i < 16; i++) { const [u, v] = this.pick(dry); this.world.settle(drawn_(FAUNA.cave, this.random()), x + u, y + v); }
-    // In at the top, under an open tile's northern neighbour.
-    const [u, v] = dry.filter(([a, b]) => open[b + 1]?.[a] && world.tile(x + a, y + b + 1).ground === 'cavern').sort((a, b) => a[1] - b[1])[0];
-    this.stand(x + u, y + v + 1, null);
-    for (const [a, b] of [[u - 1, v], [u + 1, v]]) if (open[b]?.[a]) this.stand(x + a, y + b, 'candle');
-    const crystal = hollow.find(([a, b]) => Math.hypot(a - w / 2, b - h / 2) < 9) ?? [u, v + 8];
-    this.heart = [x + crystal[0], y + crystal[1]];
+    for (let i = 0; i < 16 && dry.length; i++) { const [a, b] = this.pick(dry); world.settle(drawn_(FAUNA.cave, this.random()), x + a, y + b); }
+    for (const a of [u - 1, u + 1]) if (open[v * w + a] === 2) this.stand(x + a, y + v, 'candle');
     return [x + u, y + v];
   }
 
@@ -415,16 +449,63 @@ class Places extends Builder {
     }
     const from = this.sites.find(s => s.kind === 'capital') ?? this.sites[0];
     if (!from) return;
-    const { back } = cheapest(size, [from.gate[1] * WIDE + from.gate[0]], over(cost));
+    const start = from.gate[1] * WIDE + from.gate[0], step = over(cost), { back } = cheapest(size, [start], step);
+    const sea = i => world.groundAt(i).key === 'deep' || world.groundAt(i).key === 'bay';
     // Each place's way to the city; and how many ways go over each tile.
-    const ways = [], use = this.use = new Uint8Array(size);
+    const ways = [], use = this.use = new Uint8Array(size), beyond = new Set();
+    const add = way => {
+      ways.push(way);
+      for (const i of way) use[i]++;
+    };
     for (const site of this.sites) {
       if (site.under || site === from) continue;
       const way = wayBack(back, site.gate[1] * WIDE + site.gate[0]);
-      // (No road goes over the open sea: an island is an island.)
-      if (way.length < 2 || way.filter(i => ['deep', 'bay'].includes(world.groundAt(i).key)).length > 6) continue;
-      ways.push(way);
-      for (const i of way) use[i]++;
+      if (way.length < 2) continue;
+      if (way.filter(sea).length > 6) beyond.add(way[0]);
+      else add(way);
+    }
+    // Where the cheapest road goes over open sea, try the long way round.
+    // Keep a costlier arrival only if it has spent less of its six spans.
+    if (beyond.size) {
+      const reached = new Uint8Array(size).fill(7), ends = [];
+      const retry = cheapest(size * 7, [sea(start) ? start + size : start], (state, to) => {
+        const i = state % size, spent = (state - i) / size;
+        if (spent >= reached[i]) return;
+        reached[i] = spent;
+        step(i, (j, price) => {
+          const n = spent + (sea(j) ? 1 : 0);
+          if (n < reached[j]) to(j + size * n, price);
+        });
+      }, state => {
+        if (beyond.delete(state % size)) ends.push(state);
+        return !beyond.size;
+      });
+      for (const end of ends) add(wayBack(retry.back, end).map(i => i % size));
+    }
+    // Neighbours on different branches would rather meet halfway than go
+    // round by the city. Try the worst detours first, one link per gate.
+    const pairs = [], linked = new Set();
+    const inland = (i, to) => step(i, (j, price) => { if (!sea(j)) to(j, price); });
+    for (const a of ways) for (const b of ways) {
+      if (a[0] >= b[0]) continue;
+      const distance = Math.abs(a[0] % WIDE - b[0] % WIDE) + Math.abs(Math.floor(a[0] / WIDE) - Math.floor(b[0] / WIDE));
+      if (distance > 72) continue;
+      let common = 0;
+      while (common < Math.min(a.length, b.length) && a.at(-1 - common) === b.at(-1 - common)) common++;
+      const detour = a.length + b.length - 2 * common;
+      if (detour > 2 * distance) pairs.push({ i: a[0], j: b[0], distance, saving: detour - distance });
+    }
+    let tries = 0;
+    for (const { i, j, distance } of pairs.sort((a, b) => b.saving - a.saving)) {
+      if (linked.has(i) || linked.has(j)) continue;
+      if (++tries > 8) break;
+      const link = cheapest(size, [i], inland, (k, far) => k === j || far > 3 * distance);
+      if (link.end !== j) continue;
+      const way = wayBack(link.back, j);
+      if (way.length > 2 * distance || way.filter(k => !use[k]).length < distance / 3) continue;
+      add(way);
+      linked.add(i);
+      linked.add(j);
     }
     // What a way is depends on what it crosses, and on how many go by it.
     const span = (run, much) => {
@@ -441,7 +522,7 @@ class Places extends Builder {
     };
     const lay = (x, y, much, crossing) => {
       const t = world.tile(x, y), { ground, is, on } = t ?? {};
-      if (!t || t.house || is.road || ground === 'plaza' || (fixed(t) && !on.ore && t.thing !== 'boulder') || (is.blocks && !is.wet && !is.rock)) return;
+      if (!t || t.house || is.road || this.links.has(y * WIDE + x) || ground === 'plaza' || (fixed(t) && !on.ore && t.thing !== 'boulder') || (is.blocks && !is.wet && !is.rock)) return;
       this.put(x, y, is.rock ? 'cliffway' : ground === 'marsh' ? 'causeway' : is.wet && !['paddy', 'canal', 'saltpan'].includes(ground) ? crossing : much > 5 ? 'highway' : much > 1 ? 'road' : small(x, y, ground));
     };
     // (A bridge is of one kind from bank to bank, by the deepest it goes over.)

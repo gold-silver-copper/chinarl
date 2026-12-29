@@ -123,8 +123,15 @@ function grove(seed, salt, x, y, wide) {
   return which;
 }
 
+// The same seams run through the face of a mountain and the caves below it.
+function surfaceOre(seed, x, y) {
+  const ores = ['iron', 'copper', 'coal', 'tin', 'silver', 'jade', 'salt', 'gold'];
+  const seam = grove(seed, 13, x + 0.45 * y, y, 24);
+  return ores[Math.floor(ores.length * seam ** 1.4)];
+}
+
 // Fills `put(x, y, ground, thing)` for the whole land, and tells what was
-// found of it: { height, warmth, wet, flow }.
+// found of it: { height, warmth, rainfall, flow, ... }.
 function makeLand(seed, put) {
   const size = WIDE * DEEP, height = new Float32Array(size), warmth = new Float32Array(size), rainfall = new Float32Array(size);
   const each = f => { for (let y = 0, i = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++, i++) f(i, x, y); };
@@ -136,18 +143,36 @@ function makeLand(seed, put) {
     if (y < DEEP - 1) f(i + WIDE);
   };
 
+  // A spine across the west, a low pass through it, and a gulf between two
+  // capes. They move and turn together with the folding of the land.
+  const tilt = lerp(-0.48, 0.48, chance(seed, 42, 0)), spine = lerp(85, 205, chance(seed, 42, 1));
+  const pass = lerp(85, 315, chance(seed, 42, 2)), gulf = lerp(70, 290, chance(seed, 42, 3));
+  const reach = lerp(0.16, 0.44, chance(seed, 42, 4));
   each((i, x, y) => {
     const u = x / WIDE, v = y / DEEP;
-    // (Pulled about, so that no coast or range runs straight.)
-    const a = x + 26 * noise(seed, 1, x / 60, y / 60, 2), b = y + 26 * noise(seed, 2, x / 60, y / 60, 2);
+    const a = x + 22 * noise(seed, 1, x / 60, y / 60, 2), b = y + 22 * noise(seed, 2, x / 60, y / 60, 2);
+    const across = a - spine - (b - DEEP / 2) * tilt, along = b + (a - spine) * tilt;
+    const range = smoothstep(100, 15, Math.abs(across)), gap = smoothstep(63, 8, Math.abs(along - pass));
+    const shore = Math.abs(b - gulf - 0.22 * (a - 460));
+    const coast = smoothstep(285, 460, a) * (0.13 * smoothstep(190, 95, shore) - reach * smoothstep(85, 15, shore));
     const slope = 0.62 - 1.05 * u ** 1.4 - 0.55 * smoothstep(0.62, 1.05, v) * smoothstep(0.1, 0.7, u);
-    const swell = 0.55 * noise(seed, 3, a / 90, b / 90, 4);
-    const crest = 1 - Math.abs(noise(seed, 4, a / 48, b / 48, 4)) * 1.7;
-    const high = smoothstep(0.05, 0.75, slope + swell);
-    height[i] = slope + swell + 0.75 * high * crest * crest + 0.04 * noise(seed, 5, x / 7, y / 7, 2);
+    const base = slope + coast + range * (0.3 - 0.55 * gap) + 0.47 * noise(seed, 3, a / 90, b / 90, 4);
+    const crest = Math.max(0, 1 - Math.abs(noise(seed, 4, across / 34, along / 74, 4)) * 1.7);
+    height[i] = base + 0.75 * smoothstep(0.05, 0.75, base) * crest * crest + 0.04 * noise(seed, 5, x / 7, y / 7, 2);
     warmth[i] = v + 0.18 * noise(seed, 6, x / 80, y / 80, 2);
-    rainfall[i] = 0.3 * u + 0.25 * v + 0.5 * noise(seed, 7, x / 62, y / 62, 3);
+    rainfall[i] = 0.3 * u + 0.25 * v + 0.44 * noise(seed, 7, x / 62, y / 62, 3);
   });
+  // Air from the eastern sea sheds rain as it rises. A ridge shelters the
+  // valleys behind it until the wind picks up moisture again.
+  for (let y = 0; y < DEEP; y++) {
+    let wind = 0, barrier = 0;
+    for (let i = (y + 1) * WIDE - 1; i >= y * WIDE; i--) {
+      const rise = Math.max(0, height[i]) - wind;
+      wind += 0.16 * rise;
+      barrier = Math.max(wind, barrier - 0.009);
+      rainfall[i] += 0.22 * rise - 0.36 * (barrier - wind);
+    }
+  }
   // Bounds are shares of the land, not heights: there is some of everything
   // in every world.
   const shares = values => { const ranks = Float32Array.from(values).sort(); return share => ranks[Math.floor(share * (size - 1))]; };
@@ -158,27 +183,40 @@ function makeLand(seed, put) {
   // The sea is what is low and open to the edge; water rises from it over the
   // land, so every tile learns where it drains to and what stands in a bowl.
   const level = new Float32Array(size), down = new Int32Array(size).fill(-1), order = [], open = new Heap(), met = new Uint8Array(size);
-  const isSea = new Uint8Array(size);
+  // Everything already below the spillway has one level. Draw from this
+  // pool in random order so the channels across a flat don't run in rows.
+  const isSea = new Uint8Array(size), pool = [];
   each((i, x, y) => {
-    if ((x === 0 || y === 0 || x === WIDE - 1 || y === DEEP - 1) && height[i] < sea) (isSea[i] = 1, met[i] = 1, open.push(height[i], i), level[i] = sea);
+    if ((x === 0 || y === 0 || x === WIDE - 1 || y === DEEP - 1) && height[i] < sea) {
+      isSea[i] = met[i] = 1;
+      level[i] = sea;
+      pool.push(i);
+    }
   });
-  while (open.size) {
-    const i = open.pop();
+  while (open.size || pool.length) {
+    let i;
+    if (pool.length) {
+      const k = Math.floor(chance(seed, 8, order.length) * pool.length);
+      i = pool[k];
+      pool[k] = pool[pool.length - 1];
+      pool.pop();
+    } else i = open.pop();
     order.push(i);
     beside(i, j => {
       if (met[j]) return;
       met[j] = 1;
       down[j] = i;
       isSea[j] = isSea[i] && height[j] < sea ? 1 : 0;
-      level[j] = Math.max(height[j], level[i], sea);
-      open.push(level[j] + 1e-5 * chance(seed, 8, j), j);
+      level[j] = Math.max(height[j], level[i]);
+      if (level[j] === level[i]) pool.push(j);
+      else open.push(level[j], j);
     });
   }
-  const flow = new Float32Array(size);
+  const flow = new Float32Array(size), rainLine = rain(0.32);
   for (let k = order.length - 1; k >= 0; k--) {
     const i = order[k];
     if (isSea[i]) continue;
-    flow[i] += rainfall[i] < arid ? 0.1 : rainfall[i] < dryish ? 0.4 : 1;
+    flow[i] += 0.12 + 0.88 * smoothstep(arid, rainLine, rainfall[i]) + 0.35 * smoothstep(damp, soaked, rainfall[i]);
     if (down[i] >= 0) flow[down[i]] += flow[i];
   }
 
@@ -192,6 +230,8 @@ function makeLand(seed, put) {
     for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) {
       const j = (y + v) * WIDE + x + u;
       if (x + u >= 0 && x + u < WIDE && y + v >= 0 && y + v < DEEP && Math.abs(u) + Math.abs(v) <= r + 1 && !isSea[j] && water[j] !== 2) {
+        // Water spreads out on a plain, not up the sides of a gorge.
+        if (height[j] > level[i] + 0.055) continue;
         water[j] = 1;
         stream[j] = Math.max(stream[j], flow[i]);
         if (Math.abs(u) + Math.abs(v) < Math.max(r, 1)) core[j] = 1;
@@ -234,7 +274,7 @@ function makeLand(seed, put) {
     for (const j of all) beside(j, k => { if (!been[k] && !isSea[k] && !water[k]) (been[k] = 1, all.push(k)); });
     if (all.length < 60) for (const j of all) isle[j] = 1;
   });
-  const toWater = near(i => water[i]), toSea = near(i => isSea[i]), toLand = near(i => !isSea[i]);
+  const toWater = near(i => water[i]), toSea = near(i => isSea[i]), toLand = near(i => !isSea[i] && !water[i]);
 
   const loessy = rain(0.27), wonders = [];
   each((i, x, y) => {
@@ -248,7 +288,10 @@ function makeLand(seed, put) {
       if (toLand[i] >= 3 && toLand[i] < 7) {
         // A bay has land on most sides of it.
         let n = 0;
-        for (let k = 0; k < 16; k++) { const j = i + Math.round(9 * Math.cos(k * Math.PI / 8)) + WIDE * Math.round(9 * Math.sin(k * Math.PI / 8)); if (j >= 0 && j < size && !isSea[j]) n++; }
+        for (let k = 0; k < 16; k++) {
+          const u = x + Math.round(9 * Math.cos(k * Math.PI / 8)), v = y + Math.round(9 * Math.sin(k * Math.PI / 8));
+          if (u >= 0 && u < WIDE && v >= 0 && v < DEEP && !isSea[v * WIDE + u]) n++;
+        }
         if (n >= 9) ground = 'bay';
       }
       // Coral, where the sea is warm.
@@ -256,7 +299,7 @@ function makeLand(seed, put) {
     }
     else if (water[i] === 2) {
       ground = 'lake';
-      if (c < 0.3 * smoothstep(0.1, 0.5, patch) || (toWater[i] === 0 && c < 0.02)) thing = flora('pond', w, grove(seed, 18, x, y, 7));
+      if (c < 0.45 * smoothstep(5, 0, toLand[i]) * smoothstep(-0.35, 0.45, patch)) thing = flora('pond', w, grove(seed, 18, x, y, 7));
     } else if (water[i]) {
       const f = stream[i], drop = down[i] >= 0 ? smooth[i] - smooth[down[i]] : 0;
       ground = h > foot ? (steep[i] > sloping && drop > 0 && h > hill ? 'falls' : 'ravine') : !core[i] ? 'shallow' : f > 800 && toSea[i] < 9 ? 'estuary' : steep[i] > sloping && drop > 0 ? 'rapids' : f > 5200 ? 'great' : f > 800 ? 'water' : 'brook';
@@ -275,26 +318,29 @@ function makeLand(seed, put) {
       const vein = noise(seed, 12, x / 9, y / 9, 2);
       if (vein > 0.62) {
         ground = 'rock';
-        const ores = ['iron', 'copper', 'coal', 'tin', 'silver', 'jade', 'salt', 'gold'];
-        if (c < 0.42) thing = ores[Math.floor(ores.length * (noise(seed, 13, x / 30, y / 30, 1) * 0.4 + 0.5) ** 1.3) % ores.length] ?? 'iron';
+        if (c < 0.42) thing = surfaceOre(seed, x, y);
       }
     } else if (h > foot) {
       ground = warm < 0.12 ? 'snow' : patch > 0.12 ? 'alpine' : 'rock';
       thing = ground === 'alpine' ? pick([[0.04, 'boulder'], [0.26, flora('alpine', w, grove(seed, 22, x, y, 9))]])
         : pick([[0.12, 'boulder'], [0.27, warm < 0.45 ? 'pine' : 'cypress'], [0.31, grows('rock')], [0.33, 'dead']]);
     } else {
-      const cold = warm < 0.24, dry = wet < dryish;
-      if (dry) ground = flow[i] > 60 && flow[i] < 260 ? 'gully' : wet < arid ? 'desert' : 'steppe';
+      // Damp bottomland follows a stream even through a dry country.
+      const bank = smoothstep(8, 1, toWater[i]) * smoothstep(sloping, 0, steep[i]);
+      const soil = wet + 0.22 * bank;
+      const cold = warm < 0.24, dry = soil < dryish;
+      if (dry) ground = flow[i] > 60 && flow[i] < 260 ? 'gully' : soil < arid ? 'desert' : 'steppe';
       else if (cold) ground = 'snow';
-      else if (wet > soaked && toWater[i] < 8 && patch > -0.2) ground = 'marsh';
-      else if (wet > damp && patch > 0) ground = 'moss';
+      else if (soil > soaked && bank > 0.08 && patch > -0.2) ground = 'marsh';
+      else if (soil > damp && patch > 0) ground = 'moss';
       else if (swell[i] > crests) ground = 'ridgeway';
       else if (swell[i] > swells) ground = 'hill';
       else if (swell[i] < sinks) ground = 'valley';
       else if (steep[i] > sloping) ground = 'slope';
       else if (patch < -0.55) ground = 'soil';
-      const forest = !dry && patch > (cold ? 0.0 : 0.08) - 0.15 * smoothstep(dryish, soaked, wet) + 0.08;
-      if (!dry && wet < loessy && !cold && warm < 0.56) ground = steep[i] > sloping ? 'gully' : 'loess';
+      const canopy = patch + 0.22 * bank + 0.2 * smoothstep(dryish, soaked, soil) - 0.12 * smoothstep(swells, crests, swell[i]);
+      const forest = !dry && canopy > (cold ? 0.12 : 0.22);
+      if (!dry && soil < loessy && !cold && warm < 0.56) ground = steep[i] > sloping ? 'gully' : 'loess';
       if (cold && !dry && warm < 0.07 && patch < 0.05) ground = 'tundra';
       // Green peaks that stand alone out of the plain, where it is warm and wet.
       const stone = noise(seed, 23, x / 50, y / 50, 2);
@@ -318,7 +364,7 @@ function makeLand(seed, put) {
       else if (forest) {
         // A grove has a tree that leads it, one or two that follow, and what
         // grows in their shade.
-        const id = grove(seed, 30, x, y, 21), thick = 0.24 + 0.16 * smoothstep(0, 0.5, patch), other = k => (id * k) % 1;
+        const id = grove(seed, 30, x, y, 21), thick = 0.16 + 0.27 * smoothstep(0.15, 0.85, canopy), other = k => (id * k) % 1;
         thing = pick([[thick * 0.7, flora('wood', w, id)], [thick * 0.88, flora('wood', w, other(7.3))], [thick, flora('wood', w, other(13.7))],
           [thick + 0.06, flora('under', w, (grove(seed, 31, x, y, 7) + 0.3 * chance(seed, 32, x, y)) % 1)]]);
       } else {
@@ -335,9 +381,13 @@ function makeLand(seed, put) {
     let first = true;
     beside(i, j => { if (down[j] === i && flow[j] >= 260) first = false; });
     if (first && height[i] < top) put(x, y, 'spring', null);
-    if (down[i] >= 0 && height[i] > hill && height[down[i]] <= hill) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const j = down[i] + dx + dy * WIDE;
-      if (!isSea[j] && height[j] <= hill) put(j % WIDE, Math.floor(j / WIDE), 'pool', null);
+    const below = down[i];
+    if (below >= 0 && height[i] > hill && height[below] <= hill && !isSea[below]) {
+      const deepen = j => {
+        if (!isSea[j] && height[j] <= hill) put(j % WIDE, Math.floor(j / WIDE), 'pool', null);
+      };
+      deepen(below);
+      beside(below, deepen);
     }
   });
   // ---- wonders: single things that a land has one or a few of.
@@ -352,34 +402,48 @@ function makeLand(seed, put) {
   };
   const disc = ([cx, cy], r, f) => { for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) { const i = y * WIDE + x; if (x >= 0 && y >= 0 && x < WIDE && y < DEEP) f(i, x, y, Math.hypot(x - cx, y - cy) + 1.6 * noise(seed, 35, x / 5, y / 5, 2)); } };
   // A mountain of fire, and what has run down from it.
-  const fire = best((i, x, y) => height[i] > hill && height[i] < top ? 0.9 : 0);
+  const fire = best(i => height[i] > hill && toWater[i] > 6 && toSea[i] > 6
+    ? 0.7 + 0.3 * smoothstep(hill, top, height[i]) + 0.25 * smoothstep(swells, crests, swell[i]) : 0);
   if (fire) {
+    // A dark rim around the vent; ash falls farther downwind, to the west.
     disc(fire, 17, (i, x, y, d) => {
+      if (water[i] || isSea[i]) return;
+      const c = chance(seed, 37, x, y), drift = d + 0.3 * (x - fire[0]);
       if (d < 2.3) put(x, y, 'crater');
-      else if (d < 9) put(x, y, chance(seed, 36, x, y) < 0.6 ? 'ash' : 'char', chance(seed, 37, x, y) < 0.05 ? 'embers' : null);
-      else if (d < 15 && !isSea[i]) put(x, y, chance(seed, 36, x, y) < 0.45 ? 'ash' : 'rubble', chance(seed, 37, x, y) < 0.09 ? 'dead' : null);
+      else if (d < 4.5) put(x, y, 'char', c < 0.18 ? 'embers' : null);
+      else if (drift < 9) put(x, y, 'ash', c < 0.06 ? 'embers' : null);
+      else if (drift < 12 + 2 * noise(seed, 36, x / 6, y / 6, 2)) put(x, y, 'rubble', c < 0.12 ? 'dead' : null);
     });
-    for (let k = 0; k < 4; k++) {
-      let i = fire[1] * WIDE + fire[0] + [2, -2, 2 * WIDE, -2 * WIDE][k];
-      for (let n = 0; n < 11 + (hash(seed, 38, k, 0) & 7) && i >= 0; n++, i = down[i]) for (const j of n < 7 ? [i, i + 1] : [i]) if (!isSea[j]) put(j % WIDE, Math.floor(j / WIDE), 'lava');
+    const summit = fire[1] * WIDE + fire[0];
+    for (const [dx, dy] of WAYS) {
+      let i = summit + 2 * (dx + dy * WIDE);
+      const length = 11 + (hash(seed, 38, dx, dy) & 7);
+      for (let n = 0; n < length && i >= 0 && i !== summit && !water[i] && !isSea[i]; n++, i = down[i]) {
+        put(i % WIDE, Math.floor(i / WIDE), 'lava');
+      }
     }
     wonders.push({ name: 'volcano', at: fire });
   }
   for (let n = 0; n < 4; n++) {
-    const at = best((i, x, y) => height[i] > foot * 0.96 && height[i] < hill && !water[i] ? 0.8 + (fire ? 0.3 * smoothstep(130, 30, Math.hypot(x - fire[0], y - fire[1])) : 0) : 0, 45);
+    const at = best((i, x, y) => height[i] > foot * 0.96 && height[i] < hill && toWater[i] > 4 && toSea[i] > 4 ? 0.8 + (fire ? 0.3 * smoothstep(130, 30, Math.hypot(x - fire[0], y - fire[1])) : 0) : 0, 45);
     if (!at) break;
-    disc(at, 5, (i, x, y, d) => d < 1.7 ? put(x, y, 'hotspring') : d < 3.4 && put(x, y, 'rock', chance(seed, 39, x, y) < 0.2 ? 'boulder' : null));
+    disc(at, 5, (i, x, y, d) => {
+      if (water[i] || isSea[i]) return;
+      if (d < 1.7) put(x, y, 'hotspring');
+      else if (d < 3.4) put(x, y, 'rock', chance(seed, 39, x, y) < 0.2 ? 'boulder' : null);
+    });
     wonders.push({ name: 'hot', at });
   }
   // Water and palms in the desert.
   for (let n = 0; n < 3; n++) {
-    const at = best((i, x, y) => rainfall[i] < arid && lowland(x, y) && toWater[i] > 7 && toSea[i] > 7 ? 0.8 : 0, 40);
+    const at = best((i, x, y) => rainfall[i] < arid && lowland(x, y) && toWater[i] > 7 && toSea[i] > 7
+      ? 0.7 + 0.2 * smoothstep(0.1, 0.6, warmth[i]) + 0.2 * smoothstep(0, sinks, swell[i]) : 0, 40);
     if (!at) break;
     disc(at, 8, (i, x, y, d) => {
       if (isSea[i] || water[i]) return;
-      const w = Math.max(warmth[i] * 100, 40);
+      const trees = warmth[i] < 0.4 ? ['poplar', 'jujube', '柽', 'willow'] : ['poplar', 'jujube', 'palm', '柽', 'willow'];
       if (d < 2.6) put(x, y, 'pond', chance(seed, 40, x, y) < 0.12 ? 'reed' : null);
-      else if (d < 6) put(x, y, 'grass', chance(seed, 40, x, y) < 0.34 ? ['poplar', 'jujube', 'palm', '柽', 'willow'][Math.floor(chance(seed, 41, x >> 1, y >> 1) * 5)] : null);
+      else if (d < 6) put(x, y, 'grass', chance(seed, 40, x, y) < 0.34 ? trees[Math.floor(chance(seed, 41, x >> 1, y >> 1) * trees.length)] : null);
     });
     wonders.push({ name: 'oasis', at });
   }

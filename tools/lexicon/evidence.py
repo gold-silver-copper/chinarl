@@ -56,6 +56,12 @@ def table(name):
         yield from csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE)
 
 
+def physical_sense(gloss):
+    # These are redirects or grammatical uses, even when the spelling and
+    # reading match. Remaining senses still require contextual review.
+    return not re.match(r'^(?:\([^)]*\)\s*)*(?:used in |variant of |see |abbr\. for |classifier[ :]|surname |to )', gloss, re.I)
+
+
 def admit(labels, legacy, approvals, decisions, dictionary):
     current = {r['id']: r for r in labels}
     old = {r['id']: r for r in legacy}
@@ -73,7 +79,7 @@ def admit(labels, legacy, approvals, decisions, dictionary):
         evidence = (entry['word'], entry['pinyin'], entry['sense'])
         if (key in approved or key in blocked or row['kind'] not in ('thing', 'gear')
                 or evidence != (row['word'], row['pinyin'], row['gloss'])
-                or not all(evidence) or evidence not in dictionary):
+                or not all(evidence) or not physical_sense(entry['sense']) or evidence not in dictionary):
             raise ValueError(f'Invalid exact sense approval: {entry}')
         approved[key] = dictionary[evidence]
     for key, row in current.items():
@@ -95,7 +101,10 @@ def audit():
                 or not r['reason'].strip() or not r['family'].strip()):
             raise ValueError(f'Invalid research decision: {r}')
         seen.add(word)
-        r['ref'] = dictionary[(word, r['pinyin'], r['sense'])]
+        ref = dictionary.get((word, r['pinyin'], r['sense']))
+        if not ref or (r['status'] == 'verified' and not physical_sense(r['sense'])):
+            raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
+        r['ref'] = ref
     return labels, approved, blocked, shortlist
 
 

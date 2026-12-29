@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, reading
+from evidence import admit, physical_sense, reading
 
 
 class Gate(unittest.TestCase):
@@ -25,6 +25,7 @@ class Gate(unittest.TestCase):
     def test_tones(self):
         self.assertEqual(reading('mi3 jiu3'), 'mǐjiǔ')
         self.assertEqual(reading('lu:4 dou4'), 'lǜdòu')
+        self.assertEqual(reading('mu4 ou3'), "mù'ǒu")
         self.assertEqual(reading('Bei3 jing1'), 'Běijīng')
 
     def test_stale_or_conflicting_reviews(self):
@@ -48,3 +49,8 @@ class Gate(unittest.TestCase):
         self.assertEqual(classifiers(rows, 'dāo'), {'把'})
         self.assertEqual(classifiers(rows, 'Dāo'), set())
         self.assertEqual(classifiers([('mdbg', 'lǎohǔ', 'CL:隻|只[zhi1]')], 'lǎohǔ'), {'只'})
+
+    def test_cross_references_do_not_count_as_definitions(self):
+        for gloss in ['used in 葡萄[pu2 tao5]', 'classifier for birds', 'to wear', 'variant of 镯']:
+            self.assertFalse(physical_sense(gloss))
+        self.assertTrue(physical_sense('bracelet'))

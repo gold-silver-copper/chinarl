@@ -1,12 +1,14 @@
 """Import local archives into a private SQLite research database."""
 import argparse
 from collections import Counter, defaultdict
+from contextlib import closing
 import json
 from pathlib import Path
 import re
 import sqlite3
 import shutil
 import subprocess
+import tempfile
 import unicodedata
 
 import classical
@@ -173,11 +175,8 @@ if __name__ == '__main__':
     shutil.copyfile(evidence.HERE / 'SOURCES.md', args.folder / 'SOURCES.md')
     paths = {} if args.core else archives(args.folder, args.fetch)
     file = args.folder / ('core.sqlite' if args.core else 'lexicon.sqlite')
-    temp = file.with_suffix('.pending')
-    if temp.exists():
-        raise SystemExit(f'Preserving incomplete import {temp}. Select a fresh --folder.')
-    db = sqlite3.connect(temp)
-    with db:
-        collect(db, paths)
-    db.close()
-    temp.replace(file)
+    with tempfile.TemporaryDirectory(dir=args.folder) as tmp:
+        temp = Path(tmp) / file.name
+        with closing(sqlite3.connect(temp)) as db, db:
+            collect(db, paths)
+        temp.replace(file)

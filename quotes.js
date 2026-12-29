@@ -166,58 +166,78 @@ const QUOTES = {
   // What people say when I talk to them again: anybody the folk's, and some the
   // sayings of their own kind first.
   talk: {
-    folk1: ['增广贤文/上集', '路遥', '人心', 'A long road shows the strength of a horse; long days show the heart of a man.'],
-    folk2: ['增广贤文/上集', '有意', '成荫', 'Plant flowers with care, and they do not bloom; stick in a willow without a thought, and it gives shade.'],
-    folk3: ['增广贤文/上集', '画虎', '知心', 'You can paint a tiger\'s skin but not its bones; you can know a man\'s face but not his heart.'],
-    folk4: ['增广贤文/上集', '美不', '乡人', 'Sweet or not, it is the water of home; kin or not, they are people of home.'],
-    folk5: ['增广贤文/上集', '近水楼', '逢春', 'The house by the water gets the moon first, and trees that face the sun the spring.'],
-    folk6: ['增广贤文/上集', '莫道', '行人', 'Do not say you set out early: somebody set out earlier.'],
-    folk7: ['增广贤文/上集', '一年', '于寅', 'The plan of a year is made in spring, and the plan of a day before dawn.'],
-    folk8: ['增广贤文/上集', '长江', '旧人', 'On the Yangtze the waves behind push the waves before; in the world the new overtake the old.'],
-    folk9: ['增广贤文/上集', '渴时', '如无', 'To the thirsty one drop is sweet dew; to the drunk one cup more is worse than none.'],
-    folk10: ['增广贤文/上集', '城门', '池鱼', 'The city gate catches fire, and it is the fish in the moat that suffer.'],
-    folk11: ['增广贤文/上集', '水至', '无智', 'Water that is too clear has no fish; a man in too much haste has no sense.'],
-    folk12: ['增广贤文/上集', '宁可信', '其无', 'Better to believe that it is so than to believe that it is not.'],
-    folk13: ['增广贤文/上集', '墙有', '有耳', 'Walls have cracks, and walls have ears.'],
-    folk14: ['增广贤文/上集', '好事不出', '千里', 'Good news does not leave the door; bad news goes a thousand li.'],
-    folk15: ['增广贤文/上集', '若要人', '莫为', 'If you would have nobody know of it, do not do it.'],
-    folk16: ['增广贤文/上集', '一寸', '买寸光阴', 'An inch of time is an inch of gold, but an inch of gold will not buy an inch of time.'],
-    folk17: ['增广贤文/上集', '种麻', '得豆', 'Sow hemp and you get hemp; sow beans and you get beans.'],
-    folk18: ['增广贤文/上集', '螳螂', '在后', 'The mantis is after the cicada: does it know that the oriole is behind it?'],
-    folk19: ['增广贤文/上集', '未晚', '看天', 'Find a bed before it is dark, and look at the sky when the cock crows.'],
-    folk20: ['增广贤文/上集', '有缘', '相逢', 'If it is fated, we meet from a thousand li away; if not, we pass face to face and never meet.'],
-    folk21: ['增广贤文/上集', '千里送', '义重', 'A goose feather sent a thousand li: the gift is light, and the feeling heavy.'],
-    folk22: ['增广贤文/上集', '凡人', '斗量', 'A man cannot be judged by his looks, nor the sea measured with a bucket.'],
-    folk23: ['增广贤文/上集', '屋漏', '头风', 'The roof leaks, and it rains all night; the boat sails, and the wind is against it.'],
-    folk24: ['增广贤文/上集', '强中', '人磨', 'Among the strong there is always a stronger, and a bad man is ground down by a bad man.'],
-    folk25: ['增广贤文/上集', '明知', '山行', 'If you know that there are tigers on the mountain, do not go up it.'],
-    folk26: ['增广贤文/上集', '人无千', '日红', 'Nobody is well for a thousand days; no flower is red for a hundred.'],
-    folk27: ['增广贤文/上集', '光阴似', '如梭', 'Time is like an arrow, and the days go by like a shuttle.'],
-    folk28: ['增广贤文/上集', '进山', '面刀', 'In the hills I do not fear the tiger that bites, but the friend with two edges.'],
-    folk29: ['增广贤文/上集', '一言', '难追', 'Once a word is out, four horses cannot catch it.'],
-    folk30: ['增广贤文/上集', '三思', '可矣', '"Think three times, then act." Twice will do.'],
-    trade1: ['增广贤文/上集', '人为', '食亡', 'Men die for money, and birds for food.'],
-    trade2: ['增广贤文/上集', '君子爱', '有道', 'A gentleman loves money too, but he comes by it honestly.'],
-    trade3: ['增广贤文/上集', '世上若', '取钱', 'If you would have everybody like you, sell on credit and never ask for the money.'],
-    learned1: ['增广贤文/上集', '书到', '知难', 'Only when you need your books do you find you have read too few; only when you have done a thing do you know that it is hard.'],
-    learned2: ['增广贤文/上集', '十年寒', '下知', 'Ten years at a cold window and nobody asks after him; one examination, and the whole world knows his name.'],
-    learned3: ['增广贤文/上集', '听君', '年书', 'One talk with you is better than ten years of reading.'],
-    old1: ['增广贤文/上集', '记得', '头翁', 'I remember being a boy on a bamboo horse; I turned my eyes, and I was an old man with white hair.'],
-    old2: ['增广贤文/上集', '人生不', '岁忧', 'A life is not a hundred years, and yet we carry the worries of a thousand.'],
-    old3: ['增广贤文/上集', '枯木', '少年', 'A withered tree will put out leaves again in spring, but nobody is young twice.'],
-    holy1: ['增广贤文/上集', '点塔', '一灯', 'To light a pagoda of seven storeys is not so good as one lamp in a dark place.'],
-    holy2: ['增广贤文/上集', '善有', '恶报', 'Good is repaid with good, and evil with evil.'],
-    holy3: ['增广贤文/上集', '灭却', '前灯', 'Put out the fire in your heart, and trim the lamp before the Buddha.'],
-    way1: ['老子/道经/第二十五章', '人法', '自然', 'Man follows the earth, the earth heaven, heaven the Way, and the Way what is so of itself.'],
-    way2: ['老子/道经/第五章', '天地', '刍狗', 'Heaven and earth are not kind: to them all things are dogs of straw.'],
-    farm1: ['增广贤文/上集', '年年', '防盗', 'Every year be ready for hunger, and every night for thieves.'],
-    farm2: ['增广贤文/上集', '养儿', '防饥', 'Raise sons against old age, and store grain against hunger.'],
-    arms1: ['增广贤文/上集', '一夫', '莫开', 'One man holds the pass, and ten thousand cannot open it.'],
-    arms2: ['增广贤文/上集', '慈不', '掌财', 'The tender should not lead soldiers, nor the generous keep the purse.'],
-    arms3: ['增广贤文/上集', '路逢侠', '献诗', 'If you meet a swordsman on the road, show him your sword; if a man is no poet, show him no poems.'],
-    court1: ['增广贤文/上集', '八字', '进来', 'The magistrate\'s gate stands wide to the south: if you have right but no money, do not come in.'],
-    court2: ['增广贤文/上集', '见官', '在后', 'Before an official do not be first; as a guest do not be last.'],
-    cure1: ['增广贤文/上集', '万金', '无疾', 'Medicine worth ten thousand in gold is not so good as not being ill.'],
+    folk: [
+      ['增广贤文/上集', '路遥', '人心', 'A long road shows the strength of a horse; long days show the heart of a man.'],
+      ['增广贤文/上集', '有意', '成荫', 'Plant flowers with care, and they do not bloom; stick in a willow without a thought, and it gives shade.'],
+      ['增广贤文/上集', '画虎', '知心', 'You can paint a tiger\'s skin but not its bones; you can know a man\'s face but not his heart.'],
+      ['增广贤文/上集', '美不', '乡人', 'Sweet or not, it is the water of home; kin or not, they are people of home.'],
+      ['增广贤文/上集', '近水楼', '逢春', 'The house by the water gets the moon first, and trees that face the sun the spring.'],
+      ['增广贤文/上集', '莫道', '行人', 'Do not say you set out early: somebody set out earlier.'],
+      ['增广贤文/上集', '一年', '于寅', 'The plan of a year is made in spring, and the plan of a day before dawn.'],
+      ['增广贤文/上集', '长江', '旧人', 'On the Yangtze the waves behind push the waves before; in the world the new overtake the old.'],
+      ['增广贤文/上集', '渴时', '如无', 'To the thirsty one drop is sweet dew; to the drunk one cup more is worse than none.'],
+      ['增广贤文/上集', '城门', '池鱼', 'The city gate catches fire, and it is the fish in the moat that suffer.'],
+      ['增广贤文/上集', '水至', '无智', 'Water that is too clear has no fish; a man in too much haste has no sense.'],
+      ['增广贤文/上集', '宁可信', '其无', 'Better to believe that it is so than to believe that it is not.'],
+      ['增广贤文/上集', '墙有', '有耳', 'Walls have cracks, and walls have ears.'],
+      ['增广贤文/上集', '好事不出', '千里', 'Good news does not leave the door; bad news goes a thousand li.'],
+      ['增广贤文/上集', '若要人', '莫为', 'If you would have nobody know of it, do not do it.'],
+      ['增广贤文/上集', '一寸', '买寸光阴', 'An inch of time is an inch of gold, but an inch of gold will not buy an inch of time.'],
+      ['增广贤文/上集', '种麻', '得豆', 'Sow hemp and you get hemp; sow beans and you get beans.'],
+      ['增广贤文/上集', '螳螂', '在后', 'The mantis is after the cicada: does it know that the oriole is behind it?'],
+      ['增广贤文/上集', '未晚', '看天', 'Find a bed before it is dark, and look at the sky when the cock crows.'],
+      ['增广贤文/上集', '有缘', '相逢', 'If it is fated, we meet from a thousand li away; if not, we pass face to face and never meet.'],
+      ['增广贤文/上集', '千里送', '义重', 'A goose feather sent a thousand li: the gift is light, and the feeling heavy.'],
+      ['增广贤文/上集', '凡人', '斗量', 'A man cannot be judged by his looks, nor the sea measured with a bucket.'],
+      ['增广贤文/上集', '屋漏', '头风', 'The roof leaks, and it rains all night; the boat sails, and the wind is against it.'],
+      ['增广贤文/上集', '强中', '人磨', 'Among the strong there is always a stronger, and a bad man is ground down by a bad man.'],
+      ['增广贤文/上集', '明知', '山行', 'If you know that there are tigers on the mountain, do not go up it.'],
+      ['增广贤文/上集', '人无千', '日红', 'Nobody is well for a thousand days; no flower is red for a hundred.'],
+      ['增广贤文/上集', '光阴似', '如梭', 'Time is like an arrow, and the days go by like a shuttle.'],
+      ['增广贤文/上集', '进山', '面刀', 'In the hills I do not fear the tiger that bites, but the friend with two edges.'],
+      ['增广贤文/上集', '一言', '难追', 'Once a word is out, four horses cannot catch it.'],
+      ['增广贤文/上集', '三思', '可矣', '"Think three times, then act." Twice will do.'],
+    ],
+    trade: [
+      ['增广贤文/上集', '人为', '食亡', 'Men die for money, and birds for food.'],
+      ['增广贤文/上集', '君子爱', '有道', 'A gentleman loves money too, but he comes by it honestly.'],
+      ['增广贤文/上集', '世上若', '取钱', 'If you would have everybody like you, sell on credit and never ask for the money.'],
+    ],
+    learned: [
+      ['增广贤文/上集', '书到', '知难', 'Only when you need your books do you find you have read too few; only when you have done a thing do you know that it is hard.'],
+      ['增广贤文/上集', '十年寒', '下知', 'Ten years at a cold window and nobody asks after him; one examination, and the whole world knows his name.'],
+      ['增广贤文/上集', '听君', '年书', 'One talk with you is better than ten years of reading.'],
+    ],
+    old: [
+      ['增广贤文/上集', '记得', '头翁', 'I remember being a boy on a bamboo horse; I turned my eyes, and I was an old man with white hair.'],
+      ['增广贤文/上集', '人生不', '岁忧', 'A life is not a hundred years, and yet we carry the worries of a thousand.'],
+      ['增广贤文/上集', '枯木', '少年', 'A withered tree will put out leaves again in spring, but nobody is young twice.'],
+    ],
+    holy: [
+      ['增广贤文/上集', '点塔', '一灯', 'To light a pagoda of seven storeys is not so good as one lamp in a dark place.'],
+      ['增广贤文/上集', '善有', '恶报', 'Good is repaid with good, and evil with evil.'],
+      ['增广贤文/上集', '灭却', '前灯', 'Put out the fire in your heart, and trim the lamp before the Buddha.'],
+    ],
+    way: [
+      ['老子/道经/第二十五章', '人法', '自然', 'Man follows the earth, the earth heaven, heaven the Way, and the Way what is so of itself.'],
+      ['老子/道经/第五章', '天地', '刍狗', 'Heaven and earth are not kind: to them all things are dogs of straw.'],
+    ],
+    farm: [
+      ['增广贤文/上集', '年年', '防盗', 'Every year be ready for hunger, and every night for thieves.'],
+      ['增广贤文/上集', '养儿', '防饥', 'Raise sons against old age, and store grain against hunger.'],
+    ],
+    arms: [
+      ['增广贤文/上集', '一夫', '莫开', 'One man holds the pass, and ten thousand cannot open it.'],
+      ['增广贤文/上集', '慈不', '掌财', 'The tender should not lead soldiers, nor the generous keep the purse.'],
+      ['增广贤文/上集', '路逢侠', '献诗', 'If you meet a swordsman on the road, show him your sword; if a man is no poet, show him no poems.'],
+    ],
+    court: [
+      ['增广贤文/上集', '八字', '进来', 'The magistrate\'s gate stands wide to the south: if you have right but no money, do not come in.'],
+      ['增广贤文/上集', '见官', '在后', 'Before an official do not be first; as a guest do not be last.'],
+    ],
+    cure: [
+      ['增广贤文/上集', '万金', '无疾', 'Medicine worth ten thousand in gold is not so good as not being ill.'],
+    ],
   },
   start: {
     start: ['楚辞/屈原/离骚', '路漫', '求索', 'Long, long is the road, and far; I will go up and down in search.'],
@@ -242,13 +262,16 @@ function recite(quote, who) {
     en: [...(who ? [[`${upper([[who.en]])[0][0]}: `, who.tone]] : []), [en, 'quote']],
   };
 }
-const KINDS_OF_TALK = {
+// Whose own sayings each of those are.
+const SPEAKERS = {
   trade: ['merchant', '贩', '贾', '掌', '牙', '账'], learned: ['scholar', '僮', '史'], old: ['elder', '耆', 'nurse', '寡', '孀'], holy: ['monk', 'nun', '香', '弥', '禅'], way: ['daoist', 'master', 'disciple', 'hermit', '巫', '卜', '仙'],
   farm: ['farmer', '佣', 'woman', 'shepherd', '父', '母'], arms: ['soldier', 'general', 'swordsman', '拳', '镖', '卫', '哨', '卒', '尉', '帅', '弓', '骑'], court: ['minister', 'king', '官', '吏', '捕', '尹', '使', '卿', '侯'], cure: ['healer', '采'],
 };
 // All that one of a kind may say, in order: his own line, those of his kind,
 // and then the folk's from somewhere among them.
 function sayings(who, seed = 0) {
-  const all = Object.entries(QUOTES.talk), kind = Object.keys(KINDS_OF_TALK).find(k => KINDS_OF_TALK[k].includes(who)), of = k => all.filter(([key]) => key.replace(/\d+$/, '') === k).map(([, q]) => q), folk = of('folk'), at = seed % folk.length;
-  return [...(QUOTES.people[who] ? [QUOTES.people[who]] : []), ...(kind ? of(kind) : []), ...folk.slice(at), ...folk.slice(0, at)];
+  const { folk } = QUOTES.talk, own = QUOTES.people[who], kind = Object.keys(SPEAKERS).find(k => SPEAKERS[k].includes(who)), at = seed % folk.length;
+  return [...(own ? [own] : []), ...(QUOTES.talk[kind] ?? []), ...folk.slice(at), ...folk.slice(0, at)];
 }
+// What is said of a place: of its plan, or of all of its kind.
+const saidOf = site => QUOTES.places[site?.plan] ?? QUOTES.places[site?.kind];

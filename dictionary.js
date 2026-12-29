@@ -67,48 +67,8 @@ const Dictionary = {
     return found;
   },
 
-  // A text cut into words, the longest there is at each place.
-  cut(text) {
-    const chars = [...text], words = [];
-    for (let i = 0; i < chars.length;) {
-      let n = Math.min(this.longest, chars.length - i, 12);
-      while (n > 1 && !this.words.has(chars.slice(i, i + n).join(''))) n--;
-      words.push(chars.slice(i, i + n).join(''));
-      i += n;
-    }
-    return words;
-  },
 };
 
 const chinese = text => /\p{Script=Han}/u.test(text);
-
-// The plainest of a character's meanings: short, and a thing rather than a
-// remark on grammar.
-function gist(meanings) {
-  const bare = meanings.map(m => m.replace(/^(\([^)]*\) )+/, ''));
-  return bare.find(m => m.length < 26 && !/^(prefix|suffix|used |classifier|particle|\(|see )/.test(m)) ?? bare[0];
-}
-
-// What a card says of a word: the game's own meaning of it, when it has one,
-// and then the dictionary's; and of a longer word each of its characters.
-function entry(zh, noun = SMALL[zh]) {
-  const found = Dictionary.find(zh);
-  const letters = s => s.toLowerCase().replace(/\s/g, '');
-  const more = found.flatMap(f => f.meanings.filter(m => m !== noun?.en).map(m => [f.pinyin, m]));
-  const pinyin = noun?.pinyin ?? found[0]?.pinyin ?? '';
-  const own = more.filter(([p]) => letters(p) === letters(pinyin)).map(([, m]) => m);
-  return {
-    zh,
-    pinyin,
-    en: noun?.en ?? own.shift() ?? '',
-    more: own,
-    // Its other readings: 行 háng and xíng.
-    others: found.filter(f => letters(f.pinyin) !== letters(pinyin) && !f.poor).map(f => [f.pinyin, f.meanings[0]]),
-    parts: [...zh].length > 1 ? [...zh].filter(chinese).map(c => {
-      const [first] = Dictionary.find(c);
-      return { zh: c, pinyin: first?.pinyin ?? '', en: first ? gist(first.meanings) : '' };
-    }) : [],
-  };
-}
 
 let dictionaryCame = text => Dictionary.read(text);

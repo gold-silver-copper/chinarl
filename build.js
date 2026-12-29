@@ -2,24 +2,6 @@
 // follow it, land divided among houses, and one rule of topology that keeps
 // every way open.
 
-// What is in a house of each kind, who lives there, and what is over it.
-const HOUSES = {
-  home: { has: ['bed', 'table', 'stove', 'jar', 'chest', 'bench'], who: ['farmer', 'woman', 'child', 'elder'], roof: ['tiles', 'thatch', 'thatch'] },
-  manor: { has: ['bed', 'screen', 'table', 'bench', 'book', 'chest', 'shelf'], who: ['scholar', 'woman', 'child'], roof: ['tiles'] },
-  inn: { has: ['table', 'bench', 'wine', 'table', 'bench', 'wine', 'stove', 'bed'], who: ['merchant', 'swordsman', 'beggar'], roof: ['tiles'] },
-  smithy: { has: ['forge', 'anvil', 'sword', 'chest', 'jar'], who: ['smith'], roof: ['tiles'] },
-  shop: { has: ['shelf', 'shelf', 'cloth', 'table', 'jar'], who: ['merchant', 'woman'], roof: ['tiles'] },
-  healer: { has: ['medicine', 'medicine', 'shelf', 'table', 'bed'], who: ['healer'], roof: ['tiles'] },
-  school: { has: ['book', 'book', 'table', 'bench', 'mat', 'mat'], who: ['scholar', 'child', 'child'], roof: ['tiles'] },
-  weaver: { has: ['loom', 'loom', 'cloth', 'cloth'], who: ['woman', 'woman'], roof: ['thatch'] },
-  barn: { has: ['hay', 'hay', 'hay', 'mill'], who: ['cat', 'farmer'], roof: ['thatch'] },
-  barracks: { has: ['bed', 'bed', 'bed', 'bed', 'sword', 'chest'], who: ['soldier', 'soldier'], roof: ['tiles'] },
-  armory: { has: ['sword', 'sword', 'sword', 'chest', 'anvil'], who: ['disciple'], roof: ['gilded'] },
-  cells: { has: ['bed', 'bed', 'mat', 'mat', 'book'], who: ['monk'], roof: ['gilded'] },
-  library: { has: ['scripture', 'scripture', 'scripture', 'book', 'table'], who: ['monk'], roof: ['gilded'] },
-  den: { has: ['bed', 'wine', 'wine', 'chest', 'table'], who: ['bandit', 'bandit'], roof: ['thatch'] },
-};
-
 // Which way a piece of roof falls.
 const SLOPE = { crest: 1, north: 2, south: 3, west: 4, east: 5 };
 
@@ -93,6 +75,19 @@ class Builder {
     return true;
   }
 
+  // Things about a point, or people: 'pine 4 -2, chessboard 2 2'.
+  arrange(x, y, list) { for (const [thing, a, b] of list.split(', ').map(l => l.split(' '))) this.set(x + +a, y + +b, thing); }
+  people(x, y, list) { for (const [who, a, b] of list.split(', ').map(l => l.split(' '))) this.live(who, x + +a, y + +b); }
+  // People and beasts somewhere in a rectangle.
+  crowd(all, x, y, w, h = 0) { for (const who of all) this.live(who, x + this.upto(w), y + (h && this.upto(h))); }
+
+  // A garden that is the same whichever way it is turned: what grows at a
+  // tile is what grows at all its images in the square.
+  garden(x, y, dx, dy, thick, ...trees) {
+    const a = Math.max(Math.abs(dx), Math.abs(dy)), b = Math.min(Math.abs(dx), Math.abs(dy));
+    if (b > 1 && chance(this.world.seed, 62 + this.paint, a, b) < thick) this.set(x, y, trees[(a + b) % trees.length]);
+  }
+
   // Every tile of a site: its place, how far it is from the middle in tiles,
   // and the same with the edge at 1.
   each({ x, y, w, h }, f, mx = x + (w >> 1), my = y + (h >> 1)) {
@@ -106,7 +101,7 @@ class Builder {
   // all four; `floor` lays its floor. Its roof rises from the eaves inward,
   // so that it is hipped, round or many-sided as the plan is.
   raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
-    const { world } = this, what = HOUSES[kind] ?? { has: [], who: [], roof: ['tiles'] }, within = typeof plan === 'function' ? plan : PLANS[plan];
+    const { world } = this, what = HOUSES[kind], within = typeof plan === 'function' ? plan : PLANS[plan];
     const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
     // How far in each tile is, by steps of 1 and of the diagonal.
@@ -259,7 +254,7 @@ class Builder {
 
   // What a house of a kind has from its stores, different in each.
   stock(kind) {
-    const pools = HOUSES[kind]?.stock ?? [];
+    const pools = HOUSES[kind].stock;
     return pools.flatMap(pool => this.shuffled(STOCK[pool]).slice(0, pools.length > 1 ? 3 : 5));
   }
 

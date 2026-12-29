@@ -262,10 +262,12 @@ class World {
   }
 
   // Whoever I pass says what such people say, once.
-  greet(one, now) {
-    if (one.greeted || !QUOTES.people[one.who]) return;
-    one.greeted = true;
-    this.say(now, { ...recite(QUOTES.people[one.who], WHO[one.who]), by: one });
+  greet(one, now) { if (!one.said && QUOTES.people[one.who]) this.tell(one, now); }
+  // People always have something more to say.
+  tell(one, now) {
+    const all = sayings(one.who, hash(this.seed, 88, ...one.home)), n = one.said ?? 0;
+    Object.assign(one, { said: n + 1, spoke: this.turn });
+    this.say(now, { ...recite(all[n % all.length], WHO[one.who]), by: one });
   }
 
   // Everyone on the eight tiles beside me that I can see, and what is done to
@@ -285,14 +287,9 @@ class World {
     this.go(0, 0, now);
   }
 
-  // I talk to someone, which takes my turn: people always have something more
-  // to say.
+  // I talk to someone, which takes my turn.
   talk(one, now) {
-    const own = QUOTES.people[one.who], all = sayings(one.who, hash(this.seed, 88, ...one.home));
-    one.said ??= one.greeted && own ? 1 : 0;
-    one.greeted = true;
-    one.spoke = this.turn;
-    this.say(now, { ...recite(all[one.said++ % all.length], WHO[one.who]), by: one });
+    this.tell(one, now);
     this.go(0, 0, now);
   }
 
@@ -324,8 +321,7 @@ class World {
     if (site && !this.been.has(site)) {
       this.been.add(site);
       this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
-      const said = QUOTES.places[site.plan] ?? QUOTES.places[site.kind];
-      this.unsaid = [said, QUOTES.trades[site.trade]].filter(Boolean);
+      this.unsaid = [saidOf(site), QUOTES.trades[site.trade]].filter(Boolean);
     } else if (!site && !this.under(me.y)) {
       // The first time in each kind of country, what has been said of it.
       const [zh] = this.place();
@@ -480,18 +476,6 @@ class World {
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
     return { noun: t.on ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain' };
-  }
-
-  // What is most worth a look near a place: a foe, then anyone, then a thing.
-  notable(cx = this.me.x, cy = this.me.y) {
-    let best = null, top = Infinity;
-    for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) {
-      if (!this.sees(x, y) || this.roof(x, y)) continue;
-      const far = Math.max(Math.abs(x - cx), Math.abs(y - cy)), a = this.standing(x, y);
-      const rank = a && a !== this.me ? (hostile(a.who) ? far : far <= 3 ? 10 + far : Infinity) : !a && this.thing[y * WIDE + x] && far <= 3 ? 20 + far : Infinity;
-      if (rank < top) [best, top] = [[x, y], rank];
-    }
-    return best ? this.seen(...best) : { noun: GROUND[this.tile(cx, cy).ground], tone: 'plain' };
   }
 
   // The place that a tile is in, if it has a name.

@@ -288,7 +288,8 @@ const ui = {
     this.point();
     this.aimed = span ? { what: span.what, span, y } : seen ? { what: askedOf(seen), y } : null;
     if (!this.aimed) return;
-    const { what } = this.aimed, zh = what.noun?.zh ?? Dictionary.around(what.text, what.at)[0].zh, { pinyin, en } = entry(zh, what.noun ?? SMALL[zh]);
+    const { what } = this.aimed, zh = what.noun?.zh ?? Dictionary.around(what.text, what.at)[0].zh, [found] = Dictionary.find(zh);
+    const { pinyin, en } = what.noun ?? SMALL[zh] ?? { pinyin: found?.pinyin ?? '', en: found?.meanings[0] ?? '' };
     this.point(tile, x, y, zh, pinyin, en);
   },
   // The label at a tile, or none.

@@ -70,6 +70,35 @@ class Heap {
 
 const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
+// The cheapest ways from `starts` through whatever is numbered up to `size`:
+// `steps(i, to)` calls to(j, cost) for each that can be gone to from i. Ends
+// at the first, in order of cost, for which `done` is true, or when all are
+// reached: { end, far, back }, where back[i] is the step before i, or -1.
+function cheapest(size, starts, steps, done = () => false) {
+  const far = new Float32Array(size).fill(Infinity), back = new Int32Array(size).fill(-1), next = new Heap();
+  for (const i of starts) (far[i] = 0, next.push(0, i));
+  while (next.size) {
+    const i = next.pop();
+    if (done(i, far[i])) return { end: i, far, back };
+    steps(i, (j, cost) => {
+      const d = far[i] + cost;
+      if (d < far[j]) (far[j] = d, back[j] = i, next.push(d, j));
+    });
+  }
+  return { end: -1, far, back };
+}
+// The way that ends at i, from its end to its start.
+function wayBack(back, i) {
+  const way = [];
+  for (; i >= 0; i = back[i]) way.push(i);
+  return way;
+}
+// Steps over the land, at the cost of the tile stepped on.
+const over = cost => (i, to) => {
+  const x = i % WIDE, y = (i - x) / WIDE;
+  for (const [dx, dy] of WAYS) if (x + dx >= 0 && x + dx < WIDE && y + dy >= 0 && y + dy < DEEP) to(i + dy * WIDE + dx, cost[i + dy * WIDE + dx]);
+};
+
 // The grove or the drift of flowers a place is in: which of a scatter of
 // points is nearest, told as a number from 0 to 1.
 function grove(seed, salt, x, y, wide) {

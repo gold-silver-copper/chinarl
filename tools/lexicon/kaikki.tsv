@@ -1,6 +1,8 @@
 ref	word	traditional	pinyin	pos	sense
 en-下-zh-character-wAe9qNeA (line 721, sense 4)	下		xià	character [Jin, Mandarin, transitive]	(with limited objects, often figuratively) to put something down: to rain or snow
 en-丘-zh-character-fomZf8OE (line 749, sense 1)	丘		qiū	character	mound; hill
+en-乳扇-zh-noun-8oN4oUH0 (line 174849, sense 1)	乳扇		rǔshàn	noun	rushan; fan cheese (a cow's milk cheese of Yunnan)
+en-乳餅-zh-noun-5WrOkScx (line 47188, sense 1)	乳饼	乳餅	rǔbǐng	noun	rubing (a goat milk cheese made by the Bai people of Yunnan)
 en-乾菜-zh-noun-Aw84i9R5 (line 191864, sense 1)	干菜	乾菜	gāncài	noun	dried vegetable
 en-五香粉-zh-noun-MZxgx1-j (line 51705, sense 1)	五香粉		wǔxiāngfěn	noun	five-spice powder
 en-你-zh-character-oJbDRaPU (line 1253, sense 1)	你		nǐ	character	you (the person spoken to or written to)
@@ -10,6 +12,7 @@ en-供桌-zh-noun-9Hbf0uOx (line 164075, sense 1)	供桌		gòngzhuō	noun	altar 
 en-供物-zh-noun-VpEJOr4t (line 53027, sense 1)	供物		gòngwù	noun	offering
 en-倭寇-zh-noun-dVV64gpB (line 61636, sense 1)	倭寇		wōkòu	noun [historical]	wokou (pirates from a mixture of ethnicities who raided the coastlines of China and Korea from the 13th to 16th centuries)
 en-假幣-zh-noun-8xSnY3bj (line 129341, sense 1)	假币	假幣	jiǎbì	noun	counterfeit money
+en-兔肉-zh-noun-F0JgVGS9 (line 245630, sense 1)	兔肉		tùròu	noun	rabbit meat
 en-兕-zh-character-Dl57l9ug (line 2015, sense 1)	兕		sì	character	a kind of bovine-like animal; traditionally often thought of as a female rhinoceros (Bencao Gangmu); modern research suggests it probably originally referred to wild water buffalo (Schuessler, 2007).
 en-八角-zh-noun-0zsjwRH4 (line 29055, sense 2)	八角		bājiǎo	noun	star anise (Illicium verum)
 en-公卿-zh-noun-9mAjecj3 (line 38683, sense 2)	公卿		gōngqīng	noun [literary]	generic term for all of the high-level ministers and officials within the government
@@ -66,6 +69,7 @@ en-夜壺-zh-noun-aNhllUde (line 57208, sense 1)	夜壶	夜壺	yèhú	noun	chamb
 en-夜明珠-zh-noun-1NQmsPRz (line 176643, sense 1)	夜明珠		yèmíngzhū	noun	luminous pearl; a kind of legendary pearl that glows in the dark
 en-大漠-zh-noun-yclkWfhR (line 101932, sense 1)	大漠		dàmò	noun	large desert
 en-大臣-zh-noun-2kzgx8Rb (line 33966, sense 1)	大臣		dàchén	noun	minister (of an imperial regime, cabinet, etc.); high-level official (of a monarchy); secretary; chancellor
+en-大蒜-zh-noun-ZRLI15rs (line 27993, sense 1)	大蒜		dàsuàn	noun	garlic (Classifier: 頭／头; 瓣)
 en-大象-zh-noun-cUBi-WGu (line 29089, sense 1)	大象		dàxiàng	noun	elephant (Classifier: 頭／头 m; 隻／只 m)
 en-大釜-zh-noun-BEJKlka8 (line 277030, sense 1)	大釜		dàfǔ	noun	cauldron
 en-天龍-zh-noun-pCO9~da0 (line 110258, sense 1)	天龙	天龍	tiānlóng	noun	dragon of the sky; heavenly dragon, celestial dragon
@@ -124,6 +128,7 @@ en-搖椅-zh-noun-Hx8bdbFX (line 51658, sense 1)	摇椅	搖椅	yáoyǐ	noun	rock
 en-敖包-zh-noun-lkpjDehU (line 77983, sense 1)	敖包		áobāo	noun	ovoo (a type of shamanistic cairn found in Mongolia, usually made from rocks or from wood)
 en-文具-zh-noun-omZmkTIj (line 82237, sense 1)	文具		wénjù	noun	stationery
 en-斝-zh-character-OPAPCcwJ (line 9467, sense 1)	斝		jiǎ	character [historical]	jia (a kind of ritual wine vessel, usually bronze with a round mouth, three legs, and two protruding pillars)
+en-新茶-zh-noun-ZnoCujdu (line 96031, sense 1)	新茶		xīnchá	noun	new tea (of the year)
 en-方桌-zh-noun-IgGOia51 (line 143295, sense 1)	方桌		fāngzhuō	noun	square table (Classifier: 張／张 m)
 en-旌-zh-character-EuQk9Q4R (line 9546, sense 1)	旌		jīng	character	banner or flag adorned with feathers
 en-明礬-zh-noun-QRateZv6 (line 88152, sense 1)	明矾	明礬	míngfán	noun	alum
@@ -152,10 +157,12 @@ en-枯井-zh-noun-XJzNUk1f (line 323313, sense 1)	枯井		kūjǐng	noun	dry well
 en-柑-zh-character-unrUZon5 (line 10227, sense 1)	柑		gān	character	mandarin orange
 en-柴薪-zh-noun-PUGyShpM (line 246523, sense 1)	柴薪		cháixīn	noun	firewood
 en-栗子樹-zh-noun-CBRM2ADl (line 96433, sense 1)	栗子树	栗子樹	lìzishù	noun	chestnut tree
+en-桂花酒-zh-noun-hejw0u3n (line 72892, sense 1)	桂花酒		guìhuājiǔ	noun	osmanthus wine, specially consumed during the Chinese Mid-Autumn Festival
 en-桅杆-zh-noun-XcdAtIYk (line 117675, sense 1)	桅杆		wéigān	noun	mast
 en-桐油-zh-noun-VGkn8GZq (line 95744, sense 1)	桐油		tóngyóu	noun	tung oil
 en-桑-zh-character-6iNmj-5j (line 10410, sense 1)	桑		sāng	character	mulberry tree
 en-梅-zh-character-GTvgLvmK (line 10471, sense 1)	梅		méi	character	Prunus mume (Chinese plum or Japanese apricot)
+en-梅酒-zh-noun-hkuktsgN (line 35350, sense 1)	梅酒		méijiǔ	noun	umeshu; plum wine
 en-梓-zh-character-haNCAMs- (line 10489, sense 1)	梓		zǐ	character	yellow catalpa or Chinese catalpa (Catalpa ovata)
 en-梭子蟹-zh-noun-r7~jGZXZ (line 171717, sense 1)	梭子蟹		suōzixiè	noun	swimming crab
 en-梭鏢-zh-noun-jyzJNrGW (line 120272, sense 1)	梭镖	梭鏢	suōbiāo	noun	spear
@@ -174,9 +181,11 @@ en-楫-zh-character-Dq2duLLm (line 10742, sense 1)	楫		jí	character [literary]
 en-楸-zh-character-qC6jTq1v (line 10761, sense 1)	楸		qiū	character	Manchurian catalpa (Catalpa bungei)
 en-榛-zh-character-yDdUS04Q (line 10796, sense 1)	榛		zhēn	character	hazel (Corylus heterophylla)
 en-榧樹-zh-noun-SAY7xoan (line 315319, sense 1)	榧树	榧樹	fěishù	noun	Chinese nutmeg yew (Torreya grandis)
+en-榨菜-zh-noun-sv7zM2EU (line 52118, sense 1)	榨菜		zhàcài	noun	a type of pickled Chinese mustard plant stem originating from Sichuan, China
 en-槐樹-zh-noun-aEHK9G6V (line 42963, sense 1)	槐树	槐樹	huáishù	noun	pagoda tree (Styphnolobium japonicum)
 en-樟樹-zh-noun-yiyXVhfe (line 142548, sense 1)	樟树	樟樹	zhāngshù	noun	camphor tree (Cinnamomum camphora)
 en-橄欖油-zh-noun-QmfrcuVt (line 39777, sense 1)	橄榄油	橄欖油	gǎnlǎnyóu	noun	olive oil
+en-橘皮-zh-noun-UPnpho7b (line 47714, sense 1)	橘皮		júpí	noun	peel of the tangerine (An herb used in traditional Chinese medicine.)
 en-橡木-zh-noun-SM7ZOL61 (line 98919, sense 1)	橡木		xiàngmù	noun	oak wood
 en-檸檬-zh-noun-toMt-M9O (line 34907, sense 1)	柠檬	檸檬	níngméng	noun	lemon (fruit, tree)
 en-櫸樹-zh-noun-8f1VGQd4 (line 263219, sense 1)	榉树	櫸樹	jǔshù	noun	Zelkova serrata
@@ -191,8 +200,10 @@ en-水煮蛋-zh-noun-zA-s67Eo (line 194592, sense 1)	水煮蛋		shuǐzhǔdàn	no
 en-水瓢-zh-noun-tz0vyGuD (line 206100, sense 1)	水瓢		shuǐpiáo	noun	water ladle; dipper
 en-水箱-zh-noun-uhfuycPR (line 73714, sense 1)	水箱		shuǐxiāng	noun	water tank
 en-水蛭-zh-noun-lhF6E~9i (line 48044, sense 1)	水蛭		shuǐzhì	noun	leech (class Hirudinea) (Classifier: 條／条 m)
+en-水車-zh-noun-GQduWf0M (line 32699, sense 1)	水车	水車	shuǐchē	noun	old-style machine that is human or animal-powered and lifts water from a source for the irrigation of crops
 en-江口-zh-noun-nilOBzjC (line 59452, sense 1)	江口		jiāngkǒu	noun [literary]	synonym of 河口 (hékǒu): river mouth
 en-江豚-zh-noun-XWqWJQ9u (line 156651, sense 1)	江豚		jiāngtún	noun	finless porpoise
+en-汾酒-zh-noun-aa-wF6us (line 133176, sense 1)	汾酒		fénjiǔ	noun	fenjiu (a type of traditional Chinese liquor from Shanxi province)
 en-沙礫-zh-noun-new3abqz (line 128496, sense 1)	沙砾	沙礫	shālì	noun	grain of sand; grit; gravel
 en-河蚌-zh-noun-iEoM~EeN (line 101045, sense 1)	河蚌		hébàng	noun	mussel; bivalve grown in rivers and lakes
 en-河邊-zh-noun-oWLSfnCL (line 38317, sense 1)	河边	河邊	hébiān	noun	riverside; riverbank; waterfront
@@ -216,9 +227,12 @@ en-深潭-zh-noun-kkqkHFPs (line 55598, sense 1)	深潭		shēntán	noun	deep nat
 en-清湯-zh-noun-IVDG62~r (line 118355, sense 1)	清汤	清湯	qīngtāng	noun	light soup; clear soup; consommé; bouillon
 en-渾儀-zh-noun-t3x61dms (line 97276, sense 1)	浑仪	渾儀	húnyí	noun	armillary sphere
 en-湍-zh-character-a0fnL8W7 (line 12378, sense 1)	湍		tuān	character	rapidly flowing water; turbulent water
+en-湯包-zh-noun-VayLmwov (line 80668, sense 1)	汤包	湯包	tāngbāo	noun	Tangbao or soup dumplings, any of a variety of Chinese dumplings filled with soup.
 en-湯麵-zh-noun-qN4Sfwph (line 93507, sense 1)	汤面	湯麵	tāngmiàn	noun	noodles in soup
 en-溪-zh-character-tq0c-5lf (line 12508, sense 1)	溪		xī / qī	character	stream; creek; brook; rivulet; rill (Classifier: 條／条 m c)
+en-滷肉-zh-noun-kqGfHZYt (line 105357, sense 1)	卤肉	滷肉	lǔròu	noun	stewed meat; braised meat
 en-漆樹-zh-noun-Haklp7Kb (line 201261, sense 1)	漆树	漆樹	qīshù	noun	lacquer tree; varnish tree (Toxicodendron vernicifluum)
+en-火石-zh-noun-zzZ8aeXO (line 121802, sense 1)	火石		huǒshí	noun	flint (Classifier: 塊／块 m)
 en-火鉗-zh-noun-FuRxN65s (line 122979, sense 1)	火钳	火鉗	huǒqián	noun	fire tongs
 en-炒勺-zh-noun-Pc0kWA6X (line 144197, sense 2)	炒勺		chǎosháo	noun	stir-fry spatula or spoon
 en-炒蛋-zh-noun-puRcZCbQ (line 74425, sense 1)	炒蛋		chǎodàn	noun	scrambled eggs
@@ -259,6 +273,7 @@ en-獵刀-zh-noun-iv3nXQDN (line 170373, sense 1)	猎刀	獵刀	lièdāo	noun	hu
 en-玉鐲-zh-noun-AItjvvM6 (line 324328, sense 1)	玉镯	玉鐲	yùzhuó	noun	jade bracelet
 en-玉髓-zh-noun-J0zCIN7k (line 130723, sense 1)	玉髓		yùsuǐ	noun	chalcedony
 en-玖-zh-character-VaKp2GrP (line 14124, sense 1)	玖		jiǔ	character	black gemstone that is poorer than jade
+en-珊瑚蟲-zh-noun-bumXVQzb (line 89749, sense 1)	珊瑚虫	珊瑚蟲	shānhúchóng	noun	coral polyp
 en-琴-zh-character-YTUciDWN (line 14291, sense 1)	琴		qín	character	qin (“Chinese zithers”), referring to any of several traditional Chinese musical instruments, most famously the guqin
 en-瑜-zh-character-nxyFkQCP (line 14337, sense 1)	瑜		yú	character	fine jade
 en-瑟-zh-character-p9uWEH-B (line 14340, sense 1)	瑟		sè	character	the se, an ancient Chinese bridge zither, usually with 25 strings
@@ -271,6 +286,8 @@ en-瓷盤-zh-noun-IzduiKFG (line 253456, sense 1)	瓷盘	瓷盤	cípán	noun	cer
 en-甍-zh-character-dIf-wyNS (line 14524, sense 1)	甍		méng	character	roof ridge beam
 en-甑-zh-character-LXQRqyU1 (line 14528, sense 2)	甑		zèng	character	wooden rice steamer
 en-甘露-zh-noun-vUWOp1CL (line 112762, sense 2)	甘露		gānlù	noun	honeydew (sweet, sticky secretion by aphids); nectar
+en-甜湯-zh-noun-8HASSfYU (line 121200, sense 1)	甜汤	甜湯	tiántāng	noun	sweet soup
+en-甜茶-zh-noun-tpDSftfW (line 319142, sense 1)	甜茶		tiánchá	noun	sweet tea
 en-甜酒-zh-noun-0GOzrJnk (line 201277, sense 1)	甜酒		tiánjiǔ	noun	sweet wine
 en-生抽-zh-noun-FnbzQiQA (line 75951, sense 1)	生抽		shēngchōu	noun	light soy sauce
 en-生漆-zh-noun-D0OJMyFE (line 197134, sense 1)	生漆		shēngqī	noun	raw lacquer
@@ -288,6 +305,7 @@ en-白鶴-zh-noun-viet5-4V (line 128815, sense 1)	白鹤	白鶴	báihè	noun	Sib
 en-白鸛-zh-noun-5L95kwxF (line 53230, sense 1)	白鹳	白鸛	báiguàn	noun	white stork (Classifier: 隻／只 m)
 en-白麵-zh-noun-XQVf8oDK (line 86619, sense 1)	白面	白麵	báimiàn	noun	wheat flour
 en-百寶箱-zh-noun-MAiGsoXE (line 30766, sense 1)	百宝箱	百寶箱	bǎibǎoxiāng	noun	treasure chest
+en-皮帽-zh-noun-f21LVuSq (line 324418, sense 1)	皮帽		pímào	noun	fur cap; fur hat
 en-皮毛-zh-noun-vhEwt3ud (line 76884, sense 1)	皮毛		pímáo	noun	fur
 en-皮蛋-zh-noun-w~KC0qB2 (line 76181, sense 1)	皮蛋		pídàn	noun	century egg (Classifier: 顆／颗 m; 枚 m; 隻／只 c)
 en-皮襖-zh-noun-FD0wzG8m (line 178489, sense 1)	皮袄	皮襖	pí'ǎo	noun	fur-lined jacket
@@ -309,6 +327,7 @@ en-碗櫃-zh-noun-koroza95 (line 83461, sense 1)	碗柜	碗櫃	wǎnguì	noun	cup
 en-碧波-zh-noun-b28dTkAM (line 202475, sense 1)	碧波		bìbō	noun	dark-green wave
 en-碧螺春-zh-noun-cb-TKFLM (line 171433, sense 1)	碧螺春		bìluóchūn	noun	biluochun (a type of green tea)
 en-磚塊-zh-noun-x2KDB0HB (line 76399, sense 1)	砖块	磚塊	zhuānkuài	noun	brick
+en-磚茶-zh-noun-WbgTk1lo (line 87692, sense 1)	砖茶	磚茶	zhuānchá	noun	tea brick; brick-tea
 en-磨盤-zh-noun-E2etviUa (line 159496, sense 1)	磨盘	磨盤	mòpán	noun	millstone
 en-磨石-zh-noun-thSrg-3Q (line 92201, sense 2)	磨石		móshí	noun	whetstone
 en-磬-zh-character-Fjnf0f-Y (line 15760, sense 1)	磬		qìng	character	stone chimes; sounding stone; qing
@@ -338,9 +357,11 @@ en-竹排-zh-noun-uP3WSleP (line 193538, sense 2)	竹排		zhúpái	noun	bamboo r
 en-竹書-zh-noun-XOg8~6pX (line 106539, sense 1)	竹书	竹書	zhúshū	noun	ancient text written on bamboo slips
 en-竹材-zh-noun-5ADh-Vk1 (line 117297, sense 1)	竹材		zhúcái	noun	bamboo (as a material)
 en-竹炭-zh-noun-II9pCxlo (line 159574, sense 1)	竹炭		zhútàn	noun	bamboo charcoal
+en-竹片-zh-noun-ShrD43a1 (line 271175, sense 1)	竹片		zhúpiàn	noun	bamboo strips
 en-竹笛-zh-noun-dPnc7T~81 (line 311398, sense 2)	竹笛		zhúdí	noun	bamboo dizi
 en-竹笠-zh-noun-HoJ0f1s5 (line 166221, sense 1)	竹笠		zhúlì	noun	bamboo hat (with a conical crown and broad rim)
 en-竹筍-zh-noun-If04bKKb (line 50640, sense 1)	竹笋	竹筍	zhúsǔn	noun	bamboo shoots
+en-竹筒飯-zh-noun-5s5uD5NE (line 228072, sense 1)	竹筒饭	竹筒飯	zhútǒngfàn	noun	food made from rice cooked in a hollowed bamboo tube; lemang
 en-竹簍-zh-noun-83o4OS8c (line 183022, sense 1)	竹篓	竹簍	zhúlǒu	noun	bamboo crate or basket
 en-笊籬-zh-noun-vfFkvAOz (line 147999, sense 1)	笊篱	笊籬	zhàoli	noun	strainer (made of bamboo, wicker, or wire)
 en-笏-zh-character-lHn6bpLw (line 16398, sense 1)	笏		hù	character [historical]	tablet held by officials at court (used to take notes, or for ceremonial purposes)
@@ -405,12 +426,15 @@ en-老鼠-zh-noun-jrH-JYK2 (line 29079, sense 1)	老鼠		lǎoshǔ	noun [countabl
 en-耆老-zh-noun-8r5gbD0Y (line 304140, sense 1)	耆老		qílǎo	noun [literary]	aged person; person of old age (especially venerable one)
 en-耳釘-zh-noun-Qs4uRjGx (line 239312, sense 1)	耳钉	耳釘	ěrdīng	noun	stud (small round earring)
 en-聾子-zh-noun-T4f~hAuv (line 84497, sense 1)	聋子	聾子	lóngzi	noun [derogatory]	deaf person
+en-肉包子-zh-noun-Dt-ax9cC (line 262268, sense 1)	肉包子		ròubāozi	noun	baozi with meat filling
 en-肉蓯蓉-zh-noun-mkDGCUZ0 (line 90101, sense 1)	肉苁蓉	肉蓯蓉	ròucōngróng	noun	desert broomrape (Cistanche deserticola) (An herb used in traditional Chinese medicine.)
 en-肉餅-zh-noun-2WiWs8yc (line 89793, sense 1)	肉饼	肉餅	ròubǐng	noun	meat patty
 en-肉餡-zh-noun-e~Dcl4nv (line 93085, sense 1)	肉馅	肉餡	ròuxiàn	noun	mince; meat stuffing (finely chopped meat)
 en-胡笳-zh-noun-oiGWUORw (line 39046, sense 1)	胡笳		hújiā	noun [archaic]	a kind of reed pipe adopted by the Chinese from nomadic peoples of Central Asia in ancient times and used in military music
 en-脊-zh-character-2cBWA0Fs (line 18229, sense 2)	脊		jǐ	character [usually]	ridgeline; ridge; spine; ridge beam
 en-脊飾-zh-noun-HM9bx9BG (line 257708, sense 1)	脊饰	脊飾	jǐshì	noun	traditional Chinese ridge ornamentation
+en-臘味-zh-noun-1qWxfxu5 (line 294120, sense 1)	腊味	臘味	làwèi	noun	cured meat (such as lap cheong, cured duck, etc.)
+en-臘鴨-zh-noun-4Kg0pFdO (line 177720, sense 1)	腊鸭	臘鴨	làyā	noun	dried preserved duck
 en-臭椿-zh-noun-BuhwuiGs (line 140331, sense 1)	臭椿		chòuchūn	noun	tree of heaven (Ailanthus altissima)
 en-臭豆腐-zh-noun-qyx-Y-3q (line 72891, sense 1)	臭豆腐		chòudòufu	noun	stinky tofu
 en-舀子-zh-noun-CIs81fli (line 88332, sense 1)	舀子		yǎozi	noun	ladle; scoop
@@ -418,6 +442,7 @@ en-舞女-zh-noun-DBm5TYzH (line 118048, sense 1)	舞女		wǔnǚ	noun	dancing gi
 en-舶-zh-character-DZmlc2Tc (line 18599, sense 1)	舶		bó	character	large oceangoing ship
 en-船票-zh-noun-iojx9HZz (line 246442, sense 1)	船票		chuánpiào	noun	boat ticket
 en-船篷-zh-noun-YpGqkdcr (line 191545, sense 1)	船篷		chuánpéng	noun	mat or wooden roofing of a boat (to cover from the sun, wind, or rain)
+en-船錨-zh-noun-2YbuuOzi (line 180371, sense 1)	船锚	船錨	chuánmáo	noun	anchor (of a ship or boat)
 en-艾-zh-character-2CaXRBcz (line 18668, sense 1)	艾		ài	character	mugwort, especially Chinese mugwort (Artemisia argyi), whose leaves are used to make moxa
 en-芋頭-zh-noun-FTF~R9aT (line 35360, sense 5)	芋头	芋頭	yùtou	noun	corm of taro
 en-芝麻油-zh-noun-9l9awz0I (line 55314, sense 1)	芝麻油		zhīmayóu	noun	sesame oil
@@ -429,6 +454,7 @@ en-茗茶-zh-noun-yogk9-ft (line 89967, sense 1)	茗茶		míngchá	noun	tea, goo
 en-茭白-zh-noun-C7GQHmUl (line 151344, sense 1)	茭白		jiāobái	noun	edible wild rice stem (galls formed on young stems of Zizania latifolia after parasitism by the fungus Ustilago esculenta as a kind of vegetable)
 en-茯苓-zh-noun-NQx~ok9g (line 44914, sense 1)	茯苓		fúlíng	noun	hoelen; poria; tuckahoe (Wolfiporia extensa)
 en-茶油-zh-noun-W7t0VHpt (line 145673, sense 1)	茶油		cháyóu	noun	tea oil
+en-茶湯-zh-noun-K6YH6jd- (line 28931, sense 1)	茶汤	茶湯	chátāng	noun	chatang (a kind of sweetened gruel made from millet or sorghum flour, hot water, and sugar)
 en-茶碗-zh-noun-N0AXPaV~ (line 62664, sense 1)	茶碗		cháwǎn	noun	tea bowl; teacup
 en-草原-zh-noun-AUOP8-ID (line 28092, sense 1)	草原		cǎoyuán	noun	grassland; prairie; steppe; savanna
 en-草垛-zh-noun-R73rznXJ (line 145065, sense 1)	草垛		cǎoduò	noun	haystack; hayrick
@@ -454,23 +480,28 @@ en-蒸餃-zh-noun-4H0mtAXW (line 80670, sense 1)	蒸饺	蒸餃	zhēngjiǎo	noun	
 en-蒻-zh-character-CpONsUu8 (line 19410, sense 1)	蒻		ruò	character	young cattail
 en-蒿-zh-character-PI6HHZDg (line 19416, sense 1)	蒿		hāo	character	Artemisia (mugwort; wormwood; sagebrush)
 en-蓑-zh-character-9eCmptvC (line 19440, sense 1)	蓑		suō	character	raincoat woven from straw or palm fiber (often worn by peasants in ancient China)
+en-蓑笠-zh-noun-jRzqUjjn (line 204644, sense 1)	蓑笠		suōlì	noun	raincoat and bamboo hat
 en-蓮心-zh-noun-9hBAQM2p (line 317881, sense 1)	莲心	蓮心	liánxīn	noun	plumule of a seed of an Indian lotus (Nelumbo nucifera)
 en-蓼-zh-character-sgPAifha (line 19491, sense 1)	蓼		liǎo	character	knotweed; smartweed (various plants in the family Polygonaceae, especially in the genera Polygonum and Persicaria)
 en-蔗糖-zh-noun-C1cciUv6 (line 58595, sense 1)	蔗糖		zhètáng	noun	cane sugar
 en-蔥油餅-zh-noun-sJ8oi9mp (line 95900, sense 1)	葱油饼	蔥油餅	cōngyóubǐng	noun	scallion pancake
 en-蕉-zh-character-rfY6EIft (line 19588, sense 3)	蕉		jiāo	character	banana; plantain (any plant in Musaceae, especially the edible fruit) (Classifier: 根 m; 串 m; 把 m; 條／条 c; 隻／只 c; 梳 c; 弓 mn)
+en-蕎麥麵-zh-noun-Oi38XhyW (line 102171, sense 1)	荞麦面	蕎麥麵	qiáomàimiàn	noun	buckwheat flour
 en-藏寶圖-zh-noun-qf~TS0mJ (line 306609, sense 1)	藏宝图	藏寶圖	cángbǎotú	noun	treasure map
 en-藕粉-zh-noun-HnumMsbc (line 249887, sense 1)	藕粉		ǒufěn	noun	lotus root starch
 en-藤椅-zh-noun-QtHLmBYW (line 259090, sense 1)	藤椅		téngyǐ	noun	rattan chair
 en-藥品-zh-noun-VEqaDFhB (line 61696, sense 2)	药品	藥品	yàopǐn	noun	chemical used in laboratories
 en-藥粉-zh-noun-3gc1-I9U (line 115397, sense 1)	药粉	藥粉	yàofěn	noun	medicinal powder
+en-藥茶-zh-noun-I8R3VsYK (line 157609, sense 1)	药茶	藥茶	yàochá	noun	herbal tea; decoction of herbal medicine
 en-藥草-zh-noun-BV9HXjzp (line 61089, sense 1)	药草	藥草	yàocǎo	noun	medicinal herb
+en-藥酒-zh-noun-bETG9eNq (line 91747, sense 1)	药酒	藥酒	yàojiǔ	noun	medicinal liquor; tincture
 en-蘆竹-zh-noun-G-9JWXJC (line 126001, sense 1)	芦竹	蘆竹	lúzhú	noun	Arundo, especially the giant reed (Arundo donax)
 en-蘆荻-zh-noun-cNU86EXH (line 234001, sense 1)	芦荻	蘆荻	lúdí	noun	reeds (especially Phragmites australis and Miscanthus sacchariflorus)
 en-虺-zh-character-oXFqettC (line 19941, sense 1)	虺		huǐ	character [Chinese]	a kind of venomous snake
 en-蚊子-zh-noun-K9UXd--r (line 27858, sense 1)	蚊子		wénzi	noun	mosquito (Classifier: 隻／只 m)
 en-蚯蚓-zh-noun-Unm0StAh (line 30552, sense 1)	蚯蚓		qiūyǐn	noun	earthworm (Classifier: 條／条 m c)
 en-蛋白-zh-noun-i0TCtTAr (line 41898, sense 1)	蛋白		dànbái	noun	egg white; albumen
+en-蜂蜜水-zh-noun-HWJ3UI0Y (line 287705, sense 1)	蜂蜜水		fēngmìshuǐ	noun	honey with water
 en-蜂蜜酒-zh-noun-vzW~mp~S (line 324284, sense 1)	蜂蜜酒		fēngmìjiǔ	noun	mead
 en-蜥蜴-zh-noun-wzB51NKd (line 30197, sense 1)	蜥蜴		xīyì	noun	lizard (Classifier: 條／条 m c; 隻／只 m c)
 en-蝤蛑-zh-noun-r7~jGZXZ (line 152011, sense 1)	蝤蛑		yóumóu / jiūmóu	noun [archaic, formal]	swimming crab
@@ -492,6 +523,7 @@ en-觚-zh-character-iONwcJ-k (line 20985, sense 1)	觚		gū	character [historica
 en-解藥-zh-noun-dSLQz-EO (line 93728, sense 1)	解药	解藥	jiěyào	noun	antidote
 en-觥-zh-character-TEJVgBSj (line 21000, sense 2)	觥		gōng	character [historical]	bronze wine vessel in the shape of an animal or animal head, with a cover, a handle, and sometimes a ladle
 en-說書人-zh-noun-dUabeaRD (line 229156, sense 1)	说书人	說書人	shuōshūrén	noun	storyteller (in the art of shuoshu)
+en-豆奶-zh-noun-RGhNiKsy (line 57537, sense 1)	豆奶		dòunǎi	noun	soy milk (milky liquid made from soybeans)
 en-豆沙-zh-noun-u~CPaCp1 (line 76030, sense 1)	豆沙		dòushā	noun	bean paste (especially red bean paste)
 en-豌豆-zh-noun-Mo3T5hvS (line 50781, sense 1)	豌豆		wāndòu	noun	pea (Pisum sativum)
 en-豬油-zh-noun-s50T6cnZ (line 85055, sense 1)	猪油	豬油	zhūyóu	noun	lard
@@ -516,12 +548,15 @@ en-酒器-zh-noun-kWXWT4HE (line 65356, sense 1)	酒器		jiǔqì	noun	drinking v
 en-酒瓶-zh-noun-VqVaT4Uv (line 53933, sense 1)	酒瓶		jiǔpíng	noun	bottle for any kind of alcoholic beverage
 en-酒甕-zh-noun-MIrBD~kf (line 151934, sense 1)	酒瓮	酒甕	jiǔwèng	noun	wine jar
 en-酒窖-zh-noun-A33qyZiY (line 57084, sense 1)	酒窖		jiǔjiào	noun	wine cellar (Classifier: 座 m)
+en-酥餅-zh-noun-E3Wu5oC0 (line 95140, sense 1)	酥饼	酥餅	sūbǐng	noun	crispy cookie
 en-酸梅湯-zh-noun-~ovn8ReU (line 114335, sense 1)	酸梅汤	酸梅湯	suānméitāng	noun	suanmeitang; sour prune drink (traditional Chinese beverage made from sour plums)
 en-酸辣湯-zh-noun-afmnag7v (line 41936, sense 1)	酸辣汤	酸辣湯	suānlàtāng	noun	hot and sour soup
 en-醃菜-zh-noun-7PkjjjoO (line 94814, sense 1)	腌菜	醃菜	yāncài	noun	pickled vegetables
 en-醉蝦-zh-noun-WGdhqgez (line 144026, sense 1)	醉虾	醉蝦	zuìxiā	noun	drunken shrimp (Chinese dish based on shrimps marinated in Chinese wine)
+en-醬菜-zh-noun-aj~eAOJO (line 158331, sense 1)	酱菜	醬菜	jiàngcài	noun	vegetables pickled in sauces (especially soy sauce)
 en-野兔-zh-noun-jrW9rka9 (line 30200, sense 1)	野兔		yětù	noun	hare (Classifier: 隻／只)
 en-野外-zh-noun-Ur-c5sal (line 71848, sense 1)	野外		yěwài	noun	open country; field
+en-野蘑菇-zh-noun-n8suphLw (line 251597, sense 1)	野蘑菇		yěmógu	noun	horse mushroom (Agaricus arvensis)
 en-金印-zh-noun-9DVyqL2E (line 265646, sense 1)	金印		jīnyìn	noun	golden seal
 en-金幣-zh-noun-LNl6qc2t (line 149916, sense 1)	金币	金幣	jīnbì	noun	gold coin
 en-金箔-zh-noun-d6J2pLyU (line 94402, sense 1)	金箔		jīnbó	noun	gold leaf
@@ -529,6 +564,7 @@ en-金銀-zh-noun-1xPxcmKQ (line 36239, sense 1)	金银	金銀	jīnyín	noun	gol
 en-金鐲-zh-noun-msT95a4A (line 240816, sense 1)	金镯	金鐲	jīnzhuó	noun	gold bracelet
 en-金雞-zh-noun-BsiT6Efh (line 171731, sense 2)	金鸡	金雞	jīnjī	noun [Chinese]	golden rooster; (by extension) rooster that announces the dawn
 en-鉛礦-zh-noun-~FOS-Zbu (line 236388, sense 1)	铅矿	鉛礦	qiānkuàng	noun	lead ore
+en-鉤子-zh-noun-8MUgNVPX (line 71543, sense 1)	钩子	鉤子	gōuzi	noun	hook (Classifier: 個／个 m)
 en-鉤針-zh-noun-JT09h20W (line 261190, sense 2)	钩针	鉤針	gōuzhēn	noun	crochet hook
 en-銀元-zh-noun-mt4scPAs (line 102092, sense 1)	银元	銀元	yínyuán	noun	silver dollar
 en-銀礦-zh-noun-ES7rAIAA (line 59178, sense 2)	银矿	銀礦	yínkuàng	noun	silver ore
@@ -560,6 +596,7 @@ en-阡-zh-character-ELGoycAE (line 24673, sense 1)	阡		qiān	character [literar
 en-陌-zh-character-WNCTlPJ6 (line 24727, sense 1)	陌		mò	character [literary]	footpath between fields going east to west
 en-陛-zh-character-whLN9Qsx (line 24746, sense 2)	陛		bì	character [archaic, specifically]	flight of steps: steps leading to the throne in a palace
 en-陳醋-zh-noun-crgVSnDY (line 128307, sense 1)	陈醋	陳醋	chéncù	noun	mature vinegar
+en-陳釀-zh-noun-xvGw3ClU (line 290807, sense 1)	陈酿	陳釀	chénniàng	noun	reserve; aged liquor or wine
 en-陶俑-zh-noun-TL37NF55 (line 242481, sense 1)	陶俑		táoyǒng	noun	pottery figurine; terracotta figure (used in ancient funerary art)
 en-陶器-zh-noun-vQDU0rVU (line 28611, sense 1)	陶器		táoqì	noun	pottery; earthenware
 en-陶瓷-zh-noun-pdCL4XA9 (line 73890, sense 1)	陶瓷		táocí	noun	ceramics
@@ -577,6 +614,7 @@ en-青雲-zh-noun-HO0V8EYK (line 48839, sense 1)	青云	青雲	qīngyún	noun [l
 en-革履-zh-noun-cbSbWPDs (line 88428, sense 1)	革履		gélǚ	noun	leather shoes
 en-鞭子-zh-noun-6u7vAXDs (line 43516, sense 1)	鞭子		biānzi	noun	whip
 en-頭飾-zh-noun-sOX~dC0u (line 170477, sense 1)	头饰	頭飾	tóushì	noun	head ornament
+en-風帽-zh-noun-hM0JcSal (line 98674, sense 1)	风帽	風帽	fēngmào	noun	hood; winter hat (cowl-like headwear)
 en-風箱-zh-noun-cdSkyZ6J (line 63676, sense 1)	风箱	風箱	fēngxiāng	noun	bellows
 en-食醋-zh-noun-lfKhvd-Y (line 85206, sense 1)	食醋		shícù	noun	table vinegar
 en-飲用水-zh-noun-J5wAvMVH (line 51281, sense 1)	饮用水	飲用水	yǐnyòngshuǐ	noun	drinking water; potable water

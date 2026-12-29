@@ -108,7 +108,7 @@ def alternatives(labels, blocked, proposals, dictionary):
 # Only selected Wiktionary senses. Private imports also compare each field
 # with the source archive, whose version and digest are in modern.py.
 EXCERPTS = {
-    'kaikki': '3cb783d0d0cb378a800c31f41aec8d40a790e5c3636093384bd5a69ee6a14e35',
+    'kaikki': 'b2752415954e61539fe85a235d7ef39d2fac0b9bd130d20e372c0abc71d37864',
     'zhwiki': '4399ac3b5869abec5a4a9d7c90758f45d84bec98a775e66ba30fb6f6c7da787b',
 }
 

@@ -499,3 +499,103 @@ Regions	火腿	huǒtuǐ	ham	foods	verified	cedict	A cured leg of ham rather than
 Regions	水饺	shuǐjiǎo	boiled dumpling (made by wrapping a pasta skin around a filling, like ravioli)	foods	verified	cedict	Select the boiled dumpling rather than the steamed variety.
 Regions	素菜	sùcài	vegetable dish	foods	verified	cedict	A vegetable dish, not proof of a particular religious dietary rule.
 Regions	荤菜	hūncài	non-vegetarian dish; meat dish	foods	verified	kaikki	Meat dish in a culinary context; temple usage requires separate review.
+Markets	中成药	zhōngchéngyào	prepared prescription (Chinese medicine)	medicine	uncertain	cedict	Check prepared medicine versus a prescription rather than assuming a paper document.
+Markets	书画	shūhuà	painting and calligraphy	scholarly	uncertain	cedict	Overlaps 字画; do not treat reversed order alone as a new artwork.
+Markets	乳扇	rǔshàn	rushan; fan cheese (a cow's milk cheese of Yunnan)	foods	verified	kaikki	A Yunnan dairy speciality, not a handheld fan.
+Markets	乳饼	rǔbǐng	rubing (a goat milk cheese made by the Bai people of Yunnan)	foods	verified	kaikki	Select the Bai cheese rather than an ordinary milk biscuit.
+Markets	兔肉	tùròu	rabbit meat	ingredients	verified	kaikki	Meat from a rabbit, not the live animal.
+Markets	剪子	jiǎnzi	clippers	tools	uncertain	cedict	The clippers sense requires visual distinction from 剪刀.
+Markets	卤肉	lǔròu	stewed meat; braised meat	foods	verified	kaikki	Select the braised meat sense rather than duplicating generic stewed meat.
+Markets	印台	yìntái	ink pad	scholarly	verified	cedict	An ink pad for stamping, distinct from loose seal paste.
+Markets	咸菜	xiáncài	salted vegetables	foods	verified	cedict	Salt-preserved vegetables, without specifying one variety.
+Markets	围脖	wéibó	muffler	clothing	uncertain	cedict	A neck scarf overlaps 围巾; the muffler sense does not specify any technology.
+Markets	图章	túzhāng	stamp	scholarly	uncertain	cedict	Stamp or seal overlaps the already verified 印章.
+Markets	地瓜	dìguā	yam bean (Pachyrhizus erosus)	ingredients	uncertain	cedict	Distinguish a yam bean from the regional sweet potato reading.
+Markets	大蒜	dàsuàn	garlic (Classifier: 頭／头; 瓣)	ingredients	uncertain	kaikki	Duplicates the garlic sense of 蒜; do not count a second crop.
+Markets	奶酥	nǎisū	butter biscuit	foods	uncertain	cedict	Butter biscuit and butter bun are different baked products.
+Markets	宝玉	bǎoyù	treasures	jewellery	rejected	cedict	The broad treasure sense does not establish a specific jade ornament.
+Markets	岩石	yánshí	(geology) rock	materials	verified	cedict	Generic rock rather than any one mineral.
+Markets	布匹	bùpǐ	cloth (by the yard)	materials	uncertain	cedict	Cloth traded in lengths is supported, but a yard measure is not established for the intended setting.
+Markets	干果	gānguǒ	dry fruits (nuts etc)	ingredients	uncertain	cedict	Dry fruits and nuts are different culinary groupings; resolve the stall context.
+Markets	排骨	páigǔ	pork chop	foods	uncertain	cedict	Check ribs versus chop; the generic butcher display does not distinguish them.
+Markets	斧子	fǔzi	hatchet	tools	uncertain	cedict	The hatchet sense overlaps the previously selected axe headword.
+Markets	新茶	xīnchá	new tea (of the year)	ingredients	verified	kaikki	Newly picked or produced tea of the year, not necessarily a different cultivar.
+Markets	松花蛋	sōnghuādàn	century egg; preserved egg	foods	uncertain	cedict	Another name for the preserved egg already filed as 皮蛋.
+Markets	果实	guǒshí	fruit (produced by a plant)	ingredients	uncertain	cedict	General plant fruit overlaps the existing broad fruit label. Exclude figurative achievements.
+Markets	柑橘	gānjú	citrus	ingredients	verified	cedict	Citrus as a group of orchard products, not necessarily one species.
+Markets	桂花酒	guìhuājiǔ	osmanthus wine, specially consumed during the Chinese Mid-Autumn Festival	drinks	verified	kaikki	Osmanthus wine in a festive serving context.
+Markets	梅酒	méijiǔ	umeshu; plum wine	drinks	verified	kaikki	Plum wine; do not force the Japanese regional interpretation onto every cup.
+Markets	榔头	lángtou	large hammer	tools	uncertain	cedict	Size is not guaranteed by the general hammer reading.
+Markets	榨菜	zhàcài	a type of pickled Chinese mustard plant stem originating from Sichuan, China	foods	verified	kaikki	Pickled mustard stem, not a tuber. Use the Sichuan speciality sense.
+Markets	橘皮	júpí	peel of the tangerine (An herb used in traditional Chinese medicine.)	ingredients	verified	kaikki	Tangerine peel without requiring age or drying as for 陈皮.
+Markets	毛毯	máotǎn	blanket	household	uncertain	cedict	The woollen blanket sense overlaps 羊毛毯. Do not introduce a generic blanket variant.
+Markets	毛衣	máoyī	(wool) sweater	clothing	uncertain	cedict	Knitted sweater needs an appropriate material and period.
+Markets	毡子	zhānzi	felt (fabric)	materials	uncertain	cedict	Felt overlaps the same material already used for roofs.
+Markets	水滴	shuǐdī	drop of water	drinks	rejected	cedict	A water droplet is not a serving of a beverage.
+Markets	水车	shuǐchē	old-style machine that is human or animal-powered and lifts water from a source for the irrigation of crops	equipment	verified	kaikki	Human or animal-powered irrigation lift, not the water-driven millwheel 水轮.
+Markets	汤包	tāngbāo	Tangbao or soup dumplings, any of a variety of Chinese dumplings filled with soup.	foods	verified	kaikki	A soup-filled dumpling, not merely a bun served with soup.
+Markets	汾酒	fénjiǔ	fenjiu (a type of traditional Chinese liquor from Shanxi province)	drinks	verified	kaikki	Named regional liquor from Shanxi, distinct from a generic spirit.
+Markets	火石	huǒshí	flint (Classifier: 塊／块 m)	materials	uncertain	kaikki	Same flint material as 燧石 in this context.
+Markets	炉子	lúzi	oven	household	uncertain	cedict	A stove and an oven need not have identical forms; verify the intended appliance.
+Markets	煤气	méiqì	coal gas	materials	rejected	cedict	The coal gas sense requires an unsupported fuel infrastructure.
+Markets	牛排	niúpái	steak	foods	uncertain	cedict	Check historical fit before adding a modern steak cut to an inn.
+Markets	牛角	niújiǎo	cow horn	materials	verified	cedict	A physical horn for the workshop rather than a finished musical instrument.
+Markets	玉石	yùshí	jade and stone	jewellery	rejected	cedict	The combined jade and stone sense does not identify a single jewel.
+Markets	玉米粉	yùmǐfěn	cornflour	ingredients	uncertain	cedict	Cornflour and cornstarch differ. Also requires a setting after maize introduction.
+Markets	珊瑚虫	shānhúchóng	coral polyp	materials	rejected	kaikki	The coral polyp is a living animal rather than the raw material on a jeweller's bench.
+Markets	甜品	tiánpǐn	dessert	foods	verified	cedict	Dessert as a course, not the name of a particular pastry.
+Markets	甜汤	tiántāng	sweet soup	foods	verified	kaikki	A sweet soup rather than a savoury broth.
+Markets	甜茶	tiánchá	sweet tea	drinks	verified	kaikki	Tea served sweet, not automatically a particular named blend.
+Markets	甜菜	tiáncài	(sugar) beet	ingredients	uncertain	cedict	Distinguish the sugar crop from table beet and check period suitability.
+Markets	皮帽	pímào	fur cap; fur hat	clothing	verified	kaikki	Fur headwear for a cold-region household.
+Markets	短裤	duǎnkù	short pants	clothing	verified	cedict	Short trousers as a garment; do not assume a modern sports uniform.
+Markets	石块	shíkuài	rock	materials	uncertain	cedict	Rock as a loose piece overlaps existing stone vocabulary.
+Markets	矿物	kuàngwù	mineral	materials	rejected	cedict	A broad category alone cannot identify the mineral displayed in a vein.
+Markets	砖茶	zhuānchá	tea brick; brick-tea	ingredients	uncertain	kaikki	This reverses 茶砖 but still denotes compressed brick tea.
+Markets	砚石	yànshí	ink slab	scholarly	uncertain	cedict	An ink slab overlaps the existing inkstone entry.
+Markets	竹片	zhúpiàn	bamboo strips	materials	uncertain	kaikki	Bamboo strips overlap 竹篾 without a specific use distinguishing them.
+Markets	竹筒饭	zhútǒngfàn	food made from rice cooked in a hollowed bamboo tube; lemang	foods	verified	kaikki	Rice prepared inside bamboo rather than a hollow tube sold as a container.
+Markets	竹篮	zhúlán	wicker basket	containers	uncertain	cedict	Wicker basket lacks the bamboo qualifier. Kaikki gives bamboo basket but records two entry readings.
+Markets	箱子	xiāngzi	suitcase	containers	uncertain	cedict	A traveller's case and a household chest need separate placement and register checks.
+Markets	粉条	fěntiáo	vermicelli made from mung bean starch etc	foods	verified	cedict	Starch noodles, not necessarily made from a specific legume.
+Markets	糕点	gāodiǎn	pastries	foods	verified	cedict	Pastries as a category for a food stall.
+Markets	羊毛衫	yángmáoshān	wool sweater; cardigan	clothing	uncertain	cedict	Wool sweater overlaps 毛衣 and needs a period decision.
+Markets	耙子	pázi	a rake	tools	uncertain	cedict	The implement duplicates the map rake 耙; prefer the full name if the label changes.
+Markets	肉包子	ròubāozi	baozi with meat filling	foods	verified	kaikki	A stuffed bun explicitly filled with meat.
+Markets	肉片	ròupiàn	meat slice	ingredients	verified	cedict	A slice of meat ready for cooking.
+Markets	腊味	làwèi	cured meat (such as lap cheong, cured duck, etc.)	foods	verified	kaikki	Assortment of cured meats rather than a specific animal.
+Markets	腊肠	làcháng	sausage	foods	uncertain	cedict	The generic sausage gloss may miss the cured nature of this product.
+Markets	腊鸭	làyā	dried preserved duck	foods	verified	kaikki	Preserved duck as distinct from fresh duck or roast duck.
+Markets	腌肉	yānròu	salt pork	foods	verified	cedict	Select the salted pork sense only for a pork butcher, not all cured meat.
+Markets	船锚	chuánmáo	anchor (of a ship or boat)	equipment	uncertain	kaikki	The explicit nautical name duplicates the established anchor sense of 锚.
+Markets	花生油	huāshēngyóu	peanut oil	ingredients	uncertain	cedict	Peanut oil requires a historically appropriate supply of the crop.
+Markets	芸豆	yúndòu	kidney bean	ingredients	uncertain	cedict	Check regional sense and period for the common bean.
+Markets	茅台酒	máotáijiǔ	maotai (a strong spirit produced in Guizhou)	drinks	uncertain	cedict	Named regional product; the modern branded association needs historical review.
+Markets	茶汤	chátāng	chatang (a kind of sweetened gruel made from millet or sorghum flour, hot water, and sugar)	foods	verified	kaikki	Select the northern gruel sense; the spelling alone need not mean brewed tea.
+Markets	荞麦面	qiáomàimiàn	buckwheat flour	ingredients	uncertain	kaikki	Could refer to buckwheat noodles instead of flour. Require workshop or kitchen context.
+Markets	药茶	yàochá	herbal tea; decoction of herbal medicine	drinks	verified	kaikki	Herbal drink as an object, not a therapeutic claim.
+Markets	药酒	yàojiǔ	medicinal liquor; tincture	medicine	verified	kaikki	Infused medicinal liquor in an apothecary, not a recommendation for use.
+Markets	菱角	língjiao	water caltrop (Trapa species), aquatic plant with edible seeds	ingredients	uncertain	cedict	Verify whether the intended item is the fruit or plant before counting it separately from 菱.
+Markets	蓑笠	suōlì	raincoat and bamboo hat	clothing	verified	kaikki	Paired outfit term, not another garment in addition to the existing cape and hat.
+Markets	蔬果	shūguǒ	vegetables and fruits	ingredients	verified	cedict	Collective fresh produce at the market, not a species label.
+Markets	蚬	xiǎn	basket clam (clam of family Corbiculidae); (esp.) Corbicula leana 真蚬[zhen1 xian3]	ingredients	uncertain	cedict	The clam family and particular species should not be conflated with the existing clam actor.
+Markets	蛋清	dànqīng	(coll.) egg white	ingredients	uncertain	cedict	Colloquial egg white overlaps 蛋白 in the kitchen sense.
+Markets	蜂蜜水	fēngmìshuǐ	honey with water	drinks	verified	kaikki	Honey mixed with water rather than a fermented beverage.
+Markets	衣裳	yīshang	(coll.) clothes	clothing	uncertain	cedict	Overlaps the general garment term 衣. Mark the colloquial reading explicitly.
+Markets	被单	bèidān	(bed) sheet	household	uncertain	cedict	A bed sheet overlaps 床单, and the alternate coverlet sense is not intended.
+Markets	谷类	gǔlèi	cereal	ingredients	uncertain	cedict	A broad cereal grouping overlaps grain vocabulary at the mill.
+Markets	豆奶	dòunǎi	soy milk (milky liquid made from soybeans)	drinks	uncertain	kaikki	Shares the soy drink sense of 豆浆; regional naming alone is not another product.
+Markets	豆皮	dòupí	dried beancurd (tofu)	foods	uncertain	cedict	Distinguish dried bean curd from thin tofu skin before adding an entry.
+Markets	豆花	dòuhuā	soft bean curd	foods	uncertain	cedict	Soft bean curd overlaps 豆腐脑 without a specific regional distinction.
+Markets	账本	zhàngběn	account book	scholarly	uncertain	cedict	Another account book label, overlapping 账簿.
+Markets	酒盅	jiǔzhōng	goblet	containers	uncertain	cedict	A wine cup is already represented; confirm shape before adopting the goblet sense.
+Markets	酥饼	sūbǐng	crispy cookie	foods	uncertain	kaikki	Crispy cookie may describe only one variety of flaky pastry.
+Markets	酱菜	jiàngcài	vegetables pickled in sauces (especially soy sauce)	foods	verified	kaikki	Vegetables preserved in sauce rather than simply salted.
+Markets	酸菜	suāncài	pickled vegetables, especially Chinese cabbage	foods	verified	cedict	Fermented or pickled vegetables, often cabbage; do not assume a single species.
+Markets	野味	yěwèi	game	foods	verified	cedict	Wild game as food, not an activity or a live beast.
+Markets	野蘑菇	yěmógu	horse mushroom (Agaricus arvensis)	ingredients	rejected	kaikki	A generic wild mushroom name cannot establish the horse mushroom species.
+Markets	钥匙	yàoshi	key	personal	verified	cedict	A physical key for a lock, not a metaphorical solution.
+Markets	钩子	gōuzi	hook (Classifier: 個／个 m)	tools	uncertain	kaikki	Overlaps the existing hook label 钩. No specific tool function is added.
+Markets	钱包	qiánbāo	purse	personal	uncertain	cedict	The purse sense overlaps 钱袋 and does not establish a distinct construction.
+Markets	陈酿	chénniàng	reserve; aged liquor or wine	drinks	verified	kaikki	Aged wine or liquor in cellar stock; no particular number of years implied.
+Markets	风帽	fēngmào	hood; winter hat (cowl-like headwear)	clothing	verified	kaikki	A winter hood rather than a modern garment fastener.

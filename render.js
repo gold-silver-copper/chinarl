@@ -102,9 +102,11 @@ void main() {
   if ((flags & ${FLAG.glints}u) > 0u && sin(w.x * 0.9 + w.y * 0.7 - now * 3.0 + float(at.x * 7 + at.y * 13)) > 0.93) fore = mix(fore, vec3(1.0), 0.8);
   // What is tall shades the ground south of it.
   if ((flags & ${FLAG.shade}u) > 0u && mod(w.y, ${TILE}.0) < 5.0 + 3.0 * r) back *= 0.62;
+  // An array breathes.
+  if (ground == ARRAY) { fore *= 0.75 + 0.45 * sin(now * 1.6 - distance(w, floor(w / 640.0) * 640.0) * 0.05); back = mix(back, fore, 0.3); }
   bool shines = (flags & ${FLAG.shines}u) > 0u;
   vec3 light = light_at(w, state.r);
-  made = vec4(bright(ink ? fore * (shines ? vec3(1) : light) : back * light), 1);
+  made = vec4(bright(ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : light)), 1);
 }`;
 
 const FIGURE_VS = /* glsl */ `#version 300 es

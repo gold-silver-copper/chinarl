@@ -3,7 +3,7 @@
 // lies in the east and south; every river is the rain of its own country
 // finding the way down.
 
-const WIDE = 440, DEEP = 300;  // the land; below it in the same map lies what is under it
+const WIDE = 520, DEEP = 360;  // the land; below it in the same map lies what is under it
 const HIGH = DEEP + 132;
 
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);

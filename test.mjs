@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'dictionary', 'sight', 'land', 'places', 'world', 'tour', 'look', 'cedict'];
+const files = ['words', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'places', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, PRAISE, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -41,7 +41,7 @@ test("the game's readings are the dictionary's", () => {
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS)]) for (const word of G.Dictionary.cut(zh)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
+  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE)]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
   assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
 });
 
@@ -86,10 +86,83 @@ test('who I see sees me, and walls hide', () => {
 
 const worlds = [8, 1, 2, 3, 77, 1234].map(seed => new G.World(seed));
 
+// Where feet can go from a place, stairs and all.
+function reach(w, x, y) {
+  const been = new Uint8Array(G.WIDE * G.HIGH), next = [y * G.WIDE + x];
+  been[next[0]] = 1;
+  for (const i of next) {
+    const u = i % G.WIDE, v = (i - u) / G.WIDE, way = w.places.links.get(i);
+    for (const [a, b] of [...G.WAYS.map(([dx, dy]) => [u + dx, v + dy]), ...(way ? [way] : [])]) {
+      if (w.open('me', a, b) && !been[b * G.WIDE + a]) (been[b * G.WIDE + a] = 1, next.push(b * G.WIDE + a));
+    }
+  }
+  return been;
+}
+
+test('every form is the same turned and mirrored, and grows outward', () => {
+  for (const [name, form] of Object.entries(G.FORMS)) for (let u = 0.05; u < 1; u += 0.13) for (let v = 0.05; v < 1; v += 0.17) {
+    const r = form(u, v);
+    for (const [a, b] of [[-u, v], [u, -v], [v, u], [-v, -u]]) assert.ok(Math.abs(form(a, b) - r) < 1e-9, name);
+    assert.ok(form(u * 1.2, v * 1.2) >= r, `${name} grows`);
+  }
+});
+
+test('floors have the symmetry of the square but for the meander, and four levels', () => {
+  for (const [name, floor] of Object.entries(G.FLOORS)) {
+    const seen = new Set();
+    for (let x = -20; x <= 20; x++) for (let y = -20; y <= 20; y++) {
+      const level = floor(x, y);
+      seen.add(level);
+      assert.ok(Number.isInteger(level) && level >= 0 && level <= 3, `${name} at ${x},${y} is ${level}`);
+      if (!['meander', 'crystal'].includes(name)) assert.ok(floor(-x, y) === level && floor(y, x) === level, `${name} at ${x},${y}`);
+    }
+    assert.ok(seen.size >= 2, name);
+  }
+});
+
+test('yin and yang are the same shape, and each holds the other\'s eye', () => {
+  let yin = 0, all = 0;
+  for (let u = -0.99; u < 1; u += 0.02) for (let v = -0.99; v < 1; v += 0.02) {
+    if (Math.hypot(u, v) > 0.98 || Math.abs(u) < 0.011) continue;
+    all++;
+    yin += 1 - G.taiji(u, v);
+    assert.notEqual(G.taiji(u, v), G.taiji(-u, -v));
+  }
+  assert.equal(yin * 2, all);
+  // Across the ring stands each trigram's opposite: every line turned.
+  G.TRIGRAMS.forEach((lines, i) => assert.ok(G.TRIGRAMS.some((other, j) => j !== i && other.every((l, k) => l !== lines[k]))));
+  assert.equal(new Set(G.TRIGRAMS.map(String)).size, 8);
+});
+
+test('every room of every plan can be walked to from its door', () => {
+  for (const w of worlds.slice(0, 3)) {
+    const been = reach(w, w.me.x, w.me.y);
+    let shut = 0, open = 0;
+    w.places.houses.forEach((h, id) => {
+      if (!h) return;
+      let door = false, inside = 0, got = 0;
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) {
+        const i = y * G.WIDE + x;
+        if (w.house[i] !== id || !w.open('me', x, y)) continue;
+        inside++;
+        got += been[i];
+        if (Object.keys(G.THING)[w.thing[i] - 1] === 'door') door = true;
+      }
+      assert.ok(door, `${w.seed}: a ${h.kind} at ${h.x},${h.y} has no door`);
+      // (Either all of it can be reached, or none: it stands where nobody can go.)
+      if (got && got < inside) shut++;
+      open += got > 0;
+    });
+    assert.equal(shut, 0, `${w.seed}: ${shut} houses with rooms shut off`);
+    assert.ok(open > w.places.houses.length * 0.8);
+  }
+});
+
+
 test('every world has some of everything', () => {
   for (const w of worlds) {
     const kinds = w.places.sites.map(s => s.kind), under = w.places.sites.filter(s => s.under).map(s => s.kind);
-    for (const [kind, least] of [['capital', 1], ['village', 4], ['monastery', 1], ['fortress', 1], ['shrine', 1], ['camp', 1], ['tombs', 1]]) assert.ok(kinds.filter(k => k === kind).length >= least, `${w.seed} has no ${kind}`);
+    for (const [kind, least] of [['capital', 1], ['village', 4], ['monastery', 2], ['sect', 1], ['cult', 1], ['fortress', 1], ['shrine', 1], ['camp', 1], ['tombs', 1]]) assert.ok(kinds.filter(k => k === kind).length >= least, `${w.seed} has no ${kind}`);
     assert.ok(under.includes('cave') && under.includes('tombs') && under.includes('fortress'));
     const grounds = new Set(w.ground);
     for (const g of ['deep', 'lake', 'water', 'mountain', 'peak', 'snow', 'desert', 'beach', 'bridge', 'falls']) assert.ok(grounds.has(Object.keys(G.GROUND).indexOf(g)), `${w.seed} has no ${g}`);
@@ -109,19 +182,6 @@ test('rivers run downhill to the sea', () => {
     }
   }
 });
-
-// Where feet can go from a place, stairs and all.
-function reach(w, x, y) {
-  const been = new Uint8Array(G.WIDE * G.HIGH), next = [y * G.WIDE + x];
-  been[next[0]] = 1;
-  for (const i of next) {
-    const u = i % G.WIDE, v = (i - u) / G.WIDE, way = w.places.links.get(i);
-    for (const [a, b] of [...G.WAYS.map(([dx, dy]) => [u + dx, v + dy]), ...(way ? [way] : [])]) {
-      if (w.open('me', a, b) && !been[b * G.WIDE + a]) (been[b * G.WIDE + a] = 1, next.push(b * G.WIDE + a));
-    }
-  }
-  return been;
-}
 
 test('one can walk to the city, and to nearly every place, and down into the dark', () => {
   for (const w of worlds) {

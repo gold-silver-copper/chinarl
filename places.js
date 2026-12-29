@@ -295,20 +295,11 @@ class Places extends Builder {
       return sum / 25 * 17 + 2.4 * noise(world.seed, 61, (i % WIDE) / 22, Math.floor(i / WIDE) / 22, 1);
     };
     // The fields. On a hillside each step of them follows the slope.
-    if (plan === 'terraces') for (const s of [-1, 1]) if (this.dry(mx + s * 14 - 5, my + 11, 11, 6)) (this.stream = false, this.fill(mx + s * 14 - 6, my + 10, 13, 8, base), this.yard(mx + s * 14 - 5, my + 11, 11, 6, trade), this.stream = true);
-    if (plan === 'terraces') this.each({ x: x - 14, y: y - 14, w: w + 28, h: h + 28 }, (u, v) => {
-      const t = world.tile(u, v);
-      if (!t || t.house || on(u, v) || GROUND[t.ground].blocks || GROUND[t.ground].wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2) || !cleared(u, v, w * 0.82) || (v > my + 9 && v < my + 18 && Math.abs(Math.abs(u - mx) - 14) < 7)) return;
-      const step = i => Math.floor(slope(i)), i = v * WIDE + u;
-      const bank = step(i) !== step(i + 1) || step(i) !== step(i + WIDE);
-      // Some of the steps grow what the village lives by.
-      const own = ((step(i) % 5) + 5) % 5 < 2 && !['rice', 'greens'].includes(trade.crops[0]) && !(cold && THING[trade.crops[0]].tree) ? trade.crops[0] : null;
-      if (own) this.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || this.random() > 0.7 ? null : own);
-      else this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
-    });
+    let laid = false;
+    if (plan === 'terraces') for (const s of [-1, 1]) if (this.dry(mx + s * 14 - 5, my + 11, 11, 6)) (laid = true, this.stream = false, this.fill(mx + s * 14 - 6, my + 10, 13, 8, base), this.yard(mx + s * 14 - 5, my + 11, 11, 6, trade), this.stream = true);
     // The trade is found its ground first, wherever there is room for it.
     let yards = 0;
-    if (plan !== 'terraces') for (const [wide, high] of [[11, 6], [9, 5], [7, 3]]) {
+    if (!laid) for (const [wide, high] of [[11, 6], [9, 5], [7, 3]]) {
       const spots = [];
       for (let v = y - 8; v < y + h + 8 - high; v++) for (let u = x - 8; u < x + w + 8 - wide; u++) {
         let ok = true;
@@ -325,6 +316,16 @@ class Places extends Builder {
       yards = 1;
       break;
     }
+    if (plan === 'terraces') this.each({ x: x - 14, y: y - 14, w: w + 28, h: h + 28 }, (u, v) => {
+      const t = world.tile(u, v);
+      if (!t || t.house || on(u, v) || mine.has(v * WIDE + u) || GROUND[t.ground].blocks || GROUND[t.ground].wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2) || !cleared(u, v, w * 0.82) || (v > my + 9 && v < my + 18 && Math.abs(Math.abs(u - mx) - 14) < 7)) return;
+      const step = i => Math.floor(slope(i)), i = v * WIDE + u;
+      const bank = step(i) !== step(i + 1) || step(i) !== step(i + WIDE);
+      // Some of the steps grow what the village lives by.
+      const own = ((step(i) % 5) + 5) % 5 < 2 && !['rice', 'greens'].includes(trade.crops[0]) && !(cold && THING[trade.crops[0]].tree) ? trade.crops[0] : null;
+      if (own) this.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || this.random() > 0.7 ? null : own);
+      else this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
+    });
     if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {
       const [wide, high] = [11, 6];
       let ok = u + wide <= x + w && v + high <= y + h;

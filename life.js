@@ -4,7 +4,7 @@
 
 // The colours that lines name by a letter, each line its own shade of it.
 const SHADES = {
-  g: 0x58b050, y: 0xb0d058, o: 0xf09848, r: 0xe85848, p: 0xff98b8, w: 0xf0f0ec, v: 0xb890f0, b: 0x78b0f0, n: 0xc09060, k: 0xa0a8d0, c: 0x68d8d0, s: 0xb8c4d0, a: 0xf0cc58,
+  g: 0x58b050, y: 0xb0d058, o: 0xf09848, r: 0xff7868, p: 0xff98b8, w: 0xf0f0ec, v: 0xb890f0, b: 0x78b0f0, n: 0xc09060, k: 0xa0a8d0, c: 0x68d8d0, s: 0xb8c4d0, a: 0xf0cc58,
 };
 const COLOURS = { thing: {}, who: {} };
 function shade(letter, char) {

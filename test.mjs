@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'ruin', 'world', 'tour', 'look', 'cedict'];
+const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'nooks', 'ruin', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
 ;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
@@ -184,6 +184,14 @@ test('there is a way on foot to every place, and a canal from the city', () => {
     const been = w.joined(w.me.x, w.me.y);
     for (const { gate: [x, y], en } of w.places.sites) assert.ok([-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * G.WIDE + x + a])), `${w.seed}: ${en}`);
     assert.ok(w.ground.includes(Object.keys(G.GROUND).indexOf('waterway')), `${w.seed} has no canal`);
+  }
+});
+
+test('nobody is shut up in their house', () => {
+  for (const w of worlds) {
+    const been = w.joined(w.me.x, w.me.y), within = new Map();
+    for (let i = 0; i < G.WIDE * G.DEEP; i++) if (w.house[i] && w.open('me', i % G.WIDE, Math.floor(i / G.WIDE))) within.set(w.house[i], within.get(w.house[i]) || been[i] === 1);
+    for (const [id, out] of within) assert.ok(out, `${w.seed}: ${JSON.stringify(w.places.houses[id])}`);
   }
 });
 

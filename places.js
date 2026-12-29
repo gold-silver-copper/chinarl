@@ -82,6 +82,9 @@ class Places extends Builder {
     this.site('battlefield', 1, [[37, 29]], 6, [0.06, 0.1], (...r) => dry(...r) + 0.2 - wood(...r));
     this.site('mill', 4, [[15, 13]], 6, [0.45, 0.1], (x, y, w, h) => { const n = this.sum('damp', x, y, w, h); return this.sum('brook', x + 2, y + 2, w - 4, h - 4) > 5 ? 1 - Math.abs(n - 26) * 0.02 : -1; });
     this.site('hermitage', 4, [[13, 11]], 14, [0.02, 0.8], (...r) => 1.5 * Math.min(high(...r), 0.6) + 0.3 * wood(...r));
+    for (const [kind, { count, sizes, gap = 7, limits, suits }] of Object.entries(NOOKS)) {
+      this.site(kind, count, sizes, gap, limits, (...r) => suits({ high: high(...r), water: water(...r), sea: sea(...r), snow: snow(...r), dry: dry(...r), wood: wood(...r), lake: this.sum('lake', ...r) / (r[2] * r[3]) }));
+    }
     for (const { name, at: [x, y] } of land.wonders) {
       const [kind, w, h, down] = { hot: ['bath', 19, 15, -7], oasis: ['caravanserai', 23, 17, 7] }[name] ?? [];
       const box = [x - (w >> 1), y + down, w, h];
@@ -196,7 +199,7 @@ class Places extends Builder {
     // One corner of the crossing is the market.
     const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
     const kinds = this.shuffled(['inn', 'inn', 'smithy', 'shop', 'shop', 'healer', 'school', 'weaver', 'barracks', 'barracks', 'manor', 'manor', 'theatre', 'theatre', 'teahouse', 'teahouse', 'inkshop', 'chinashop', 'armoury', 'kitchen', 'granary', 'study', 'dyeworks', 'brewery', 'carpenter', 'tailor', 'butcher', 'bakery', 'noodles', 'oilshop', 'hatter', 'umbrellas', 'jeweller', 'bank', 'pawnshop', 'instruments', 'brothel', 'gambling', 'bathhouse', 'boxing', 'yamen', 'gaol', 'guild', 'godhouse', 'fortune', 'alchemist', 'stables', 'birdshop', 'cookhouse', 'ancestors', 'grocer', 'armourer', 'saddler', 'cartwright', 'drapers', 'embroidery', 'goldsmith', 'furrier', 'printer', 'musichall', 'dicehouse', 'apothecary', 'bower', 'treasury', 'cellar']);
-    const sizes = [[13, 12, 'court'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
+    const sizes = [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
     this.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? this.pick(['home', 'home', 'manor', 'shop']), 60, { roof: 'tiles' });
     this.each(site, (x, y, dx, dy) => {
       const t = this.world.tile(x, y);
@@ -615,7 +618,7 @@ class Places extends Builder {
     for (let k = 0; u < mx + 4; k++) for (let n = 0; n < (k % 2 ? 2 : 4); n++) { this.put(u, v, 'bridge'); k % 2 ? v += k % 4 === 1 ? -1 : 1 : u++; }
     this.set(mx + 4, my + 1, 'pavilion');
     this.raise({ kind: 'study', x: mx - 5, y: y + 1, w: 11, h: 7, plan: 'hall', wide: 3, roof: 'gilded', wall: 'palace', back: 'painting' });
-    for (const [a, b, plan, kind] of [[2, h - 9, 'hexagon', 'teahouse'], [w - 11, h - 9, 'petals', 'instruments'], [w - 10, 2, 'octagon', 'library'], [2, 2, 'ell', 'manor']]) this.raise({ kind, x: x + a, y: y + b, w: 9, h: 7, plan, roof: 'gilded', wall: 'palace', side: b > 9 ? 'n' : 's' });
+    for (const [a, b, plan, kind] of [[2, h - 9, this.pick(['hexagon', 'zigzag']), 'teahouse'], [w - 11, h - 9, 'petals', 'instruments'], [w - 10, 2, 'octagon', 'library'], [2, 2, 'ell', 'manor']]) this.raise({ kind, x: x + a, y: y + b, w: 9, h: 7, plan, roof: 'gilded', wall: 'palace', side: b > 9 ? 'n' : 's' });
     this.each(site, (u, v, dx, dy) => {
       const t = world.tile(u, v), c = this.random();
       if (t.ground === 'pond' && c < 0.12) this.stand(u, v, this.pick(['lotus', '荷', '荇']));
@@ -1298,6 +1301,47 @@ class Places extends Builder {
     });
   }
   site_(x, y) { return this.sites.some(s => !s.under && x > s.x - 2 && y > s.y - 2 && x < s.x + s.w + 2 && y < s.y + s.h + 2); }
+
+  // Whoever is shut in digs a way out: from every house that no road comes to,
+  // the cheapest way to where one does, through trees, rock, water and walls.
+  doorsteps(start) {
+    const { world } = this, rock = new Set(['mountain', 'peak', 'cliff', 'karst', 'glacier', 'stone']), walls = new Set(['wall', 'palace', 'palisade', 'rampart', 'earth', 'logs', 'masonry', 'wattle', 'frieze']);
+    for (let round = 0; round < 2; round++) {
+      const been = world.joined(...start);
+      this.houses.forEach((h, id) => {
+        if (!h || h.y + h.h >= DEEP) return;
+        const far = new Map(), back = new Map(), next = new Heap();
+        for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) {
+          const i = y * WIDE + x;
+          if (world.house[i] !== id || !world.open('me', x, y)) continue;
+          if (been[i]) return;
+          (far.set(i, 0), next.push(0, i));
+        }
+        while (next.size) {
+          const i = next.pop(), x = i % WIDE, y = (i - x) / WIDE;
+          if (been[i]) {
+            for (let j = i; j !== undefined; j = back.get(j)) {
+              const u = j % WIDE, v = (j - u) / WIDE, g = GROUNDS[world.ground[j]];
+              if (world.open('me', u, v)) continue;
+              if (world.house[j]) GROUND[g].blocks ? this.put(u, v, 'floor', 'door', world.house[j]) : this.stand(u, v, null);
+              else if (walls.has(g)) this.put(u, v, 'slab', 'gate');
+              else if (rock.has(g)) this.put(u, v, 'steps');
+              else if (GROUND[g].wet && GROUND[g].blocks) this.put(u, v, 'bridge');
+              else this.stand(u, v, null);
+            }
+            return;
+          }
+          if (far.get(i) > 60) return;
+          for (const [dx, dy] of WAYS) {
+            const u = x + dx, v = y + dy, j = v * WIDE + u, g = GROUNDS[world.ground[j]];
+            if (u < 1 || v < 1 || u >= WIDE - 1 || v >= DEEP - 1 || (world.house[j] === id && !world.open('me', u, v))) continue;
+            const cost = world.open('me', u, v) ? 1 : world.house[j] ? 24 : walls.has(g) ? 14 : rock.has(g) ? 5 : GROUND[g].blocks ? (GROUND[g].wet ? 4 : Infinity) : 2, d = far.get(i) + cost;
+            if (d < (far.get(j) ?? Infinity)) (far.set(j, d), back.set(j, i), next.push(d, j));
+          }
+        }
+      });
+    }
+  }
 
   // The cheapest ways from one tile to all others: back[i] is the step before i.
   spread(start, cost) {

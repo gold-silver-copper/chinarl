@@ -116,6 +116,8 @@ def report(db):
     for prior, in db.execute("SELECT DISTINCT initial FROM label WHERE kind IN ('thing','gear') AND initial<>'verified' ORDER BY initial"):
         distribution = db.execute("SELECT status,count(*) FROM label WHERE kind IN ('thing','gear') AND initial=? GROUP BY status", (prior,))
         out.append(f'Previously {prior}: ' + ', '.join(f'{k}: {n}' for k, n in distribution))
+    distribution = db.execute("SELECT status,count(*) FROM label WHERE initial='unreviewed' GROUP BY status")
+    out.append('Previously unreviewed non-items: ' + ', '.join(f'{k}: {n}' for k, n in distribution))
     count = db.execute('SELECT count(*) FROM alternative').fetchone()[0]
     out.append(f'{count} compound alternatives for held labels. These are not approvals.')
     if 'mdbg' in heads:
@@ -126,6 +128,9 @@ def report(db):
         out.append('Classifier annotations (not judgements): ' + ', '.join(f'{k}: {v}' for k, v in evidence.items()))
     out.append('\nResearch shortlist (not in-game approvals):')
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM shortlist GROUP BY status')))
+    if 'zhwiki' in heads:
+        previous = db.execute("SELECT count(DISTINCT word) FROM family WHERE source<>'zhwiki'").fetchone()[0]
+        out.append(f'Candidate spellings before the Chinese Wiktionary supplement: {previous:,}.')
     out.append('\nBroad discovery by family: spellings / approved labels / verified shortlist')
     out.append('Families overlap. These are search leads, including false positives and variant spellings.')
     for family, candidates, approved in db.execute('''
@@ -148,7 +153,7 @@ def collect(db, paths):
         CREATE TABLE family(word,category,source,ref);
         CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence,initial);
         CREATE TABLE finding(id PRIMARY KEY,outcome,word,pinyin,source,ref,note);
-        CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id);
+        CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id,source);
         CREATE TABLE alternative(id PRIMARY KEY,word,pinyin,gloss,ref);
         CREATE TABLE metadata(data);
     ''')
@@ -177,7 +182,7 @@ def collect(db, paths):
                 raise ValueError(f'MOE archive does not confirm {word}: {ref}')
     db.executemany('INSERT INTO finding VALUES(:id,:outcome,:word,:pinyin,:source,:ref,:note)', findings)
     db.executemany('INSERT INTO alternative VALUES(:id,:word,:pinyin,:sense,:ref)', proposals)
-    db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref)', shortlist)
+    db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref,:source)', shortlist)
     outcomes = {f['id']: f['outcome'] for f in findings}
     for row in labels:
         initial, reason, citation = assessment(db, row, approved, flags)

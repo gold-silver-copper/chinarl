@@ -36,7 +36,7 @@ button, select { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
 button:enabled:hover, select:hover { border-color: var(--blue); background: #303851; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-form { display: grid; gap: 10px; grid-template-columns: 1.6fr 1.25fr repeat(4, 1fr) auto; align-items: end; }
+form { display: grid; gap: 10px; grid-template-columns: 1.5fr 1.3fr repeat(5, 1fr) auto; align-items: end; }
 label, main, section, article { min-width: 0; min-height: 0; }
 input, select { width: 100%; display: block; margin-top: 4px; color: var(--ink); height: 42px; }
 #view { color: var(--gold); }
@@ -96,6 +96,9 @@ dialog header button { margin-left: auto; }
     <option>verified</option><option>supported</option><option>replacement</option><option>broader</option>
     <option>context</option><option>revise</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
   </select></label>
+  <label>First pass<select name="initial"><option value="">Any status</option>
+    <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+  </select></label>
   <label>Kind<select name="kind" id="kind"><option value="">All kinds</option></select></label>
   <button type="reset">Reset</button>
 </form>
@@ -148,7 +151,7 @@ function failure(parent, error, retry) {
 function renderWord({word, related, labels, senses, shortlist, proposals, findings}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
-  add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
+  add(details, 'small', 'Supported means the sense fits. Replacement proposes a different name. Broader drops unsupported details. Only verified labels pass the item gate.');
   for (const item of findings) {
     add(details, 'h3', `Review · ${item.id}`);
     const line = add(details, 'div', null, 'line');
@@ -181,7 +184,7 @@ function renderWord({word, related, labels, senses, shortlist, proposals, findin
     const line = add(details, 'div', null, 'line');
     add(line, 'strong', join(item.pinyin, item.gloss));
     badge(line, item.status);
-    add(details, 'small', item.reason + ' · ' + item.id);
+    add(details, 'small', join(item.reason, item.source, item.id));
   }
   add(details, 'h3', `Game labels / ${labels.length}`);
   if (!labels.length) add(details, 'p', 'No game label for this spelling.', 'muted');
@@ -189,11 +192,11 @@ function renderWord({word, related, labels, senses, shortlist, proposals, findin
     const card = add(details, 'div', null, 'card');
     const line = add(card, 'div', null, 'line');
     add(line, 'strong', join(label.glyph !== label.word && label.glyph, label.word, label.pinyin));
-    badge(line, label.initial);
+    badge(line, label.status);
     add(card, 'small', join(label.kind, label.id));
     add(card, 'p', label.gloss);
     if (label.classifier) add(card, 'p', `Classifier: ${label.classifier}`);
-    if (label.reason) add(card, 'p', `First pass: ${label.reason}`);
+    if (label.reason) add(card, 'p', `First pass (${label.initial}): ${label.reason}`);
     if (label.evidence) add(card, 'p', `Evidence: ${label.evidence}`, 'muted');
   }
   if (related.length) {
@@ -245,7 +248,7 @@ async function search(start = 0, delay = 0) {
   }
   searchRequest = new AbortController();
   const {signal} = searchRequest;
-  filters.elements.kind.disabled = $('view').value !== 'audit';
+  filters.elements.kind.disabled = filters.elements.initial.disabled = $('view').value !== 'audit';
   filters.elements.category.disabled = $('view').value === 'alternatives';
   filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
   const params = new URLSearchParams(new FormData(filters));

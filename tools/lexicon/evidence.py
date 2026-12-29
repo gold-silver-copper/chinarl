@@ -59,6 +59,8 @@ def table(name):
 def physical_sense(gloss):
     # These are redirects or grammatical uses, even when the spelling and
     # reading match. Remaining senses still require contextual review.
+    if '(bound form)' in gloss.lower():
+        return False
     return not re.match(r'^(?:\([^)]*\)\s*)*(?:used in |variant of |see |abbr\. for |classifier[ :]|surname |to )', gloss, re.I)
 
 
@@ -143,7 +145,7 @@ def review(labels, legacy, approved, blocked, findings, references):
             raise ValueError(f'Missing citation or reading: {key} {target} {ref}')
         pos, gloss = proof
         if item and (' / ' in py or not py.islower() or (source == 'kaikki' and pos.split()[0] not in ('noun', 'character'))
-                     or not physical_sense(gloss) or gloss.startswith('(bound form)')):
+                     or not physical_sense(gloss)):
             raise ValueError(f'Not an independent physical sense: {key} {target}')
         if outcome == 'supported':
             if target != row['word'] or (row['pinyin'] and row['pinyin'] not in py.split(' / ')):
@@ -191,6 +193,7 @@ def audit():
             raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
         if r['reason'].startswith('Matched noun') and not (key in dictionary and key in nouns):
             raise ValueError(f'Missing second source: {word}')
+        r['source'] = 'cedict' if key in dictionary else 'kaikki'
         r['ref'] = ref
     return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary), findings
 

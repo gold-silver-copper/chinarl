@@ -16,7 +16,7 @@ def rows(db, sql, params=()):
     return [dict(row) for row in db.execute(sql, params)]
 
 
-def search(db, q='', view='audit', kind='', category='', status='', source='', offset='0'):
+def search(db, q='', view='audit', kind='', category='', status='', source='', initial='', offset='0'):
     audit = view in ('audit', 'shortlist', 'alternatives')
     clauses, params = [], {'q': q.strip(), 'sound': plain(spell(q)), 'offset': max(0, min(10000000, int(offset)))}
     if audit:
@@ -31,11 +31,10 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
             clauses.append('l.kind=:kind')
         if status:
             clauses.append('a.status=:status' if view == 'alternatives' else 'l.status=:status')
+        if initial and view == 'audit':
+            clauses.append('l.initial=:initial')
         if source:
-            present = 'EXISTS (SELECT 1 FROM sense s WHERE s.word=l.word AND s.source=:source)'
-            if view == 'audit':
-                present += ' OR EXISTS (SELECT 1 FROM finding f WHERE f.id=l.id AND f.source=:source)'
-            clauses.append('(' + present + ')')
+            clauses.append('EXISTS (SELECT 1 FROM sense s WHERE s.word=l.word AND s.source=:source)')
         if category and view == 'shortlist':
             clauses.append('l.category=:category')
         elif category:
@@ -62,7 +61,7 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
         if q:
             clauses.append('(instr(s.word,:q) OR instr(s.trad,:q) OR instr(lower(s.gloss),lower(:q)) OR instr(s.pinyin,:q) OR instr(s.sound,:sound))')
         group, order = 'GROUP BY s.word', 's.word'
-    params.update(kind=kind, category=category, source=source, status=status)
+    params.update(kind=kind, category=category, source=source, status=status, initial=initial)
     where = ' AND '.join(clauses) or '1'
     priority = ('(l.word=:q) DESC, ' if audit else '(s.word=:q) DESC, ') if q else ''
     sql = f'SELECT {columns} FROM {table} WHERE {where} {group} ORDER BY {priority}{order} LIMIT 51 OFFSET :offset'
@@ -134,7 +133,7 @@ if __name__ == '__main__':
     parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
     with closing(sqlite3.connect(args.file.resolve().as_uri() + '?mode=ro', uri=True)) as db:
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='finding'").fetchone():
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='finding' AND EXISTS (SELECT 1 FROM pragma_table_info('shortlist') WHERE name='source')").fetchone():
             raise SystemExit('Old research database. Repeat the import with tools/lexicon/collect.py first.')
         db.row_factory = sqlite3.Row
         db.create_function('fold', 1, lambda s: plain(spell(s)))

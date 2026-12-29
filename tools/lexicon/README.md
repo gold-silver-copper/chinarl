@@ -35,14 +35,46 @@ Raw archives, notices and `lexicon.sqlite` live in the Git directory's
 and pass its database path to `browse.py`. Do not publish the database.
 The import replaces the database only on success. The pins and direct URLs
 are in `sources.py`, `modern.py`, `classical.py` and `evidence.py`. MDBG
-and Kaikki use rolling endpoints: a new edition will fail closed. Restore
+and the two Kaikki exports use rolling endpoints: a new edition will fail closed. Restore
 the matching originals or review a new pin and its licence. A reproducible
-bundled-only edition needs no downloads:
+bundled-only edition uses shipped CC-CEDICT and a pinned English Wiktionary
+review excerpt. It needs no downloads:
 
 ```sh
 python3 -B tools/lexicon/collect.py --core --folder /tmp/chinarl-core
 python3 -B tools/lexicon/browse.py /tmp/chinarl-core/core.sqlite
 ```
+
+## Comparing reviews
+
+In **Game catalogue**, filter by **First pass** to see earlier decisions
+and **Review** to see the current result. For example, try `rejected` +
+`replacement`, or `unreviewed` + `revise`. Search by the original term,
+a proposed word, English, pinyin or a phrase from a review note. Click
+between the original and the proposal to inspect the cited sense. The
+**Alternatives** collection is the earlier, smaller same-glyph study.
+
+`findings.tsv` gives one editorial assessment per original label outside
+`approved.tsv`. The old gate and its reasons remain intact. The outcomes are:
+
+- **supported**: the indicated meaning fits the headword. This can include
+  an English paraphrase. If the game supplies a reading it must match one
+  of the cited readings. No missing game reading is implicitly approved.
+- **replacement**: a different attested name for the intended object.
+- **broader**: a defensible fallback, not an exact match. See the note for
+  what is dropped or changed. Do not apply these mechanically.
+- **context**: a non-item label makes sense as a proper name, compound,
+  visual convention or action. This need not be a dictionary headword.
+- **revise**: non-item meaning, register or usage needs attention.
+- **uncertain**: evidence does not resolve the non-item identification.
+
+CI requires an exact citation and reading for all held item findings.
+It verifies local CEDICT senses and a checksum-pinned excerpt of English
+Wiktionary. For MOE, CI checks only the selected spelling, reading and
+pointer. The full private import compares the excerpt to the original
+archive and resolves those pointers without publishing MOE definitions.
+A source citation supports the proposed sense, not the rejected original.
+Names can require a new glyph. Different entries can share a fallback.
 
 ## Review policy
 
@@ -77,7 +109,9 @@ claiming it is bronze. These are research leads, not automatic replacements.
 Reimport cached data after changing ledgers or upgrading an older database.
 
 `research.tsv` is an independent shortlist of dictionary senses, not game
-content. Every row must resolve to an exact shipped sense even when disputed.
+content. Every row must resolve to an exact sense even when disputed:
+either the shipped dictionary or a noun with a single Mandarin reading
+from `kaikki.tsv`. Rows claiming both sources require an exact match in both.
 Verified means the selected reading and meaning, not every sense, potential
 classifier, intended dynasty, or a recommendation to spawn an object.
 

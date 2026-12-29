@@ -193,6 +193,18 @@ The four MOE references in the review are pointers only. The review notes
 are editorial judgements, not copied definitions. No MOE definitions are
 included with the code. Only a private full import resolves those pointers.
 
+## Supplementary Chinese-language lookup
+
+The full local import includes [Chinese Wiktionary contributors via Kaikki](https://kaikki.org/zhwiktionary/%E6%BC%A2%E8%AA%9E/),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), dated
+2026-12-01, extracted 2026-12-18 (Wiktextract 859b685). The original page
+history is at `https://zh.wiktionary.org/wiki/WORD?action=history` using
+the original headword. As for English Wiktionary, the index selects Mandarin
+records, joins gloss chains and indexes explicitly listed Simplified forms.
+Use these definitions for comparison, not as independent confirmations of
+English Wiktionary. This supplement postdates the 42,091-spelling discovery
+pool and does not count as evidence for item admission.
+
 ## Other sources
 
 - CC-CEDICT contributors, https://cc-cedict.org/, CC BY-SA 4.0

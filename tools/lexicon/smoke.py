@@ -31,3 +31,6 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert details(db, '银矿')['findings'][0]['gloss'] == 'silver ore'
     assert search(db, view='shortlist', q='玉镯')['rows'][0]['gloss'] == 'jade bracelet'
     assert search(db, kind='ground', q='焰')['rows'][0]['status'] == 'revise'
+    assert search(db, initial='rejected', status='replacement', q='蜜')['rows'][0]['word'] == '蜜'
+    assert details(db, '玉镯')['shortlist'][0]['source'] == 'kaikki'
+    assert details(db, '红茶')['shortlist'][0]['source'] == 'cedict'

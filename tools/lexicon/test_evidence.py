@@ -54,7 +54,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(classifiers([('mdbg', 'lǎohǔ', 'CL:隻|只[zhi1]')], 'lǎohǔ'), {'只'})
 
     def test_cross_references_do_not_count_as_definitions(self):
-        for gloss in ['used in 葡萄[pu2 tao5]', 'classifier for birds', 'to wear', 'variant of 镯']:
+        for gloss in ['(bound form) milk', 'used in 葡萄[pu2 tao5]', 'classifier for birds', 'to wear', 'variant of 镯']:
             self.assertFalse(physical_sense(gloss))
         self.assertTrue(physical_sense('bracelet'))
 

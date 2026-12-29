@@ -16,7 +16,7 @@ const Ruins = {
       const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze', 'logs', 'masonry', 'wattle'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
       if (built && much > 0.5) this.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
       else if (floor && much > 0.4 + 0.2 * c) this.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
-      else if (floor && t.thing && THING[t.thing].blocks && c < 0.5) world.put(u, v, undefined, null);
+      else if (floor && t.thing && t.on.blocks && c < 0.5) world.put(u, v, undefined, null);
       else continue;
       const d = chance(seed, 94, u, v);
       if (burnt) { if (d < 0.1) this.set(u, v, d < 0.02 ? 'embers' : d < 0.05 ? 'shards' : d < 0.075 ? 'rusted' : 'bones'); }

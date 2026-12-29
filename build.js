@@ -55,7 +55,7 @@ class Builder {
   // (What is built takes the colours of its people. Where `stream` is set,
   // water stays, and roads go over it.)
   put(x, y, ground, thing = null, house) {
-    if (this.stream && GROUND[this.world.tile(x, y)?.ground]?.wet) {
+    if (this.stream && this.world.tile(x, y)?.is.wet) {
       if (ground === 'road') this.world.put(x, y, 'bridge');
       return;
     }
@@ -63,7 +63,7 @@ class Builder {
     if (ground && x >= 0 && x < WIDE && y >= 0 && y < HIGH) this.world.style[y * WIDE + x] = this.paint;
   }
   dry(x, y, w, h) {
-    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) if (GROUND[this.world.tile(u, v)?.ground]?.wet) return false;
+    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) if (this.world.tile(u, v)?.is.wet) return false;
     return true;
   }
   stand(x, y, thing) { this.world.put(x, y, undefined, thing); }
@@ -88,7 +88,7 @@ class Builder {
   set(x, y, thing) {
     [x, y] = [Math.round(x), Math.round(y)];
     const t = this.world.tile(x, y);
-    if (!t || t.thing || !this.world.open('me', x, y) || (GROUND[t.ground].wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing].blocks && !this.spare(x, y))) return false;
+    if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing].blocks && !this.spare(x, y))) return false;
     this.stand(x, y, thing);
     return true;
   }

@@ -29,15 +29,8 @@ function glide(a, now) {
 const SHOWN = 100;
 // What the shader is told of a tile beside its colours.
 const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32, soft: 64, open: 128 };
-// What nature made: such ground runs raggedly into its neighbours.
-const SOFT = new Set(['tundra', 'alpine', 'loess', 'alkali', 'karst', 'glacier', 'tidal', 'reef', 'hotspring', 'lava', 'crater', 'brook', 'ravine', 'great', 'spring', 'pool', 'bay', 'islet', 'cliff', 'slope', 'hill', 'ridgeway', 'valley', 'gully', 'clay', 'path', 'highway', 'rubble', 'ash', 'char', 'waste', 'pond', 'road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'cavern']);
-const SWAYS = new Set(['alpine', 'slope', 'hill', 'ridgeway', 'valley', 'islet', 'waste', 'grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
-// Grounds that are green, and how light each is.
-const GREEN = { grass: 0, moss: -0.08, slope: 0.1, hill: 0.2, ridgeway: 0.3, valley: -0.2, waste: -0.12 };
-const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
 // How light a roof is that falls each way (build.js: SLOPE).
 const FALLS = [0, 0.32, -0.2, 0.1, -0.08, 0.02];
-const TALL = new Set(['karst', 'logs', 'masonry', 'wattle', 'shingle', 'slate', 'sod', 'cliff', 'frieze', 'window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
 
 // A colour between two.
 const mixed = (a, b, t) => [16, 8, 0].reduce((c, at) => c | lerp(a >> at & 255, b >> at & 255, t) << at, 0);
@@ -118,44 +111,47 @@ class Scene {
   tiles(dt) {
     const { world, cells, glyphs, lie, sky, corner: [x0, y0] } = this, bytes = new Uint8Array(cells.buffer);
     const ease = 1 - Math.exp(-dt * 7), across = Math.min(Math.ceil(this.wide / TILE) + 3, SHOWN), down = Math.min(Math.ceil(this.high / TILE) + 3, SHOWN);
-    const covers = (x, y) => y < 0 || (y < DEEP) !== (y0 + 2 < DEEP) ? 'void' : world.roof(x, y) ?? GROUNDS[world.ground[y * WIDE + x]];
+    const covers = (x, y) => GROUND[y < 0 || (y < DEEP) !== (y0 + 2 < DEEP) ? 'void' : world.roof(x, y)] ?? world.groundAt(y * WIDE + x);
     for (let v = 0; v < down; v++) for (let u = 0; u < across; u++) {
       const x = x0 + u, y = y0 + v, k = v * SHOWN + u, i = y * WIDE + x;
       if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) { cells.fill(0, k * 4, k * 4 + 4); cells[k * 4] = 0xffff; lie.fill(255, k * 4, k * 4 + 4); continue; }
       const [known, clear] = world.open_ ? [1, 1] : [world.known[i], world.visible[i]];
       this.known[i] += (known - this.known[i]) * (world.open_ ? 1 : ease);
       this.clear[i] += (clear - this.clear[i]) * (world.open_ ? 1 : ease);
-      const ground = covers(x, y), bare = ground !== GROUNDS[world.ground[i]];
-      const thing = bare ? null : THINGS[world.thing[i] - 1] ?? null, what = THING[thing];
+      // (What is `bare` has a roof over it, or nothing.)
+      const is = covers(x, y), ground = is.key, bare = is !== world.groundAt(i), what = bare ? null : world.thingAt(i), open = y < DEEP;
       const h = hash(world.seed, 21, x, y), a = !bare && world.standing(x, y);
-      const { wet } = GROUND[ground];
       // On clear cold nights there is frost on the grass.
-      const frost = !what && GREEN[ground] !== undefined && sky.night > 0.8 && !sky.rain && world.land.warmth[i] < 0.42 && (h >>> 12) % 5 < 2;
+      const frost = !what && is.green !== undefined && sky.night > 0.8 && !sky.rain && world.land.warmth[i] < 0.42 && (h >>> 12) % 5 < 2;
       const c = what ? what.zh : frost ? '霜' : drawnAs(world.seed, ground, x, y);
       const [gu, gv] = (a && world.sees(x, y)) || ground === 'void' ? [0xffff, 0] : glyphs.get('full', c);
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.
-      const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null;
-      const named = house && (ground === 'ridge' || ground === 'finial' || ground === house.roof) ? house.roof : ground, [bg, plainFg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], fg = ground === 'finial' ? LOOK.ground.finial[1] : plainFg, slope = house && named === house.roof ? FALLS[world.slope[i]] : 0;
-      const green = !bare && y < DEEP && GREEN[ground] !== undefined ? tinted(this.green(i), GREEN[ground]) : null;
+      const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null, own = world.styles[world.style[i]]?.colors;
+      const named = house && (ground === 'ridge' || ground === 'finial') ? house.roof : ground, [bg, plain] = own?.[named] ?? GROUND[named].colors;
+      const slope = house && named === house.roof ? FALLS[world.slope[i]] : 0;
+      const green = !bare && open && is.green !== undefined ? tinted(this.green(i), is.green) : null;
       // Broad patches of lighter and darker land, and no two trees alike.
-      const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.1);
-      const own = what?.dyed ? 0 : what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
+      const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !is.sways ? 0.05 : 0.1);
       // Under trees it is dim, the more of them the dimmer.
       let canopy = what?.tree ? 1.5 : 0;
-      if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
-      const shade = !TALL.has(ground) && TALL.has(covers(x, y - 1));
-      const flags = (world.blood[i] && FLAG.blood) | (shade && FLAG.shade) | ((what ? what.tree || !what.blocks : SWAYS.has(ground)) && y < DEEP && FLAG.sways)
-        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array' || GLOWS[ground] || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72)) && FLAG.shines)
-        | (SOFT.has(ground) && FLAG.soft) | (y < DEEP && FLAG.open);
+      if (!bare && open) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && world.thingAt(i + d * WIDE + e)?.tree) canopy++;
+      const back = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (is.soft ? 0.08 : 0.34) : 0));
+      const front = what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length]
+        : what?.tree ? tinted(what.color, ((h >>> 8) % 5 - 2) * 0.075)
+        : what ? legible(what.color, back)
+        : tinted(frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : ground === 'finial' ? is.colors[1] : plain, patch);
+      const lit = what?.shines || ground === 'array' || is.shines || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72);
+      const flags = Object.entries({
+        blood: world.blood[i], shade: !is.tall && covers(x, y - 1).tall, sways: open && (what ? what.tree || !what.blocks : is.sways), wet: is.wet, glints: what?.ore, shines: lit, soft: is.soft, open,
+      }).reduce((all, [k, on]) => on ? all | FLAG[k] : all, 0);
       lie[k * 4] = world.relief[i];
       lie[k * 4 + 1] = this.sun(x, y) * 255;
       lie[k * 4 + 2] = world.depth[i];
       lie[k * 4 + 3] = Math.min(world.tall[i] * 30, 255);
-      const back = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0));
       cells[k * 4] = gu | gv << 16;
-      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? (what.tree ? LOOK.thing[thing] : legible(LOOK.thing[thing], back)) : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (what ? 1 : 0) << 24;
-      cells[k * 4 + 2] = back | GROUND_NO.get(ground) << 24;
+      cells[k * 4 + 1] = front | (what ? 1 : 0) << 24;
+      cells[k * 4 + 2] = back | is.n << 24;
       bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
     }
   }
@@ -177,7 +173,7 @@ class Scene {
       const gone = a.life > 0 ? 0 : (now - a.hurt - 0.15) / 0.7;
       if (gone >= 1 || !world.sees(a.x, a.y) || world.roof(a.x, a.y)) continue;
       const param = clamp(1 - (now - a.hurt) / 0.35, 0, 1);
-      this.figure('actor', WHO[a.who].glyph, glide(a, now), LOOK.who[a.who], 1 - Math.max(gone, 0), { param });
+      this.figure('actor', WHO[a.who].glyph, glide(a, now), WHO[a.who].color, 1 - Math.max(gone, 0), { param });
     }
   }
 
@@ -187,13 +183,13 @@ class Scene {
     const { world, now, view: [vx, vy], wide, high, sky, corner: [x0, y0] } = this;
     for (let y = y0; y < y0 + high / TILE + 4; y++) for (let x = x0; x < x0 + wide / TILE + 4; x++) {
       if (!world.sees(x, y)) continue;
-      const thing = THINGS[world.thing[y * WIDE + x] - 1], roof = world.roof(x, y);
+      const thing = world.thingAt(y * WIDE + x)?.key, roof = world.roof(x, y);
       if (roof && thing !== 'stove' && thing !== 'forge') continue;
       const [count, c, color, long] = {
-        peach: [1, '花', LOOK.thing.flower, 5], cherry: [2, '花', LOOK.thing.cherry, 5], plum: [1, '花', LOOK.thing.plum, 6],
-        maple: [1, '叶', LOOK.thing.maple, 6], osmanthus: [1, '花', LOOK.thing.osmanthus, 7],
+        peach: [1, '花', THING.flower.color, 5], cherry: [2, '花', THING.cherry.color, 5], plum: [1, '花', THING.plum.color, 6],
+        maple: [1, '叶', THING.maple.color, 6], osmanthus: [1, '花', THING.osmanthus.color, 7],
         fire: [3, '烟', LOOK.smoke, 3.2], stove: [2, '烟', LOOK.smoke, 4], forge: [3, '烟', LOOK.smoke, 3], incense: [2, '烟', LOOK.smoke, 4], censer: [2, '烟', LOOK.smoke, 4.5],
-      }[thing] ?? { hotspring: [1, '烟', LOOK.snow, 3.5], crater: [2, '烟', LOOK.smoke, 5] }[GROUNDS[world.ground[y * WIDE + x]]] ?? [0];
+      }[thing] ?? { hotspring: [1, '烟', LOOK.snow, 3.5], crater: [2, '烟', LOOK.smoke, 5] }[world.groundAt(y * WIDE + x).key] ?? [0];
       if (!count || (c !== '烟' && chance(world.seed, 30, x, y) > 0.4)) continue;
       const [cx, cy] = middle(x, y);
       for (let i = 0; i < count; i++) {
@@ -210,7 +206,7 @@ class Scene {
     for (let i = 0; i < Math.floor(flies); i++) {
       const a = chance(world.seed, 41, i), b = chance(world.seed, 42, i);
       const at = [wrap(a * 9000, vx, wide) + Math.sin(now * 0.7 + a * 60) * 16, wrap(b * 7000, vy, high) + Math.cos(now * 0.9 + b * 60) * 12];
-      this.figure('glow', '萤', at, LOOK.thing.lantern, 1, { face: 'tiny', param: 0.5 + 0.5 * Math.sin(now * 2.3 + a * 50) });
+      this.figure('glow', '萤', at, THING.lantern.color, 1, { face: 'tiny', param: 0.5 + 0.5 * Math.sin(now * 2.3 + a * 50) });
     }
   }
 

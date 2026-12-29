@@ -79,7 +79,7 @@ const NOOKS = {
       if (this.sum('lake', x, y, w, h) < 0.2 * w * h) return void this.sites.pop();
       this.each(site, (u, v, dx, dy) => {
         if (Math.abs(dy) <= 1 || (Math.abs(dx) <= 1 && dy > 0)) this.put(u, v, 'pier');
-        else if (!GROUND[this.world.tile(u, v).ground].wet) this.put(u, v, 'pond');
+        else if (!this.world.tile(u, v).is.wet) this.put(u, v, 'pond');
       });
       const kinds = this.shuffled(['fishhouse', 'boatyard', 'home', 'home', 'teahouse', 'home']);
       for (const [a, b] of [[-14, -6], [-3, -6], [8, -6], [-14, 2], [8, 2]]) this.raise({ kind: kinds.pop(), x: mx + a, y: my + b, w: 7, h: 5, side: b < 0 ? 's' : 'n', wall: 'wattle', roof: 'thatch' });

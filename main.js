@@ -86,9 +86,9 @@ class Atlas {
     const { world: w, pen } = this, image = pen.createImageData(WIDE, DEEP), out = new Uint32Array(image.data.buffer);
     for (let i = 0; i < out.length; i++) {
       if (!w.open_ && !w.known[i]) { out[i] = 0xff2c1c1a; continue; }
-      const thing = THINGS[w.thing[i] - 1], house = w.places.houses[w.house[i]];
+      const thing = w.thingAt(i)?.key, house = w.places.houses[w.house[i]];
       const own = w.styles[w.style[i]]?.colors;
-      const hex = house ? (own?.[house.roof] ?? LOOK.ground[house.roof])[0] : THING[thing]?.tree || THING[thing]?.ore ? LOOK.thing[thing] : (own?.[GROUNDS[w.ground[i]]] ?? LOOK.ground[GROUNDS[w.ground[i]]])[0];
+      const hex = house ? (own?.[house.roof] ?? GROUND[house.roof].colors)[0] : THING[thing]?.tree || THING[thing]?.ore ? THING[thing].color : (own?.[w.groundAt(i).key] ?? GROUND[w.groundAt(i).key].colors)[0];
       // (A tree is a dot of its colour on the green.)
       const by = THING[thing]?.tree ? 0.72 : 1;
       out[i] = 0xff000000 | ((hex & 255) * by) << 16 | ((hex >> 8 & 255) * by) << 8 | (hex >> 16 & 255) * by;

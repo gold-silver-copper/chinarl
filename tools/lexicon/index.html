@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lexicon · ChinaRL</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f4f4f4; --muted: #afbed3; --paper: #1a1c2c; --panel: #22263a;
+  --line: #39425c; --gold: #ffcd75; --blue: #73eff7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto; max-width: 1500px; height: 100dvh; padding: 0 3vw 3vh;
+  display: grid; grid-template-rows: auto auto 1fr; gap: 16px;
+  background: var(--paper); color: var(--ink); font: 15px/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 20px; margin-right: auto; }
+h1 span, h2 { color: var(--gold); }
+h2 { font: 500 46px/1.3 serif; }
+h3, label, .badge { font: bold 12px/1.5 monospace; letter-spacing: .07em; text-transform: uppercase; }
+h3 { margin: 26px 0 8px; color: var(--blue); }
+a { color: var(--blue); }
+small, label, pre, .muted { color: var(--muted); }
+small { font-size: 13px; display: block; }
+header, nav, .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header { padding: 16px 0; border-bottom: 1px solid var(--line); }
+button, select, input {
+  font: 15px/1.4 system-ui, sans-serif; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px;
+}
+button, select { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button:enabled:hover, select:hover { border-color: var(--blue); background: #303851; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+form { display: grid; gap: 10px; grid-template-columns: 1.6fr 1.25fr repeat(4, 1fr) auto; align-items: end; }
+label, main, section, article { min-width: 0; min-height: 0; }
+input, select { width: 100%; display: block; margin-top: 4px; color: var(--ink); height: 42px; }
+#view { color: var(--gold); }
+main { display: grid; grid-template-columns: minmax(300px, 36%) 1fr; gap: 20px; }
+section, article, dialog { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+section { display: flex; flex-direction: column; overflow: hidden; }
+nav { padding: 10px 14px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+nav button { padding: 6px 10px; }
+#results, article, dialog { overflow-y: auto; scrollbar-color: var(--line) transparent; }
+.result { width: 100%; display: block; text-align: left; padding: 13px 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.result[aria-current=true] { background: #32364b; box-shadow: inset 4px 0 var(--gold); }
+.result strong { font: 24px serif; }
+.result small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.badge { margin-left: auto; color: var(--muted); }
+.verified { color: #a7f070; } .uncertain { color: var(--gold); } .rejected { color: #ff8993; }
+article { padding: 22px clamp(16px, 3vw, 44px); }
+.card { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.card strong { font-size: 19px; }
+p, pre { white-space: pre-wrap; }
+#results p { padding: 16px; }
+dialog { color: var(--ink); width: min(92vw, 860px); max-height: 85dvh; padding: 0 24px 24px; }
+dialog::backdrop { background: #080b17bd; }
+dialog header { position: sticky; top: 0; background: var(--panel); margin-bottom: 18px; }
+dialog header button { margin-left: auto; }
+#back { display: none; }
+@media (max-width: 1100px) {
+  form { grid-template-columns: repeat(4, 1fr); }
+  label:first-child { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  body { height: auto; padding-bottom: 24px; }
+  form { grid-template-columns: repeat(2, 1fr); }
+  main { display: block; }
+  section { height: 65dvh; margin-bottom: 18px; }
+  #back { display: inline-block; margin-bottom: 12px; }
+  nav { gap: 4px; padding: 8px; }
+  h1 { width: 100%; }
+}
+</style>
+<header>
+  <h1><span>ChinaRL</span> / Lexicon</h1>
+  <button id="report">Coverage &amp; sources</button>
+  <a href="/sources" target="_blank" rel="noopener">Licence notices ↗</a>
+</header>
+<form id="filters" role="search">
+  <label>Search<input type="search" name="q" placeholder="Chinese, English or pinyin" autocomplete="off"></label>
+  <label>Collection<select name="view" id="view">
+    <option value="audit">Game catalogue</option>
+    <option value="shortlist">Research shortlist</option>
+    <option value="items">Candidate terms</option>
+    <option value="all">All headwords</option>
+  </select></label>
+  <label>Source<select name="source" id="source"><option value="">All sources</option></select></label>
+  <label>Category<select name="category" id="category"><option value="">All categories</option></select></label>
+  <label>Review<select name="status"><option value="">Any status</option>
+    <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+  </select></label>
+  <label>Kind<select name="kind" id="kind"><option value="">All kinds</option></select></label>
+  <button type="reset">Reset</button>
+</form>
+<main>
+  <section aria-label="Search results" id="list">
+    <nav aria-label="Result pages">
+      <button id="prev" disabled>← Prev</button><small role="status" id="range">Loading…</small><button id="next" disabled>Next →</button>
+    </nav>
+    <div id="results"></div>
+  </section>
+  <article id="entry" tabindex="-1" aria-label="Word details">
+    <button id="back">↑ Results</button>
+    <div id="details"></div>
+  </article>
+</main>
+<dialog id="about" aria-label="Coverage and sources">
+  <header><strong>Coverage &amp; sources</strong><button id="close">Close</button></header>
+  <p>Local research only. Review applies to a specific reading and sense in context. A matching headword or a related spelling does not verify a translation. Keep dictionary text out of game assets. See <a href="/sources" target="_blank" rel="noopener">full notices and limitations ↗</a>.</p>
+  <pre id="summary"></pre>
+  <div id="sources"></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const filters = $('filters'), results = $('results'), details = $('details');
+const statuses = ['verified', 'uncertain', 'rejected', 'unreviewed'];
+let sources = {}, offset = 0, timer, searchRequest, wordRequest;
+
+function add(parent, tag, text, style) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (style) node.className = style;
+  parent.append(node);
+  return node;
+}
+function join(...fields) { return fields.filter(Boolean).join(' · '); }
+function badge(parent, status) {
+  if (status) add(parent, 'span', status, statuses.includes(status) ? `badge ${status}` : 'badge');
+}
+async function get(path, signal) {
+  const response = await fetch(path, {signal});
+  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  return response.json();
+}
+function failure(parent, error, retry) {
+  parent.replaceChildren();
+  add(parent, 'p', error.message);
+  add(parent, 'button', 'Retry').onclick = retry;
+}
+function renderWord({word, related, labels, senses, shortlist}) {
+  details.replaceChildren();
+  add(details, 'h2', word).lang = 'zh';
+  add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
+  for (const item of shortlist) {
+    add(details, 'h3', 'Research shortlist · ' + item.category);
+    const line = add(details, 'div', null, 'line');
+    add(line, 'strong', join(item.pinyin, item.gloss));
+    badge(line, item.status);
+    add(details, 'small', item.reason + ' · ' + item.id);
+  }
+  if (related.length) {
+    add(details, 'h3', 'Related spellings & family leads');
+    const family = add(details, 'div', null, 'line');
+    for (const term of related) add(family, 'button', term).onclick = () => openWord(term, true);
+  }
+  add(details, 'h3', `Game labels / ${labels.length}`);
+  if (!labels.length) add(details, 'p', 'No game label for this spelling.', 'muted');
+  for (const label of labels) {
+    const card = add(details, 'div', null, 'card');
+    const line = add(card, 'div', null, 'line');
+    add(line, 'strong', join(label.glyph, label.word, label.pinyin));
+    badge(line, label.status);
+    add(card, 'small', join(label.kind, label.id));
+    add(card, 'p', label.gloss);
+    if (label.classifier) add(card, 'p', `Classifier: ${label.classifier}`);
+    if (label.reason) add(card, 'p', `Review: ${label.reason}`);
+    if (label.evidence) add(card, 'p', `Evidence: ${label.evidence}`, 'muted');
+  }
+  add(details, 'h3', `Dictionary senses / ${senses.length}`);
+  if (!senses.length) add(details, 'p', 'No indexed senses found.', 'muted');
+  for (const sense of senses) {
+    const card = add(details, 'div', null, 'card');
+    add(card, 'small', join(sources[sense.source]?.title || sense.source, sense.ref));
+    add(card, 'strong', join(sense.word, sense.trad !== sense.word && sense.trad, sense.pinyin));
+    if (sense.pos || sense.category) add(card, 'small', join(sense.pos, sense.category));
+    add(card, 'p', sense.gloss);
+  }
+}
+async function openWord(word, focus = false, active = null) {
+  wordRequest?.abort();
+  wordRequest = new AbortController();
+  const {signal} = wordRequest;
+  for (const row of results.children) row.setAttribute('aria-current', row === active ? 'true' : 'false');
+  details.textContent = `Loading ${word}…`;
+  $('entry').scrollTop = 0;
+  if (focus) {
+    $('entry').focus({preventScroll: true});
+    $('entry').scrollIntoView({block: 'nearest'});
+  }
+  try {
+    const data = await get('/word?' + new URLSearchParams({q: word}), signal);
+    if (signal.aborted) return;
+    renderWord(data);
+    if (focus && matchMedia('(max-width: 760px)').matches) $('entry').scrollIntoView();
+  } catch (error) {
+    if (!signal.aborted) failure(details, error, () => openWord(word, focus, active));
+  }
+}
+async function search(start = 0, delay = 0) {
+  clearTimeout(timer);
+  searchRequest?.abort();
+  wordRequest?.abort();
+  $('prev').disabled = $('next').disabled = true;
+  $('range').textContent = 'Searching…';
+  results.replaceChildren();
+  details.replaceChildren();
+  if (delay) {
+    timer = setTimeout(() => search(), delay);
+    return;
+  }
+  searchRequest = new AbortController();
+  const {signal} = searchRequest;
+  filters.elements.kind.disabled = $('view').value !== 'audit';
+  filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
+  const params = new URLSearchParams(new FormData(filters));
+  params.set('offset', start);
+  try {
+    const {rows, more} = await get('/search?' + params, signal);
+    if (signal.aborted) return;
+    offset = start;
+    $('prev').disabled = !start;
+    $('next').disabled = !more;
+    $('range').textContent = rows.length ? `${start + 1}–${start + rows.length}` : 'No matches';
+    if (!rows.length) {
+      add(results, 'p', 'Try a shorter search, clear a filter or switch to All headwords.');
+      return;
+    }
+    for (const row of rows) {
+      const button = add(results, 'button', null, 'result');
+      const line = add(button, 'span', null, 'line');
+      add(line, 'strong', row.word).lang = 'zh';
+      add(line, 'span', row.pinyin, 'muted');
+      badge(line, row.status);
+      add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
+      button.onclick = () => openWord(row.word, true, button);
+    }
+    results.scrollTop = 0;
+    openWord(rows[0].word, false, results.firstElementChild);
+  } catch (error) {
+    if (signal.aborted) return;
+    $('range').textContent = 'Search failed';
+    failure(results, error, () => search(start));
+  }
+}
+async function init() {
+  try {
+    const meta = await get('/meta');
+    sources = meta.sources;
+    $('summary').textContent = meta.summary;
+    for (const [id, source] of Object.entries(sources)) {
+      if (id !== 'pwn') add($('source'), 'option', source.title).value = id;
+      const card = add($('sources'), 'div', null, 'card');
+      add(card, 'strong', source.title);
+      add(card, 'small', join(id, source.version, source.license));
+      add(card, 'p', source.notes);
+      add(card, 'small', source.url);
+    }
+    for (const category of meta.categories) add($('category'), 'option', category);
+    for (const kind of meta.kinds) add($('kind'), 'option', kind);
+    search();
+  } catch (error) {
+    $('range').textContent = 'Metadata failed';
+    failure(results, error, () => location.reload());
+  }
+}
+filters.oninput = event => search(0, event.target.type === 'search' ? 220 : 0);
+filters.onsubmit = event => { event.preventDefault(); search(); };
+filters.onreset = () => setTimeout(() => search(), 0);
+$('prev').onclick = () => search(offset - 50);
+$('next').onclick = () => search(offset + 50);
+$('report').onclick = () => $('about').showModal();
+$('close').onclick = () => $('about').close();
+$('back').onclick = () => {
+  $('list').scrollIntoView();
+  (results.querySelector('[aria-current=true]') || results.firstElementChild)?.focus();
+};
+init();
+</script>
+</html>

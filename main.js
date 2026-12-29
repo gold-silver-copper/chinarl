@@ -170,8 +170,8 @@ function loop(time) {
   const dt = Math.min((time - last) / 1000, 0.1);
   last = time;
   if (!paused) now += dt;
-  walk();
-  frame();
+  // (A browser hides what went wrong in a page opened from a folder.)
+  try { walk(); frame(); } catch (e) { return wrong(e); }
   requestAnimationFrame(loop);
 }
 
@@ -219,7 +219,7 @@ const under = e => world.seen(...[e.clientX, e.clientY].map((v, i) => Math.floor
 // ------------------------------------------------------------ the start
 
 // What goes wrong is said on the page.
-const wrong = e => $('wrong') ?? document.body.append(make('pre', { id: 'wrong', textContent: e.message ?? e }));
+const wrong = e => $('wrong') ?? document.body.append(make('pre', { id: 'wrong', textContent: [e.message ?? e, e.stack].join('\n') }));
 
 async function start() {
   await Promise.all([...document.fonts].map(f => f.load()));

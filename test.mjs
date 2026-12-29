@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'places', 'world', 'tour', 'look', 'cedict'];
+const files = ['words', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'ruin', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, PRAISE, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -41,7 +41,7 @@ test("the game's readings are the dictionary's", () => {
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE)]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
+  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE), ...Object.values(G.TRADES).map(t => t.praise), ...G.HOW, ...G.WHAT]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
   assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
 });
 
@@ -124,7 +124,7 @@ test('yin and yang are the same shape, and each holds the other\'s eye', () => {
 test('every room of every plan can be walked to from its door', () => {
   for (const w of worlds.slice(0, 4)) {
     const been = w.joined(w.me.x, w.me.y);
-    let shut = 0, open = 0;
+    let shut = 0, open = 0, stand = 0;
     w.places.houses.forEach((h, id) => {
       if (!h) return;
       let door = false, inside = 0, got = 0;
@@ -135,13 +135,15 @@ test('every room of every plan can be walked to from its door', () => {
         got += been[i];
         if (Object.keys(G.THING)[w.thing[i] - 1] === 'door') door = true;
       }
+      if (!inside) return;  // (it has fallen)
+      stand++;
       assert.ok(door, `${w.seed}: a ${h.kind} at ${h.x},${h.y} has no door`);
       // (Either all of it can be reached, or none: it stands where nobody can go.)
       if (got && got < inside) shut++;
       open += got > 0;
     });
     assert.equal(shut, 0, `${w.seed}: ${shut} houses with rooms shut off`);
-    assert.ok(open > w.places.houses.length * 0.8);
+    assert.ok(open > stand * 0.8, `${w.seed}: ${open} of ${stand} houses can be entered`);
   }
 });
 
@@ -155,6 +157,48 @@ test('every world has some of everything', () => {
     for (const g of ['deep', 'lake', 'water', 'mountain', 'peak', 'snow', 'desert', 'beach', 'bridge', 'falls']) assert.ok(grounds.has(Object.keys(G.GROUND).indexOf(g)), `${w.seed} has no ${g}`);
     const things = new Set(w.thing);
     assert.ok(Object.keys(G.THING).filter((t, i) => G.THING[t].tree && things.has(i + 1)).length >= 14, `${w.seed} has few trees`);
+  }
+});
+
+test('every trade and every house has what is there to have', () => {
+  for (const [name, t] of Object.entries(G.TRADES)) {
+    for (const thing of [...t.crops, ...t.yard]) assert.ok(G.THING[thing], `${name}: ${thing}`);
+    for (const who of t.who) assert.ok(G.WHO[who], `${name}: ${who}`);
+    for (const house of t.works) assert.ok(G.HOUSES[house], `${name}: ${house}`);
+  }
+  for (const [name, h] of Object.entries(G.HOUSES)) {
+    for (const thing of [...h.has, ...(h.sign ? [h.sign] : [])]) assert.ok(G.THING[thing], `${name}: ${thing}`);
+    for (const who of h.who) assert.ok(G.WHO[who], `${name}: ${who}`);
+    for (const roof of h.roof) assert.ok(G.GROUND[roof], `${name}: ${roof}`);
+  }
+});
+
+test('no two villages of a world live by the same trade, and a world shows most of its words', () => {
+  const all = new Set(), every = new Set();
+  for (const w of worlds) {
+    const trades = w.places.sites.filter(s => s.trade).map(s => s.trade), shown = new Set();
+    assert.equal(new Set(trades).size, trades.length);
+    trades.forEach(t => all.add(t));
+    const grounds = Object.values(G.GROUND), things = Object.values(G.THING);
+    for (const g of new Set(w.ground)) for (const c of grounds[g].drawn) shown.add(c);
+    for (const t of new Set(w.thing)) if (t) shown.add(things[t - 1].zh);
+    for (const a of w.actors) shown.add(G.WHO[a.who].glyph);
+    assert.ok(shown.size > 280, `${w.seed} shows ${shown.size} characters`);
+    shown.forEach(c => every.add(c));
+  }
+  assert.ok(all.size >= 10, [...all].join());
+  assert.ok(every.size > 330, `${every.size} characters in all`);
+  console.log(`characters in six worlds: ${every.size}`);
+});
+
+test('a village has about it what it is said to live by', () => {
+  for (const w of worlds) for (const s of w.places.sites.filter(s => s.trade)) {
+    const { yard, pans } = G.TRADES[s.trade], names = Object.keys(G.THING), seen = {};
+    for (let y = s.y - 8; y < s.y + s.h + 8; y++) for (let x = s.x - 8; x < s.x + s.w + 8; x++) {
+      const thing = names[w.thing[y * G.WIDE + x] - 1];
+      if (thing) seen[thing] = (seen[thing] ?? 0) + 1;
+    }
+    assert.ok(yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= (pans ? 2 : 5), `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(yard.map(t => seen[t]))}`);
   }
 });
 
@@ -224,6 +268,7 @@ test('nobody stands where they cannot, and the same moves make the same world', 
 
 test('the tour shows many different places', () => {
   const tour = new G.Tour(new G.World(8)), names = new Set();
-  for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.ok(tour.sky()));
+  for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
+  for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
 });

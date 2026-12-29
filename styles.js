@@ -26,6 +26,7 @@ const SCHOOLS = {
   dao: { roofs: ['azure', 'jade', 'ink', 'teal'], paints: ['white', 'grey', 'moss'], inlays: [1, 2, 4], forms: ['octagon', 'round'], floors: ['crystal', 'chess', 'weave'] },
   sword: { roofs: ['snow', 'azure', 'teal', 'violet'], paints: ['white', 'grey'], inlays: [1, 4, 2], forms: ['round', 'octagon', 'star'], floors: ['crystal', 'stars', 'weave'] },
   cult: { roofs: ['ink', 'crimson', 'violet'], paints: ['plum', 'grey'], inlays: [5], forms: ['diamond', 'star', 'octagon'], floors: ['carpet', 'crystal', 'weave'] },
+  letters: { roofs: ['ink', 'teal'], paints: ['white'], inlays: [4, 2], forms: ['square'], floors: ['chess', 'stars', 'rings'] },
   folk: { roofs: [null], paints: [null], inlays: [0], forms: ['round'], floors: ['chess'] },
 };
 
@@ -60,5 +61,13 @@ const PRAISE = {
   blades: ['无数的剑插在地上，如葵花的子。', 'Countless swords stand in the earth, like the seeds of a sunflower.'],
   tree: ['红纹如血，大枝生小枝。', 'Red lines like blood, each branch bearing smaller ones.'],
   wall: ['长城万里，沿山而行。', 'The Long Wall runs ten thousand li, along the mountains.'],
+  academy: ['半月池前，书声琅琅。', 'Before the half-moon pool, the sound of reading aloud.'],
+  altar: ['圆坛三层，石板成九。', 'A round altar of three terraces, its stones laid in nines.'],
+  mine: ['山中有矿，矿工日夜不停。', 'There is ore in the mountain, and the miners never rest.'],
+  hermitage: ['一间茅屋，一盘棋，一只鹤。', 'One thatched hut, one game of chess, one crane.'],
+  mill: ['溪水推轮，轮推石磨。', 'The brook turns the wheel, and the wheel turns the stone.'],
+  burnt: ['大火之后，只有灰和炭。', 'After the great fire, only ash and charcoal.'],
+  overgrown: ['人去楼空，青藤满墙。', 'The people are gone, the halls empty, and vines are over every wall.'],
+  battlefield: ['刀枪生锈，白骨无名。', 'The blades are rusted, and the white bones have no names.'],
   star: ['城墙多角，如一颗星。', 'Its walls have many points, like a star.'],
 };

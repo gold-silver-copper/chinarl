@@ -11,7 +11,7 @@ uniform float dot_;      // canvas pixels to one of the face's
 uniform vec2 size;       // the canvas, in the face's pixels
 uniform vec2 view;       // its top left in the world
 uniform vec2 corner;     // the first tile that is told of
-uniform float now, night;
+uniform float now, night, fog;
 uniform vec2 me;         // where I am
 uniform vec3 day, lamplight, shadow;
 uniform usampler2D cells, atlas;
@@ -107,7 +107,7 @@ void main() {
   bool wet = (flags & ${FLAG.wet}u) > 0u;
   // The lean of the land, in steps of light: strong on the heights.
   if ((flags & ${FLAG.open}u) > 0u && !wet) {
-    float lean = land.r * 2.0 - 1.0, strong = ground == MOUNTAIN || ground == ROCK ? 0.95 : ground == PEAK || ground == SNOW ? 0.62 : (flags & ${FLAG.soft}u) > 0u ? 0.5 : 0.0;
+    float lean = land.r * 2.0 - 1.0, strong = ground == MOUNTAIN || ground == ROCK || ground == CLIFF ? 0.95 : ground == PEAK || ground == SNOW ? 0.62 : (flags & ${FLAG.soft}u) > 0u ? 0.5 : 0.0;
     float step_ = floor(clamp(lean * 0.5 + 0.5, 0.0, 1.0) * 7.0 + r) / 7.0 * 2.0 - 1.0;
     back *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.68 : ground == PEAK || ground == SNOW ? 0.4 : 0.9);
     fore *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.5 : 0.7);
@@ -128,12 +128,12 @@ void main() {
   } else if (wet) {
     // Deeper water is darker; at the shore it is pale and breaks in foam.
     float far = land.b * 9.1;
-    bool open_ = ground == DEEP || ground == SHALLOW || ground == LAKE || ground == WATER;
+    bool open_ = ground == DEEP || ground == SHALLOW || ground == LAKE || ground == WATER || ground == GREAT || ground == BAY || ground == BROOK || ground == POND;
     if (open_) {
       float down = floor(clamp(far / 7.0, 0.0, 1.0) * 6.0 + r) / 6.0;
       back = mix(back * 1.25 + vec3(0.0, 0.03, 0.03), back * vec3(0.55, 0.62, 0.78), down);
       float wash = far + 0.55 * noise(w / 7.0) - 0.62 - 0.22 * sin(now * 1.3 + noise(w / 40.0) * 9.0);
-      if (abs(wash) < 0.10 + 0.05 * r && ground != WATER) back = mix(back, vec3(0.75, 0.88, 0.92), 0.8);
+      if (abs(wash) < 0.10 + 0.05 * r && ground != WATER && ground != BROOK && ground != GREAT) back = mix(back, vec3(0.75, 0.88, 0.92), 0.8);
     }
     // A glint goes along the water, over its characters and between them.
     float swell = sin(w.x * 0.09 + w.y * 0.05 + sin(w.y * 0.21) * 1.5 - floor(now * 8.0) * 0.22);
@@ -157,7 +157,14 @@ void main() {
   vec3 light = light_at(w, state.r, land.g);
   // Lit windows are warm from within.
   if (ground == WINDOW && shines) { fore = vec3(1.0, 0.62, 0.20); back = mix(back, fore, 0.42); light = max(light, vec3(0.8)); }
-  made = vec4(bright(ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : light)), 1);
+  vec3 seen = ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : light);
+  if (fog > 0.0) {
+    // Fog lies in banks, and drifts.
+    vec2 p = (w - vec2(now * 7.0, now * 1.5)) / vec2(150.0, 60.0);
+    float thick = fog * smoothstep(0.25, 0.75, noise(p) * 0.65 + noise(p * 2.3 + 5.0) * 0.35);
+    seen = mix(seen, vec3(0.52, 0.57, 0.64) * (0.25 + 0.75 * day), floor(thick * 4.0 + r) / 4.0 * 0.78);
+  }
+  made = vec4(bright(seen), 1);
 }`;
 
 const FIGURE_VS = /* glsl */ `#version 300 es
@@ -257,7 +264,7 @@ class Render {
     const [noon, dusk, midnight] = LOOK.sky, t = sky.night * 2;
     const day = sky.under ? LOOK.below : noon.map((v, i) => t < 1 ? lerp(v, dusk[i], t) : lerp(dusk[i], midnight[i], t - 1));
     const uniforms = {
-      dot_: [dot], size: [canvas.width / dot, canvas.height / dot], view: scene.view, corner: scene.corner, now: [scene.now], night: [sky.night],
+      dot_: [dot], size: [canvas.width / dot, canvas.height / dot], view: scene.view, corner: scene.corner, now: [scene.now], night: [sky.night], fog: [sky.fog],
       me: scene.mine, day, shadow: LOOK.shadow, lamplight: sky.under === 'cave' ? LOOK.crystal : LOOK.lamp, high: [canvas.height],
     };
     gl.viewport(0, 0, canvas.width, canvas.height);

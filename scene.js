@@ -30,12 +30,14 @@ const SHOWN = 100;
 // What the shader is told of a tile beside its colours.
 const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32, soft: 64, open: 128 };
 // What nature made: such ground runs raggedly into its neighbours.
-const SOFT = new Set(['road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'ice', 'cavern']);
-const SWAYS = new Set(['grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
+const SOFT = new Set(['brook', 'ravine', 'great', 'spring', 'pool', 'bay', 'islet', 'cliff', 'slope', 'hill', 'ridgeway', 'valley', 'gully', 'clay', 'path', 'highway', 'rubble', 'ash', 'char', 'waste', 'pond', 'road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'ice', 'cavern']);
+const SWAYS = new Set(['slope', 'hill', 'ridgeway', 'valley', 'islet', 'waste', 'grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
+// Grounds that are green, and how light each is.
+const GREEN = { grass: 0, moss: -0.08, slope: 0.1, hill: 0.2, ridgeway: 0.3, valley: -0.2, waste: -0.12 };
 const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
 // How light a roof is that falls each way (build.js: SLOPE).
 const FALLS = [0, 0.32, -0.2, 0.1, -0.08, 0.02];
-const TALL = new Set(['window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
+const TALL = new Set(['cliff', 'frieze', 'window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
 
 // A colour between two.
 const mixed = (a, b, t) => [16, 8, 0].reduce((c, at) => c | lerp(a >> at & 255, b >> at & 255, t) << at, 0);
@@ -126,16 +128,19 @@ class Scene {
       const ground = covers(x, y), bare = ground !== GROUNDS[world.ground[i]];
       const thing = bare ? null : THINGS[world.thing[i] - 1] ?? null, what = THING[thing];
       const h = hash(world.seed, 21, x, y), a = !bare && world.standing(x, y);
-      const { drawn, wet } = GROUND[ground], c = what ? what.zh : drawn[h % drawn.length];
+      const { drawn, wet } = GROUND[ground];
+      // On clear cold nights there is frost on the grass.
+      const frost = !what && GREEN[ground] !== undefined && sky.night > 0.8 && !sky.rain && world.land.warmth[i] < 0.42 && (h >>> 12) % 5 < 2;
+      const c = what ? what.zh : frost ? '霜' : drawn[h % drawn.length];
       const [gu, gv] = (a && world.sees(x, y)) || ground === 'void' ? [0xffff, 0] : glyphs.get('full', c);
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.
       const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null;
-      const named = house && (ground === 'ridge' || ground === house.roof) ? house.roof : ground, [bg, fg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], slope = house && ground !== 'window' && named === house.roof ? FALLS[world.slope[i]] : 0;
-      const green = !bare && y < DEEP && (ground === 'grass' || ground === 'moss') ? this.green(i) : null;
+      const named = house && (ground === 'ridge' || ground === 'finial' || ground === house.roof) ? house.roof : ground, [bg, plainFg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], fg = ground === 'finial' ? LOOK.ground.finial[1] : plainFg, slope = house && named === house.roof ? FALLS[world.slope[i]] : 0;
+      const green = !bare && y < DEEP && GREEN[ground] !== undefined ? tinted(this.green(i), GREEN[ground]) : null;
       // Broad patches of lighter and darker land, and no two trees alike.
       const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.1);
-      const own = what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
+      const own = what?.dyed ? 0 : what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
       // Under trees it is dim, the more of them the dimmer.
       let canopy = what?.tree ? 1.5 : 0;
       if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
@@ -148,7 +153,7 @@ class Scene {
       lie[k * 4 + 2] = world.depth[i];
       lie[k * 4 + 3] = Math.min(world.tall[i] * 30, 255);
       cells[k * 4] = gu | gv << 16;
-      cells[k * 4 + 1] = tinted(what ? LOOK.thing[thing] : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
+      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? LOOK.thing[thing] : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
       cells[k * 4 + 2] = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0)) | GROUNDS.indexOf(ground) << 24;
       bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
     }
@@ -215,6 +220,10 @@ class Scene {
       const fall = (chance(5, 44, i) + now * 1.15 * near) % 1;
       const span = wide + 20, x = ((chance(5, 45, i) * span - fall * 44) % span + span) % span - 10;
       this.figure('mote', whole ? '雨' : '丶', [vx + x, vy + fall * (high + 20) - 10], LOOK.rain, near * 0.8, { face: whole ? 'tiny' : 'full' });
+    }
+    for (let i = 0; i < 46 * sky.fog * area; i++) {
+      const slow = 0.5 + 0.5 * chance(5, 56, i), span = wide + 40, x = ((chance(5, 57, i) * span + now * 9 * slow) % span + span) % span - 20;
+      this.figure('mote', '雾', [vx + x, vy + chance(5, 58, i) * high + Math.sin(now * 0.4 + i) * 9], LOOK.snow, 0.35 + 0.25 * Math.sin(now * 0.5 + i * 2), { face: 'tiny' });
     }
     for (let i = 0; i < 90 * sky.snow * area; i++) {
       const slow = 0.6 + 0.4 * chance(5, 46, i), fall = (chance(5, 47, i) + now * 0.11 * slow) % 1, span = wide + 20;

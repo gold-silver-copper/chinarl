@@ -335,7 +335,7 @@ const THINGS_ = `
   vine:藤          téng  vine                   78a850 -          under:4@34..130
   ginseng:参       shēn  ginseng                e8c890 -          under:1@-10..44
   lingzhi:芝       zhī   lingzhi_mushroom       d86848 -          under:1@20..120
-  ginger:姜        jiāng ginger                 e8c070 -          under:2@60..120
+  ginger:姜        jiāng ginger                 e8c070 -          under:2@60..120,farm:2@54..120
   orchid:兰        lán   orchid                 c890ff -          under:4@46..120,open:4@46..120
   菌               jùn   toadstool              r      -          under:4@-40..120
   苓               líng  poria                  n      -          under:1@20..90
@@ -445,7 +445,6 @@ const THINGS_ = `
   scallion:葱      cōng  scallion               a0f0a0 -          farm:2@-10..90
   garlic:蒜        suàn  garlic                 f0e8e0 -          farm:2@-10..80
   chives:韭        jiǔ   garlic_chives          70d070 -          farm:2@-10..90
-  ginger:姜        jiāng ginger                 e8c070 -          farm:2@54..120
   粱               liáng sorghum                r      -          farm:5@0..60
   黍               shǔ   broomcorn_millet       a      -          farm:4@-10..50
   荞               qiáo  buckwheat              p      -          farm:4@-20..44

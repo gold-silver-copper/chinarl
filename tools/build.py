@@ -61,4 +61,4 @@ def cut(name, out, chars, flavor=None):
 
 ascii_ = "".join(map(chr, range(32, 127)))
 cut("unifont.otf", "unifont.woff2", source + ascii_ + "".join(lines) + "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüĀÁǍÀĒÉĚÈŌÓǑÒ…", "woff2")
-cut("fusion8.ttf", "fusion8.ttf", "花烟萤雨")
+cut("fusion8.ttf", "fusion8.ttf", "花叶烟萤雨雪")

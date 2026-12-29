@@ -1,156 +1,104 @@
-// The land and who is in it, one turn at a time. The same seed and moves
+// The world and who is in it, one turn at a time. The same seed and moves
 // give the same world; `now` (seconds) only dates what happened, for the
 // drawing.
 
-const WIDE = 84, HIGH = 46;
-const ROAD = 23;            // the road from the village to the temple
-const TEMPLE = [66, 21];
 const MY_LIFE = 10;
 const LONG_AGO = -100;
-const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const STILL = { king: 0, queen: 0, minister: 0, general: 0.02, soldier: 0.015, monk: 0.05, prisoner: 0.1, fisher: 0.04, smith: 0.05 };
 
-const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-const lerp = (a, b, t) => a + (b - a) * t;
-function smoothstep(a, b, x) {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-// A whole number hashed from four, and one from 0 to 1.
-function hash(seed, salt, x, y) {
-  let h = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(salt + 1, 0xc2b2ae35);
-  h = Math.imul(h ^ (h >>> 15) ^ Math.imul(x + 1013, 0x27d4eb2f), 0x2c1b3c6d);
-  h = Math.imul(h ^ (h >>> 12) ^ Math.imul(y + 7919, 0x165667b1), 0x297a2d39);
-  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
-  return (h ^ (h >>> 13)) >>> 0;
-}
-const chance = (seed, salt, x, y = 0) => hash(seed, salt, x, y) / 2 ** 32;
-
-// Smooth noise in three layers, about -0.6 to 0.6.
-function noise(seed, salt, x, y) {
-  let sum = 0;
-  for (let i = 0, fine = 1, weight = 0.6; i < 3; i++, fine *= 2, weight *= 0.5) {
-    const u = x * fine, v = y * fine, i0 = Math.floor(u), j0 = Math.floor(v);
-    const s = smoothstep(0, 1, u - i0), t = smoothstep(0, 1, v - j0);
-    const at = (i, j) => chance(seed, salt + fine, i, j);
-    sum += weight * (2 * lerp(lerp(at(i0, j0), at(i0 + 1, j0), s), lerp(at(i0, j0 + 1), at(i0 + 1, j0 + 1), s), t) - 1);
-  }
-  return sum;
-}
-
-const river = y => 38 + 3.4 * Math.sin(y * 0.19 + 0.6) + 1.3 * Math.sin(y * 0.47);
+// Wild things, by what they live among: [how many in a thousand tiles, who].
+const WILD = {
+  bamboo: [[3, 'panda'], [2, 'tiger'], [3, 'monkey']],
+  trees: [[2.2, 'deer'], [2, 'hare'], [1.4, 'fox'], [0.8, 'monkey'], [0.5, 'tiger'], [0.5, 'snake']],
+  taiga: [[1.6, 'deer'], [1.4, 'wolf'], [1.2, 'hare'], [0.7, 'bear'], [0.4, 'leopard']],
+  grass: [[1, 'hare'], [0.8, 'deer'], [0.4, 'fox'], [0.3, 'crane']],
+  steppe: [[2.4, 'horse'], [2, 'sheep'], [0.9, 'wolf'], [0.6, 'hare']],
+  desert: [[1.2, 'camel'], [0.9, 'snake']],
+  marsh: [[4, 'crane'], [3, 'goose'], [2, 'turtle'], [2, 'duck']],
+  water: [[14, 'fish']],
+  lake: [[12, 'fish'], [2, 'turtle']],
+  shallow: [[5, 'duck'], [4, 'crane'], [2, 'turtle']],
+  deep: [[4, 'fish'], [0.35, 'whale']],
+  rock: [[1, 'leopard'], [0.8, 'hare']],
+};
 
 class World {
   constructor(seed) {
-    this.seed = seed;
-    this.drawn = 0;
-    this.tiles = Array.from({ length: WIDE * HIGH }, () => ({ ground: 'grass', thing: null, house: 0, blood: false }));
-    this.land();
-    this.fields();
-    this.road();
-    this.village();
-    this.temple();
-    this.actors = [
-      ['me', 16, 18], ['tiger', 53, 21], ['merchant', 24, 22], ['child', 28, 25], ['dog', 27, 26],
-      ['hen', 11, 25], ['hen', 12, 27], ['ox', 17, 34], ['fish', 37, 19], ['fish', 38, 28],
-      ['fish', 36, 32], ['crane', 33, 30], ['monk', 64, 20], ['ghost', 70, 33],
-    ].map(([who, x, y]) => {
-      // Nobody begins in a tree or a wall.
-      const tile = this.tile(x, y);
-      tile.thing = null;
-      if (who === 'fish') tile.ground = 'water';
-      else if (GROUND[tile.ground].blocks) tile.ground = 'grass';
-      return { who, x, y, from: [x, y], moved: LONG_AGO, struck: null, hurt: LONG_AGO, life: WHO[who].life ?? MY_LIFE };
+    const size = WIDE * HIGH;
+    Object.assign(this, {
+      seed, drawn: 0, turn: 0, night: 0, open_: false, lifted: false,
+      ground: new Uint8Array(size), thing: new Uint8Array(size), house: new Uint16Array(size), blood: new Uint8Array(size),
+      visible: new Uint8Array(size), known: new Uint8Array(size),
+      actors: [], at: new Map(), log: [], pops: [], met: new Set(), been: new Set(),
     });
-    this.me = this.actors[0];
+    this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
+    this.places = new Places(this, this.land);
+    const home = this.places.sites.find(s => s.kind === 'village') ?? this.places.sites[0];
+    const [x, y] = this.near(home.x + (home.w >> 1), home.y + (home.h >> 1));
+    this.wild();
+    // Whoever a wall or a tree was built upon is not there after all.
+    this.actors = this.actors.filter(a => this.open(a.who, a.x, a.y) || (this.at.delete(a.y * WIDE + a.x), false));
+    const taken = this.standing(x, y);
+    if (taken) (this.at.delete(y * WIDE + x), this.actors.splice(this.actors.indexOf(taken), 1));
+    this.me = this.arrive('me', x, y);
+    this.actors.splice(this.actors.indexOf(this.me), 1);
+    this.actors.unshift(this.me);
     this.lamp = this.lamps();
-    this.visible = new Uint8Array(WIDE * HIGH);
-    this.known = new Uint8Array(WIDE * HIGH);
-    this.night = 0;
     this.look();
-    this.log = [];
-    this.pops = [];
-    this.met = new Set();
-    this.places = [
-      [t => t.ground === 'bridge', arrive('你走上', '石桥', 'You step onto the', 'stone bridge')],
-      [(t, x) => x > 60 && t.ground === 'floor', arrive('你来到', '山中古寺', 'You come to the', 'old mountain temple')],
-    ];
-    this.turn = 0;
     this.say(0, plain('天亮了，该上路了。', 'Day breaks. Time to set out.'));
   }
 
   random() { return chance(this.seed, 99, this.drawn++); }
   pick(list) { return list[Math.floor(this.random() * list.length)]; }
-  tile(x, y) { return x >= 0 && y >= 0 && x < WIDE && y < HIGH ? this.tiles[y * WIDE + x] : undefined; }
-  put(x, y, what) { const t = this.tile(x, y); if (t) Object.assign(t, what); }
 
-  land() {
-    for (let y = 0; y < HIGH; y++) for (let x = 0; x < WIDE; x++) {
-      const rough = noise(this.seed, 1, x * 0.13, y * 0.13);
-      const off = Math.abs(x - river(y)) + rough * 1.6;
-      const peak = 6.5 + rough * 7 + (x > 46 ? 1.5 : 0) - y;
-      const ground = off < 2.7 ? 'water' : off < 3.7 ? 'shallow' : off < 6.2 + rough * 3 ? 'sand'
-        : peak > 3.4 ? 'snow' : peak > 0 ? 'mountain' : peak > -1.4 ? 'rock'
-        : x > 45 && rough > -0.02 ? 'moss' : rough > 0.33 ? 'soil' : 'grass';
-      const c = chance(this.seed, 2, x, y);
-      const among = {
-        grass: x > 45 ? [[0.05, 'flower'], [0.24, 'pine']] : [[x < 34 ? 0.035 : 0, 'peach'], [0.09, 'flower']],
-        moss: [[y < 33 ? 0.3 : 0, 'bamboo'], [0.34, 'pine'], [0.38, 'mushroom']],
-        rock: [[0.22, 'boulder'], [0.4, 'pine']],
-        sand: [[off > 5 ? 0.13 : 0, 'willow']],
-        shallow: [[0.22, 'reed'], [0.34, 'lotus']],
-      }[ground] ?? [];
-      this.put(x, y, { ground, thing: among.find(([p]) => c < p)?.[1] ?? null });
-    }
+  tile(x, y) {
+    if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return undefined;
+    const i = y * WIDE + x;
+    return { ground: GROUNDS[this.ground[i]], thing: THINGS[this.thing[i] - 1] ?? null, house: this.house[i], blood: this.blood[i] === 1 };
+  }
+  // Ground (or what was there), what stands on it, and the house it is in.
+  put(x, y, ground, thing = null, house) {
+    if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return;
+    const i = y * WIDE + x;
+    if (ground) (this.ground[i] = GROUNDS.indexOf(ground), this.house[i] = house ?? 0);
+    this.thing[i] = THINGS.indexOf(thing) + 1;
   }
 
-  fields() {
-    for (let y = 29; y < 41; y++) for (let x = 5; x < 27; x++) {
-      const bank = (y - 29) % 4 === 0 || (x - 5) % 7 === 0;
-      this.put(x, y, { ground: bank ? 'soil' : 'paddy', thing: !bank && (x + y * 3) % 2 === 0 ? 'rice' : null });
-    }
+  arrive(who, x, y) {
+    if (!this.open(who, x, y) || this.standing(x, y)) return null;
+    const a = { who, x, y, home: [x, y], from: [x, y], moved: LONG_AGO, struck: null, hurt: LONG_AGO, life: WHO[who].life ?? MY_LIFE };
+    this.actors.push(a);
+    this.at.set(y * WIDE + x, a);
+    return a;
   }
 
-  road() {
-    for (let x = 0; x < TEMPLE[0]; x++) for (let y = ROAD; y < ROAD + 2; y++) {
-      this.put(x, y, { ground: Math.abs(x - river(ROAD)) < 5 ? 'bridge' : 'road', thing: null });
+  // The nearest tile to one that can be stood on.
+  near(x, y) {
+    for (let r = 0; r < 20; r++) for (let v = y - r; v <= y + r; v++) for (let u = x - r; u <= x + r; u++) {
+      if (Math.max(Math.abs(u - x), Math.abs(v - y)) === r && this.open('me', u, v)) return [u, v];
     }
-    for (let y = ROAD; y < 30; y++) this.put(15, y, { ground: 'road', thing: null });
+    return [x, y];
   }
 
-  // Walls round a floor, a door in them, and a way from it to the road.
-  house(house, x0, y0, w, h, door) {
-    for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
-      const edge = x === x0 || y === y0 || x === x0 + w - 1 || y === y0 + h - 1;
-      this.put(x, y, { ground: edge ? 'wall' : 'floor', thing: null, house });
+  wild() {
+    for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
+      const t = this.tile(x, y);
+      if (t.thing || t.house) continue;
+      let among = t.ground;
+      if (['grass', 'moss', 'soil', 'snow'].includes(among)) {
+        const by = WAYS.map(([dx, dy]) => this.tile(x + dx * 2, y + dy * 2)?.thing).find(n => THING[n]?.tree);
+        among = by === 'bamboo' ? 'bamboo' : by ? (t.ground === 'snow' ? 'taiga' : 'trees') : t.ground === 'snow' ? 'taiga' : 'grass';
+      }
+      let c = chance(this.seed, 51, x, y) * 1000;
+      for (const [often, who] of WILD[among] ?? []) {
+        if ((c -= often) >= 0) continue;
+        // (Nobody is born among the houses.)
+        if (this.places.sites.some(s => !s.under && s.kind !== 'cave' && x > s.x - 4 && x < s.x + s.w + 4 && y > s.y - 4 && y < s.y + s.h + 4)) break;
+        this.arrive(who, x, y);
+        if (WHO[who].herd) for (let i = 1; i < 5; i++) this.arrive(who, x + (hash(this.seed, 52 + i, x, y) % 5) - 2, y + (hash(this.seed, 62 + i, x, y) % 5) - 2);
+        break;
+      }
     }
-    this.put(door, y0 + h - 1, { ground: 'floor', thing: 'door' });
-    for (let y = y0 + h; y < ROAD; y++) this.put(door, y, { ground: 'road', thing: null });
-  }
-
-  village() {
-    this.house(1, 12, 14, 10, 7, 18);
-    this.house(2, 3, 15, 7, 6, 6);
-    this.house(3, 24, 13, 7, 6, 27);
-    for (const [thing, ...places] of [
-      ['bed', [14, 16]], ['table', [19, 16]], ['wine', [20, 16]], ['well', [22, 21]], ['fire', [23, 26]],
-      ['lantern', [13, 19], [16, 22], [20, 22], [8, 22], [25, 20], [31, 22], [31, 25], [45, 22], [45, 25], [56, 22]],
-    ]) for (const [x, y] of places) {
-      this.put(x, y, this.tile(x, y).house ? { thing } : { thing, ground: 'soil' });
-    }
-  }
-
-  temple() {
-    const [x0, y0, x1, y1] = [60, 15, 73, 28];
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const edge = x === x0 || y === y0 || x === x1 || y === y1;
-      const gate = x === x0 && (y === ROAD || y === ROAD + 1);
-      this.put(x, y, { ground: gate ? 'road' : edge ? 'wall' : 'floor', thing: null });
-    }
-    for (const [thing, ...places] of [
-      ['buddha', [67, 17]], ['incense', [66, 19], [68, 19]], ['lotus', [67, 25]],
-      ['lantern', [59, 22], [59, 25], [62, 17], [71, 17], [62, 26], [71, 26]],
-    ]) for (const [x, y] of places) this.put(x, y, { thing });
   }
 
   // Lamplight on each tile, 0 to 1; walls stop it.
@@ -159,74 +107,73 @@ class World {
     const clear = (x0, y0, x1, y1) => {
       const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
       for (let i = 1; i < steps; i++) {
-        const t = this.tile(Math.round(lerp(x0, x1, i / steps)), Math.round(lerp(y0, y1, i / steps)));
-        if (t?.ground === 'wall') return false;
+        const j = Math.round(lerp(y0, y1, i / steps)) * WIDE + Math.round(lerp(x0, x1, i / steps));
+        if (GROUND[GROUNDS[this.ground[j]]].hides) return false;
       }
       return true;
     };
-    this.tiles.forEach((tile, i) => {
-      const reach = THING[tile.thing]?.shines;
-      if (!reach) return;
+    for (let i = 0; i < lamp.length; i++) {
+      const reach = THING[THINGS[this.thing[i] - 1]]?.shines;
+      if (!reach) continue;
       const x = i % WIDE, y = Math.floor(i / WIDE), r = Math.ceil(reach);
-      for (let v = y - r; v <= y + r; v++) for (let u = x - r; u <= x + r; u++) {
+      for (let v = Math.max(y - r, 0); v <= Math.min(y + r, HIGH - 1); v++) for (let u = Math.max(x - r, 0); u <= Math.min(x + r, WIDE - 1); u++) {
         const near = 1 - Math.hypot(u - x, v - y) / reach;
-        if (near <= 0 || !this.tile(u, v) || !clear(x, y, u, v)) continue;
+        if (near <= 0 || !clear(x, y, u, v)) continue;
         lamp[v * WIDE + u] = 1 - (1 - lamp[v * WIDE + u]) * (1 - near * near);
       }
-    });
+    }
     return lamp;
   }
 
-  // Whether a roof hides the tile: a house I am not in.
-  roofed(x, y) {
-    const t = this.tile(x, y);
-    return !!t?.house && t.thing !== 'door' && t.house !== this.tile(this.me.x, this.me.y).house;
+  // The roof over a tile, if one hides it: that of a house I am not in.
+  roof(x, y) {
+    const i = y * WIDE + x, id = this.house[i];
+    if (!id || this.lifted || THINGS[this.thing[i] - 1] === 'door' || (!this.open_ && id === this.house[this.me.y * WIDE + this.me.x])) return null;
+    const { roof, y: top, h } = this.places.houses[id];
+    return y === top + ((h - 1) >> 1) ? 'ridge' : roof;
   }
+  under(y) { return y >= DEEP; }
 
   hides(x, y) {
-    const t = this.tile(x, y);
-    return !t || !!GROUND[t.ground].hides || !!THING[t.thing]?.hides;
+    if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return true;
+    const i = y * WIDE + x;
+    return !!GROUND[GROUNDS[this.ground[i]]].hides || !!THING[THINGS[this.thing[i] - 1]]?.hides;
   }
-  sees(x, y) { return !!this.tile(x, y) && this.visible[y * WIDE + x] === 1; }
-  knows(x, y) { return !!this.tile(x, y) && this.known[y * WIDE + x] === 1; }
+  sees(x, y) { return x >= 0 && y >= 0 && x < WIDE && y < HIGH && (this.open_ || this.visible[y * WIDE + x] === 1); }
+  knows(x, y) { return x >= 0 && y >= 0 && x < WIDE && y < HIGH && (this.open_ || this.known[y * WIDE + x] === 1); }
 
   // What I see from where I stand: far by day, near by night but for what a
-  // lamp lights. A house is seen whole when any of it is. `light` is a tile
-  // lit from the sky (the dragon's head), and what lies round it is seen
-  // whatever stands between.
-  look(night = this.night, light = null) {
+  // lamp lights. A house is seen whole when any of it is.
+  look(night = this.night) {
     const { me, visible, known, lamp } = this;
     this.night = night;
     visible.fill(0);
-    const reach = lerp(28, 7.5, night), houses = new Set();
-    const see = (x, y) => {
-      const tile = this.tile(x, y);
-      if (!tile) return;
-      visible[y * WIDE + x] = 1;
-      if (this.roofed(x, y)) houses.add(tile.house);
-    };
-    lookAround(me.x, me.y, 30, (x, y) => this.hides(x, y), (x, y) => {
-      if (Math.hypot(x - me.x, y - me.y) <= reach || (this.tile(x, y) && lamp[y * WIDE + x] > 0.12)) see(x, y);
+    const reach = this.under(me.y) ? 7 : lerp(30, 8, night), houses = new Set();
+    lookAround(me.x, me.y, 32, (x, y) => this.hides(x, y), (x, y) => {
+      if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return;
+      const i = y * WIDE + x;
+      if (Math.hypot(x - me.x, y - me.y) > reach && lamp[i] < 0.12) return;
+      visible[i] = known[i] = 1;
+      if (this.house[i] && this.roof(x, y)) houses.add(this.house[i]);
     });
-    if (light) for (let y = light[1] - 6; y <= light[1] + 6; y++) for (let x = light[0] - 6; x <= light[0] + 6; x++) {
-      if (Math.hypot(x - light[0], y - light[1]) < 6) see(x, y);
+    for (const id of houses) {
+      const h = this.places.houses[id];
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) visible[y * WIDE + x] = known[y * WIDE + x] = 1;
     }
-    if (houses.size) this.tiles.forEach((t, i) => { if (houses.has(t.house)) visible[i] = 1; });
-    for (let i = 0; i < known.length; i++) known[i] |= visible[i];
   }
 
   say(now, line) { this.log.push({ when: now, ...line }); }
-  standing(x, y) { return this.actors.find(a => a.life > 0 && a.x === x && a.y === y); }
+  standing(x, y) { return this.at.get(y * WIDE + x); }
 
-  // Whether `who` can be there: fish in water, the rest on land.
+  // Whether `who` can be there: what swims in deep water, the rest on land.
   open(who, x, y) {
-    const t = this.tile(x, y);
-    if (!t) return false;
-    return who === 'fish' ? t.ground === 'water' : !GROUND[t.ground].blocks && !THING[t.thing]?.blocks;
+    if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return false;
+    const i = y * WIDE + x, g = GROUND[GROUNDS[this.ground[i]]], t = THING[THINGS[this.thing[i] - 1]];
+    return !t?.blocks && (WHO[who].swims ? !!g.wet && !!g.blocks : !g.blocks);
   }
 
   // I step, or strike the foe who stands there (a friend changes places with
-  // me); then everyone else takes a turn. False when the way is blocked.
+  // me); then everyone near takes a turn. False when the way is blocked.
   go(dx, dy, now) {
     const { me } = this, x = me.x + dx, y = me.y + dy;
     if (dx || dy) {
@@ -235,27 +182,46 @@ class World {
       else if (other && !this.open(other.who, me.x, me.y)) return false;
       else if (!this.open('me', x, y)) return false;
       else {
-        if (other) this.walk(other, me.x, me.y, now);
+        this.at.delete(me.y * WIDE + me.x);
+        if (other) (this.at.delete(y * WIDE + x), this.walk(other, me.x, me.y, now));
         this.walk(me, x, y, now);
+        // A cave mouth or a stair leads on.
+        const way = this.places.links.get(y * WIDE + x);
+        if (way) {
+          const there = this.standing(...way);
+          if (there) (this.at.delete(way[1] * WIDE + way[0]), this.actors.splice(this.actors.indexOf(there), 1));
+          this.walk(me, ...way, now);
+          me.from = way;
+        }
       }
     }
     this.look();
-    // Somewhere I had not been is told of once.
-    const come = this.places.findIndex(([here]) => here(this.tile(me.x, me.y), me.x));
-    if (come >= 0) this.say(now, this.places.splice(come, 1)[0][1]);
+    const site = this.site();
+    if (site && !this.been.has(site)) {
+      this.been.add(site);
+      this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
+    }
     this.turn++;
-    for (const a of this.actors) if (a !== me && a.life > 0) this.think(a, now);
+    if (this.turn % 12 === 0 && me.life < MY_LIFE) me.life++;
+    this.live(now, me.x, me.y);
     return true;
   }
 
+  // Everyone within reach of a place takes a turn.
+  live(now, x, y) {
+    for (const a of [...this.actors]) if (a !== this.me && a.life > 0 && Math.abs(a.x - x) < 44 && Math.abs(a.y - y) < 34) this.think(a, now);
+  }
+
   walk(a, x, y, now) {
+    if (this.at.get(a.y * WIDE + a.x) === a) this.at.delete(a.y * WIDE + a.x);
     a.from = [a.x, a.y];
     [a.x, a.y, a.moved] = [x, y, now];
+    this.at.set(y * WIDE + x, a);
   }
 
   strike(a, b, now) {
     const mine = a === this.me;
-    const deed = this.pick(mine ? [DEED.slash, DEED.stab] : [DEED.bite, DEED.claw]);
+    const deed = this.pick(mine ? [DEED.slash, DEED.stab] : a.who === 'bandit' ? [DEED.slash, DEED.stab] : [DEED.bite, DEED.claw]);
     const harm = 1 + Math.floor(this.random() * (mine ? 3 : 2));
     this.say(now, strike(a.who, deed, b.who, this.pick(PARTS), mine ? GEAR.sword : null));
     this.pops.push({ x: b.x, y: b.y, when: now, harm, mine: b === this.me });
@@ -263,41 +229,43 @@ class World {
     b.hurt = now;
     // (I cannot die yet: there is no game to lose so far.)
     b.life = Math.max(b.life - harm, b === this.me ? 1 : 0);
-    if (harm > 1) this.tile(b.x, b.y).blood = true;
-    if (!b.life) this.say(now, death(b.who));
+    if (harm > 1) this.blood[b.y * WIDE + b.x] = 1;
+    if (!b.life) (this.at.delete(b.y * WIDE + b.x), this.say(now, death(b.who)));
   }
 
   think(a, now) {
-    const dx = this.me.x - a.x, dy = this.me.y - a.y;
-    const far = Math.max(Math.abs(dx), Math.abs(dy));
-    const met = this.sees(a.x, a.y);
+    const dx = this.me.x - a.x, dy = this.me.y - a.y, far = Math.max(Math.abs(dx), Math.abs(dy));
+    const met = !this.open_ && this.sees(a.x, a.y) && !this.roof(a.x, a.y);
     if (met && far <= 8 && WHO[a.who].one && !this.met.has(a.who)) {
       this.met.add(a.who);
       this.say(now, sight(a.who));
     }
-    let step;
-    if (hostile(a.who)) {
+    let step = null;
+    // (Sight goes both ways.)
+    if (hostile(a.who) && met && far <= 8) {
       if (Math.abs(dx) + Math.abs(dy) === 1) return this.strike(a, this.me, now);
-      // (Sight goes both ways.)
-      if (far > 8 || !met) return;
       step = this.way([a.x, a.y], [this.me.x, this.me.y]);
-      if (!step) return;
-    } else {
-      if (this.random() > 0.22) return;
+    }
+    if (!step) {
+      if (this.random() > (STILL[a.who] ?? 0.2)) return;
       step = this.pick(WAYS);
+      // Nobody strays far from where they belong.
+      if (Math.abs(a.x + step[0] - a.home[0]) > 9 || Math.abs(a.y + step[1] - a.home[1]) > 9) return;
     }
     const x = a.x + step[0], y = a.y + step[1];
-    if (this.open(a.who, x, y) && !this.standing(x, y)) this.walk(a, x, y, now);
+    if (THINGS[this.thing[y * WIDE + x] - 1] === 'gate' && WHO[a.who].herd) return;
+    if (this.open(a.who, x, y) && !this.standing(x, y) && !this.places.links.has(y * WIDE + x)) this.walk(a, x, y, now);
   }
 
-  // The first step of a shortest way over land from one tile to another, or
-  // none (searched from its end, so that the start is met from the step).
+  // The first step of a shortest way over land from one tile to another near
+  // it, or none (searched from its end, so that the start is met from the
+  // step).
   way(from, to) {
     const been = new Set([to[1] * WIDE + to[0]]), next = [to];
     for (const [x, y] of next) for (const [dx, dy] of WAYS) {
       const u = x + dx, v = y + dy;
       if (u === from[0] && v === from[1]) return [-dx, -dy];
-      if (been.has(v * WIDE + u) || !this.open('me', u, v)) continue;
+      if (been.size > 900 || been.has(v * WIDE + u) || !this.open('me', u, v)) continue;
       been.add(v * WIDE + u);
       next.push([u, v]);
     }
@@ -307,34 +275,46 @@ class World {
   // What I see at a tile or remember there, for the card.
   seen(x, y) {
     if (!this.knows(x, y)) return null;
-    if (this.roofed(x, y)) return { noun: GROUND.roof, tone: 'plain' };
+    const roof = this.roof(x, y), t = this.tile(x, y);
+    if (roof) return { noun: GROUND[roof], tone: 'plain' };
     const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
-    const t = this.tile(x, y);
-    if (!t) return null;
-    const noun = THING[t.thing] ?? GROUND[t.ground];
-    return { noun, tone: 'plain' };
+    return { noun: THING[t.thing] ?? GROUND[t.ground], tone: 'plain' };
   }
 
-  // What is most worth a look near me: a foe, then anyone, then a thing.
-  notable() {
-    const { me } = this;
-    const far = (x, y) => Math.max(Math.abs(x - me.x), Math.abs(y - me.y));
-    const others = this.actors.filter(a => a !== me && a.life > 0 && this.sees(a.x, a.y) && !this.roofed(a.x, a.y));
-    const nearest = (list, reach) => list.filter(a => far(a.x, a.y) <= reach).sort((a, b) => far(a.x, a.y) - far(b.x, b.y))[0];
-    const who = nearest(others.filter(a => hostile(a.who)), 6) ?? nearest(others, 3);
-    if (who) return this.seen(who.x, who.y);
-    const things = [];
-    for (let y = me.y - 3; y <= me.y + 3; y++) for (let x = me.x - 3; x <= me.x + 3; x++) {
-      if (this.sees(x, y) && this.tile(x, y).thing && !this.roofed(x, y)) things.push({ x, y });
+  // What is most worth a look near a place: a foe, then anyone, then a thing.
+  notable(cx = this.me.x, cy = this.me.y) {
+    let best = null, top = Infinity;
+    for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 6; x <= cx + 6; x++) {
+      if (!this.sees(x, y) || this.roof(x, y)) continue;
+      const far = Math.max(Math.abs(x - cx), Math.abs(y - cy)), a = this.standing(x, y);
+      const rank = a && a !== this.me ? (hostile(a.who) ? far : far <= 3 ? 10 + far : Infinity) : !a && this.thing[y * WIDE + x] && far <= 3 ? 20 + far : Infinity;
+      if (rank < top) [best, top] = [[x, y], rank];
     }
-    const thing = nearest(things, 3);
-    if (thing) return this.seen(thing.x, thing.y);
-    const ground = GROUND[this.tile(me.x, me.y).ground];
-    return { noun: ground, tone: 'plain' };
+    return best ? this.seen(...best) : { noun: GROUND[this.tile(cx, cy).ground], tone: 'plain' };
   }
 
-  place() {
-    return this.me.x < 36 ? ['柳河村', 'Willow River Village'] : this.me.x < 58 ? ['竹林', 'Bamboo Forest'] : ['古寺', 'Old Temple'];
+  // The place that a tile is in, if it has a name.
+  site(x = this.me.x, y = this.me.y) {
+    return this.places.sites.find(s => x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h && !!s.under === this.under(y));
+  }
+  // What it is called there: by its name, or by what grows about.
+  place(x = this.me.x, y = this.me.y) {
+    const site = this.site(x, y);
+    if (site) return [site.zh, site.en];
+    const count = {};
+    for (let v = y - 6; v <= y + 6; v += 2) for (let u = x - 8; u <= x + 8; u += 2) {
+      const t = this.tile(u, v);
+      if (!t) continue;
+      if (THING[t.thing]?.tree) count[t.thing] = (count[t.thing] ?? 0) + 9;
+      count[t.ground] = (count[t.ground] ?? 0) + 1;
+    }
+    const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (THING[most]) return [THING[most].zh + '林', `${upper([[THING[most].en.replace(/( blossom)? tree$/, '')]])[0][0]} Forest`];
+    return {
+      deep: ['大海', 'Open Sea'], shallow: ['水边', 'Water\'s Edge'], lake: ['湖上', 'On the Lake'], water: ['河边', 'Riverside'], beach: ['海滩', 'Seashore'],
+      sand: ['河滩', 'Sandbank'], desert: ['大漠', 'Great Desert'], steppe: ['草原', 'Steppe'], marsh: ['沼泽', 'Marshland'], snow: ['雪原', 'Snowfield'],
+      rock: ['山脚', 'Foothills'], mountain: ['群山', 'Mountains'], peak: ['高峰', 'High Peaks'], falls: ['瀑布', 'Waterfall'], road: ['路上', 'On the Road'],
+    }[most] ?? ['野外', 'Open Country'];
   }
 }

@@ -1,8 +1,7 @@
-// The page: the game showing itself, or in your hands; the words beside the
-// map; and a card for whatever is pointed at.
+// The page: the land showing itself, or in your hands; the words beside the
+// map; a card for whatever is pointed at; and a map of the whole.
 
 const $ = id => document.getElementById(id);
-const SEED = 8;
 
 const make = (tag, props = {}, ...children) => {
   const e = Object.assign(document.createElement(tag), props);
@@ -10,21 +9,29 @@ const make = (tag, props = {}, ...children) => {
   return e;
 };
 
-let render, glyphs, scene;
-let story, playing = null, now = 0, paused = false;
+let render, glyphs, scene, atlas;
+let seed, world, tour = null, now = 0, paused = false;
 let dot = 2;                      // canvas pixels to one of the face's
 let pointed = null, kept = null;  // what the pointer is on, and what was clicked
 let card = null, said = 0, told = '', looked = '';
 
-const world = () => playing ?? story.world;
-
+// Begins to show the world, or to play it. (Each has it fresh: what lived
+// while it was shown did not happen.)
 function begin(play) {
-  playing = play ? new World(SEED) : null;
-  if (!play) story = new Story(SEED);
+  world = new World(seed);
+  tour = play ? null : new Tour(world);
   [now, said, card, told, looked, kept, pointed] = [0, 0, null, '', '', null, null];
   scene?.begin();
+  atlas?.begin(world);
   $('log').replaceChildren();
   $('play').textContent = play ? '看 Watch' : '玩 Play';
+  location.hash = seed;
+}
+
+// Another world.
+function anew() {
+  seed = 1 + Math.floor(Math.random() * 99999);
+  begin(!tour);
 }
 
 // ------------------------------------------------------------ the words
@@ -47,7 +54,7 @@ const zh = runs => make('p', { lang: 'zh' }, ...runs.flatMap(run => wordsOf(...r
 const en = runs => make('p', { lang: 'en' }, ...runs.map(([text, tone]) => make('span', { className: tone, textContent: text })));
 
 function hearWhatIsSaid() {
-  const { log } = world();
+  const { log } = world;
   for (; said < log.length; said++) {
     $('log').prepend(make('li', {}, zh(log[said].zh), en(log[said].en)));
     if ($('log').children.length > 14) $('log').lastChild.remove();
@@ -55,7 +62,7 @@ function hearWhatIsSaid() {
 }
 
 function showCard() {
-  const seen = pointed ?? kept ?? world().notable();
+  const seen = pointed ?? kept ?? world.notable(...(tour ? tour.eye(now).map(Math.round) : []));
   const asked = !!(pointed ?? kept);
   // It is held a moment, or it would flicker as I walk.
   const due = !card || asked || card.asked || now - card.since > 0.8 || (seen.tone === 'foe' && card.tone !== 'foe');
@@ -82,7 +89,7 @@ function showCard() {
 }
 
 function showState(sky) {
-  const w = world(), [place, where] = w.place(), [time, when] = hour(sky);
+  const w = world, [place, where] = w.place(...(tour ? tour.spot.at : [])), [time, when] = hour(sky);
   const all = [place, time, w.me.life, Dictionary.longest].join();
   if (all === told) return;
   told = all;
@@ -103,25 +110,56 @@ function fit() {
   if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
 }
 
-// What I see changes as I move, as night falls, and as the dragon goes by.
+// What I see changes as I move and as night falls.
 function look(sky) {
-  const head = sky.dragon === null ? null : dragonAt(sky.dragon).map(v => Math.floor(v / TILE));
-  const all = [world().me.x, world().me.y, Math.round(sky.night * 24), head].join();
-  if (all === looked) return;
+  const all = [world.me.x, world.me.y, Math.round(sky.night * 24)].join();
+  if (tour || all === looked) return;
   looked = all;
-  world().look(sky.night, head);
+  world.look(sky.night);
 }
 
 function frame() {
   fit();
-  const sky = playing ? turning(playing.turn) : filmed(now);
-  if (!playing) story.play(now);
+  tour?.play(now);
+  const sky = tour ? tour.sky() : turning(world);
   look(sky);
-  scene.build(world(), sky, now, render.canvas.width / dot, render.canvas.height / dot);
+  scene.build(world, sky, now, render.canvas.width / dot, render.canvas.height / dot, tour?.eye(now));
   render.draw(scene, glyphs, dot);
+  atlas.draw(now);
   hearWhatIsSaid();
   showState(sky);
   showCard();
+}
+
+// ------------------------------------------------------------ the map
+
+// The whole land, a pixel a tile: what is known of it, and where I am.
+class Atlas {
+  constructor(canvas) {
+    this.canvas = Object.assign(canvas, { width: WIDE, height: DEEP });
+    this.pen = canvas.getContext('2d');
+    canvas.onclick = e => {
+      const [x, y] = [e.offsetX / canvas.clientWidth * WIDE, e.offsetY / canvas.clientHeight * DEEP].map(Math.floor);
+      if (tour) (tour.next(now, { at: [x, y], when: 'noon', stay: true }), this.toggle());
+    };
+  }
+  begin(of) { this.world = of; this.turn = null; }
+  toggle() { this.canvas.hidden = !this.canvas.hidden; this.turn = null; }
+  draw(now) {
+    if (this.canvas.hidden || this.turn === (this.turn = `${this.world.turn} ${Math.floor(now * 3)}`)) return;
+    const { world: w, pen } = this, image = pen.createImageData(WIDE, DEEP), out = new Uint32Array(image.data.buffer);
+    for (let i = 0; i < out.length; i++) {
+      if (!w.open_ && !w.known[i]) { out[i] = 0xff2c1c1a; continue; }
+      const thing = THINGS[w.thing[i] - 1], house = w.places.houses[w.house[i]];
+      const hex = house ? LOOK.ground[house.roof][0] : THING[thing]?.tree || THING[thing]?.ore ? LOOK.thing[thing] : LOOK.ground[GROUNDS[w.ground[i]]][0];
+      // (A tree is a dot of its colour on the green.)
+      const by = THING[thing]?.tree ? 0.72 : 1;
+      out[i] = 0xff000000 | ((hex & 255) * by) << 16 | ((hex >> 8 & 255) * by) << 8 | (hex >> 16 & 255) * by;
+    }
+    pen.putImageData(image, 0, 0);
+    const [x, y] = tour ? tour.eye(now) : [w.me.x, w.me.y];
+    if (Math.floor(now * 3) % 2 || paused) (pen.fillStyle = '#fff', pen.fillRect(x - 3, y, 7, 1), pen.fillRect(x, y - 3, 1, 7));
+  }
 }
 
 let last = 0;
@@ -129,7 +167,6 @@ function loop(time) {
   const dt = Math.min((time - last) / 1000, 0.1);
   last = time;
   if (!paused) now += dt;
-  if (!playing && now >= LONG) begin(false);
   walk();
   frame();
   requestAnimationFrame(loop);
@@ -147,19 +184,23 @@ let due = 0;
 
 // A step a press, and more while it is held.
 function walk() {
-  if (!playing || !held.size || now < due) return;
-  playing.go(...[...held.values()].at(-1), now);
+  if (tour || !held.size || now < due) return;
+  world.go(...[...held.values()].at(-1), now);
   due = now + STEP;
 }
 
 function key(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'Escape' && kept) kept = null;
-  else if (e.code === 'Escape' && playing) begin(false);
-  else if (e.code === 'Enter') begin(!playing);
-  else if (e.code === 'Space' && !playing) paused = !paused;
+  else if (e.code === 'Escape' && !$('atlas').hidden) atlas.toggle();
+  else if (e.code === 'Escape' && !tour) begin(false);
+  else if (e.code === 'Enter') begin(!!tour);
+  else if (e.code === 'KeyM') atlas.toggle();
+  else if (e.code === 'KeyR') anew();
+  else if (e.code === 'Tab' && tour) tour.next(now);
+  else if (e.code === 'Space' && tour) paused = !paused;
   else if (KEYS[e.code]) {
-    if (!playing) begin(true);
+    if (tour) begin(true);
     // (What was under the pointer has moved on.)
     kept = pointed = null;
     paused = false;
@@ -168,7 +209,7 @@ function key(e) {
   e.preventDefault();
 }
 
-const under = e => world().seen(...[e.clientX, e.clientY].map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE)));
+const under = e => world.seen(...[e.clientX, e.clientY].map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE)));
 
 // ------------------------------------------------------------ the start
 
@@ -181,14 +222,18 @@ async function start() {
   glyphs = new Glyphs(render.gl);
   scene = new Scene(glyphs);
   $('gear').append(...Object.values(GEAR).map(g => make('li', {}, zh([[g.zh, 'gear', g]]), en([[g.en, 'faint']]))));
-  $('play').onclick = () => { $('play').blur(); begin(!playing); };
+  atlas = new Atlas($('atlas'));
+  $('play').onclick = () => { $('play').blur(); begin(!!tour); };
+  $('map-key').onclick = () => { $('map-key').blur(); atlas.toggle(); };
+  $('new').onclick = () => { $('new').blur(); anew(); };
+  // `#8` is that world; `#8@3` its third sight, still.
+  const [of, sight] = location.hash.slice(1).split('@').map(Number);
+  seed = of || 1 + Math.floor(Math.random() * 99999);
   begin(false);
-  // `#8.6` is that second of the walk, still.
-  const still = +location.hash.slice(1);
-  if (still) {
-    fit();
-    for (; now < still; now += 1 / 30) (story.play(now), look(filmed(now)), scene.build(story.world, filmed(now), now, render.canvas.width / dot, render.canvas.height / dot));
-    paused = true;
+  if (sight >= 0) {
+    while (tour.n < sight % tour.list.length) tour.next(0);
+    tour.spot = { ...tour.spot, stay: true };
+    now = 1;
   }
   addEventListener('keydown', key);
   addEventListener('keyup', e => held.delete(e.code));
@@ -203,7 +248,7 @@ async function start() {
   dictionaryCame = text => {
     Dictionary.read(text);
     card = pointed = null;
-    said = Math.max(world().log.length - 14, 0);
+    said = Math.max(world.log.length - 14, 0);
     $('log').replaceChildren();
   };
   document.body.append(make('script', { src: 'cedict.js' }));

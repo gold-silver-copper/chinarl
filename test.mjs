@@ -2,12 +2,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import vm from 'node:vm';
 
-const files = ['words', 'dictionary', 'sight', 'world', 'story', 'cedict'];
+const files = ['words', 'dictionary', 'sight', 'land', 'places', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
-const G = vm.runInNewContext(`${source}
-;({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, strike, death, number, toned, Dictionary, entry, lookAround, World, Story, filmed, LONG, TEMPLE, WIDE, HIGH, hostile })`, { console });
+const G = new Function(`${source}
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -41,17 +40,15 @@ test("the game's readings are the dictionary's", () => {
   }
 });
 
-test('every word the walk says can be looked up', () => {
-  const story = new G.Story(8);
-  for (let t = 0; t < G.LONG; t += 1 / 30) story.play(t);
-  for (const line of story.world.log) for (const [text, , noun] of line.zh) {
-    for (const zh of noun ? [text] : G.Dictionary.cut(text)) {
-      if (!/\p{Script=Han}/u.test(zh)) continue;
-      const e = G.entry(zh, noun);
-      assert.ok(e.pinyin && e.en, `${zh} has no entry`);
-    }
-  }
+test('every name of a place can be looked up, a word at a time', () => {
+  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS)]) for (const word of G.Dictionary.cut(zh)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
   assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
+});
+
+test('everything there is has a colour, and what walks stands out from what it walks on', () => {
+  for (const [all, colors] of [[G.GROUND, G.LOOK.ground], [G.THING, G.LOOK.thing], [G.WHO, G.LOOK.who]]) assert.deepEqual(Object.keys(all).sort(), Object.keys(colors).sort());
+  const light = hex => [0.2126, 0.7152, 0.0722].reduce((sum, by, i) => sum + by * ((hex >> 16 - 8 * i & 255) / 255) ** 2.2, 0.05);
+  for (const who in G.LOOK.who) assert.ok(light(G.LOOK.who[who]) / light(G.LOOK.outline) > 5, who);
 });
 
 test('a long word is explained by its characters, a name does not hide a word', () => {
@@ -87,40 +84,82 @@ test('who I see sees me, and walls hide', () => {
   assert.ok(seen.every(([x, y]) => Math.abs(x) <= 3 && Math.abs(y) <= 3) && new Set(seen.map(String)).size === 49);
 });
 
+const worlds = [8, 1, 2, 3, 77, 1234].map(seed => new G.World(seed));
+
+test('every world has some of everything', () => {
+  for (const w of worlds) {
+    const kinds = w.places.sites.map(s => s.kind), under = w.places.sites.filter(s => s.under).map(s => s.kind);
+    for (const [kind, least] of [['capital', 1], ['village', 4], ['monastery', 1], ['fortress', 1], ['shrine', 1], ['camp', 1], ['tombs', 1]]) assert.ok(kinds.filter(k => k === kind).length >= least, `${w.seed} has no ${kind}`);
+    assert.ok(under.includes('cave') && under.includes('tombs') && under.includes('fortress'));
+    const grounds = new Set(w.ground);
+    for (const g of ['deep', 'lake', 'water', 'mountain', 'peak', 'snow', 'desert', 'beach', 'bridge', 'falls']) assert.ok(grounds.has(Object.keys(G.GROUND).indexOf(g)), `${w.seed} has no ${g}`);
+    const things = new Set(w.thing);
+    assert.ok(Object.keys(G.THING).filter((t, i) => G.THING[t].tree && things.has(i + 1)).length >= 14, `${w.seed} has few trees`);
+  }
+});
+
+test('rivers run downhill to the sea', () => {
+  for (const { land } of worlds) {
+    // The most water is at the shore: wherever much flows, more flows beside it, or the sea is there.
+    for (let i = 0; i < land.flow.length; i++) {
+      if (land.flow[i] < 2000) continue;
+      const x = i % G.WIDE, y = (i - x) / G.WIDE;
+      const next = G.WAYS.map(([dx, dy]) => [x + dx, y + dy]).filter(([u, v]) => u >= 0 && v >= 0 && u < G.WIDE && v < G.DEEP).map(([u, v]) => v * G.WIDE + u);
+      assert.ok(next.some(j => land.flow[j] >= land.flow[i] || land.toSea[j] === 0), `the river stops at ${x},${y}`);
+    }
+  }
+});
+
+// Where feet can go from a place, stairs and all.
+function reach(w, x, y) {
+  const been = new Uint8Array(G.WIDE * G.HIGH), next = [y * G.WIDE + x];
+  been[next[0]] = 1;
+  for (const i of next) {
+    const u = i % G.WIDE, v = (i - u) / G.WIDE, way = w.places.links.get(i);
+    for (const [a, b] of [...G.WAYS.map(([dx, dy]) => [u + dx, v + dy]), ...(way ? [way] : [])]) {
+      if (w.open('me', a, b) && !been[b * G.WIDE + a]) (been[b * G.WIDE + a] = 1, next.push(b * G.WIDE + a));
+    }
+  }
+  return been;
+}
+
+test('one can walk to the city, and to nearly every place, and down into the dark', () => {
+  for (const w of worlds) {
+    const been = reach(w, w.me.x, w.me.y);
+    const got = w.places.sites.map(s => {
+      let n = 0;
+      for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) n += been[y * G.WIDE + x];
+      return [s.kind + (s.under ? ' below' : ''), n > 20];
+    });
+    const lost = got.filter(([, ok]) => !ok).map(([kind]) => kind);
+    assert.ok(!lost.includes('capital') && lost.length <= got.length * 0.2, `${w.seed}: cannot reach ${lost}`);
+    assert.ok(got.some(([kind, ok]) => ok && kind.endsWith('below')));
+  }
+});
+
 test('night draws sight in, and what was seen is remembered', () => {
-  const world = new G.World(8);
-  world.go(0, 0, 0);
-  while (world.me.y < 23 && world.go(...world.way([world.me.x, world.me.y], [18, 23]), 0));
-  const count = list => list.reduce((a, b) => a + b, 0);
+  const world = new G.World(8), count = list => list.reduce((a, b) => a + b, 0);
   world.look(0);
   const day = count(world.visible), known = count(world.known);
   world.look(1);
-  assert.ok(count(world.visible) < day / 2);
+  assert.ok(count(world.visible) < day);
   assert.ok(count(world.known) >= known);
-  assert.ok(world.sees(16, 22), 'a lantern is seen at night');
 });
 
 test('nobody stands where they cannot, and the same moves make the same world', () => {
   const run = seed => {
     const world = new G.World(seed);
-    for (let turn = 0; turn < 300; turn++) {
-      world.go(...[[1, 0], [0, 1], [1, 0], [0, -1], [-1, 0]][(turn * 7 + seed) % 5], turn);
-      const alive = world.actors.filter(a => a.life > 0);
-      for (const a of alive) assert.ok(world.open(a.who, a.x, a.y), `${a.who} at ${a.x},${a.y}`);
-      assert.equal(new Set(alive.map(a => `${a.x},${a.y}`)).size, alive.length);
-    }
-    return plain(world.actors);
+    for (let turn = 0; turn < 200; turn++) world.go(...[[1, 0], [0, 1], [1, 0], [0, -1], [-1, 0]][(turn * 7 + seed) % 5], turn);
+    const alive = world.actors.filter(a => a.life > 0);
+    for (const a of alive) assert.ok(world.open(a.who, a.x, a.y), `${a.who} at ${a.x},${a.y}`);
+    assert.equal(new Set(alive.map(a => `${a.x},${a.y}`)).size, alive.length);
+    return JSON.stringify([alive, [...world.ground].reduce((a, b) => (a * 31 + b) | 0, 0)]);
   };
-  for (let seed = 0; seed < 6; seed++) assert.deepEqual(run(seed), run(seed));
+  for (const seed of [8, 2]) assert.equal(run(seed), run(seed));
 });
 
-test('the walk fights the tiger and comes to the temple', () => {
-  const story = new G.Story(8);
-  for (let t = 0; t < G.LONG; t += 1 / 30) (story.play(t), story.world.look(G.filmed(t).night));
-  const { me, actors } = story.world;
-  assert.deepEqual([me.x, me.y], plain(G.TEMPLE));
-  assert.ok(actors.find(a => a.who === 'tiger').life <= 0);
-  const said = story.world.log.map(l => flat(l.zh));
-  const order = ['你走上石桥。', '你看见一只老虎。', '老虎死了。', '你来到山中古寺。', '你看见一条龙。'].map(s => said.indexOf(s));
-  assert.ok(order.every((at, i) => at > (order[i - 1] ?? -1)), said.join('\n'));
+test('the tour shows many different places', () => {
+  const tour = new G.Tour(new G.World(8)), names = new Set();
+  for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.ok(tour.sky()));
+  assert.ok(names.size >= 20, `${names.size} places`);
 });

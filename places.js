@@ -283,7 +283,10 @@ class Places extends Builder {
       if (!t || t.house || on(u, v) || GROUND[t.ground].blocks || GROUND[t.ground].wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2) || !cleared(u, v, w * 0.82) || (v > my + 9 && v < my + 18 && Math.abs(Math.abs(u - mx) - 14) < 7)) return;
       const step = i => Math.floor(slope(i)), i = v * WIDE + u;
       const bank = step(i) !== step(i + 1) || step(i) !== step(i + WIDE);
-      this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
+      // Some of the steps grow what the village lives by.
+      const own = ((step(i) % 5) + 5) % 5 < 2 && !['rice', 'greens'].includes(trade.crops[0]) && !(cold && THING[trade.crops[0]].tree) ? trade.crops[0] : null;
+      if (own) this.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || this.random() > 0.7 ? null : own);
+      else this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
     });
     let yards = 0;
     if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {

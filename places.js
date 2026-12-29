@@ -1331,7 +1331,7 @@ class Places extends Builder {
             }
             return;
           }
-          if (far.get(i) > 60) return;
+          if (far.get(i) > 160) return;
           for (const [dx, dy] of WAYS) {
             const u = x + dx, v = y + dy, j = v * WIDE + u, g = GROUNDS[world.ground[j]];
             if (u < 1 || v < 1 || u >= WIDE - 1 || v >= DEEP - 1 || (world.house[j] === id && !world.open('me', u, v))) continue;

@@ -735,11 +735,14 @@ class Places extends Builder {
       const t = world.tile(u, v), c = this.random();
       if (t.house || t.thing) return;
       if (t.ground === 'plaza' && dx % 2 && dy % 2 && c < 0.75) (this.set(u, v, this.pick(['stall', 'stall', ...STOCK.market, ...STOCK.kitchen])), c < 0.5 && this.live(this.among('market'), u, v - 1));
-      else if (t.ground === 'soil' && c < 0.08) this.set(u, v, this.pick(['willow', 'pagodaTree', 'jar', '柴', 'hay', 'well', 'plum', 'lantern']));
+      else if (t.ground === 'soil' && !lanes(dx, dy) && chance(world.seed, 71, u >> 2, v >> 2) < 0.45) {
+        // A household's kitchen garden, one crop to a bed.
+        this.put(u, v, 'field', (u + v * 3) % 4 ? flora('farm', this.land.warmth[v * WIDE + u] * 100, chance(world.seed, 72, u >> 2, v >> 2)) : null);
+      } else if (t.ground === 'soil' && c < 0.12) this.set(u, v, this.pick(['willow', 'pagodaTree', 'jar', '柴', 'hay', 'well', 'plum', 'lantern']));
       else if (t.ground === 'street' && c < 0.13) this.live(this.among(c < 0.05 ? 'market' : 'street'), u, v);
     });
     this.set(mx, my, round ? 'banyan' : 'arch');
-    for (let i = 0; i < 6; i++) this.live(this.pick(['dog', 'cat', 'hen', 'donkey', '犬', 'mule']), x + this.upto(w), y + this.upto(h));
+    for (let i = 0; i < 6; i++) this.live(this.pick(['dog', 'cat', 'hen', 'donkey', '犬', 'mule', 'gander', '獒']), x + this.upto(w), y + this.upto(h));
   }
 
   // Where horses are bred: long paddocks, a colour of coat to each.
@@ -941,7 +944,7 @@ class Places extends Builder {
       }
     }
     const dry = hollow.filter(([u, v]) => world.tile(x + u, y + v).ground === 'cavern');
-    for (let i = 0; i < 16; i++) { const [u, v] = this.pick(dry); this.live(this.pick(['bat', 'bat', 'bat', 'spider', 'rat', 'snake']), x + u, y + v); }
+    for (let i = 0; i < 16; i++) { const [u, v] = this.pick(dry); this.world.settle(drawn_(FAUNA.cave, this.random()), x + u, y + v); }
     // In at the top, under an open tile's northern neighbour.
     const [u, v] = dry.filter(([a, b]) => open[b + 1]?.[a] && world.tile(x + a, y + b + 1).ground === 'cavern').sort((a, b) => a[1] - b[1])[0];
     this.stand(x + u, y + v + 1, null);
@@ -1011,7 +1014,7 @@ class Places extends Builder {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;
       const c = this.random();
       if (c < 0.6) this.stand(u, v, c < 0.06 ? 'gold' : c < 0.12 ? 'chest' : c < 0.42 ? this.pick(STOCK.tomb) : c < 0.48 ? 'bones' : 'candle');
-      else if (c < 0.7) this.live(this.pick(['corpse', 'rat', 'spider']), u, v);
+      else if (c < 0.7) this.live(this.pick(['corpse', 'rat', 'spider', '蠹', '虱', '蚤']), u, v);
     }
     this.live('ghost', mid - 2, heart + 1);
     this.live('corpse', mid + 2, heart - 1);

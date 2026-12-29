@@ -461,9 +461,9 @@ const ANIMALS = `
   蛭 水蛭 shuǐzhì leech 条 1 paddy:2,marsh:2 k
   蚊 蚊子 wénzi mosquito 只 1 marsh:4x5,paddy:2x4 s flies
   蝇 苍蝇 cāngying fly 只 1 grass:1x3 k flies
-  虱 虱子 shīzi louse 只 1 cave:1x3 w
-  蚤 跳蚤 tiàozao flea 只 1 cave:1x3 n
-  蠹 蠹虫 dùchóng bookworm 只 1 cave:1 n
+  虱 虱子 shīzi louse 只 1 cave:2x3 w
+  蚤 跳蚤 tiàozao flea 只 1 cave:2x3 n
+  蠹 蠹虫 dùchóng bookworm 只 1 cave:2x2 n
   螟 螟虫 míngchóng stem_borer 只 1 paddy:3x3 y
   蝻 蝗蝻 huángnǎn young_locust 只 1 steppe:1x7 g
   蚴 幼虫 yòuchóng larva 只 1 trees:2x2 w

@@ -164,7 +164,10 @@ class Builder {
       const line = lines[side];
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
-    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), all = [...(has ?? what.has), ...this.stock(kind)];
+    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), own = has ?? what.has;
+    // Its two chief things come first, the rest in any order: a small house has
+    // not room for all.
+    const all = [...own.slice(0, 2), ...this.shuffled([...own.slice(2), ...this.stock(kind)])];
     let room = Math.max(Math.floor(walls.length * 0.62), 1);
     for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);

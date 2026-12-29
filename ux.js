@@ -495,6 +495,11 @@ class Hand {
 (async () => {
   while (!$('making').hidden || !world || !Dictionary.words.size) await new Promise(d => later(d, 100));
   begin(true); tell('ready');
+  if (ASK.get('wolves')) {
+    const { me } = world;
+    for (const [dx, dy] of KEYS8.filter(([a, b]) => world.open('wolf', me.x + a, me.y + b)).slice(0, 4)) world.arrive('wolf', me.x + dx, me.y + dy);
+    world.look(0); world.turn++;
+  }
   if (!ASK.get('demo')) return;
   await new Promise(d => later(d, 900));
   const t = new Hand();

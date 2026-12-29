@@ -34,7 +34,7 @@ function sights(world) {
   const size = [24, 16], best = {};
   const kinds = {
     maple: [t => t.thing === 'maple', 'dusk'], bamboo: [t => t.thing === 'bamboo', 'rain'], blossom: [t => ['cherry', 'peach', 'plum'].includes(t.thing), 'noon'],
-    desert: [t => t.ground === 'desert', 'dusk'], taiga: [t => t.ground === 'snow' && t.on?.tree, 'snow'], falls: [t => t.ground === 'falls' ? 6 : 0, 'noon'],
+    desert: [t => t.ground === 'desert' || t.ground === 'dune', 'dusk'], taiga: [t => t.ground === 'snow' && t.on?.tree, 'snow'], falls: [t => t.ground === 'falls' ? 6 : 0, 'noon'],
     lake: [t => t.thing === 'lotus' ? 2 : ['lake', 'grass'].includes(t.ground) ? 0.4 : 0, 'mist'], coast: [t => t.thing === 'coconut' ? 5 : t.ground === 'beach' ? 1 : 0, 'noon'],
     karst: [t => t.ground === 'karst', 'mist'], reef: [t => t.thing === '珊' ? 2 : t.ground === 'reef', 'noon'], alpine: [t => t.ground === 'alpine', 'noon'], tundra: [t => t.ground === 'tundra', 'snow'], loess: [t => ['loess', 'gully'].includes(t.ground), 'dusk'], glacier: [t => t.ground === 'glacier', 'noon'],
     steppe: [t => t.ground === 'steppe', 'noon'], jungle: [t => ['banyan', 'lychee', 'banana', '桫', '槟', 'palm'].includes(t.thing), 'rain'], tidal: [t => t.ground === 'tidal' ? 2 : 0, 'dusk'],

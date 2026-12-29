@@ -78,6 +78,7 @@ const QUOTES = {
     orchard: ['诗经/木瓜', '投我以木桃', '琼瑶', 'She threw me a peach, and I gave her fine jade.'],
   },
   land: {
+    桃花溪: ['古文观止/陶渊明/桃花源记', '忽逢桃花林', '落英缤纷', 'Suddenly he came upon peach trees lining both banks for hundreds of paces, with no other trees among them. The grass was fresh and lovely; petals fell in profusion.'],
     大漠: ['唐诗三百首/李颀/古从军行', '野云', '大漠', 'Wild clouds for ten thousand li, no town, no wall; and rain and snow without end to the great desert.'],
     草原: ['唐诗三百首/白居易/赋得古原草送别', '离离', '枯荣', 'Thick, thick the grass on the plain; each year it withers once and once is green.'],
     雪原: ['唐诗三百首/柳宗元/江雪', '千山', '踪灭', 'From a thousand mountains the birds are gone; on ten thousand paths, not one footprint.'],

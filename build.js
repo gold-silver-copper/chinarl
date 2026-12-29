@@ -108,6 +108,10 @@ class Builder {
     const { world } = this, what = HOUSES[kind], within = typeof plan === 'function' ? plan : PLANS[plan];
     const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
+    // On a gabled hall only the front and back have eaves. Keep the true
+    // distance to all four walls for the rooms and doors below.
+    const gable = plan === 'hall' && ['shingle', 'slate', 'thatch'].includes(this.houses[id].roof);
+    const across = side === 's' || side === 'n';
     // How far in each tile is, by steps of 1 and of the diagonal.
     const deep = new Float32Array(w * h).fill(99), at = (u, v) => is(u, v) ? deep[v * w + u] : 0;
     const near = (u, v, list) => { for (const [a, b, far] of list) deep[v * w + u] = Math.min(deep[v * w + u], at(u + a, v + b) + far); };
@@ -119,9 +123,16 @@ class Builder {
       const d = at(u, v), dx = at(u + 1, v) - at(u - 1, v), dy = at(u, v + 1) - at(u, v - 1), edge = d < 1.5 && [-1, 0, 1].some(a => [-1, 0, 1].some(b => !is(u + a, v + b)));
       this.put(x + u, y + v, edge ? wall : floor ? floor(u - (w >> 1), v - (h >> 1)) : 'floor', null, id);
       if (!edge) rooms.push([x + u, y + v]);
-      world.tall[(y + v) * WIDE + x + u] = 1.6 + Math.min(d * (tiers ? 0.75 : 0.35), 6);
-      const crest = d >= Math.max(at(u + 1, v), at(u - 1, v), at(u, v + 1), at(u, v - 1)) && d > 1.5;
-      world.slope[(y + v) * WIDE + x + u] = crest ? SLOPE.crest : tiers ? (Math.floor(d * 0.72) % 2 ? SLOPE.south : SLOPE.north) : Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? SLOPE.north : SLOPE.south) : dx > 0 ? SLOPE.west : SLOPE.east;
+      const i = (y + v) * WIDE + x + u;
+      if (gable) {
+        const k = across ? v : u, span = across ? h : w, rise = Math.min(k + 1, span - k);
+        world.tall[i] = 1.6 + rise * 0.5;
+        world.slope[i] = rise === Math.ceil(span / 2) ? SLOPE.crest : across ? (k < span / 2 ? SLOPE.north : SLOPE.south) : k < span / 2 ? SLOPE.west : SLOPE.east;
+      } else {
+        world.tall[i] = 1.6 + Math.min(d * (tiers ? 0.75 : 0.35), 6);
+        const crest = d >= Math.max(at(u + 1, v), at(u - 1, v), at(u, v + 1), at(u, v - 1)) && d > 1.5;
+        world.slope[i] = crest ? SLOPE.crest : tiers ? (Math.floor(d * 0.72) % 2 ? SLOPE.south : SLOPE.north) : Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? SLOPE.north : SLOPE.south) : dx > 0 ? SLOPE.west : SLOPE.east;
+      }
     }
     // Doors: down the middle from the back to the front, at both ends of each
     // run of rooms but the very back.
@@ -187,12 +198,22 @@ class Builder {
           || !this.all(u, v, bw, bh, (t, a, b) => free(a, b)) || (this.stream && !this.dry(u, v, bw, bh))) continue;
         const cx = u + (bw >> 1), cy = v + (bh >> 1);
         let side = 's', best = 99;
-        for (const [s, dx, dy, from] of [['s', 0, 1, bh >> 1], ['n', 0, -1, bh >> 1], ['e', 1, 0, bw >> 1], ['w', -1, 0, bw >> 1]]) {
+        for (const [s, dx, dy, from] of [['s', 0, 1, (bh - 1) >> 1], ['n', 0, -1, bh >> 1], ['e', 1, 0, (bw - 1) >> 1], ['w', -1, 0, bw >> 1]]) {
           for (let k = from + 1; k < from + 12; k++) if (street(cx + dx * k, cy + dy * k)) { if (k - from < best) [side, best] = [s, k - from]; break; }
         }
         for (let b = v; b < v + bh; b++) for (let a = u; a < u + bw; a++) taken.add(key(a, b));
-        const made = this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan, side, ...more() });
-        if (plan === 'court' || plan === 'wings') this.court(made);
+        // Turn the open end of a court towards the street, not always south.
+        let shape = plan;
+        if (['wings', 'ell', 'tee'].includes(plan)) {
+          const span = side === 's' || side === 'n' ? bw : bh;
+          const f = plan === 'wings' && span < 10 ? (a, b, w, h) => b < Math.ceil(h / 2) || a < 3 || a >= w - 3 : PLANS[plan];
+          shape = f;
+          if (side === 'n') shape = (a, b) => f(bw - 1 - a, bh - 1 - b, bw, bh);
+          if (side === 'e') shape = (a, b) => f(bh - 1 - b, a, bh, bw);
+          if (side === 'w') shape = (a, b) => f(b, bw - 1 - a, bh, bw);
+        }
+        const made = this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan: shape, side, ...more(cx, cy) });
+        if (plan === 'court' || plan === 'wings') this.court(made, side, plan === 'court');
         built++;
         break;
       }
@@ -202,17 +223,18 @@ class Builder {
 
   // The open court of a house, made a small garden: a pool, a rock from the
   // bed of a lake, a tree, somewhere to sit.
-  court({ x, y, w, h }) {
+  court({ x, y, w, h }, side, enclosed) {
     const free = [];
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       const t = this.world.tile(u, v);
-      if (!t.house && !t.thing && u > x + 2 && v > y + 2 && u < x + w - 3) free.push([u, v]);
+      if (!t.house && !t.thing) free.push([u, v]);
     }
     for (const [u, v] of free) this.put(u, v, 'slab');
     const [cx, cy] = [x + (w >> 1), y + (h >> 1)];
-    if (free.length > 15) for (const [u, v] of free) if (Math.abs(u - cx) <= 1 && v === cy && this.spare(u, v)) this.put(u, v, 'pond', this.random() < 0.3 ? 'lotus' : null);
+    if (enclosed && free.length > 15) for (const [u, v] of free) if (Math.abs(u - cx) <= 1 && v === cy && this.spare(u, v)) this.put(u, v, 'pond', this.random() < 0.3 ? 'lotus' : null);
     const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'jar', 'bamboo', 'peony', 'zither']);
-    for (const [u, v] of this.shuffled(free).slice(0, 4)) this.set(u, v, what.pop());
+    const edges = free.filter(([u, v]) => side === 's' || side === 'n' ? u !== cx : v !== cy);
+    for (const [u, v] of this.shuffled(edges).slice(0, 4)) this.set(u, v, what.pop());
   }
 
   // Ground given to a trade: its work set out in rows, with ways between.
@@ -232,7 +254,7 @@ class Builder {
   }
 
   field(x, y, w, h, crop) {
-    const wet = crop === 'rice', trees = THING[crop].tree || crop === 'tea';
+    const wet = floodedCrop(crop), trees = THING[crop].tree || crop === 'tea';
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       const bank = (u - x) % 7 === 6 || (wet && (v - y) % 4 === 3);
       const grows = !bank && (trees ? (u - x) % 2 === 0 && (v - y) % 2 === 0 : wet ? (u + v) % 2 === 0 : (v - y) % 2 === 0);

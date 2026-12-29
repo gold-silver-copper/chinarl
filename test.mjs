@@ -8,7 +8,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -307,7 +307,7 @@ test('beasts keep to their own country, and birds out of houses', () => {
 
 test('every trade and every house has what is there to have', () => {
   for (const [name, t] of Object.entries(G.TRADES)) {
-    for (const thing of [...t.crops, ...t.yard]) assert.ok(G.THING[thing], `${name}: ${thing}`);
+    for (const thing of [t.goods, ...t.crops, ...t.yard]) assert.ok(G.THING[thing], `${name}: ${thing}`);
     for (const who of t.who) assert.ok(G.WHO[who], `${name}: ${who}`);
     for (const house of t.works) assert.ok(G.HOUSES[house], `${name}: ${house}`);
   }
@@ -317,6 +317,46 @@ test('every trade and every house has what is there to have', () => {
     for (const roof of h.roof) assert.ok(G.GROUND[roof], `${name}: ${roof}`);
     for (const store of h.stock) assert.ok(G.STOCK[store], `${name}: ${store}`);
     for (const town of h.towns) assert.match(town, /^(city|town|village|harbour|fort)(\*[2-9])?$/, name);
+  }
+});
+
+test('the coast can leave fishing to the river rather than waste the salt flats', () => {
+  const river = { water: 90, clay: 0, wood: 0, bamboo: 0, warm: 0.2 }, coast = { ...river, sea: true };
+  assert.deepEqual(G.matchTrades([coast, river]), ['salt', 'fishing']);
+  assert.deepEqual(G.matchTrades([river, coast]), ['fishing', 'salt']);
+});
+
+test('dry fields exclude all paddy crops, and terraces respect the rice boundary', () => {
+  for (const warm of [0.43, 0.44, 0.8]) {
+    const dry = G.planting({ dry: true, warm }, G.TRADES.wine, () => 0.05);
+    assert.ok(![...dry.crops, dry.grain].some(G.floodedCrop));
+    assert.equal(G.planting({ warm }, G.TRADES.wine, () => 0).grain, warm < 0.44 ? 'wheat' : 'rice');
+  }
+});
+
+test('roads avoid portals and cave seams follow the surface down to a reachable heart', () => {
+  for (const w of worlds) {
+    const { links, ways, sites } = w.places;
+    assert.ok(ways.every(path => path.every(i => !links.has(i))), `portal on a road in ${w.seed}`);
+    for (const site of sites.filter(s => s.under && s.kind === 'cave')) {
+      const { x, y, w: width, h, see } = site;
+      const inside = (a, b) => a >= x && a < x + width && b >= y && b < y + h;
+      const [mouth, [u, v]] = [...links].find(([, at]) => inside(...at));
+      assert.equal(w.thingAt(mouth)?.key, 'cave');
+      assert.equal(w.thingAt((v - 1) * G.WIDE + u)?.key, 'ladder');
+      assert.ok(w.open('me', u, v) && inside(...see) && w.open('me', ...see));
+      const reached = new Set([v * G.WIDE + u]);
+      for (const i of reached) for (const [dx, dy] of G.WAYS) {
+        const a = i % G.WIDE + dx, b = Math.floor(i / G.WIDE) + dy;
+        if (inside(a, b) && w.open('me', a, b)) reached.add(b * G.WIDE + a);
+      }
+      for (let b = y; b < y + h; b++) for (let a = x; a < x + width; a++) {
+        const i = b * G.WIDE + a, t = w.thingAt(i);
+        if (w.open('me', a, b)) assert.ok(reached.has(i), `${w.seed}: lost cave tile at ${a},${b}`);
+        if (t?.ore && t.key !== 'crystal') assert.equal(t.key, G.surfaceOre(w.seed,
+          mouth % G.WIDE + Math.round((a - u) / 3), Math.floor(mouth / G.WIDE) + Math.round((b - v + 1) / 3)));
+      }
+    }
   }
 });
 
@@ -350,12 +390,12 @@ test('a village has about it what it is said to live by', () => {
 
 test('rivers run downhill to the sea', () => {
   for (const { land } of worlds) {
-    // The most water is at the shore: wherever much flows, more flows beside it, or the sea is there.
+    // Strict increase rules out a cycle of equal-flow neighbours on a flat.
     for (let i = 0; i < land.flow.length; i++) {
-      if (land.flow[i] < 2000) continue;
+      if (land.flow[i] < 260 || !land.toSea[i]) continue;
       const x = i % G.WIDE, y = (i - x) / G.WIDE;
       const next = G.WAYS.map(([dx, dy]) => [x + dx, y + dy]).filter(([u, v]) => u >= 0 && v >= 0 && u < G.WIDE && v < G.DEEP).map(([u, v]) => v * G.WIDE + u);
-      assert.ok(next.some(j => land.flow[j] >= land.flow[i] || land.toSea[j] === 0), `the river stops at ${x},${y}`);
+      assert.ok(next.some(j => land.flow[j] > land.flow[i] || land.toSea[j] === 0), `the river stops at ${x},${y}`);
     }
   }
 });

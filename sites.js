@@ -7,6 +7,23 @@
 // How the great build: tiles of glass over palace walls.
 const GRAND = { roof: 'gilded', wall: 'palace' };
 
+// What leaves a village. At market the stalls facing a particular village
+// tend to have its wares, with nearer villages taking more of the square.
+function suppliers(p, { mx, my }) {
+  const villages = p.sites.filter(s => s.trade).map(s => {
+    const x = s.mx - mx, y = s.my - my, far = Math.hypot(x, y);
+    return { x: x / far, y: y / far, far, goods: TRADES[s.trade].goods };
+  });
+  return (dx, dy) => {
+    let best = 0, goods = 'stall';
+    for (const v of villages) {
+      const score = (dx * v.x + dy * v.y) / Math.sqrt(v.far);
+      if (score > best) [best, goods] = [score, v.goods];
+    }
+    return goods;
+  };
+}
+
 // A yard with a wall about it and its gate in the south.
 function walled(p, site, wall, floor) {
   p.each(site, (u, v, dx, dy) => {
@@ -181,18 +198,13 @@ const SITES = {
   },
   village: {
     name: ['村', 'Village'], hour: 'noon', sizes: [[43, 41], [39, 37]], vast: true,
-    build(p, site) {
-      const { x, y, w, h, mx, my, gate } = site, { land, world } = p, here = my * WIDE + mx;
-      const warm = land.warmth[here], dry = ['desert', 'steppe'].includes(world.groundAt(here).key), cold = world.groundAt(here).key === 'snow';
-      let wet = 0;
-      p.each(site, (u, v) => { if (world.tile(u, v).is.wet) wet++; });
-      const by = (name, more) => p.sum(name, x - more, y - more, w + 2 * more, h + 2 * more), bamboo = [...Array(200)].filter(() => world.tile(x - 10 + p.upto(w + 20), y - 10 + p.upto(h + 20))?.thing === 'bamboo').length;
-      const facts = { warm, dry, cold, wet: by('water', 6) > 20, sea: by('sea', 12) > 90, high: by('high', 16) > 250, water: by('water', 10), wood: by('wood', 8), clay: by('clay', 8), bamboo };
-      // It lives by what its country suits best, that no other village lives by yet.
-      const name = Object.keys(TRADES).filter(t => !p.trades.has(t)).sort((a, b) => TRADES[b].suits(facts) - TRADES[a].suits(facts))[0] ?? 'orchard', trade = TRADES[name];
-      p.trades.add(name);
+    build(p, site, facts = farmland(p, site), name = matchTrades([facts])[0]) {
+      const { x, y, w, h, mx, my, gate } = site, { land, world } = p;
+      const { warm, dry, cold } = facts, wet = p.sum('damp', x, y, w, h);
+      const trade = TRADES[name];
       site.trade = name;
-      const style = cold && facts.wood > 200 ? BUILT.forest : by('alpine', 14) > 60 || (facts.high && cold) ? BUILT.heights : by('loess', 6) > 300 ? BUILT.loess : warm > 0.68 ? BUILT.south : null;
+      const style = villageStyle(p, site, facts);
+      const tree = flora('wood', warm * 100, chance(world.seed, 98, mx, my)) ?? 'pine';
       const plan = site.plan = dry ? 'yurts' : p.turn(wet < 70 ? 'onDry' : 'byWater'), base = cold ? 'snow' : dry ? 'steppe' : 'grass';
       p.stream = true;
       // The land is cleared only about the houses, and unevenly: beyond, it stays
@@ -212,9 +224,10 @@ const SITES = {
       p.each(site, (u, v, dx, dy) => { if (street(dx, dy)) p.put(u, v, 'road'); });
       if (plan === 'street' || plan === 'terraces') [gate[0], gate[1]] = [x, my];
 
-      const kinds = [...p.shuffled([...HOUSING.village, ...(facts.sea ? ['tacklehouse'] : [])]).slice(0, 5), ...trade.works], kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
-      const other = [1, 2, 3, 4].map(() => flora('farm', warm * 100, p.random()) ?? 'greens');
-      const crops = [...trade.crops.filter(c => !(cold || dry) || !(THING[c].tree || ['rice', 'tea'].includes(c))), ...other];
+      const local = facts.sea ? 'tacklehouse' : cold ? 'cabin' : facts.wet ? 'mill' : 'granary';
+      const kinds = [...p.shuffled(HOUSING.village.filter(k => k !== local && !trade.works.includes(k))).slice(0, 3), 'home', local, ...trade.works];
+      const kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
+      const { crops, suited, grain } = planting(facts, trade, () => p.random());
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
       const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
@@ -222,29 +235,35 @@ const SITES = {
         // Round houses about their own wells, each a village in itself.
         const has = ['bed', 'stove', 'table', 'bed', 'jar', 'chest', 'bed', 'stove', 'table', 'loom', 'bench', 'bed', 'jar', 'stove'], who = ['farmer', 'woman', 'elder', 'child', 'woman', 'farmer', 'child'], first = p.houses.length;
         p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => !street(u - mx, v - my), (u, v) => street(u - mx, v - my), [[17, 17, 'ring'], [17, 17, 'ring'], [13, 13, 'ring']], () => 'home', 5, () => ({ wall: 'earth', roof: 'tiles', has, who }));
-        for (const house of p.houses.slice(first)) {
+        for (const [i, house] of p.houses.slice(first).entries()) {
           const [cx, cy] = [house.x + (house.w >> 1), house.y + (house.h >> 1)];
           p.each(house, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < house.w / 2 - 4 && !world.tile(u, v).house) p.put(u, v, 'plaza'); });
           p.set(cx, cy, 'well');
           for (const s of [-1, 1]) p.set(cx + s, cy + s, 'lantern');
+          const work = HOUSES[trade.works[i % trade.works.length]];
+          p.set(cx - 1, cy + 1, work.has[0]);
+          p.set(cx + 1, cy - 1, trade.goods);
+          p.live(work.who[0], cx, cy + 1);
           for (let i = 0; i < 3; i++) p.live(p.pick(['hen', 'child', 'dog', 'hen']), cx - 1 + p.upto(3), cy - 1 + p.upto(3));
         }
       } else if (plan === 'yurts') {
+        const works = [...trade.works];
         for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
           const u = Math.round(mx + dx) - 2, v = Math.round(my + dy) - 2;
-          if (p.dry(u, v, 5, 5)) p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat', 'stove'], who: [p.pick(['farmer', 'woman', 'elder', 'child'])] });
+          if (!p.dry(u, v, 5, 5)) continue;
+          const work = HOUSES[works.pop()];
+          p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? [work.has[0], trade.goods, 'mat'] : ['mat', 'stove'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');
         for (let i = 0; i < 26; i++) { const a = i * GOLDEN, r = 13 + 1.3 * Math.sqrt(i * 3); p.live(p.pick(stock), mx + r * Math.cos(a), my + r * Math.sin(a)); }
       } else {
-        if (plan === 'spiral') (p.set(mx, my, 'banyan'), p.set(mx + 2, my + 1, 'well'));
+        if (plan === 'spiral') (p.set(mx, my, tree), p.set(mx + 2, my + 1, 'well'));
         if (plan === 'wheel') p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < 4.6) (p.stream = false, taiji(dx / 4.6, dy / 4.6) ? p.put(u, v, 'moss', p.random() < 0.2 ? 'flower' : null) : p.put(u, v, 'lake', p.random() < 0.2 ? 'lotus' : null), p.stream = true); });
-        let turn_ = 0;
         const far = plan === 'street' || plan === 'terraces' ? (dx, dy) => Math.abs(dy) < 10 && Math.abs(dx) < w / 2 - 1 : (dx, dy) => Math.hypot(dx, dy) < 19.5 && Math.hypot(dx, dy) > 4.5;
         // (Trees give way to houses.)
         p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => far(u - mx, v - my) && !street(u - mx, v - my), (u, v) => street(u - mx, v - my),
-          [[9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall'], [9, 8, 'wings'], [7, 7, 'octagon'], [9, 8, 'ell'], [9, 8, 'tee'], [6, 7, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']], kind, plan === 'terraces' ? 8 : 15, () => style && { wall: style[0], roof: style[1][turn_++ % style[1].length] });
+          style.sizes, kind, plan === 'terraces' ? 8 : 15, style.house);
         p.set(mx + 3, my - 1, 'well');
       }
 
@@ -275,11 +294,14 @@ const SITES = {
         const t = world.tile(u, v);
         if (!t || t.house || on(u, v) || mine.has(v * WIDE + u) || t.is.blocks || t.is.wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2) || !cleared(u, v, w * 0.82) || (v > my + 9 && v < my + 18 && Math.abs(Math.abs(u - mx) - 14) < 7)) return;
         const step = i => Math.floor(slope(i)), i = v * WIDE + u;
-        const bank = step(i) !== step(i + 1) || step(i) !== step(i + WIDE);
+        const level = step(i), bank = level !== step(i + 1) || level !== step(i + WIDE);
         // Some of the steps grow what the village lives by.
-        const own = ((step(i) % 5) + 5) % 5 < 2 && !['rice', 'greens'].includes(trade.crops[0]) && !(cold && THING[trade.crops[0]].tree) ? trade.crops[0] : null;
+        const crop = suited.length ? suited[Math.abs(level) % suited.length] : null;
+        const own = ((level % 5) + 5) % 5 < 2 && crop !== 'rice' ? crop : null;
         if (own) p.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || p.random() > 0.7 ? null : own);
-        else p.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || p.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
+        else {
+          p.put(u, v, bank ? 'soil' : grain === 'rice' ? 'paddy' : 'field', bank || p.random() > 0.5 ? null : grain);
+        }
       });
       if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {
         const [wide, high] = [11, 6];
@@ -463,7 +485,6 @@ const SITES = {
       p.stream = false;
       site.plan = burnt ? 'burnt' : 'overgrown';
       // (What it lived by, another may.)
-      p.trades.delete(site.trade);
       delete site.trade;
       undo(p, site, burnt);
     },
@@ -501,11 +522,11 @@ const SITES = {
       for (let i = 0; i < 6; i++) p.live('miner', mx - 5 + p.upto(11), y + 7 + p.upto(h - 9));
       const area = p.deep();
       if (!area) return;
-      const [u, v] = p.cavern(area);
+      const [u, v] = p.cavern(area, mx, y + 3);
       p.fill(mx - 3, y + 1, 7, 3, 'mountain');
       p.put(mx, y + 4, 'rock');
       p.put(mx, y + 3, 'rock');
-            for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
+      for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
       p.descend({ ...site, kind: 'cave', plan: 'cave' }, [mx, y + 3], 'cave', [u, v], area, p.heart);
     },
   },
@@ -586,14 +607,14 @@ const SITES = {
         if (form(dx, dy) > 1) return;
         p.put(u, v, square(dx, dy) ? 'plaza' : lanes(dx, dy) ? 'street' : 'soil');
       });
-      const kinds = p.shuffled(HOUSING.town);
+      const kinds = p.shuffled(HOUSING.town), wares = suppliers(p, site);
       p.pack(site, (u, v) => form(u - mx, v - my) < 0.98 && !square(u - mx, v - my) && !lanes(u - mx, v - my) && world.tile(u, v).ground === 'soil', (u, v) => lanes(u - mx, v - my) || square(u - mx, v - my),
         [[7, 5, 'hall'], [7, 6, 'hall'], [6, 5, 'hall'], [9, 5, 'hall'], [5, 5, 'octagon'], [7, 7, 'octagon'], [9, 8, 'ell']], () => kinds.pop() ?? p.pick(['home', 'manor', 'home']), 26);
       p.stream = false;
       p.each(site, (u, v, dx, dy) => {
         const t = world.tile(u, v), c = p.random();
         if (t.house || t.thing) return;
-        if (t.ground === 'plaza' && dx % 2 && dy % 2 && c < 0.75) (p.set(u, v, p.pick(['stall', 'stall', ...STOCK.market, ...STOCK.kitchen])), c < 0.5 && p.live(p.among('market'), u, v - 1));
+        if (t.ground === 'plaza' && dx % 2 && dy % 2 && c < 0.75) (p.set(u, v, c < 0.32 ? wares(dx, dy) : p.pick(['stall', 'stall', ...STOCK.market, ...STOCK.kitchen])), c < 0.5 && p.live(p.among('market'), u, v - 1));
         else if (t.ground === 'soil' && !lanes(dx, dy) && chance(world.seed, 71, u >> 2, v >> 2) < 0.45) {
           // A household's kitchen garden, one crop to a bed.
           p.put(u, v, 'field', (u + v * 3) % 4 ? flora('farm', p.land.warmth[v * WIDE + u] * 100, chance(world.seed, 72, u >> 2, v >> 2)) : null);
@@ -773,13 +794,14 @@ const SITES = {
     build(p, site) {
       const { w, h, mx, my } = site;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 1) p.put(u, v, Math.hypot(dx, dy * 1.2) < 7 ? 'plaza' : 'soil'); });
+      const wares = suppliers(p, site);
       // A stage in the middle, stalls in two rings, and lamps between them.
       p.fill(mx - 3, my - 3, 7, 4, 'terrace');
       p.fill(mx - 1, my + 1, 3, 1, 'stairs');
       for (const [a, thing] of [[-3, 'drum'], [3, 'drum'], [0, 'screen']]) p.set(mx + a, my - 3, thing);
       p.crowd(['actor', '舞', '耍', '乐'], mx - 2, my - 2, 5, 2);
       for (const [n, r] of [[14, 0.62], [20, 0.88]]) circle(n, w / 2 * r, 0.5, h / 2 * r).forEach(([dx, dy], k) => {
-        if (Math.abs(Math.round(dx)) > 1) p.set(mx + dx, my + dy, k % 4 === 0 ? 'lantern' : p.pick(['stall', 'stall', ...STOCK.market]));
+        if (Math.abs(Math.round(dx)) > 1) p.set(mx + dx, my + dy, k % 4 === 0 ? 'lantern' : r > 0.8 ? wares(dx, dy) : p.pick(['stall', 'stall', ...STOCK.market]));
       });
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
     },
@@ -1042,12 +1064,27 @@ const SURVEY = [
 // Small scenes that stand by themselves in the wild: the country, how common,
 // the name in both languages, a plan, and what its letters are (a thing, or
 // a ground after \`_\`).
+// A lost cargo is drawn from the same goods that reach the markets. Split
+// the weight so a new trade does not make wrecks more common.
+function wrecks(country, weight, zh, en, plan, legend) {
+  const goods = Object.values(TRADES).map(t => t.goods);
+  return goods.map(cargo => [country, weight / goods.length, zh, en, plan, { ...legend, c: cargo }]);
+}
+
 const LANDMARKS = [
+  ['bamboo', 3, '竹林琴台', 'Zither Terrace', ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
+  ['trees', 2, '林间棋局', 'Unfinished Game', ['p . p', '.mcm.', '. t .'], { p: 'pine', m: 'mat', c: 'chessboard', t: 'teapot' }],
+  ['rock', 3, '废矿', 'Abandoned Mine', ['.b.bo', ' c h ', '.t.t.'], { b: 'boulder', o: 'orecart', c: 'coal', h: 'hammer', t: 'timber' }],
+  ['alpine', 3, '山钟', 'Mountain Bell', ['p.s.p', '..b..', '.ici.', '..m..'], { p: 'pine', s: 'statue', b: 'bell', i: 'incense', c: 'censer', m: 'mat' }],
+  ['steppe', 2, '弃营', 'Abandoned Camp', ['h..s.', '.a f.', '... b'], { h: 'helmet', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
+  ['taiga', 2, '伐木场', 'Logging Camp', ['.s.sa', 't t .', 't t s'], { s: 'stump', a: 'axe', t: 'timber' }],
+  ['jungle', 2, '古井', 'Overgrown Well', ['b.f.b', '.fwf.', '...f.'], { b: 'banyan', f: 'fern', w: 'well' }],
+  ['grass', 2, '药圃', 'Herb Plot', ['mmm.p', ' ... ', 'ccc.b'], { m: 'mugwort', p: 'peony', c: 'chrysanthemum', b: 'creel' }],
   ['steppe', 4, '敖包', 'Cairn', ['. o .', 'o B o', 'ooooo'], { o: 'boulder', B: '幡' }],
   ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
   ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
   ['desert', 3, '枯井', 'Dry Well', ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
-  ['desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 .', '辕 筐 b', '. 袋 骨'], { b: 'bones', 骨: 'skull' }],
+  ...wrecks('desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 . c', '辕 筐 b .', '. 袋 骨 c'], { b: 'bones', 骨: 'skull' }),
   ['desert', 2, '烽燧', 'Beacon Tower', ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
   ['grass', 3, '古树', 'Ancient Tree', ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
   ['grass', 3, '土地庙', 'Shrine of the Earth God', [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
@@ -1066,7 +1103,7 @@ const LANDMARKS = [
   ['rock', 3, '石阵', 'Ring of Stones', [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
   ['loess', 3, '窑洞', 'Cave Dwelling', ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
   ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', '箕 . w'], { h: 'hay', w: 'wheat' }],
-  ['beach', 4, '搁浅的船', 'Beached Boat', [' 桅 ', ' b b', ' 缆 锚'], { b: 'boat' }],
+  ...wrecks('beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . c', ' b b .', ' 缆 锚 c'], { b: 'boat' }),
   ['beach', 2, '晒鱼架', 'Drying Racks', ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
   ['beach', 1, '鲸骨', 'Whale Bones', ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
   ['tundra', 3, '鹿角堆', 'Pile of Antlers', [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],

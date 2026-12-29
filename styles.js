@@ -42,3 +42,24 @@ function makeStyle(seed, school, n) {
     colors: { ...inlay, gilded: ROOFS[roof], palace: PAINTS[paint] },
   };
 }
+
+// A village repeats a few spans and one characteristic plan. Roofs vary
+// by neighbourhood rather than by the order the houses went up in.
+function villageStyle(p, site, facts) {
+  const { x, y, w, h } = site, { cold, high, wood, warm } = facts;
+  const hills = p.sum('alpine', x - 14, y - 14, w + 28, h + 28) > 60;
+  const loess = p.sum('loess', x - 6, y - 6, w + 12, h + 12) > 300;
+  const region = cold && wood > 200 ? 'forest' : hills || (high && cold) ? 'heights' : loess ? 'loess' : warm > 0.68 ? 'south' : 'plain';
+  const [wall, roofs] = BUILT[region] ?? ['wall', ['tiles', 'tiles', 'thatch']];
+  const spans = {
+    forest: [[7, 5, 'hall'], [9, 6, 'hall'], [9, 8, 'ell']],
+    heights: [[7, 7, 'octagon'], [7, 7, 'hall'], [6, 7, 'hall']],
+    loess: [[9, 5, 'hall'], [11, 8, 'wings'], [9, 6, 'hall']],
+    south: [[7, 7, 'octagon'], [9, 8, 'ell'], [11, 8, 'wings']],
+    plain: [[9, 8, 'tee'], [9, 6, 'hall'], [11, 8, 'wings']],
+  }[region];
+  return {
+    sizes: [...spans, [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']],
+    house: (u, v) => ({ wall, roof: roofs[hash(p.world.seed, 97, u >> 4, v >> 4) % roofs.length] }),
+  };
+}

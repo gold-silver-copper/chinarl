@@ -58,6 +58,8 @@ const QUOTES = {
     lotusfarm: ['千家诗/杨万里/晓出净慈寺送林子方', '接天', '样红', 'Lotus leaves to the sky, green without end; lotus flowers in the sun, red as nothing else is.'],
     cave: ['古文观止/陶渊明/桃花源记', '山有', '有光', 'In the hill was a small opening, and there seemed to be a light in it.'],
     tombs: ['古文观止/王羲之/兰亭集序', '固知', '虚诞', 'So I know that it is an empty tale, that death and life are one.'],
+    post: ['唐诗三百首/王维/渭城曲', '渭城', '色新', 'Morning rain at Weicheng has wetted the light dust; about the inn, green on green, the willows are new.'],
+    fortress: ['唐诗三百首/卢纶/塞下曲·月黑雁飞高', '月黑', '夜遁逃', 'The moon is dark, and the wild geese fly high; the Khan is fleeing in the night.'],
     camp: ['水浒传/第四十四回', '路见不平，拔', '相助', 'To see a wrong on the road, and draw one\'s blade to help.'],
   },
   trades: {

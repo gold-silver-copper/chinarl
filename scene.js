@@ -142,9 +142,8 @@ class Scene {
         : what ? legible(what.color, back)
         : tinted(frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : ground === 'finial' ? is.colors[1] : plain, patch);
       const lit = what?.shines || ground === 'array' || is.shines || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72);
-      const flags = Object.entries({
-        blood: world.blood[i], shade: !is.tall && covers(x, y - 1).tall, sways: open && (what ? what.tree || !what.blocks : is.sways), wet: is.wet, glints: what?.ore, shines: lit, soft: is.soft, open,
-      }).reduce((all, [k, on]) => on ? all | FLAG[k] : all, 0);
+      const flags = (world.blood[i] && FLAG.blood) | (!is.tall && covers(x, y - 1).tall && FLAG.shade) | (open && (what ? what.tree || !what.blocks : is.sways) && FLAG.sways)
+        | (is.wet && FLAG.wet) | (what?.ore && FLAG.glints) | (lit && FLAG.shines) | (is.soft && FLAG.soft) | (open && FLAG.open);
       lie[k * 4] = world.relief[i];
       lie[k * 4 + 1] = this.sun(x, y) * 255;
       lie[k * 4 + 2] = world.depth[i];

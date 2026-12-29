@@ -20,10 +20,10 @@ let said = 0, looked = '';         // how much of the log has been shown, and wh
 function begin(play) {
   world = new World(seed);
   tour = play ? null : new Tour(world);
-  [now, said, looked, route] = [0, 0, '', null];
+  [now, said, looked, route, paused] = [0, 0, '', null, false];
   scene?.begin();
   atlas?.begin(world);
-  ui.begin(play);
+  ui.begin();
   location.hash = seed;
 }
 
@@ -148,9 +148,8 @@ function follow() {
   if (!went || (!to && !route.steps.length) || me.life < route.life || world.foes().some(f => !route.foes.has(f))) route = null;
 }
 
-// What else a key does. (What only one who plays, or only one who watches, can
-// do is nothing to the other.)
-const ACTIONS = {
+// What else a key does, while it is played or while it is watched.
+const ALWAYS = {
   Escape: () => {
     if (!$('atlas').hidden) atlas.toggle();
     else if (ui.shut()) return;
@@ -159,21 +158,23 @@ const ACTIONS = {
   },
   Enter: () => begin(!!tour), KeyM: () => atlas.toggle(), KeyR: anew,
   Equal: () => nearer(1), Minus: () => nearer(-1),
-  Tab: () => tour?.next(now), Space: () => paused = !!tour && !paused,
-  KeyF: () => tour || ui.press('打'), KeyT: () => tour || ui.press('问'), KeyE: () => tour || ui.press('看'),
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [`Digit${n}`, () => { const row = ui.list?.children[n - 1]?.target_; if (row) ui.choose(row); }])),
+};
+const WATCHING = { Tab: () => tour.next(now), Space: () => paused = !paused };
+const PLAYING = {
+  KeyF: () => ui.press('打'), KeyT: () => ui.press('问'), KeyE: () => ui.press('看'),
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [`Digit${n}`, () => { const row = ui.list.children[n - 1]?.target_; if (row) ui.choose(row); }])),
 };
 const nearer = by => zoom = clamp(zoom + by, -4, 4);
 
 function key(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey || !(ACTIONS[e.code] ?? KEYS[e.code])) return;
+  const act = ALWAYS[e.code] ?? (tour ? WATCHING : PLAYING)[e.code];
+  if (e.ctrlKey || e.metaKey || e.altKey || !(act ?? KEYS[e.code])) return;
   e.preventDefault();
-  if (ACTIONS[e.code]) return ACTIONS[e.code]();
+  if (act) return act();
   if (tour) begin(true);
   // (What was under the pointer has moved on.)
   route = null;
   ui.shut();
-  paused = false;
   if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
 }
 

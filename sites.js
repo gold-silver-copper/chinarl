@@ -616,9 +616,7 @@ const SITES = {
       for (let k = 0; k < 6; k++) {
         const wide = 9, u = x + 1 + (k % 3) * 11, v = y + 9 + (k > 2 ? 7 : 0);
         p.pen(u, v, wide, 6, coats[k], 3);
-        const foal = p.live('驹', u + 3, v + 3);
-        if (foal) foal.kept = true;
-        for (const a of p.world.actors.slice(-8)) if (coats.includes(a.who)) a.kept = true;
+        p.live('驹', u + 3, v + 3);
       }
       p.crowd(['shepherd', '骑', '仆', 'child'], mx - 5, y + 8, 11);
     },
@@ -634,7 +632,7 @@ const SITES = {
         p.put(u, v, path ? 'path' : 'grass', !path && !hut && dx % 2 === 0 && dy % 2 === 0 ? fruit[((dx > 0) + 2 * (dy > 0)) % Math.max(fruit.length, 1)] ?? 'peach' : null);
       });
       p.raise({ kind: 'tithe', x: mx + 2, y: my + 2, w: 7, h: 5 });
-      for (const [thing, a, b] of [['hive', -3, 1], ['hive', -5, 1], ['果', 1, 1], ['篮', -1, 1], ['筐', 1, -1], ['ladder', -1, -3]]) if (thing !== 'ladder') p.set(mx + a, my + b, thing);
+      p.arrange(mx, my, 'hive -3 1, hive -5 1, 果 1 1, 篮 -1 1, 筐 1 -1');
       p.crowd(['farmer', '佣', '妞', 'child', '养', 'bee', 'bee'], mx - 4, my, 9);
     },
   },
@@ -644,12 +642,10 @@ const SITES = {
     build(p, site) {
       const { mx, my } = site;
       p.manner('letters');
-      p.each(site, (u, v, dx, dy) => {
-        const edge = Math.abs(dx) === site.w >> 1 || Math.abs(dy) === site.h >> 1, gate = Math.abs(dx) <= 1 && dy > 0;
-        p.put(u, v, edge ? (gate ? 'slab' : 'palace') : Math.abs(dx) <= 1 ? 'slab' : 'moss', edge && gate ? 'gate' : !edge && Math.abs(dx) > 1 && dx % 2 === 0 && dy % 2 === 0 && Math.hypot(dx, dy) > 4 ? 'stele' : null);
-      });
+      walled(p, site, 'palace', 'moss');
+      p.each(site, (u, v, dx, dy) => { if (p.world.tile(u, v).ground === 'moss' && dx % 2 === 0 && dy % 2 === 0 && Math.hypot(dx, dy) > 4) p.stand(u, v, 'stele'); });
       p.set(mx, my, 'pavilion');
-      for (const [a, b] of [[-3, 0], [3, 0], [0, -3]]) p.set(mx + a, my + b, 'cypress');
+      p.arrange(mx, my, 'cypress -3 0, cypress 3 0, cypress 0 -3');
       p.crowd(['scholar', '史', '客', 'elder', '僮'], mx - 1, my + 1, 3, 6);
     },
   },

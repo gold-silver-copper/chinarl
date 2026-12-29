@@ -1,5 +1,5 @@
-// How it looks: a colour for everything there is, and the light of noon,
-// dusk and midnight.
+// The light of noon, dusk and midnight, and the colours of what is not in the
+// catalogue: grass by the climate, cloth, weather.
 
 const LOOK = {
   // Linear RGB.

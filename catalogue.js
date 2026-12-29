@@ -1016,14 +1016,14 @@ const BEASTS = `
   牤           公牛   gōngniú      bull               头 9  r      -         steppe:1
   驮           驮马   tuómǎ        packhorse          匹 6  n      -         steppe:1x2
   // Horses by their coats.
-  骊           黑马   hēimǎ        black_horse        匹 6  k      -         steppe:2x3
-  骢           青骢马 qīngcōngmǎ   dappled_grey       匹 6  s      -         steppe:2x3
-  骝           骝马   liúmǎ        bay_with_black_mane 匹 6  r      -         steppe:2x3
-  骠           黄骠马 huángbiāomǎ  cream_horse        匹 6  a      -         steppe:2x3
-  骅           骅骝   huáliú       chestnut_steed     匹 7  o      -         steppe:1x2
-  骐           骐     qí           mottled_horse      匹 6  k      -         steppe:1x3
-  骓           骓     zhuī         piebald_horse      匹 6  w      -         steppe:1x3
-  骏           骏马   jùnmǎ        fine_steed         匹 8  a      -         steppe:1
+  骊           黑马   hēimǎ        black_horse        匹 6  k      herd      steppe:2x3
+  骢           青骢马 qīngcōngmǎ   dappled_grey       匹 6  s      herd      steppe:2x3
+  骝           骝马   liúmǎ        bay_with_black_mane 匹 6  r      herd      steppe:2x3
+  骠           黄骠马 huángbiāomǎ  cream_horse        匹 6  a      herd      steppe:2x3
+  骅           骅骝   huáliú       chestnut_steed     匹 7  o      herd      steppe:1x2
+  骐           骐     qí           mottled_horse      匹 6  k      herd      steppe:1x3
+  骓           骓     zhuī         piebald_horse      匹 6  w      herd      steppe:1x3
+  骏           骏马   jùnmǎ        fine_steed         匹 8  a      herd      steppe:1
   骥           千里马 qiānlǐmǎ     thousand-li_horse  匹 9  c      -         steppe:1
   驽           驽马   númǎ         old_nag            匹 4  n      -         grass:1
   兕           兕     sì           wild_black_buffalo 头 14 k      foe       jungle:1,marsh:1
@@ -1151,9 +1151,9 @@ const BEASTS = `
   蟥           马蟥   mǎhuáng      horse_leech        条 1  k      -         marsh:2x2
   虺           虺     huǐ          young_viper        条 2  g      foe       rock:1,loess:1
   // Young ones, among the herds.
-  羔           羊羔   yánggāo      lamb               只 1  w      -         kept:4
-  犊           牛犊   niúdú        calf               头 2  n      -         kept:3
-  驹           马驹   mǎjū         foal               匹 2  o      -         kept:3
+  羔           羊羔   yánggāo      lamb               只 1  w      herd      kept:4
+  犊           牛犊   niúdú        calf               头 2  n      herd      kept:3
+  驹           马驹   mǎjū         foal               匹 2  o      herd      kept:3
   雏           小鸡   xiǎojī       chick              只 1  a      -         kept:5
   ox:牛        水牛   shuǐniú      water_buffalo      头 8  c0c8d8 herd
   pig:猪       猪     zhū          pig                头 3  ffb8b8 herd

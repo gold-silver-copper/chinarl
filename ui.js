@@ -77,15 +77,15 @@ const QUIET = 380;
 const reads = line => 2600 + 190 * textOf(line.zh).length;
 
 const ui = {
-  begin(play) {
+  begin() {
     for (const t of this.timers ?? []) clearTimeout(t);
     this.timers = new Set();
     this.pins = new Set();
     this.passed = new Map();  // when each kind of thing last said its name
     this.foes = [];           // who has which row of the list
-    Object.assign(this, { play, turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
+    Object.assign(this, { turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
     $('ui').replaceChildren();
-    if (!play) {
+    if (tour) {
       $('ui').append(box('keys', this.button('玩', 'play', () => begin(true)), this.button('图', 'map', () => atlas.toggle()), this.button('新', 'new world', anew)));
       return;
     }
@@ -141,14 +141,14 @@ const ui = {
     } else if (kind === 'quote') {
       // (While the land is only shown, all that is said of a place is there
       // together, until the next.)
-      if (this.play || !this.sky) (this.sky?.remove(), $('ui').append(this.sky = box('sky')));
+      if (!tour || !this.sky) (this.sky?.remove(), $('ui').append(this.sky = box('sky')));
       this.sky.append(e);
-      if (this.play) this.fade(this.sky, reads(line) + 2200);
+      if (!tour) this.fade(this.sky, reads(line) + 2200);
     }
   },
   title(zh, en) {
     $('ui').querySelector('.title')?.remove();
-    if (!this.play) (this.sky?.remove(), this.sky = null, this.shut());
+    if (tour) (this.sky?.remove(), this.sky = null, this.shut());
     const e = box('title', box('zh', ...words(zh)), small(en));
     $('ui').append(e);
     this.fade(e, 2400);
@@ -157,7 +157,7 @@ const ui = {
   // ---------------------------------------------------------- every frame
 
   draw() {
-    if (this.play) {
+    if (!tour) {
       const { me, turn } = world;
       if (this.turn !== turn) (this.turn = turn, this.turned());
       if (this.hurt !== me.life) {
@@ -233,7 +233,8 @@ const ui = {
     else if (all.length) this.choose(all[0]);
   },
   choose(target) {
-    if (this.mode !== '打') this.mode = null;
+    // (In a fight the list stays; to talk to somebody is to be done with it.)
+    if (target.verb !== '打') this.mode = null;
     this.shut();
     this.quiet = performance.now() + QUIET;
     route = null;
@@ -243,7 +244,7 @@ const ui = {
   // where to go.
   turnTo(mode) {
     this.mode = mode;
-    if (mode) this.shut();
+    if (mode && mode !== '看') this.shut();
     this.keys();
   },
 
@@ -338,10 +339,10 @@ const ui = {
   // A tap on the land: what is open closes; then it is somebody beside me, or
   // me, or a place to go to.
   tap(x, y) {
-    if (this.play && performance.now() < this.quiet) return;
+    if (!tour && performance.now() < this.quiet) return;
     if (!$('atlas').hidden) return atlas.toggle();
-    if (this.mode === '看' || (!this.play && !this.card)) return (this.aim(x, y), this.lift());
-    if (this.shut() || !this.play) return;
+    if (this.mode === '看' || (tour && !this.card)) return (this.aim(x, y), this.lift());
+    if (this.shut() || tour) return;
     const at = tileAt(x, y), one = world.sees(...at) && world.standing(...at), near = this.near.find(t => t.one && t.one === one);
     if (one === world.me) this.self();
     else if (near && near.verb !== '看') this.choose(near);

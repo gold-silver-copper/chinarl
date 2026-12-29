@@ -1,5 +1,5 @@
 // The peoples and schools of a world. Each is dealt its own geometry (the
-// form of its walls, the pattern of its floors, how many ways its plans turn)
+// form of its walls, the pattern of its floors)
 // and its own colours, and keeps to them in all it builds, so that whose a
 // place is can be told by its shape.
 
@@ -27,7 +27,6 @@ const SCHOOLS = {
   sword: { roofs: ['snow', 'azure', 'teal', 'violet'], paints: ['white', 'grey'], inlays: [1, 4, 2], forms: ['round', 'octagon', 'star'], floors: ['crystal', 'stars', 'weave'] },
   cult: { roofs: ['ink', 'crimson', 'violet'], paints: ['plum', 'grey'], inlays: [5], forms: ['diamond', 'star', 'octagon'], floors: ['carpet', 'crystal', 'weave'] },
   letters: { roofs: ['ink', 'teal'], paints: ['white'], inlays: [4, 2], forms: ['square'], floors: ['chess', 'stars', 'rings'] },
-  folk: { roofs: [null], paints: [null], inlays: [0], forms: ['round'], floors: ['chess'] },
 };
 
 // One of a school's own, by its number.
@@ -39,7 +38,7 @@ function makeStyle(seed, school, n) {
     form: pick(from.forms, 3), floor,
     // What is laid at a tile of its floors, by its place about their middle.
     lay: (dx, dy) => ['slab', 'plaza', 'mosaic', 'brocade'][floor(dx, dy)],
-    // (Over the colours that everything has: look.js.)
-    colors: { ...inlay, ...(roof && { gilded: ROOFS[roof] }), ...(paint && { palace: PAINTS[paint] }) },
+    // (Over the colours that everything has: catalogue.js.)
+    colors: { ...inlay, gilded: ROOFS[roof], palace: PAINTS[paint] },
   };
 }

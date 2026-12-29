@@ -34,8 +34,8 @@ class Places extends Builder {
     // Counts over any rectangle at once, of what cannot be built on and of
     // what a place wants near it.
     const of = (...names) => names.map(n => GROUND[n].n);
-    const damp = GROUNDS.filter(g => g.wet && g.key !== 'marsh').map(g => g.n);
-    const kinds = { damp, high: of('mountain', 'peak', 'cliff', 'karst', 'glacier', 'lava', 'crater'), lake: of('lake'), water: of('water', 'lake', 'shallow', 'brook', 'great', 'rapids', 'estuary'), sea: of('deep', 'bay'), brook: of('brook', 'rapids'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'steppe') };
+    const damp = GROUNDS.filter(g => g.wet && g.key !== 'marsh').map(g => g.n), high = GROUNDS.filter(g => g.rock || g.shines).map(g => g.n);
+    const kinds = { damp, high, lake: of('lake'), water: of('water', 'lake', 'shallow', 'brook', 'great', 'rapids', 'estuary'), sea: of('deep', 'bay'), brook: of('brook', 'rapids'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'steppe') };
     this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(i => list.includes(world.ground[i]))]));
     this.sums.wood = this.summed(i => world.thingAt(i)?.tree);
 
@@ -108,11 +108,11 @@ class Places extends Builder {
   canal() {
     const { world } = this, size = WIDE * DEEP, cost = new Float32Array(size), city = this.sites.find(s => s.kind === 'capital');
     if (!city) return;
-    const steep = new Set(['mountain', 'peak', 'cliff', 'karst', 'glacier', 'lava', 'crater', 'rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2 };
+    const barred = new Set(['rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2 };
     const ends = new Set(['great', 'estuary', 'bay', 'deep']);
     for (let i = 0; i < size; i++) {
       const g = world.groundAt(i).key, t = world.thingAt(i);
-      cost[i] = world.house[i] || steep.has(g) || (t?.blocks && !t.tree && t.key !== 'boulder') ? Infinity : hard[g] ?? 1;
+      cost[i] = world.house[i] || world.groundAt(i).rock || world.groundAt(i).shines || barred.has(g) || (t?.blocks && !t.tree && t.key !== 'boulder') ? Infinity : hard[g] ?? 1;
     }
     // (Not under the city's walls, but away from them.)
     for (let y = Math.max(city.y - 16, 0); y < Math.min(city.y + city.h + 16, DEEP); y++) for (let x = Math.max(city.x - 16, 0); x < Math.min(city.x + city.w + 16, WIDE); x++) cost[y * WIDE + x] += 6;
@@ -212,7 +212,7 @@ class Places extends Builder {
     this.weirs = done;
   }
 
-  // The small scenes of the wild (life.js), wherever their country is.
+  // The small scenes of the wild (sites.js), wherever their country is.
   landmarks() {
     const { world } = this, by = {};
     for (const mark of LANDMARKS) (by[mark[0]] ??= []).push({ often: mark[1], mark });
@@ -535,7 +535,7 @@ class Places extends Builder {
     const start = Math.floor(DEEP * 0.3) * WIDE + 3;
     let end = Math.floor(DEEP * 0.3) * WIDE + WIDE - 4;
     while (world.groundAt(end).wet && end % WIDE > WIDE / 2) end--;
-    this.paint = this.world.styles.push({ school: 'wall', colors: { rampart: [0xa8946c, 0xd0bc90], tiles: [0x7c6448, 0xa48860] } }) - 1;
+    this.paint = this.world.styles.push({ colors: { rampart: [0xa8946c, 0xd0bc90], tiles: [0x7c6448, 0xa48860] } }) - 1;
     const way = wayBack(cheapest(size, [start], over(cost)).back, end);
     const lay = (x, y) => {
       const t = world.tile(x, y);

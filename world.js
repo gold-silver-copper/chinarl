@@ -264,7 +264,7 @@ class World {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return false;
     const i = y * WIDE + x, g = this.groundAt(i), t = this.thingAt(i);
     // (Birds go over water and trees, not through walls or under the ground.)
-    if (WHO[who].flies) return y < DEEP && !this.house[i] && !g.hides && !['wall', 'palace', 'rampart'].includes(this.groundAt(i).key);
+    if (WHO[who].flies) return y < DEEP && !this.house[i] && !g.hides;
     return !t?.blocks && (WHO[who].swims ? !!g.wet && !!g.blocks : !g.blocks);
   }
 
@@ -273,7 +273,7 @@ class World {
   // People always have something more to say.
   tell(one, now) {
     const all = sayings(one.who, hash(this.seed, 88, ...one.home)), n = one.said ?? 0;
-    Object.assign(one, { said: n + 1, spoke: this.turn });
+    one.said = n + 1;
     this.say(now, { ...recite(all[n % all.length], WHO[one.who]), by: one });
   }
 
@@ -296,6 +296,7 @@ class World {
 
   // I talk to someone, which takes my turn.
   talk(one, now) {
+    one.spoke = this.turn;
     this.tell(one, now);
     this.go(0, 0, now);
   }
@@ -446,7 +447,7 @@ class World {
       if (Math.abs(a.x + step[0] - a.home[0]) > 9 || Math.abs(a.y + step[1] - a.home[1]) > 9) return;
     }
     const x = a.x + step[0], y = a.y + step[1];
-    if (this.thingAt(y * WIDE + x)?.key === 'gate' && (WHO[a.who].herd || a.kept)) return;
+    if (this.thingAt(y * WIDE + x)?.key === 'gate' && WHO[a.who].herd) return;
     if (this.open(a.who, x, y) && !this.standing(x, y) && !this.places.links.has(y * WIDE + x)) this.walk(a, x, y, now);
   }
 

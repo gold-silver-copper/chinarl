@@ -383,5 +383,5 @@ function makeLand(seed, put) {
     });
     wonders.push({ name: 'oasis', at });
   }
-  return { height, warmth, rainfall, flow, steep, wonders, foot, hill, top, sea, toWater, toSea };
+  return { height, warmth, rainfall, flow, wonders, foot, top, sea, toWater, toSea };
 }

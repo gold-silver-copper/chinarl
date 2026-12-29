@@ -44,7 +44,7 @@ test("the game's readings are the dictionary's", () => {
 
 test('every name of a place can be looked up, a word at a time', () => {
   for (const [zh] of [...G.NAMES, ...Object.values(G.SITES).map(k => k.name), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) [...zh].forEach((c, at) => {
-    if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.around(zh, at).some(w => G.Dictionary.find(w.zh)[0]?.meanings.length), `${c} in ${zh}`);
+    if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.around(zh, at).some(w => G.Dictionary.find(w.zh)[0]?.meanings.length && G.Dictionary.find(w.zh)[0].pinyin), `${c} in ${zh}`);
   });
 });
 
@@ -287,7 +287,7 @@ test('a thing can be told from any ground it is on', () => {
 });
 
 test('every line of the catalogue is whole, and is there once', () => {
-  const is = new Set(['blocks', 'hides', 'wet', 'soft', 'sways', 'tall', 'road', 'span', 'rises', 'high', 'green', 'shines', 'tree', 'ore', 'dyed', 'foe', 'herd', 'shy', 'flies', 'swims', 'hunts', 'still']);
+  const is = new Set(['blocks', 'hides', 'wet', 'soft', 'sways', 'tall', 'road', 'span', 'rises', 'high', 'wall', 'rock', 'green', 'shines', 'tree', 'ore', 'dyed', 'foe', 'herd', 'shy', 'flies', 'swims', 'hunts', 'still']);
   for (const [name, all] of Object.entries({ GROUND: G.GROUND, THING: G.THING, WHO: G.WHO })) for (const [key, e] of Object.entries(all)) {
     assert.ok(e.zh && e.pinyin && e.en, `${name}.${key}`);
     for (const k in e) assert.ok(is.has(k) || ['key', 'n', 'zh', 'pinyin', 'en', 'drawn', 'colors', 'color', 'called', 'glyph', 'one', 'life', 'tone', 'person'].includes(k), `${name}.${key} is ${k}`);
@@ -315,6 +315,8 @@ test('every trade and every house has what is there to have', () => {
     for (const thing of [...h.has, ...(h.sign ? [h.sign] : [])]) assert.ok(G.THING[thing], `${name}: ${thing}`);
     for (const who of h.who) assert.ok(G.WHO[who], `${name}: ${who}`);
     for (const roof of h.roof) assert.ok(G.GROUND[roof], `${name}: ${roof}`);
+    for (const store of h.stock) assert.ok(G.STOCK[store], `${name}: ${store}`);
+    for (const town of h.towns) assert.match(town, /^(city|town|village|harbour|fort)(\*[2-9])?$/, name);
   }
 });
 

@@ -249,7 +249,7 @@ class Builder {
     this.stand(x + 1, y + 1, 'hay');
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
     const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
-    if (young) for (let i = 0; i < 2; i++) { const a = this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3)); if (a) a.kept = true; }
+    if (young) for (let i = 0; i < 2; i++) this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
   }
 
   // What a house of a kind has from its stores, different in each.
@@ -258,7 +258,7 @@ class Builder {
     return pools.flatMap(pool => this.shuffled(STOCK[pool]).slice(0, pools.length > 1 ? 3 : 5));
   }
 
-  // Someone who is met in such a place (life.js).
+  // Someone who is met in such a place (catalogue.js).
   among(place) { return drawn_(FOLK[place], this.random()).key; }
 
   // Men in rows.

@@ -22,6 +22,8 @@ jobs:
           fetch-depth: 0
       - run: python3 tools/lexicon/evidence.py
       - run: python3 -m unittest discover -s tools/lexicon
+      - run: python3 tools/lexicon/collect.py --core --folder "$RUNNER_TEMP/lexicon"
+      - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
   atlas:
     if: github.event_name == 'pull_request' && github.head_ref == 'world-atlas'
     runs-on: ubuntu-latest

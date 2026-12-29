@@ -10,7 +10,6 @@ thing:scallion	葱	cōng	scallion
 thing:garlic	蒜	suàn	garlic
 thing:coal	煤	méi	coal
 thing:jade	玉	yù	jade
-thing:crystal	晶	jīng	crystal
 thing:table	桌	zhuō	table
 thing:bench	凳	dèng	stool
 thing:chest	箱	xiāng	chest
@@ -50,7 +49,6 @@ thing:扇	扇	shàn	fan
 thing:衣	衣	yī	clothes
 thing:毯	毯	tǎn	rug
 thing:帷	帷	wéi	curtain
-thing:褥	褥	rù	mattress
 thing:榻	榻	tà	couch
 thing:钗	钗	chāi	hairpin
 thing:镯	镯	zhuó	bracelet
@@ -87,7 +85,6 @@ thing:符	符	fú	talisman
 thing:杵	杵	chǔ	pestle
 thing:medicine	药	yào	medicine
 thing:矾	矾	fán	alum
-thing:timber	材	cái	timber
 thing:hammer	锤	chuí	hammer
 thing:楔	楔	xiē	wedge
 thing:帽	帽	mào	hat

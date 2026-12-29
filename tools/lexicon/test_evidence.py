@@ -23,3 +23,15 @@ class Gate(unittest.TestCase):
     def test_tones(self):
         self.assertEqual(reading('mi3 jiu3'), 'mǐjiǔ')
         self.assertEqual(reading('lu:4 dou4'), 'lǜdòu')
+        self.assertEqual(reading('Bei3 jing1'), 'Běijīng')
+
+    def test_stale_or_conflicting_reviews(self):
+        row = dict(id='thing:镯', kind='thing', word='镯', pinyin='zhuó', gloss='bracelet')
+        approval = dict(id=row['id'], word='镯', pinyin='zhuó', sense='bracelet')
+        flag = dict(id=row['id'], status='uncertain', reason='check context')
+        proof = {('镯', 'zhuó', 'bracelet'): 'source'}
+        for labels, yes, no in [([], [], []), ([row], [approval], [flag]),
+                                ([row], [approval, approval], []), ([dict(row, kind='actor')], [approval], []),
+                                ([dict(row, gloss='new')], [], [flag])]:
+            with self.assertRaises(ValueError):
+                admit(labels, [row], yes, no, proof)

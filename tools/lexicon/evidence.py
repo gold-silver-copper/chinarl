@@ -31,15 +31,15 @@ def entries():
 
 
 def toned(syllable):
-    match = re.fullmatch('([a-zü:]+)([1-5])', syllable)
+    match = re.fullmatch('([A-Za-züÜ:]+)([1-5])', syllable)
     if not match:
         return syllable
     letters, tone = match.groups()
-    letters = letters.replace('u:', 'ü')
+    letters = letters.replace('u:', 'ü').replace('U:', 'Ü')
     if tone == '5':
         return letters
-    vowels = re.search('a|e|ou', letters)
-    i = vowels.start() if vowels else max(letters.rfind(c) for c in 'iouü')
+    vowels = re.search('a|e|ou', letters.lower())
+    i = vowels.start() if vowels else max(letters.lower().rfind(c) for c in 'iouü')
     if i < 0:
         return syllable
     mark = '\u0304\u0301\u030c\u0300'[int(tone) - 1]
@@ -63,7 +63,7 @@ def admit(labels, legacy, approvals, decisions, dictionary):
     approved, blocked = {}, {}
     for entry in decisions:
         key = entry['id']
-        if key in blocked or key not in current or entry['status'] not in ('uncertain', 'rejected') or not entry['reason'].strip():
+        if key in blocked or key not in old or old[key] != current[key] or entry['status'] not in ('uncertain', 'rejected') or not entry['reason'].strip():
             raise ValueError(f'Invalid decision: {key}')
         blocked[key] = entry
     for entry in approvals:

@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript: no build, no server, no dependencies. Clone it a
 It begins by showing you the land. Press any arrow to walk in it.
 
 - **Arrows, WASD or HJKL**: walk, and strike what is hostile; `.` waits
-- **Point** at anything on the map, or any word at all, for its reading and meaning; **click** to keep it, then click its characters to go into them
+- **Point** at anything on the map for its reading and meaning; at any character that is written, for every word it is in there, the longest first, with all that they mean; **click** to hold that open, and point at what is in it
 - **-** and **=**: farther and nearer
 - **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
 - **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go

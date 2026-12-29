@@ -152,9 +152,10 @@ class Scene {
       lie[k * 4 + 1] = this.sun(x, y) * 255;
       lie[k * 4 + 2] = world.depth[i];
       lie[k * 4 + 3] = Math.min(world.tall[i] * 30, 255);
+      const back = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0));
       cells[k * 4] = gu | gv << 16;
-      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? LOOK.thing[thing] : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (what ? 1 : 0) << 24;
-      cells[k * 4 + 2] = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0)) | GROUND_NO.get(ground) << 24;
+      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? (what.tree ? LOOK.thing[thing] : legible(LOOK.thing[thing], back)) : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (what ? 1 : 0) << 24;
+      cells[k * 4 + 2] = back | GROUND_NO.get(ground) << 24;
       bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
     }
   }

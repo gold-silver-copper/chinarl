@@ -9,22 +9,9 @@
 </head>
 <body>
   <canvas id="map"></canvas>
-  <aside>
-    <header><div id="place"></div><div id="hour"></div></header>
-    <div id="life"></div>
-    <ul id="gear"></ul>
-    <section id="card">
-      <div id="glyph" lang="zh"></div>
-      <div><b id="zh" lang="zh"></b><i id="pinyin"></i><span id="en"></span></div>
-    </section>
-    <div id="parts"></div>
-    <ul id="more"></ul>
-    <ol id="log"></ol>
-  </aside>
-  <div id="sheet" hidden></div>
+  <div id="ui"></div>
   <canvas id="atlas" hidden></canvas>
   <div id="making"><b lang="zh">开天辟地</b>A world is being made</div>
-  <nav><button id="play"></button><button id="map-key">图 Map</button><button id="new">新 New world</button></nav>
   <!-- Plain scripts, so that the page opens from a folder with no server. -->
   <script src="words.js"></script>
   <script src="life.js"></script>
@@ -46,6 +33,7 @@
   <script src="glyphs.js"></script>
   <script src="scene.js"></script>
   <script src="render.js"></script>
+  <script src="ui.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

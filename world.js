@@ -24,6 +24,12 @@ const GLOWS = { crater: 9, lava: 5 };
 // The beasts that hunt others.
 const FEEDS = new Set(['tiger', 'wolf', 'leopard', '猞', '豺', '蟒', '鳄', 'alligator', 'bear']);
 
+// What can be done to those beside me: how it is said, what several of them
+// are called, and its colour.
+const VERBS = { 打: { en: 'strike', many: 'foes', tone: 'foe' }, 问: { en: 'talk', many: 'people', tone: 'friend' }, 看: { en: 'look up', many: '', tone: 'gear' } };
+// Whether one can be talked to.
+const talks = one => /^[位名个]$/.test(WHO[one.who].one) && !hostile(one.who);
+
 class World {
   constructor(seed) {
     const size = WIDE * HIGH;
@@ -33,7 +39,7 @@ class World {
       style: new Uint8Array(size), slope: new Uint8Array(size), styles: [null],
       tall: new Float32Array(size), relief: new Uint8Array(size).fill(128), depth: new Uint8Array(size),
       visible: new Uint8Array(size), known: new Uint8Array(size),
-      actors: [], at: new Map(), log: [], pops: [], met: new Set(), been: new Set(),
+      actors: [], at: new Map(), log: [], unsaid: [], mused: -99, pops: [], met: new Set(), been: new Set(),
     });
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
@@ -264,7 +270,34 @@ class World {
   greet(one, now) {
     if (one.greeted || !QUOTES.people[one.who]) return;
     one.greeted = true;
-    this.say(now, recite(QUOTES.people[one.who], WHO[one.who]));
+    this.say(now, { ...recite(QUOTES.people[one.who], WHO[one.who]), by: one });
+  }
+
+  // Everyone on the eight tiles beside me that I can see, and what is done to
+  // such a one.
+  beside() {
+    const { me } = this, all = [];
+    for (let y = me.y - 1; y <= me.y + 1; y++) for (let x = me.x - 1; x <= me.x + 1; x++) {
+      const one = this.standing(x, y);
+      if (one && one !== me && one.life > 0 && this.sees(x, y)) all.push({ x, y, one, what: this.seen(x, y), verb: hostile(one.who) ? '打' : talks(one) ? '问' : '看' });
+    }
+    return all;
+  }
+
+  // I strike a foe beside me, whichever way he stands. It takes my turn.
+  hit(one, now) {
+    this.strike(this.me, one, now);
+    this.go(0, 0, now);
+  }
+
+  // I talk to someone, which takes my turn: people always have something more
+  // to say.
+  talk(one, now) {
+    const own = QUOTES.people[one.who], all = sayings(one.who, hash(this.seed, 88, ...one.home));
+    one.said ??= one.greeted && own ? 1 : 0;
+    one.greeted = true;
+    this.say(now, { ...recite(all[one.said++ % all.length], WHO[one.who]), by: one });
+    this.go(0, 0, now);
   }
 
   // I step, or strike the foe who stands there (a friend changes places with
@@ -296,17 +329,26 @@ class World {
       this.been.add(site);
       this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
       const said = QUOTES.places[site.plan] ?? QUOTES.places[site.kind];
-      if (said) this.say(now, recite(said));
-      if (site.trade) this.say(now, recite(QUOTES.trades[site.trade]));
+      this.unsaid = [said, QUOTES.trades[site.trade]].filter(Boolean);
     } else if (!site && !this.under(me.y)) {
       // The first time in each kind of country, what has been said of it.
       const [zh] = this.place();
-      if (QUOTES.land[zh] && !this.been.has(zh)) (this.been.add(zh), this.say(now, recite(QUOTES.land[zh])));
+      if (QUOTES.land[zh] && !this.been.has(zh)) (this.been.add(zh), this.unsaid = [QUOTES.land[zh]]);
     }
+    this.muse(now);
     this.turn++;
     if (this.turn % 12 === 0 && me.life < MY_LIFE) me.life++;
     this.live(now, me.x, me.y);
     return true;
+  }
+
+  // What there is to say of a place is said one thing at a time, and never with
+  // a foe about.
+  muse(now) {
+    const { me } = this;
+    if (!this.unsaid.length || this.turn - this.mused < 14 || this.foes().some(f => Math.hypot(f.x - me.x, f.y - me.y) < 9)) return;
+    this.mused = this.turn;
+    this.say(now, recite(this.unsaid.shift()));
   }
 
   // My steps to a tile over what I know of the land, or to as near it as feet

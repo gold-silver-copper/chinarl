@@ -502,6 +502,7 @@ const named = who => [WHO[who].zh, WHO[who].tone, WHO[who]];
 // 你用铁剑砍中了老虎的肩膀。 You slash the tiger's shoulder with your iron sword.
 function strike(who, deed, whom, part, gear) {
   return {
+    kind: 'deed',
     zh: [
       named(who),
       ...(gear ? [['用', 'plain'], [gear.zh, 'gear', gear]] : []),
@@ -521,18 +522,21 @@ function strike(who, deed, whom, part, gear) {
 
 // 老虎死了。 The tiger dies.
 const death = who => ({
+  kind: 'deed',
   zh: [named(who), ['死了。', 'deed']],
   en: upper([[the(who), WHO[who].tone], [` ${does(who, 'die')}.`, 'deed']]),
 });
 
 // 你看见一只老虎。 You see a tiger.
 const sight = who => ({
+  kind: 'sight',
   zh: [['你看见一' + WHO[who].one, 'plain'], named(who), ['。', 'plain']],
   en: [[`You see ${/^[aeiou]/.test(WHO[who].en) ? 'an' : 'a'} `, 'plain'], [WHO[who].en, WHO[who].tone], ['.', 'plain']],
 });
 
 // A place come to: 你走上石桥。 You step onto the stone bridge.
 const arrive = (zh, place, en, where) => ({
+  kind: 'arrive',
   zh: [[zh, 'plain'], [place, 'place'], ['。', 'plain']],
   en: [[en + ' ', 'plain'], [where, 'place'], ['.', 'plain']],
 });

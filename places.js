@@ -711,7 +711,7 @@ class Places extends Builder {
     const { world, land } = this, size = WIDE * DEEP, cost = new Float32Array(size);
     for (let i = 0; i < size; i++) {
       const g = GROUNDS[world.ground[i]], y = Math.floor(i / WIDE);
-      cost[i] = 1 + 9 * (1 - smoothstep(land.sea, land.top, land.height[i])) + 0.12 * Math.abs(y - DEEP * 0.3) + (GROUND[g].wet ? (g === 'deep' ? 90 : 7) : 0) + (world.house[i] ? 90 : 0);
+      cost[i] = 1 + 9 * (1 - smoothstep(land.sea, land.top, land.height[i])) + 0.12 * Math.abs(y - DEEP * 0.3) + (GROUND[g].wet ? (g === 'deep' ? 90 : 7) : 0) + (world.house[i] ? 90 : 0) + (['road', 'street', 'bridge'].includes(g) ? 28 : 0);
     }
     for (const s of this.sites) if (!s.under) for (let y = Math.max(s.y - 2, 0); y < Math.min(s.y + s.h + 2, DEEP); y++) for (let x = Math.max(s.x - 2, 0); x < Math.min(s.x + s.w + 2, WIDE); x++) cost[y * WIDE + x] = 400;
     const start = Math.floor(DEEP * 0.3) * WIDE + 3;

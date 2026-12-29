@@ -24,12 +24,18 @@ try {
   await page.locator('#divider').dragTo(page.locator('main'), { targetPosition: { x: 320, y: 100 } });
   assert.ok(await page.evaluate(() => split < 30));
   await page.selectOption('#mode', 'Pair');
+  const left = await page.locator('#before').boundingBox(), right = await page.locator('#after').boundingBox();
+  assert.equal(left.x + left.width, right.x);
+  assert.equal(right.x + right.width, page.viewportSize().width);
+  assert.equal(left.width, right.width);
   async function shot(name, key, sky = 'noon') {
     await page.selectOption('#sky', sky);
     await page.selectOption('#spot', key);
     await page.screenshot({ path: `gallery/${name}.png` });
   }
   await shot('map', '');
+  await shot('dunes', 'Dunes:1');
+  await shot('forest', 'Forest:1');
   await shot('village', 'village:1');
   await shot('cave', 'cave-below:1');
   await shot('blossom', 'blossom:1');

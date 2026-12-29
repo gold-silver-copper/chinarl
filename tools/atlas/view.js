@@ -11,6 +11,22 @@ return {
       const n = counts[kind] = (counts[kind] ?? 0) + 1;
       spots.set(`${kind}:${n}`, { label: `${label} ${n}`, at });
     };
+    // Compare the densest patch of each habitat, not a particular tree.
+    for (const [label, match] of [
+      ['Dunes', t => ['desert', 'dune'].includes(t.ground)],
+      ['Bamboo', t => t.thing === 'bamboo'], ['Waterfalls', t => t.ground === 'falls'],
+      ['Karst', t => t.ground === 'karst'], ['Forest', t => t.on?.tree],
+    ]) {
+      let best = 0, center;
+      for (let y = 8; y < DEEP - 8; y += 8) for (let x = 12; x < WIDE - 12; x += 8) {
+        let count = 0;
+        for (let v = y - 8; v < y + 8; v += 2) for (let u = x - 12; u < x + 12; u += 2) {
+          if (match(world.tile(u, v))) count++;
+        }
+        if (count > best) [best, center] = [count, [x, y]];
+      }
+      if (center) add(label, label, center);
+    }
     for (const s of world.places.sites) {
       if (s.kind === 'cave' && !s.under) continue;
       add(s.kind + (s.under ? '-below' : ''), SITES[s.kind].name.join(' · ') + (s.under ? ' ↓' : ''), s.see ?? [s.mx, s.my]);

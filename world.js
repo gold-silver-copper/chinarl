@@ -13,6 +13,7 @@ const TEEMING = {
 // Which country a ground is; where there are two, some of it is each.
 const HOME = {
   water: ['clear'], great: ['clear', 'great'], bay: ['deep'], waterway: ['clear'], estuary: ['clear', 'great'], reservoir: ['lake'], rapids: ['cool'], brook: ['shallow', 'cool'], ravine: ['cool'], gully: ['loess'], alkali: ['desert'], islet: ['marsh'], sand: ['shallow', 'grass'], clay: ['grass'],
+  dune: ['desert'], scree: ['rock'], litter: ['green'],
   cliff: ['rock'], hotspring: ['hot'], ...Object.fromEntries(['grass', 'moss', 'soil', 'snow', 'slope', 'hill', 'ridgeway', 'valley'].map(g => [g, ['green']])),
 };
 // And who may be met there: [how many in a thousand tiles, among whom].

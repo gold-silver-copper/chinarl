@@ -322,6 +322,8 @@ function makeLand(seed, put) {
       }
     } else if (h > foot) {
       ground = warm < 0.12 ? 'snow' : patch > 0.12 ? 'alpine' : 'rock';
+      // Bare fans of broken stone below the steepest faces.
+      if (steep[i] > sloping && swell[i] < 0 && patch < 0.24) ground = 'scree';
       thing = ground === 'alpine' ? pick([[0.04, 'boulder'], [0.26, flora('alpine', w, grove(seed, 22, x, y, 9))]])
         : pick([[0.12, 'boulder'], [0.27, warm < 0.45 ? 'pine' : 'cypress'], [0.31, grows('rock')], [0.33, 'dead']]);
     } else {
@@ -357,13 +359,19 @@ function makeLand(seed, put) {
         else if (patch < -0.1 && toWater[i] < 2) ground = kind < 0.35 ? 'clay' : 'sand';
         if (ground !== 'alkali') thing = pick([[0.2, flora('shore', w, grove(seed, 25, x, y, 9))], [0.25, grows('open')]]);
       } else if (ground === 'marsh') thing = pick([[0.42, flora('marsh', w, grove(seed, 26, x, y, 8))], [0.45, 'dead'], [0.5, grows('pond')]]);
-      else if (ground === 'desert') thing = pick([[0.035, grows('desert')], [0.043, 'boulder'], [0.046, 'bones']]);
+      else if (ground === 'desert') {
+        // The wind builds parallel crests across the sand. Plants shelter in the troughs.
+        const ridge = Math.cos((x + tilt * y) * 0.58 + 3 * noise(seed, 50, x / 30, y / 18, 2));
+        if (ridge > 0.55 && steep[i] < sloping) ground = 'dune';
+        else thing = pick([[0.045, grows('desert')], [0.053, 'boulder'], [0.056, 'bones']]);
+      }
       else if (ground === 'tundra') thing = pick([[0.16, flora('tundra', w, grove(seed, 27, x, y, 9))], [0.18, 'boulder']]);
       else if (ground === 'steppe') thing = pick([[0.04 + 0.08 * Math.max(patch, 0), flora('steppe', w, grove(seed, 28, x, y, 10))]]);
       else if (ground === 'loess' || ground === 'gully') thing = pick([[0.08, flora('loess', w, grove(seed, 29, x, y, 9))], [0.09, grows('wood')]]);
       else if (forest) {
         // A grove has a tree that leads it, one or two that follow, and what
         // grows in their shade.
+        if (ground === 'grass' && canopy > 0.46 && soil < damp) ground = 'litter';
         const id = grove(seed, 30, x, y, 21), thick = 0.16 + 0.27 * smoothstep(0.15, 0.85, canopy), other = k => (id * k) % 1;
         thing = pick([[thick * 0.7, flora('wood', w, id)], [thick * 0.88, flora('wood', w, other(7.3))], [thick, flora('wood', w, other(13.7))],
           [thick + 0.06, flora('under', w, (grove(seed, 31, x, y, 7) + 0.3 * chance(seed, 32, x, y)) % 1)]]);

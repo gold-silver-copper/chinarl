@@ -113,6 +113,9 @@ const GROUNDS_ = `
   steps:磴      -        dèng   steps_in_the_rock  787c84 a0a4ac road
   trail:蹊      -        xī     forest_trail       545438 78784c road
   // Rarer country.
+  dune:丘       -        qiū    sand_dune          ecb474 ffd898 soft                            沙丘/Sand_Dunes
+  scree:砾      -        lì     scree              85839a abb0c0 soft,rises                      碎石坡/Scree_Slope
+  litter:叶     -        yè     fallen_leaves      59553b 847a4e soft                            林间/Woodland
   tundra:冻     冻冻雪   dòng   frozen_ground      8c9c9c a8b8b8 soft                            冻原/Tundra
   alpine:甸     甸草     diàn   mountain_meadow    5c9c58 7cb870 soft,sways,rises                高山草甸/Mountain_Meadow
   loess:塬      塬土     yuán   loess_plateau      b8904c d0a864 soft                            黄土高原/Loess_Plateau

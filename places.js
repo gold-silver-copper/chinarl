@@ -34,7 +34,7 @@ class Places extends Builder {
     // what a place wants near it.
     const of = (...names) => names.map(n => GROUND[n].n);
     const damp = GROUNDS.filter(g => g.wet && g.key !== 'marsh').map(g => g.n), high = GROUNDS.filter(g => g.rock || g.shines).map(g => g.n);
-    const kinds = { damp, high, lake: of('lake'), water: of('water', 'lake', 'shallow', 'brook', 'great', 'rapids', 'estuary'), sea: of('deep', 'bay'), brook: of('brook', 'rapids'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'steppe') };
+    const kinds = { damp, high, lake: of('lake'), water: of('water', 'lake', 'shallow', 'brook', 'great', 'rapids', 'estuary'), sea: of('deep', 'bay'), brook: of('brook', 'rapids'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'dune', 'steppe') };
     this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(i => list.includes(world.ground[i]))]));
     this.sums.wood = this.summed(i => world.thingAt(i)?.tree);
 
@@ -117,7 +117,7 @@ class Places extends Builder {
   canal() {
     const { world } = this, size = WIDE * DEEP, cost = new Float32Array(size), city = this.sites.find(s => s.kind === 'capital');
     if (!city) return;
-    const barred = new Set(['rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2 };
+    const barred = new Set(['rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2, dune: 2, scree: 3 };
     const ends = new Set(['great', 'estuary', 'bay', 'deep']);
     for (let i = 0; i < size; i++) {
       const g = world.groundAt(i).key, t = world.thingAt(i);
@@ -447,7 +447,7 @@ class Places extends Builder {
   // roads run together as they near it.
   roads() {
     const { world } = this, size = WIDE * DEEP, cost = new Float32Array(size);
-    const dear = { mountain: 15, peak: 60, cliff: 24, glacier: 30, karst: 24, water: 9, great: 12, brook: 4, ravine: 7, pool: 30, pond: 40, spring: 5, lake: 14, shallow: 6, deep: 40, bay: 30, falls: 25, saltpan: 9, canal: 9, waterway: 9, reservoir: 40, rapids: 6, estuary: 14, marsh: 3, paddy: 9, field: 9, rock: 2, snow: 1.4, desert: 1.3 };
+    const dear = { mountain: 15, peak: 60, cliff: 24, glacier: 30, karst: 24, water: 9, great: 12, brook: 4, ravine: 7, pool: 30, pond: 40, spring: 5, lake: 14, shallow: 6, deep: 40, bay: 30, falls: 25, saltpan: 9, canal: 9, waterway: 9, reservoir: 40, rapids: 6, estuary: 14, marsh: 3, paddy: 9, field: 9, rock: 2, snow: 1.4, desert: 1.3, dune: 1.8, scree: 3 };
     for (let i = 0; i < size; i++) {
       const g = world.groundAt(i).key, t = world.thingAt(i);
       const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && t.key !== 'boulder');
@@ -525,8 +525,8 @@ class Places extends Builder {
     };
     const small = (x, y, g) => {
       if (['paddy', 'field'].includes(g)) return 'balk';
-      if (['desert', 'steppe', 'loess', 'alkali'].includes(g)) return 'track';
-      if (['rock', 'slope', 'alpine'].includes(g)) return 'steps';
+      if (['desert', 'dune', 'steppe', 'loess', 'alkali'].includes(g)) return 'track';
+      if (['rock', 'scree', 'slope', 'alpine'].includes(g)) return 'steps';
       let trees = 0;
       for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) if (world.tile(x + u, y + v)?.on?.tree) trees++;
       return trees > 3 ? 'trail' : 'path';

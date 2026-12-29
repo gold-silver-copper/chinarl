@@ -67,7 +67,7 @@ function farmland(p, { x, y, w, h, mx, my }) {
   }
   return {
     warm: land.warmth[i] - 0.5 * smoothstep(land.foot, land.top, land.height[i]),
-    dry: ['desert', 'steppe'].includes(world.groundAt(i).key), cold: world.groundAt(i).key === 'snow',
+    dry: ['desert', 'dune', 'steppe'].includes(world.groundAt(i).key), cold: world.groundAt(i).key === 'snow',
     wet: by('water', 6) > 20, sea: by('sea', 12) > 90, high: by('high', 16) > 250,
     water: by('water', 10), wood: by('wood', 8), clay: by('clay', 8), bamboo: 200 * bamboo / ((w + 20) * (h + 20)),
   };

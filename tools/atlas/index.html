@@ -18,7 +18,8 @@ section, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 canvas { image-rendering: pixelated; object-fit: contain }
 section { background: #0f1020 }
 #before { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
-.pair #before { clip-path: none; right: 50% }
+.pair section { width: 50% }
+.pair #before { clip-path: none }
 .pair #after { left: 50% }
 #divider { position: absolute; left: var(--split); top: 0; height: 100%; width: 24px; transform: translateX(-50%); cursor: ew-resize; background: linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%) }
 #divider:after { content: '◀ ▶'; position: absolute; top: 50%; left: -7px; padding: 6px; background: #ffcd75; color: #151527; border-radius: 20px; white-space: nowrap }
@@ -41,7 +42,7 @@ footer { justify-content: space-between; color: #bfc9de }
 <main hidden>
   <section id="after"><canvas></canvas><canvas hidden></canvas></section>
   <section id="before"><canvas></canvas><canvas hidden></canvas></section>
-  <div id="divider"></div>
+  <div id="divider" tabindex="0" role="slider" aria-label="Before share" aria-valuemin="1" aria-valuemax="99"></div>
 </main>
 <output>Loading both worlds…</output>
 <footer><span id="left"></span><span>Drag to pan · wheel to zoom · click map to inspect</span><span id="right"></span></footer>
@@ -53,6 +54,7 @@ const sides = [$('before'), $('after')], spot = $('spot'), mode = $('mode');
 let views, lists, anchors, start, xy = [300, 210], scale = 1, split = 50, offset = [0, 0];
 function divide() {
   $('divider').hidden = mode.value !== 'Split';
+  $('divider').setAttribute('aria-valuenow', Math.round(split));
   stage.classList.toggle('pair', mode.value === 'Pair');
   stage.style.setProperty('--split', `${[split, 100, 0, 50][mode.selectedIndex]}%`);
 }
@@ -82,6 +84,8 @@ function locate() {
 }
 function load(seed) {
   const last = spot.value;
+  document.querySelector('form').inert = true;
+  $('seed').value = seed;
   stage.hidden = true;
   statusLine.hidden = false;
   statusLine.value = `Generating both worlds · ${seed}…`;
@@ -96,6 +100,7 @@ function load(seed) {
     for (const [key, { label }] of lists[0]) if (lists[1].has(key)) spot.add(new Option(label, key));
     for (const [key, { label }] of lists[1]) if (!lists[0].has(key)) spot.add(new Option(`${label} · new (XY)`, key));
     if (lists[1].has(last) || last === 'xy') spot.value = last;
+    document.querySelector('form').inert = false;
     statusLine.hidden = true;
     stage.hidden = false;
     locate();
@@ -135,8 +140,17 @@ stage.onpointermove = e => {
     draw();
   }
 };
+$('divider').onkeydown = e => {
+  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  split = Math.max(1, Math.min(99, split + (e.key === 'ArrowRight' ? 5 : -5)));
+  divide();
+};
 window.onresize = draw;
-window.onerror = message => { statusLine.hidden = false; statusLine.value = message; };
+window.onerror = message => {
+  document.querySelector('form').inert = false;
+  statusLine.hidden = false;
+  statusLine.value = String(message);
+};
 Promise.all([...document.fonts].map(font => font.load())).then(() => {
   views = editions.map((edition, i) => edition(sides[i].firstElementChild));
   divide();

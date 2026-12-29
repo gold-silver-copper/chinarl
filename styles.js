@@ -34,8 +34,11 @@ const SCHOOLS = {
 function makeStyle(seed, school, n) {
   const from = SCHOOLS[school], pick = (list, salt) => list[Math.floor(chance(seed, 90 + salt, n) * list.length)];
   const roof = pick(from.roofs, 0), paint = pick(from.paints, 1), inlay = INLAYS[pick(from.inlays, 2)];
+  const floor = FLOORS[pick(from.floors, 4)];
   return {
-    school, form: pick(from.forms, 3), floor: pick(from.floors, 4), ways: pick([4, 8], 5),
+    form: pick(from.forms, 3), floor,
+    // What is laid at a tile of its floors, by its place about their middle.
+    lay: (dx, dy) => ['slab', 'plaza', 'mosaic', 'brocade'][floor(dx, dy)],
     // (Over the colours that everything has: look.js.)
     colors: { ...inlay, ...(roof && { gilded: ROOFS[roof] }), ...(paint && { palace: PAINTS[paint] }) },
   };

@@ -101,12 +101,7 @@ class Places extends Builder {
   }
   turn(kind) { const plan = this.plans[kind].shift(); this.plans[kind].push(plan); return plan; }
 
-  // ------------------------------------------------------- the city
-
-  // ------------------------------------------------------- the villages
-
-
-  // ------------------------------------------------------- the smaller places
+  // ------------------------------------------------------- the waters
 
   // The great canal: from the moat of the capital to a great river or the sea,
   // three wide between dykes, with willows, wharves, and gates that hold it.
@@ -204,9 +199,7 @@ class Places extends Builder {
     let held = 0;
     for (const s of this.sites) if (['village', 'town', 'orchard', 'teahill', 'monastery'].includes(s.kind)) for (let tries = 0; tries < 30; tries++) {
       const x = s.x - 14 + this.upto(s.w + 20), y = s.y - 12 + this.upto(s.h + 18), w = 11, h = 8;
-      let free = !this.sites.some(o => touches(o, [x, y, w, h], 1));
-      for (let v = 0; free && v < h; v++) for (let u = 0; u < w; u++) { const t = world.tile(x + u, y + v); if (!t || !dry(x + u, y + v) || t.is.road || (t.on?.blocks && !t.on.tree) || this.links.has((y + v) * WIDE + x + u)) free = false; }
-      if (!free) continue;
+      if (this.sites.some(o => touches(o, [x, y, w, h], 1)) || !this.all(x, y, w, h, (t, u, v) => vacant(t) && !fixed(t) && !this.links.has(v * WIDE + u))) continue;
       for (let v = 1; v < h - 1; v++) for (let u = 1; u < w - 1; u++) {
         const d = Math.hypot((u - 5) / 4.6, (v - 2) / 3.9);
         if (v === h - 2) this.put(x + u, y + v, 'dam');
@@ -228,9 +221,7 @@ class Places extends Builder {
       if (!by[country]) continue;
       const [, , zh, en, plan, legend] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
-      let ok = true;
-      for (let v = -1; ok && v <= h; v++) for (let u = -1; ok && u <= w; u++) { const t = world.tile(x + u, y + v); if (!t || t.house || t.is.blocks || (t.is.wet && country !== 'marsh') || t.is.road) ok = false; }
-      if (!ok) continue;
+      if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
       plan.forEach((line, v) => [...line].forEach((c, u) => {
         if (c === '.') return;
         const what = legend[c] ?? (THING[c] ? c : null);
@@ -498,7 +489,7 @@ class Places extends Builder {
         // A post house, wherever there is room for one.
         for (const [a, b] of [[-5, -9], [-5, 4], [4, -4], [-15, -4], [-5, -11], [-5, 6]]) {
           const [u, v] = [x + a, y + b];
-          if (![0, 1, 2, 3, 4, 5, 6].every(q => Array.from({ length: 11 }, (_, p) => world.tile(u + p, v + q)).every(t => t && !t.house && !t.is.blocks && !t.is.wet && !t.is.road))) continue;
+          if (!this.all(u, v, 11, 7, vacant)) continue;
           this.found('post', u, v, 11, 7, { side: b < 0 ? 's' : 'n' });
           done.push([x, y]);
           break;
@@ -564,8 +555,7 @@ class Places extends Builder {
       const x = i % WIDE, y = Math.floor(i / WIDE);
       for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) lay(x + a, y + b);
       if (n % 22 !== 11) return;
-      const clear = [-2, -1, 0, 1, 2].every(b => [-2, -1, 0, 1, 2].every(a => { const t = world.tile(x + a, y + b); return t && !t.house && !t.is.wet && !t.is.road; }));
-      if (clear) this.raise({ kind: 'tower', x: x - 2, y: y - 2, w: 5, h: 5, wall: 'rampart', has: ['banner', 'chest'], who: ['soldier'], roof: 'tiles', tiers: true });
+      if (this.all(x - 2, y - 2, 5, 5, t => t && !t.house && !t.is.wet && !t.is.road)) this.raise({ kind: 'tower', x: x - 2, y: y - 2, w: 5, h: 5, wall: 'rampart', has: ['banner', 'chest'], who: ['soldier'], roof: 'tiles', tiers: true });
     });
     this.paint = 0;
     // (Where it is seen best: a tower of it among the mountains.)

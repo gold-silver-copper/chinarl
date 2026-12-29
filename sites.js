@@ -22,27 +22,27 @@ function gather(p, x, y, far, ...who) {
 // Unmakes what stands in a rectangle. `burnt` leaves ash, else green comes
 // back; the worst of it is in the middle or on one side, never even.
 function undo(p, { x, y, w, h }, burnt) {
-const { world } = p, seed = world.seed + 7 * x + y, fallen = new Set();
-const harm = (u, v) => 0.5 + 0.5 * noise(seed, 91, u / 9, v / 9, 2) + 0.12 * (chance(seed, 92, u, v) - 0.5);
-// A house that has lost a wall has lost its roof.
-for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) { const t = world.tile(u, v); if (t.house && harm(u, v) > 0.42) fallen.add(t.house); }
-for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
-  const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
-  if (t.house && !fallen.has(t.house)) continue;
-  if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
-  const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze', 'logs', 'masonry', 'wattle'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
-  if (built && much > 0.5) p.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
-  else if (floor && much > 0.4 + 0.2 * c) p.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
-  else if (floor && t.thing && t.on.blocks && c < 0.5) world.put(u, v, undefined, null);
-  else continue;
-  const d = chance(seed, 94, u, v);
-  if (burnt) { if (d < 0.1) p.set(u, v, d < 0.02 ? 'embers' : d < 0.05 ? 'shards' : d < 0.075 ? 'rusted' : 'bones'); }
-  else if (d < 0.34) p.set(u, v, d < 0.09 ? 'vine' : d < 0.15 ? 'wormwood' : d < 0.2 ? 'fern' : d < 0.24 ? 'shards' : d < 0.26 ? 'rusted' : p.pick(['paulownia', 'elm', 'pine', 'dead']));
-}
-// Nobody lives here any more, but for what likes it so.
-world.actors = world.actors.filter(a => a.x < x || a.y < y || a.x >= x + w || a.y >= y + h || !(world.at.delete(a.y * WIDE + a.x), true));
-for (let i = 0; i < 3; i++) p.live(p.among('ruin'), x + p.upto(w), y + p.upto(h));
-for (const who of burnt ? ['crow', 'crow', 'crow', 'rat', 'beggar'] : ['fox', 'snake', 'owl', 'crow', 'ghost', 'toad', 'hedgehog', 'butterfly']) p.live(who, x + p.upto(w), y + p.upto(h));
+  const { world } = p, seed = world.seed + 7 * x + y, fallen = new Set();
+  const harm = (u, v) => 0.5 + 0.5 * noise(seed, 91, u / 9, v / 9, 2) + 0.12 * (chance(seed, 92, u, v) - 0.5);
+  // A house that has lost a wall has lost its roof.
+  for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) { const t = world.tile(u, v); if (t.house && harm(u, v) > 0.42) fallen.add(t.house); }
+  for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
+    const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
+    if (t.house && !fallen.has(t.house)) continue;
+    if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
+    const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze', 'logs', 'masonry', 'wattle'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
+    if (built && much > 0.5) p.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
+    else if (floor && much > 0.4 + 0.2 * c) p.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
+    else if (floor && t.thing && t.on.blocks && c < 0.5) world.put(u, v, undefined, null);
+    else continue;
+    const d = chance(seed, 94, u, v);
+    if (burnt) { if (d < 0.1) p.set(u, v, d < 0.02 ? 'embers' : d < 0.05 ? 'shards' : d < 0.075 ? 'rusted' : 'bones'); }
+    else if (d < 0.34) p.set(u, v, d < 0.09 ? 'vine' : d < 0.15 ? 'wormwood' : d < 0.2 ? 'fern' : d < 0.24 ? 'shards' : d < 0.26 ? 'rusted' : p.pick(['paulownia', 'elm', 'pine', 'dead']));
+  }
+  // Nobody lives here any more, but for what likes it so.
+  world.leave(a => a.x >= x && a.y >= y && a.x < x + w && a.y < y + h);
+  for (let i = 0; i < 3; i++) p.live(p.among('ruin'), x + p.upto(w), y + p.upto(h));
+  for (const who of burnt ? ['crow', 'crow', 'crow', 'rat', 'beggar'] : ['fox', 'snake', 'owl', 'crow', 'ghost', 'toad', 'hedgehog', 'butterfly']) p.live(who, x + p.upto(w), y + p.upto(h));
 }
 
 const SITES = {
@@ -53,7 +53,7 @@ const SITES = {
       p.each(site, (x, y, dx, dy, u, v) => {
         const r = form(u, v), axis = Math.abs(dx) <= 1 || Math.abs(dy) <= 1;
         if (r > 1) return;
-        p.put(x, y, r > 0.945 ? (axis ? 'plaza' : 'palace') : r > 0.86 ? 'grass' : ['slab', 'slab', 'plaza', 'mosaic'][FLOORS[style.floor](dx, dy)], r > 0.945 && axis ? 'gate' : null);
+        p.put(x, y, r > 0.945 ? (axis ? 'plaza' : 'palace') : r > 0.86 ? 'grass' : ['slab', 'slab', 'plaza', 'mosaic'][style.floor(dx, dy)], r > 0.945 && axis ? 'gate' : null);
         if (plan === 'blades' && r < 0.8 && !axis) p.put(x, y, Math.hypot(dx, dy) < R * 0.62 ? 'soil' : 'slab');
       });
       const n = plan === 'array' ? 5 + p.upto(8) : 8;
@@ -79,14 +79,13 @@ const SITES = {
         p.live('master', mx + 1, my + 2);
       }
       // Halls at the points of the figure.
-      for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + i * TURN / n, size = i === 0 ? 9 : n > 8 ? 5 : 7, r = R * 0.75;
-        const x = Math.round(mx + r * Math.cos(a)) - (size >> 1), y = Math.round(my + r * Math.sin(a)) - (size >> 1), [cos, sin] = [Math.cos(a), Math.sin(a)];
-        if (sin > 0.9) continue;
-        p.raise({ kind: i ? p.pick(['cells', 'library', 'armory']) : 'hall', x, y, w: size, h: size, plan: p.pick(['octagon', 'round', 'cross']), side: i === 0 ? 's' : Math.abs(cos) > Math.abs(sin) ? (cos > 0 ? 'w' : 'e') : sin > 0 ? 'n' : 's', ...GRAND, tiers: i % 2 === 0, back: i ? 'mat' : 'throne', who: ['disciple'] });
-      }
+      circle(n, R * 0.75, -n / 4).forEach(([dx, dy], i) => {
+        const size = i === 0 ? 9 : n > 8 ? 5 : 7;
+        if (dy > 0.9 * R * 0.75) return;
+        p.raise({ kind: i ? p.pick(['cells', 'library', 'armory']) : 'hall', x: Math.round(mx + dx) - (size >> 1), y: Math.round(my + dy) - (size >> 1), w: size, h: size, plan: p.pick(['octagon', 'round', 'cross']), side: inward(dx, dy), ...GRAND, tiers: i % 2 === 0, back: i ? 'mat' : 'throne', who: ['disciple'] });
+      });
       p.each(site, (x, y, dx, dy) => { if (p.world.tile(x, y).ground === 'grass') p.garden(x, y, dx, dy, 0.45, 'pine', 'plum', 'bamboo', 'cherry'); });
-      for (let i = 0; i < 12; i++) p.live('disciple', mx + (R * 0.45) * Math.cos(i * TURN / 12), my + (R * 0.45) * Math.sin(i * TURN / 12));
+      for (const [dx, dy] of circle(12, R * 0.45)) p.live('disciple', mx + dx, my + dy);
     },
   },
   capital: {
@@ -123,15 +122,15 @@ const SITES = {
         const r = form(dx, dy), gate = Math.abs(dx) <= 1 || (centred && Math.abs(dy) <= 1);
         const edge = centred ? r > R * 0.42 - 1.5 : Math.abs(dx) === 16 || dy === foot || dy === top;
         if (!centred && dy < top) return;
-        p.put(x, y, edge ? (gate && dy !== top ? 'plaza' : 'palace') : p.inlay(style, dx, centred ? dy : dy - (foot + top >> 1)), edge && gate && dy !== top ? 'gate' : null);
+        p.put(x, y, edge ? (gate && dy !== top ? 'plaza' : 'palace') : style.lay(dx, centred ? dy : dy - (foot + top >> 1)), edge && gate && dy !== top ? 'gate' : null);
       });
       if (centred) {
         // The hall of heaven: round, three roofs one over another.
-        p.raise({ kind: 'court', x: mx - 7, y: my - 7, w: 15, h: 15, plan: plan === 'rings' ? 'round' : 'octagon', ways: 4, wide: 3, ...GRAND, tiers: true, floor: (a, b) => p.inlay(style, a, b), has: ['lantern', 'lantern', 'screen', 'screen'], who: ['king', 'queen', 'minister', 'minister', 'minister', 'minister'] });
+        p.raise({ kind: 'court', x: mx - 7, y: my - 7, w: 15, h: 15, plan: plan === 'rings' ? 'round' : 'octagon', ways: 4, wide: 3, ...GRAND, tiers: true, floor: style.lay, has: ['lantern', 'lantern', 'screen', 'screen'], who: ['king', 'queen', 'minister', 'minister', 'minister', 'minister'] });
         p.set(mx, my - 3, 'throne');
       } else {
         const deep = foot - top, first = Math.min(13, Math.floor(deep * 0.55));
-        p.raise({ kind: 'court', x: mx - 9, y: my + top + 2, w: 19, h: first, plan: first >= 11 ? 'gong' : 'hall', wide: 3, ...GRAND, back: 'throne', floor: (a, b) => p.inlay(style, a, b), has: ['screen', 'screen', 'lantern', 'lantern', 'lantern'], who: [] });
+        p.raise({ kind: 'court', x: mx - 9, y: my + top + 2, w: 19, h: first, plan: first >= 11 ? 'gong' : 'hall', wide: 3, ...GRAND, back: 'throne', floor: style.lay, has: ['screen', 'screen', 'lantern', 'lantern', 'lantern'], who: [] });
         const [kx, ky] = p.heart ?? [mx, my + top + 3];
         for (const [who, a, b] of [['king', 0, 1], ['queen', -1, 1], ['minister', -2, 3], ['minister', 2, 3], ['minister', -2, 5], ['minister', 2, 5]]) p.live(who, kx + a, ky + b);
         for (const s of [-1, 1]) p.raise({ kind: 'manor', x: mx + s * 12 - 2, y: my + top + first - 2, w: 5, h: 7, ...GRAND, side: s < 0 ? 'e' : 'w' });
@@ -151,7 +150,7 @@ const SITES = {
       const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
       const kinds = p.shuffled(['inn', 'inn', 'smithy', 'shop', 'shop', 'healer', 'school', 'weaver', 'barracks', 'barracks', 'manor', 'manor', 'theatre', 'theatre', 'teahouse', 'teahouse', 'inkshop', 'chinashop', 'armoury', 'kitchen', 'granary', 'study', 'dyeworks', 'brewery', 'carpenter', 'tailor', 'butcher', 'bakery', 'noodles', 'oilshop', 'hatter', 'umbrellas', 'jeweller', 'bank', 'pawnshop', 'instruments', 'brothel', 'gambling', 'bathhouse', 'boxing', 'yamen', 'gaol', 'guild', 'godhouse', 'fortune', 'alchemist', 'stables', 'birdshop', 'cookhouse', 'ancestors', 'grocer', 'armourer', 'saddler', 'cartwright', 'drapers', 'embroidery', 'goldsmith', 'furrier', 'printer', 'musichall', 'dicehouse', 'apothecary', 'bower', 'treasury', 'cellar']);
       const sizes = [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
-      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, { roof: 'tiles' });
+      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }));
       p.each(site, (x, y, dx, dy) => {
         const t = p.world.tile(x, y);
         if (t.thing || t.house) return;
@@ -193,7 +192,7 @@ const SITES = {
       const name = Object.keys(TRADES).filter(t => !p.trades.has(t)).sort((a, b) => TRADES[b].suits(facts) - TRADES[a].suits(facts))[0] ?? 'orchard', trade = TRADES[name];
       p.trades.add(name);
       site.trade = name;
-      const style = cold && facts.wood > 200 ? BUILT.forest : by('alpine', 14) > 60 || (facts.high && cold) ? BUILT.heights : by('loess', 6) > 300 ? BUILT.loess : warm > 0.68 ? BUILT.south : null, built = style ? { wall: style[0] } : {};
+      const style = cold && facts.wood > 200 ? BUILT.forest : by('alpine', 14) > 60 || (facts.high && cold) ? BUILT.heights : by('loess', 6) > 300 ? BUILT.loess : warm > 0.68 ? BUILT.south : null;
       const plan = site.plan = dry ? 'yurts' : p.turn(wet < 70 ? 'onDry' : 'byWater'), base = cold ? 'snow' : dry ? 'steppe' : 'grass';
       p.stream = true;
       // The land is cleared only about the houses, and unevenly: beyond, it stays
@@ -222,7 +221,7 @@ const SITES = {
       if (plan === 'tulou') {
         // Round houses about their own wells, each a village in itself.
         const has = ['bed', 'stove', 'table', 'bed', 'jar', 'chest', 'bed', 'stove', 'table', 'loom', 'bench', 'bed', 'jar', 'stove'], who = ['farmer', 'woman', 'elder', 'child', 'woman', 'farmer', 'child'], first = p.houses.length;
-        p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => !street(u - mx, v - my), (u, v) => street(u - mx, v - my), [[17, 17, 'ring'], [17, 17, 'ring'], [13, 13, 'ring']], () => 'home', 5, { wall: 'earth', roof: 'tiles', has, who });
+        p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => !street(u - mx, v - my), (u, v) => street(u - mx, v - my), [[17, 17, 'ring'], [17, 17, 'ring'], [13, 13, 'ring']], () => 'home', 5, () => ({ wall: 'earth', roof: 'tiles', has, who }));
         for (const house of p.houses.slice(first)) {
           const [cx, cy] = [house.x + (house.w >> 1), house.y + (house.h >> 1)];
           p.each(house, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < house.w / 2 - 4 && !world.tile(u, v).house) p.put(u, v, 'plaza'); });
@@ -231,12 +230,9 @@ const SITES = {
           for (let i = 0; i < 3; i++) p.live(p.pick(['hen', 'child', 'dog', 'hen']), cx - 1 + p.upto(3), cy - 1 + p.upto(3));
         }
       } else if (plan === 'yurts') {
-        const n = 7;
-        for (let i = 0; i < n; i++) {
-          const a = Math.PI / 2 + (i + 0.5) * TURN / n, u = Math.round(mx + 12 * Math.cos(a)) - 2, v = Math.round(my + 11 * Math.sin(a)) - 2;
-          if (!p.dry(u, v, 5, 5)) continue;
-          const cos = Math.cos(a), sin = Math.sin(a);
-          p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: Math.abs(cos) > Math.abs(sin) ? (cos > 0 ? 'w' : 'e') : sin > 0 ? 'n' : 's', has: ['mat', 'stove'], who: [p.pick(['farmer', 'woman', 'elder', 'child'])] });
+        for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
+          const u = Math.round(mx + dx) - 2, v = Math.round(my + dy) - 2;
+          if (p.dry(u, v, 5, 5)) p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat', 'stove'], who: [p.pick(['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');
@@ -244,12 +240,11 @@ const SITES = {
       } else {
         if (plan === 'spiral') (p.set(mx, my, 'banyan'), p.set(mx + 2, my + 1, 'well'));
         if (plan === 'wheel') p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < 4.6) (p.stream = false, taiji(dx / 4.6, dy / 4.6) ? p.put(u, v, 'moss', p.random() < 0.2 ? 'flower' : null) : p.put(u, v, 'lake', p.random() < 0.2 ? 'lotus' : null), p.stream = true); });
-        const roofs = style?.[1] ?? [];
         let turn_ = 0;
         const far = plan === 'street' || plan === 'terraces' ? (dx, dy) => Math.abs(dy) < 10 && Math.abs(dx) < w / 2 - 1 : (dx, dy) => Math.hypot(dx, dy) < 19.5 && Math.hypot(dx, dy) > 4.5;
         // (Trees give way to houses.)
         p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => far(u - mx, v - my) && !street(u - mx, v - my), (u, v) => street(u - mx, v - my),
-          [[9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall'], [9, 8, 'wings'], [7, 7, 'octagon'], [9, 8, 'ell'], [9, 8, 'tee'], [6, 7, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']], kind, plan === 'terraces' ? 8 : 15, style ? { ...built, get roof() { return roofs[(turn_++) % roofs.length]; } } : {});
+          [[9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall'], [9, 8, 'wings'], [7, 7, 'octagon'], [9, 8, 'ell'], [9, 8, 'tee'], [6, 7, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']], kind, plan === 'terraces' ? 8 : 15, () => style && { wall: style[0], roof: style[1][turn_++ % style[1].length] });
         p.set(mx + 3, my - 1, 'well');
       }
 
@@ -267,12 +262,7 @@ const SITES = {
       if (!laid) for (const [wide, high] of [[11, 6], [9, 5], [7, 3]]) {
         const spots = [];
         for (let v = y - 8; v < y + h + 8 - high; v++) for (let u = x - 8; u < x + w + 8 - wide; u++) {
-          let ok = true;
-          for (let b = v - 1; ok && b <= v + high; b++) for (let a = u - 1; ok && a <= u + wide; a++) {
-            const t = world.tile(a, b);
-            if (!t || on(a, b) || t.is.wet || t.is.blocks || Math.hypot(a - mx, b - my) < 6) ok = false;
-          }
-          if (ok) spots.push([Math.hypot(u + wide / 2 - mx, v + high / 2 - my), u, v]);
+          if (p.all(u - 1, v - 1, wide + 2, high + 2, (t, a, b) => t && !on(a, b) && !t.is.wet && !t.is.blocks && Math.hypot(a - mx, b - my) >= 6)) spots.push([Math.hypot(u + wide / 2 - mx, v + high / 2 - my), u, v]);
         }
         if (!spots.length) continue;
         const [, u, v] = spots.sort((a, b) => a[0] - b[0])[0];
@@ -293,9 +283,7 @@ const SITES = {
       });
       if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {
         const [wide, high] = [11, 6];
-        let ok = u + wide <= x + w && v + high <= y + h;
-        for (let b = v - 1; ok && b <= v + high; b++) for (let a = u - 1; ok && a <= u + wide; a++) if (on(a, b) || mine.has(b * WIDE + a) || world.tile(a, b)?.is.wet || (Math.hypot(a - mx, b - my) < (plan === 'yurts' ? 17 : 8))) ok = false;
-        if (!ok) continue;
+        if (u + wide > x + w || v + high > y + h || !p.all(u - 1, v - 1, wide + 2, high + 2, (t, a, b) => !on(a, b) && !mine.has(b * WIDE + a) && !t?.is.wet && Math.hypot(a - mx, b - my) >= (plan === 'yurts' ? 17 : 8))) continue;
         if (yards < 3 && p.random() < 0.3) (p.yard(u, v, wide, high, trade), yards++);
         else if (p.random() < 0.3) (p.pen(u, v, 9, high, p.pick(stock), 3), p.set(u + 2, v + high - 2, 'trough'));
         else p.field(u, v, wide, high, p.pick(crops));
@@ -327,7 +315,7 @@ const SITES = {
         const r = form(u, v), axis = Math.abs(dx) <= 1 || Math.abs(dy) <= 1;
         if (r > 1) return;
         if (r > 0.94) p.put(x, y, axis ? 'plaza' : 'palace', axis ? 'gate' : null);
-        else p.put(x, y, axis ? 'slab' : r > 0.8 ? 'grass' : plan === 'axis' && r > 0.72 ? 'gallery' : p.inlay(style, dx, dy));
+        else p.put(x, y, axis ? 'slab' : r > 0.8 ? 'grass' : plan === 'axis' && r > 0.72 ? 'gallery' : style.lay(dx, dy));
       });
       // A screen inside the gate, for spirits walk only in straight lines.
       for (const k of [-1, 0, 1]) p.put(mx + k, my + Math.round(R * 0.87), 'frieze');
@@ -342,12 +330,9 @@ const SITES = {
       } else {
         // The tower in the middle, open to the four quarters.
         const size = plan === 'stupa' ? 15 : 13;
-        p.raise({ kind: 'worship', x: mx - (size >> 1), y: my - (size >> 1), w: size, h: size, plan: plan === 'stupa' ? 'round' : p.pick(['cross', 'octagon']), ways: 4, wide: 3, ...GRAND, tiers: true, back: 'buddha', floor: (a, b) => p.inlay(style, a, b), has: ['incense', 'candle', 'candle', 'incense'], who: ['monk', 'monk', 'nun'] });
-        if (plan === 'stupa') for (let i = 0; i < 8; i++) {
-          const a = i * TURN / 8, u = Math.round(mx + R * 0.7 * Math.cos(a)), v = Math.round(my + R * 0.7 * Math.sin(a));
-          const [cos, sin] = [Math.cos(a), Math.sin(a)];
-          p.raise({ kind: 'cells', x: u - 2, y: v - 2, w: 5, h: 5, plan: 'octagon', side: Math.abs(cos) > Math.abs(sin) + 0.1 ? (cos > 0 ? 'w' : 'e') : sin > 0 ? 'n' : 's', ...GRAND, tiers: true, back: i % 2 ? 'buddha' : 'scripture', has: ['mat'], who: i % 2 ? [] : ['monk'] });
-        } else {
+        p.raise({ kind: 'worship', x: mx - (size >> 1), y: my - (size >> 1), w: size, h: size, plan: plan === 'stupa' ? 'round' : p.pick(['cross', 'octagon']), ways: 4, wide: 3, ...GRAND, tiers: true, back: 'buddha', floor: style.lay, has: ['incense', 'candle', 'candle', 'incense'], who: ['monk', 'monk', 'nun'] });
+        if (plan === 'stupa') circle(8, R * 0.7).forEach(([dx, dy], i) => p.raise({ kind: 'cells', x: Math.round(mx + dx) - 2, y: Math.round(my + dy) - 2, w: 5, h: 5, plan: 'octagon', side: inward(dx, dy), ...GRAND, tiers: true, back: i % 2 ? 'buddha' : 'scripture', has: ['mat'], who: i % 2 ? [] : ['monk'] }));
+        else {
           // A cloister round it, broken where the ways go through.
           const inner = 0.57, outer = 0.82, doors = [];
           const round = (u, v) => { const r = form((u - (w >> 1)) / R, (v - (h >> 1)) / R); return r > inner && r <= outer && Math.min(Math.abs(u - (w >> 1)), Math.abs(v - (h >> 1))) > 2; };
@@ -398,7 +383,7 @@ const SITES = {
         if (t.ground === 'lake' && p.random() < 0.3) p.stand(u, v, 'lotus');
         if (t.ground === 'grass') p.garden(u, v, dx, dy, 0.42, 'bamboo', 'plum', 'pine', 'osmanthus');
       }, mx, my);
-      p.raise({ kind: 'elixirs', x: mx - 8, y: y + 1, w: 17, h: 8, wide: 3, ...GRAND, back: 'censer', has: ['incense', 'incense', 'scripture', 'scripture', 'medicine', 'mat', 'mat'], who: ['daoist', 'daoist'], floor: (a, b) => p.inlay(style, a, b) });
+      p.raise({ kind: 'elixirs', x: mx - 8, y: y + 1, w: 17, h: 8, wide: 3, ...GRAND, back: 'censer', has: ['incense', 'incense', 'scripture', 'scripture', 'medicine', 'mat', 'mat'], who: ['daoist', 'daoist'], floor: style.lay });
       for (const s of [-1, 1]) p.raise({ kind: 'library', x: mx + s * 13 - 3, y: y + 3, w: 6, h: 6, plan: 'octagon', ...GRAND, tiers: true, side: 's' });
       p.people(mx, my, 'daoist 2 9, daoist -9 0, crane 9 3, crane -4 10, crane 6 -10, turtle 3 2, disciple 0 12, disciple 9 -5');
     },
@@ -412,7 +397,7 @@ const SITES = {
       p.each(site, (x, y, dx, dy, u, v) => {
         const r = form(u, v), axis = Math.abs(dx) <= 1;
         if (r > 1) return;
-        p.put(x, y, r > 0.93 ? (axis && dy > 0 ? 'crypt' : 'palace') : lines.some(([a, b]) => toLine(dx, dy, a, b) < 0.5) ? 'array' : FLOORS[style.floor](dx, dy) > 1 ? 'crypt' : 'cavern', r > 0.93 && axis && dy > 0 ? 'gate' : null);
+        p.put(x, y, r > 0.93 ? (axis && dy > 0 ? 'crypt' : 'palace') : lines.some(([a, b]) => toLine(dx, dy, a, b) < 0.5) ? 'array' : style.floor(dx, dy) > 1 ? 'crypt' : 'cavern', r > 0.93 && axis && dy > 0 ? 'gate' : null);
       });
       for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
         const [x, y] = [Math.round(mx + a * R * 0.46), Math.round(my + b * R * 0.46)];
@@ -420,7 +405,7 @@ const SITES = {
       }
       p.set(mx, my, 'fire');
       p.each(site, (x, y, dx, dy, u, v) => { if (form(u, v) < 0.88 && p.world.tile(x, y).ground !== 'array') p.garden(x, y, dx, dy, 0.07, 'dead', 'stele', 'bones', 'candle'); });
-      for (let i = 0; i < 8; i++) p.live('cultist', mx + 3 * Math.cos(i * TURN / 8), my + 3 * Math.sin(i * TURN / 8));
+      for (const [dx, dy] of circle(8, 3)) p.live('cultist', mx + dx, my + dy);
     },
   },
   // Where scholars live: a half-moon pool before the lecture hall, as every
@@ -435,7 +420,7 @@ const SITES = {
       });
       p.each({ x: mx - 6, y: y + h - 14, w: 13, h: 7 }, (u, v, dx, dy) => { if (Math.hypot(dx, dy + 3) < 6.2) p.put(u, v, Math.abs(dx) < 1 ? 'bridge' : 'pond', Math.abs(dx) > 1 && p.random() < 0.25 ? 'lotus' : null); });
       p.raise({ kind: 'school', x: mx - 7, y: y + 14, w: 15, h: 9, wide: 3, ...GRAND, back: 'painting', has: ['table', 'mat', 'mat', 'table', 'mat', 'mat', 'book', 'book', 'drum'], who: ['scholar', 'scholar', 'elder', 'child', 'child'], doors: [[7, 8], [7, 0]] });
-      p.raise({ kind: 'library', x: mx - 4, y: y + 2, w: 9, h: 9, plan: 'octagon', wide: 3, ...GRAND, tiers: true, back: 'scripture', has: ['book', 'book', 'book', 'inkstone', 'scripture'], who: ['scholar'], floor: (a, b) => p.inlay(style, a, b) });
+      p.raise({ kind: 'library', x: mx - 4, y: y + 2, w: 9, h: 9, plan: 'octagon', wide: 3, ...GRAND, tiers: true, back: 'scripture', has: ['book', 'book', 'book', 'inkstone', 'scripture'], who: ['scholar'], floor: style.lay });
       for (const s of [-1, 1]) for (const v of [3, 13, 23]) p.raise({ kind: 'study', x: mx + s * 12 - 3, y: y + v, w: 6, h: 7, side: s < 0 ? 'e' : 'w', ...GRAND, grand: false });
       p.each(site, (u, v, dx, dy) => { if (['plaza', 'grass'].includes(p.world.tile(u, v).ground)) p.garden(u, v, dx, dy, 0.09, 'bamboo', 'plum', 'orchid', 'chrysanthemum', 'pine'); });
       for (const [u, v, thing] of [[mx - 4, y + h - 5, 'chessboard'], [mx + 4, y + h - 5, 'zither'], [mx - 3, y + 24, 'inkstone']]) p.set(u, v, thing);
@@ -499,7 +484,7 @@ const SITES = {
       });
       p.set(mx, my, 'censer');
       p.each(site, (x, y, dx, dy) => { if (p.world.tile(x, y).ground === 'grass') p.garden(x, y, dx, dy, 0.55, 'cypress', 'pine'); });
-      for (let i = 0; i < 8; i++) p.set(mx + R * 0.6 * Math.cos((i + 0.5) * TURN / 8), my + R * 0.6 * Math.sin((i + 0.5) * TURN / 8), i % 2 ? 'lantern' : 'drum');
+      circle(8, R * 0.6, 0.5).forEach(([dx, dy], i) => p.set(mx + dx, my + dy, i % 2 ? 'lantern' : 'drum'));
       p.live('minister', mx + 2, my + 2);
       p.live('daoist', mx - 2, my + 1);
     },
@@ -509,8 +494,8 @@ const SITES = {
     name: ['矿山', 'Mine'], hour: 'noon', sizes: [[25, 23]],
     build(p, site) {
       const { x, y, w, h, mx } = site, { world } = p;
-      p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 0.8 + 0.25 * noise(world.seed, 64, u / 5, v / 5, 2) && !world.tile(u, v).is.wet) p.put(u, v, p.random() < 0.6 ? 'soil' : 'rubble'); });
-      p.pack({ x: x + 2, y: y + 7, w: w - 4, h: h - 9 }, (u, v) => Math.abs(u - mx) > 2 && ['soil', 'rubble'].includes(world.tile(u, v).ground), u => u === mx, [[7, 5, 'hall'], [6, 5, 'hall']], () => p.pick(['minehouse', 'smithy', 'minehouse']), 4, { roof: 'thatch' });
+      p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.8 + 0.25 * noise(world.seed, 64, u / 5, v / 5, 2) && !world.tile(u, v).is.wet) p.put(u, v, p.random() < 0.6 ? 'soil' : 'rubble'); });
+      p.pack({ x: x + 2, y: y + 7, w: w - 4, h: h - 9 }, (u, v) => Math.abs(u - mx) > 2 && ['soil', 'rubble'].includes(world.tile(u, v).ground), u => u === mx, [[7, 5, 'hall'], [6, 5, 'hall']], () => p.pick(['minehouse', 'smithy', 'minehouse']), 4, () => ({ roof: 'thatch' }));
       for (let i = 0; i < 60; i++) { const u = x + 3 + p.upto(w - 6), v = y + 6 + p.upto(h - 8); if (Math.abs(u - mx) > 1 && ['soil', 'rubble'].includes(world.tile(u, v).ground)) p.set(u, v, p.pick(['orecart', 'orecart', 'iron', 'stump', 'copper', ...STOCK.mine])); }
       for (let v = y + 5; v < y + h; v++) p.put(mx, v, 'road');
       for (let i = 0; i < 6; i++) p.live('miner', mx - 5 + p.upto(11), y + 7 + p.upto(h - 9));
@@ -566,7 +551,7 @@ const SITES = {
     name: ['庐', 'Hermitage'], hour: 'rain', sizes: [[13, 11]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
-      p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 0.95) p.put(u, v, 'moss'); });
+      p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.95) p.put(u, v, 'moss'); });
       p.raise({ kind: 'hut', x: mx - 3, y: y + 1, w: 6, h: 5 });
       p.arrange(mx, my, 'pine 4 -2, chessboard 2 2, ginseng -4 1, mugwort -4 2, orchid -3 3, ginger -5 1, lingzhi 4 1, bamboo -5 -2, bamboo 5 0, plum 3 4, zither -1 3');
       p.live('hermit', mx + 1, my + 2);
@@ -792,16 +777,15 @@ const SITES = {
     name: ['庙会', 'Temple Fair'], hour: 'night', sizes: [[31, 25], [27, 23]],
     build(p, site) {
       const { w, h, mx, my } = site;
-      p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 1) p.put(u, v, Math.hypot(dx, dy * 1.2) < 7 ? 'plaza' : 'soil'); });
+      p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 1) p.put(u, v, Math.hypot(dx, dy * 1.2) < 7 ? 'plaza' : 'soil'); });
       // A stage in the middle, stalls in two rings, and lamps between them.
       p.fill(mx - 3, my - 3, 7, 4, 'terrace');
       p.fill(mx - 1, my + 1, 3, 1, 'stairs');
       for (const [a, thing] of [[-3, 'drum'], [3, 'drum'], [0, 'screen']]) p.set(mx + a, my - 3, thing);
       p.crowd(['actor', '舞', '耍', '乐'], mx - 2, my - 2, 5, 2);
-      for (const [n, r] of [[14, 0.62], [20, 0.88]]) for (let k = 0; k < n; k++) {
-        const a = (k + 0.5) * TURN / n, u = Math.round(mx + w / 2 * r * Math.cos(a)), v = Math.round(my + h / 2 * r * Math.sin(a));
-        if (Math.abs(u - mx) > 1) p.set(u, v, k % 4 === 0 ? 'lantern' : p.pick(['stall', 'stall', ...STOCK.market]));
-      }
+      for (const [n, r] of [[14, 0.62], [20, 0.88]]) circle(n, w / 2 * r, 0.5, h / 2 * r).forEach(([dx, dy], k) => {
+        if (Math.abs(Math.round(dx)) > 1) p.set(mx + dx, my + dy, k % 4 === 0 ? 'lantern' : p.pick(['stall', 'stall', ...STOCK.market]));
+      });
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
     },
   },
@@ -830,7 +814,7 @@ const SITES = {
       p.live('拳', mx + 1, my);
       for (const [a, b] of [[-8, -4], [8, -4], [-8, 4], [8, 4], [-9, 0], [9, 0]]) p.set(mx + a, my + b, p.pick(STOCK.weapons));
       p.set(mx, y + 2, 'drum');
-      for (let k = 0; k < 22; k++) { const a = k * TURN / 22; p.live(p.among(p.random() < 0.5 ? 'road' : 'village'), Math.round(mx + 7.5 * Math.cos(a)), Math.round(my + 6.4 * Math.sin(a))); }
+      for (const [dx, dy] of circle(22, 7.5, 0, 6.4)) p.live(p.among(p.random() < 0.5 ? 'road' : 'village'), mx + dx, my + dy);
     },
   },
   lotusfarm: {
@@ -928,8 +912,8 @@ const SITES = {
     build(p, site) {
       const { mx, my, w } = site, style = p.manner('dao'), R = w / 2;
       p.each(site, (u, v, dx, dy) => { const r = Math.hypot(dx, dy); if (r < R) p.put(u, v, r > R - 3 ? 'grass' : Math.abs(r - R * 0.62) < 0.6 ? 'array' : 'slab'); });
-      p.raise({ kind: 'starroom', x: mx - 4, y: my - 4, w: 9, h: 9, plan: 'round', ways: 4, ...GRAND, tiers: true, back: '仪', floor: (a, b) => p.inlay(style, a, b) });
-      for (let k = 0; k < 12; k++) p.set(mx + (R - 2.6) * Math.cos(k * TURN / 12), my + (R - 2.6) * Math.sin(k * TURN / 12), k % 3 ? 'stele' : '仪');
+      p.raise({ kind: 'starroom', x: mx - 4, y: my - 4, w: 9, h: 9, plan: 'round', ways: 4, ...GRAND, tiers: true, back: '仪', floor: style.lay });
+      circle(12, R - 2.6).forEach(([dx, dy], k) => p.set(mx + dx, my + dy, k % 3 ? 'stele' : '仪'));
       p.crowd(['daoist', 'scholar', 'disciple'], mx - 6, my + 6, 13);
     },
   },
@@ -967,7 +951,7 @@ const SITES = {
     name: ['猎屋', 'Hunting Lodge'], hour: 'snow', sizes: [[17, 12]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
-      p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 0.95) p.put(u, v, 'soil'); });
+      p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.95) p.put(u, v, 'soil'); });
       for (const [a, b, wide] of [[2, 1, 7], [10, 4, 6]]) p.raise({ kind: 'cabin', x: x + a, y: y + b, w: wide, h: 5, wall: 'logs', roof: 'shingle' });
       p.arrange(mx, my, 'fire -1 3, hide -4 3, hide -5 1, timber 3 4, stump -3 4, 肉 1 4, axe 4 5');
       p.crowd(['hunter', 'woodcutter', 'dog', 'dog', '采'], mx - 3, my + 2, 7, 3);

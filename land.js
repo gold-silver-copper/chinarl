@@ -93,6 +93,18 @@ function wayBack(back, i) {
   for (; i >= 0; i = back[i]) way.push(i);
   return way;
 }
+// Outward from a tile, a step at a time, over all that `can(x, y, i, so)` be
+// gone to (`so` many already), until `done(i)`: where each was come to from.
+function flood(start, done, can) {
+  const back = new Map([[start, -1]]);
+  // (What is added while it is gone through is gone through too.)
+  for (const i of back.keys()) {
+    if (done(i)) break;
+    const x = i % WIDE, y = (i - x) / WIDE;
+    for (const [dx, dy] of WAYS) { const j = i + dy * WIDE + dx; if (!back.has(j) && can(x + dx, y + dy, j, back.size)) back.set(j, i); }
+  }
+  return back;
+}
 // Steps over the land, at the cost of the tile stepped on.
 const over = cost => (i, to) => {
   const x = i % WIDE, y = (i - x) / WIDE;

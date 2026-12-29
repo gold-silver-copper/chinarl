@@ -2,6 +2,11 @@
 // follow it, land divided among houses, and one rule of topology that keeps
 // every way open.
 
+// Ground that nobody has built on, and that feet can go on.
+const vacant = t => t && !t.house && !t.is.wet && !t.is.blocks && !t.is.road;
+// Whether what stands on a tile would have to be moved: a tree is only felled.
+const fixed = t => t.on?.blocks && !t.on.tree;
+
 // Which way a piece of roof falls.
 const SLOPE = { crest: 1, north: 2, south: 3, west: 4, east: 5 };
 
@@ -44,10 +49,12 @@ class Builder {
     this.world.put(x, y, ground, thing, house);
     if (ground && x >= 0 && x < WIDE && y >= 0 && y < HIGH) this.world.style[y * WIDE + x] = this.paint;
   }
-  dry(x, y, w, h) {
-    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) if (this.world.tile(u, v)?.is.wet) return false;
+  // Whether every tile of a rectangle passes, given (tile, x, y).
+  all(x, y, w, h, ok) {
+    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) if (!ok(this.world.tile(u, v), u, v)) return false;
     return true;
   }
+  dry(x, y, w, h) { return this.all(x, y, w, h, t => !t?.is.wet); }
   stand(x, y, thing) { this.world.put(x, y, undefined, thing); }
   fill(x, y, w, h, ground, thing = null) { for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, ground, thing); }
   ring(x, y, w, h, ground, thing = null) {
@@ -93,9 +100,6 @@ class Builder {
   each({ x, y, w, h }, f, mx = x + (w >> 1), my = y + (h >> 1)) {
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) f(u, v, u - mx, v - my, (u - mx) / (w / 2), (v - my) / (h / 2));
   }
-
-  // The floor of a school, by its pattern about a middle.
-  inlay(style, dx, dy) { return ['slab', 'plaza', 'mosaic', 'brocade'][FLOORS[style.floor](dx, dy)]; }
 
   // A house on any plan. `side` is where its doors look; `ways` opens it on
   // all four; `floor` lays its floor. Its roof rises from the eaves inward,
@@ -172,26 +176,22 @@ class Builder {
 
   // Divides a ground among houses: wherever one of `sizes` fits on tiles that
   // are `free`, one is raised, looking toward the nearest `street`.
-  pack({ x, y, w, h }, free, street, sizes, kind, most = 99, more = {}) {
+  pack({ x, y, w, h }, free, street, sizes, kind, most, more = () => null) {
     const taken = new Set(), key = (u, v) => v * WIDE + u;
     let built = 0;
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       if (built >= most) return built;
       if (!free(u, v) || taken.has(key(u, v))) continue;
       for (const [bw, bh, plan] of this.shuffled(sizes)) {
-        let ok = u + bw <= x + w && v + bh <= y + h;
-        for (let b = v - 1; ok && b <= v + bh; b++) for (let a = u - 1; ok && a <= u + bw; a++) {
-          const inside = a >= u && b >= v && a < u + bw && b < v + bh;
-          if (taken.has(key(a, b)) || (inside && !free(a, b))) ok = false;
-        }
-        if (!ok || (this.stream && !this.dry(u, v, bw, bh))) continue;
+        if (u + bw > x + w || v + bh > y + h || !this.all(u - 1, v - 1, bw + 2, bh + 2, (t, a, b) => !taken.has(key(a, b)))
+          || !this.all(u, v, bw, bh, (t, a, b) => free(a, b)) || (this.stream && !this.dry(u, v, bw, bh))) continue;
         const cx = u + (bw >> 1), cy = v + (bh >> 1);
         let side = 's', best = 99;
         for (const [s, dx, dy, from] of [['s', 0, 1, bh >> 1], ['n', 0, -1, bh >> 1], ['e', 1, 0, bw >> 1], ['w', -1, 0, bw >> 1]]) {
           for (let k = from + 1; k < from + 12; k++) if (street(cx + dx * k, cy + dy * k)) { if (k - from < best) [side, best] = [s, k - from]; break; }
         }
         for (let b = v; b < v + bh; b++) for (let a = u; a < u + bw; a++) taken.add(key(a, b));
-        const made = this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan, side, ...more });
+        const made = this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan, side, ...more() });
         if (plan === 'court' || plan === 'wings') this.court(made);
         built++;
         break;

@@ -43,9 +43,7 @@ class World {
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
     // Whoever a wall or a tree was built upon is not there after all.
-    this.actors = this.actors.filter(a => this.open(a.who, a.x, a.y) || (this.at.delete(a.y * WIDE + a.x), false));
-    const taken = this.standing(x, y);
-    if (taken) (this.at.delete(y * WIDE + x), this.actors.splice(this.actors.indexOf(taken), 1));
+    this.leave(a => !this.open(a.who, a.x, a.y) || (a.x === x && a.y === y));
     this.me = this.arrive('me', x, y);
     this.actors.splice(this.actors.indexOf(this.me), 1);
     this.actors.unshift(this.me);
@@ -80,6 +78,15 @@ class World {
     this.actors.push(a);
     this.at.set(y * WIDE + x, a);
     return a;
+  }
+
+  // Whoever is of such a sort is here no more.
+  leave(sort) {
+    this.actors = this.actors.filter(a => {
+      if (!sort(a)) return true;
+      if (this.standing(a.x, a.y) === a) this.at.delete(a.y * WIDE + a.x);
+      return false;
+    });
   }
 
   // The nearest tile to one that can be stood on.
@@ -303,14 +310,12 @@ class World {
       else if (other && !this.open(other.who, me.x, me.y)) return false;
       else if (!this.open('me', x, y)) return false;
       else {
-        this.at.delete(me.y * WIDE + me.x);
-        if (other) (this.at.delete(y * WIDE + x), this.walk(other, me.x, me.y, now), this.greet(other, now));
+        if (other) (this.walk(other, me.x, me.y, now), this.greet(other, now));
         this.walk(me, x, y, now);
         // A cave mouth or a stair leads on.
         const way = this.places.links.get(y * WIDE + x);
         if (way) {
-          const there = this.standing(...way);
-          if (there) (this.at.delete(way[1] * WIDE + way[0]), this.actors.splice(this.actors.indexOf(there), 1));
+          this.leave(a => a === this.standing(...way));
           this.walk(me, ...way, now);
           me.from = way;
         }
@@ -348,19 +353,12 @@ class World {
   wayTo(x, y) {
     const { me } = this, other = this.sees(x, y) && this.standing(x, y), start = me.y * WIDE + me.x, goal = y * WIDE + x;
     if (other && other !== me && hostile(other.who) && Math.abs(x - me.x) + Math.abs(y - me.y) === 1) return [[x, y]];
-    const back = new Map([[start, -1]]), next = [start], off = i => Math.hypot(i % WIDE - x, Math.floor(i / WIDE) - y);
+    const off = i => Math.hypot(i % WIDE - x, Math.floor(i / WIDE) - y);
     let best = start;
-    for (const i of next) {
-      if (off(i) < off(best)) best = i;
-      if (i === goal || next.length > 9000) break;
-      const u = i % WIDE, v = (i - u) / WIDE;
-      for (const [dx, dy] of WAYS) {
-        const j = (v + dy) * WIDE + u + dx, one = this.sees(u + dx, v + dy) && this.standing(u + dx, v + dy);
-        if (back.has(j) || !this.open('me', u + dx, v + dy) || !this.knows(u + dx, v + dy) || (one && one !== me && hostile(one.who)) || (j !== goal && this.places.links.has(j))) continue;
-        back.set(j, i);
-        next.push(j);
-      }
-    }
+    const back = flood(start, i => { if (off(i) < off(best)) best = i; return i === goal; }, (u, v, j, so) => {
+      const one = this.sees(u, v) && this.standing(u, v);
+      return so < 9000 && this.open('me', u, v) && this.knows(u, v) && !(one && one !== me && hostile(one.who)) && (j === goal || !this.places.links.has(j));
+    });
     const steps = [];
     for (let i = best; i !== start; i = back.get(i)) steps.push([i % WIDE, Math.floor(i / WIDE)]);
     return steps.reverse();
@@ -456,15 +454,8 @@ class World {
   // it, or none (searched from its end, so that the start is met from the
   // step).
   way(from, to) {
-    const been = new Set([to[1] * WIDE + to[0]]), next = [to];
-    for (const [x, y] of next) for (const [dx, dy] of WAYS) {
-      const u = x + dx, v = y + dy;
-      if (u === from[0] && v === from[1]) return [-dx, -dy];
-      if (been.size > 900 || been.has(v * WIDE + u) || !this.open('me', u, v)) continue;
-      been.add(v * WIDE + u);
-      next.push([u, v]);
-    }
-    return null;
+    const end = from[1] * WIDE + from[0], step = flood(to[1] * WIDE + to[0], i => i === end, (u, v, j, so) => j === end || (so <= 900 && this.open('me', u, v))).get(end);
+    return step === undefined ? null : [step % WIDE - from[0], Math.floor(step / WIDE) - from[1]];
   }
 
   // What I see at a tile or remember there, for the card.

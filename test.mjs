@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'nooks', 'ruin', 'library', 'quotes', 'world', 'tour', 'look', 'cedict'];
-const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
+// (The page tells which scripts there are, and in what order.)
+const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
+const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
+const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -41,21 +43,19 @@ test("the game's readings are the dictionary's", () => {
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
-  assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
+  for (const [zh] of [...G.NAMES, ...Object.values(G.SITES).map(k => k.name), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) [...zh].forEach((c, at) => {
+    if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.around(zh, at).some(w => G.Dictionary.find(w.zh)[0]?.meanings.length), `${c} in ${zh}`);
+  });
 });
 
 test('everything there is has a colour, and what walks stands out from what it walks on', () => {
-  for (const [all, colors] of [[G.GROUND, G.LOOK.ground], [G.THING, G.LOOK.thing], [G.WHO, G.LOOK.who]]) assert.deepEqual(Object.keys(all).sort(), Object.keys(colors).sort());
+  for (const g of G.GROUNDS) assert.ok(g.colors.every(Number.isInteger), g.key);
+  for (const all of [G.THING, G.WHO]) for (const k in all) assert.ok(Number.isInteger(all[k].color), k);
   const light = hex => [0.2126, 0.7152, 0.0722].reduce((sum, by, i) => sum + by * ((hex >> 16 - 8 * i & 255) / 255) ** 2.2, 0.05);
-  for (const who in G.LOOK.who) assert.ok(light(G.LOOK.who[who]) / light(G.LOOK.outline) > 5, who);
+  for (const who in G.WHO) assert.ok(light(G.WHO[who].color) / light(G.LOOK.outline) > 5, who);
 });
 
-test('a long word is explained by its characters, a name does not hide a word', () => {
-  assert.deepEqual(plain(G.entry('老虎').parts.map(p => p.zh)), ['老', '虎']);
-  assert.match(G.entry('老虎').parts[0].en, /^old/);
-  assert.doesNotMatch(G.entry('石').en, /surname/);
-});
+test('a name does not hide a word', () => assert.doesNotMatch(G.Dictionary.find('石')[0].meanings[0], /surname/));
 
 test('the dictionary is in simplified characters', () => {
   assert.ok(G.Dictionary.find('说').length && !G.Dictionary.find('說').length);
@@ -133,7 +133,7 @@ test('every room of every plan can be walked to from its door', () => {
         if (w.house[i] !== id || !w.open('me', x, y)) continue;
         inside++;
         got += been[i];
-        if (Object.keys(G.THING)[w.thing[i] - 1] === 'door') door = true;
+        if (w.thingAt(i)?.key === 'door') door = true;
       }
       if (!inside) return;  // (it has fallen)
       stand++;
@@ -154,9 +154,9 @@ test('every world has some of everything', () => {
     for (const [kind, least] of [['capital', 1], ['village', 4], ['monastery', 2], ['sect', 1], ['cult', 1], ['fortress', 1], ['shrine', 1], ['camp', 1], ['tombs', 1]]) assert.ok(kinds.filter(k => k === kind).length >= least, `${w.seed} has no ${kind}`);
     assert.ok(under.includes('cave') && under.includes('tombs') && under.includes('fortress'));
     const grounds = new Set(w.ground);
-    for (const g of ['deep', 'lake', 'water', 'mountain', 'peak', 'snow', 'desert', 'beach', 'bridge', 'falls']) assert.ok(grounds.has(Object.keys(G.GROUND).indexOf(g)), `${w.seed} has no ${g}`);
+    for (const g of ['deep', 'lake', 'water', 'mountain', 'peak', 'snow', 'desert', 'beach', 'bridge', 'falls']) assert.ok(grounds.has(G.GROUND[g].n), `${w.seed} has no ${g}`);
     const things = new Set(w.thing);
-    assert.ok(Object.keys(G.THING).filter((t, i) => G.THING[t].tree && things.has(i + 1)).length >= 14, `${w.seed} has few trees`);
+    assert.ok(G.THINGS.filter(t => t?.tree && things.has(t.n)).length >= 14, `${w.seed} has few trees`);
   }
 });
 
@@ -183,7 +183,7 @@ test('there is a way on foot to every place, and a canal from the city', () => {
   for (const w of worlds) {
     const been = w.joined(w.me.x, w.me.y);
     for (const { gate: [x, y], en } of w.places.sites) assert.ok([-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * G.WIDE + x + a])), `${w.seed}: ${en}`);
-    assert.ok(w.ground.includes(Object.keys(G.GROUND).indexOf('waterway')), `${w.seed} has no canal`);
+    assert.ok(w.ground.includes(G.GROUND.waterway.n), `${w.seed} has no canal`);
   }
 });
 
@@ -197,7 +197,7 @@ test('nobody is shut up in their house', () => {
 
 test('every quote is in the library, whole and once', () => {
   const heard = new Set();
-  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of Object.entries(list)) {
+  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of kind === 'talk' ? Object.values(list).flat().map((q, i) => [i, q]) : Object.entries(list)) {
     const [piece, from, to, en, author, title] = quote, text = G.LIBRARY.get(piece);
     assert.ok(text, `${kind} ${key}: no piece ${piece}`);
     assert.ok(text.includes(from) && text.indexOf(to, text.indexOf(from)) > 0, `${piece}: ${from}…${to}`);
@@ -207,7 +207,7 @@ test('every quote is in the library, whole and once', () => {
     for (const name of [author, title]) if (name) assert.ok(text.includes(name), `${name} is not in ${piece}`);
     assert.ok(!heard.has(zh), `twice: ${zh}`);
     heard.add(zh);
-    for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.entry(c).pinyin, `${c} in ${zh}`);
+    for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.find(c)[0].pinyin, `${c} in ${zh}`);
   }
   for (const trade in G.TRADES) assert.ok(G.QUOTES.trades[trade], trade);
   for (const who in G.QUOTES.people) assert.ok(G.WHO[who] && G.WHO[who].tone !== 'foe', who);
@@ -233,16 +233,15 @@ test('I can be sent somewhere, and get there or as near as feet can', () => {
 });
 
 test('the scripts of the page can be loaded together', () => {
-  const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
   assert.ok(scripts.includes('ui.js') && scripts.at(-1) === 'main.js');
   // (Two that declare the same name are a syntax error, together only.)
-  new Function(scripts.map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n'));
+  new Function(scripts.map(read).join('\n'));
 });
 
 // A world with nobody near me but those asked for, on open ground.
 function among(...who) {
   const w = new G.World(8), { me } = w, free = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-  for (const a of [...w.actors]) if (a !== me && Math.hypot(a.x - me.x, a.y - me.y) < 60) (w.at.delete(a.y * G.WIDE + a.x), w.actors.splice(w.actors.indexOf(a), 1));
+  w.leave(a => a !== me && Math.hypot(a.x - me.x, a.y - me.y) < 60);
   for (const [x, y] of free) w.put(me.x + x, me.y + y, 'soil', null);
   w.unsaid = [];
   const all = who.map((k, i) => w.arrive(k, me.x + free[i][0], me.y + free[i][1]));
@@ -265,7 +264,7 @@ test('people can be talked to again and again, and say something else', () => {
   const said = [];
   for (let i = 0; i < 30; i++) (w.talk(one, i), said.push(w.log.findLast(l => l.kind === 'speech' && l.by === one).zh.at(-1)[0]));
   assert.equal(new Set(said).size, 30);
-  for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && /^[位名个]$/.test(G.WHO[who].one)) assert.ok(G.sayings(who).length >= 30, who);
+  for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && G.WHO[who].person) assert.ok(G.sayings(who).length >= 30, who);
 });
 
 test('no verses while there is a foe about', () => {
@@ -281,15 +280,26 @@ test('no verses while there is a foe about', () => {
 
 test('a thing can be told from any ground it is on', () => {
   for (const thing in G.THING) for (const ground of ['snow', 'soil', 'grass', 'desert', 'floor', 'plaza', 'beach']) {
-    const back = G.LOOK.ground[ground][0];
-    assert.ok(G.contrast(G.legible(G.LOOK.thing[thing], back), back) >= 2.3, `${thing} on ${ground}`);
+    const back = G.GROUND[ground].colors[0];
+    assert.ok(G.contrast(G.legible(G.THING[thing].color, back), back) >= 2.3, `${thing} on ${ground}`);
   }
   assert.equal(G.legible(0xffffff, 0x101010), 0xffffff);
 });
 
+test('every line of the catalogue is whole, and is there once', () => {
+  const is = new Set(['blocks', 'hides', 'wet', 'soft', 'sways', 'tall', 'road', 'span', 'rises', 'high', 'green', 'shines', 'tree', 'ore', 'dyed', 'foe', 'herd', 'shy', 'flies', 'swims', 'hunts', 'still']);
+  for (const [name, all] of Object.entries({ GROUND: G.GROUND, THING: G.THING, WHO: G.WHO })) for (const [key, e] of Object.entries(all)) {
+    assert.ok(e.zh && e.pinyin && e.en, `${name}.${key}`);
+    for (const k in e) assert.ok(is.has(k) || ['key', 'n', 'zh', 'pinyin', 'en', 'drawn', 'colors', 'color', 'called', 'glyph', 'one', 'life', 'tone', 'person'].includes(k), `${name}.${key} is ${k}`);
+  }
+  const heads = ['GROUNDS_', 'THINGS_', 'BEASTS', 'PEOPLE'].map(t => G.rows(G[t]).map(r => r[0]));
+  for (const list of [heads[0], heads[1], [...heads[2], ...heads[3]]]) assert.deepEqual(list.filter((h, i) => list.indexOf(h) !== i), []);
+  for (const [kind, , , , suits] of G.SURVEY) assert.ok(G.SITES[kind].sizes && G.SITES[kind].build && suits, kind);
+});
+
 test('beasts keep to their own country, and birds out of houses', () => {
   for (const w of worlds.slice(0, 2)) for (const a of w.actors) {
-    const g = Object.values(G.GROUND)[w.ground[a.y * G.WIDE + a.x]], who = G.WHO[a.who];
+    const g = w.groundAt(a.y * G.WIDE + a.x), who = G.WHO[a.who];
     if (who.swims) assert.ok(g.wet && g.blocks, `${who.en} on ${g.en}`);
     if (who.flies) assert.equal(w.house[a.y * G.WIDE + a.x], 0, who.en);
   }
@@ -314,10 +324,8 @@ test('no two villages of a world live by the same trade, and a world shows most 
     const trades = w.places.sites.filter(s => s.trade).map(s => s.trade), shown = new Set();
     assert.equal(new Set(trades).size, trades.length);
     trades.forEach(t => all.add(t));
-    const grounds = Object.values(G.GROUND), things = Object.values(G.THING);
-    const names = Object.keys(G.GROUND);
-    for (let i = 0; i < w.ground.length; i++) shown.add(G.drawnAs(w.seed, names[w.ground[i]], i % G.WIDE, Math.floor(i / G.WIDE)));
-    for (const t of new Set(w.thing)) if (t) shown.add(things[t - 1].zh);
+    for (let i = 0; i < w.ground.length; i++) shown.add(G.drawnAs(w.seed, w.groundAt(i).key, i % G.WIDE, Math.floor(i / G.WIDE)));
+    for (const t of new Set(w.thing)) if (t) shown.add(G.THINGS[t].zh);
     for (const a of w.actors) shown.add(G.WHO[a.who].glyph);
     assert.ok(shown.size > 800, `${w.seed} shows ${shown.size} characters`);
     shown.forEach(c => every.add(c));
@@ -329,9 +337,9 @@ test('no two villages of a world live by the same trade, and a world shows most 
 
 test('a village has about it what it is said to live by', () => {
   for (const w of worlds) for (const s of w.places.sites.filter(s => s.trade)) {
-    const { yard, pans } = G.TRADES[s.trade], names = Object.keys(G.THING), seen = {};
+    const { yard, pans } = G.TRADES[s.trade], seen = {};
     for (let y = s.y - 8; y < s.y + s.h + 8; y++) for (let x = s.x - 8; x < s.x + s.w + 8; x++) {
-      const thing = names[w.thing[y * G.WIDE + x] - 1];
+      const thing = w.thingAt(y * G.WIDE + x)?.key;
       if (thing) seen[thing] = (seen[thing] ?? 0) + 1;
     }
     assert.ok(yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= (pans ? 2 : 5), `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(yard.map(t => seen[t]))}`);
@@ -366,14 +374,14 @@ test('one can walk to the city, and to nearly every place, and down into the dar
 
 test('the land leans, stands and deepens as it should', () => {
   for (const w of worlds.slice(0, 2)) {
-    const at = name => Object.keys(G.GROUND).indexOf(name);
+    const at = name => G.GROUND[name].n;
     let low = 0, high = 0, plain = 0, peaks = 0, lit = 0, dark = 0;
     for (let i = 0; i < G.WIDE * G.DEEP; i++) {
       const g = w.ground[i];
       if (g === at('peak')) (peaks++, high += w.tall[i]);
       if (g === at('grass') && !w.thing[i]) (plain++, low += w.tall[i]);
       if (g === at('mountain')) w.relief[i] > 128 ? lit++ : dark++;
-      if (!G.GROUND[Object.keys(G.GROUND)[g]].wet) assert.equal(w.depth[i], 0);
+      if (!w.groundAt(i).wet) assert.equal(w.depth[i], 0);
     }
     assert.ok(high / peaks > 5 && low / plain < 0.5);
     // Every range has a bright side and a dark one.

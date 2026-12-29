@@ -201,7 +201,8 @@ class World {
     // Over it is a name in gold; and dragons bite the ends of the ridge.
     if (grand && door(i + WIDE) && this.house[i + 2 * WIDE] !== id && !(door(i + WIDE - 1) !== door(i + WIDE + 1))) return 'plaque';
     if (this.slope[i] !== SLOPE.crest) return roof;
-    return grand && (this.slope[i - 1] === SLOPE.crest) !== (this.slope[i + 1] === SLOPE.crest) && this.slope[i - WIDE] !== SLOPE.crest && this.slope[i + WIDE] !== SLOPE.crest ? 'finial' : 'ridge';
+    const on = k => this.slope[i + k] === SLOPE.crest;
+    return grand && on(-1) !== on(1) && on(on(1) ? 2 : -2) && this.slope[i - WIDE] !== SLOPE.crest && this.slope[i + WIDE] !== SLOPE.crest ? 'finial' : 'ridge';
   }
   under(y) { return y >= DEEP; }
 

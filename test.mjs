@@ -135,6 +135,7 @@ test('every room of every plan can be walked to from its door', () => {
         got += been[i];
         if (Object.keys(G.THING)[w.thing[i] - 1] === 'door') door = true;
       }
+      if (!inside) return;  // (it has fallen)
       assert.ok(door, `${w.seed}: a ${h.kind} at ${h.x},${h.y} has no door`);
       // (Either all of it can be reached, or none: it stands where nobody can go.)
       if (got && got < inside) shut++;

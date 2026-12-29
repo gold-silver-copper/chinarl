@@ -11,7 +11,8 @@ const Ruins = {
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) { const t = world.tile(u, v); if (t.house && harm(u, v) > 0.42) fallen.add(t.house); }
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
-      if (fallen.has(t.house)) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
+      if (t.house && !fallen.has(t.house)) continue;
+      if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
       const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
       if (built && much > 0.5) this.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
       else if (floor && much > 0.4 + 0.2 * c) this.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);

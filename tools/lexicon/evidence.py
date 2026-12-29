@@ -104,15 +104,19 @@ def alternatives(labels, blocked, proposals, dictionary):
     return list(found.values())
 
 
-# Only the reviewed rows from the pinned English Wiktionary extraction.
-# Full imports compare these fields with the original archive as well.
-EXCERPT = '0d018c07acfcb468aa1738ccfb07d79ae9967abb2630c24aaba156b131d76699'
+# Only selected Wiktionary senses. Private imports also compare each field
+# with the source archive, whose version and digest are in modern.py.
+EXCERPTS = {
+    'kaikki': '403f48fd38407674cb8d5737454459daffe62dff289273a9881533484a8313af',
+    'zhwiki': '4399ac3b5869abec5a4a9d7c90758f45d84bec98a775e66ba30fb6f6c7da787b',
+}
 
 
-def excerpts():
-    if hashlib.sha256((HERE / 'kaikki.tsv').read_bytes()).hexdigest() != EXCERPT:
-        raise ValueError('Kaikki excerpt changed: check the source archive and review the pin')
-    for row in table('kaikki.tsv'):
+def excerpts(source):
+    name = source + '.tsv'
+    if hashlib.sha256((HERE / name).read_bytes()).hexdigest() != EXCERPTS[source]:
+        raise ValueError(f'{name} changed: check the source archive and review the pin')
+    for row in table(name):
         yield tuple(row[k] for k in ('word', 'traditional', 'pinyin', 'pos', 'sense', 'ref'))
 
 
@@ -123,6 +127,23 @@ MOE = {
     ('荔枝', 'lìzhī'): '/121412/heteronyms/0/definitions/0',
     ('甓', 'pì'): '/95676/heteronyms/0/definitions/0',
     ('嵎', 'yú'): '/45670/heteronyms/0/definitions/0',
+    ('令字旗', 'lìngzìqí'): '/8656/heteronyms/0/definitions/0',
+    ('冕旒', 'miǎnliú'): '/16521/heteronyms/0/definitions/0',
+    ('平面子', 'píngmiànzi'): '/47865/heteronyms/0/definitions/0',
+    ('棕櫚', 'zōnglǘ'): '/75735/heteronyms/0/definitions/0',
+    ('槲', 'hú'): '/76527/heteronyms/0/definitions/0',
+    ('瑟', 'sè'): '/95204/heteronyms/0/definitions/0',
+    ('甗', 'yǎn'): '/95702/heteronyms/0/definitions/0',
+    ('石碣', 'shíjié'): '/102602/heteronyms/0/definitions/0',
+    ('綈', 'tí'): '/110997/heteronyms/0/definitions/0',
+    ('纛', 'dào'): '/112883/heteronyms/0/definitions/2',
+    ('耜', 'sì'): '/115050/heteronyms/0/definitions/0',
+    ('苴', 'jū'): '/120777/heteronyms/0/definitions/0',
+    ('蒯', 'kuǎi'): '/122818/heteronyms/0/definitions/0',
+    ('鉞', 'yuè'): '/144122/heteronyms/0/definitions/0',
+    ('鐸', 'duó'): '/145591/heteronyms/0/definitions/0',
+    ('骨朵', 'gǔduǒ'): '/156221/heteronyms/0/definitions/0',
+    ('黑玉', 'hēiyù'): '/159690/heteronyms/0/definitions/0',
 }
 
 
@@ -158,12 +179,37 @@ def review(labels, legacy, approved, blocked, findings, references):
         raise ValueError(f'Missing review: {next(iter(pending))}')
 
 
+def check_followup(findings, followup, references):
+    actions = {'revise': {'correct', 'component'}, 'uncertain': {'choice'},
+               'broader': {'keep', 'partial', 'recover'}}
+    pending = {f['id']: actions[f['outcome']] for f in findings if f['outcome'] in actions}
+    # Dusk and dawn currently share one label. They need separate proposals.
+    if 'sky:酉时' in pending:
+        pending['dawn'] = {'dawn'}
+    for row in followup:
+        key, action = row['id'], row['action']
+        slot = 'dawn' if key == 'sky:酉时' and action == 'dawn' else key
+        if action not in pending.pop(slot, ()) or not row['note'].strip():
+            raise ValueError(f'Invalid follow-up: {key} {action}')
+        citation = tuple(row[k] for k in ('source', 'ref', 'word', 'pinyin'))
+        if action == 'keep':
+            if any(citation):
+                raise ValueError(f'Retained fallback already cites its evidence: {key}')
+        elif citation not in references or not all(citation):
+            raise ValueError(f'Unattested follow-up: {key}')
+        elif action == 'recover' and not physical_sense(references[citation][1]):
+            raise ValueError(f'Not a physical sense: {key}')
+    if pending:
+        raise ValueError(f'Missing follow-up: {next(iter(pending))}')
+
+
 def audit():
     labels, legacy = catalogue(), catalogue('--legacy')
     shortlist = list(table('research.tsv'))
     proposals = list(table('alternatives.tsv'))
     findings = list(table('findings.tsv'))
-    words = {r['word'] for r in labels + shortlist + proposals + findings}
+    followup = list(table('followup.tsv'))
+    words = {r['word'] for r in labels + shortlist + proposals + findings + followup}
     dictionary, references = {}, {}
     for w, _, p, _, g, ref in entries():
         if w in words:
@@ -172,14 +218,16 @@ def audit():
             if p.islower():
                 dictionary[w, py, g] = ref
     nouns = {}
-    for w, _, py, pos, g, ref in excerpts():
-        references['kaikki', ref, w, py] = (pos, g)
-        if pos == 'noun' and py.islower() and ' / ' not in py:
-            nouns[w, py, g] = ref
+    for source in EXCERPTS:
+        for w, _, py, pos, g, ref in excerpts(source):
+            references[source, ref, w, py] = (pos, g)
+            if source == 'kaikki' and pos == 'noun' and py.islower() and ' / ' not in py:
+                nouns[w, py, g] = ref
     for (w, py), ref in MOE.items():
         references['moe', ref, w, py] = ('', '')
     approved, blocked = admit(labels, legacy, table('approved.tsv'), table('decisions.tsv'), dictionary)
     review(labels, legacy, approved, blocked, findings, references)
+    check_followup(findings, followup, references)
     seen = set()
     for r in shortlist:
         word = r['word']
@@ -195,9 +243,9 @@ def audit():
             raise ValueError(f'Missing second source: {word}')
         r['source'] = 'cedict' if key in dictionary else 'kaikki'
         r['ref'] = ref
-    return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary), findings
+    return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary), findings, followup
 
 
 if __name__ == '__main__':
-    labels, approved, blocked, shortlist, proposals, findings = audit()
+    labels, approved, blocked, shortlist, proposals, findings, followup = audit()
     print(f'{len(labels)} labels, {len(approved)} exact approvals, {len(findings)} reviews, {len(proposals)} alternatives')

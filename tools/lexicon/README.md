@@ -37,8 +37,8 @@ The import replaces the database only on success. The pins and direct URLs
 are in `sources.py`, `modern.py`, `classical.py` and `evidence.py`. MDBG
 and the two Kaikki exports use rolling endpoints: a new edition will fail closed. Restore
 the matching originals or review a new pin and its licence. A reproducible
-bundled-only edition uses shipped CC-CEDICT and a pinned English Wiktionary
-review excerpt. It needs no downloads:
+bundled-only edition uses shipped CC-CEDICT and pinned English and Chinese Wiktionary
+review excerpts. It needs no downloads:
 
 ```sh
 python3 -B tools/lexicon/collect.py --core --folder /tmp/chinarl-core
@@ -69,12 +69,35 @@ between the original and the proposal to inspect the cited sense. The
 - **uncertain**: evidence does not resolve the non-item identification.
 
 CI requires an exact citation and reading for all held item findings.
-It verifies local CEDICT senses and a checksum-pinned excerpt of English
+It verifies local CEDICT senses and a checksum-pinned excerpts of English and Chinese
 Wiktionary. For MOE, CI checks only the selected spelling, reading and
 pointer. The full private import compares the excerpt to the original
 archive and resolves those pointers without publishing MOE definitions.
 A source citation supports the proposed sense, not the rejected original.
 Names can require a new glyph. Different entries can share a fallback.
+
+## Follow-up
+
+The 1,484 extracted records comprise 648 items (645 object records and
+three equipment labels), 821 other labels awaiting review at the first
+milestone, and **15 already flagged non-items**: twelve actors, two
+classifiers and one verb. Counts are by record, not unique characters.
+
+`followup.tsv` revisits every broader, revise and uncertain finding. In
+**Review** select **recover** for the strongest improvements to earlier
+fallbacks, **partial** for a closer term with a caveat, or **keep** to see
+what was lost and why the broader term still stands. The original finding
+and its evidence are retained for comparison. Some citations retain the
+original Traditional headword. For 鉞, 鐸 and 綈 the import checks the exact
+MDBG pairs 钺, 铎 and 绨 with the same reading. For 棕榈 the first listed
+reading is also the MOE reading for 棕櫚. No blanket conversion is used.
+
+**Correct** identifies proposed non-item edits. **Component** is a name
+translation supported by a constituent, not a dictionary entry for the
+whole phrase. Dusk and dawn have separate references for one sky label.
+**Choice** marks the two unresolved fish, not an automatic substitution.
+See [fish evidence](SOURCES.md#two-unresolved-fish-names). These proposals
+never update the game or grant item approval.
 
 ## Review policy
 

@@ -23,7 +23,8 @@ DEFAULT = Path(subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'
 def records(paths):
     yield 'cedict', evidence.entries()
     if not paths:
-        yield 'kaikki', evidence.excerpts()
+        for source in evidence.EXCERPTS:
+            yield source, evidence.excerpts(source)
     else:
         yield 'mdbg', mdbg(paths['mdbg'])
         for module in (classical, modern):
@@ -110,6 +111,15 @@ def report(db):
         out.append(f'{kind}: {totals([r for r in scope if r[0] == kind])}')
     out.append('All: ' + totals(scope))
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM label GROUP BY status')))
+    groups = Counter()
+    for kind, initial, n in db.execute('SELECT kind,initial,count(*) FROM label GROUP BY kind,initial'):
+        if kind in ('thing', 'gear'):
+            groups['items'] += n
+        elif initial == 'unreviewed':
+            groups['non-items to audit'] += n
+        else:
+            groups['already flagged: ' + kind] += n
+    out.append('\nOriginal scope: ' + ' + '.join(f'{n} {k}' for k, n in groups.items()) + f' = {len(scope)}')
     out.append('\nItem review (THING + GEAR):')
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute(
         "SELECT status,count(*) FROM label WHERE kind IN ('thing','gear') GROUP BY status")))
@@ -118,6 +128,8 @@ def report(db):
         out.append(f'Previously {prior}: ' + ', '.join(f'{k}: {n}' for k, n in distribution))
     distribution = db.execute("SELECT status,count(*) FROM label WHERE initial='unreviewed' GROUP BY status")
     out.append('Previously unreviewed non-items: ' + ', '.join(f'{k}: {n}' for k, n in distribution))
+    follow = db.execute("SELECT action,count(*) FROM followup WHERE action IN ('recover','partial','keep') GROUP BY action")
+    out.append('Broader proposals: ' + ', '.join(f'{k}: {n}' for k, n in follow))
     count = db.execute('SELECT count(*) FROM alternative').fetchone()[0]
     out.append(f'{count} compound alternatives for held labels. These are not approvals.')
     if 'mdbg' in heads:
@@ -147,12 +159,13 @@ def report(db):
 
 
 def collect(db, paths):
-    labels, approved, flags, shortlist, proposals, findings = evidence.audit()
+    labels, approved, flags, shortlist, proposals, findings, followup = evidence.audit()
     db.executescript('''
         CREATE TABLE sense(word,trad,pinyin,pos,gloss,ref,source,category,sound);
         CREATE TABLE family(word,category,source,ref);
         CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence,initial);
         CREATE TABLE finding(id PRIMARY KEY,outcome,word,pinyin,source,ref,note);
+        CREATE TABLE followup(id,action,word,pinyin,source,ref,note, PRIMARY KEY(id,action));
         CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id,source);
         CREATE TABLE alternative(id PRIMARY KEY,word,pinyin,gloss,ref);
         CREATE TABLE metadata(data);
@@ -172,14 +185,20 @@ def collect(db, paths):
     db.execute('CREATE INDEX members ON family(category,word)')
     if paths:
         # Compare the portable evidence slice to the original pinned archives.
-        for entry in evidence.excerpts():
-            if not db.execute("""SELECT 1 FROM sense WHERE source='kaikki' AND word=? AND trad=? AND
-                                 pinyin=? AND pos=? AND gloss=? AND ref=?""", entry).fetchone():
-                raise ValueError(f'Kaikki archive does not confirm {entry[-1]}')
+        for source in evidence.EXCERPTS:
+            for entry in evidence.excerpts(source):
+                if not db.execute("""SELECT 1 FROM sense WHERE source=? AND word=? AND trad=? AND
+                                     pinyin=? AND pos=? AND gloss=? AND ref=?""", (source, *entry)).fetchone():
+                    raise ValueError(f'{source} archive does not confirm {entry[-1]}')
         for (word, py), ref in evidence.MOE.items():
             row = db.execute("SELECT pinyin FROM sense WHERE source='moe' AND word=? AND ref=?", (word, ref)).fetchone()
             if not row or spell(row[0]) != py:
                 raise ValueError(f'MOE archive does not confirm {word}: {ref}')
+        for simple, traditional, py in [('铎', '鐸', 'duó'), ('钺', '鉞', 'yuè'), ('绨', '綈', 'tí')]:
+            if not db.execute("SELECT 1 FROM sense WHERE source='mdbg' AND word=? AND trad=? AND pinyin=?",
+                              (simple, traditional, py)).fetchone():
+                raise ValueError(f'Missing spelling pair: {simple}/{traditional}')
+    db.executemany('INSERT INTO followup VALUES(:id,:action,:word,:pinyin,:source,:ref,:note)', followup)
     db.executemany('INSERT INTO finding VALUES(:id,:outcome,:word,:pinyin,:source,:ref,:note)', findings)
     db.executemany('INSERT INTO alternative VALUES(:id,:word,:pinyin,:sense,:ref)', proposals)
     db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref,:source)', shortlist)
@@ -189,7 +208,10 @@ def collect(db, paths):
         status = outcomes.get(row['id'], initial)
         db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence,:initial)',
                    dict(row, status=status, reason=reason, evidence=citation, initial=initial))
-    meta = {'sources': SOURCES if paths else {'cedict': evidence.CEDICT, 'kaikki': dict(SOURCES['kaikki'], title='Kaikki · review excerpts only')},
+    portable = {'cedict': evidence.CEDICT}
+    for source in evidence.EXCERPTS:
+        portable[source] = dict(SOURCES[source], title=SOURCES[source]['title'] + ' · review excerpts only')
+    meta = {'sources': SOURCES if paths else portable,
             'categories': sorted(r[0] for r in db.execute('SELECT DISTINCT category FROM family')),
             'kinds': sorted({r['kind'] for r in labels}), 'summary': report(db)}
     db.execute('INSERT INTO metadata VALUES(?)', (json.dumps(meta, ensure_ascii=False),))

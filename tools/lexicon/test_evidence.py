@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, alternatives, physical_sense, reading, review
+from evidence import admit, alternatives, check_followup, physical_sense, reading, review
 
 
 class Gate(unittest.TestCase):
@@ -91,3 +91,14 @@ class Gate(unittest.TestCase):
         review([row], [row], {}, {}, [note], {})
         with self.assertRaises(ValueError):
             review([row], [row], {}, {}, [dict(note, outcome='supported')], {})
+
+    def test_followup_covers_the_right_finding_and_sense(self):
+        findings = [dict(id='thing:胄', outcome='broader')]
+        candidate = dict(id='thing:胄', action='recover', source='cedict', word='兜鍪',
+                         pinyin='dōumóu', ref='battle', note='Battle helmet, not a generic helmet.')
+        refs = {('cedict', 'battle', '兜鍪', 'dōumóu'): ('', '(archaic) battle helmet')}
+        check_followup(findings, [candidate], refs)
+        for rows in [[], [candidate, candidate], [dict(candidate, ref='other')],
+                     [dict(candidate, action='choice')], [dict(candidate, action='keep')]]:
+            with self.assertRaises(ValueError):
+                check_followup(findings, rows, refs)

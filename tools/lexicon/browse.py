@@ -29,7 +29,9 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
             columns, table = "l.*, '' AS category", 'label l'
         if kind and view == 'audit':
             clauses.append('l.kind=:kind')
-        if status:
+        if view == 'audit' and status in ('recover', 'partial', 'keep', 'correct', 'choice', 'component'):
+            clauses.append('EXISTS (SELECT 1 FROM followup f WHERE f.id=l.id AND f.action=:status)')
+        elif status:
             clauses.append('a.status=:status' if view == 'alternatives' else 'l.status=:status')
         if initial and view == 'audit':
             clauses.append('l.initial=:initial')
@@ -42,7 +44,8 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
         if q:
             match = 'instr(l.word,:q) OR instr(lower(l.gloss),lower(:q)) OR instr(l.pinyin,:q) OR instr(fold(l.pinyin),:sound) OR instr(l.id,:q)'
             if view == 'audit':
-                match += ' OR EXISTS (SELECT 1 FROM finding f WHERE f.id=l.id AND (instr(f.word,:q) OR instr(lower(f.note),lower(:q))))'
+                for relation in ('finding', 'followup'):
+                    match += f' OR EXISTS (SELECT 1 FROM {relation} f WHERE f.id=l.id AND (instr(f.word,:q) OR instr(lower(f.note),lower(:q))))'
             if view == 'alternatives':
                 match += ' OR instr(lower(a.gloss),lower(:q))'
             clauses.append('(' + match + ')')
@@ -71,10 +74,11 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
 
 def details(db, word):
     labels = rows(db, 'SELECT * FROM label WHERE word=?', (word,))
-    findings = rows(db, '''SELECT f.*, l.word AS original, l.gloss AS current, l.initial, s.gloss
-                            FROM finding f JOIN label l USING(id)
-                            LEFT JOIN sense s ON s.word=f.word AND s.source=f.source AND s.ref=f.ref
-                            WHERE l.word=? OR f.word=? ORDER BY l.word<>?,l.id''', (word, word, word))
+    def reviews(table):
+        return rows(db, f"""SELECT f.*, l.word AS original, l.gloss AS current, l.initial, s.gloss
+                           FROM {table} f JOIN label l USING(id)
+                           LEFT JOIN sense s ON s.word=f.word AND s.source=f.source AND s.ref=f.ref
+                           WHERE l.word=? OR f.word=? ORDER BY l.word<>?,l.id""", (word, word, word))
     senses = rows(db, 'SELECT * FROM sense WHERE word=? ORDER BY source, rowid', (word,))
     # Follow explicit spelling links only. Never borrow a gloss across them.
     others = {s['trad'] for s in senses if s['trad'] and s['trad'] != word}
@@ -87,7 +91,8 @@ def details(db, word):
     proposals = rows(db, """SELECT a.*, l.word AS glyph, l.gloss AS current, l.status
                             FROM alternative a JOIN label l USING(id)
                             WHERE a.word=? OR l.word=?""", (word, word))
-    return dict(word=word, findings=findings, proposals=proposals, shortlist=shortlist, labels=labels, senses=senses,
+    return dict(word=word, findings=reviews('finding'), followup=reviews('followup'), proposals=proposals,
+                shortlist=shortlist, labels=labels, senses=senses,
                 related=list(dict.fromkeys(related)))
 
 
@@ -133,7 +138,7 @@ if __name__ == '__main__':
     parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
     with closing(sqlite3.connect(args.file.resolve().as_uri() + '?mode=ro', uri=True)) as db:
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='finding' AND EXISTS (SELECT 1 FROM pragma_table_info('shortlist') WHERE name='source')").fetchone():
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='followup'").fetchone():
             raise SystemExit('Old research database. Repeat the import with tools/lexicon/collect.py first.')
         db.row_factory = sqlite3.Row
         db.create_function('fold', 1, lambda s: plain(spell(s)))

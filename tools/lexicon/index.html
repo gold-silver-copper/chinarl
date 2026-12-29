@@ -94,6 +94,8 @@ dialog header button { margin-left: auto; }
   <label>Category<select name="category" id="category"><option value="">All categories</option></select></label>
   <label>Review<select name="status"><option value="">Any status</option>
     <option>verified</option><option>supported</option><option>replacement</option><option>broader</option>
+    <optgroup label="Follow-up"><option>recover</option><option>partial</option><option>keep</option>
+      <option>correct</option><option>component</option><option>choice</option></optgroup>
     <option>context</option><option>revise</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
   </select></label>
   <label>First pass<select name="initial"><option value="">Any status</option>
@@ -148,15 +150,15 @@ function failure(parent, error, retry) {
   add(parent, 'p', error.message);
   add(parent, 'button', 'Retry').onclick = retry;
 }
-function renderWord({word, related, labels, senses, shortlist, proposals, findings}) {
+function renderWord({word, related, labels, senses, shortlist, proposals, findings, followup}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
   add(details, 'small', 'Supported means the sense fits. Replacement proposes a different name. Broader drops unsupported details. Only verified labels pass the item gate.');
-  for (const item of findings) {
-    add(details, 'h3', `Review · ${item.id}`);
+  for (const item of [...followup, ...findings]) {
+    add(details, 'h3', `${item.action ? 'Follow-up' : 'Review'} · ${item.id}`);
     const line = add(details, 'div', null, 'line');
     add(line, 'strong', join(item.original, item.current));
-    badge(line, item.outcome);
+    badge(line, item.action || item.outcome);
     add(details, 'p', item.note);
     if (!item.word) continue;
     const evidence = add(details, 'div', null, 'line');

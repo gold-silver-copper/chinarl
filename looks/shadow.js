@@ -3,7 +3,7 @@
 
 addLook({
   key: 'shadow', zh: '皮影', en: 'Shadow Puppets',
-  map: 'poster', swell: 0.98, text: 'carved', snap: 1, vary: 0.16, rough: 9,
+  map: 'poster', swell: 0.98, text: 'carved', vary: 0.16, rough: 9,
   sky: [[1.0, 0.86, 0.62], [0.88, 0.52, 0.3], [0.4, 0.25, 0.22]],
   lamp: [1.1, 0.62, 0.24], rain: 0x5a2c10,
   words: {

@@ -1,8 +1,8 @@
 // One moment of the world as what the GPU draws: every tile with its
 // character and colours, and the figures over them.
 
-const TILE = 40;  // CSS pixels
-const EM = 36;    // a map character's size
+let TILE = 40;  // CSS pixels: the look's own (main.js: wear)
+const EM = 36;  // a map character's size
 
 // The kinds of figure, as the shaders number them.
 const KIND = { actor: 1, mote: 3, dragon: 4, pop: 5, rain: 6, glow: 7 };
@@ -57,6 +57,19 @@ class Scene {
     this.pops();
   }
 
+  // The nearest whole pixel; in a bitmap look, of its enlarged ones.
+  on(v) {
+    const step = this.look.bitmap ? EM / this.look.bitmap : 1;
+    return Math.round(v / step) * step;
+  }
+
+  // A character of the map's face in the atlas.
+  glyph(c, px) {
+    const { look, glyphs } = this;
+    if (look.bitmap) return glyphs.bitmap(look.map, c, px, look.bitmap);
+    return glyphs.get(look.map, c, Math.round(px * look.swell));
+  }
+
   follow() {
     const goal = [0, 1].map(i => {
       const half = [this.wide, this.high][i] / 2, far = [WIDE, HIGH][i] * TILE;
@@ -66,15 +79,14 @@ class Scene {
     // (Time running back is a walk begun again.)
     const k = eye && now >= eye.when && now - eye.when < 1 ? 1 - Math.exp(-(now - eye.when) * 5) : 1;
     this.eye = { at: goal.map((v, i) => k === 1 ? v : lerp(eye.at[i], v, k)), when: now };
-    this.view = [Math.round(this.eye.at[0] - this.wide / 2), Math.round(this.eye.at[1] - this.high / 2)];
+    this.view = [this.on(this.eye.at[0] - this.wide / 2), this.on(this.eye.at[1] - this.high / 2)];
   }
 
   // Only the tiles in sight are filled: the shader asks for no others, but
   // for the lamplight of their neighbours.
   tiles() {
-    const { world, look, cells, glyphs } = this;
+    const { world, look, cells } = this;
     const bytes = new Uint8Array(cells.buffer);
-    const em = look.snap > 1 ? EM : EM * look.swell;
     const shown = (x, y) => world.roofed(x, y) ? 'roof' : world.tile(x, y)?.ground;
     const taken = new Set(world.actors.filter(a => a.life > 0).map(a => a.y * WIDE + a.x));
     const x0 = Math.max(Math.floor(this.view[0] / TILE) - 1, 0), y0 = Math.max(Math.floor(this.view[1] / TILE) - 1, 0);
@@ -92,7 +104,7 @@ class Scene {
       const [bg, fg] = look.ground[ground];
       const { drawn } = GROUND[ground];
       const c = thing ? THING[thing].zh : drawn[h % drawn.length];
-      const [u, v, w, k] = taken.has(i) ? [0, 0, 0, 0] : glyphs.get(look.map, c, em);
+      const [u, v, w, k] = taken.has(i) ? [0, 0, 0, 0] : this.glyph(c, EM);
       // Atlas places in sixteenths of a pixel, so that any scale is exact enough.
       cells[i * 8] = u * 16 | v * 16 << 16;
       cells[i * 8 + 1] = w * 16 | k * 16 << 16;
@@ -107,12 +119,17 @@ class Scene {
 
   // A character of the map's face, its middle at a point of the world.
   figure(kind, c, px, [x, y], color, alpha, { back = 0, param = 0, turn = 0, seed = 0 } = {}) {
-    const { look } = this;
-    px = look.snap > 1 ? Math.max(Math.round(px / look.snap), 1) * look.snap : px * look.swell;
-    const [u, v, w, h] = this.glyphs.get(look.map, c, Math.round(px));
+    if (this.look.bitmap) {
+      // Every pixel the same size and upright: large characters are twice or
+      // three times the rest, and what would be small is a single dot.
+      if (px < 20) c = '丶';
+      px = Math.max(Math.round(px / EM), 1) * EM;
+      turn = 0;
+    }
+    const [u, v, w, h] = this.glyph(c, px);
     let left = x - this.view[0] - w / 2, top = y - this.view[1] - h / 2;
     if (left > this.wide || top > this.high || left < -w || top < -h) return;
-    if (!turn) [left, top] = [Math.round(left), Math.round(top)];
+    if (!turn) [left, top] = [this.on(left), this.on(top)];
     if ((this.count + 1) * FIGURE > this.figures.length) return;
     this.figures.set([
       left, top, w, h, u, v, w, h, ...rgb(color), alpha, ...rgb(back), alpha, KIND[kind], param, turn, seed,

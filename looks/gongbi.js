@@ -3,7 +3,7 @@
 
 addLook({
   key: 'gongbi', zh: '青绿', en: 'Blue-Green Scroll',
-  map: 'kai', swell: 1, text: 'kai', snap: 1, vary: 0.22, rough: 10,
+  map: 'kai', swell: 1, text: 'kai', vary: 0.22, rough: 10,
   sky: [[1.0, 0.98, 0.92], [0.86, 0.62, 0.46], [0.19, 0.24, 0.38]],
   lamp: [1.7, 1.05, 0.42], rain: 0xd8e4dc,
   words: {

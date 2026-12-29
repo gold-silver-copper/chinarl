@@ -3,7 +3,7 @@
 
 addLook({
   key: 'rubbing', zh: '拓片', en: 'Stone Rubbing',
-  map: 'black', swell: 0.92, text: 'song', snap: 1, vary: 0.25, rough: 0,
+  map: 'black', swell: 0.92, text: 'song', vary: 0.25, rough: 0,
   sky: [[1.0, 1.0, 1.0], [0.84, 0.76, 0.7], [0.4, 0.42, 0.5]],
   lamp: [1.3, 0.78, 0.42], rain: 0xc8c4b8,
   words: {

@@ -74,3 +74,15 @@ button:hover { background: #4a3a2c; }
 button[aria-pressed=true] { background: #b02a1c; }
 kbd { font: 11px monospace; opacity: .6; margin-right: 5px; }
 #wrong { position: fixed; inset: 0; padding: 40px; background: #200; color: #fcc; font: 14px/1.5 monospace; white-space: pre-wrap; }
+
+/* A bitmap face is only itself at whole multiples of its twelve pixels. */
+[data-look=pixel] {
+  body, b, #log [lang], #gear [lang], #hour b, #pinyin, #en { font-size: 24px; line-height: 30px; }
+  header b, #life, #zh { font-size: 36px; line-height: 42px; }
+  #glyph { font-size: calc(144px / var(--long, 1)); }
+  #name b { font-size: 108px; line-height: 120px; }
+  #name { font-size: 24px; text-shadow: 3px 3px var(--paper), -3px -3px var(--paper), 3px -3px var(--paper), -3px 3px var(--paper); }
+  [lang=en] { opacity: 1; color: var(--faint); }
+  aside { gap: 12px; padding: 24px 30px; }
+  #card { gap: 18px; height: 156px; }
+}

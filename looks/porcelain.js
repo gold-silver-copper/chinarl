@@ -3,7 +3,7 @@
 
 addLook({
   key: 'porcelain', zh: '青花', en: 'Blue & White',
-  map: 'carved', swell: 1.05, text: 'kai', snap: 1, vary: 0.07, rough: 11,
+  map: 'carved', swell: 1.05, text: 'kai', vary: 0.07, rough: 11,
   sky: [[1.0, 1.0, 1.0], [0.86, 0.8, 0.84], [0.36, 0.45, 0.7]],
   lamp: [1.05, 0.8, 0.52], rain: 0x5078b8,
   words: {

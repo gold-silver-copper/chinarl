@@ -25,6 +25,8 @@ function wear(key) {
   root.style.setProperty('--map', look.map);
   root.style.setProperty('--text', look.text);
   root.dataset.look = look.key;
+  TILE = look.tile ?? 40;
+  if (scene) scene.eye = null;
   for (const b of $('looks').children) b.ariaPressed = b.value === look.key;
   document.title = `ChinaRL · ${look.zh}`;
   $('name').replaceChildren(make('b', { textContent: look.zh }), look.en);

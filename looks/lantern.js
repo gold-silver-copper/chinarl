@@ -3,7 +3,7 @@
 
 addLook({
   key: 'lantern', zh: '夜行', en: 'Lantern Road',
-  map: 'song', swell: 1, text: 'song', snap: 1, vary: 0.3, rough: 11,
+  map: 'song', swell: 1, text: 'song', vary: 0.3, rough: 11,
   sky: [[1.05, 1.0, 0.92], [0.62, 0.42, 0.4], [0.085, 0.12, 0.24]],
   lamp: [2.3, 1.25, 0.48], rain: 0x9fc0d8,
   words: {

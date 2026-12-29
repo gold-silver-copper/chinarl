@@ -3,7 +3,7 @@
 
 addLook({
   key: 'lacquer', zh: '漆器', en: 'Lacquer & Gold',
-  map: 'black', swell: 0.98, text: 'song', snap: 1, vary: 0.18, rough: 0,
+  map: 'black', swell: 0.98, text: 'song', vary: 0.18, rough: 0,
   sky: [[1.0, 0.95, 0.9], [0.8, 0.58, 0.48], [0.34, 0.27, 0.3]],
   lamp: [2.0, 1.2, 0.5], rain: 0xd8b070,
   words: {

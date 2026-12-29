@@ -3,7 +3,7 @@
 
 addLook({
   key: 'neon', zh: '霓虹', en: 'Neon Rain',
-  map: 'heavy', swell: 0.94, text: 'sans', snap: 1, vary: 0.35, rough: 0,
+  map: 'heavy', swell: 0.94, text: 'sans', vary: 0.35, rough: 0,
   sky: [[0.8, 0.82, 0.95], [0.62, 0.5, 0.8], [0.42, 0.4, 0.72]],
   lamp: [1.5, 0.55, 0.95], rain: 0x60d0ff,
   words: {

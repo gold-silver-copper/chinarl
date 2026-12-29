@@ -3,7 +3,7 @@
 
 addLook({
   key: 'ink', zh: '水墨', en: 'Ink Wash',
-  map: 'brush', swell: 1.12, text: 'kai', snap: 1, vary: 0.1, rough: 15,
+  map: 'brush', swell: 1.12, text: 'kai', vary: 0.1, rough: 15,
   sky: [[1.0, 1.0, 1.0], [0.8, 0.72, 0.66], [0.26, 0.28, 0.35]],
   lamp: [1.0, 0.62, 0.3], rain: 0x3c4248,
   words: {

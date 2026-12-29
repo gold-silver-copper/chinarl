@@ -55,24 +55,46 @@ class Glyphs {
     this.shelf = [0, 0, 0];
   }
 
+  // A character of a bitmap face, `size` pixels square: drawn at that size,
+  // each of its pixels on or off, then every one made a block `px / size`
+  // CSS pixels wide. Its distance is only 1 on it, -1 on the pixels round it
+  // (an outline one pixel thick) and far away elsewhere.
+  bitmap(face, c, px, size) {
+    const key = `${face} ${c} ${px}`;
+    const had = this.tiles.get(key);
+    if (had) return had;
+    const { canvas, pen, scale } = this, side = size + 4;
+    canvas.width = canvas.height = side;
+    pen.font = `${size}px ${face}, kai, song`;
+    pen.fillStyle = '#fff';
+    pen.fillText(c, 2, 2 + Math.round(pen.measureText(c).fontBoundingBoxAscent));
+    const { data } = pen.getImageData(0, 0, side, side);
+    const on = (x, y) => x >= 0 && y >= 0 && x < side && y < side && data[(y * side + x) * 4 + 3] > 127;
+    const block = px / size * scale, w = Math.round(side * block);
+    const bytes = new Uint8Array(w * w * 2);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
+      const i = Math.floor((x + 0.5) / block), j = Math.floor((y + 0.5) / block);
+      const round = () => [-1, 0, 1].some(dy => [-1, 0, 1].some(dx => on(i + dx, j + dy)));
+      const d = on(i, j) ? 1 : round() ? -1 : -PAD;
+      bytes[(y * w + x) * 2] = d > 0 ? 255 : 0;
+      bytes[(y * w + x) * 2 + 1] = (0.5 + d / (2 * PAD)) * 255;
+    }
+    return this.keep(key, w, w, bytes);
+  }
+
   // The character `px` CSS pixels to the em, its ink in the tile's middle:
   // [x, y, width, height] in the atlas in CSS pixels.
   get(face, c, px) {
     const key = `${face} ${c} ${px}`;
     const had = this.tiles.get(key);
     if (had) return had;
-    const { gl, pen, scale } = this, pad = Math.ceil(PAD * scale);
+    const { pen, scale } = this, pad = Math.ceil(PAD * scale);
     const font = `${Math.round(px * scale)}px ${face}, kai, song`;
     pen.font = font;
     const m = pen.measureText(c);
     const inkW = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
     const inkH = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
     const w = inkW + 2 * pad, h = inkH + 2 * pad;
-    if (this.shelf[0] + w > ATLAS) this.shelf = [0, this.shelf[1] + this.shelf[2], 0];
-    if (this.shelf[1] + h > ATLAS) {
-      // Full: begin again, and draw what this frame still needs anew.
-      this.clear();
-    }
     this.canvas.width = w;
     this.canvas.height = h;
     pen.font = font;
@@ -92,6 +114,15 @@ class Glyphs {
       const d = (Math.sqrt(inside[i]) - Math.sqrt(outside[i])) / scale;
       bytes[i * 2 + 1] = clamp(0.5 + d / (2 * PAD), 0, 1) * 255;
     }
+    return this.keep(key, w, h, bytes);
+  }
+
+  // Puts a tile of `w` by `h` device pixels in the atlas.
+  keep(key, w, h, bytes) {
+    const { gl, scale } = this;
+    if (this.shelf[0] + w > ATLAS) this.shelf = [0, this.shelf[1] + this.shelf[2], 0];
+    // Full: begin again, and draw what this frame still needs anew.
+    if (this.shelf[1] + h > ATLAS) this.clear();
     const [x, y] = this.shelf;
     gl.bindTexture(gl.TEXTURE_2D, this.texture);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);

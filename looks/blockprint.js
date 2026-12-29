@@ -3,7 +3,7 @@
 
 addLook({
   key: 'blockprint', zh: '年画', en: 'New Year Woodblock',
-  map: 'poster', swell: 0.98, text: 'poster', snap: 1, vary: 0.06, rough: 8,
+  map: 'poster', swell: 0.98, text: 'poster', vary: 0.06, rough: 8,
   sky: [[1.0, 1.0, 1.0], [0.95, 0.7, 0.62], [0.32, 0.32, 0.62]],
   lamp: [1.3, 0.9, 0.35], rain: 0x2468b0,
   words: {

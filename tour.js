@@ -49,13 +49,13 @@ function sights(world) {
     for (const k in kinds) if (!best[k] || sum[k] > best[k].good) best[k] = { good: sum[k], at: [x + 12, y + 8], when: kinds[k][1] };
   }
   const wild = Object.values(best).filter(b => b.good > 20);
-  const hours = { sect: 'night', cult: 'night', academy: 'noon', altar: 'dusk', mine: 'noon', ruins: 'dusk', battlefield: 'dusk', hermitage: 'rain', mill: 'mist', town: 'noon', stud: 'noon', orchard: 'noon', steles: 'mist', garden: 'mist', harbour: 'noon', grotto: 'dusk', observatory: 'night', caravanserai: 'dusk', lodge: 'snow', bath: 'night', post: 'dusk', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
+  const hours = { sect: 'night', cult: 'night', academy: 'noon', altar: 'dusk', mine: 'noon', ruins: 'dusk', battlefield: 'dusk', hermitage: 'rain', mill: 'mist', town: 'noon', stud: 'noon', orchard: 'noon', steles: 'mist', teahill: 'noon', waterfort: 'dusk', garden: 'mist', harbour: 'noon', grotto: 'dusk', observatory: 'night', caravanserai: 'dusk', lodge: 'snow', bath: 'night', post: 'dusk', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
   const built = [];
-  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'town', 'stud', 'orchard', 'steles', 'garden', 'harbour', 'grotto', 'observatory', 'caravanserai', 'bath', 'lodge', 'tombs', 'post']) {
+  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'town', 'stud', 'orchard', 'steles', 'teahill', 'waterfort', 'garden', 'harbour', 'grotto', 'observatory', 'caravanserai', 'bath', 'lodge', 'tombs', 'post']) {
     for (const s of world.places.sites.filter(s => s.kind === kind)) {
       const at = s.see ?? [s.mx, s.my];
       // (What is built to a figure is first seen from far enough to see it.)
-      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine', 'lodge', 'bath', 'grotto', 'caravanserai', 'stud', 'orchard', 'steles'].includes(kind) });
+      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine', 'lodge', 'bath', 'grotto', 'caravanserai', 'stud', 'orchard', 'steles', 'teahill', 'waterfort'].includes(kind) });
     }
   }
   for (const s of world.places.sites.filter(s => s.kind === 'cave' && s.under)) built.push({ at: s.see, when: 'under' });
@@ -69,6 +69,8 @@ function sights(world) {
     const n = built.findIndex(b => world.site(...b.at)?.kind === kind);
     if (n >= 0) built.splice(n + 1, 0, { at: [built[n].at[0], built[n].at[1] + down], when: 'dusk', inside: true });
   }
+  if (world.places.canalAt) built.splice(5, 0, { at: world.places.canalAt, when: 'noon' });
+  if (world.places.weirs?.[0]) wild.push({ at: world.places.weirs[0], when: 'noon' });
   if (world.places.tower) wild.unshift({ at: world.places.tower, when: 'dusk', far: true, plan: 'wall' });
   const out = [];
   while (built.length || wild.length) (built.length && out.push(built.shift()), built.length && out.length % 3 && out.push(built.shift()), wild.length && out.push(wild.shift()));

@@ -179,6 +179,14 @@ test('every character on the map has a card that says that character', () => {
   }
 });
 
+test('there is a way on foot to every place, and a canal from the city', () => {
+  for (const w of worlds) {
+    const been = w.joined(w.me.x, w.me.y);
+    for (const { gate: [x, y], en } of w.places.sites) assert.ok([-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * G.WIDE + x + a])), `${w.seed}: ${en}`);
+    assert.ok(w.ground.includes(Object.keys(G.GROUND).indexOf('waterway')), `${w.seed} has no canal`);
+  }
+});
+
 test('beasts keep to their own country, and birds out of houses', () => {
   for (const w of worlds.slice(0, 2)) for (const a of w.actors) {
     const g = Object.values(G.GROUND)[w.ground[a.y * G.WIDE + a.x]], who = G.WHO[a.who];

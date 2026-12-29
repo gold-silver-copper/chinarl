@@ -140,6 +140,10 @@ const PLANTS = `
   蔹 liǎn   creeping_vine      under 30 90 2 r
   萚 tuò    fallen_leaves      under -40 60 4 n
   桠 yā     forked_branch      under -40 90 1 n
+  根 gēn    bare_root          under -20 130 2 n
+  株 zhū    felled_trunk       under -30 90 1 a
+  枝 zhī    fallen_branch      under -40 100 2 y
+  芽 yá     sprout             under -10 120 2 g
   // In the open.
   =flower        open -10 130 4
   =chrysanthemum open 14 66 4
@@ -173,6 +177,9 @@ const PLANTS = `
   稂 láng   wild_millet        open/steppe -10 70 2 y
   稊 tí     tares              open/loess 0 70 2 y
   菁 jīng   leek_flower        open/steppe -10 60 2 w
+  苞 bāo    unopened_bud       open 10 120 2 p
+  茨 cí     puncture_vine      desert/steppe 10 110 3 y
+  芗 xiāng  fragrant_herb      open 20 90 2 g
   // By the water, and on it.
   =willow   shore -60 90 9
   =reed     shore/marsh -60 130 8
@@ -238,6 +245,7 @@ const PLANTS = `
   糯 nuò    sticky_rice        farm 54 130 3 w
   粳 jīng   short-grained_rice farm 40 90 3 y
   籼 xiān   long-grained_rice  farm 64 130 3 a
+  秬 jù     black_millet       farm -10 50 2 k
   稷 jì     foxtail_millet     farm -10 46 3 y
   禾 hé     standing_grain     farm 0 80 3 y
   蓖 bì     castor_bean        farm 20 90 2 r
@@ -354,6 +362,9 @@ const ANIMALS = `
   骏 骏马 jùnmǎ fine_steed 匹 8 steppe:1 a
   骥 千里马 qiānlǐmǎ thousand-li_horse 匹 9 steppe:1 c
   驽 驽马 númǎ old_nag 匹 4 grass:1 n
+  兕 兕 sì wild_black_buffalo 头 14 jungle:1,marsh:1 k foe
+  狈 狈 bèi lame_wolf_of_legend 只 5 taiga:1 s foe
+  尨 尨 máng shaggy_dog 条 4 grass:1 a
   // Birds.
   鸽 鸽子 gēzi pigeon 只 1 grass:2x5,rock:2x4 s flies
   鹑 鹌鹑 ānchún quail 只 1 grass:3x4,loess:3x4 n shy
@@ -721,7 +732,6 @@ const TERRAIN = `
   坪 píng   level_ground      alpine 2
   壑 hè     deep_gully        gully/valley 2
   堑 qiàn   chasm             gully 2
-  磴 dèng   rock_ledge        cliff 1
   矶 jī     rock_over_water   rock 1
   砾 lì     gravel            rock/rubble 2
   碛 qì     stony_desert      desert 2
@@ -754,10 +764,18 @@ const TERRAIN = `
   涡 wō     eddy              great/water 2
   漩 xuán   whirlpool         great/bay 1
   流 liú    current           water/great 3
-  湍 tuān   rapids            ravine/water 3
   涓 juān   trickle           brook/spring 3
   沫 mò     foam              falls/shallow 1
   汊 chà    side_channel      shallow/brook 1
+  浜 bāng   creek             brook 2
+  泷 lóng   white_water       rapids/ravine 2
+  涞 lái    little_brook      brook 1
+  潴 zhū    standing_water    reservoir 2
+  陂 bēi    hill_pond         reservoir 2
+  堤 dī     embankment        dyke 3
+  岬 jiǎ    headland          reef 1
+  阡 qiān   north-south_field_path balk 1
+  垄 lǒng   ridge_between_fields balk 0
   渍 zì     flooded_field     paddy 2
   塍 chéng  bank_of_a_paddy   paddy 1
   畦 qí     vegetable_bed     field 3
@@ -767,8 +785,7 @@ const TERRAIN = `
   皑 ái     white_snow        snow 1
   凌 líng   ice               glacier/snow 1
   冽 liè    bitter_cold       tundra 1
-  陌 mò     path_in_the_fields path 2
-  辙 zhé    wheel_rut         road/highway 2
+  陌 mò     path_in_the_fields balk 2
   途 tú     way               road 2
   衢 qú     great_crossroads  street 2
   磡 kàn    sea_cliff         reef/cliff 1
@@ -840,6 +857,12 @@ const STORES = `
   斛 hú     grain_measure n solid farm,market
   升 shēng  pint_measure n - market
   柴 chái   firewood n solid kitchen,hunt
+  皿 mǐn    vessel w - kitchen
+  煲 bāo    clay_pot n solid kitchen
+  饽 bō     steamed_cake y - kitchen,market
+  箪 dān    rice_basket y - kitchen
+  埕 chéng  wine_jar n solid cellar
+  粿 guǒ    rice_cake w - market
   // For the house, and to wear.
   =枕 ladies
   =镜 ladies
@@ -886,6 +909,9 @@ const STORES = `
   针 zhēn   needle s - cloths
   杼 zhù    weaver's_shuttle n - cloths
   纺 fǎng   spun_silk w - cloths
+  簟 diàn   fine_bamboo_mat y - ladies
+  纨 wán    fine_white_silk w - cloths,ladies
+  缇 tí     orange_silk o - cloths
   // For the scholar.
   =writing_brush study
   =ink study
@@ -904,6 +930,8 @@ const STORES = `
   骰 tóu    dice w - games
   筹 chóu   tally_sticks y - games
   壎 xūn    ocarina n - music
+  幛 zhàng  hanging_scroll r - study
+  鞠 jū     kick-ball n - games,market
   // To play on.
   =笛 music
   =琵 music
@@ -920,6 +948,7 @@ const STORES = `
   钹 bó     cymbals a - music,temple
   磬 qìng   stone_chime c solid music,temple,tomb
   铎 duó    great_hand_bell a - music,tomb
+  镛 yōng   great_bronze_bell a solid music,tomb
   // To fight with.
   =弩 weapons
   =箭 weapons,hunt
@@ -946,6 +975,7 @@ const STORES = `
   帜 zhì    pennant r solid weapons
   旌 jīng   feathered_banner p solid weapons,palace
   麾 huī    commander's_flag r solid weapons
+  纛 dào    great_army_banner r solid weapons
   // For fields and beasts.
   =锄 farm
   =镰 farm
@@ -978,6 +1008,9 @@ const STORES = `
   舆 yú     carriage_body r solid carts,palace
   辇 niǎn   hand-drawn_carriage a solid palace,carts
   轺 yáo    light_gig n solid carts
+  笸 pǒ     flat_basket y - farm
+  戽 hù     water_scoop n - farm
+  砻 lóng   rice_huller n solid farm
   // For the river and the hunt.
   =net boats
   =creel boats
@@ -998,6 +1031,16 @@ const STORES = `
   罝 jū     hare_net w - hunt
   犄 jī     horns w - hunt
   革 gé     tanned_leather n solid hunt,tack
+  艇 tǐng   light_boat o solid boats
+  舶 bó     sea-going_ship r solid wayharbour
+  楫 jí     paddle n - boats
+  筌 quán   bamboo_fish_trap y - boats
+  碇 dìng   stone_anchor s - boats
+  // By the road.
+  碣 jié    round-topped_stone s solid wayside
+  礅 dūn    stone_seat s solid wayside
+  幢 chuáng sutra_pillar w solid wayside,temple
+  碉 diāo   watch_blockhouse n solid wayside
   // In temples.
   =incense temple
   =candle temple
@@ -1017,6 +1060,7 @@ const STORES = `
   矾 fán    alum w - alchemy
   铅 qiān   lead k - alchemy,mine
   硝 xiāo   saltpetre w - alchemy,mine
+  砭 biān   stone_needle s - alchemy
   // Precious stones.
   =珠 jewels,tomb
   =冠 jewels,palace,tomb
@@ -1032,6 +1076,9 @@ const STORES = `
   瑜 yú     flawless_jade c - jewels
   玑 jī     uneven_pearl w - jewels
   璇 xuán   star_jade c - jewels
+  珥 ěr     earring c - jewels
+  珰 dāng   ear_pendant w - jewels
+  玖 jiǔ    black_jade k - jewels,tomb
   // In palaces.
   =玺 palace
   =screen palace
@@ -1039,6 +1086,9 @@ const STORES = `
   笏 hù     court_tablet w - palace
   帑 tǎng   treasure_of_state a solid palace
   贡 gòng   tribute r solid palace
+  衮 gǔn    imperial_robe a - palace
+  绶 shòu   seal_ribbon r - palace
+  鼐 nài    greatest_tripod g solid palace,tomb
   // What is laid with the dead: bronzes and jades.
   尊 zūn    wine_vase g solid tomb
   彝 yí     sacrificial_bronze g solid tomb

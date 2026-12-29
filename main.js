@@ -58,7 +58,7 @@ const en = runs => make('p', { lang: 'en' }, ...runs.map(([text, tone]) => make(
 function hearWhatIsSaid() {
   const { log } = world;
   for (; said < log.length; said++) {
-    $('log').prepend(make('li', {}, zh(log[said].zh), en(log[said].en)));
+    $('log').prepend(make('li', {}, zh(log[said].zh), ...(log[said].from ? [make('p', { className: 'source', lang: 'zh' }, ...wordsOf(log[said].from, 'source'))] : []), en(log[said].en)));
     if ($('log').children.length > 14) $('log').lastChild.remove();
   }
 }

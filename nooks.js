@@ -1,7 +1,7 @@
 // The smaller places, one entry each: what it is called, its sizes and how
 // many, how much of its ground may be water and how much mountain, what
 // country suits it (each count is a share of the ground about it), the hour it
-// is best seen at, what is said of it, and how it is built.
+// is best seen at, and how it is built.
 
 // A yard with a wall about it and its gate in the south.
 function walled(places, site, wall, floor) {
@@ -18,7 +18,6 @@ function gather(places, x, y, far, ...who) {
 const NOOKS = {
   estate: {
     name: ['庄', 'Manor'], count: 2, sizes: [[35, 31]], gap: 5, limits: [0.06, 0.06], hour: 'noon', suits: by => 2 * Math.min(by.water, 0.06) + 0.3 * by.wood - by.snow - by.dry - by.high,
-    praise: ['深宅大院，一进又一进。', 'A great house, court behind court behind court.'],
     build(site) {
       const { x, y, w, h, mx } = site;
       walled(this, site, 'wall', 'plaza');
@@ -39,7 +38,6 @@ const NOOKS = {
   },
   nunnery: {
     name: ['庵', 'Nunnery'], count: 1, sizes: [[25, 21]], limits: [0.02, 0.3], hour: 'dusk', suits: by => by.wood + Math.min(by.high, 0.2) - by.snow - by.dry,
-    praise: ['小庵清净，梅花满院。', 'A small quiet nunnery, its yard full of plum blossom.'],
     build(site) {
       const { x, y, w, mx, my } = site;
       walled(this, site, 'wall', 'moss');
@@ -52,7 +50,6 @@ const NOOKS = {
   },
   vineyard: {
     name: ['葡萄园', 'Vineyard'], count: 1, sizes: [[29, 22]], limits: [0.03, 0.05], hour: 'noon', suits: by => 1.5 * Math.min(by.dry, 0.6) - by.snow - by.high,
-    praise: ['葡萄美酒，客人先醉。', 'Fine wine of the grape, and the guest is drunk before the host.'],
     build(site) {
       const { mx, y } = site;
       this.each(site, (u, v, dx, dy) => { const lane = dx === 0 || dy % 3 === 0; this.put(u, v, lane ? 'balk' : 'field', !lane && this.random() < 0.9 ? '葡' : null); });
@@ -64,7 +61,6 @@ const NOOKS = {
   },
   saltworks: {
     name: ['盐场', 'Salt Works'], count: 1, sizes: [[31, 25], [25, 21]], limits: [0.15, 0.02], hour: 'noon', suits: by => 3 * Math.min(by.sea, 0.3) - by.snow,
-    praise: ['方方盐田，照见青天。', 'Square upon square of brine, and the blue sky in every one.'],
     build(site) {
       const { x, y, w, mx } = site;
       this.each(site, (u, v) => {
@@ -78,7 +74,6 @@ const NOOKS = {
   },
   stilts: {
     name: ['水村', 'Water Village'], count: 2, sizes: [[31, 15]], gap: 6, limits: [1, 0], hour: 'dusk', suits: by => by.lake,
-    praise: ['家在水上，出门就上船。', 'Homes upon the water: step out of the door and into a boat.'],
     build(site) {
       const { x, y, w, h, mx, my } = site;
       if (this.sum('lake', x, y, w, h) < 0.2 * w * h) return void this.sites.pop();
@@ -96,7 +91,6 @@ const NOOKS = {
   },
   pagodas: {
     name: ['塔林', 'Pagoda Forest'], count: 1, sizes: [[23, 25]], limits: [0.02, 0.4], hour: 'mist', suits: by => by.wood + Math.min(by.high, 0.3) - by.snow - by.dry,
-    praise: ['一塔一僧，百塔成林。', 'A tower for every monk, and the towers are a forest.'],
     build(site) {
       const { mx, my } = site;
       this.each(site, (u, v, dx, dy) => {
@@ -109,7 +103,6 @@ const NOOKS = {
   },
   fair: {
     name: ['庙会', 'Temple Fair'], count: 1, sizes: [[31, 25], [27, 23]], limits: [0.03, 0.05], hour: 'night', suits: by => 0.5 * by.wood - by.snow - by.dry - by.high,
-    praise: ['锣鼓喧天，灯火通明。', 'Gongs and drums shake the sky, and the lamps are bright as day.'],
     build(site) {
       const { w, h, mx, my } = site;
       this.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 1) this.put(u, v, Math.hypot(dx, dy * 1.2) < 7 ? 'plaza' : 'soil'); });
@@ -127,7 +120,6 @@ const NOOKS = {
   },
   quarry: {
     name: ['采石场', 'Quarry'], count: 1, sizes: [[25, 21]], limits: [0.02, 0.8], hour: 'noon', suits: by => 2 * Math.min(by.high, 0.5) - by.snow,
-    praise: ['锤声叮当，半座山没了。', 'Hammers ring, and half the mountain is gone.'],
     build(site) {
       const { mx, my, y } = site;
       // Cut down in steps, each a little lower, and out by the south.
@@ -143,7 +135,6 @@ const NOOKS = {
   },
   duel: {
     name: ['擂台', 'Duelling Stage'], count: 1, sizes: [[25, 21]], limits: [0.03, 0.2], hour: 'noon', suits: by => 0.3 * by.wood - by.snow + 0.2 * Math.min(by.high, 0.3),
-    praise: ['拳打南山虎，脚踢北海龙。', 'His fist fells the tiger of the south, his foot the dragon of the north.'],
     build(site) {
       const { mx, my, y } = site;
       this.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / 12.4, dy / 10.4) < 1) this.put(u, v, Math.abs(dx) <= 5 && Math.abs(dy) <= 4 ? (Math.abs(dx) === 5 || Math.abs(dy) === 4 ? 'stairs' : Math.hypot(dx, dy) < 3.2 ? 'mosaic' : 'terrace') : 'soil'); });
@@ -157,7 +148,6 @@ const NOOKS = {
   },
   lotusfarm: {
     name: ['荷塘', 'Lotus Ponds'], count: 2, sizes: [[27, 21]], limits: [0.3, 0.02], hour: 'mist', suits: by => 3 * Math.min(by.water, 0.12) - 2 * by.snow - by.dry - by.sea,
-    praise: ['十里荷塘，采莲人在歌声里。', 'Ten li of lotus, and the pickers are somewhere in the song.'],
     build(site) {
       const { x, y, mx, my } = site;
       this.each(site, (u, v) => {
@@ -170,8 +160,7 @@ const NOOKS = {
     },
   },
 };
-for (const [kind, { name, praise, build }] of Object.entries(NOOKS)) {
+for (const [kind, { name, build }] of Object.entries(NOOKS)) {
   KINDS[kind] = name;
-  PRAISE[kind] = praise;
   Places.prototype[kind] = function (site) { site.plan = kind; build.call(this, site); };
 }

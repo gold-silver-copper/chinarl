@@ -54,7 +54,7 @@ class World {
     this.lamp = this.lamps();
     this.shape();
     this.look();
-    this.say(0, plain('天亮了，该上路了。', 'Day breaks. Time to set out.'));
+    this.say(0, recite(QUOTES.start.start));
   }
 
   random() { return chance(this.seed, 99, this.drawn++); }
@@ -260,6 +260,13 @@ class World {
     return !t?.blocks && (WHO[who].swims ? !!g.wet && !!g.blocks : !g.blocks);
   }
 
+  // Whoever I pass says what such people say, once.
+  greet(one, now) {
+    if (one.greeted || !QUOTES.people[one.who]) return;
+    one.greeted = true;
+    this.say(now, recite(QUOTES.people[one.who], WHO[one.who]));
+  }
+
   // I step, or strike the foe who stands there (a friend changes places with
   // me); then everyone near takes a turn. False when the way is blocked.
   go(dx, dy, now) {
@@ -271,7 +278,7 @@ class World {
       else if (!this.open('me', x, y)) return false;
       else {
         this.at.delete(me.y * WIDE + me.x);
-        if (other) (this.at.delete(y * WIDE + x), this.walk(other, me.x, me.y, now));
+        if (other) (this.at.delete(y * WIDE + x), this.walk(other, me.x, me.y, now), this.greet(other, now));
         this.walk(me, x, y, now);
         // A cave mouth or a stair leads on.
         const way = this.places.links.get(y * WIDE + x);
@@ -288,8 +295,13 @@ class World {
     if (site && !this.been.has(site)) {
       this.been.add(site);
       this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
-      if (PRAISE[site.plan] && !site.under) this.say(now, plain(...PRAISE[site.plan]));
-      if (site.trade) this.say(now, plain(...TRADES[site.trade].praise));
+      const said = QUOTES.places[site.plan] ?? QUOTES.places[site.kind];
+      if (said) this.say(now, recite(said));
+      if (site.trade) this.say(now, recite(QUOTES.trades[site.trade]));
+    } else if (!site && !this.under(me.y)) {
+      // The first time in each kind of country, what has been said of it.
+      const [zh] = this.place();
+      if (QUOTES.land[zh] && !this.been.has(zh)) (this.been.add(zh), this.say(now, recite(QUOTES.land[zh])));
     }
     this.turn++;
     if (this.turn % 12 === 0 && me.life < MY_LIFE) me.life++;

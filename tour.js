@@ -97,10 +97,10 @@ class Tour {
     this.world.lifted = !!this.spot.inside;
     const [zh, en] = this.world.place(...this.spot.at);
     this.world.say(now, { zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
-    const praise = !this.spot.stay && !this.world.under(this.spot.at[1]) && PRAISE[this.spot.plan ?? this.world.site(...this.spot.at)?.plan];
-    if (praise) this.world.say(now, plain(...praise));
-    const trade = TRADES[this.world.site(...this.spot.at)?.trade];
-    if (trade && !this.spot.stay) this.world.say(now, plain(...trade.praise));
+    if (this.spot.stay) return;
+    const site = this.world.site(...this.spot.at), said = QUOTES.places[this.spot.plan ?? site?.plan] ?? QUOTES.places[site?.kind] ?? QUOTES.land[zh];
+    if (said) this.world.say(now, recite(said));
+    if (site?.trade) this.world.say(now, recite(QUOTES.trades[site.trade]));
   }
 
   play(now) {

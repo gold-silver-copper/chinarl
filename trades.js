@@ -6,55 +6,55 @@
 const TRADES = {
   silk: {
     suits: e => e.warm > 0.42 && e.wet ? 3 : 0, crops: ['mulberry', 'mulberry', 'mulberry', 'rice'], yard: ['satin', 'dye', 'satin'], who: ['weaver', 'dyer', 'weaver'],
-    works: ['silkhouse', 'reelery', 'weaver', 'dyeworks'], praise: ['养蚕缫丝，家家织布。', 'They raise silkworms and reel silk, and there is a loom in every house.'],
+    works: ['silkhouse', 'reelery', 'weaver', 'dyeworks'],
   },
   pottery: {
     suits: e => e.clay * 0.1 + 1, crops: ['wheat', 'greens', 'beans'], yard: ['clayware', 'kiln', 'pottery', 'clayware'], ground: 'clay', who: ['potter', 'potter'],
-    works: ['pottery', 'chinashop'], praise: ['窑火不灭，陶瓷满院。', 'The kilns never go out, and every yard is full of pots.'],
+    works: ['pottery', 'chinashop'],
   },
   wine: {
     suits: e => e.warm > 0.3 ? 1.5 : 0.5, crops: ['rice', 'millet', 'rice'], yard: ['vat', 'yeast', 'vat'], who: ['brewer', 'brewer'],
-    works: ['brewery', 'inn', 'inn'], praise: ['酒香十里，坛坛是宝。', 'The smell of wine goes ten li, and every jar is a treasure.'],
+    works: ['brewery', 'inn', 'inn'],
   },
   tea: {
     suits: e => (e.high ? 1.5 : 0) + (e.warm > 0.45 ? 1.4 : 0), crops: ['tea', 'tea', 'tea'], yard: ['tea', 'creel', 'tea'], who: ['woman', 'farmer'],
-    works: ['teahouse', 'roastery'], praise: ['满山是茶，满屋是香。', 'Tea on every hill, and its scent in every room.'],
+    works: ['teahouse', 'roastery'],
   },
   paper: {
     suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', 'pulp', 'paper'], who: ['scholar', 'weaver'],
-    works: ['papermill', 'inkshop', 'school'], praise: ['竹子成浆，浆成白纸。', 'Bamboo becomes pulp, and pulp white paper.'],
+    works: ['papermill', 'inkshop', 'school'],
   },
   iron: {
     suits: e => e.high ? 2 : 0, crops: ['millet', 'greens'], yard: ['charcoal', 'iron', 'plough', 'anvil'], who: ['smith', 'miner'],
-    works: ['smithy', 'smithy', 'armoury'], praise: ['炉火通红，锤声不断。', 'The forges glow red, and the hammers never stop.'],
+    works: ['smithy', 'smithy', 'armoury'],
   },
   stone: {
     suits: e => e.high ? 1.8 : 0, crops: ['greens', 'chestnut'], yard: ['statue', 'boulder', 'stele', 'lion'], who: ['smith'],
-    works: ['mason'], praise: ['石匠凿山，石狮成行。', 'Masons cut the mountain, and stone lions stand in rows.'],
+    works: ['mason'],
   },
   timber: {
     suits: e => e.wood * 0.03 + (e.cold ? 1.5 : 0), crops: ['greens', 'wheat'], yard: ['timber', 'stump', 'timber'], who: ['woodcutter', 'woodcutter'],
-    works: ['carpenter', 'carpenter'], praise: ['斧声阵阵，木材成堆。', 'Axes ring, and timber lies in heaps.'],
+    works: ['carpenter', 'carpenter'],
   },
   fishing: {
     suits: e => e.sea ? 4 : e.water > 60 ? 1.6 : 0, crops: ['greens', 'beans'], yard: ['driedfish', 'net', 'creel', 'driedfish'], ground: 'sand', who: ['fisher', 'fisher', 'boatman'],
-    works: ['boatyard', 'fishhouse'], praise: ['家家晒网，户户有船。', 'Nets dry at every house, and every family has a boat.'],
+    works: ['boatyard', 'fishhouse'],
   },
   salt: {
     suits: e => e.sea ? 3.8 : 0, crops: ['greens'], pans: true, yard: ['salt', 'charcoal'], who: ['farmer', 'farmer'],
-    works: ['saltern'], praise: ['海水成盐，盐白如雪。', 'The sea becomes salt, and the salt is white as snow.'],
+    works: ['saltern'],
   },
   herding: {
     suits: e => e.dry ? 5 : e.cold ? 1.2 : 0, crops: ['millet', 'hemp'], yard: ['hide', 'cheese', 'saddle'], who: ['shepherd', 'shepherd'],
-    works: ['barn'], praise: ['天苍苍，野茫茫，风吹草低见牛羊。', 'Blue the sky, and wide the plain; the wind bends the grass, and there are the herds.'],
+    works: ['barn'],
   },
   healing: {
     suits: e => 1.1 + (e.high ? 0.3 : 0), crops: ['ginseng', 'peony', 'mugwort', 'chrysanthemum', 'ginger'], yard: ['medicine', 'mortar', 'medicine'], who: ['healer', 'nurse'],
-    works: ['healer', 'healer'], praise: ['满园是药，满村是医。', 'The gardens are all medicine, and the village all doctors.'],
+    works: ['healer', 'healer'],
   },
   orchard: {
     suits: e => 1.2, crops: ['pear', 'persimmon', 'tangerine', 'jujube', 'apricot', 'lychee'], yard: ['hive', 'creel', 'hive'], who: ['farmer', 'child'],
-    works: ['barn'], praise: ['春天看花，秋天吃果。', 'Blossom in spring, and fruit in autumn.'],
+    works: ['barn'],
   },
 };
 

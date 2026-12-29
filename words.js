@@ -537,8 +537,6 @@ const arrive = (zh, place, en, where) => ({
   en: [[en + ' ', 'plain'], [where, 'place'], ['.', 'plain']],
 });
 
-const plain = (zh, en) => ({ zh: [[zh, 'plain']], en: [[en, 'plain']] });
-
 // A number up to ninety-nine as it is said: 十二 for 12.
 function number(n) {
   const digits = '零一二三四五六七八九';

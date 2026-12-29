@@ -249,8 +249,9 @@ class Places extends Builder {
   deep() {
     const n = this.below++, wide = Math.floor(WIDE / 6), high = Math.floor((HIGH - DEEP) / 2);
     const area = { x: (n % 6) * wide + 1, y: DEEP + Math.floor(n / 6) * high + 1, w: wide - 2, h: high - 2 };
-    this.fill(area.x, area.y, area.w, area.h, 'stone');
-    return n < 12 ? area : null;
+    if (n >= 12) return null;
+    this.fill(area.x - 1, area.y - 1, wide, high, 'stone');
+    return area;
   }
 
   // A way down from a site: `thing` above at (x, y) and a ladder below at
@@ -290,9 +291,15 @@ class Places extends Builder {
   // an underground river. Each chamber wears into the one before it.
   cavern({ x, y, w, h }, mouthX, mouthY) {
     const { world } = this, seed = hash(world.seed, 80, mouthX, mouthY), form = seed % 3;
-    const open = new Uint8Array(w * h), hollow = [];
+    const open = new Uint8Array(w * h), stream = new Uint8Array(w * h), hollow = [];
     const wear = (a, b, r) => {
       if (!hollow.length) hollow.push([a, b]);
+      // Water follows the passage that it wore. The winding gorge has
+      // a broad channel; the ring holds only separate pools.
+      if (form) {
+        stream[b * w + a] = 1;
+        if (form === 1 || r > 4) for (const [dx, dy] of WAYS) stream[(b + dy) * w + a + dx] = 1;
+      }
       const reach = Math.ceil(r * 1.4);
       for (let v = Math.max(2, b - reach); v <= Math.min(h - 3, b + reach); v++) for (let u = Math.max(2, a - reach); u <= Math.min(w - 3, a + reach); u++) {
         if (open[v * w + u]) continue;
@@ -328,9 +335,9 @@ class Places extends Builder {
     for (const [a, b] of hollow) {
       const damp = noise(seed, 82, a / 11, b / 9, 2), c = chance(seed, 83, a, b);
       if (Math.abs(a - u) <= 1 && b <= v + 2) this.put(x + a, y + b, 'cavern');
-      else if (damp > 0.56) {
+      else if (stream[b * w + a] || damp > 0.46) {
         this.put(x + a, y + b, 'shallow');
-        if (damp > 0.78) pools.push([a, b]);
+        if (damp > 0.68) pools.push([a, b]);
       } else {
         const thing = c < 0.008 ? 'bones' : c < (damp > 0.25 ? 0.14 : 0.023) ? 'mushroom' : null;
         this.put(x + a, y + b, 'cavern', thing);
@@ -340,18 +347,26 @@ class Places extends Builder {
     }
     for (const [a, b] of pools) if (this.spare(x + a, y + b)) this.put(x + a, y + b, 'lake');
     for (const [a, b] of dry) if (chance(seed, 88, a, b) < 0.016) this.set(x + a, y + b, 'boulder');
+    // Crystals edge the pools in small outcrops, leaving the shore passable.
+    for (const [a, b] of dry) {
+      if (chance(seed, 89, a, b) < 0.32 && WAYS.some(([dx, dy]) => world.tile(x + a + dx, y + b + dy).is.wet)) {
+        this.set(x + a, y + b, 'crystal');
+      }
+    }
     // Seams follow the rock above the cave, crystals grow in pockets.
     let best = -Infinity;
     this.heart = [x + u, y + v + 1];
     for (const i of walls) {
       const a = i % w, b = (i - a) / w, seam = noise(seed, 84, a / 12, b / 4, 2);
-      if (seam < 0.36) continue;
       const shine = noise(seed, 85, a / 8, b / 8, 2);
+      if (seam < 0.36 && shine < 0.52) continue;
       const ore = surfaceOre(world.seed, mouthX + Math.round((a - u) / 3), mouthY + Math.round((b - v) / 3));
       this.stand(x + a, y + b, shine > 0.32 ? 'crystal' : ore);
-      if (shine > best) {
+      // Prefer a lit alcove with a view into the middle of the cavern.
+      const view = shine - Math.hypot(a / w - 0.5, b / h - 0.5);
+      if (view > best) {
         const step = WAYS.find(([da, db]) => open[(b + db) * w + a + da] && world.open('me', x + a + da, y + b + db));
-        if (step) (best = shine, this.heart = [x + a + step[0], y + b + step[1]]);
+        if (step) (best = view, this.heart = [x + a + step[0], y + b + step[1]]);
       }
     }
     for (let i = 0; i < 16 && dry.length; i++) { const [a, b] = this.pick(dry); world.settle(drawn_(FAUNA.cave, this.random()), x + a, y + b); }

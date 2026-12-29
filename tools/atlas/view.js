@@ -15,10 +15,11 @@ return {
     for (const [label, match] of [
       ['Dunes', t => ['desert', 'dune'].includes(t.ground)],
       ['Bamboo', t => t.thing === 'bamboo'], ['Waterfalls', t => t.ground === 'falls'],
-      ['Karst', t => t.ground === 'karst'], ['Forest', t => t.on?.tree],
+      ['Karst', t => t.ground === 'karst'], ['Forest', t => t.on?.tree && !['field', 'snow'].includes(t.ground)],
     ]) {
       let best = 0, center;
       for (let y = 8; y < DEEP - 8; y += 8) for (let x = 12; x < WIDE - 12; x += 8) {
+        if (world.site(x, y)) continue;
         let count = 0;
         for (let v = y - 8; v < y + 8; v += 2) for (let u = x - 12; u < x + 12; u += 2) {
           if (match(world.tile(u, v))) count++;

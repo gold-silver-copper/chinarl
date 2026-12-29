@@ -1,4 +1,5 @@
 """Exact-only admission against the pinned, shipped Simplified CC-CEDICT."""
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -107,7 +108,7 @@ def alternatives(labels, blocked, proposals, dictionary):
 # Only selected Wiktionary senses. Private imports also compare each field
 # with the source archive, whose version and digest are in modern.py.
 EXCERPTS = {
-    'kaikki': '403f48fd38407674cb8d5737454459daffe62dff289273a9881533484a8313af',
+    'kaikki': '3cb783d0d0cb378a800c31f41aec8d40a790e5c3636093384bd5a69ee6a14e35',
     'zhwiki': '4399ac3b5869abec5a4a9d7c90758f45d84bec98a775e66ba30fb6f6c7da787b',
 }
 
@@ -203,13 +204,27 @@ def check_followup(findings, followup, references):
         raise ValueError(f'Missing follow-up: {next(iter(pending))}')
 
 
+def check_batches(rows, prior):
+    counts = Counter()
+    for row in rows:
+        if row['word'] in prior or row['source'] not in ('cedict', 'kaikki') or not row['batch'].strip():
+            raise ValueError(f'Invalid or previously reviewed candidate: {row}')
+        counts[row['batch']] += 1
+    if not counts or any(n != 100 for n in counts.values()):
+        raise ValueError(f'Expected batches of 100: {counts}')
+
+
 def audit():
     labels, legacy = catalogue(), catalogue('--legacy')
-    shortlist = list(table('research.tsv'))
+    shortlist = [dict(row, batch='Original') for row in table('research.tsv')]
     proposals = list(table('alternatives.tsv'))
     findings = list(table('findings.tsv'))
     followup = list(table('followup.tsv'))
     words = {r['word'] for r in labels + shortlist + proposals + findings + followup}
+    batches = list(table('batches.tsv'))
+    check_batches(batches, words)
+    shortlist.extend(batches)
+    words.update(r['word'] for r in batches)
     dictionary, references = {}, {}
     for w, _, p, _, g, ref in entries():
         if w in words:
@@ -236,12 +251,13 @@ def audit():
             raise ValueError(f'Invalid research decision: {r}')
         seen.add(word)
         key = (word, r['pinyin'], r['sense'])
-        ref = dictionary.get(key) or nouns.get(key)
+        source = r.get('source', 'cedict' if key in dictionary else 'kaikki')
+        ref = (dictionary if source == 'cedict' else nouns).get(key)
         if not ref or (r['status'] == 'verified' and not physical_sense(r['sense'])):
             raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
         if r['reason'].startswith('Matched noun') and not (key in dictionary and key in nouns):
             raise ValueError(f'Missing second source: {word}')
-        r['source'] = 'cedict' if key in dictionary else 'kaikki'
+        r['source'] = source
         r['ref'] = ref
     return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary), findings, followup
 

@@ -101,6 +101,7 @@ dialog header button { margin-left: auto; }
   <label>First pass<select name="initial"><option value="">Any status</option>
     <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
   </select></label>
+  <label hidden>Batch<select name="batch" id="batch"><option value="">All batches</option></select></label>
   <label>Kind<select name="kind" id="kind"><option value="">All kinds</option></select></label>
   <button type="reset">Reset</button>
 </form>
@@ -182,7 +183,7 @@ function renderWord({word, related, labels, senses, shortlist, proposals, findin
     add(details, 'small', `Dictionary evidence for ${item.word}, not ${item.glyph}: ${item.ref}`);
   }
   for (const item of shortlist) {
-    add(details, 'h3', 'Research shortlist · ' + item.category);
+    add(details, 'h3', join('Research shortlist', item.batch, item.category));
     const line = add(details, 'div', null, 'line');
     add(line, 'strong', join(item.pinyin, item.gloss));
     badge(line, item.status);
@@ -251,6 +252,8 @@ async function search(start = 0, delay = 0) {
   searchRequest = new AbortController();
   const {signal} = searchRequest;
   filters.elements.kind.disabled = filters.elements.initial.disabled = $('view').value !== 'audit';
+  $('batch').disabled = $('batch').parentElement.hidden = $('view').value !== 'shortlist';
+  filters.elements.initial.parentElement.hidden = !$('batch').disabled;
   filters.elements.category.disabled = $('view').value === 'alternatives';
   filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
   const params = new URLSearchParams(new FormData(filters));
@@ -302,6 +305,7 @@ async function init() {
       add(card, 'small', source.url);
     }
     for (const category of meta.categories) add($('category'), 'option', category);
+    for (const batch of meta.batches) add($('batch'), 'option', batch);
     for (const kind of meta.kinds) add($('kind'), 'option', kind);
     search();
   } catch (error) {

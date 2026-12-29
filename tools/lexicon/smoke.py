@@ -38,3 +38,8 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert details(db, '鱾鱼')['followup'][0]['action'] == 'choice'
     assert {r['word'] for r in details(db, '酉时')['followup']} == {'黄昏', '黎明'}
     assert details(db, '彝')['followup'][0]['source'] == 'zhwiki'
+    assert search(db, view='shortlist', batch='Workshop', q='纺车')['rows'][0]['gloss'] == 'spinning wheel'
+    assert not search(db, view='shortlist', batch='Regions', q='纺车')['rows']
+    assert details(db, '元宵')['shortlist'][0]['gloss'] == 'sticky rice dumplings'
+    assert details(db, '牙粉')['shortlist'][0]['batch'] == 'Original'
+    assert details(db, '剑鞘')['shortlist'][0]['source'] == 'kaikki'

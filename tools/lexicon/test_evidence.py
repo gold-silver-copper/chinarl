@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, alternatives, check_followup, physical_sense, reading, review
+from evidence import admit, alternatives, check_batches, check_followup, physical_sense, reading, review
 
 
 class Gate(unittest.TestCase):
@@ -102,3 +102,13 @@ class Gate(unittest.TestCase):
                      [dict(candidate, action='choice')], [dict(candidate, action='keep')]]:
             with self.assertRaises(ValueError):
                 check_followup(findings, rows, refs)
+
+    def test_batches_require_new_headwords_and_known_sources(self):
+        rows = [dict(word=str(i), batch='Example', source='kaikki') for i in range(100)]
+        check_batches(rows, set())
+        with self.assertRaises(ValueError):
+            check_batches(rows, {'40'})
+        with self.assertRaises(ValueError):
+            check_batches(rows[:-1], set())
+        with self.assertRaises(ValueError):
+            check_batches([dict(r, source='unknown') for r in rows], set())

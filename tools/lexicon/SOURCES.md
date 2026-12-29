@@ -176,7 +176,7 @@ Princeton University and LICENSEE agrees to preserve same.
 ## Portable review evidence
 
 `kaikki.tsv` and the Wiktionary-derived readings, headwords and definitions
-in `findings.tsv`, `followup.tsv` and `research.tsv` are selections from English Wiktionary
+in `findings.tsv`, `followup.tsv`, `batches.tsv` and `research.tsv` are selections from English Wiktionary
 contributors via [Kaikki](https://kaikki.org/dictionary/Chinese/), under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source:
 English Wiktionary 2026-10-01, extracted 2026-10-30 (Wiktextract 19f9a30).
@@ -238,7 +238,7 @@ The links below identify records rather than redistributing external data.
 - CC-CEDICT contributors, https://cc-cedict.org/, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/). The shipped dictionary
   uses `tools/build.py` to remove classifier notes and collapse scripts.
-  `approved.tsv`, `research.tsv`, `findings.tsv` and `alternatives.tsv` use its sense texts under the same terms. The MDBG snapshot
+  `approved.tsv`, `research.tsv`, `findings.tsv`, `batches.tsv` and `alternatives.tsv` use its sense texts under the same terms. The MDBG snapshot
   is another edition, not corroboration. Keep both originals and pins.
 - English Wiktionary contributors via Kaikki.org, CC BY-SA 4.0. The index
   selects entries tagged with Mandarin and displays gloss chains joined by

@@ -16,7 +16,7 @@ def rows(db, sql, params=()):
     return [dict(row) for row in db.execute(sql, params)]
 
 
-def search(db, q='', view='audit', kind='', category='', status='', source='', initial='', offset='0'):
+def search(db, q='', view='audit', kind='', category='', status='', source='', initial='', batch='', offset='0'):
     audit = view in ('audit', 'shortlist', 'alternatives')
     clauses, params = [], {'q': q.strip(), 'sound': plain(spell(q)), 'offset': max(0, min(10000000, int(offset)))}
     if audit:
@@ -24,7 +24,9 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
             columns = "l.word, l.pinyin, l.gloss, l.id, a.status, a.word AS glyph, a.gloss AS current"
             table = 'alternative l JOIN label a USING(id)'
         elif view == 'shortlist':
-            columns, table = "l.*, 'research' AS kind", 'shortlist l'
+            columns, table = 'l.*, l.batch AS kind', 'shortlist l'
+            if batch:
+                clauses.append('l.batch=:batch')
         else:
             columns, table = "l.*, '' AS category", 'label l'
         if kind and view == 'audit':
@@ -64,7 +66,7 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
         if q:
             clauses.append('(instr(s.word,:q) OR instr(s.trad,:q) OR instr(lower(s.gloss),lower(:q)) OR instr(s.pinyin,:q) OR instr(s.sound,:sound))')
         group, order = 'GROUP BY s.word', 's.word'
-    params.update(kind=kind, category=category, source=source, status=status, initial=initial)
+    params.update(kind=kind, category=category, source=source, status=status, initial=initial, batch=batch)
     where = ' AND '.join(clauses) or '1'
     priority = ('(l.word=:q) DESC, ' if audit else '(s.word=:q) DESC, ') if q else ''
     sql = f'SELECT {columns} FROM {table} WHERE {where} {group} ORDER BY {priority}{order} LIMIT 51 OFFSET :offset'
@@ -138,7 +140,7 @@ if __name__ == '__main__':
     parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
     with closing(sqlite3.connect(args.file.resolve().as_uri() + '?mode=ro', uri=True)) as db:
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='followup'").fetchone():
+        if not db.execute("SELECT 1 FROM pragma_table_info('shortlist') WHERE name='batch'").fetchone():
             raise SystemExit('Old research database. Repeat the import with tools/lexicon/collect.py first.')
         db.row_factory = sqlite3.Row
         db.create_function('fold', 1, lambda s: plain(spell(s)))

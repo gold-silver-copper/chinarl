@@ -138,6 +138,20 @@ from `kaikki.tsv`. Rows claiming both sources require an exact match in both.
 Verified means the selected reading and meaning, not every sense, potential
 classifier, intended dynasty, or a recommendation to spawn an object.
 
+`batches.tsv` extends the research shortlist in sets of 100 previously
+unreviewed spellings. In **Research shortlist**, choose **Batch** and
+**Review** together. The source column fixes the dictionary for the chosen
+sense, even for rejections. The reason describes the intended use, a
+competing reading or a domain/period issue. A rejected sense is not a
+claim that the word is invalid. For instance, 马蹄 is unsuitable as an
+unambiguous horseshoe label and 元宵 is accepted for a food, not a date.
+
+CI checks the exact sense in the named edition and duplicate headwords.
+The private full import additionally requires every new spelling to belong
+to the pre-supplement discovery pool. Semantic overlap with other words
+is reviewed separately. The counts describe spellings, not unique objects,
+a frequency sample or a guarantee that a term fits any historical era.
+
 `families.py` searches glosses, compounds and Chinese definition cues;
 `sources.py` also follows Princeton noun hypernyms from Chinese Open WordNet.
 Automatic categories overlap, miss terms and include false positives. Counts

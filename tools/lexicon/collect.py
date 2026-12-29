@@ -140,6 +140,10 @@ def report(db):
         out.append('Classifier annotations (not judgements): ' + ', '.join(f'{k}: {v}' for k, v in evidence.items()))
     out.append('\nResearch shortlist (not in-game approvals):')
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM shortlist GROUP BY status')))
+    out.append('Batch: verified / uncertain / rejected')
+    for name, yes, held, no in db.execute("""SELECT batch, sum(status='verified'), sum(status='uncertain'), sum(status='rejected')
+                                         FROM shortlist GROUP BY batch ORDER BY min(rowid)"""):
+        out.append(f'{name}: {yes} / {held} / {no}')
     if 'zhwiki' in heads:
         previous = db.execute("SELECT count(DISTINCT word) FROM family WHERE source<>'zhwiki'").fetchone()[0]
         out.append(f'Candidate spellings before the Chinese Wiktionary supplement: {previous:,}.')
@@ -166,7 +170,7 @@ def collect(db, paths):
         CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence,initial);
         CREATE TABLE finding(id PRIMARY KEY,outcome,word,pinyin,source,ref,note);
         CREATE TABLE followup(id,action,word,pinyin,source,ref,note, PRIMARY KEY(id,action));
-        CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id,source);
+        CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id,source,batch);
         CREATE TABLE alternative(id PRIMARY KEY,word,pinyin,gloss,ref);
         CREATE TABLE metadata(data);
     ''')
@@ -201,7 +205,12 @@ def collect(db, paths):
     db.executemany('INSERT INTO followup VALUES(:id,:action,:word,:pinyin,:source,:ref,:note)', followup)
     db.executemany('INSERT INTO finding VALUES(:id,:outcome,:word,:pinyin,:source,:ref,:note)', findings)
     db.executemany('INSERT INTO alternative VALUES(:id,:word,:pinyin,:sense,:ref)', proposals)
-    db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref,:source)', shortlist)
+    db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref,:source,:batch)', shortlist)
+    if paths:
+        outside = db.execute("""SELECT word FROM shortlist s WHERE batch<>'Original'
+                                AND NOT EXISTS (SELECT 1 FROM family f WHERE f.word=s.word AND f.source<>'zhwiki')""").fetchall()
+        if outside:
+            raise ValueError(f'Outside the original discovery pool: {outside}')
     outcomes = {f['id']: f['outcome'] for f in findings}
     for row in labels:
         initial, reason, citation = assessment(db, row, approved, flags)
@@ -213,6 +222,7 @@ def collect(db, paths):
         portable[source] = dict(SOURCES[source], title=SOURCES[source]['title'] + ' · review excerpts only')
     meta = {'sources': SOURCES if paths else portable,
             'categories': sorted(r[0] for r in db.execute('SELECT DISTINCT category FROM family')),
+            'batches': list(dict.fromkeys(r['batch'] for r in shortlist)),
             'kinds': sorted({r['kind'] for r in labels}), 'summary': report(db)}
     db.execute('INSERT INTO metadata VALUES(?)', (json.dumps(meta, ensure_ascii=False),))
     print(meta['summary'])

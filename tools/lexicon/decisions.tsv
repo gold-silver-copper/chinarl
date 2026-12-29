@@ -39,3 +39,496 @@ gear:hat	uncertain	MOE and Kaikki attest 竹笠. The gloss is not a literal ship
 thing:crystal	uncertain	Check the mineral sense against 水晶 and 晶体; single-character usage needs review.
 thing:褥	uncertain	Review the difference between a bedding pad and a mattress.
 thing:timber	uncertain	Check standalone use for timber versus material. Compare 木材.
+thing:fir	uncertain	杉 is specifically China fir in CEDICT; Kaikki also allows fir more broadly.
+thing:birch	uncertain	桦 denotes birch of genus Betula but CEDICT marks it bound.
+thing:maple	uncertain	枫 names maple with the genus Acer specified in the gloss.
+thing:pagodaTree	uncertain	槐 is the Japanese pagoda tree, also called Chinese scholar tree.
+thing:zelkova	uncertain	Kaikki supports Zelkova for 櫸; CEDICT gives only the name Zeikowa acuminata.
+thing:chestnut	uncertain	栗 covers tree and nut in Kaikki; CEDICT says chestnut without specifying tree.
+thing:lacquer	uncertain	Kaikki supports the tree sense of 漆, but CEDICT lists the coating and painting. 漆树 is explicit.
+thing:paulownia	uncertain	桐 covers several trees including Paulownia, Firmiana and Aleurites; 泡桐 narrows it.
+thing:toon	uncertain	椿 can mean Chinese toon (Toona sinensis), but also tree of heaven.
+thing:persimmon	uncertain	柿 names the plant as well as its fruit; CEDICT gives persimmon alone.
+thing:jujube	uncertain	枣 is marked bound for jujube or Chinese date; 枣树 specifies the tree.
+thing:pear	uncertain	梨 has a tree use supported by COW, but the CEDICT sense is pear.
+thing:apricot	uncertain	杏 covers both plant and fruit; apricot tree expands the apricot sense.
+thing:peach	uncertain	Kaikki distinguishes peach tree from fruit for 桃; CEDICT just gives peach.
+thing:plum	uncertain	梅 names Prunus mume or its blossom; plum blossom tree combines distinct glosses.
+thing:cherry	uncertain	樱 gives cherry without distinguishing the tree from its fruit or flowers.
+thing:mulberry	uncertain	桑 is explicitly bound in the mulberry tree sense; 桑树 is unambiguous.
+thing:bamboo	uncertain	竹 means bamboo in Kaikki, but CEDICT marks that botanical use bound.
+thing:osmanthus	uncertain	Kaikki supports sweet osmanthus for 桂; CEDICT lists cassia and laurel instead.
+thing:camphor	uncertain	樟 identifies the camphor tree but the CEDICT entry marks it bound.
+thing:nanmu	uncertain	楠 can name nanmu trees; CEDICT uses the botanical name Machilus nanmu.
+thing:tangerine	uncertain	橘 has a bound mandarin or tangerine sense; the tree is explicit in 橘树.
+thing:pomelo	uncertain	柚 yòu identifies pomelo by species; the tree wording is supported by COW.
+thing:palm	uncertain	棕 means palm generally; Unihan also lists hemp palm, but CEDICT does not specify windmill palm.
+thing:banyan	uncertain	榕 is specifically Chinese banyan (Ficus microcarpa) in CEDICT.
+thing:lychee	uncertain	荔 can abbreviate 荔枝; CEDICT gives litchi without specifying the tree.
+thing:banana	uncertain	蕉 jiāo means banana; Kaikki allows the whole plant as well as the fruit.
+thing:coconut	uncertain	椰 covers coconut and coconut palm together in a bound sense.
+thing:椴	uncertain	椴 is Chinese linden in CEDICT; Kaikki allows the broader linden.
+thing:榛	uncertain	榛 has a bound hazelnut tree sense specifying Corylus heterophylla.
+thing:桧	uncertain	桧 guì is bound for Chinese juniper, not an unrestricted juniper entry.
+thing:栎	uncertain	櫟 historically includes 麻栎, but 栎 generally means oak. 麻栎 specifies sawtooth oak.
+thing:槭	rejected	槭 means maple generally; nothing identifies the painted maple species.
+thing:楸	uncertain	Kaikki supports Manchurian catalpa (Catalpa bungei); CEDICT gives the genus Catalpa.
+thing:梓	uncertain	梓 identifies Chinese catalpa (Catalpa ovata) in a bound botanical sense.
+thing:楝	uncertain	CEDICT gives Melia japonica; Kaikki links that older name to chinaberry, Melia azedarach.
+thing:樗	uncertain	樗 is a name for 臭椿 in Kaikki; CEDICT names only the family Simaroubaceae.
+thing:柘	uncertain	Silkworm thorn names the same Maclura tricuspidata as the bound Chinese mulberry sense.
+thing:栾	uncertain	栾 luán names Koelreuteria paniculata; golden rain tree is its common name.
+thing:楮	uncertain	Kaikki supports paper mulberry but gives Broussonetia papyrifera rather than CEDICT's B. kasinoki.
+thing:槠	uncertain	櫧 can include Castanopsis chinquapins in Kaikki; CEDICT gives a Quercus name instead.
+thing:梧	uncertain	梧 names Sterculia platanifolia, identified as Chinese parasol tree by Unihan.
+thing:榧	uncertain	CEDICT names Torreya nucifera and Kaikki T. grandis; the genus fits both.
+thing:棠	uncertain	Kaikki and Unihan support crabapple tree; CEDICT calls 棠 cherry-apple.
+thing:李	rejected	李 means plum; it does not single out the damson variety.
+thing:杜	uncertain	杜 dù has the birchleaf pear sense with an explicit tree qualifier in CEDICT.
+thing:楂	uncertain	楂 zhā is bound in several fruit tree names; 山楂 identifies hawthorn.
+thing:枇	uncertain	枇 points to 枇杷, the full word for loquat.
+thing:柑	uncertain	Kaikki gives mandarin orange for 柑; CEDICT specifies a large tangerine.
+thing:橙	uncertain	橙 can mean orange tree or the color; plain orange leaves the tree implicit.
+thing:橼	uncertain	橼 occurs in the citron names 枸橼 and 香橼; CEDICT only points to those compounds.
+thing:柠	uncertain	柠 can shorten 柠檬 in Kaikki, but CEDICT gives lemon only through the compound.
+thing:橄	uncertain	橄 is a component of 橄榄, the full word for olive.
+thing:桫	uncertain	Kaikki supports 桫 as short for 桫椤, spinulose tree fern; CEDICT lists unrelated trees for 桫.
+thing:槟	uncertain	槟 bīng is the reading in 槟榔, the compound naming betel palm.
+thing:桄	uncertain	桄 guāng points to 桄榔, sugar palm, rather than naming it independently in CEDICT.
+thing:梭	rejected	梭 means a weaving shuttle. Saxaul is 梭梭, not the single character.
+thing:槲	uncertain	Kaikki calls Quercus dentata daimyo oak; CEDICT uses Mongolian oak for that Latin name.
+thing:柞	uncertain	柞 zuò means oak. The tussah feeding association is supported by 柞蚕 but is not the headword sense.
+thing:楷	uncertain	楷 jiē is Pistacia chinensis; CEDICT calls it Chinese pistachio tree rather than pistache.
+thing:枞	rejected	枞 denotes fir (Abies), not Chinese fir (Cunninghamia lanceolata), which is 杉.
+thing:桕	uncertain	桕 denotes the tallow tree, but CEDICT capitalizes Tallow in this gloss.
+thing:榔	uncertain	榔 alone has an archaic tall tree sense; Chinese elm is the compound 榔榆.
+thing:榈	rejected	榈 means palm tree without specifying fan palm. 蒲葵 names the Chinese fan palm.
+thing:檵	uncertain	檵 jì names fringe flower with species and evergreen shrub details omitted here.
+thing:杞	uncertain	杞 qǐ identifies Chinese wolfberry shrub (Lycium chinense), more specific than wolfberry.
+thing:樆	uncertain	樆 lí names rowan or mountain ash with the genus Sorbus specified.
+thing:枥	rejected	枥 has separate oak and horse stable senses; stable oak conflates them.
+thing:篁	uncertain	篁 means a bamboo grove; thicket is a close paraphrase.
+thing:箬	uncertain	Unihan supports broad-leaved bamboo; CEDICT gives bamboo or its skin without leaf detail.
+thing:mushroom	uncertain	菇 means mushroom in Kaikki but CEDICT marks this sense bound.
+thing:fern	uncertain	蕨 names bracken (Pteridium aquilinum), a particular fern.
+thing:lingzhi	uncertain	芝 can shorten 灵芝 according to Kaikki; CEDICT gives a grass species for 芝.
+thing:orchid	uncertain	兰 lán has an orchid sense specifying 兰花 and Cymbidium goeringii.
+thing:菌	uncertain	菌 jùn means mushroom; Kaikki also gives toadstool, without requiring toxicity.
+thing:苓	uncertain	苓 can abbreviate 茯苓 (poria) in Kaikki; CEDICT gives fungus or tuber broadly.
+thing:薇	uncertain	薇 wēi names Osmunda regalis, known as royal fern in Kaikki.
+thing:萱	uncertain	萱 names a particular daylily, Hemerocallis flava, rather than the whole group in CEDICT.
+thing:芷	uncertain	芷 has a qualified angelica gloss; Kaikki identifies Angelica dahurica.
+thing:芎	uncertain	芎 points to compounds including 川芎, Szechuan lovage, not necessarily ordinary lovage.
+thing:芪	uncertain	芪 redirects to 黄芪, a medicinal milk vetch root, rather than defining the plant alone.
+thing:葛	uncertain	葛 gé names kudzu with Pueraria lobata specified in the same sense.
+thing:蔓	uncertain	蔓 màn is bound for a trailing or climbing stem; creeper can suggest the entire plant.
+thing:莓	rejected	莓 is a bound term for berry. Even 草莓 means strawberry without specifying wild origin.
+thing:笋	uncertain	笋 denotes a bamboo shoot; the label uses the plural supported by Unihan.
+thing:荨	uncertain	荨 qián occurs in 荨麻, nettle; CEDICT gives only compound usage.
+thing:藓	rejected	藓 means moss in bound use; nothing restricts it to feather moss.
+thing:堇	uncertain	堇 jǐn has a violet sense with a plant qualifier distinguishing it from clay.
+thing:菟	uncertain	菟 tù names dodder with the species Cuscuta sinensis and parasitic habit specified.
+thing:茱	uncertain	茱 points to 茱萸, cornel or dogwood; Unihan supports the short gloss.
+thing:荆	uncertain	荆 covers the chaste tree or its berry in one gloss naming Vitex agnus-castus.
+thing:鹃	rejected	鹃 denotes a cuckoo. 杜鹃花 identifies the azalea.
+thing:芨	uncertain	芨 has a Bletilla hyacinthina sense; hyacinth orchid is a common-name rendering.
+thing:蘑	rejected	蘑 means mushroom without a species restriction. Kaikki gives 洋蘑菇 for field mushroom.
+thing:莽	rejected	The plant sense of 莽 refers to toxic Illicium relatives, not culinary star anise (八角).
+thing:莪	uncertain	莪 has a zedoary gloss that also names Curcuma zedoaria and describes the rhizome.
+thing:蘖	uncertain	蘖 specifically describes regrowth from a cut branch or stump, not every new shoot.
+thing:荏	uncertain	荏 names Perilla frutescens, called beefsteak plant in CEDICT and perilla in Kaikki.
+thing:荪	uncertain	荪 means fragrant grass; sweet grass could be read as a particular species.
+thing:蔹	uncertain	蔹 has creeper and wild vine senses; creeping vine paraphrases them.
+thing:萚	uncertain	萚 includes fallen bark as well as leaves in the same sense.
+thing:桠	uncertain	桠 denotes a forking branch; forked branch is a close rewording.
+thing:根	rejected	根 means root and does not indicate that it is bare or exposed.
+thing:株	rejected	株 can mean trunk or rooted stump, not specifically a trunk that has been felled.
+thing:枝	rejected	枝 means branch and does not imply that it has fallen.
+thing:chrysanthemum	uncertain	菊 is marked bound for chrysanthemum; 菊花 is the full flower name.
+thing:peony	uncertain	芍 sháo specifically names Chinese peony, not all peonies.
+thing:rose	uncertain	蔷 points to 蔷薇, especially multiflora rose; wild is not explicit in that entry.
+thing:mugwort	uncertain	艾 ài has a combined Chinese mugwort and moxa gloss; the label keeps only the generic plant.
+thing:wormwood	uncertain	蒿 can denote Artemisia broadly, but CEDICT specifies celery wormwood.
+thing:sunflower	uncertain	葵 occurs in many plant names; Kaikki allows it as short for 向日葵, sunflower.
+thing:芸	uncertain	芸 names common rue (Ruta graveolens), more specific than rue alone.
+thing:芙	uncertain	芙 occurs in 芙蓉, which can also mean lotus; 木芙蓉 explicitly names cotton rose hibiscus.
+thing:菀	uncertain	菀 wǎn redirects to 紫菀, Tartarian aster, though Kaikki supports aster independently.
+thing:薰	rejected	薰 denotes fragrant grass or tonka, not sweet basil. Sweet basil is 罗勒.
+thing:苜	uncertain	苜 alone is glossed clover; 苜蓿 gives alfalfa and Kaikki treats 苜 as a compound element.
+thing:莠	uncertain	莠 names Setaria viridis, specifically green foxtail rather than generic foxtail grass.
+thing:芒	uncertain	芒 has a Miscanthus sinensis sense, a particular silvergrass, apart from grain awns.
+thing:莎	uncertain	莎 suō points to 莎草; Kaikki identifies a particular sedge, Cyperus rotundus.
+thing:蓬	uncertain	蓬 péng names fleabane with the family Asteraceae specified in the same gloss.
+thing:蓍	uncertain	Yarrow fits 蓍 but omits the species Achillea millefolium.
+thing:荼	uncertain	The sowthistle sense specifies common sowthistle, Sonchus oleraceus.
+thing:苔	rejected	Bound tái covers mosses and lichens, not specifically reindeer lichen.
+thing:葶	uncertain	Whitlow grass fits Draba broadly. Check the precise plant and whether the character stands alone.
+thing:蒺	uncertain	Tribulus terrestris fits puncture vine, but 蒺藜 carries the full plant name.
+thing:苁	uncertain	Unihan supports desert broomrape (Cistanche); CEDICT identifies Boschniakia instead.
+thing:thorn	uncertain	Kaikki supports a thorny bush, whereas CEDICT gives the thorns themselves.
+thing:苗	uncertain	Seedling is one part of the young plant sense of miáo.
+thing:蕾	uncertain	Flower bud is a natural expansion of bud; 花蕾 is explicit.
+thing:葩	rejected	葩 denotes a corolla or flower; no size or greatness is inherent.
+thing:稂	rejected	Grass or weeds does not identify a wild millet crop.
+thing:菁	uncertain	The English leek flower is underspecified. Check the garlic chive sense before choosing the plant.
+thing:苞	uncertain	Unopened describes the bud stage but is not in the bud gloss.
+thing:茨	uncertain	Puncture vine fits the caltrop sense but drops its alternative name and species.
+thing:芗	uncertain	Fragrant herb omits the aromatic herb's use as seasoning.
+thing:reed	uncertain	Reed is a bound sense of 苇; 芦苇 names the plant independently.
+thing:cattail	uncertain	The closest pú entry specifies common cattail; other plants also bear the name.
+thing:duckweed	uncertain	萍 is marked bound for duckweed; 浮萍 is the fuller name.
+thing:caltrop	uncertain	Kaikki supports water chestnut for Trapa, but CEDICT specifies bound water caltrop, not 荸荠.
+thing:芦	rejected	The bound reed sense of 芦 does not distinguish a tall variety.
+thing:荻	uncertain	Kaikki and Unihan identify Miscanthus, unlike CEDICT's Anaphalis; plume grass is ambiguous.
+thing:蓼	uncertain	Knotweed overlaps the Polygonum and smartweed senses without an exact name match.
+thing:菖	uncertain	菖 redirects to 菖蒲, the full sweet flag name.
+thing:蔺	uncertain	Rush is broader than Juncus effusus, the soft rush.
+thing:菰	uncertain	The wild rice here is specifically Manchurian wild rice, Zizania latifolia.
+thing:荷	rejected	Hé means lotus; 睡莲 is water lily.
+thing:荇	uncertain	Floating heart drops yellow and the species Nymphoides peltatum.
+thing:芡	uncertain	Foxnut fits fox nut but joins the words and omits the botanical names.
+thing:莼	uncertain	The entry points to 莼菜 rather than glossing 莼 alone as water shield.
+thing:藻	uncertain	Waterweed loosely renders aquatic grasses, not necessarily a single weed species.
+thing:苕	rejected	Tiáo supports reed grass, not a distinct great reed or a size claim.
+thing:葭	uncertain	The literary sense is specifically a young reed shoot.
+thing:蒹	uncertain	Reed is supported; the proposed pre-heading stage needs historical evidence.
+thing:萑	rejected	The reed-like plant sense does not establish a silver variety or color.
+thing:蒯	uncertain	A rush is supported, but Scirpus cyperinus leaves the identification as mat rush doubtful.
+thing:蒻	uncertain	Young cattail summarizes the longer Typha japonica entry.
+thing:菡	uncertain	Unihan supports lotus buds; CEDICT gives lotus blossom without the bud stage.
+thing:蕖	rejected	Lotus is supported, but 蕖 does not specify that the plant is flowering.
+thing:莙	rejected	An aquatic plant is attested, not a specifically river-dwelling weed.
+thing:wheat	uncertain	Wheat is one member of a sense also covering barley and oats.
+thing:rice	uncertain	Rice fits the crop, but the entry includes Oryza sativa.
+thing:greens	uncertain	Vegetables pluralizes the vegetable sense and drops greens.
+thing:beans	uncertain	Beans selects one crop from the legume, pulse, bean and pea sense.
+thing:melon	uncertain	Melon is part of the shared melon, gourd and squash sense.
+thing:hemp	uncertain	Hemp fits 麻, but the crop sense also covers flax and the hemp-only entry has a variant note.
+thing:chives	uncertain	Kaikki identifies garlic chives, Allium tuberosum; CEDICT says leek.
+thing:荞	uncertain	Buckwheat belongs to 荞麦; the independent botanical entry gives common mallow.
+thing:薯	uncertain	Kaikki includes sweet potato, unlike the potato and yam entries; 番薯 specifies it.
+thing:茄	uncertain	Aubergine is the British synonym of the qié sense eggplant.
+thing:芹	uncertain	Celery drops the Chinese qualifier from the plant name.
+thing:莴	uncertain	莴 points to compounds including 莴苣 for lettuce, not a free lettuce sense.
+thing:蔗	uncertain	Sugarcane is the closed spelling of the entry sugar cane.
+thing:苎	uncertain	The ramie name is 苎麻; 苎 has only a compound reference.
+thing:蓝	uncertain	Indigo could mean the dye; the botanical sense specifies indigo plant.
+thing:茴	uncertain	Fennel is marked bound for 茴; 茴香 names the herb.
+thing:芫	uncertain	Yán occurs in 芫荽 for coriander; the yuán plant is daphne.
+thing:苋	uncertain	Amaranth drops the genus Amaranthus included in the broad sense.
+thing:稗	uncertain	Barnyard millet omits the identification Echinochloa crus-galli.
+thing:秧	uncertain	Rice seedlings captures the favored example of a broader seedling and sprout sense.
+thing:糯	uncertain	Sticky rice paraphrases bound glutinous rice; 糯米 names the grain.
+thing:粳	uncertain	Short grain omits the round, nonglutinous Japonica distinction.
+thing:稷	uncertain	Kaikki identifies foxtail millet, but CEDICT leaves the millet species open.
+thing:禾	uncertain	Standing grain evokes a growing cereal crop; 禾 is marked bound.
+thing:蓖	uncertain	Castor bean can name the castor-oil plant but can also mean its seed.
+thing:苴	uncertain	Kaikki supports seed-bearing hemp; the jū entry only identifies hemp.
+thing:瓠	uncertain	Kaikki supports calabash gourd, more specific than the hù gloss gourd.
+thing:匏	uncertain	Bottle gourd fits the plant; drinking describes one use of the shell.
+thing:瓞	uncertain	Little melons pluralizes the literary small melon sense.
+thing:藕	uncertain	Lotus root reverses the wording root of lotus without changing the referent.
+thing:葫	uncertain	Only the compound 葫芦 is referenced for the bottle gourd.
+thing:tea	uncertain	Tea bush describes the growth form of the tea plant entry.
+thing:dead	rejected	枯 describes a withered condition, not a tree; 枯树 supplies the noun.
+thing:boulder	uncertain	Kaikki and Unihan support boulder; CEDICT gives rock without size.
+thing:iron	rejected	铁 is the metal; 铁矿 names iron ore.
+thing:copper	rejected	铜 denotes copper itself, not the copper-bearing ore 铜矿.
+thing:tin	rejected	锡 names the element tin; 锡矿 is the ore.
+thing:silver	rejected	Silver metal does not establish a silver-bearing ore.
+thing:gold	rejected	金 denotes gold or metal, not gold ore 金矿.
+thing:salt	rejected	盐 is salt generally; 岩盐 specifies rock salt.
+thing:door	uncertain	Door is one option in the broader gate, door and opening sense of 门.
+thing:gate	uncertain	Gate fits 门 but shares a single entry with doorways and other openings.
+thing:bed	uncertain	Bed fits the furniture sense, which also includes a couch for lying down.
+thing:stove	uncertain	Stove drops the kitchen qualification of 灶.
+thing:jar	rejected	缸 names a jar or vat without contents; 水缸 specifies a water jar.
+thing:shelf	uncertain	A shelf is close to the rack or frame sense of 架.
+thing:book	uncertain	Books is a plausible plural of the singular book entry.
+thing:wine	uncertain	Wine omits the entry's emphasis on rice wine.
+thing:forge	uncertain	A forge can be a smith's furnace, but 炉 alone does not identify smithing.
+thing:loom	uncertain	Kaikki supports a weaving machine for 機; CEDICT has bound machine for 机 and loom for 织机.
+thing:throne	rejected	座 is an ordinary seat; 宝座 conveys throne.
+thing:well	uncertain	Well matches the water source but drops the article in a well.
+thing:stall	uncertain	Market stall paraphrases the vendor's stand sense of 摊.
+thing:tent	uncertain	Tent occurs in a bound curtain, tent and canopy sense; 帐篷 is explicit.
+thing:hay	rejected	Duò denotes a pile or stack, not its material; 草垛 indicates a haystack.
+thing:mill	uncertain	Unihan supports millstone; CEDICT uses grindstone for mò.
+thing:buddha	uncertain	Buddha is under capitalized Fó with Buddhism, not an independent lowercase fó entry.
+thing:censer	rejected	A legged cauldron is not necessarily an incense burner. 香炉 names the burner but does not specify bronze.
+thing:bell	uncertain	Great bell paraphrases a bell whose large size is optional in the gloss.
+thing:pagoda	uncertain	Pagoda fits the architectural entry alongside tower and pylon.
+thing:mat	uncertain	Mat omits the woven construction specified for 席.
+thing:grave	uncertain	Grave mound combines the separate grave and mound senses of 坟.
+thing:stele	uncertain	Stone tablet omits the upright orientation of the monument.
+thing:warrior	rejected	俑 is a burial figurine without a warrior role or clay requirement; 兵马俑 names the terracotta army.
+thing:bones	uncertain	Bones pluralizes the gǔ noun bone.
+thing:chain	uncertain	The physical chain sense of 链 is marked bound; 链条 names a chain.
+thing:bars	rejected	The prison sense does not identify its bars.
+thing:silkworm	uncertain	Silkworms is the plural rendering of the singular silkworm sense.
+thing:cocoon	uncertain	茧 has a bound cocoon sense; 蚕茧 specifically denotes a silkworm cocoon.
+thing:silk	uncertain	Silk thread combines the material silk with its filament form.
+thing:satin	uncertain	Silk cloth fits 绸 but omits the light fabric qualification.
+thing:dye	rejected	染 is the action of dyeing, not the vessel; 染缸 denotes a dye vat.
+thing:clayware	uncertain	Unfired pots selects one pottery form from a sense also covering bricks and tiles.
+thing:pottery	uncertain	Earthenware is one class of the pottery denoted by 陶.
+thing:wheel	uncertain	Wheel is only part of the combined wheel, disk and ring sense.
+thing:yeast	uncertain	Kaikki supports winemaking leaven for 麴; qū starter can include molds or bacteria as well as yeast.
+thing:vat	rejected	The earthen jar sense does not specify its contents.
+thing:teapot	rejected	壶 is a pot or kettle; 茶壶 specifies a teapot.
+thing:pulp	rejected	浆 refers generally to thick liquid; 纸浆 is paper pulp.
+thing:saw	uncertain	Saw matches the jù tool sense a saw apart from the article.
+thing:axe	uncertain	Axe is broader than the hatchet given for 斧.
+thing:stump	uncertain	Stump is one member of a sense also covering a stake or pile.
+thing:cheese	uncertain	Cheese is an example within a bound dairy-food sense; 奶酪 is explicit.
+thing:scales	uncertain	Kaikki supports scales generally; CEDICT specifies a steelyard or Roman balance.
+thing:chisel	uncertain	The tool sense of 凿 is bound; 凿子 names the chisel independently.
+thing:statue	uncertain	Kaikki supports a finished carving; CEDICT gives the action of carving, not the object.
+thing:hive	rejected	蜜 is honey, not the structure bees live in. Use 蜂巢.
+thing:scarecrow	rejected	偶 can be an effigy but does not identify a scarecrow. Use 稻草人.
+thing:arch	uncertain	坊 fāng denotes a memorial archway, not just any archway.
+thing:signpost	uncertain	牌 denotes the signboard or plaque, not specifically a posted direction sign. Compare 路牌.
+thing:niche	rejected	龛 is a bound shrine or niche sense with no indication of a roadside location.
+thing:rockery	rejected	假 jiǎ means artificial here. The full noun for rockery is 假山.
+thing:rusted	rejected	锈 describes rust or rusting, not the piece of iron affected.
+thing:shards	uncertain	Kaikki supports fragments; CEDICT gives shattering or being broken. 碎片 names the pieces.
+thing:embers	uncertain	Unihan includes embers, but CEDICT marks the ashes or cinders sense as bound.
+thing:ferry	uncertain	MOE supports a crossing place; CEDICT gives ferrying as a verb. 渡口 names the crossing.
+thing:cave	rejected	洞 is the cave or hole, not specifically its entrance. 洞口 means cave mouth.
+thing:steps	rejected	阶 gives steps or stairs without the downward direction.
+thing:ladder	rejected	梯 has a bound ladder sense, but nothing specifies upward travel. 梯子 means ladder.
+thing:炕	uncertain	The kang is a brick bed built to be heated; the gloss paraphrases that construction.
+thing:饺	uncertain	CEDICT specifies dumplings with meat filling; the label omits the filling.
+thing:油	rejected	油 is the oil itself, not a jar containing it.
+thing:醋	rejected	醋 names vinegar. 醋坛子 names the vinegar jar.
+thing:仪	rejected	仪 is generic apparatus. 浑仪 identifies the astronomical instrument.
+thing:尺	uncertain	The measuring tool at chǐ is glossed “a ruler”, with an article.
+thing:算	rejected	An old counting device or the act of calculating does not specify an abacus. Compare 算盘.
+thing:钱	uncertain	The monetary reading qián includes singular “coin”; the label pluralizes it.
+thing:筏	uncertain	The CEDICT raft sense specifies logs, omitted here.
+thing:舟	uncertain	A small watercraft is supported in Chinese Open WordNet; CEDICT does not restrict the size.
+thing:笼	uncertain	Cage is part of the lóng sense covering enclosing frames and baskets.
+thing:窝	uncertain	The animal shelter sense can include a coop; 鸡窝 specifies the chicken coop.
+thing:锅	uncertain	Wok is one option in a combined cooking-pot and pan sense.
+thing:盘	uncertain	Dish is only part of the tray, plate and dish sense.
+thing:桶	uncertain	Bucket shares the same sense with barrel and keg.
+thing:knife	uncertain	Knife is included in a broader dāo sense covering blades and single-edged swords.
+thing:蛋	uncertain	The food noun is listed as “egg”, not the plural “eggs”.
+thing:饼	uncertain	Flatbread approximates the round flat cake sense; 饼 also covers pastries.
+thing:盏	uncertain	The vessel is glossed “a small cup”; little cup is a paraphrase.
+thing:瓯	uncertain	MOE includes use for tea, but ōu covers pottery bowls and drinking vessels generally.
+thing:瓮	rejected	瓮 is an urn or earthen jar; a wide belly does not establish great size.
+thing:甑	uncertain	Kaikki confirms rice steaming; CEDICT calls the vessel a rice pot or cauldron.
+thing:屉	uncertain	MOE supports a steamer tier under 屜; CEDICT gives a general tray or tier sense.
+thing:筛	uncertain	The noun is bound in CEDICT; 筛子 is the standalone sieve.
+thing:箅	uncertain	The bound steaming-grid sense specifies bamboo, absent here.
+thing:笊	uncertain	Wicker ladle approximates a loosely woven bamboo ladle without specifying bamboo.
+thing:箕	uncertain	Kaikki confirms winnowing basket; CEDICT uses “winnow basket”.
+thing:米	uncertain	The grain sense specifies uncooked rice, not prepared rice.
+thing:馍	uncertain	Steamed bun paraphrases a small loaf of steamed bread.
+thing:粽	uncertain	The rice dumplings are specifically wrapped in leaves, not simply in them.
+thing:粑	rejected	The dialect cake sense specifies round and flat, not sticky.
+thing:馄	uncertain	馄 is only listed in compounds; 馄饨 names the wonton.
+thing:腊	uncertain	At là the winter-curing sense is bound. 腊肉 names cured meat; the dried-meat reading is xī.
+thing:脯	uncertain	Jerky is a rendering of the broader dried-meat sense at fǔ.
+thing:脍	uncertain	Kaikki supports thin strips of raw fish under 膾; CEDICT covers chopped meat or fish.
+thing:酱	uncertain	The soybean sense specifies a thick fermented paste, details lost here.
+thing:腌	rejected	腌 yān is the action of pickling, not the food. 腌菜 can name pickled vegetables.
+thing:醪	uncertain	Unstrained wine paraphrases liquor that still contains sediment.
+thing:斛	uncertain	The gloss condenses a historical dry measure for grain and its measuring vessel.
+thing:升	rejected	A traditional dry measure or the modern litre, not a fixed equivalent of a pint.
+thing:皿	uncertain	Vessel occurs within a bound sense for dishes and shallow containers.
+thing:煲	rejected	煲 is a deep cooking pot without a material restriction. 砂锅 specifies earthenware.
+thing:饽	uncertain	Cake and biscuit are attested; steaming is associated with buns in 饽饽, not explicit in 饽.
+thing:箪	uncertain	The basket is round and meant for cooked rice, details omitted here.
+thing:埕	uncertain	MOE supports wine storage, while CEDICT specifies an earthen jar rather than contents.
+thing:粿	uncertain	Rice cake omits the note about typical steaming and glutinous rice flour.
+thing:枕	uncertain	CEDICT marks pillow as bound; 枕头 is the independent noun.
+thing:梳	uncertain	The tool sense is bound, unlike the verb to comb. 梳子 names the tool.
+thing:帘	uncertain	A doorway is one documented use of a hanging curtain; 门帘 specifies that placement.
+thing:幔	uncertain	Hangings is broader than the listed curtain sense.
+thing:几	rejected	几 jī is a small table; the sources do not specify its height.
+thing:匣	uncertain	Casket fits in the sense of a small box, not necessarily a coffin. CEDICT says “box”.
+thing:箧	uncertain	Travelling case paraphrases the suitcase or trunk sense.
+thing:篦	uncertain	Fine refers specifically to the comb’s closely spaced teeth.
+thing:环	uncertain	A circular ornament fits, but a finger ring specifically would need 戒指.
+thing:佩	uncertain	Kaikki supports a belt pendant; CEDICT gives the broader plural “girdle ornaments”.
+thing:裙	uncertain	The skirt sense is marked bound. 裙子 is the standalone garment noun.
+thing:袍	uncertain	Robe approximates a gown but omits the lining in CEDICT.
+thing:襦	uncertain	Short jacket blends two separate glosses, “jacket” and “short coat”.
+thing:履	rejected	履 names footwear without specifying material. 布鞋 means cloth shoes.
+thing:屐	uncertain	Kaikki confirms wooden shoes, but CEDICT simply gives “clogs”.
+thing:笠	uncertain	Rain hat drops the bamboo material specified in the entry.
+thing:蓑	uncertain	Straw raincoat condenses a rain covering made of straw or similar material.
+thing:绢	uncertain	The silk fabric is described as tough as well as thin.
+thing:绫	uncertain	MOE supports a patterned weave; CEDICT calls it damask or thin silk.
+thing:纱	uncertain	Unihan supports gauze, but CEDICT lists cotton yarn and muslin. 纱布 gives gauze explicitly.
+thing:绣	uncertain	Embroidery is only the noun half of a combined verb and noun sense.
+thing:帛	rejected	帛 denotes silk, not a specific rolled quantity or form.
+thing:缯	rejected	缯 zēng covers silk fabrics generally, without a weight distinction.
+thing:杼	uncertain	Weaver’s shuttle paraphrases the shuttle of a loom.
+thing:纺	rejected	The noun denotes fine woven silk fabric; the spinning verb does not establish spun silk as a product.
+thing:簟	uncertain	Kaikki, MOE and Unihan support bamboo mat; CEDICT instead specifies woven grass.
+thing:纨	uncertain	Fine white silk is part of a literary sense also covering delicate silk fabric.
+thing:缇	uncertain	The attested silk color is orange-red, not simply orange.
+thing:writing_brush	uncertain	Writing brush begins a broader sense that also covers pens and pencils.
+thing:inkstone	uncertain	The object agrees, but CEDICT spells it “ink-stone”.
+thing:painting	uncertain	Painting is part of the combined “picture; painting” noun sense.
+thing:chessboard	rejected	棋 denotes the game or a piece, not its board. Use 棋盘.
+thing:zither	uncertain	The instrument sense identifies the guqin, one particular kind of zither.
+thing:简	uncertain	Bamboo slips omits their historical use as writing surfaces.
+thing:印	uncertain	The stamp noun at yìn is listed with an article as “a seal”.
+thing:帖	uncertain	Kaikki supports calligraphy models; CEDICT at tiè specifies a rubbing of an inscription.
+thing:笺	rejected	笺 denotes writing paper without a stated grade or fineness.
+thing:弈	uncertain	The board game is right, but the gloss omits that 弈 is an old name for Go.
+thing:筹	uncertain	Counting tokens are attested; 算筹 more explicitly identifies counting rods.
+thing:壎	uncertain	壎 names an ancient ceramic wind instrument; the exact ocarina gloss occurs under 埙.
+thing:鞠	uncertain	Kick-ball suggests its use but omits that the historical game ball was leather.
+thing:琵	uncertain	The entry redirects to 琵琶, the complete name of the pipa lute.
+thing:铃	rejected	铃 is a small bell; being handheld is not specified.
+thing:箫	uncertain	End-blown flute paraphrases the xiao but omits its vertical bamboo construction.
+thing:笙	uncertain	Mouth organ is a general description of the sheng’s upright pipes and free reeds.
+thing:瑟	uncertain	Kaikki supports a bridge zither and MOE describes a large instrument; CEDICT instead calls it a harp.
+thing:筝	uncertain	筝 redirects to 古筝 rather than defining a plucked zither independently.
+thing:阮	uncertain	A ruan is a four-stringed lute. Historical usage overlaps 月琴, but the modern instruments differ.
+thing:笳	uncertain	Reed pipe approximates the whistle made from reed in CEDICT.
+thing:唢	uncertain	唢 occurs in 唢呐, the full name of the Chinese shawm.
+thing:磬	uncertain	Stone chime condenses a percussion sense describing suspended stone or jade pieces.
+thing:铎	uncertain	Kaikki supports a handled bell under 鐸; CEDICT gives a large ancient bell.
+thing:镛	rejected	The sources identify a large musical bell but do not establish bronze as its material.
+thing:箭	uncertain	The projectile is listed as singular “arrow”, not “arrows”.
+thing:spear	uncertain	Spear is one part of a combined spear, lance and pike sense.
+thing:armour	uncertain	Armour generalizes the historical leather or metal armor and plating senses.
+thing:sword	uncertain	Sword omits the defining double edge of a 剑.
+thing:枪	uncertain	MOE describes a long shaft, but CEDICT gives only “spear” for this weapon sense.
+thing:戚	uncertain	The old weapon sense is marked historical and written “battle-axe”.
+thing:钺	uncertain	MOE supports an oversized axe, while CEDICT identifies its function as a battle-ax.
+thing:棍	uncertain	Staff paraphrases the combined stick, rod and truncheon sense.
+thing:杖	uncertain	Walking staff paraphrases both staff and walking stick.
+thing:鞘	uncertain	Scabbard fits the blade cover, but the sense also includes sheath.
+thing:锏	uncertain	Kaikki supports a mace-like weapon; CEDICT describes a solid metal truncheon without specifying iron.
+thing:铠	uncertain	Armor in CEDICT; 鎧 supports iron armor and Unihan includes mail, but the construction can vary.
+thing:胄	uncertain	Helmet is the relevant sense, with the military use explicit under 冑.
+thing:韬	uncertain	A bow case is one of the two kinds of sheath in the noun sense.
+thing:弦	uncertain	Bowstring fits the archery sense, spelled as two words in CEDICT.
+thing:帜	uncertain	Unihan includes pennant; CEDICT gives the broader flag.
+thing:旌	uncertain	Kaikki confirms the feather decoration omitted from the banner gloss.
+thing:麾	uncertain	The flag is for signaling commands; the gloss names its user instead.
+thing:纛	uncertain	The military use of a large banner is attested in MOE but not specified in CEDICT.
+thing:锄	uncertain	The farming implement matches the noun 'a hoe' apart from the article.
+thing:镰	uncertain	CEDICT marks the sickle sense bound; 镰刀 is the full tool name.
+thing:耙	uncertain	At pá the noun is 'a rake', distinct from the bà harrowing sense.
+thing:篮	uncertain	The receptacle sense fits, but the gloss drops the qualifier distinguishing it from basketball.
+thing:plough	uncertain	Kaikki uses plough for the implement; CEDICT spells it plow.
+thing:耒	rejected	Sources identify a plow or its curved wooden handle, not a spade.
+thing:耜	uncertain	The plowshare sense matches in meaning with a different English spelling.
+thing:镐	uncertain	The gǎo tool is a pick; Kaikki confirms pickaxe under 鎬.
+thing:铲	uncertain	Scraping is an action of this tool; the bound noun is a spade or shovel.
+thing:箩	rejected	籮 is a bamboo basket for general storage, not specifically grain.
+thing:畚	uncertain	Earth is one load carried in this basket or pan, which can also carry manure.
+thing:扁	rejected	Biǎn means flat; the carrying pole is 扁担.
+thing:种	uncertain	Seed corn can mean grain kept for sowing; zhǒng covers seeds generally, not just cereals.
+thing:秆	uncertain	Unihan includes straw; CEDICT specifies the stalks of grain.
+thing:糠	uncertain	Chaff is attested in Kaikki for the husk separated from grain.
+thing:saddle	uncertain	The saddle sense is marked bound; 马鞍 names the object independently.
+thing:鞭	uncertain	Whip selects only part of the whip or lash sense, appropriate for horse tack.
+thing:缰	uncertain	韁 supports a rope for controlling a horse; CEDICT lists bridle, reins and halter separately.
+thing:辔	uncertain	Reins is only half of the combined bridle and reins gloss.
+thing:鞯	uncertain	The blanket under a saddle is supported but explicitly marked bound.
+thing:辕	uncertain	Cart shaft shortens the sense covering both carts and carriages.
+thing:辐	uncertain	The plural omits that these are spokes of a wheel.
+thing:毂	uncertain	At gǔ this is specifically a wheel hub, not a generic center.
+thing:舆	uncertain	The literary carriage chassis sense is close, though body and chassis need not coincide.
+thing:辇	uncertain	Human traction fits the archaic carriage sense; the register is omitted.
+thing:轺	uncertain	A light horse-drawn carriage is supported; gig suggests a more particular carriage design.
+thing:笸	uncertain	CEDICT specifies a flat basket-tray; Kaikki treats the character as part of compounds.
+thing:戽	uncertain	The water-lifting bucket is specifically for irrigation, not an ordinary scoop.
+thing:砻	uncertain	The rice-hulling mill fits, but the gloss omits its dialect marking.
+thing:net	uncertain	Kaikki marks the fishing-net sense regional. 渔网 is explicit in Mandarin.
+thing:creel	rejected	The woven basket has no specified contents; 鱼篓 names a fish hamper.
+thing:oar	uncertain	Oar fits the boat implement but omits paddle from the same sense.
+thing:缆	uncertain	A hawser can serve as a mooring rope; CEDICT lists mooring separately as a verb.
+thing:篙	uncertain	Punting pole compresses the description of a pole used to propel boats.
+thing:橹	uncertain	Sculling oar omits the single oar's side-to-side motion over the stern.
+thing:罾	uncertain	Unihan supports lifting this fishing net; the gloss omits its large square shape.
+thing:罟	rejected	A net for birds or fish does not imply a dragging technique.
+thing:笱	uncertain	Fish trap leaves out the defining basket construction.
+thing:竿	uncertain	Bound pole or rod; 鱼竿 supplies the fishing sense explicitly.
+thing:篷	uncertain	Boat awnings are attested in MOE, but the shelter sense extends to other covers.
+thing:hide	uncertain	Hide selects one material from the leather, hide and fur sense.
+thing:夹	rejected	A clip or clamp is not a snare; 圈套 has the latter sense.
+thing:罝	uncertain	A lagomorph-catching net fits, though CEDICT specifies rabbits rather than hares.
+thing:犄	uncertain	Unihan supports animal horns generally; CEDICT narrows them to ox horns.
+thing:革	uncertain	Treated hide fits leather, but CEDICT does not state the tanning process.
+thing:艇	uncertain	MOE supports a light small craft; CEDICT marks the boat sense bound.
+thing:舶	uncertain	The oceangoing use is supported by Kaikki, whereas CEDICT says only ship.
+thing:楫	uncertain	Paddle is supported by Kaikki; CEDICT calls this an archaic oar.
+thing:碇	uncertain	MOE supports stone as one anchoring material, not the only one.
+thing:碣	uncertain	The rounded monument is supported, but stone alone misses the inscribed tablet function.
+thing:礅	rejected	A stone block does not imply a seat; Kaikki records that use for 石墩.
+thing:幢	uncertain	Kaikki attests the inscribed religious pillar; CEDICT gives a banner at chuáng and the pillar under 经幢.
+thing:碉	uncertain	Kaikki supports blockhouse and Unihan watchtower; CEDICT gives a cave here and blockhouse under 碉堡.
+thing:incense	uncertain	Kaikki supports incense generally; CEDICT specifies a joss or incense stick.
+thing:幡	rejected	A hanging banner need not carry prayers; 经幡 names a prayer flag.
+thing:钵	uncertain	The alms bowl sense specifically identifies a monk as the user.
+thing:铙	uncertain	Great paraphrases big in the cymbals sense, distinct from the ancient bell.
+thing:偈	rejected	Jì names a Buddhist hymn or verse, not a board bearing it.
+thing:舍	rejected	Shè can denote a dwelling; even 舍利 denotes the relic, not its box.
+thing:祭	rejected	Jì denotes sacrificing or a rite, not the goods offered; use 祭品.
+thing:丹	uncertain	Refined medicinal preparations support an alchemical reading, but CEDICT lists pellets, powder and cinnabar rather than elixir.
+thing:汞	uncertain	Quicksilver is another name for the element mercury.
+thing:硫	uncertain	Sulphur is the British spelling of the element listed as sulfur with a chemistry qualifier.
+thing:铅	uncertain	Qiān identifies the metal lead, but the chemistry qualifier is missing.
+thing:硝	uncertain	Saltpetre is the British spelling of the mineral listed as saltpeter.
+thing:砭	uncertain	Stone needle omits the ancient acupuncture use that distinguishes this tool.
+thing:珠	uncertain	The pearl sense fits the jewels, but the English label pluralizes it.
+thing:珂	rejected	Kaikki supports a white jade-like stone but does not identify it as agate.
+thing:琥	uncertain	CEDICT points to 琥珀 for amber; standalone historical senses concern jade objects.
+thing:玛	uncertain	CEDICT directs the reader to 玛瑙 for agate rather than defining 玛 independently.
+thing:碧	rejected	The stone sense is green jade, not the distinct mineral variety jasper.
+thing:瑙	uncertain	Only the compound 玛瑙 is cited for agate; no separate banded variety is established here.
+thing:琅	rejected	The stone is jade-like or white carnelian in the sources, not blue coral.
+thing:瑶	uncertain	Unihan supports precious jade; CEDICT gives jade and precious separately.
+thing:璞	uncertain	Kaikki confirms uncut jade; CEDICT describes an unpolished gem more broadly.
+thing:翡	rejected	翡翠 has separate bird and jadeite senses; combining them does not establish a jade variety for 翡.
+thing:瑜	uncertain	Kaikki gives fine jade and Unihan a flawless jewel; CEDICT focuses on excellence and gem luster.
+thing:玑	uncertain	Uneven paraphrases the literary sense of a pearl irregular in shape.
+thing:璇	rejected	Fine jade and the name of a star are separate senses, not a stone called star jade.
+thing:珥	uncertain	Earring omits the specified pearl or jade material.
+thing:珰	uncertain	Ear pendant is plausible for an earring, but pendant ornament is a separate literary sense.
+thing:玺	uncertain	An emperor's signet fits the broader ruler's seal sense and is supported by Unihan.
+thing:screen	uncertain	Kaikki supports a folding screen; CEDICT describes a standing screen without specifying hinges.
+thing:冕	uncertain	The crown has a horizontal board with hanging ornaments; the gloss emphasizes beads instead.
+thing:笏	uncertain	Court tablet abbreviates the ceremonial tablet held by officials at an audience.
+thing:帑	uncertain	State wealth fits public funds, but the treasury itself is another possible referent.
+thing:绶	uncertain	Unihan supports ribbon for the cord attached to a seal.
+thing:鼐	rejected	Kaikki and MOE support a large tripod cauldron, not the superlative greatest.
+thing:尊	uncertain	The ancient wine vessel sense fits; vase suggests a particular form.
+thing:彝	uncertain	The sacrificial vessel sense is archaic and does not specify bronze as its material.
+thing:觚	uncertain	Kaikki confirms the flared trumpet mouth of the wine goblet.
+thing:斝	uncertain	Kaikki and MOE support three legs on a ritual wine vessel; CEDICT describes a small jade cup with ears.
+thing:卣	uncertain	A handled, lidded wine container is attested; bucket is an approximate shape description.
+thing:罍	uncertain	A large wine jar fits, but urn omits the earthenware material in CEDICT.
+thing:簋	uncertain	Food tureen omits the ritual grain vessel's round opening, handles and bronze construction.
+thing:簠	rejected	Kaikki describes a rectangular ritual grain vessel, not specifically a square dish.
+thing:鬲	uncertain	Lì fits a cooking pot with hollow legs; the gloss omits the three legs and ceramic construction.
+thing:甗	uncertain	MOE confirms a steamer, but CEDICT and Kaikki describe earthenware rather than bronze.
+thing:盉	uncertain	Wine kettle compresses the description of a legged vessel for warming wine.
+thing:觥	uncertain	Kaikki supports an animal-shaped bronze wine vessel; CEDICT instead describes a horn vessel.
+thing:瓿	uncertain	Unihan supports jar, but bù is glossed as an old type of vase without proportions.
+thing:璧	uncertain	Jade disc omits the central hole implied by annulus.
+thing:琮	uncertain	Jade tube leaves out the round bore, rectangular sides and ceremonial use.
+thing:圭	uncertain	Jade tablet omits its distinctive outline and ceremonial use by nobles.
+thing:璋	uncertain	The half-圭 ceremonial tablet can suggest a blade in outline, but no cutting function is given.
+thing:璜	uncertain	Half-ring describes the shape of the semicircular jade ornament.
+thing:玦	uncertain	The pendant is an open ring by design; broken could misleadingly suggest damage.
+thing:珩	uncertain	Girdle jade omits its position as the top horizontal piece of the pendant.
+thing:琛	rejected	A treasure or gem need not be inherited; 传家宝 specifies an heirloom.
+thing:orecart	rejected	Ore or a mineral deposit does not imply a gathered heap.
+thing:charcoal	uncertain	Charcoal drops the wood qualifier distinguishing the material from coal.
+thing:钻	uncertain	Zuàn correctly selects the tool, but drill omits auger from the combined sense.
+thing:筐	rejected	A woven basket or bamboo chest is not a packing crate; 木箱 denotes a wooden box.
+thing:鞋	uncertain	Shoes pluralizes the shoe sense; Unihan also supports footwear collectively.
+thing:茗	rejected	Young tea leaves or tea generally do not establish a superior grade.
+thing:饴	uncertain	Malt sugar leaves out the syrup form of the maltose preparation.
+thing:钉	uncertain	Dīng selects the fastener rather than the dìng verb, but the noun is pluralized.

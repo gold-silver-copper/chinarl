@@ -22,7 +22,7 @@ python3 -B tools/lexicon/collect.py
 ```
 
 The read-only browser opens a loopback address and stops on Ctrl+C. Browse
-by label, research shortlist, candidate, or indexed headword. Try `簪`,
+by label, compound alternative, research shortlist, candidate, or indexed headword. Try `簪`,
 `玉簪`, `手镯`, `mijiu` and `黄酒`. The source filter asks whether a
 spelling occurs in that edition, not whether the edition confirms a review.
 The detail view always shows all indexed senses. Word links are spelling or
@@ -56,12 +56,25 @@ and exact English sense to a pinned CC-CEDICT edition. `decisions.tsv`
 records rejected and uncertain legacy mappings. Neither status deletes
 anything. The approval gate accepts no external-source-only item yet, even
 when other dictionaries support it. This deliberately rejects paraphrases
-and narrows coverage. The pinned game revision exempts unchanged legacy
-labels from blocking CI; it never grants approval. New or changed THING and
-GEAR labels must be approved. Changing non-item terms does not approve them.
+and narrows coverage. Every THING and GEAR label needs a decision. Only
+unchanged labels from the pinned game revision may remain uncertain or
+rejected. New or changed THING and GEAR labels must be approved. Changing non-item terms does not approve them.
 CI verifies the ledger and negative cases and imports the bundled edition.
 It cannot judge semantic appropriateness or prevent deliberate edits to its
 own evidence rules. Review the ledger and its context like code.
+
+An uncertain label can be a valid paraphrase (such as plough for plow),
+a bound form, or a disputed sense. Rejected means the mapping is misleading
+or claims details that the word does not establish. This judges a translation,
+not whether the object could plausibly have that property.
+
+`alternatives.tsv` links held labels to complete dictionary senses for
+longer words containing their glyph. In **Alternatives**, click between
+葡 and 葡萄, or compare 铁 and 铁矿. The source filter applies to the
+compound, the status shown belongs to the original label. A proposal can
+narrow or broaden the meaning. For example, 镜子 names a mirror without
+claiming it is bronze. These are research leads, not automatic replacements.
+Reimport cached data after changing ledgers or upgrading an older database.
 
 `research.tsv` is an independent shortlist of dictionary senses, not game
 content. Every row must resolve to an exact shipped sense even when disputed.

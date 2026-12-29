@@ -69,7 +69,7 @@ def assessment(db, label, approved, flags):
     elif not matches:
         reason = 'No exact shipped headword and reading pair. Inspect the other editions.'
     elif any(g == gloss for _, g in matches):
-        reason = 'Literal sense match; not reviewed for this context.'
+        reason = 'Literal sense match only; context still matters.'
     else:
         reason = 'Reading matches; English differs. A paraphrase is not necessarily wrong.'
     clue = 'Exact spelling in: ' + (', '.join(sorted({s for s, _, _ in rows})) or 'none')
@@ -108,6 +108,11 @@ def report(db):
         out.append(f'{kind}: {totals([r for r in scope if r[0] == kind])}')
     out.append('All: ' + totals(scope))
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM label GROUP BY status')))
+    out.append('\nItem review (THING + GEAR):')
+    out.append(', '.join(f'{s}: {n}' for s, n in db.execute(
+        "SELECT status,count(*) FROM label WHERE kind IN ('thing','gear') GROUP BY status")))
+    count = db.execute('SELECT count(*) FROM alternative').fetchone()[0]
+    out.append(f'{count} compound alternatives for held labels. These are not approvals.')
     if 'mdbg' in heads:
         evidence = Counter()
         for word, reading, classifier in db.execute("SELECT word,pinyin,classifier FROM label WHERE classifier<>''"):
@@ -132,12 +137,13 @@ def report(db):
 
 
 def collect(db, paths):
-    labels, approved, flags, shortlist = evidence.audit()
+    labels, approved, flags, shortlist, proposals = evidence.audit()
     db.executescript('''
         CREATE TABLE sense(word,trad,pinyin,pos,gloss,ref,source,category,sound);
         CREATE TABLE family(word,category,source,ref);
         CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence);
         CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id);
+        CREATE TABLE alternative(id PRIMARY KEY,word,pinyin,gloss,ref);
         CREATE TABLE metadata(data);
     ''')
     for source, rows in records(paths):
@@ -153,6 +159,7 @@ def collect(db, paths):
                     for c in cats.split(', ')))
     db.execute('CREATE INDEX families ON family(word,category)')
     db.execute('CREATE INDEX members ON family(category,word)')
+    db.executemany('INSERT INTO alternative VALUES(:id,:word,:pinyin,:sense,:ref)', proposals)
     db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref)', shortlist)
     for row in labels:
         status, reason, citation = assessment(db, row, approved, flags)

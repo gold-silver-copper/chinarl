@@ -7,27 +7,39 @@ thing:pear	梨树	líshù	pear tree
 thing:apricot	杏树	xìngshù	apricot tree
 thing:peach	桃树	táoshù	peach tree
 thing:mulberry	桑树	sāngshù	mulberry tree
+thing:bamboo	竹子	zhúzi	bamboo
 thing:camphor	樟树	zhāngshù	camphor tree (Cinnamomum officinarum)
+thing:tangerine	橘树	júshù	mandarin orange tree
 thing:banyan	榕树	róngshù	banyan
+thing:榴	石榴	shíliu	pomegranate
 thing:枇	枇杷	pípa	loquat tree (Eriobotrya japonica)
 thing:柠	柠檬	níngméng	lemon
 thing:橄	橄榄	gǎnlǎn	olive
+thing:梭	梭梭	suōsuō	saxaul; sacsaoul (Haloxylon ammodendron)
 thing:mushroom	蘑菇	mógu	mushroom
 thing:笋	竹笋	zhúsǔn	bamboo shoot
+thing:根	树根	shùgēn	tree roots
+thing:枝	树枝	shùzhī	branch
 thing:peony	芍药	sháoyào	Chinese peony (Paeonia lactiflora)
-thing:苜	苜蓿	mùxu	lucerne
 thing:茉	茉莉	mòlì	jasmine
-thing:菖	菖蒲	chāngpú	sweet sedge or sweet flag
+thing:苜	苜蓿	mùxu	lucerne
+thing:蕾	花蕾	huālěi	flower bud
+thing:duckweed	浮萍	fúpíng	duckweed
 thing:芦	芦苇	lúwěi	reed
-thing:粱	高粱	gāoliáng	sorghum
+thing:菖	菖蒲	chāngpú	sweet sedge or sweet flag
+thing:莼	莼菜	chúncài	water shield (Brasenia schreberi), an edible water plant
+thing:珊	珊瑚	shānhú	coral
+thing:wheat	小麦	xiǎomài	wheat
+thing:rice	水稻	shuǐdào	rice
 thing:chives	韭菜	jiǔcài	garlic chives (Allium tuberosum), aka Chinese chives
+thing:粱	高粱	gāoliáng	sorghum
 thing:荞	荞麦	qiáomài	buckwheat
 thing:薯	甘薯	gānshǔ	sweet potato (Ipomoea batatas)
 thing:茄	茄子	qiézi	aubergine
+thing:萝	萝卜	luóbo	radish (Raphanus sativus), esp. daikon
 thing:芹	芹菜	qíncài	celery (Apium graveolens)
 thing:菠	菠菜	bōcài	spinach
 thing:莴	莴苣	wōjù	lettuce (Lactuca sativa)
-thing:萝	萝卜	luóbo	radish (Raphanus sativus), esp. daikon
 thing:葡	葡萄	pútao	grape
 thing:蔗	甘蔗	gānzhe	sugar cane
 thing:茴	茴香	huíxiāng	fennel (Foeniculum vulgare)
@@ -42,67 +54,62 @@ thing:tin	锡矿	xīkuàng	tin ore
 thing:gold	金矿	jīnkuàng	gold ore
 thing:salt	岩盐	yányán	rock salt
 thing:crystal	水晶	shuǐjīng	crystal
-thing:well	水井	shuǐjǐng	(water) well
+thing:jar	水缸	shuǐgāng	water jar
+thing:book	书籍	shūjí	books
+thing:loom	织布机	zhībùjī	loom
 thing:throne	王座	wángzuò	throne
+thing:well	水井	shuǐjǐng	(water) well
+thing:tent	帐篷	zhàngpeng	tent
+thing:grave	坟头	féntóu	burial mound
+thing:stele	石碑	shíbēi	stele
+thing:cocoon	蚕茧	cánjiǎn	silkworm cocoon
+thing:teapot	茶壶	cháhú	teapot
+thing:pulp	纸浆	zhǐjiāng	paper pulp
 thing:lion	石狮子	shíshīzi	guardian lion, a lion statue traditionally placed at the entrance of Chinese imperial palaces, imperial tombs, temples etc
 thing:rockery	假山	jiǎshān	rockery
+thing:ferry	渡口	dùkǒu	ferry crossing
 thing:cave	洞口	dòngkǒu	cave mouth
+thing:steps	阶梯	jiētī	flight of steps
 thing:ladder	梯子	tīzi	ladder; stepladder
 thing:饺	饺子	jiǎozi	dumpling
+thing:醋	醋坛子	cùtánzi	vinegar jar
 thing:算	算盘	suànpán	abacus
-thing:teapot	茶壶	cháhú	teapot
+thing:帆	船帆	chuánfān	sail
+thing:窝	鸡窝	jīwō	chicken coop
 thing:馄	馄饨	húntun	wonton; Chinese ravioli (served in soup)
+thing:枕	枕头	zhěntou	pillow
 thing:镜	镜子	jìngzi	mirror
 thing:梳	梳子	shūzi	comb
+thing:簪	发簪	fàzān	hairpin
+thing:裙	裙子	qúnzi	skirt
+thing:袍	袍子	páozi	Chinese-style gown
 thing:屐	木屐	mùjī	wooden clogs
 thing:笠	斗笠	dǒulì	conical bamboo hat
+thing:纱	纱布	shābù	gauze
 thing:writing_brush	毛笔	máobǐ	writing brush
 thing:inkstone	砚台	yàntái	ink stone
+thing:zither	古琴	gǔqín	guqin or qin, a long zither with seven strings, plucked with the fingers
+thing:简	竹简	zhújiǎn	bamboo slips (used for writing on in ancient times)
 thing:琵	琵琶	pípa	pipa, Chinese lute, with 4 strings, a large pear-shaped body and a fretted fingerboard
 thing:唢	唢呐	suǒnà	suona, Chinese shawm (oboe), used in festivals and processions or for military purposes
 thing:匕	匕首	bǐshǒu	dagger
+thing:铠	铠甲	kǎijiǎ	armor
 thing:镰	镰刀	liándāo	sickle
+thing:镐	镐头	gǎotou	pickaxe
 thing:扁	扁担	biǎndan	carrying pole
 thing:saddle	马鞍	mǎ'ān	saddle
-thing:竿	鱼竿	yúgān	fishing rod
 thing:net	渔网	yúwǎng	fishing net
+thing:竿	鱼竿	yúgān	fishing rod
+thing:革	皮革	pígé	leather
+thing:幡	经幡	jīngfān	Tibetan prayer flag
+thing:祭	祭品	jìpǐn	offering
 thing:珠	珍珠	zhēnzhū	pearl
 thing:琥	琥珀	hǔpò	amber
 thing:玛	玛瑙	mǎnǎo	agate
 thing:翡	翡翠	fěicuì	jadeite
 thing:screen	屏风	píngfēng	(furniture) screen
 thing:charcoal	木炭	mùtàn	charcoal
-thing:玩	玩具	wánjù	toy
-thing:帚	扫帚	sàozhou	broom
-thing:枝	树枝	shùzhī	branch
-thing:根	树根	shùgēn	tree roots
-thing:wheat	小麦	xiǎomài	wheat
-thing:rice	水稻	shuǐdào	rice
-thing:蕾	花蕾	huālěi	flower bud
-thing:cocoon	蚕茧	cánjiǎn	silkworm cocoon
-thing:枕	枕头	zhěntou	pillow
-thing:裙	裙子	qúnzi	skirt
-thing:袍	袍子	páozi	Chinese-style gown
-thing:簪	发簪	fàzān	hairpin
-thing:tent	帐篷	zhàngpeng	tent
-thing:铠	铠甲	kǎijiǎ	armor
-thing:jar	水缸	shuǐgāng	water jar
-thing:warrior	兵马俑	bīngmǎyǒng	figurines of warriors and horses buried with the dead
-thing:pulp	纸浆	zhǐjiāng	paper pulp
-thing:book	书籍	shūjí	books
-thing:loom	织布机	zhībùjī	loom
-thing:grave	坟墓	fénmù	grave
-thing:帆	帆船	fānchuán	sailboat
-thing:stele	石碑	shíbēi	stele
-thing:ferry	渡口	dùkǒu	ferry crossing
-thing:steps	阶梯	jiētī	flight of steps
-thing:窝	鸡窝	jīwō	chicken coop
+thing:timber	木材	mùcái	wood
 thing:伞	雨伞	yǔsǎn	umbrella
-thing:纱	纱布	shābù	gauze
-thing:简	竹简	zhújiǎn	bamboo slips (used for writing on in ancient times)
-thing:zither	古琴	gǔqín	guqin or qin, a long zither with seven strings, plucked with the fingers
-thing:革	皮革	pígé	leather
-thing:佩	玉佩	yùpèi	jade pendant
-thing:贡	贡品	gòngpǐn	tribute
+thing:玩	玩具	wánjù	toy
 thing:钉	钉子	dīngzi	nail
-thing:珊	珊瑚	shānhú	coral

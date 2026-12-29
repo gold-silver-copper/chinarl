@@ -83,15 +83,30 @@ def admit(labels, legacy, approvals, decisions, dictionary):
             raise ValueError(f'Invalid exact sense approval: {entry}')
         approved[key] = dictionary[evidence]
     for key, row in current.items():
-        if row['kind'] in ('thing', 'gear') and key not in approved and old.get(key) != row:
-            raise ValueError(f'Unverified new or modified item: {key}')
+        if row['kind'] in ('thing', 'gear') and key not in approved and key not in blocked:
+            raise ValueError(f'Missing item review: {key}')
     return approved, blocked
+
+
+def alternatives(labels, blocked, proposals, dictionary):
+    # A longer name can keep the map glyph without validating the old gloss.
+    eligible = {r['id']: r['glyph'] for r in labels if r['kind'] == 'thing' and r['id'] in blocked}
+    found = {}
+    for entry in proposals:
+        key, word = entry['id'], entry['word']
+        ref = dictionary.get((word, entry['pinyin'], entry['sense']))
+        if (key in found or not eligible.get(key) or eligible[key] not in word or len(word) < 2
+                or not ref or not physical_sense(entry['sense'])):
+            raise ValueError(f'Invalid compound alternative: {entry}')
+        found[key] = dict(entry, ref=ref)
+    return list(found.values())
 
 
 def audit():
     labels = catalogue()
     shortlist = list(table('research.tsv'))
-    words = {r['word'] for r in labels + shortlist}
+    proposals = list(table('alternatives.tsv'))
+    words = {r['word'] for r in labels + shortlist + proposals}
     dictionary = {(w, reading(p), g): ref for w, _, p, _, g, ref in entries() if w in words and p.islower()}
     approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary)
     seen = set()
@@ -105,9 +120,9 @@ def audit():
         if not ref or (r['status'] == 'verified' and not physical_sense(r['sense'])):
             raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
         r['ref'] = ref
-    return labels, approved, blocked, shortlist
+    return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary)
 
 
 if __name__ == '__main__':
-    labels, approved, blocked, shortlist = audit()
-    print(f'{len(labels)} labels, {len(approved)} reviewed exact approvals, {len(blocked)} review flags')
+    labels, approved, blocked, shortlist, proposals = audit()
+    print(f'{len(labels)} labels, {len(approved)} reviewed exact approvals, {len(blocked)} review flags, {len(proposals)} alternatives')

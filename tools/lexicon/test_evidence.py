@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, physical_sense, reading
+from evidence import admit, alternatives, physical_sense, reading
 
 
 class Gate(unittest.TestCase):
@@ -16,7 +16,10 @@ class Gate(unittest.TestCase):
         for change in [dict(word='玉镯'), dict(word='鐲'), dict(pinyin='zhuō'), dict(gloss='jade bracelet')]:
             with self.assertRaises(ValueError):
                 propose(row, **change)
-        self.assertFalse(admit([row], [row], [], [], proof)[0])
+        with self.assertRaisesRegex(ValueError, 'Missing item review'):
+            admit([row], [row], [], [], proof)
+        flag = dict(id=row['id'], status='uncertain', reason='check context')
+        self.assertFalse(admit([row], [row], [], [flag], proof)[0])
         with self.assertRaises(ValueError):
             admit([row], [], [], [], proof)
         with self.assertRaises(ValueError):
@@ -54,3 +57,16 @@ class Gate(unittest.TestCase):
         for gloss in ['used in 葡萄[pu2 tao5]', 'classifier for birds', 'to wear', 'variant of 镯']:
             self.assertFalse(physical_sense(gloss))
         self.assertTrue(physical_sense('bracelet'))
+
+    def test_compound_does_not_approve_its_glyph(self):
+        label = dict(id='thing:葡', kind='thing', glyph='葡')
+        term = dict(id=label['id'], word='葡萄', pinyin='pútao', sense='grape')
+        proof = {('葡萄', 'pútao', 'grape'): 'source', ('苹果', 'píngguǒ', 'apple'): 'another'}
+        held = {label['id']}
+        self.assertEqual(alternatives([label], held, [term], proof)[0]['ref'], 'source')
+        for change in [dict(word='苹果', pinyin='píngguǒ', sense='apple'), dict(pinyin='pútáo'),
+                       dict(sense='grape vine'), dict(id='thing:missing')]:
+            with self.assertRaises(ValueError):
+                alternatives([label], held, [dict(term, **change)], proof)
+        with self.assertRaises(ValueError):
+            alternatives([label], set(), [term], proof)

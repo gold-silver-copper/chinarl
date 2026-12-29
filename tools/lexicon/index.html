@@ -85,6 +85,7 @@ dialog header button { margin-left: auto; }
   <label>Search<input type="search" name="q" placeholder="Chinese, English or pinyin" autocomplete="off"></label>
   <label>Collection<select name="view" id="view">
     <option value="audit">Game catalogue</option>
+    <option value="alternatives">Alternatives</option>
     <option value="shortlist">Research shortlist</option>
     <option value="items">Candidate terms</option>
     <option value="all">All headwords</option>
@@ -143,10 +144,20 @@ function failure(parent, error, retry) {
   add(parent, 'p', error.message);
   add(parent, 'button', 'Retry').onclick = retry;
 }
-function renderWord({word, related, labels, senses, shortlist}) {
+function renderWord({word, related, labels, senses, shortlist, proposals}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
   add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
+  for (const item of proposals) {
+    const original = item.glyph === word;
+    add(details, 'h3', 'Compound alternative · research only');
+    add(details, 'small', `Current: ${item.glyph} · ${item.current} (${item.status})`);
+    const line = add(details, 'div', null, 'line');
+    const link = original ? item.word : item.glyph;
+    add(line, 'button', original ? link : `← ${link}`).onclick = () => openWord(link, true);
+    add(line, 'strong', join(item.pinyin, item.gloss));
+    add(details, 'small', `Dictionary evidence for ${item.word}, not ${item.glyph}: ${item.ref}`);
+  }
   for (const item of shortlist) {
     add(details, 'h3', 'Research shortlist · ' + item.category);
     const line = add(details, 'div', null, 'line');
@@ -217,6 +228,7 @@ async function search(start = 0, delay = 0) {
   searchRequest = new AbortController();
   const {signal} = searchRequest;
   filters.elements.kind.disabled = $('view').value !== 'audit';
+  filters.elements.category.disabled = $('view').value === 'alternatives';
   filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
   const params = new URLSearchParams(new FormData(filters));
   params.set('offset', start);
@@ -236,7 +248,8 @@ async function search(start = 0, delay = 0) {
       const line = add(button, 'span', null, 'line');
       add(line, 'strong', row.word).lang = 'zh';
       add(line, 'span', row.pinyin, 'muted');
-      badge(line, row.status);
+      if ($('view').value === 'alternatives') add(line, 'small', `From ${row.kind} · ${row.status}`);
+      else badge(line, row.status);
       add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
       button.onclick = () => openWord(row.word, true, button);
     }

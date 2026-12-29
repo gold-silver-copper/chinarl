@@ -4,36 +4,36 @@
 const noun = (zh, pinyin, en) => ({ zh, pinyin, en });
 
 // What the ground is made of. `drawn` is the characters it is drawn with, the
-// commonest first; ground of one `family` shows no edge between its kinds.
+// commonest first; `blocks` stops feet and `hides` stops eyes.
 const GROUND = {
-  grass: { ...noun('草', 'cǎo', 'grass'), drawn: '草', family: 0 },
-  sand: { ...noun('沙', 'shā', 'sand'), drawn: '沙沙砂', family: 8 },
-  shallow: { ...noun('浅', 'qiǎn', 'shallows'), drawn: '浅水', family: 1 },
-  water: { ...noun('水', 'shuǐ', 'water'), drawn: '水水河波', family: 1, blocks: true },
-  road: { ...noun('路', 'lù', 'road'), drawn: '路路道', family: 7 },
-  soil: { ...noun('土', 'tǔ', 'soil'), drawn: '土', family: 0 },
-  paddy: { ...noun('田', 'tián', 'paddy field'), drawn: '田', family: 9 },
-  floor: { ...noun('地', 'dì', 'floor'), drawn: '地', family: 5 },
-  rock: { ...noun('石', 'shí', 'stone'), drawn: '石', family: 0 },
-  mountain: { ...noun('山', 'shān', 'mountain'), drawn: '山山岭峰', family: 2, blocks: true },
-  snow: { ...noun('雪', 'xuě', 'snow'), drawn: '雪雪冰', family: 2, blocks: true },
-  bridge: { ...noun('桥', 'qiáo', 'bridge'), drawn: '桥', family: 6 },
-  moss: { ...noun('苔', 'tái', 'moss'), drawn: '苔草', family: 0 },
-  wall: { ...noun('墙', 'qiáng', 'wall'), drawn: '墙', family: 3, blocks: true },
-  roof: { ...noun('瓦', 'wǎ', 'roof tile'), drawn: '瓦', family: 4 },
+  grass: { ...noun('草', 'cǎo', 'grass'), drawn: '草' },
+  sand: { ...noun('沙', 'shā', 'sand'), drawn: '沙沙砂' },
+  shallow: { ...noun('浅', 'qiǎn', 'shallows'), drawn: '浅水' },
+  water: { ...noun('水', 'shuǐ', 'water'), drawn: '水水河波', blocks: true },
+  road: { ...noun('路', 'lù', 'road'), drawn: '路路道' },
+  soil: { ...noun('土', 'tǔ', 'soil'), drawn: '土' },
+  paddy: { ...noun('田', 'tián', 'paddy field'), drawn: '田' },
+  floor: { ...noun('地', 'dì', 'floor'), drawn: '地' },
+  rock: { ...noun('石', 'shí', 'stone'), drawn: '石' },
+  mountain: { ...noun('山', 'shān', 'mountain'), drawn: '山山岭峰', blocks: true },
+  snow: { ...noun('雪', 'xuě', 'snow'), drawn: '雪雪冰', blocks: true },
+  bridge: { ...noun('桥', 'qiáo', 'bridge'), drawn: '桥' },
+  moss: { ...noun('苔', 'tái', 'moss'), drawn: '苔草' },
+  wall: { ...noun('墙', 'qiáng', 'wall'), drawn: '墙', blocks: true, hides: true },
+  roof: { ...noun('瓦', 'wǎ', 'roof tile'), drawn: '瓦' },
 };
 
 // What stands on it. `shines` is how far its light reaches, in tiles.
 const THING = {
-  pine: { ...noun('松', 'sōng', 'pine'), blocks: true },
-  bamboo: { ...noun('竹', 'zhú', 'bamboo'), blocks: true },
+  pine: { ...noun('松', 'sōng', 'pine'), blocks: true, hides: true },
+  bamboo: { ...noun('竹', 'zhú', 'bamboo'), blocks: true, hides: true },
   willow: { ...noun('柳', 'liǔ', 'willow'), blocks: true },
   peach: { ...noun('桃', 'táo', 'peach tree'), blocks: true },
   flower: noun('花', 'huā', 'flower'),
   boulder: { ...noun('岩', 'yán', 'boulder'), blocks: true },
   lantern: { ...noun('灯', 'dēng', 'lantern'), blocks: true, shines: 6.5 },
   fire: { ...noun('火', 'huǒ', 'fire'), blocks: true, shines: 8 },
-  door: noun('门', 'mén', 'door'),
+  door: { ...noun('门', 'mén', 'door'), hides: true },
   table: { ...noun('桌', 'zhuō', 'table'), blocks: true },
   bed: { ...noun('床', 'chuáng', 'bed'), blocks: true },
   wine: noun('酒', 'jiǔ', 'wine'),
@@ -76,6 +76,15 @@ const PARTS = [
   noun('后背', 'hòubèi', 'back'),
   noun('右腿', 'yòutuǐ', 'right leg'),
 ];
+// The small words of its sentences, as it means them: a dictionary has many
+// meanings for each.
+const SMALL = Object.fromEntries([
+  noun('了', 'le', '(it is done)'), noun('的', 'de', "'s"), noun('用', 'yòng', 'with, to use'),
+  noun('一', 'yī', 'one, a'), noun('只', 'zhī', '(counts animals)'), noun('个', 'gè', '(counts most things)'),
+  noun('位', 'wèi', '(counts people, politely)'), noun('条', 'tiáo', '(counts long things)'),
+  noun('死', 'sǐ', 'to die'), noun('亮', 'liàng', 'to be bright, to light up'), noun('黑', 'hēi', 'dark, black'),
+  noun('该', 'gāi', 'should'), noun('下', 'xià', 'to fall, down'),
+].map(n => [n.zh, n]));
 // A deed: the verb with what completes it (咬伤, bite and wound).
 const DEED = {
   bite: noun('咬伤', 'yǎoshāng', 'bite'),

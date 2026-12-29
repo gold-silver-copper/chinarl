@@ -1,32 +1,11 @@
-The typefaces here are cut-down, renamed copies of these, made by subset.sh:
+The typefaces here are cut-down, unnamed copies of these, made by tools/build.py:
 
-serif.ttf, black.ttf: Noto Serif SC
-  Copyright 2012 Google Inc. All Rights Reserved.
-
-sans.ttf, heavy.ttf: Noto Sans SC
-  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
-
-kai.ttf: LXGW WenKai Medium
-  Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'. [ADDITIONAL PERMISSION] The Reserved Font Names '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW' may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
-  Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
-
-brush.ttf: Ma Shan Zheng
-  Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
-
-carved.ttf: ZCOOL XiaoWei
-  Copyright 2018 The ZCOOL XiaoWei Project Authors (https://github.com/googlefonts/zcool-xiaowei/)
-
-poster.ttf: ZCOOL QingKe HuangYou
-  Copyright 2018 The ZCOOL QingKe HuangYou Project Authors (https://www.github.com/googlefonts/zcool-qingke-huangyou)
-
-unifont.ttf: GNU Unifont 18.0.02, 16px
-  Copyright (C) 1998-2026 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller,
+unifont.woff2: GNU Unifont 18.0.02, 16px
+  Copyright © 1998-2026 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller,
   Johnnie Weaver, David Corbett, Ælla Chiana Moskopp, Rebecca Bettencourt, Ho-Seok Ee, et al.
 
 fusion8.ttf: Fusion Pixel 8px
-  Fusion Pixel Font
-  https://github.com/TakWolf/fusion-pixel-font
-  Copyright (c) 2022, TakWolf (https://takwolf.com).
+  Copyright (c) 2022, TakWolf (https://takwolf.com)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,10 +1,10 @@
-// The walk every art direction is shown on: out of the inn, over the bridge,
+// The walk the game shows of itself until it is played: out of the inn, over the bridge,
 // a tiger in the bamboo, night, and a dragon over the temple. The game's own
 // rules play it; only the way, the hour and the weather are given.
 
-const LONG = 17;      // seconds
+const LONG = 20;      // seconds
 const STEP = 0.2;     // seconds a step takes
-const DRAGON = 11.4;  // when it comes
+const DRAGON = 14.4;  // when it comes
 
 // `night` is 0 at noon, 0.5 at dusk, 1 at midnight; `dragon` the seconds
 // since it came.
@@ -34,11 +34,9 @@ class Story {
     this.next = 0.9;
     this.goals = [[18, 21], [31, ROAD], [47, ROAD], TEMPLE];
     this.lines = [
-      [3.9, () => arrive('你走上', '石桥', 'You step onto the', 'stone bridge')],
       [5.7, () => plain('下雨了。', 'It starts to rain.')],
       [10, () => plain('天黑了，灯笼亮了。', 'Night falls. The lanterns glow.')],
-      [11, () => arrive('你来到', '山中古寺', 'You come to the', 'old mountain temple')],
-      [12, () => sight('dragon')],
+      [DRAGON + 0.8, () => sight('dragon')],
     ];
   }
 
@@ -56,7 +54,7 @@ class Story {
     const { world } = this, { me } = world;
     // A foe near by is waited for, and fought.
     const far = a => Math.abs(a.x - me.x) + Math.abs(a.y - me.y);
-    const foe = world.actors.find(a => a.life > 0 && hostile(a.who) && far(a) <= 4);
+    const foe = world.actors.find(a => a.life > 0 && hostile(a.who) && far(a) <= 4 && world.sees(a.x, a.y));
     if (foe && far(foe) === 1) return world.go(foe.x - me.x, foe.y - me.y, at);
     if (foe) return world.go(0, 0, at) && false;
     while (this.goals.length && me.x === this.goals[0][0] && me.y === this.goals[0][1]) this.goals.shift();

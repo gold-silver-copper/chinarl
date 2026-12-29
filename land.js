@@ -72,9 +72,16 @@ const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 // Forests, each of a few kinds of tree: the first makes most of it.
 const FORESTS = {
-  cold: [['pine', 'fir'], ['birch', 'pine'], ['fir', 'birch'], ['cypress', 'pine']],
-  mild: [['maple', 'oak'], ['oak', 'elm'], ['pagodaTree', 'elm'], ['pine', 'maple'], ['poplar', 'elm'], ['bamboo', 'maple'], ['peach', 'apricot'], ['cherry', 'plum']],
-  warm: [['bamboo', 'camphor'], ['camphor', 'osmanthus'], ['banyan', 'bamboo'], ['bamboo', 'osmanthus'], ['peach', 'plum'], ['mulberry', 'camphor'], ['tea', 'osmanthus']],
+  cold: [['pine', 'fir'], ['birch', 'pine'], ['fir', 'birch'], ['cypress', 'pine'], ['birch', 'poplar']],
+  mild: [['maple', 'oak'], ['oak', 'elm'], ['pagodaTree', 'elm'], ['pine', 'maple'], ['poplar', 'elm'], ['bamboo', 'maple'], ['peach', 'apricot'], ['cherry', 'plum'], ['zelkova', 'oak'], ['chestnut', 'oak'], ['paulownia', 'toon'], ['persimmon', 'jujube'], ['pear', 'plum'], ['lacquer', 'maple']],
+  warm: [['bamboo', 'camphor'], ['camphor', 'osmanthus'], ['banyan', 'bamboo'], ['bamboo', 'osmanthus'], ['peach', 'plum'], ['mulberry', 'camphor'], ['tea', 'osmanthus'], ['nanmu', 'camphor'], ['tangerine', 'pomelo'], ['lychee', 'banyan'], ['banana', 'palm'], ['sandalwood', 'bamboo']],
+};
+// What grows low in each, and in the open.
+const UNDER = {
+  cold: ['mushroom', 'fern', 'lingzhi'], mild: ['mushroom', 'fern', 'vine', 'ginseng', 'flower'], warm: ['fern', 'vine', 'orchid', 'lingzhi', 'ginger'],
+};
+const MEADOW = {
+  cold: ['wormwood', 'flower'], mild: ['flower', 'chrysanthemum', 'peony', 'rose', 'mugwort', 'sunflower'], warm: ['orchid', 'flower', 'rose', 'peony', 'cotton'],
 };
 
 // Fills `put(x, y, ground, thing)` for the whole land, and tells what was
@@ -137,7 +144,7 @@ function makeLand(seed, put) {
   }
 
   // Lakes are the bowls deep enough to hold one; rivers widen as they gather.
-  const water = new Uint8Array(size);  // 1 a river, 2 a lake
+  const water = new Uint8Array(size), stream = new Float32Array(size), core = new Uint8Array(size);  // 1 a river, 2 a lake; how great it is, and where its midst
   const bowl = shares(level.map((l, i) => isSea[i] ? 0 : l - height[i]))(0.965);
   each(i => { if (!isSea[i] && level[i] - height[i] > Math.max(bowl, 0.02)) water[i] = 2; });
   each((i, x, y) => {
@@ -145,7 +152,11 @@ function makeLand(seed, put) {
     const r = flow[i] > 5200 ? 2 : flow[i] > 1500 ? 1 : 0;
     for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) {
       const j = (y + v) * WIDE + x + u;
-      if (x + u >= 0 && x + u < WIDE && y + v >= 0 && y + v < DEEP && Math.abs(u) + Math.abs(v) <= r + 1 && !isSea[j] && !water[j]) water[j] = 1;
+      if (x + u >= 0 && x + u < WIDE && y + v >= 0 && y + v < DEEP && Math.abs(u) + Math.abs(v) <= r + 1 && !isSea[j] && water[j] !== 2) {
+        water[j] = 1;
+        stream[j] = Math.max(stream[j], flow[i]);
+        if (Math.abs(u) + Math.abs(v) < Math.max(r, 1)) core[j] = 1;
+      }
     }
   });
 
@@ -161,6 +172,29 @@ function makeLand(seed, put) {
     }
     return far;
   };
+  // The lie of the land, small bumps smoothed away: how steep it is, and
+  // whether it swells (more than 0) or sinks.
+  const smooth = new Float32Array(size), steep = new Float32Array(size), swell = new Float32Array(size);
+  each((i, x, y) => {
+    let sum = 0, n = 0;
+    for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (x + a >= 0 && x + a < WIDE && y + b >= 0 && y + b < DEEP) (sum += height[i + b * WIDE + a], n++);
+    smooth[i] = sum / n;
+  });
+  each((i, x, y) => {
+    if (x < 3 || y < 3 || x > WIDE - 4 || y > DEEP - 4) return;
+    steep[i] = Math.hypot(smooth[i + 1] - smooth[i - 1], smooth[i + WIDE] - smooth[i - WIDE]);
+    swell[i] = 4 * smooth[i] - smooth[i - 3] - smooth[i + 3] - smooth[i - 3 * WIDE] - smooth[i + 3 * WIDE];
+  });
+  const lean = shares(steep), curve = shares(swell), sheer = lean(0.965), sloping = lean(0.8), swells = curve(0.9), crests = curve(0.96), sinks = curve(0.07);
+  // Land that water has cut off from the rest: islands.
+  const isle = new Uint8Array(size), been = new Uint8Array(size);
+  each(i => {
+    if (been[i] || isSea[i] || water[i]) return;
+    const all = [i];
+    been[i] = 1;
+    for (const j of all) beside(j, k => { if (!been[k] && !isSea[k] && !water[k]) (been[k] = 1, all.push(k)); });
+    if (all.length < 60) for (const j of all) isle[j] = 1;
+  });
   const toWater = near(i => water[i]), toSea = near(i => isSea[i]), toLand = near(i => !isSea[i]);
 
   each((i, x, y) => {
@@ -168,17 +202,30 @@ function makeLand(seed, put) {
     const patch = noise(seed, 10, x / 26, y / 26, 3), kind = noise(seed, 11, x / 44, y / 44, 2) * 0.5 + 0.5;
     let ground = 'grass', thing = null;
     const pick = list => list.find(([p]) => c < p)?.[1] ?? null;
-    if (isSea[i]) ground = toLand[i] < 3 ? 'shallow' : 'deep';
+    if (isSea[i]) {
+      ground = toLand[i] < 3 ? 'shallow' : 'deep';
+      if (toLand[i] >= 3 && toLand[i] < 7) {
+        // A bay has land on most sides of it.
+        let n = 0;
+        for (let k = 0; k < 16; k++) { const j = i + Math.round(9 * Math.cos(k * Math.PI / 8)) + WIDE * Math.round(9 * Math.sin(k * Math.PI / 8)); if (j >= 0 && j < size && !isSea[j]) n++; }
+        if (n >= 9) ground = 'bay';
+      }
+    }
     else if (water[i] === 2) {
       ground = 'lake';
-      if (c < 0.09 && patch > 0.1 && warm > 0.3) thing = 'lotus';
+      if (c < 0.09 && patch > 0.1 && warm > 0.3) thing = c < 0.05 ? 'lotus' : c < 0.07 ? 'duckweed' : 'caltrop';
     } else if (water[i]) {
-      ground = h > hill ? 'falls' : flow[i] < 700 ? 'shallow' : 'water';
-      if (ground === 'shallow' && c < 0.12) thing = 'reed';
+      const f = stream[i], drop = down[i] >= 0 ? smooth[i] - smooth[down[i]] : 0;
+      ground = h > foot ? (steep[i] > sloping && drop > 0 && h > hill ? 'falls' : 'ravine') : !core[i] ? 'shallow' : f > 5200 ? 'great' : f > 800 ? 'water' : 'brook';
+      if (['shallow', 'brook'].includes(ground) && c < 0.12) thing = c < 0.05 ? 'cattail' : 'reed';
     } else if (toSea[i] < 3 + 2 * patch && h < foot) {
       ground = 'beach';
       thing = pick([[warm > 0.6 && toSea[i] > 1 ? 0.13 : 0, 'coconut'], [0.02, 'boulder']]);
-    } else if (h > top) ground = 'peak';
+    } else if (isle[i]) {
+      ground = 'islet';
+      thing = pick([[0.1, warm > 0.3 ? 'willow' : 'pine'], [0.25, 'reed'], [0.3, 'nest']]);
+    } else if (steep[i] > sheer && h > foot * 0.9 && h < top && chance(seed, 14, x >> 1, y >> 1) < 0.8) ground = 'cliff';
+    else if (h > top) ground = 'peak';
     else if (h > hill) {
       ground = 'mountain';
       // Ore shows where the rock is broken.
@@ -193,24 +240,41 @@ function makeLand(seed, put) {
       thing = pick([[0.12, 'boulder'], [0.3, warm < 0.45 ? 'pine' : 'cypress'], [0.32, 'dead']]);
     } else {
       const cold = warm < 0.24, dry = wet < dryish;
-      if (dry) ground = wet < arid ? 'desert' : 'steppe';
+      if (dry) ground = flow[i] > 60 && flow[i] < 260 ? 'gully' : wet < arid ? 'desert' : 'steppe';
       else if (cold) ground = 'snow';
       else if (wet > soaked && toWater[i] < 8 && patch > -0.2) ground = 'marsh';
       else if (wet > damp && patch > 0) ground = 'moss';
+      else if (swell[i] > crests) ground = 'ridgeway';
+      else if (swell[i] > swells) ground = 'hill';
+      else if (swell[i] < sinks) ground = 'valley';
+      else if (steep[i] > sloping) ground = 'slope';
       else if (patch < -0.55) ground = 'soil';
       const forest = !dry && patch > (cold ? 0.0 : 0.08) - 0.15 * smoothstep(dryish, soaked, wet) + 0.08;
       if (toWater[i] < 3 && !cold && ground !== 'marsh') {
-        if (patch < -0.1 && toWater[i] < 2) ground = 'sand';
-        thing = pick([[0.13, dry ? 'poplar' : 'willow'], [0.2, 'reed'], [0.24, 'flower']]);
-      } else if (ground === 'marsh') thing = pick([[0.3, 'reed'], [0.36, 'lotus'], [0.4, 'dead']]);
+        if (patch < -0.1 && toWater[i] < 2) ground = kind < 0.35 ? 'clay' : 'sand';
+        thing = pick([[0.13, dry ? 'poplar' : 'willow'], [0.2, 'reed'], [0.22, 'cattail'], [0.25, 'flower']]);
+      } else if (ground === 'marsh') thing = pick([[0.2, 'reed'], [0.3, 'cattail'], [0.36, 'lotus'], [0.4, 'dead'], [0.44, 'duckweed']]);
       else if (ground === 'desert') thing = pick([[0.012, 'thorn'], [0.02, 'boulder'], [0.024, 'bones']]);
       else if (forest) {
-        const list = FORESTS[cold ? 'cold' : warm < 0.58 ? 'mild' : 'warm'], [first, second] = list[Math.floor(clamp(kind, 0, 0.999) * list.length)];
+        const zone = cold ? 'cold' : warm < 0.58 ? 'mild' : 'warm', low = UNDER[zone];
+        const list = FORESTS[zone], [first, second] = list[Math.floor(clamp(kind, 0, 0.999) * list.length)];
         const thick = 0.24 + 0.16 * smoothstep(0, 0.5, patch);
-        thing = pick([[thick * 0.8, first], [thick, second], [thick + 0.02, 'mushroom'], [thick + 0.05, cold ? null : 'flower']]);
-      } else thing = pick([[0.012, cold ? 'pine' : 'pagodaTree'], [0.02, 'boulder'], ...(cold ? [] : [[0.05 + 0.1 * Math.max(patch + 0.3, 0), warm > 0.6 ? 'orchid' : kind > 0.5 ? 'chrysanthemum' : 'flower']])]);
+        thing = pick([[thick * 0.8, first], [thick, second], [thick + 0.05, low[Math.floor(chance(seed, 15, x, y) ** 1.6 * low.length)]]]);
+      } else thing = pick([[0.012, cold ? 'pine' : 'pagodaTree'], [0.02, 'boulder'], ...(cold ? [] : [[0.05 + 0.1 * Math.max(patch + 0.3, 0), MEADOW[warm < 0.58 ? 'mild' : 'warm'][Math.floor(clamp(noise(seed, 16, x / 14, y / 14, 1) * 0.5 + 0.5, 0, 0.999) * MEADOW[warm < 0.58 ? 'mild' : 'warm'].length)]]])]);
+      if (dry && !thing && ground === 'steppe' && c > 0.985) thing = c > 0.993 ? 'wormwood' : 'thorn';
     }
     put(x, y, ground, thing);
   });
-  return { height, warmth, rainfall, flow, foot, hill, top, sea, toWater, toSea };
+  // Where a river begins there is a spring, and under a waterfall a pool.
+  each((i, x, y) => {
+    if (water[i] !== 1 || flow[i] < 260) return;
+    let first = true;
+    beside(i, j => { if (down[j] === i && flow[j] >= 260) first = false; });
+    if (first && height[i] < top) put(x, y, 'spring', null);
+    if (down[i] >= 0 && height[i] > hill && height[down[i]] <= hill) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const j = down[i] + dx + dy * WIDE;
+      if (!isSea[j] && height[j] <= hill) put(j % WIDE, Math.floor(j / WIDE), 'pool', null);
+    }
+  });
+  return { height, warmth, rainfall, flow, steep, foot, hill, top, sea, toWater, toSea };
 }

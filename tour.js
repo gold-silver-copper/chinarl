@@ -5,9 +5,9 @@ const STEP = 0.2;   // seconds a step takes
 const STAY = 8;     // seconds at each place
 
 // The sky: `night` is 0 at noon, 0.5 at dusk, 1 at midnight; `rain` and `snow`
-// fall from 0 to 1; `under` the ground there is none: it is
+// fall, and `fog` lies, from 0 to 1; `under` the ground there is none: it is
 // 'cave' or 'tomb' there.
-const FAIR = { night: 0, rain: 0, snow: 0, under: null };
+const FAIR = { night: 0, rain: 0, snow: 0, fog: 0, under: null };
 
 const beneath = (world, x, y) => ({ ...FAIR, night: 1, under: world.site(x, y)?.kind === 'cave' ? 'cave' : 'tomb' });
 
@@ -15,14 +15,16 @@ const beneath = (world, x, y) => ({ ...FAIR, night: 1, under: world.site(x, y)?.
 function turning(world) {
   const day = world.turn / 600, wet = Math.sin(day * 11) * Math.sin(day * 4.7 + 1);
   if (world.under(world.me.y)) return beneath(world, world.me.x, world.me.y);
+  // Fog comes up at daybreak, more by the water.
+  const time = day % 1, i = world.me.y * WIDE + world.me.x, fog = smoothstep(0.7, 0.78, time) * (1 - smoothstep(0.84, 0.92, time)) * (world.land.toWater[i] < 9 ? 1 : 0.45);
   const fall = clamp((wet - 0.45) * 5, 0, 1), cold = world.land.warmth[world.me.y * WIDE + world.me.x] < 0.24;
-  return { ...FAIR, night: 0.5 - 0.5 * Math.cos(day * 2 * Math.PI), rain: cold ? 0 : fall, snow: cold ? fall : 0 };
+  return { ...FAIR, night: 0.5 - 0.5 * Math.cos(day * 2 * Math.PI), rain: cold ? 0 : fall, snow: cold ? fall : 0, fog: fog * (1 - fall) };
 }
 
-const hour = ({ night, rain, snow, under }) => {
+const hour = ({ night, rain, snow, fog, under }) => {
   if (under) return ['地下', 'Underground'];
   const [zh, en] = night < 0.25 ? ['午时', 'Noon'] : night < 0.75 ? ['酉时', 'Dusk'] : ['子时', 'Midnight'];
-  const [falls, what] = rain > 0.3 ? ['雨', 'rain'] : snow > 0.3 ? ['雪', 'snow'] : ['晴', 'clear'];
+  const [falls, what] = rain > 0.3 ? ['雨', 'rain'] : snow > 0.3 ? ['雪', 'snow'] : fog > 0.3 ? ['雾', 'fog'] : ['晴', 'clear'];
   return [`${zh} · ${falls}`, `${en}, ${what}`];
 };
 
@@ -33,7 +35,7 @@ function sights(world) {
   const kinds = {
     maple: [t => t.thing === 'maple', 'dusk'], bamboo: [t => t.thing === 'bamboo', 'rain'], blossom: [t => ['cherry', 'peach', 'plum'].includes(t.thing), 'noon'],
     desert: [t => t.ground === 'desert', 'dusk'], taiga: [t => t.ground === 'snow' && THING[t.thing]?.tree, 'snow'], falls: [t => t.ground === 'falls' ? 6 : 0, 'noon'],
-    lake: [t => t.thing === 'lotus' ? 2 : ['lake', 'grass'].includes(t.ground) ? 0.4 : 0, 'dusk'], coast: [t => t.thing === 'coconut' ? 5 : t.ground === 'beach' ? 1 : 0, 'noon'],
+    lake: [t => t.thing === 'lotus' ? 2 : ['lake', 'grass'].includes(t.ground) ? 0.4 : 0, 'mist'], coast: [t => t.thing === 'coconut' ? 5 : t.ground === 'beach' ? 1 : 0, 'noon'],
     ore: [t => THING[t.thing]?.ore ? 3 : 0, 'noon'],
   };
   for (let y = 0; y + size[1] < DEEP; y += 8) for (let x = 0; x + size[0] < WIDE; x += 8) {
@@ -45,13 +47,13 @@ function sights(world) {
     for (const k in kinds) if (!best[k] || sum[k] > best[k].good) best[k] = { good: sum[k], at: [x + 12, y + 8], when: kinds[k][1] };
   }
   const wild = Object.values(best).filter(b => b.good > 20);
-  const hours = { sect: 'night', cult: 'night', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
+  const hours = { sect: 'night', cult: 'night', academy: 'noon', altar: 'dusk', mine: 'noon', ruins: 'dusk', battlefield: 'dusk', hermitage: 'rain', mill: 'mist', post: 'dusk', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
   const built = [];
-  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'fortress', 'camp', 'tombs']) {
+  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'tombs', 'post']) {
     for (const s of world.places.sites.filter(s => s.kind === kind)) {
       const at = s.see ?? [s.mx, s.my];
       // (What is built to a figure is first seen from far enough to see it.)
-      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs'].includes(kind) });
+      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine'].includes(kind) });
     }
   }
   for (const s of world.places.sites.filter(s => s.kind === 'cave' && s.under)) built.push({ at: s.see, when: 'under' });
@@ -71,7 +73,7 @@ function sights(world) {
 
 const SKIES = {
   noon: FAIR, dusk: { ...FAIR, night: 0.5 }, night: { ...FAIR, night: 1 }, rain: { ...FAIR, night: 0.2, rain: 1 },
-  snow: { ...FAIR, night: 0.1, snow: 1 },
+  snow: { ...FAIR, night: 0.1, snow: 1 }, mist: { ...FAIR, night: 0.3, fog: 1 },
 };
 
 class Tour {
@@ -90,7 +92,9 @@ class Tour {
     const [zh, en] = this.world.place(...this.spot.at);
     this.world.say(now, { zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
     const praise = !this.spot.stay && !this.world.under(this.spot.at[1]) && PRAISE[this.spot.plan ?? this.world.site(...this.spot.at)?.plan];
-    if (praise && this.spot.far) this.world.say(now, plain(...praise));
+    if (praise) this.world.say(now, plain(...praise));
+    const trade = TRADES[this.world.site(...this.spot.at)?.trade];
+    if (trade && !this.spot.stay) this.world.say(now, plain(...trade.praise));
   }
 
   play(now) {

@@ -105,9 +105,9 @@ class Builder {
   // A house on any plan. `side` is where its doors look; `ways` opens it on
   // all four; `floor` lays its floor. Its roof rises from the eaves inward,
   // so that it is hipped, round or many-sided as the plan is.
-  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors }) {
+  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
     const { world } = this, what = HOUSES[kind] ?? { has: [], who: [], roof: ['tiles'] }, within = typeof plan === 'function' ? plan : PLANS[plan];
-    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof) }) - 1;
+    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
     // How far in each tile is, by steps of 1 and of the diagonal.
     const deep = new Float32Array(w * h).fill(99), at = (u, v) => is(u, v) ? deep[v * w + u] : 0;
@@ -148,6 +148,17 @@ class Builder {
       if (world.open('me', a, b)) break;
       this.put(a, b, 'floor', null, id);
     }
+    // A great house stands on a terrace, with steps before each door and a
+    // lion on either hand; a shop has its sign out.
+    const paved = (u, v) => ['plaza', 'slab', 'mosaic', 'brocade', 'grass', 'terrace', 'lane'].includes(world.tile(x + u, y + v)?.ground) && !world.tile(x + u, y + v).house;
+    if (wide > 1) for (let v = -1; v <= h; v++) for (let u = -1; u <= w; u++) if (!is(u, v) && paved(u, v) && [-1, 0, 1].some(a => [-1, 0, 1].some(b => is(u + a, v + b)))) this.put(x + u, y + v, 'terrace');
+    for (const [u, v] of opened) for (const [dx, dy] of WAYS) {
+      if (is(u + dx, v + dy) || !paved(u + dx, v + dy) || !world.tile(x + u, y + v)?.house) continue;
+      if (wide > 1) for (let k = -(wide >> 1); k <= wide >> 1; k++) if (paved(u + dx + k * dy, v + dy + k * dx)) this.put(x + u + dx + k * Math.abs(dy), y + v + dy + k * Math.abs(dx), 'stairs');
+      const s = (wide >> 1) + 1;
+      if (wide > 1 && wall !== 'wall') for (const k of [-s, s]) this.set(x + u + 2 * dx + k * Math.abs(dy), y + v + 2 * dy + k * Math.abs(dx), 'lion');
+      if (what.sign) this.set(x + u + dx + Math.abs(dy), y + v + dy + Math.abs(dx), what.sign);
+    }
     // What is in it: the greatest thing at the back, the rest by the walls.
     if (back) {
       const line = lines[side];
@@ -182,8 +193,8 @@ class Builder {
           for (let k = from + 1; k < from + 12; k++) if (street(cx + dx * k, cy + dy * k)) { if (k - from < best) [side, best] = [s, k - from]; break; }
         }
         for (let b = v; b < v + bh; b++) for (let a = u; a < u + bw; a++) taken.add(key(a, b));
-        this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan, side, ...more });
-        // A path to the street from the door.
+        const made = this.raise({ kind: kind(), x: u, y: v, w: bw, h: bh, plan, side, ...more });
+        if (plan === 'court' || plan === 'wings') this.court(made);
         built++;
         break;
       }
@@ -191,13 +202,46 @@ class Builder {
     return built;
   }
 
+  // The open court of a house, made a small garden: a pool, a rock from the
+  // bed of a lake, a tree, somewhere to sit.
+  court({ x, y, w, h }) {
+    const free = [];
+    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
+      const t = this.world.tile(u, v);
+      if (!t.house && !t.thing && u > x + 2 && v > y + 2 && u < x + w - 3) free.push([u, v]);
+    }
+    for (const [u, v] of free) this.put(u, v, 'slab');
+    const [cx, cy] = [x + (w >> 1), y + (h >> 1)];
+    if (free.length > 15) for (const [u, v] of free) if (Math.abs(u - cx) <= 1 && v === cy && this.spare(u, v)) this.put(u, v, 'pond', this.random() < 0.3 ? 'lotus' : null);
+    const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'jar', 'bamboo', 'peony', 'zither']);
+    for (const [u, v] of this.shuffled(free).slice(0, 4)) this.set(u, v, what.pop());
+  }
+
+  // Ground given to a trade: its work set out in rows, with ways between.
+  yard(x, y, w, h, trade) {
+    if (trade.pans) {
+      for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, (u - x) % 4 === 3 || (v - y) % 3 === 2 ? 'soil' : 'saltpan');
+      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, 'salt');
+    } else {
+      this.fill(x, y, w, h, trade.ground ?? 'soil');
+      const lined = ['satin', 'paper', 'driedfish'];
+      for (let v = 0; v < h; v += 2) {
+        const thing = trade.yard[(v >> 1) % trade.yard.length];
+        for (let u = 0; u < w; u++) if (lined.includes(thing) ? u % 6 !== 5 : u % 2 === 0) this.set(x + u, y + v, thing);
+      }
+    }
+    for (const who of trade.who) this.live(who, x + this.upto(w), y + 1 + 2 * this.upto(h >> 1));
+  }
+
   field(x, y, w, h, crop) {
-    const wet = crop === 'rice', trees = ['mulberry', 'tea', 'peach', 'apricot', 'plum'].includes(crop);
+    const wet = crop === 'rice', trees = THING[crop].tree || crop === 'tea';
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       const bank = (u - x) % 7 === 6 || (wet && (v - y) % 4 === 3);
       const grows = !bank && (trees ? (u - x) % 2 === 0 && (v - y) % 2 === 0 : wet ? (u + v) % 2 === 0 : (v - y) % 2 === 0);
-      this.put(u, v, bank ? 'soil' : wet ? 'paddy' : 'field', grows ? crop : null);
+      this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
+    if (this.random() < 0.5) this.live('farmer', x + this.upto(w), y + 1);
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough']));
   }
 
   pen(x, y, w, h, who, count) {

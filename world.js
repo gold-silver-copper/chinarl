@@ -8,18 +8,25 @@ const STILL = { master: 0.02, disciple: 0.06, cultist: 0.04, king: 0, queen: 0, 
 
 // Wild things, by what they live among: [how many in a thousand tiles, who].
 const WILD = {
-  bamboo: [[3, 'panda'], [2, 'tiger'], [3, 'monkey']],
-  trees: [[2.2, 'deer'], [2, 'hare'], [1.4, 'fox'], [0.8, 'monkey'], [0.5, 'tiger'], [0.5, 'snake']],
-  taiga: [[1.6, 'deer'], [1.4, 'wolf'], [1.2, 'hare'], [0.7, 'bear'], [0.4, 'leopard']],
-  grass: [[1, 'hare'], [0.8, 'deer'], [0.4, 'fox'], [0.3, 'crane']],
-  steppe: [[2.4, 'horse'], [2, 'sheep'], [0.9, 'wolf'], [0.6, 'hare']],
-  desert: [[1.2, 'camel'], [0.9, 'snake']],
-  marsh: [[4, 'crane'], [3, 'goose'], [2, 'turtle'], [2, 'duck']],
-  water: [[14, 'fish']],
-  lake: [[12, 'fish'], [2, 'turtle']],
-  shallow: [[5, 'duck'], [4, 'crane'], [2, 'turtle']],
-  deep: [[4, 'fish'], [0.35, 'whale']],
-  rock: [[1, 'leopard'], [0.8, 'hare']],
+  bamboo: [[3, 'panda'], [1.6, 'tiger'], [2.4, 'monkey'], [1.5, 'pheasant'], [1, 'snake']],
+  jungle: [[1.8, 'gibbon'], [1.6, 'monkey'], [1.2, 'elephant'], [0.6, 'tiger'], [0.8, 'snake'], [2.4, 'butterfly'], [1.6, 'cicada'], [0.6, 'centipede'], [0.4, 'rhino']],
+  trees: [[2, 'deer'], [1.6, 'hare'], [1.2, 'fox'], [1, 'pheasant'], [1, 'badger'], [1, 'hedgehog'], [1.2, 'owl'], [1.6, 'sparrow'], [1, 'magpie'], [1.4, 'cicada'], [0.7, 'muskdeer'], [0.4, 'tiger'], [0.4, 'bear']],
+  taiga: [[1.5, 'deer'], [1.3, 'wolf'], [1.1, 'hare'], [1, 'sable'], [0.7, 'bear'], [0.7, 'owl'], [0.4, 'leopard'], [0.8, 'muskdeer']],
+  grass: [[1, 'hare'], [0.8, 'deer'], [0.4, 'fox'], [0.5, 'crane'], [1.4, 'butterfly'], [1, 'bee'], [1.2, 'sparrow'], [0.9, 'swallow'], [0.6, 'pheasant'], [0.3, 'eagle']],
+  steppe: [[1.8, 'horse'], [1.4, 'sheep'], [0.6, 'yak'], [1.2, 'antelope'], [0.8, 'wolf'], [0.6, 'hare'], [0.5, 'eagle']],
+  desert: [[1, 'camel'], [0.8, 'snake'], [1.2, 'scorpion'], [0.4, 'antelope']],
+  marsh: [[3, 'crane'], [2, 'goose'], [3, 'frog'], [1.5, 'turtle'], [1.5, 'duck'], [2.4, 'egret'], [0.9, 'alligator']],
+  clear: [[8, 'fish'], [5, 'carp'], [3, 'perch'], [1.2, 'porpoise']],
+  lake: [[8, 'fish'], [5, 'carp'], [2, 'shrimp']],
+  shallow: [[4, 'duck'], [3, 'crane'], [3, 'egret'], [2.4, 'mandarin'], [2, 'softshell'], [2, 'otter'], [3, 'frog']],
+  beach: [[6, 'crab'], [2, 'turtle']],
+  deep: [[3, 'fish'], [1.2, 'shrimp'], [0.5, 'shark'], [0.35, 'whale']],
+  rock: [[0.8, 'leopard'], [0.8, 'hare'], [1, 'eagle'], [0.9, 'antelope'], [0.5, 'yak']],
+};
+// Which of these a ground is home to.
+const HOME = {
+  water: 'clear', great: 'clear', bay: 'deep', brook: 'shallow', ravine: 'shallow', gully: 'desert', islet: 'marsh', sand: 'grass', clay: 'grass', cliff: 'rock',
+  ...Object.fromEntries(['grass', 'moss', 'soil', 'snow', 'slope', 'hill', 'ridgeway', 'valley'].map(g => [g, 'green'])),
 };
 
 class World {
@@ -102,16 +109,16 @@ class World {
     for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
       const t = this.tile(x, y);
       if (t.thing || t.house) continue;
-      let among = t.ground;
-      if (['grass', 'moss', 'soil', 'snow'].includes(among)) {
+      let among = HOME[t.ground] ?? t.ground;
+      if (among === 'green') {
         const by = WAYS.map(([dx, dy]) => this.tile(x + dx * 2, y + dy * 2)?.thing).find(n => THING[n]?.tree);
-        among = by === 'bamboo' ? 'bamboo' : by ? (t.ground === 'snow' ? 'taiga' : 'trees') : t.ground === 'snow' ? 'taiga' : 'grass';
+        among = by === 'bamboo' ? 'bamboo' : by ? (t.ground === 'snow' ? 'taiga' : this.land.warmth[y * WIDE + x] > 0.66 ? 'jungle' : 'trees') : t.ground === 'snow' ? 'taiga' : 'grass';
       }
       let c = chance(this.seed, 51, x, y) * 1000;
       for (const [often, who] of WILD[among] ?? []) {
         if ((c -= often) >= 0) continue;
         // (Nobody is born among the houses.)
-        if (this.places.sites.some(s => !s.under && s.kind !== 'cave' && x > s.x - 4 && x < s.x + s.w + 4 && y > s.y - 4 && y < s.y + s.h + 4)) break;
+        if (this.places.sites.some(s => !s.under && !['cave', 'battlefield', 'ruins', 'hermitage'].includes(s.kind) && x > s.x - 4 && x < s.x + s.w + 4 && y > s.y - 4 && y < s.y + s.h + 4)) break;
         this.arrive(who, x, y);
         if (WHO[who].herd) for (let i = 1; i < 5; i++) this.arrive(who, x + (hash(this.seed, 52 + i, x, y) % 5) - 2, y + (hash(this.seed, 62 + i, x, y) % 5) - 2);
         break;
@@ -144,7 +151,7 @@ class World {
       // The light comes from the north-west, as on a painted map.
       const dx = (at(x + 1, y) - at(x - 1, y)) * steep, dy = (at(x, y + 1) - at(x, y - 1)) * steep;
       relief[i] = clamp(0.5 + 0.5 * (dx * 0.8 + dy * 0.6) / Math.hypot(1, dx, dy) * 1.25, 0, 1) * 255;
-      const rise = ['mountain', 'peak', 'rock', 'falls', 'snow'].includes(g) ? 7 * clamp((smooth[i] - foot) / (top - foot), 0, 1.4) : 0;
+      const rise = ['mountain', 'peak', 'rock', 'falls', 'snow', 'cliff', 'ravine'].includes(g) ? 7 * clamp((smooth[i] - foot) / (top - foot), 0, 1.4) : 0;
       tall[i] = Math.max(tall[i], rise + (what?.tree ? 1.3 : what?.hides ? 3 : what?.blocks ? 0.7 : 0), { wall: 1.6, palace: 1.8, rampart: 2.6, palisade: 1.5, earth: 2 }[g] ?? 0);
     }
     for (let d = 1; d < 9; d++) {
@@ -185,8 +192,16 @@ class World {
     if (!id || this.lifted || THINGS[this.thing[i] - 1] === 'door' || (!this.open_ && id === this.house[this.me.y * WIDE + this.me.x])) return null;
     // The front of a house, its south wall, is seen under the eaves, and every
     // other pace of it is a window.
-    if (this.house[i + WIDE] !== id && this.slope[i] !== SLOPE.crest) return (x - this.places.houses[id].x) % 2 ? 'window' : GROUNDS[this.ground[i]];
-    return this.slope[i] === SLOPE.crest ? 'ridge' : this.places.houses[id].roof;
+    const { roof, x: left, grand } = this.places.houses[id], door = j => this.house[j] === id && THINGS[this.thing[j] - 1] === 'door';
+    if (this.house[i + WIDE] !== id && this.slope[i] !== SLOPE.crest) {
+      // (Verses hang on both sides of a great door.)
+      if (grand && (door(i - 1) || door(i + 1))) return 'couplet';
+      return (x - left) % 2 ? 'window' : GROUNDS[this.ground[i]];
+    }
+    // Over it is a name in gold; and dragons bite the ends of the ridge.
+    if (grand && door(i + WIDE) && this.house[i + 2 * WIDE] !== id && !(door(i + WIDE - 1) !== door(i + WIDE + 1))) return 'plaque';
+    if (this.slope[i] !== SLOPE.crest) return roof;
+    return grand && (this.slope[i - 1] === SLOPE.crest) !== (this.slope[i + 1] === SLOPE.crest) && this.slope[i - WIDE] !== SLOPE.crest && this.slope[i + WIDE] !== SLOPE.crest ? 'finial' : 'ridge';
   }
   under(y) { return y >= DEEP; }
 
@@ -257,6 +272,7 @@ class World {
       this.been.add(site);
       this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
       if (PRAISE[site.plan] && !site.under) this.say(now, plain(...PRAISE[site.plan]));
+      if (site.trade) this.say(now, plain(...TRADES[site.trade].praise));
     }
     this.turn++;
     if (this.turn % 12 === 0 && me.life < MY_LIFE) me.life++;
@@ -370,6 +386,8 @@ class World {
     const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0];
     if (THING[most]) return [THING[most].zh + '林', `${upper([[THING[most].en.replace(/( blossom)? tree$/, '')]])[0][0]} Forest`];
     return {
+      great: ['大江', 'Great River'], brook: ['溪边', 'By a Brook'], ravine: ['山涧', 'Mountain Stream'], spring: ['泉边', 'By a Spring'], pool: ['深潭', 'Deep Pool'], bay: ['海湾', 'Bay'], islet: ['小洲', 'River Island'],
+      cliff: ['悬崖', 'Cliffs'], slope: ['山坡', 'Hillside'], hill: ['丘陵', 'Hills'], ridgeway: ['山岗', 'Ridge'], valley: ['山谷', 'Valley'], gully: ['沟壑', 'Gullies'], clay: ['泥滩', 'Clay Flats'], highway: ['大道', 'Highway'], path: ['小径', 'Footpath'], cliffway: ['栈道', 'Cliff Walkway'], causeway: ['长堤', 'Causeway'],
       deep: ['大海', 'Open Sea'], shallow: ['水边', 'Water\'s Edge'], lake: ['湖上', 'On the Lake'], water: ['河边', 'Riverside'], beach: ['海滩', 'Seashore'],
       sand: ['河滩', 'Sandbank'], desert: ['大漠', 'Great Desert'], steppe: ['草原', 'Steppe'], marsh: ['沼泽', 'Marshland'], snow: ['雪原', 'Snowfield'],
       rock: ['山脚', 'Foothills'], mountain: ['群山', 'Mountains'], peak: ['高峰', 'High Peaks'], falls: ['瀑布', 'Waterfall'], road: ['路上', 'On the Road'],

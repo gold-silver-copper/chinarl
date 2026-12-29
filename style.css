@@ -9,13 +9,13 @@
   --gear: #ffcd75; --body: #ef9d8f; --deed: #ffcd75; --place: #a7f070; --life: #ff5d6c;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { display: grid; grid-template-columns: 1fr 480px; height: 100vh; overflow: hidden; background: var(--paper); color: var(--ink); font: 16px/20px pixel, monospace; }
+body { display: grid; grid-template-columns: 1fr 480px; height: 100dvh; overflow: hidden; background: var(--paper); color: var(--ink); font: 16px/20px pixel, monospace; }
 b, i { font-weight: normal; font-style: normal; }
 ul, ol { list-style: none; }
 
-#map { width: 100%; height: 100vh; image-rendering: pixelated; }
+#map { width: 100%; height: 100%; min-height: 0; image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-aside { display: flex; flex-direction: column; gap: 14px; min-height: 0; height: 100vh; padding: 24px 29px; box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 9px var(--faint); }
+aside { display: flex; flex-direction: column; gap: 14px; min-height: 0; height: 100%; padding: 24px 29px; box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 9px var(--faint); }
 [lang=zh] { font-size: 32px; line-height: 36px; }
 [lang=en], header, #more, #parts { color: var(--faint); }
 
@@ -86,3 +86,29 @@ nav button:hover { opacity: 1; }
 #making { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--paper); color: var(--faint); }
 #making[hidden] { display: none; }
 #making b { font-size: 96px; line-height: 104px; color: var(--ink); }
+
+/* Held upright it is the same page, the map over the words and not beside
+   them; the sheet opens over the map, as it does there. */
+@media (orientation: portrait) {
+  body { --map: 43dvh; grid-template: var(--map) minmax(0, 1fr) / minmax(0, 1fr); }
+  aside { display: grid; grid-template: auto auto auto auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; padding: 14px 18px calc(12px + env(safe-area-inset-bottom)); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 5px var(--faint); }
+  aside > * { grid-column: 1 / -1; }
+  #place b { font-size: 32px; line-height: 34px; }
+  #life { font-size: 16px; line-height: 18px; justify-content: start; gap: 8px; }
+  #gear { display: flex; justify-content: space-between; }
+  #gear li { display: block; }
+  #gear p { font-size: 16px; line-height: 20px; }
+  #card { grid-area: 4 / 1 / 5 / 2; min-height: 80px; gap: 12px; }
+  #card:has(+ #parts:empty) { grid-column-end: 3; }
+  #glyph { min-width: 80px; font-size: 80px; line-height: 80px; }
+  #glyph[style*="long: 2"], #glyph[style*="long: 3"] { font-size: 32px; line-height: 80px; }
+  #zh { font-size: 32px; line-height: 34px; }
+  #pinyin { font-size: 16px; line-height: 22px; }
+  #en { font-size: 16px; line-height: 20px; }
+  #parts { grid-area: 4 / 2 / 5 / 3; grid-template-columns: 1fr; gap: 0; align-content: center; max-height: 108px; overflow: hidden; }
+  #more { grid-row: 5; max-height: 40px; }
+  #log { grid-row: 6; mask: linear-gradient(transparent, #000 16px); gap: 10px; }
+  #sheet { left: 0; right: 0; width: auto; max-height: var(--map); }
+  nav { left: 8px; bottom: auto; top: calc(var(--map) - 44px); }
+  #atlas { left: 50vw; top: calc(var(--map) / 2); width: calc(100vw - 24px); }
+}

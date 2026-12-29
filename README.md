@@ -6,11 +6,13 @@ Plain HTML, CSS and JavaScript: no build, no server, no dependencies. Clone it a
 
 It begins by showing you the land. Press any arrow to walk in it.
 
-- **Arrows, WASD or HJKL**: walk, and strike what is hostile; `.` waits
-- **Point** at anything on the map for its reading and meaning; at any character that is written, for every word it is in there, the longest first, with all that they mean; **click** to hold that open, and point at what is in it
-- **-** and **=**: farther and nearer
+- **Click or tap** a tile to walk there, or a foe beside you to strike it; you stop when a new foe comes into sight. **Arrows, WASD or HJKL** walk too, and `.` waits
+- **Point** at anything on the map for its reading and meaning; at any character that is written, for every word it is in there, the longest first, with all that they mean; **click or tap** a character to hold that open, and what is in it can be looked up in turn. On the map, a **long press or the right button** does the same
+- **-** and **=**, the wheel, or two fingers: farther and nearer
 - **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
 - **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go
+
+A phone held upright has the same page, with the map over the words.
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 

@@ -21,7 +21,7 @@ let card = null, said = 0, told = '', looked = '';
 function begin(play) {
   world = new World(seed);
   tour = play ? null : new Tour(world);
-  [now, said, card, told, looked, kept, pointed] = [0, 0, null, '', '', null, null];
+  [now, said, card, told, looked, kept, pointed, route] = [0, 0, null, '', '', null, null, null];
   scene?.begin();
   atlas?.begin(world);
   sheet.close();
@@ -142,8 +142,8 @@ function fit() {
   const { canvas } = render, scale = devicePixelRatio;
   const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
   // The face is enlarged a whole number of times, as many as leave two dozen
-  // tiles across the map.
-  dot = clamp(Math.floor(w / (24 * TILE)) + zoom, Math.ceil(Math.max(w, h) / ((SHOWN - 4) * TILE)), 8);
+  // tiles across the map, but none smaller than a finger can find.
+  dot = clamp(Math.max(Math.floor(w / (24 * TILE)), Math.round(28 * scale / TILE)) + zoom, Math.ceil(Math.max(w, h) / ((SHOWN - 4) * TILE)), 8);
   if (tour?.spot.far) dot = Math.max(Math.floor(dot / 2), Math.ceil(Math.max(w, h) / ((SHOWN - 4) * TILE)));
   if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
 }
@@ -220,12 +220,27 @@ const KEYS = {
 };
 const held = new Map();
 let due = 0;
+let route = null;                 // where I was sent, and what I knew of when I was
 
 // A step a press, and more while it is held.
 function walk() {
-  if (tour || !held.size || now < due) return;
-  world.go(...[...held.values()].at(-1), now);
+  if (tour || now < due) return;
+  if (held.size) world.go(...[...held.values()].at(-1), now);
+  else if (route) follow();
+  else return;
   due = now + STEP;
+}
+
+// Sent to a tile, I walk there, unless there is a foe I had not seen, or I am
+// hurt, or something stands in the way.
+function send([x, y]) {
+  const steps = world.wayTo(x, y);
+  route = steps.length ? { steps, life: world.me.life, foes: new Set(world.foes()) } : null;
+}
+function follow() {
+  const { me } = world, [x, y] = route.steps.shift(), dx = x - me.x, dy = y - me.y;
+  const went = Math.abs(dx) + Math.abs(dy) === 1 && world.go(dx, dy, now);
+  if (!went || !route.steps.length || me.life < route.life || world.foes().some(f => !route.foes.has(f))) route = null;
 }
 
 function key(e) {
@@ -244,7 +259,7 @@ function key(e) {
   else if (KEYS[e.code]) {
     if (tour) begin(true);
     // (What was under the pointer has moved on.)
-    kept = pointed = null;
+    kept = pointed = route = null;
     sheet.close();
     paused = false;
     if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
@@ -252,7 +267,52 @@ function key(e) {
   e.preventDefault();
 }
 
-const under = e => world.seen(...[e.clientX, e.clientY].map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE)));
+const tileAt = e => { const box = render.canvas.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top].map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE)); };
+const under = e => world.seen(...tileAt(e));
+
+// The map is the same under a mouse and a finger: a click or a tap sends me
+// there (or, while watching, looks it up); a long press or the right button
+// looks it up; the wheel, or two fingers, go nearer and farther.
+function handle(map) {
+  const HOLD = 420, fingers = new Map();
+  let timer = 0, done = false, wide = 0;
+  const lookUp = e => {
+    done = true;
+    kept = under(e);
+    if (kept) sheet.show({ text: kept.zh ?? kept.noun.zh, at: 0, tone: kept.tone, noun: kept.noun }, true);
+  };
+  const nearer = by => zoom = clamp(zoom + by, -4, 4);
+  const apart = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+  const lift = e => { clearTimeout(timer); fingers.delete(e.pointerId); if (e.pointerType === 'touch') pointed = null; };
+  map.addEventListener('pointerdown', e => {
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    clearTimeout(timer);
+    if (fingers.size === 2) return void ([done, wide, pointed] = [true, apart(), null]);
+    done = false;
+    if (e.button === 0) timer = setTimeout(lookUp, HOLD, e);
+  });
+  map.addEventListener('pointermove', e => {
+    const was = fingers.get(e.pointerId);
+    if (e.pointerType !== 'touch') pointed = under(e);
+    if (!was) return;
+    if (fingers.size === 2) {
+      fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      const by = apart() / wide;
+      if (by > 1.3 || by < 0.77) (nearer(by > 1 ? 1 : -1), wide = apart());
+    } else if (Math.hypot(e.clientX - was[0], e.clientY - was[1]) > 10) clearTimeout(timer);
+  });
+  for (const kind of ['pointerup', 'pointercancel']) map.addEventListener(kind, lift);
+  map.addEventListener('pointerleave', e => (lift(e), pointed = null));
+  map.addEventListener('contextmenu', e => (e.preventDefault(), clearTimeout(timer), done || lookUp(e)));
+  map.addEventListener('wheel', e => (e.preventDefault(), Math.abs(e.deltaY) > 3 && nearer(e.deltaY < 0 ? 1 : -1)), { passive: false });
+  map.addEventListener('click', e => {
+    if (done) return;
+    // (What is open is closed first.)
+    if (!$('sheet').hidden) (sheet.close(), kept = null);
+    else if (tour) lookUp(e);
+    else (kept = null, send(tileAt(e)), due = 0);
+  });
+}
 
 // ------------------------------------------------------------ the start
 
@@ -283,15 +343,8 @@ async function start() {
   }
   addEventListener('keydown', key);
   addEventListener('keyup', e => held.delete(e.code));
-  addEventListener('blur', () => held.clear());
-  $('map').addEventListener('pointermove', e => pointed = under(e));
-  $('map').addEventListener('pointerleave', () => pointed = null);
-  $('map').addEventListener('click', e => {
-    kept = under(e);
-    const zh = kept && (kept.zh ?? kept.noun.zh);
-    if (zh) sheet.show({ text: zh, at: 0, tone: kept.tone, noun: kept.noun }, true);
-    else sheet.close();
-  });
+  addEventListener('blur', () => (held.clear(), route = null));
+  handle($('map'));
   document.querySelector('aside').addEventListener('click', () => (sheet.close(), kept = null));
   requestAnimationFrame(time => { last = time; loop(time); });
   // The dictionary is long: it comes once the game is up, and what was said

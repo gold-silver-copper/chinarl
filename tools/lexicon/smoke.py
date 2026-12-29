@@ -15,7 +15,7 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert search(db)['more']
     assert search(db, view='items', q='手镯', category='jewellery')['rows'][0]['word'] == '手镯'
     assert search(db, q='mijiu', kind='gear', status='verified')['rows'][0]['word'] == '米酒'
-    assert details(db, '簪')['labels'][0]['status'] == 'rejected'
+    assert details(db, '簪')['labels'][0]['initial'] == 'rejected'
     assert len(details(db, '只')['senses']) > 1
     assert search(db, view='all', q='bracelet', source='cedict')['rows']
     assert not search(db, view='items', q="' OR 1=1 --")['rows']
@@ -25,4 +25,9 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert not search(db, kind='gear', status='unreviewed')['rows']
     assert search(db, view='alternatives', q='葡萄')['rows'][0]['glyph'] == '葡'
     assert details(db, '葡')['proposals'] == details(db, '葡萄')['proposals']
-    assert details(db, '葡')['labels'][0]['status'] == 'rejected'
+    assert details(db, '葡')['labels'][0]['initial'] == 'rejected'
+    assert not search(db, status='unreviewed')['rows']
+    assert details(db, '葡')['findings'][0]['word'] == '葡萄'
+    assert details(db, '银矿')['findings'][0]['gloss'] == 'silver ore'
+    assert search(db, view='shortlist', q='玉镯')['rows'][0]['gloss'] == 'jade bracelet'
+    assert search(db, kind='ground', q='焰')['rows'][0]['status'] == 'revise'

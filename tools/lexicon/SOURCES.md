@@ -173,12 +173,32 @@ Princeton University and LICENSEE agrees to preserve same.
 
 ```
 
+## Portable review evidence
+
+`kaikki.tsv` and the Wiktionary-derived readings, headwords and definitions
+in `findings.tsv` and `research.tsv` are selections from English Wiktionary
+contributors via [Kaikki](https://kaikki.org/dictionary/Chinese/), under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source:
+English Wiktionary 2026-10-01, extracted 2026-10-30 (Wiktextract 19f9a30).
+`modern.py` pins the upstream archive and extracts the fields. The TSV
+retains entry-level readings and sense tags, joins gloss chains with colons,
+and separates explicitly listed Simplified forms. Each row cites its source
+sense ID, line and sense number. Find the page and contributor history via
+`https://en.wiktionary.org/wiki/WORD?action=history` using the original
+headword (the traditional column if present, otherwise word). These are not
+independent of CC-CEDICT by assumption. A full private import compares the
+entire selected slice against the pinned archive. Keep the original download.
+
+The four MOE references in the review are pointers only. The review notes
+are editorial judgements, not copied definitions. No MOE definitions are
+included with the code. Only a private full import resolves those pointers.
+
 ## Other sources
 
 - CC-CEDICT contributors, https://cc-cedict.org/, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/). The shipped dictionary
   uses `tools/build.py` to remove classifier notes and collapse scripts.
-  `approved.tsv`, `research.tsv` and `alternatives.tsv` use its sense texts under the same terms. The MDBG snapshot
+  `approved.tsv`, `research.tsv`, `findings.tsv` and `alternatives.tsv` use its sense texts under the same terms. The MDBG snapshot
   is another edition, not corroboration. Keep both originals and pins.
 - English Wiktionary contributors via Kaikki.org, CC BY-SA 4.0. The index
   selects entries tagged with Mandarin and displays gloss chains joined by

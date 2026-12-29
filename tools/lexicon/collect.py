@@ -22,7 +22,9 @@ DEFAULT = Path(subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'
 
 def records(paths):
     yield 'cedict', evidence.entries()
-    if paths:
+    if not paths:
+        yield 'kaikki', evidence.excerpts()
+    else:
         yield 'mdbg', mdbg(paths['mdbg'])
         for module in (classical, modern):
             for key in module.SOURCES:
@@ -111,6 +113,9 @@ def report(db):
     out.append('\nItem review (THING + GEAR):')
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute(
         "SELECT status,count(*) FROM label WHERE kind IN ('thing','gear') GROUP BY status")))
+    for prior, in db.execute("SELECT DISTINCT initial FROM label WHERE kind IN ('thing','gear') AND initial<>'verified' ORDER BY initial"):
+        distribution = db.execute("SELECT status,count(*) FROM label WHERE kind IN ('thing','gear') AND initial=? GROUP BY status", (prior,))
+        out.append(f'Previously {prior}: ' + ', '.join(f'{k}: {n}' for k, n in distribution))
     count = db.execute('SELECT count(*) FROM alternative').fetchone()[0]
     out.append(f'{count} compound alternatives for held labels. These are not approvals.')
     if 'mdbg' in heads:
@@ -137,11 +142,12 @@ def report(db):
 
 
 def collect(db, paths):
-    labels, approved, flags, shortlist, proposals = evidence.audit()
+    labels, approved, flags, shortlist, proposals, findings = evidence.audit()
     db.executescript('''
         CREATE TABLE sense(word,trad,pinyin,pos,gloss,ref,source,category,sound);
         CREATE TABLE family(word,category,source,ref);
-        CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence);
+        CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence,initial);
+        CREATE TABLE finding(id PRIMARY KEY,outcome,word,pinyin,source,ref,note);
         CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id);
         CREATE TABLE alternative(id PRIMARY KEY,word,pinyin,gloss,ref);
         CREATE TABLE metadata(data);
@@ -159,13 +165,26 @@ def collect(db, paths):
                     for c in cats.split(', ')))
     db.execute('CREATE INDEX families ON family(word,category)')
     db.execute('CREATE INDEX members ON family(category,word)')
+    if paths:
+        # Compare the portable evidence slice to the original pinned archives.
+        for entry in evidence.excerpts():
+            if not db.execute("""SELECT 1 FROM sense WHERE source='kaikki' AND word=? AND trad=? AND
+                                 pinyin=? AND pos=? AND gloss=? AND ref=?""", entry).fetchone():
+                raise ValueError(f'Kaikki archive does not confirm {entry[-1]}')
+        for (word, py), ref in evidence.MOE.items():
+            row = db.execute("SELECT pinyin FROM sense WHERE source='moe' AND word=? AND ref=?", (word, ref)).fetchone()
+            if not row or spell(row[0]) != py:
+                raise ValueError(f'MOE archive does not confirm {word}: {ref}')
+    db.executemany('INSERT INTO finding VALUES(:id,:outcome,:word,:pinyin,:source,:ref,:note)', findings)
     db.executemany('INSERT INTO alternative VALUES(:id,:word,:pinyin,:sense,:ref)', proposals)
     db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref)', shortlist)
+    outcomes = {f['id']: f['outcome'] for f in findings}
     for row in labels:
-        status, reason, citation = assessment(db, row, approved, flags)
-        db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence)',
-                   dict(row, status=status, reason=reason, evidence=citation))
-    meta = {'sources': SOURCES if paths else {'cedict': evidence.CEDICT},
+        initial, reason, citation = assessment(db, row, approved, flags)
+        status = outcomes.get(row['id'], initial)
+        db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence,:initial)',
+                   dict(row, status=status, reason=reason, evidence=citation, initial=initial))
+    meta = {'sources': SOURCES if paths else {'cedict': evidence.CEDICT, 'kaikki': dict(SOURCES['kaikki'], title='Kaikki · review excerpts only')},
             'categories': sorted(r[0] for r in db.execute('SELECT DISTINCT category FROM family')),
             'kinds': sorted({r['kind'] for r in labels}), 'summary': report(db)}
     db.execute('INSERT INTO metadata VALUES(?)', (json.dumps(meta, ensure_ascii=False),))
@@ -176,7 +195,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--folder', type=Path, default=DEFAULT)
     parser.add_argument('--fetch', action='store_true', help='download missing pinned archives')
-    parser.add_argument('--core', action='store_true', help='only use the bundled CC-CEDICT edition')
+    parser.add_argument('--core', action='store_true', help='use the bundled CC-CEDICT edition and Kaikki review excerpts')
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(evidence.HERE / 'SOURCES.md', args.folder / 'SOURCES.md')

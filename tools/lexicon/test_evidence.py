@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, alternatives, physical_sense, reading
+from evidence import admit, alternatives, physical_sense, reading, review
 
 
 class Gate(unittest.TestCase):
@@ -70,3 +70,24 @@ class Gate(unittest.TestCase):
                 alternatives([label], held, [dict(term, **change)], proof)
         with self.assertRaises(ValueError):
             alternatives([label], set(), [term], proof)
+
+    def test_replacement_is_not_approval(self):
+        label = dict(id='thing:hive', kind='thing', word='蜜', pinyin='mì')
+        finding = dict(id=label['id'], outcome='replacement', word='蜂箱', pinyin='fēngxiāng',
+                       source='cedict', ref='chosen sense', note='The label names honey, not the hive.')
+        refs = {('cedict', 'chosen sense', '蜂箱', 'fēngxiāng'): ('', 'beehive')}
+        def assess(items):
+            review([label], [label], {}, {label['id']: {'status': 'rejected'}}, items, refs)
+        assess([finding])
+        for bad in [[], [finding, finding], [dict(finding, word='蜂巢')], [dict(finding, ref='nearby')],
+                    [dict(finding, pinyin='fēng')], [dict(finding, outcome='supported')],
+                    [dict(finding, note=' ')], [dict(finding, source='kaikki')]]:
+            with self.assertRaises(ValueError):
+                assess(bad)
+
+    def test_context_is_not_dictionary_evidence(self):
+        row = dict(id='place:桃花溪', kind='place', word='桃花溪', pinyin='')
+        note = dict(id=row['id'], outcome='context', word='', pinyin='', source='', ref='', note='Name of a brook.')
+        review([row], [row], {}, {}, [note], {})
+        with self.assertRaises(ValueError):
+            review([row], [row], {}, {}, [dict(note, outcome='supported')], {})

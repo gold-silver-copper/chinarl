@@ -1,0 +1,1355 @@
+id	outcome	word	pinyin	source	ref	note
+ground:void	supported	空	kōng	kaikki	en-空-zh-character-GBMLhuUk (line 236, sense 1)	Empty or void aptly describes a tile with nothing there.
+ground:deep	supported	海	hǎi	cedict	cedict.js:64946 sense 2	Sea is a literal body of water here.
+called:deep	context					No game pinyin. Sea as a whole suggests open water but does not specify offshore waters.
+ground:shallow	context					The adjective shallow stands for shallow water; the noun is 浅滩.
+called:shallow	supported	水边	shuǐbiān	cedict	cedict.js:62214 sense 1	No game pinyin. Direct location at the edge of water.
+ground:water	supported	水	shuǐ	cedict	cedict.js:61938 sense 1	Ordinary water sense, not the river-name suffix.
+called:water	supported	河边	hébiān	kaikki	en-河邊-zh-noun-oWLSfnCL (line 38317, sense 1)	No game pinyin. Riverside directly names the riverbank.
+ground:lake	supported	湖	hú	cedict	cedict.js:66627 sense 1	The inland body of water is a lake.
+called:lake	context					No game pinyin. Lake plus the locative 上 naturally means on the lake.
+ground:falls	supported	瀑	pù	cedict	cedict.js:68457 sense 1	The pù reading directly names a waterfall.
+called:falls	supported	瀑布	pùbù	cedict	cedict.js:68458 sense 1	No game pinyin. Standard two-character waterfall noun.
+ground:beach	supported	滩	tān	cedict	cedict.js:68577 sense 1	Beach is distinct from the alternative rapids sense.
+called:beach	supported	海滩	hǎitān	kaikki	en-海灘-zh-noun-AV~x9RP- (line 43188, sense 1)	No game pinyin. A coastal beach is the intended seashore.
+ground:sand	supported	沙	shā	cedict	cedict.js:63025 sense 4	Sand as material, not the shoal sense.
+called:sand	context					No game pinyin. A river strand can form a sandy bank; sand is not specified.
+ground:desert	supported	漠	mò	cedict	cedict.js:67595 sense 1	Desert is the terrain sense, not indifference.
+called:desert	supported	大漠	dàmò	kaikki	en-大漠-zh-noun-yclkWfhR (line 101932, sense 1)	No game pinyin. A large desert fits without assuming the Gobi.
+ground:steppe	context					Open plain fits a steppe landscape; 草原 specifies grassland.
+called:steppe	supported	草原	cǎoyuán	kaikki	en-草原-zh-noun-AUOP8-ID (line 28092, sense 1)	No game pinyin. Steppe is explicitly included among grassland types.
+ground:grass	supported	草	cǎo	cedict	cedict.js:93567 sense 1	Living grass, distinct from straw.
+ground:moss	supported	苔	tái	kaikki	en-苔-zh-character-YJ3ldxcc (line 18791, sense 1)	Moss is explicitly included in the botanical sense at tái.
+ground:marsh	context					Pond or pool here cues 沼泽; Unihan also associates the glyph with swamps.
+called:marsh	supported	沼泽	zhǎozé	cedict	cedict.js:63410 sense 1	No game pinyin. Marsh is the ordinary wetland noun.
+ground:soil	supported	土	tǔ	kaikki	en-土-zh-character-Xoy3mWZC (line 4424, sense 1)	Literal soil rather than the abstract element earth.
+ground:rock	supported	石	shí	cedict	cedict.js:78790 sense 2	Stone as material at shí, not a unit of measure.
+called:rock	supported	山脚	shānjiǎo	kaikki	en-山腳-zh-noun-3-x6Fl4Y (line 91826, sense 1)	No game pinyin. Foothill is explicit beside the mountain-foot sense.
+ground:mountain	supported	山	shān	cedict	cedict.js:35432 sense 1	Mountain is a direct landform sense.
+called:mountain	supported	群山	qúnshān	cedict	cedict.js:87673 sense 1	No game pinyin. The collective noun names multiple mountains.
+ground:peak	supported	峰	fēng	cedict	cedict.js:35802 sense 1	The physical summit, not a figurative maximum.
+called:peak	supported	高峰	gāofēng	cedict	cedict.js:121038 sense 1	No game pinyin. A high summit fits; Chinese need not mark the English plural.
+ground:snow	supported	雪	xuě	cedict	cedict.js:115936 sense 1	Snow as precipitation or ground cover.
+called:snow	supported	雪原	xuěyuán	cedict	cedict.js:115947 sense 1	No game pinyin. Direct snowfield compound.
+ground:road	supported	路	lù	cedict	cedict.js:104548 sense 1	Physical road rather than route or journey.
+called:road	supported	路上	lùshang	cedict	cedict.js:104549 sense 1	No game pinyin. Literal on the road rather than figurative progress.
+ground:street	supported	街	jiē	cedict	cedict.js:97715 sense 1	Ordinary street in a settlement.
+ground:plaza	context					Brick or floor tile is apt; paving specifies how the brick is used.
+ground:slab	context					Board or plate indicates shape; stone requires 石板.
+ground:mosaic	supported	纹	wén	cedict	cedict.js:84419 sense 1	Pattern is included among visible lines and markings.
+ground:brocade	supported	锦	jǐn	cedict	cedict.js:111545 sense 1	Brocade directly names the patterned fabric.
+ground:array	context					Formation motivates the fantasy array; spirit is lore, not a sense of 阵.
+ground:bridge	supported	桥	qiáo	cedict	cedict.js:59107 sense 1	Direct noun for a bridge.
+ground:paddy	context					Mandarin 田 is a field; the explicit paddy sense is tagged Min. Use 水田 for precision.
+ground:field	supported	垄	lǒng	cedict	cedict.js:26702 sense 2	Raised soil forming a field ridge is explicit.
+ground:floor	supported	地	dì	kaikki	en-地-zh-character-5h18VYVP (line 4453, sense 2)	The dì reading includes the floor underfoot.
+ground:wall	supported	墙	qiáng	cedict	cedict.js:71110 sense 1	Literal structural wall.
+ground:rampart	supported	城	chéng	kaikki	en-城-zh-character-Hqc-bf0t (line 220, sense 1)	City wall is a distinct sense from the city itself.
+ground:palace	context					Palace names the building; the wall is inferred from its perimeter.
+ground:palisade	supported	栅	zhà	cedict	cedict.js:56976 sense 1	A palisade is a fence; Unihan specifically confirms palisade.
+ground:earth	context					Tamping or a rammer cues the material 夯土, not a standalone earth noun.
+ground:window	supported	窗	chuāng	cedict	cedict.js:81907 sense 1	Architectural window is direct.
+ground:tiles	supported	瓦	wǎ	cedict	cedict.js:73713 sense 1	Explicit roof tile, unlike a floor tile.
+ground:thatch	context					Cogon grass is used for thatching; the roof covering is metonymic.
+ground:gilded	context					First glyph of 琉璃瓦 suggests glaze but cannot independently name the tile.
+ground:felt	supported	毡	zhān	cedict	cedict.js:61496 sense 1	The fabric sense is felt.
+ground:ridge	supported	脊	jǐ	kaikki	en-脊-zh-character-2cBWA0Fs (line 18229, sense 2)	Ridge beam gives a direct architectural ridge sense.
+ground:brook	supported	溪	xī	cedict	cedict.js:66884 sense 2	A rivulet is a small brook.
+called:brook	context					No game pinyin. Brook plus 边 means beside the brook.
+ground:ravine	supported	涧	jiàn	cedict	cedict.js:68093 sense 1	Specifically a stream in mountainous terrain.
+called:ravine	supported	山涧	shānjiàn	cedict	cedict.js:35538 sense 1	No game pinyin. Full compound directly names a mountain stream.
+ground:great	context					River is direct; the intended scale comes from 大江.
+called:great	context					No game pinyin. Literal big plus river works without assuming the Yangtze proper name.
+ground:spring	supported	泉	quán	cedict	cedict.js:63481 sense 1	A spring producing a small stream fits the water source.
+called:spring	context					No game pinyin. Spring plus 边 places the scene beside the source.
+ground:pool	supported	潭	tán	cedict	cedict.js:67965 sense 1	Deep pool is explicit, unlike a generic pond.
+called:pool	supported	深潭	shēntán	kaikki	en-深潭-zh-noun-kkqkHFPs (line 55598, sense 1)	No game pinyin. Names a deep natural pool, not a pit.
+ground:bay	supported	湾	wān	cedict	cedict.js:68588 sense 1	Coastal bay rather than a mooring action.
+called:bay	supported	海湾	hǎiwān	cedict	cedict.js:65127 sense 1	No game pinyin. Generic bay, not the capitalized Persian Gulf entry.
+ground:islet	supported	洲	zhōu	cedict	cedict.js:64454 sense 2	River island is distinct from the continent sense.
+called:islet	context					No game pinyin. Small plus river islet forms a natural descriptive name.
+ground:canal	context					Artificial ditch or canal is literal; irrigation is its local function.
+ground:pond	supported	池	chí	cedict	cedict.js:62595 sense 1	Pond is a direct sense distinct from moat.
+ground:cliff	supported	崖	yá	cedict	cedict.js:35904 sense 1	Cliff and precipice are both explicit.
+called:cliff	supported	悬崖	xuányá	cedict	cedict.js:43368 sense 2	No game pinyin. Overhanging cliff fits the plural cliff landscape.
+ground:slope	supported	坡	pō	cedict	cedict.js:25249 sense 1	The landform noun denotes a slope.
+called:slope	supported	山坡	shānpō	cedict	cedict.js:35460 sense 1	No game pinyin. Hillside directly names sloping mountain ground.
+ground:hill	supported	丘	qiū	kaikki	en-丘-zh-character-fomZf8OE (line 749, sense 1)	Hill is explicit apart from mound or grave.
+called:hill	supported	丘陵	qiūlíng	cedict	cedict.js:3066 sense 1	No game pinyin. Collective hills is a direct translation.
+ground:ridgeway	revise					At gǎng this is a mound or post. For ridge use 冈 gāng or 岭 lǐng.
+called:ridgeway	revise					No game pinyin. A hillock is not necessarily a ridge; 山脊 directly denotes the ridge.
+ground:valley	supported	谷	gǔ	cedict	cedict.js:81436 sense 3	Selects the valley rather than grain sense.
+called:valley	supported	山谷	shāngǔ	cedict	cedict.js:35586 sense 1	No game pinyin. The compound directly names a valley.
+ground:gully	supported	沟	gōu	cedict	cedict.js:66847 sense 4	Gully is explicit alongside artificial ditches.
+called:gully	supported	沟壑	gōuhè	cedict	cedict.js:66848 sense 2	No game pinyin. A gulch is a deep gully; plural is natural here.
+ground:clay	supported	泥	ní	cedict	cedict.js:63907 sense 2	Clay is a separate material sense from mud.
+called:clay	context					No game pinyin. The compound denotes a mudflat; clay describes the local sediment.
+ground:path	supported	径	jìng	cedict	cedict.js:39981 sense 1	Path is a physical track, not the diameter sense.
+called:path	supported	小径	xiǎojìng	kaikki	en-小徑-zh-noun-lolVhFHl (line 83186, sense 1)	No game pinyin. Footpath is explicit among the trail senses.
+ground:highway	context					Road or path is direct; a major highway is a contextual specialization.
+called:highway	context					No game pinyin. Main avenue suggests a major road; the expressway gloss is Malaysia-specific.
+ground:cliffway	context					Timber trestlework cues the plank road named fully by 栈道.
+called:cliffway	supported	栈道	zhàndào	cedict	cedict.js:58020 sense 1	No game pinyin. Specifically a plank walkway on a cliff face.
+ground:causeway	context					A dike serves as a causeway only if it also carries a road.
+called:causeway	context					No game pinyin. Literally a long embankment; traversability supplies causeway.
+ground:lane	supported	巷	xiàng	cedict	cedict.js:36790 sense 1	Lane is the narrow street sense.
+ground:terrace	supported	台	tái	cedict	cedict.js:19190 sense 5	Terrace is explicit among the raised-platform senses.
+ground:stairs	context					A stair step is direct; stone material is inferred.
+ground:gallery	supported	廊	láng	kaikki	en-廊-zh-character-hNZ~rczb (line 6964, sense 1)	Covered corridor is a natural equivalent of covered walk.
+ground:saltpan	context					Salt marks the product; a salt pan is 盐田.
+ground:rubble	context					Gravel can depict debris, but 瓦砾 is the specific rubble noun.
+ground:ash	supported	灰	huī	cedict	cedict.js:68771 sense 1	Ash as residue, not its color.
+called:ash	supported	火山	huǒshān	cedict	cedict.js:68636 sense 1	No game pinyin. Volcano names the source region for the ash tile.
+ground:char	context					Scorched describes the surface; earth comes from the tile.
+ground:waste	supported	荒	huāng	kaikki	en-荒-zh-character-a-rQ9vvJ (line 18977, sense 1)	Wasteland is explicit as uncultivated land.
+ground:frieze	context					Wall cues the architectural screen; 影壁 specifies a spirit screen.
+ground:plaque	supported	匾	biǎn	kaikki	en-匾-zh-character-NOmUNGnS (line 2676, sense 2)	An inscribed plaque is distinct from the basket sense.
+ground:finial	revise					Alone this means mouth or kiss, not dragon. 鸱吻 names a ridge ornament.
+ground:couplet	context					The bound poetry sense gives couplet; the door placement is contextual.
+ground:waterway	context					Literary canal is apt; grand scale is extra, and the Grand Canal is 大运河.
+ground:reservoir	context					A pond may store water; 塘坝 makes a small reservoir explicit.
+called:reservoir	context					No game pinyin. Normally a pond; the specific reservoir sense is Hong Kong usage. 水库 is general.
+ground:rapids	supported	湍	tuān	kaikki	en-湍-zh-character-a0fnL8W7 (line 12378, sense 1)	Rapidly flowing turbulent water aptly denotes rapids.
+called:rapids	supported	急流	jíliú	kaikki	en-急流-zh-noun-c0LZV~pj (line 58892, sense 1)	No game pinyin. A rapid stream or torrent matches rapids.
+ground:estuary	supported	浦	pǔ	kaikki	en-浦-zh-character-borp0B41 (line 12060, sense 2)	River mouth is explicit in the delta sense, distinct from shore.
+called:estuary	supported	江口	jiāngkǒu	kaikki	en-江口-zh-noun-nilOBzjC (line 59452, sense 1)	No game pinyin. Literary common noun explicitly glossed river mouth, not Jiangkou county.
+ground:dyke	supported	圩	wéi	cedict	cedict.js:24817 sense 1	The wéi reading specifically denotes a dike.
+ground:dam	supported	坝	bà	cedict	cedict.js:25406 sense 3	Direct dam sense rather than a regional plain.
+ground:weir	supported	堰	yàn	cedict	cedict.js:25931 sense 1	Weir is explicit, not merely a bank.
+ground:lock	supported	闸	zhá	cedict	cedict.js:71184 sense 3	The water-control gate sense explicitly includes sluice gate.
+ground:wharf	context					The wharf sense is marked bound; suitable as a map glyph for a port.
+ground:ford	supported	津	jīn	cedict	cedict.js:64361 sense 4	Ford is explicit as a river crossing.
+ground:pontoon	context					Floating describes the structure; 浮桥 supplies the bridge.
+ground:ropebridge	context					Rope or cable marks the material of a 索桥.
+ground:archbridge	context					Arched names the shape, with bridge supplied by 拱桥.
+ground:balk	context					Raised earth between fields can serve as a path, as in 田埂.
+ground:track	supported	辙	zhé	cedict	cedict.js:106062 sense 1	The rut left by a wheel directly matches wheel track.
+ground:steps	supported	磴	dèng	kaikki	en-磴-zh-character-0PBqImgW (line 15770, sense 1)	Stone steps on a ledge or cliff match steps in rock.
+ground:trail	context					Literary footpath is direct; the forest setting is additional.
+ground:dune	context					A mound becomes a dune with the sand qualifier in 沙丘.
+called:dune	supported	沙丘	shāqiū	cedict	cedict.js:63030 sense 1	No game pinyin. Direct sand dune noun; plural is natural for an area.
+ground:scree	context					Gravel suggests loose fragments; scree additionally requires a slope.
+called:scree	context					No game pinyin. Broken rock plus slope is a transparent name for scree terrain.
+ground:litter	context					Leaf is direct; the ground position implies fallen leaves.
+called:litter	context					No game pinyin. Literally among trees, a natural place label for woodland.
+ground:tundra	context					Freezing cues the terrain state; frozen soil is 冻土.
+called:tundra	supported	冻原	dòngyuán	cedict	cedict.js:12806 sense 1	No game pinyin. Direct tundra term rather than frozen soil alone.
+ground:alpine	context					Open country suggests 草甸; the high mountain setting comes from the area name.
+called:alpine	context					No game pinyin. High mountain plus meadow forms an apt descriptive place name.
+ground:loess	supported	塬	yuán	cedict	cedict.js:26309 sense 1	Plateau especially associated with the northwestern loess region.
+called:loess	supported	黄土高原	HuángtǔGāoyuán	cedict	cedict.js:123001 sense 1	No game pinyin. The named Loess Plateau of northwest China matches the capitalized place label.
+ground:alkali	context					Alkali marks soil chemistry; flat terrain is inferred.
+called:alkali	revise					No game pinyin. Saline or alkaline soil is not necessarily salt flats. 盐滩 directly names them.
+ground:karst	context					A mountain range or pointed peak motivates the image; steepness and green are scenic.
+called:karst	context					No game pinyin. Stone peaks arranged like a forest form a descriptive karst name.
+ground:glacier	context					Ice represents glacier material; the ice mass itself is 冰川.
+called:glacier	supported	冰川	bīngchuān	cedict	cedict.js:12547 sense 1	No game pinyin. Glacier is the direct compound meaning.
+ground:tidal	context					Tide indicates exposure to seawater; flat shore is supplied by 潮滩.
+called:tidal	context					No game pinyin. Tide plus shoreline flat describes tidal flats compositionally.
+ground:reef	supported	礁	jiāo	cedict	cedict.js:79826 sense 1	Reef is direct without assuming coral.
+called:reef	supported	珊瑚礁	shānhújiāo	cedict	cedict.js:72893 sense 1	No game pinyin. The compound explicitly specifies coral reef.
+ground:hotspring	context					Hot water cues a spring; the hot-spring entry is under traditional 湯, not 汤.
+called:hotspring	supported	温泉	wēnquán	cedict	cedict.js:66949 sense 1	No game pinyin. Generic hot spring, not a county name.
+ground:lava	context					Melting by heat cues molten rock; 熔岩 names lava itself.
+called:lava	supported	火山	huǒshān	cedict	cedict.js:68636 sense 1	No game pinyin. Volcano directly names the landscape producing lava.
+ground:crater	revise					Flame is not a crater. 火山口 names the volcanic opening.
+ground:logs	context					Timber marks construction material; logs and wall are inferred.
+ground:masonry	context					Laying stones suggests masonry but does not specify dry construction or a wall.
+ground:wattle	context					Fence suggests a barrier; bamboo construction is a scene detail.
+ground:shingle	revise					A rafter supports a roof but is not its shingles. 木瓦 names a shingle.
+ground:slate	context					Plate suggests a flat covering; 石板瓦 specifies slate roofing.
+ground:sod	context					Grass suggests a turf covering; roof use is contextual.
+ground:pier	context					Trestlework suggests the support structure of a pier, fully 栈桥.
+ground:cavern	context					Cave identifies the space, not specifically the floor.
+ground:stone	context					Rock represents exposed bedrock but does not specify the underlying layer.
+ground:crypt	context					Tomb identifies the setting; floor is inferred from walkable ground.
+ground:slabs	context					Wall is literal; the tomb setting supplies the qualifier.
+terrain:岭	supported	岭	lǐng	cedict	cedict.js:36073 sense 1	Mountain range is explicit, distinct from a single ridge.
+terrain:岳	supported	岳	yuè	cedict	cedict.js:35729 sense 2	A high mountain is a natural reading of great mountain.
+terrain:巅	supported	巅	diān	cedict	cedict.js:36105 sense 1	Direct mountain summit noun.
+terrain:洋	supported	洋	yáng	cedict	cedict.js:64086 sense 1	Ocean as a body of water, not the adjective foreign.
+terrain:波	supported	波	bō	cedict	cedict.js:63765 sense 1	Literal water wave rather than storm.
+terrain:河	supported	河	hé	cedict	cedict.js:63180 sense 1	Generic river, not the Yellow River specifically.
+terrain:浪	supported	浪	làng	cedict	cedict.js:64821 sense 2	Breaker is explicit beside the general wave sense.
+terrain:砂	context					Sand and gravel suggest coarse texture, but no grain size is specified.
+terrain:卤	supported	卤	lǔ	cedict	cedict.js:67281 sense 4	Brine is a liquid sense distinct from salt and alkaline soil.
+terrain:碎	context					Broken fragments suggest rubble; stone is supplied by 碎石.
+terrain:璃	context					Colored glaze evokes a glazed tile; the complete object is 琉璃瓦.
+terrain:岫	revise					Peak and cave are separate senses, not a peak necessarily containing a cave.
+terrain:嶂	supported	嶂	zhàng	kaikki	en-嶂-zh-character-8nFmf-QN (line 6560, sense 1)	A barrier-like mountain range aptly describes a screen of cliffs.
+terrain:岑	supported	岑	cén	kaikki	en-岑-zh-character-9HFugvUk (line 6292, sense 1)	Literary sense explicitly combines small size and height.
+terrain:岵	context					Vegetation-covered mountain fits, but trees rather than other vegetation are inferred.
+terrain:屺	supported	屺	qǐ	kaikki	en-屺-zh-character-QP1xxwn8 (line 6264, sense 1)	A hill without vegetation is precisely a bare hill.
+terrain:冈	supported	冈	gāng	cedict	cedict.js:35664 sense 1	Direct ridge sense at gāng, unlike 岗 gǎng.
+terrain:峤	context					Highest peak is attested; Unihan supports pointed shape, not explicit in this sense.
+terrain:崮	supported	崮	gù	cedict	cedict.js:35967 sense 1	Steep sides and a flat top match the hill profile.
+terrain:嵎	context	嵎	yú	moe	/45670/heteronyms/0/definitions/0	MOE supports a bend in the mountains, not a geological fold.
+terrain:峪	supported	峪	yù	kaikki	en-峪-zh-character-sJH1S35u (line 6393, sense 1)	A glen is a valley or ravine in mountain country.
+terrain:麓	supported	麓	lù	cedict	cedict.js:122719 sense 1	Directly denotes the base of a hill.
+terrain:阪	supported	阪	bǎn	cedict	cedict.js:113552 sense 2	Hillside is explicit beside slope.
+terrain:坳	context					Hollow is direct; hillside location is supplied by the terrain.
+terrain:坪	supported	坪	píng	kaikki	en-坪-zh-character-BBpbf~mC (line 4545, sense 1)	Level ground is explicit, not the unit of area.
+terrain:壑	supported	壑	hè	cedict	cedict.js:26597 sense 2	A ravine is a deep gully.
+terrain:堑	context					Chasm is attested as a bound sense, suitable for a terrain glyph.
+terrain:矶	context					Traditional 磯 describes projecting shore rock; simplified 矶 has jetty and breakwater here.
+terrain:砾	context					Bound gravel sense fits the map symbol; independent pebbles entry is under 礫.
+terrain:碛	context					Traditional 磧 has desert; simplified entry gives rocks or moraine. Stony texture is contextual.
+terrain:壤	context					Soil is direct and Unihan includes loam; 壤土 specifies the soil type.
+terrain:尘	supported	尘	chén	cedict	cedict.js:26313 sense 1	Direct dust sense rather than earth generally.
+terrain:埃	supported	埃	āi	kaikki	en-埃-zh-character-3JhR7Iof (line 4661, sense 1)	Fine dust is explicit, distinct from the unit angstrom.
+terrain:坷	revise					Only attested within 坎坷 at kě; the single glyph does not name rough ground.
+terrain:圹	context					Traditional 壙 and Unihan support open wilderness; the simplified entry only gives tomb.
+terrain:垠	revise					Means boundary or limit. 无垠 supplies the missing negation for boundless.
+terrain:隰	supported	隰	xí	kaikki	en-隰-zh-character-gO0qvg~M (line 24850, sense 1)	Low wet land directly matches marshy ground.
+terrain:泽	context					Traditional 澤 gives marsh; the simplified senses of pool and dampness suggest wetland.
+terrain:洼	supported	洼	wā	cedict	cedict.js:81970 sense 1	A low-lying depression is sunken ground.
+terrain:薮	context					Marsh is direct; reeds are visual detail rather than required vegetation.
+terrain:淖	supported	淖	nào	kaikki	en-淖-zh-character-s0vZu-lt (line 12209, sense 1)	Mire is explicit among mud and slush senses.
+terrain:淤	supported	淤	yū	cedict	cedict.js:65722 sense 1	Direct sediment noun, not the act of silting up.
+terrain:滨	context					Bound shore or bank sense is apt as a water-edge glyph.
+terrain:湄	context					Literary bank or shore is direct; grasses are inferred.
+terrain:浒	supported	浒	hǔ	cedict	cedict.js:67288 sense 1	Riverbank is a natural waterside location.
+terrain:汀	context					A sandbank may form a spit, but shore attachment and shape are not specified.
+terrain:渚	supported	渚	zhǔ	cedict	cedict.js:66294 sense 1	An islet is a small island.
+terrain:汐	supported	汐	xī	cedict	cedict.js:62438 sense 2	Evening ebbtide directly supports evening tide.
+terrain:涛	supported	涛	tāo	cedict	cedict.js:68338 sense 1	Big wave naturally matches great wave.
+terrain:澜	supported	澜	lán	cedict	cedict.js:68521 sense 1	Swelling water is a billow, also confirmed by traditional 瀾.
+terrain:溟	context					Sea and dark are separate literary senses combined as a poetic image.
+terrain:漪	supported	漪	yī	cedict	cedict.js:67700 sense 1	A ripple on water is explicit.
+terrain:涟	supported	涟	lián	cedict	cedict.js:67687 sense 1	Ripple matches the plural surface pattern.
+terrain:泊	context					Lake is correct at pō; stillness is a scene detail.
+terrain:淀	supported	淀	diàn	kaikki	en-淀-zh-character-JM4-xVKn (line 12177, sense 1)	Shallow lake is explicit, separate from sedimentation.
+terrain:渊	context					Deep pool evokes an abyss; the exact abyss gloss is under traditional 淵.
+terrain:涡	supported	涡	wō	cedict	cedict.js:66400 sense 1	Eddy is explicit alongside whirlpool.
+terrain:漩	supported	漩	xuán	cedict	cedict.js:67698 sense 1	Direct whirlpool sense at xuán.
+terrain:流	supported	流	liú	kaikki	en-流-zh-character-HJ7p1vd4 (line 12017, sense 4)	Current is a noun here, not the verb to flow.
+terrain:涓	context					A small stream suggests a trickle; flow rate is not explicit.
+terrain:沫	supported	沫	mò	cedict	cedict.js:63167 sense 1	Foam is the literal water-surface sense.
+terrain:汊	supported	汊	chà	cedict	cedict.js:62434 sense 1	A branching stream forms a side channel.
+terrain:浜	supported	浜	bāng	cedict	cedict.js:64768 sense 2	Creek is explicit for a small waterway.
+terrain:泷	supported	泷	lóng	cedict	cedict.js:68508 sense 1	Rapids naturally correspond to white water.
+terrain:涞	supported	涞	lái	cedict	cedict.js:65967 sense 1	A brook is inherently a small stream.
+terrain:潴	supported	潴	zhū	cedict	cedict.js:68505 sense 1	A pool is an accumulation of standing water.
+terrain:陂	revise					Pond and mountain slope are distinct meanings; neither specifies a hillside pond.
+terrain:堤	supported	堤	dī	cedict	cedict.js:25908 sense 1	A dike is a water-retaining embankment.
+terrain:岬	supported	岬	jiǎ	cedict	cedict.js:35717 sense 2	Headland is the geographical cape sense.
+terrain:阡	context	阡	qiān	kaikki	en-阡-zh-character-ELGoycAE (line 24673, sense 1)	North-south is one interpretation. The map assigns this to field paths of either orientation.
+terrain:垄	supported	垄	lǒng	cedict	cedict.js:26702 sense 1	The dividing ridge between fields is explicit.
+terrain:渍	context					Floodwater suggests inundation; the field is the affected terrain, not the noun.
+terrain:塍	context					A raised field dyke can border a paddy; rice is not specified.
+terrain:畦	context					Small cultivated plot fits a bed; Unihan also associates it with vegetables.
+terrain:圃	context					Garden is direct; raising food for the kitchen is an extra detail.
+terrain:畴	supported	畴	chóu	cedict	cedict.js:75209 sense 1	Arable fields directly describe farmland.
+terrain:霰	supported	霰	xiàn	kaikki	en-霰-zh-character-tTGwxDFc (line 25009, sense 1)	Sleet is explicitly listed, though graupel is meteorologically more precise.
+terrain:皑	context					Snow-white is a descriptive adjective, not the noun snow.
+terrain:凌	supported	凌	líng	kaikki	en-凌-zh-character-TLCyUMYl (line 2166, sense 1)	Direct ice sense distinct from the verbs.
+terrain:冽	supported	冽	liè	kaikki	en-冽-zh-character-ML2uV5Ka (line 2150, sense 1)	Frigid or freezing aptly describes bitter cold.
+terrain:陌	supported	陌	mò	kaikki	en-陌-zh-character-WNCTlPJ6 (line 24727, sense 1)	An east-west footpath between fields fits the less specific label.
+terrain:途	supported	途	tú	kaikki	en-途-zh-character-70rEHDW1 (line 22859, sense 1)	Physical way or path rather than a method.
+terrain:衢	context					Intersection gives crossroads; great size is not inherent.
+terrain:磡	context	磡	kàn	cedict	cedict.js:79726 sense 1	The sea-cliff sense fits the coast but placement does not enforce that context.
+terrain:垣	context					Wall is direct; Unihan adds low, but the exact entries do not specify height.
+terrain:墉	supported	墉	yōng	cedict	cedict.js:26347 sense 1	Explicit fortified wall rather than an ordinary partition.
+terrain:堞	supported	堞	dié	cedict	cedict.js:25898 sense 1	Battlements directly match the singular feature.
+terrain:甍	supported	甍	méng	kaikki	en-甍-zh-character-dIf-wyNS (line 14524, sense 1)	A roof ridge beam is a ridgepole.
+terrain:椽	supported	椽	chuán	cedict	cedict.js:58167 sense 2	Rafter is explicit and distinct from a roof covering.
+terrain:甓	revise	甓	pì	moe	/95676/heteronyms/0/definitions/0	MOE gives brick, CEDICT glazed tile. Combining their details into glazed brick is not justified.
+terrain:墀	context					Courtyard is direct; the palace location is contextual.
+terrain:陛	context	陛	bì	kaikki	en-陛-zh-character-whLN9Qsx (line 24746, sense 2)	Throne steps fit a palace. Stairs outside a palace need a less specific label.
+terrain:牖	supported	牖	yǒu	cedict	cedict.js:71187 sense 2	Lattice window is explicit, distinct from the verb to enlighten.
+terrain:庭	supported	庭	tíng	kaikki	en-庭-zh-character-lT~1gehZ (line 6927, sense 1)	Literal courtyard rather than a law court.
+terrain:棂	context					Bound window lattice suggests its bars; 窗棂 is the full architectural noun.
+terrain:窟	supported	窟	kū	kaikki	en-窟-zh-character-Z3~1ihgd (line 16270, sense 2)	Den or lair is explicit, not merely a generic cavity.
+terrain:罅	context					Crack is direct; rock is the inferred surrounding material.
+terrain:隧	supported	隧	suì	cedict	cedict.js:114837 sense 1	Tunnel is an explicit underground passage.
+terrain:茔	context					Grave evokes a burial ground; cemetery is recorded under traditional 塋.
+terrain:圬	revise					To plaster is a verb and whitewash is distinct. 灰泥 denotes plaster material.
+thing:fir	replacement	冷杉	lěngshān	kaikki	en-冷杉-zh-noun-NDRUegLR (line 92293, sense 1)	Cold fir compound denotes fir generally, unlike Cunninghamia.
+thing:birch	replacement	桦树	huàshù	cedict	cedict.js:59081 sense 1	Full tree name avoids the bound birch stem.
+thing:maple	replacement	枫树	fēngshù	cedict	cedict.js:58226 sense 1	Compound names the maple without needing a genus gloss.
+thing:pagodaTree	replacement	槐树	huáishù	kaikki	en-槐樹-zh-noun-aEHK9G6V (line 42963, sense 1)	Full name identifies the pagoda tree, Styphnolobium japonicum.
+thing:zelkova	replacement	榉树	jǔshù	kaikki	en-櫸樹-zh-noun-8f1VGQd4 (line 263219, sense 1)	Full tree name identifies Japanese zelkova, Zelkova serrata.
+thing:chestnut	replacement	栗子树	lìzishù	kaikki	en-栗子樹-zh-noun-CBRM2ADl (line 96433, sense 1)	Explicit chestnut tree distinguishes the plant from its nut.
+thing:lacquer	replacement	漆树	qīshù	kaikki	en-漆樹-zh-noun-Haklp7Kb (line 201261, sense 1)	Names the lacquer tree rather than the coating or paint.
+thing:paulownia	replacement	泡桐	pāotóng	cedict	cedict.js:63726 sense 1	Specifies Paulownia rather than several unrelated tung trees.
+thing:toon	replacement	香椿	xiāngchūn	cedict	cedict.js:119698 sense 1	Chinese toon compound excludes tree of heaven.
+thing:persimmon	supported	柿	shì	cedict	cedict.js:56987 sense 1	Persimmon can denote the tree; the Mandarin plant entry confirms tree use.
+thing:jujube	replacement	枣树	zǎoshù	cedict	cedict.js:57979 sense 1	Explicit jujube tree avoids the bound date stem.
+thing:pear	replacement	梨树	líshù	cedict	cedict.js:57725 sense 1	Tree compound excludes the pear fruit reading.
+thing:apricot	replacement	杏树	xìngshù	cedict	cedict.js:55822 sense 1	Full apricot tree name avoids confusion with the fruit.
+thing:peach	replacement	桃树	táoshù	cedict	cedict.js:57403 sense 1	Explicit peach tree with one reading, not the fruit.
+thing:plum	supported	梅	méi	kaikki	en-梅-zh-character-GTvgLvmK (line 10471, sense 1)	Prunus mume is the Chinese plum grown for plum blossoms.
+thing:cherry	replacement	樱花	yīnghuā	cedict	cedict.js:59614 sense 1	Oriental cherry names the flowering tree, also confirmed by COW.
+thing:mulberry	replacement	桑树	sāngshù	cedict	cedict.js:57515 sense 1	Full mulberry tree name avoids a bound form.
+thing:bamboo	replacement	竹子	zhúzi	cedict	cedict.js:82356 sense 1	Independent noun for bamboo rather than its compound stem.
+thing:osmanthus	replacement	木犀	mùxi	cedict	cedict.js:55277 sense 1	Names osmanthus directly without the cassia reading.
+thing:camphor	replacement	樟树	zhāngshù	kaikki	en-樟樹-zh-noun-yiyXVhfe (line 142548, sense 1)	Full camphor tree name identifies Cinnamomum camphora.
+thing:nanmu	supported	楠	nán	kaikki	en-楠-zh-character-cSNhR8Ks (line 10730, sense 1)	Specifies nanmu trees of Machilus or Phoebe, not timber alone.
+thing:tangerine	replacement	橘树	júshù	cedict	cedict.js:59141 sense 1	Mandarin orange tree is the tangerine plant, not just its fruit.
+thing:pomelo	supported	柚	yòu	cedict	cedict.js:56777 sense 1	Citrus maxima is pomelo; COW explicitly confirms tree use.
+thing:palm	broader	棕树	zōngshù	cedict	cedict.js:57911 sense 1	Keeps palm tree but drops the unsupported windmill variety.
+thing:banyan	replacement	榕树	róngshù	cedict	cedict.js:58446 sense 1	Full tree name gives banyan without a species restriction.
+thing:lychee	replacement	荔枝	lìzhī	moe	/121412/heteronyms/0/definitions/0	MOE identifies the tree as well as its fruit. Use the plant sense here.
+thing:banana	supported	蕉	jiāo	kaikki	en-蕉-zh-character-rfY6EIft (line 19588, sense 3)	Plantain and banana sense explicitly includes the plant, not only fruit.
+thing:coconut	replacement	椰子	yēzi	cedict	cedict.js:58141 sense 1	Selects the coconut palm sense separately from the coconut nut.
+thing:椴	supported	椴	duàn	kaikki	en-椴-zh-character-GbRDhtkF (line 10674, sense 1)	Linden and lime tree are equivalent botanical names here.
+thing:榛	supported	榛	zhēn	kaikki	en-榛-zh-character-yDdUS04Q (line 10796, sense 1)	Independent hazel plant sense names Corylus heterophylla, distinct from its nut.
+thing:桧	replacement	杜松	dùsōng	kaikki	en-杜松-zh-noun-F4QDI-pZ (line 93047, sense 1)	Full noun denotes juniper without the bound Chinese juniper stem.
+thing:栎	replacement	麻栎	málì	cedict	cedict.js:122906 sense 1	Specifies sawtooth oak, Quercus acutissima, rather than oak generally.
+thing:槭	broader	槭树	qìshù	cedict	cedict.js:58654 sense 1	Retains maple but drops the unsupported painted species.
+thing:楸	supported	楸	qiū	kaikki	en-楸-zh-character-qC6jTq1v (line 10761, sense 1)	Explicit Manchurian catalpa sense identifies Catalpa bungei.
+thing:梓	supported	梓	zǐ	kaikki	en-梓-zh-character-haNCAMs- (line 10489, sense 1)	Independent Chinese catalpa sense matches Catalpa ovata, also confirmed by Unihan.
+thing:楝	replacement	苦楝	kǔliàn	cedict	cedict.js:93159 sense 1	Full chinaberry name identifies Melia azedarach directly.
+thing:樗	replacement	臭椿	chòuchūn	kaikki	en-臭椿-zh-noun-BuhwuiGs (line 140331, sense 1)	Names Ailanthus altissima rather than its whole family.
+thing:柘	replacement	柘树	zhèshù	cedict	cedict.js:56773 sense 1	Explicit silkworm thorn tree avoids the bound mulberry stem.
+thing:栾	supported	栾	luán	cedict	cedict.js:59676 sense 1	Koelreuteria paniculata is the golden rain tree.
+thing:楮	replacement	构树	gòushù	cedict	cedict.js:58570 sense 1	Full paper mulberry name agrees across sources on Broussonetia papyrifera.
+thing:槠	replacement	栲	kǎo	cedict	cedict.js:57103 sense 1	Explicit Castanopsis chinquapin avoids an ambiguous oak identification.
+thing:梧	replacement	梧桐	wútóng	cedict	cedict.js:57716 sense 2	Full Chinese parasol tree name agrees with Unihan on the short form.
+thing:榧	replacement	榧树	fěishù	kaikki	en-榧樹-zh-noun-SAY7xoan (line 315319, sense 1)	Tree compound specifies a torreya, Torreya grandis.
+thing:棠	supported	棠	táng	kaikki	en-棠-zh-character-uL881CMK (line 10578, sense 1)	Crabapple tree is explicit and independently supported by Unihan.
+thing:李	replacement	乌荆子李	wūjīngzilǐ	kaikki	en-烏荊子李-zh-noun-0w0WzGnG (line 280722, sense 1)	Specific damson name includes the tree as well as the fruit.
+thing:杜	supported	杜	dù	cedict	cedict.js:55868 sense 1	Botanical sense explicitly denotes a birchleaf pear tree.
+thing:楂	replacement	山楂	shānzhā	kaikki	en-山楂-zh-noun-8uhQcNh0 (line 34618, sense 1)	Full hawthorn name identifies Crataegus rather than a bound fruit-tree element.
+thing:榴	replacement	石榴	shíliu	cedict	cedict.js:78862 sense 1	Full pomegranate name also denotes the woody plant in Mandarin.
+thing:枇	replacement	枇杷	pípa	cedict	cedict.js:56386 sense 1	Selects loquat tree rather than the separate fruit sense.
+thing:柑	supported	柑	gān	kaikki	en-柑-zh-character-unrUZon5 (line 10227, sense 1)	Mandarin orange is explicit; the plant reading also covers the tree.
+thing:橙	supported	橙	chéng	cedict	cedict.js:59150 sense 1	Selects orange tree rather than color or fruit.
+thing:橼	replacement	香橼	xiāngyuán	cedict	cedict.js:119706 sense 1	Full citron name identifies Citrus medica without a cross-reference.
+thing:柠	replacement	柠檬	níngméng	kaikki	en-檸檬-zh-noun-toMt-M9O (line 34907, sense 1)	Full lemon noun explicitly includes the tree.
+thing:橄	replacement	油橄榄	yóugǎnlǎn	cedict	cedict.js:63310 sense 1	Specifies the true olive, Olea europaea, not Chinese olive.
+thing:桫	replacement	桫椤	suōluó	cedict	cedict.js:57545 sense 1	Full spinulose tree fern name excludes unrelated woody plants.
+thing:槟	replacement	槟榔	bīnglang	cedict	cedict.js:59539 sense 1	Betel palm is explicit in the full Areca catechu name.
+thing:桄	replacement	桄榔	guāngláng	cedict	cedict.js:57427 sense 1	Complete name identifies sugar palm, Arenga pinnata.
+thing:梭	replacement	梭梭	suōsuō	cedict	cedict.js:57735 sense 1	Reduplicated noun names saxaul rather than a weaving shuttle.
+thing:槲	replacement	槲树	húshù	cedict	cedict.js:58660 sense 2	Full tree name explicitly gives daimyo oak, Quercus dentata.
+thing:柞	broader	栎树	lìshù	cedict	cedict.js:59586 sense 1	Retains oak tree without claiming a tussah moth association.
+thing:楷	supported	楷	jiē	cedict	cedict.js:58381 sense 1	Chinese pistachio tree and Chinese pistache both name Pistacia chinensis.
+thing:枞	replacement	杉	shān	cedict	cedict.js:55664 sense 1	China fir denotes Cunninghamia lanceolata, not an Abies fir.
+thing:桕	replacement	乌桕	wūjiù	cedict	cedict.js:69208 sense 1	Full tallow tree name matches the short form and avoids ambiguity.
+thing:榔	replacement	榔榆	lángyú	cedict	cedict.js:58439 sense 1	Full elm name specifies Chinese or lacebark elm.
+thing:榈	replacement	蒲葵	púkuí	cedict	cedict.js:94976 sense 1	Chinese fan palm explicitly names a fan palm, Livistona chinensis.
+thing:檵	replacement	檵木	jìmù	cedict	cedict.js:59546 sense 1	Full shrub name identifies fringe flower, Loropetalum chinense.
+thing:杞	replacement	枸杞	gǒuqǐ	cedict	cedict.js:56655 sense 1	Wolfberry compound avoids the willow reading of the short form.
+thing:樆	supported	樆	lí	cedict	cedict.js:58795 sense 1	Rowan and mountain ash both denote Sorbus at this reading.
+thing:枥	broader	橡树	xiàngshù	cedict	cedict.js:59284 sense 1	Keeps oak and drops stable, which belongs to a separate sense.
+thing:篁	supported	篁	huáng	cedict	cedict.js:83086 sense 2	Bamboo grove describes the same stand of bamboo as a thicket.
+thing:箬	replacement	箬竹	ruòzhú	kaikki	en-箬竹-zh-noun-nkawIAS9 (line 261354, sense 1)	Full bamboo name specifies the large leaves, consistent with Unihan.
+thing:mushroom	replacement	蘑菇	mógu	cedict	cedict.js:96130 sense 1	Independent mushroom noun avoids the bound form and verbal senses.
+thing:fern	replacement	蕨类	juélèi	cedict	cedict.js:95370 sense 1	Botanical fern term is not confined to bracken.
+thing:lingzhi	replacement	灵芝	língzhī	cedict	cedict.js:116885 sense 1	Full name specifies lingzhi or reishi mushroom rather than grass.
+thing:orchid	replacement	兰花	lánhuā	cedict	cedict.js:96184 sense 2	Full flower name directly denotes an orchid.
+thing:菌	supported	菌	jùn	kaikki	en-菌-zh-character-jfUEiK0T (line 19125, sense 1)	Toadstool is explicit at the mushroom reading, not the bacterium reading.
+thing:苓	replacement	茯苓	fúlíng	kaikki	en-茯苓-zh-noun-NQx~ok9g (line 44914, sense 1)	Full poria name identifies the fungus Wolfiporia extensa.
+thing:薇	supported	薇	wēi	cedict	cedict.js:95489 sense 1	Osmunda regalis is royal fern, with the species confirmed by Unihan.
+thing:萱	replacement	萱草	xuāncǎo	cedict	cedict.js:94478 sense 2	Full plant name gives daylily without a color restriction.
+thing:芷	replacement	白芷	báizhǐ	cedict	cedict.js:76407 sense 1	Names Dahurian angelica as a plant, not its medicinal root.
+thing:芎	broader	香草	xiāngcǎo	cedict	cedict.js:119771 sense 1	Retains an aromatic herb but drops lovage; Sichuan lovage is a different plant.
+thing:芪	replacement	黄耆	huángqí	cedict	cedict.js:123123 sense 1	Full milk vetch name denotes the plant rather than medicinal root.
+thing:葛	supported	葛	gé	cedict	cedict.js:94721 sense 1	Pueraria lobata is kudzu; the cloth sense is separate.
+thing:蔓	replacement	蔓生植物	mànshēngzhíwù	cedict	cedict.js:95233 sense 1	Explicit creeper plant rather than just a climbing stem.
+thing:莓	broader	草莓	cǎoméi	kaikki	en-草莓-zh-noun-aMpGLulO (line 37810, sense 1)	Strawberry includes the plant but does not claim wild origin.
+thing:笋	replacement	竹笋	zhúsǔn	kaikki	en-竹筍-zh-noun-If04bKKb (line 50640, sense 1)	Full compound explicitly denotes bamboo shoots in the plural.
+thing:荨	replacement	荨麻	qiánmá	cedict	cedict.js:95324 sense 1	Full nettle noun replaces a compound-only character.
+thing:藓	broader	苔藓	táixiǎn	cedict	cedict.js:93028 sense 1	Retains moss but drops the unsupported feather type.
+thing:堇	supported	堇	jǐn	cedict	cedict.js:25884 sense 3	Botanical violet sense excludes the clay reading.
+thing:菟	replacement	菟丝	tùsī	kaikki	en-菟絲-zh-noun--eKu37bW (line 173330, sense 2)	Full name identifies dodder generally rather than its seeds.
+thing:茱	replacement	茱萸	zhūyú	cedict	cedict.js:93461 sense 1	Cornel is dogwood of genus Cornus, matching the Unihan identification.
+thing:荆	supported	荆	jīng	cedict	cedict.js:93656 sense 1	Chaste tree is explicitly included alongside its berry.
+thing:鹃	replacement	杜鹃花	dùjuānhuā	kaikki	en-杜鵑花-zh-noun-3l1Pei5W (line 42075, sense 1)	Flower compound identifies azalea rather than the cuckoo.
+thing:芨	replacement	白及	báijí	kaikki	en-白及-zh-noun-4yfB0vVf (line 47880, sense 1)	Bletilla striata is the hyacinth orchid; full name has one reading.
+thing:蘑	replacement	洋蘑菇	yángmógu	kaikki	en-洋蘑菇-zh-noun-qDmwslsM (line 39698, sense 3)	Field mushroom sense identifies Agaricus campestris, not button mushroom.
+thing:莽	replacement	八角	bājiǎo	kaikki	en-八角-zh-noun-0zsjwRH4 (line 29055, sense 2)	Names the star anise plant Illicium verum, not its toxic relatives.
+thing:莪	supported	莪	é	cedict	cedict.js:93854 sense 1	Zedoary is explicit and identified as Curcuma zedoaria.
+thing:蘖	replacement	新芽	xīnyá	cedict	cedict.js:51815 sense 1	Direct new shoot noun does not require regrowth after cutting.
+thing:荏	replacement	紫苏	zǐsū	kaikki	en-紫蘇-zh-noun-4rTkQ0Hd (line 51519, sense 1)	Full perilla name also means shiso, consistent with Perilla frutescens.
+thing:荪	replacement	茅香	máoxiāng	kaikki	en-茅香-zh-noun-dUMgpZN8 (line 192751, sense 1)	Sweetgrass species is explicit rather than fragrant grass generally.
+thing:蔹	supported	蔹	liǎn	cedict	cedict.js:96140 sense 3	Creeper is a natural equivalent of creeping vine.
+thing:萚	replacement	落叶	luòyè	kaikki	en-落葉-zh-noun-0VipvDaH (line 48916, sense 1)	Fallen leaves noun excludes bark and the verb for shedding leaves.
+thing:桠	supported	桠	yā	cedict	cedict.js:58124 sense 1	A forking branch is a forked branch, also confirmed by Unihan.
+thing:根	broader	树根	shùgēn	cedict	cedict.js:59037 sense 1	Keeps tree roots without claiming they are bare.
+thing:株	replacement	原木	yuánmù	kaikki	en-原木-zh-noun-TiILSAM9 (line 182818, sense 1)	A log is cut timber, not a living trunk or rooted stump.
+thing:枝	broader	树枝	shùzhī	cedict	cedict.js:59035 sense 1	Retains a tree branch without asserting it has fallen.
+thing:chrysanthemum	replacement	菊花	júhuā	cedict	cedict.js:93948 sense 1	Full chrysanthemum noun avoids the bound flower stem.
+thing:peony	replacement	芍药	sháoyào	cedict	cedict.js:92628 sense 1	Full Chinese peony name identifies Paeonia lactiflora.
+thing:rose	broader	玫瑰花	méiguīhuā	cedict	cedict.js:72834 sense 1	Retains rose without asserting wild origin or a particular species.
+thing:mugwort	supported	艾	ài	kaikki	en-艾-zh-character-2CaXRBcz (line 18668, sense 1)	Mugwort is explicit, distinct from the moxa made from its leaves.
+thing:wormwood	supported	蒿	hāo	kaikki	en-蒿-zh-character-PI6HHZDg (line 19416, sense 1)	Wormwood is explicitly included among Artemisia plants.
+thing:sunflower	replacement	向日葵	xiàngrìkuí	cedict	cedict.js:20278 sense 1	Sunflower compound specifies Helianthus annuus rather than assorted herbs.
+thing:芸	supported	芸	yún	cedict	cedict.js:92984 sense 1	Common rue is Ruta graveolens, consistent with Unihan.
+thing:茉	replacement	茉莉	mòlì	cedict	cedict.js:93410 sense 1	Complete jasmine noun replaces a compound-only syllable.
+thing:芙	replacement	木芙蓉	mùfúróng	cedict	cedict.js:55296 sense 1	Cotton rose hibiscus is explicitly Hibiscus mutabilis, not lotus.
+thing:菀	replacement	紫菀	zǐwǎn	cedict	cedict.js:84837 sense 1	Full botanical name identifies aster rather than a cross-reference.
+thing:薰	replacement	罗勒	luólè	cedict	cedict.js:87201 sense 1	Sweet basil is Ocimum basilicum, not tonka or fragrant grass.
+thing:苜	replacement	苜蓿	mùxu	cedict	cedict.js:93061 sense 2	Full alfalfa name also means lucerne, not clover.
+thing:莠	replacement	狗尾草	gǒuwěicǎo	cedict	cedict.js:71922 sense 1	Full green foxtail name matches Setaria viridis.
+thing:芒	supported	芒	máng	cedict	cedict.js:92634 sense 4	Miscanthus sinensis is Chinese silvergrass, distinct from grain awns.
+thing:莎	replacement	薹草	táicǎo	cedict	cedict.js:95665 sense 1	Independent sedge noun avoids a compound-only reading.
+thing:蓬	supported	蓬	péng	cedict	cedict.js:95146 sense 1	Fleabane is explicit; the family qualifier does not alter the name.
+thing:蓍	supported	蓍	shī	cedict	cedict.js:95125 sense 1	Yarrow is explicitly identified as Achillea millefolium.
+thing:荼	supported	荼	tú	cedict	cedict.js:93761 sense 2	Common sowthistle is Sonchus oleraceus, a sow thistle.
+thing:苔	replacement	石蕊	shíruǐ	cedict	cedict.js:78930 sense 1	This is the reindeer moss sense, a lichen, not general moss.
+thing:葶	replacement	山荠	shānjì	kaikki	en-山薺-zh-noun-Mo~ROoIV (line 298873, sense 1)	Full whitlow grass name identifies Draba without a doubtful species spelling.
+thing:蒺	replacement	蒺藜	jíli	cedict	cedict.js:95014 sense 1	Full puncture vine name identifies Tribulus terrestris rather than a barbed object.
+thing:苁	replacement	肉苁蓉	ròucōngróng	kaikki	en-肉蓯蓉-zh-noun-mkDGCUZ0 (line 90101, sense 1)	Full desert broomrape name identifies Cistanche deserticola, consistent with Unihan.
+thing:thorn	supported	棘	jí	kaikki	en-棘-zh-character-Xoa6prHN (line 10568, sense 2)	Thorny bush or bramble explicitly denotes the plant, not isolated thorns.
+thing:苗	supported	苗	miáo	cedict	cedict.js:93033 sense 1	Seedling is explicit in the young plant sense.
+thing:蕾	replacement	花蕾	huālěi	cedict	cedict.js:92915 sense 2	Full compound specifies a flower bud.
+thing:葩	broader	花朵	huāduǒ	cedict	cedict.js:92826 sense 1	Flower drops the unsupported greatness claim.
+thing:稂	broader	野草	yěcǎo	cedict	cedict.js:110379 sense 1	A wild grass may be a weed. A particular millet species is not established.
+thing:菁	replacement	韭菜花	jiǔcàihuā	cedict	cedict.js:117681 sense 1	Full chive-flower name specifies the Chinese leek identified by Kaikki.
+thing:苞	supported	苞	bāo	cedict	cedict.js:93062 sense 1	A bud is by nature unopened.
+thing:茨	replacement	蒺藜	jíli	cedict	cedict.js:95014 sense 1	Full plant name identifies puncture vine rather than a spiked object.
+thing:芗	replacement	香草	xiāngcǎo	cedict	cedict.js:119771 sense 1	Aromatic herb matches fragrant herb without requiring culinary use.
+thing:reed	replacement	芦苇	lúwěi	cedict	cedict.js:96008 sense 1	Full reed name avoids a bound form.
+thing:cattail	replacement	香蒲	xiāngpú	cedict	cedict.js:119781 sense 4	Compound explicitly names cattail among marsh plants.
+thing:duckweed	replacement	浮萍	fúpíng	cedict	cedict.js:64900 sense 1	Independent duckweed noun confirmed by both dictionaries.
+thing:caltrop	supported	菱	líng	kaikki	en-菱-zh-character-6JIk9SAv (line 19173, sense 1)	Water chestnut here refers to Trapa, not the sedge 荸荠.
+thing:芦	broader	芦苇	lúwěi	cedict	cedict.js:96008 sense 1	Reed drops the unsupported height claim.
+thing:荻	broader	芒草	mángcǎo	cedict	cedict.js:92643 sense 1	Miscanthus retains the grass group confirmed by Kaikki and Unihan without plume or species claims.
+thing:蓼	supported	蓼	liǎo	kaikki	en-蓼-zh-character-sgPAifha (line 19491, sense 1)	Kaikki explicitly includes knotweed alongside smartweed.
+thing:菖	replacement	菖蒲	chāngpú	cedict	cedict.js:93981 sense 2	Full plant name gives sweet flag directly.
+thing:蔺	replacement	灯心草	dēngxīncǎo	cedict	cedict.js:70588 sense 1	Both dictionaries give rush for this botanical name.
+thing:菰	supported	菰	gū	kaikki	en-菰-zh-character-~KO4D-Tg (line 19171, sense 1)	Manchurian wild rice is the wild rice species meant here.
+thing:荷	replacement	睡莲	shuìlián	cedict	cedict.js:78335 sense 1	Water lily is explicit rather than lotus.
+thing:荇	replacement	荇菜	xìngcài	cedict	cedict.js:93565 sense 1	Full name identifies the yellow floating heart species.
+thing:芡	supported	芡	qiàn	cedict	cedict.js:92678 sense 2	Fox nut differs only in spacing from foxnut.
+thing:莼	replacement	莼菜	chúncài	cedict	cedict.js:95205 sense 1	The complete plant name identifies edible water shield.
+thing:藻	broader	水草	shuǐcǎo	cedict	cedict.js:62176 sense 1	Aquatic plants retain the habitat without claiming weed status.
+thing:珊	replacement	珊瑚	shānhú	cedict	cedict.js:72892 sense 1	Both dictionaries name coral with the complete compound.
+thing:苕	replacement	芦竹	lúzhú	kaikki	en-蘆竹-zh-noun-G-9JWXJC (line 126001, sense 1)	Use the giant reed sense of Arundo rather than generic reed grass.
+thing:葭	supported	葭	jiā	cedict	cedict.js:94806 sense 1	Young reed naturally describes the literary reed shoot.
+thing:蒹	broader	蒹	jiān	cedict	cedict.js:95009 sense 1	Reed is attested without a claim about ear development.
+thing:萑	broader	芦荻	lúdí	kaikki	en-蘆荻-zh-noun-cNU86EXH (line 234001, sense 1)	A reed group including silvergrass; a particular species is not established.
+thing:蒯	broader	蒯	kuǎi	cedict	cedict.js:94952 sense 1	Rush is supported without assuming use in matting.
+thing:蒻	supported	蒻	ruò	kaikki	en-蒻-zh-character-CpONsUu8 (line 19410, sense 1)	Kaikki gives young cattail directly and CEDICT confirms the stage.
+thing:菡	replacement	菡萏	hàndàn	kaikki	en-菡萏-zh-noun-RNesi173 (line 144342, sense 1)	The literary compound especially denotes an unopened lotus flower.
+thing:蕖	replacement	莲花	liánhuā	cedict	cedict.js:95188 sense 1	Lotus flower names the bloom rather than just the plant.
+thing:莙	broader	水草	shuǐcǎo	cedict	cedict.js:62176 sense 1	Aquatic plants omit the unsupported river habitat and weed status.
+thing:wheat	replacement	小麦	xiǎomài	cedict	cedict.js:34688 sense 1	The specific cereal name separates wheat from barley and oats.
+thing:rice	supported	稻	dào	cedict	cedict.js:81398 sense 2	The species identifies the rice crop without changing the common name.
+thing:greens	replacement	蔬菜	shūcài	cedict	cedict.js:95307 sense 1	Full vegetable term avoids the prepared-dish reading.
+thing:beans	replacement	豆子	dòuzi	cedict	cedict.js:102036 sense 1	Independent bean noun fits the plural crop label.
+thing:melon	supported	瓜	guā	cedict	cedict.js:73666 sense 1	Melon is expressly included in the fruit sense.
+thing:hemp	replacement	火麻	huǒmá	cedict	cedict.js:68766 sense 1	Both sources identify hemp without including flax.
+thing:chives	replacement	韭菜	jiǔcài	cedict	cedict.js:117679 sense 1	Full crop name identifies garlic chives by species.
+thing:粱	replacement	高粱	gāoliáng	cedict	cedict.js:121189 sense 1	Both dictionaries agree on sorghum for this compound.
+thing:荞	replacement	荞麦	qiáomài	cedict	cedict.js:95344 sense 1	Full buckwheat name avoids the unrelated mallow reading.
+thing:薯	replacement	甘薯	gānshǔ	cedict	cedict.js:73889 sense 1	Species-specific sense identifies sweet potato rather than yam.
+thing:茄	replacement	茄子	qiézi	cedict	cedict.js:93375 sense 2	Full vegetable name has a direct aubergine sense.
+thing:椒	supported	椒	jiāo	cedict	cedict.js:58128 sense 1	Generic pepper is explicit without choosing chili or Sichuan pepper.
+thing:萝	replacement	萝卜	luóbo	cedict	cedict.js:96219 sense 1	The compound names radish rather than an unrelated plant.
+thing:芹	replacement	芹菜	qíncài	cedict	cedict.js:92998 sense 1	Full celery name identifies Apium graveolens.
+thing:菠	replacement	菠菜	bōcài	cedict	cedict.js:94034 sense 1	Independent vegetable sense names spinach directly.
+thing:莴	replacement	莴苣	wōjù	cedict	cedict.js:94482 sense 1	Full lettuce name replaces a compound reference.
+thing:葡	replacement	葡萄	pútao	cedict	cedict.js:94746 sense 1	Whole fruit name gives grape with contextual plural.
+thing:蔗	replacement	甘蔗	gānzhe	cedict	cedict.js:73887 sense 1	Sugar cane matches sugarcane regardless of spacing.
+thing:苎	replacement	苎麻	zhùmá	cedict	cedict.js:93205 sense 1	The compound denotes the ramie plant rather than its fiber.
+thing:蓝	supported	蓝	lán	cedict	cedict.js:95697 sense 2	Botanical sense denotes indigo as a plant, not dye or color.
+thing:茴	replacement	茴香	huíxiāng	cedict	cedict.js:93473 sense 1	The complete herb name gives fennel independently.
+thing:芫	replacement	芫荽	yánsui	cedict	cedict.js:92704 sense 1	Full coriander name fixes the first syllable and excludes daphne.
+thing:苋	supported	苋	xiàn	cedict	cedict.js:93847 sense 1	The genus annotation simply identifies amaranth.
+thing:稗	supported	稗	bài	cedict	cedict.js:81274 sense 1	Barnyard millet is named before its scientific identification.
+thing:秧	replacement	稻秧	dàoyāng	kaikki	en-稻秧-zh-noun---GuSjIV (line 177759, sense 1)	The compound names rice seedlings specifically, not any sprout.
+thing:糯	replacement	糯米	nuòmǐ	kaikki	en-糯米-zh-noun-X1C6OMBM (line 51401, sense 1)	Kaikki identifies sticky rice with the full glutinous rice noun.
+thing:粳	replacement	粳稻	jīngdào	cedict	cedict.js:83662 sense 1	Name the japonica crop directly. Do not infer that every short-grained rice is japonica.
+thing:稷	replacement	谷子	gǔzi	kaikki	en-穀子-zh-noun-Son4x9Eq (line 42610, sense 1)	Crop sense specifically identifies foxtail millet and its unhulled grain.
+thing:禾	broader	谷物	gǔwù	kaikki	en-穀物-zh-noun-jH5qF2dL (line 61891, sense 1)	Use a cereal crop, not a harvested grain. The growth stage is not specified.
+thing:蓖	replacement	蓖麻	bìmá	cedict	cedict.js:95138 sense 1	Use the growing castor plant in the field, not its harvested beans.
+thing:苴	broader	大麻	dàmá	cedict	cedict.js:28475 sense 1	Hemp is secure; the archaic seed-bearing sense has multiple entry readings in Kaikki.
+thing:瓠	replacement	葫芦	húlu	cedict	cedict.js:94790 sense 1	Full gourd name explicitly includes calabash.
+thing:匏	broader	匏	páo	cedict	cedict.js:16000 sense 1	Bottle gourd is secure but drinking use is unspecified.
+thing:瓞	supported	瓞	dié	cedict	cedict.js:73698 sense 1	Literary small melon permits the plural little melons.
+thing:藕	replacement	莲藕	lián'ǒu	cedict	cedict.js:95196 sense 1	Full compound directly names lotus root.
+thing:葫	replacement	葫芦	húlu	cedict	cedict.js:94790 sense 1	Compound names bottle gourd independently of the reference character.
+thing:tea	replacement	茶树	cháshù	cedict	cedict.js:93493 sense 2	Species identifies the tea bush rather than leaves or drink.
+thing:dead	replacement	枯树	kūshù	cedict	cedict.js:56605 sense 1	Compound supplies the tree noun and withered condition.
+thing:boulder	replacement	磐石	pánshí	cedict	cedict.js:79693 sense 1	Full rock name specifies a boulder under lowercase Mandarin.
+thing:iron	replacement	铁矿	tiěkuàng	cedict	cedict.js:112114 sense 1	Ore sense distinguishes iron-bearing material from metal and mine.
+thing:copper	replacement	铜矿	tóngkuàng	cedict	cedict.js:111167 sense 2	Selects copper ore rather than the separate mine sense.
+thing:tin	replacement	锡矿	xīkuàng	cedict	cedict.js:111594 sense 1	Mineral compound names tin ore rather than elemental tin.
+thing:silver	replacement	银矿	yínkuàng	kaikki	en-銀礦-zh-noun-ES7rAIAA (line 59178, sense 2)	Kaikki distinguishes silver ore from the silver mine.
+thing:gold	replacement	金矿	jīnkuàng	cedict	cedict.js:110651 sense 2	Ore sense excludes both gold metal and the mine.
+thing:salt	replacement	岩盐	yányán	cedict	cedict.js:35711 sense 1	Compound distinguishes rock salt from salt in general.
+thing:crystal	replacement	水晶	shuǐjīng	cedict	cedict.js:62042 sense 1	The full crystal name selects the mineral.
+thing:door	supported	门	mén	cedict	cedict.js:112599 sense 1	Door is explicitly listed in the physical opening sense.
+thing:gate	replacement	大门	dàmén	cedict	cedict.js:28361 sense 3	Compound has a distinct gate sense suitable for an entrance.
+thing:bed	supported	床	chuáng	cedict	cedict.js:38051 sense 1	Furniture sense explicitly names a bed for lying down.
+thing:stove	supported	灶	zào	cedict	cedict.js:68881 sense 1	A kitchen stove matches the physical stove label.
+thing:jar	replacement	水缸	shuǐgāng	cedict	cedict.js:62163 sense 1	Compound specifies a jar intended for water.
+thing:shelf	replacement	架子	jiàzi	cedict	cedict.js:56633 sense 1	Independent furniture noun has an explicit shelf sense.
+thing:book	replacement	书籍	shūjí	cedict	cedict.js:54236 sense 1	Collective noun directly denotes books.
+thing:wine	supported	酒	jiǔ	cedict	cedict.js:109571 sense 1	Wine is explicit; rice wine is typical but not required.
+thing:forge	replacement	熔炉	rónglú	cedict	cedict.js:70292 sense 2	Compound has an explicit forge sense beyond generic furnace.
+thing:loom	replacement	织布机	zhībùjī	cedict	cedict.js:86717 sense 1	Full weaving-machine name directly denotes a loom.
+thing:throne	replacement	王座	wángzuò	cedict	cedict.js:72704 sense 1	Royal seat compound denotes a throne rather than an ordinary seat.
+thing:well	replacement	水井	shuǐjǐng	cedict	cedict.js:61951 sense 1	Full name specifies a water well.
+thing:stall	replacement	摊位	tānwèi	cedict	cedict.js:49731 sense 1	Stall noun names a vendor booth rather than a spreading action.
+thing:tent	replacement	帐篷	zhàngpeng	cedict	cedict.js:37234 sense 1	Complete tent noun excludes curtains and canopies.
+thing:hay	replacement	草垛	cǎoduò	kaikki	en-草垛-zh-noun-R73rznXJ (line 145065, sense 1)	Kaikki identifies a haystack rather than an unspecified pile.
+thing:mill	replacement	磨盘	mòpán	kaikki	en-磨盤-zh-noun-E2etviUa (line 159496, sense 1)	Kaikki names a millstone and CEDICT confirms the lower stone.
+thing:buddha	replacement	佛像	fóxiàng	cedict	cedict.js:7273 sense 2	Buddha statue gives the physical depiction rather than a proper name.
+thing:censer	broader	香炉	xiānglú	cedict	cedict.js:119751 sense 1	Incense burner is secure but bronze material is not.
+thing:bell	supported	钟	zhōng	cedict	cedict.js:111735 sense 3	Bell sense explicitly allows a large bell, matching great in size.
+thing:pagoda	supported	塔	tǎ	cedict	cedict.js:26125 sense 1	Pagoda is expressly included in the architectural sense.
+thing:mat	supported	席	xí	cedict	cedict.js:37215 sense 1	A woven mat is the physical mat intended here.
+thing:grave	replacement	坟头	féntóu	cedict	cedict.js:26550 sense 1	Burial mound matches grave mound without combining distinct senses.
+thing:stele	replacement	石碑	shíbēi	cedict	cedict.js:78906 sense 2	Compound specifies a stone tablet for an inscription.
+thing:warrior	broader	陶俑	táoyǒng	kaikki	en-陶俑-zh-noun-TL37NF55 (line 242481, sense 1)	Terracotta funerary figure retains the material but omits the warrior role.
+thing:bones	replacement	骨头	gǔtou	cedict	cedict.js:120734 sense 1	Full bone noun allows contextual plural bones.
+thing:chain	replacement	链条	liàntiáo	cedict	cedict.js:111890 sense 1	Complete physical chain noun avoids a bound form.
+thing:bars	broader	铁栏	tiělán	cedict	cedict.js:112097 sense 3	Bars are explicit but prison use is unspecified.
+thing:silkworm	supported	蚕	cán	cedict	cedict.js:97321 sense 1	Insect noun applies equally to one or several silkworms.
+thing:cocoon	replacement	蚕茧	cánjiǎn	cedict	cedict.js:97332 sense 1	Compound names the silkworm cocoon in the silk context.
+thing:silk	replacement	丝线	sīxiàn	cedict	cedict.js:85474 sense 1	Compound specifies silk in thread form rather than raw material.
+thing:satin	replacement	丝绸	sīchóu	cedict	cedict.js:85468 sense 1	Full textile name explicitly denotes silk cloth.
+thing:dye	replacement	大染缸	dàrǎngāng	cedict	cedict.js:27922 sense 1	Literal large dyeing vat sense identifies the vessel rather than the action.
+thing:clayware	broader	土坯	tǔpī	cedict	cedict.js:24652 sense 3	Unfired earthenware preserves firing stage without specifying pots.
+thing:pottery	replacement	陶器	táoqì	kaikki	en-陶器-zh-noun-vQDU0rVU (line 28611, sense 1)	Kaikki explicitly includes earthenware in this pottery noun.
+thing:wheel	replacement	轮子	lúnzi	cedict	cedict.js:105737 sense 1	Independent wheel noun separates the object from disks and rings.
+thing:yeast	replacement	酒曲	jiǔqū	cedict	cedict.js:109672 sense 1	The winemaking starter is meant here; the English gloss need not imply a pure yeast culture.
+thing:vat	replacement	酒缸	jiǔgāng	cedict	cedict.js:109640 sense 1	Compound explicitly names a jar for wine.
+thing:teapot	replacement	茶壶	cháhú	cedict	cedict.js:93485 sense 1	The compound specifies tea rather than just a pot.
+thing:pulp	replacement	纸浆	zhǐjiāng	cedict	cedict.js:84636 sense 1	Compound identifies papermaking pulp rather than any thick liquid.
+thing:saw	replacement	锯子	jùzi	cedict	cedict.js:111381 sense 1	Full tool name distinguishes the saw from the cutting action.
+thing:axe	replacement	斧头	fǔtóu	cedict	cedict.js:51457 sense 1	Full tool name gives ax, the alternate spelling of axe.
+thing:stump	replacement	树桩	shùzhuāng	cedict	cedict.js:59040 sense 1	Compound specifies a tree stump rather than a stake.
+thing:cheese	replacement	奶酪	nǎilào	cedict	cedict.js:29859 sense 1	Independent food name specifies cheese rather than general dairy products.
+thing:scales	replacement	天平	tiānpíng	cedict	cedict.js:28606 sense 1	Balance noun directly names weighing scales without a mixed reading.
+thing:chisel	replacement	凿子	záozi	cedict	cedict.js:112296 sense 1	Complete tool noun avoids the bound form and verb.
+thing:statue	replacement	雕像	diāoxiàng	cedict	cedict.js:115331 sense 2	A carved statue matches the finished carving rather than its manufacture.
+thing:hive	replacement	蜂箱	fēngxiāng	cedict	cedict.js:96748 sense 1	Both sources identify the beehive structure rather than honey.
+thing:scarecrow	replacement	稻草人	dàocǎorén	cedict	cedict.js:81414 sense 1	Full straw figure name explicitly denotes a scarecrow.
+thing:lion	replacement	石狮子	shíshīzi	kaikki	en-石獅子-zh-noun-ddbUQ9M5 (line 100122, sense 1)	Kaikki explicitly identifies a stone guardian lion statue.
+thing:arch	replacement	拱门	gǒngmén	kaikki	en-拱門-zh-noun-M218iLlo (line 108083, sense 1)	Architectural arch sense matches an archway without a memorial requirement.
+thing:signpost	replacement	路标	lùbiāo	kaikki	en-路標-zh-noun-FsFT9xKm (line 88179, sense 1)	Road marker noun explicitly includes signpost.
+thing:niche	broader	神龛	shénkān	cedict	cedict.js:80314 sense 1	Shrine or niche is attested without a roadside location.
+thing:rockery	replacement	假山	jiǎshān	cedict	cedict.js:8885 sense 2	The compound names the rockery rather than just its artificial character.
+thing:rusted	broader	铁	tiě	cedict	cedict.js:112044 sense 1	Keep the iron itself without asserting surface rust.
+thing:shards	replacement	碎片	suìpiàn	cedict	cedict.js:79432 sense 1	The full noun denotes broken fragments rather than a broken condition.
+thing:embers	replacement	余烬	yújìn	cedict	cedict.js:119439 sense 1	The compound identifies a remaining ember rather than bound ash terminology.
+thing:ferry	replacement	渡口	dùkǒu	cedict	cedict.js:66373 sense 1	The full crossing noun names the ferry access point, not the act of ferrying.
+thing:cave	replacement	洞口	dòngkǒu	cedict	cedict.js:64330 sense 1	The entrance compound distinguishes the mouth from the cave interior.
+thing:steps	broader	阶梯	jiētī	cedict	cedict.js:114756 sense 1	A flight of steps carries no direction of travel.
+thing:ladder	broader	梯子	tīzi	cedict	cedict.js:57741 sense 1	Use the independent ladder noun without specifying ascent.
+thing:炕	supported	炕	kàng	cedict	cedict.js:68979 sense 1	A kang is a brick sleeping platform built for heating.
+thing:饺	replacement	饺子	jiǎozi	cedict	cedict.js:119268 sense 1	The full dumpling noun does not require a meat filling.
+thing:油	broader	罐子	guànzi	cedict	cedict.js:87026 sense 1	Retain the jar but leave its contents unspecified.
+thing:醋	replacement	醋坛子	cùtánzi	cedict	cedict.js:109863 sense 1	The literal vessel sense explicitly includes vinegar, unlike the jealousy metaphor.
+thing:仪	replacement	浑仪	húnyí	kaikki	en-渾儀-zh-noun-t3x61dms (line 97276, sense 1)	This astronomical compound names the armillary sphere specifically.
+thing:尺	supported	尺	chǐ	cedict	cedict.js:34929 sense 3	The tool sense is a ruler, not a unit of length.
+thing:算	replacement	算盘	suànpán	cedict	cedict.js:82900 sense 1	This is the counting frame rather than the calculating action.
+thing:钱	supported	钱	qián	cedict	cedict.js:111515 sense 1	The coin sense covers individual coins irrespective of number.
+thing:帆	replacement	帆船	fānchuán	cedict	cedict.js:37026 sense 1	The tile denotes the whole sailing boat, not just its sail.
+thing:筏	supported	筏	fá	kaikki	en-筏-zh-character-DGbTaptz (line 16478, sense 1)	A bamboo or wooden raft fits the generic craft label.
+thing:舟	replacement	小舟	xiǎozhōu	kaikki	en-小舟-zh-noun-MmyS~JTF (line 40653, sense 1)	The compound makes the small size of the boat explicit.
+thing:笼	supported	笼	lóng	cedict	cedict.js:83403 sense 1	Cage is explicitly among the enclosing frames at this reading.
+thing:窝	replacement	鸡窝	jīwō	cedict	cedict.js:115711 sense 1	The compound selects a chicken coop rather than any nest.
+thing:锅	supported	锅	guō	cedict	cedict.js:111674 sense 1	Wok is explicitly included among these cooking vessels.
+thing:盘	supported	盘	pán	cedict	cedict.js:77223 sense 1	Dish here is the physical plate rather than prepared food.
+thing:桶	supported	桶	tǒng	cedict	cedict.js:57552 sense 1	The container sense includes a bucket, distinct from a bucketful.
+thing:knife	supported	刀	dāo	kaikki	en-刀-zh-character-jJzbJP2K (line 390, sense 1)	This blade sense identifies a knife separately from the sword sense.
+thing:蛋	supported	蛋	dàn	cedict	cedict.js:96616 sense 1	English pluralization does not change the egg noun.
+thing:饼	replacement	烙饼	làobǐng	cedict	cedict.js:69330 sense 2	The compound directly identifies flat bread rather than cakes generally.
+thing:盏	supported	盏	zhǎn	cedict	cedict.js:77119 sense 1	Little cup paraphrases the small drinking vessel, not a lamp counter.
+thing:瓯	replacement	茶碗	cháwǎn	kaikki	en-茶碗-zh-noun-N0AXPaV~ (line 62664, sense 1)	The compound explicitly identifies a bowl for tea.
+thing:瓮	replacement	甔	dān	cedict	cedict.js:73823 sense 1	A large storage jar preserves size without inferring contents.
+thing:甑	supported	甑	zèng	kaikki	en-甑-zh-character-LXQRqyU1 (line 14528, sense 2)	The wooden utensil is specifically a steamer for rice.
+thing:屉	replacement	笼屉	lóngtì	cedict	cedict.js:83408 sense 1	A stackable steamer basket is the individual cooking tier intended here.
+thing:筛	replacement	筛子	shāizi	cedict	cedict.js:83168 sense 1	The complete tool noun avoids the bound sieve form and sifting verb.
+thing:箅	replacement	箅子	bìzi	cedict	cedict.js:82859 sense 1	The standalone noun denotes the bamboo grid used for steaming.
+thing:笊	supported	笊	zhào	cedict	cedict.js:82429 sense 1	Loosely woven bamboo is wickerwork in this ladle.
+thing:箕	supported	箕	jī	kaikki	en-箕-zh-character-Rl81USwt (line 16554, sense 1)	This basket separates chaff rather than serving as a dustpan.
+thing:米	supported	米	mǐ	cedict	cedict.js:83434 sense 1	Rice denotes uncooked grain here, not a cooked meal.
+thing:馍	supported	馍	mó	cedict	cedict.js:119518 sense 1	A small steamed bread loaf is a steamed bun.
+thing:粽	supported	粽	zòng	cedict	cedict.js:83678 sense 1	Leaves wrap the rice dumplings in this food sense.
+thing:粑	replacement	糍粑	cíbā	cedict	cedict.js:83864 sense 1	Glutinous rice gives this cake the intended sticky texture.
+thing:馄	replacement	馄饨	húntun	cedict	cedict.js:119465 sense 1	The complete two-syllable food name denotes wontons.
+thing:腊	replacement	腊肉	làròu	cedict	cedict.js:91014 sense 1	The full noun denotes meat preserved by curing and drying.
+thing:脯	supported	脯	fǔ	cedict	cedict.js:90319 sense 1	Jerky denotes dried meat rather than the separate preserved fruit sense.
+thing:脍	replacement	鱼生	yúshēng	cedict	cedict.js:121745 sense 1	This dish specifically denotes sliced raw fish rather than chopped meat generally.
+thing:酱	supported	酱	jiàng	cedict	cedict.js:109973 sense 1	The fermented soybean paste sense identifies the intended condiment.
+thing:腌	replacement	腌菜	yāncài	kaikki	en-醃菜-zh-noun-7PkjjjoO (line 94814, sense 1)	Select the pickled vegetable noun rather than the pickling verb.
+thing:醪	supported	醪	láo	cedict	cedict.js:109917 sense 1	Wine retaining its sediment fits the unstrained description.
+thing:斛	supported	斛	hú	cedict	cedict.js:51386 sense 1	Select the physical measuring vessel used for grain, not its capacity.
+thing:升	broader	量器	liángqì	cedict	cedict.js:110412 sense 1	Keep a measuring vessel without assigning a pint capacity.
+thing:皿	replacement	容器	róngqì	cedict	cedict.js:32785 sense 2	The independent container noun gives the physical vessel sense.
+thing:煲	replacement	砂锅	shāguō	kaikki	en-砂鍋-zh-noun-FNhCFDFy (line 41884, sense 1)	This pot is explicitly made of clay and used for cooking.
+thing:饽	replacement	蒸糕	zhēnggāo	cedict	cedict.js:94999 sense 1	The compound directly specifies a cake cooked by steaming.
+thing:箪	supported	箪	dān	cedict	cedict.js:83220 sense 1	A round basket holding cooked rice is a rice basket.
+thing:埕	replacement	酒瓮	jiǔwèng	kaikki	en-酒甕-zh-noun-MIrBD~kf (line 151934, sense 1)	The full name identifies a jar for wine, not just earthenware.
+thing:粿	supported	粿	guǒ	cedict	cedict.js:83837 sense 1	Rice cake is the head sense regardless of typical preparation.
+thing:枕	replacement	枕头	zhěntou	cedict	cedict.js:56427 sense 1	The complete pillow noun avoids a bound form or head-resting action.
+thing:镜	replacement	铜镜	tóngjìng	kaikki	en-銅鏡-zh-noun-dJLsHE8q (line 86447, sense 1)	The compound explicitly identifies a bronze mirror.
+thing:梳	replacement	梳子	shūzi	cedict	cedict.js:57767 sense 1	The full noun names the grooming implement, not combing.
+thing:帘	replacement	门帘	ménlián	kaikki	en-門簾-zh-noun-SJagST5F (line 108507, sense 1)	This curtain is specifically hung in a doorway.
+thing:幔	replacement	帷幔	wéimàn	cedict	cedict.js:37292 sense 1	The drapery compound directly captures fabric hangings.
+thing:褥	supported	褥	rù	cedict	cedict.js:98662 sense 1	The physical bedding sense explicitly denotes a mattress.
+thing:几	broader	几	jī	cedict	cedict.js:12864 sense 1	Small table is attested but height is not specified.
+thing:匣	replacement	匣子	xiázi	cedict	cedict.js:16313 sense 1	The small box sense captures a casket for objects rather than a coffin.
+thing:箧	supported	箧	qiè	cedict	cedict.js:83113 sense 4	A suitcase is a travelling case.
+thing:篦	supported	篦	bì	cedict	cedict.js:83162 sense 1	Fine describes the close spacing of the comb teeth.
+thing:簪	replacement	玉簪	yùzān	moe	/94270/heteronyms/0/definitions/0	MOE separates the jade ornament from the identically named plant. Select the ornament.
+thing:环	supported	环	huán	cedict	cedict.js:73539 sense 1	Select the circular ring object without requiring finger wear.
+thing:佩	supported	佩	pèi	kaikki	en-佩-zh-character-HhSOAhbg (line 1262, sense 1)	The belt ornament sense includes a pendant worn at the waist.
+thing:璎	broader	项链	xiàngliàn	cedict	cedict.js:117911 sense 1	Keep the necklace without claiming it consists of beads.
+thing:裙	replacement	裙子	qúnzi	cedict	cedict.js:98242 sense 1	The standalone garment noun explicitly means skirt.
+thing:袍	replacement	袍子	páozi	kaikki	en-袍子-zh-noun-mez0P38W (line 86158, sense 1)	The full garment name includes a robe without requiring a lining.
+thing:襦	supported	襦	rú	kaikki	en-襦-zh-character-eAEwQwBM (line 20847, sense 1)	The historical garment is explicitly a short jacket.
+thing:履	replacement	布鞋	bùxié	cedict	cedict.js:37005 sense 1	The compound specifies the shoes are made of cloth.
+thing:屐	replacement	木屐	mùjī	cedict	cedict.js:55247 sense 1	The compound explicitly gives both wood and clogs.
+thing:笠	supported	笠	lì	cedict	cedict.js:82506 sense 1	The bamboo hat is specifically for rain protection.
+thing:蓑	supported	蓑	suō	kaikki	en-蓑-zh-character-9eCmptvC (line 19440, sense 1)	Straw is an attested woven material for this raincoat.
+thing:绢	supported	绢	juàn	cedict	cedict.js:85487 sense 1	The silk fabric is explicitly thin as well as tough.
+thing:绫	replacement	织锦	zhījǐn	cedict	cedict.js:86728 sense 2	The patterned silk sense preserves both fabric and decoration.
+thing:纱	replacement	纱布	shābù	cedict	cedict.js:84599 sense 1	The full cloth name selects gauze rather than cotton yarn.
+thing:绣	replacement	刺绣	cìxiù	cedict	cedict.js:14195 sense 2	The separate noun sense identifies embroidery rather than the act of stitching.
+thing:帛	broader	丝绸	sīchóu	cedict	cedict.js:85468 sense 1	Keep silk cloth without specifying a roll.
+thing:缯	broader	丝织品	sīzhīpǐn	kaikki	en-絲織品-zh-noun-zhkjHKxR (line 119540, sense 1)	This is silk fabric with no weight claim.
+thing:杼	supported	杼	zhù	cedict	cedict.js:56255 sense 1	The shuttle of a loom is a weaver's shuttle.
+thing:纺	broader	丝线	sīxiàn	cedict	cedict.js:85474 sense 1	Retain silk yarn without specifying how the fibres were spun.
+thing:簟	broader	竹席	zhúxí	cedict	cedict.js:82396 sense 1	The independent bamboo mat noun does not claim a fine weave.
+thing:纨	supported	纨	wán	cedict	cedict.js:84409 sense 1	Fine white silk is expressly included in the literary fabric sense.
+thing:缇	broader	丝	sī	cedict	cedict.js:85446 sense 1	Retain silk without equating orange-red with orange.
+thing:writing_brush	replacement	毛笔	máobǐ	cedict	cedict.js:61392 sense 1	The full brush name excludes pens and pencils.
+thing:inkstone	supported	砚	yàn	cedict	cedict.js:79381 sense 1	Ink-stone and inkstone are spellings of the same implement.
+thing:painting	supported	画	huà	cedict	cedict.js:74922 sense 2	The artwork noun explicitly includes a painting, not the action.
+thing:chessboard	replacement	棋盘	qípán	cedict	cedict.js:57855 sense 1	The board compound names the playing surface rather than a piece.
+thing:zither	supported	琴	qín	kaikki	en-琴-zh-character-YTUciDWN (line 14291, sense 1)	This instrument sense covers Chinese zithers, especially the guqin.
+thing:册	replacement	竹书	zhúshū	kaikki	en-竹書-zh-noun-XOg8~6pX (line 106539, sense 1)	The common noun denotes a text physically written on bamboo slips.
+thing:简	supported	简	jiǎn	cedict	cedict.js:83225 sense 6	Writing strips of bamboo are bamboo slips.
+thing:印	supported	印	yìn	cedict	cedict.js:17461 sense 4	The seal noun denotes the stamp rather than printing or engraving.
+thing:帖	replacement	法帖	fǎtiè	kaikki	en-法帖-zh-noun-Wpp6Nw2v (line 207941, sense 1)	The compound explicitly names calligraphic exemplars for copying.
+thing:笺	broader	便笺	biànjiān	cedict	cedict.js:7892 sense 2	The notepaper noun drops the unsupported quality grade.
+thing:弈	broader	棋具	qíjù	cedict	cedict.js:57850 sense 1	Retain physical playing equipment suitable for Go without requiring a Go-only set.
+thing:骰	replacement	骰子	tóuzi	cedict	cedict.js:120756 sense 1	The full Mandarin dice noun supplies a single standard reading.
+thing:筹	replacement	算筹	suànchóu	kaikki	en-算籌-zh-noun-GkT429ZM (line 181424, sense 1)	A counting rod is a physical tally stick rather than a generic token.
+thing:壎	replacement	埙	xūn	cedict	cedict.js:26283 sense 1	The alternative headword directly identifies the vessel flute as an ocarina.
+thing:幛	replacement	挂轴	guàzhóu	cedict	cedict.js:47498 sense 1	A hanging artwork in a study, distinct from ceremonial presentation cloth.
+thing:鞠	broader	鞠	jū	cedict	cedict.js:117539 sense 2	The historical leather ball is attested without specifying how it was played.
+thing:琵	replacement	琵琶	pípa	cedict	cedict.js:73331 sense 1	The full lute name replaces a character pointing to the compound.
+thing:铃	replacement	手摇铃	shǒuyáolíng	kaikki	en-手搖鈴-zh-noun-nILEOCZf (line 230254, sense 2)	The complete noun explicitly identifies a handbell.
+thing:箫	supported	箫	xiāo	cedict	cedict.js:83301 sense 1	Vertical bamboo flute; the traditional 簫 entry in Kaikki also identifies its end-blown construction.
+thing:笙	supported	笙	shēng	kaikki	en-笙-zh-character--c5A3Jco (line 16413, sense 1)	The mouth-blown free reeds and pipes identify a mouth organ.
+thing:瑟	broader	瑟	sè	kaikki	en-瑟-zh-character-p9uWEH-B (line 14340, sense 1)	Retain the bridge zither without asserting exceptional size.
+thing:筝	replacement	古筝	gǔzhēng	kaikki	en-古箏-zh-noun-~XgcD8zf (line 39517, sense 1)	The complete instrument name directly identifies a plucked zither.
+thing:阮	replacement	月琴	yuèqín	kaikki	en-月琴-zh-noun-S-qLAvpB (line 39235, sense 1)	The round-bodied yueqin is the moon lute, distinct from the ruan.
+thing:笳	replacement	胡笳	hújiā	kaikki	en-胡笳-zh-noun-oiGWUORw (line 39046, sense 1)	The compound explicitly names the historical reed pipe.
+thing:唢	replacement	唢呐	suǒnà	cedict	cedict.js:22934 sense 1	The full suona name identifies the Chinese shawm.
+thing:磬	supported	磬	qìng	kaikki	en-磬-zh-character-Fjnf0f-Y (line 15760, sense 1)	The sounding stone sense directly denotes a stone chime.
+thing:铎	broader	铎	duó	cedict	cedict.js:112175 sense 1	A large ancient bell is supported; omit the handle detail from the Simplified label.
+thing:镛	replacement	特钟	tèzhōng	kaikki	en-特鐘-zh-noun-8af7sYC9 (line 102930, sense 1)	This ceremonial instrument is explicitly a large bronze bell.
+thing:箭	supported	箭	jiàn	cedict	cedict.js:82998 sense 1	The projectile noun covers one or more arrows.
+thing:spear	supported	矛	máo	cedict	cedict.js:78551 sense 1	Spear is explicit among the pole weapons in this sense.
+thing:armour	supported	甲	jiǎ	cedict	cedict.js:74476 sense 8	Historical leather or metal armour fits the general protective gear label.
+thing:sword	supported	剑	jiàn	cedict	cedict.js:14923 sense 1	A double-edged sword is a sword of the stated kind.
+thing:枪	replacement	长矛	chángmáo	kaikki	en-長矛-zh-noun-dQkoXQvZ (line 81692, sense 1)	The compound specifies a long spear and avoids firearm senses.
+thing:戚	supported	戚	qī	cedict	cedict.js:42986 sense 5	The historical weapon is a battle axe regardless of hyphenation.
+thing:钺	broader	钺	yuè	cedict	cedict.js:111014 sense 1	Retain the battle axe without asserting oversized dimensions.
+thing:棍	replacement	棍棒	gùnbàng	cedict	cedict.js:57865 sense 1	The compound explicitly includes a staff among striking implements.
+thing:杖	supported	杖	zhàng	cedict	cedict.js:55861 sense 4	Walking staff paraphrases the walking stick sense.
+thing:匕	replacement	匕首	bǐshǒu	cedict	cedict.js:16005 sense 1	The complete weapon name excludes the historical spoon reading.
+thing:鞘	supported	鞘	qiào	cedict	cedict.js:117528 sense 1	The blade sheath sense explicitly includes a scabbard.
+thing:锏	broader	骨朵	gǔduǒ	kaikki	en-骨朵-zh-noun-iYkgtbfr (line 148359, sense 1)	Retain an ancient mace without claiming it is made of iron.
+thing:铠	replacement	铁甲	tiějiǎ	kaikki	en-鐵甲-zh-noun-EjEdtc09 (line 38638, sense 1)	The iron armour compound explicitly includes mail as protective gear.
+thing:胄	broader	胄	zhòu	cedict	cedict.js:89725 sense 1	Keep the helmet reading, without asserting military use or the separate descendant sense.
+thing:韬	supported	韬	tāo	cedict	cedict.js:117671 sense 1	A bow case is explicitly one of the two protective covers listed.
+thing:弦	supported	弦	xián	cedict	cedict.js:39022 sense 1	The archery string is the same object despite the English spacing.
+thing:帜	replacement	旆	pèi	cedict	cedict.js:52185 sense 1	旆 names a pennant specifically rather than a generic flag.
+thing:旌	supported	旌	jīng	kaikki	en-旌-zh-character-EuQk9Q4R (line 9546, sense 1)	Kaikki explicitly describes feathers decorating the banner.
+thing:麾	broader	麾	huī	cedict	cedict.js:122966 sense 1	Keep the signal flag without attributing it to a commander.
+thing:纛	broader	纛	dào	cedict	cedict.js:86953 sense 1	Keep the large banner but drop military use; the Kaikki army entry has two readings.
+thing:锄	supported	锄	chú	cedict	cedict.js:111316 sense 1	The implement sense is a hoe, not the digging action.
+thing:镰	replacement	镰刀	liándāo	cedict	cedict.js:112031 sense 1	镰刀 names the whole sickle without relying on bound 镰.
+thing:耙	supported	耙	pá	cedict	cedict.js:88556 sense 1	The pá reading names a rake rather than the act of harrowing.
+thing:篮	supported	篮	lán	cedict	cedict.js:83351 sense 1	The receptacle sense excludes the basketball goal.
+thing:plough	supported	犁	lí	kaikki	en-犁-zh-character-ho6Cm9mP (line 13802, sense 1)	Kaikki names the plough as an implement, distinct from ploughing.
+thing:耒	broader	锹	qiāo	cedict	cedict.js:111713 sense 2	Keep a spade without specifying wood; 耒 denotes a plough.
+thing:耜	supported	耜	sì	cedict	cedict.js:88560 sense 2	Ploughshare is the British spelling of plowshare.
+thing:镐	supported	镐	gǎo	cedict	cedict.js:111808 sense 1	A pick is the hand tool also called a pickaxe at gǎo.
+thing:铲	replacement	刮刀	guādāo	cedict	cedict.js:14050 sense 2	刮刀 names a scraper directly rather than a scraping action.
+thing:箩	replacement	囤	dùn	kaikki	en-囤-zh-character-6CLCkrtz (line 4360, sense 1)	囤 at dùn specifically denotes a basket for storing grain.
+thing:畚	supported	畚	běn	cedict	cedict.js:74820 sense 1	The basket explicitly carries earth among other loads.
+thing:扁	replacement	扁担	biǎndan	cedict	cedict.js:44077 sense 1	扁担 names a carrying pole; 扁 alone describes flatness.
+thing:种	broader	种子	zhǒngzi	cedict	cedict.js:81318 sense 1	Keep seed without claiming it is corn or another cereal.
+thing:秆	supported	秆	gǎn	cedict	cedict.js:81221 sense 1	Grain stalks are straw in the agricultural sense confirmed by Unihan.
+thing:糠	supported	糠	kāng	kaikki	en-糠-zh-character-jcWiEJOP (line 16918, sense 1)	Kaikki includes chaff among the grain husk senses.
+thing:saddle	replacement	马鞍	mǎ'ān	cedict	cedict.js:120122 sense 1	马鞍 names the saddle independently of bound 鞍.
+thing:鞭	supported	鞭	biān	cedict	cedict.js:117554 sense 1	The lash sense names a physical whip, not a stroke.
+thing:缰	replacement	缰绳	jiāngshéng	cedict	cedict.js:117581 sense 1	缰绳 names the reins connecting the rider to the bridle.
+thing:辔	supported	辔	pèi	cedict	cedict.js:106099 sense 1	Reins are explicitly included in the horse tack sense.
+thing:鞯	replacement	马鞯	mǎjiān	kaikki	en-馬韉-zh-noun-b9WdjcKf (line 252960, sense 1)	马鞯 names the cloth beneath a saddle, not a saddle set.
+thing:辕	supported	辕	yuán	cedict	cedict.js:105864 sense 1	A cart is expressly one vehicle fitted with this shaft.
+thing:辐	supported	辐	fú	cedict	cedict.js:105820 sense 1	These are wheel spokes; English pluralization changes no part type.
+thing:毂	supported	毂	gǔ	cedict	cedict.js:105858 sense 1	In the wheel assembly the hub is the central fitting.
+thing:舆	broader	车身	chēshēn	kaikki	en-車身-zh-noun-9JTJO2RS (line 158571, sense 1)	Keep a vehicle body without specifying carriage or equating body with chassis.
+thing:辇	supported	辇	niǎn	cedict	cedict.js:105715 sense 1	Hand-drawn conveys the human traction of the archaic carriage.
+thing:轺	broader	轺	yáo	cedict	cedict.js:105502 sense 1	Keep the light carriage without claiming a particular gig design.
+thing:笸	replacement	笸箩	pǒluo	kaikki	en-笸籮-zh-noun-N7RYDuBz (line 201291, sense 1)	笸箩 names a shallow basket without relying on the compound element 笸.
+thing:戽	replacement	戽斗	hùdǒu	cedict	cedict.js:43966 sense 1	戽斗 names the water-bailing implement used to scoop water for irrigation.
+thing:砻	replacement	砻谷机	lónggǔjī	kaikki	en-礱穀機-zh-noun-FTnc0sBY (line 306994, sense 1)	砻谷机 names a rice huller without the regional restriction on 砻.
+thing:net	replacement	渔网	yúwǎng	cedict	cedict.js:67461 sense 1	渔网 explicitly identifies fishing as the use of this net.
+thing:creel	replacement	鱼篓	yúlǒu	kaikki	en-魚簍-zh-noun-heexh~~i (line 143252, sense 1)	鱼篓 specifies a bamboo hamper for fish rather than a general basket.
+thing:oar	supported	桨	jiǎng	cedict	cedict.js:58663 sense 1	Oar is a direct reading of the boat propulsion implement.
+thing:缆	replacement	缆绳	lǎnshéng	cedict	cedict.js:86958 sense 3	缆绳 explicitly denotes a mooring rope rather than just a cable.
+thing:篙	supported	篙	gāo	cedict	cedict.js:83123 sense 1	The pole propels a boat by punting.
+thing:橹	supported	橹	lǔ	cedict	cedict.js:59574 sense 1	A scull is the stern oar used with a sweeping motion.
+thing:罾	supported	罾	zēng	kaikki	en-罾-zh-character-IVLQn1Lm (line 17727, sense 1)	Kaikki identifies the square fishing net; Unihan confirms its lifting action.
+thing:罟	replacement	拖网	tuōwǎng	cedict	cedict.js:46185 sense 1	拖网 names a dragnet and supplies the missing capture method.
+thing:笱	supported	笱	gǒu	cedict	cedict.js:82624 sense 1	A basket for catching fish is a fish trap.
+thing:竿	replacement	鱼竿	yúgān	cedict	cedict.js:121749 sense 1	鱼竿 names the fishing rod independently of bound 竿.
+thing:篷	replacement	船篷	chuánpéng	kaikki	en-船篷-zh-noun-YpGqkdcr (line 191545, sense 1)	船篷 has a boat shelter sense separate from its sail sense.
+thing:hide	supported	皮	pí	cedict	cedict.js:76872 sense 2	Hide is expressly included in the animal material sense.
+thing:夹	replacement	弶	jiàng	cedict	cedict.js:39186 sense 1	This is a physical snare, not a figurative trap or clamp.
+thing:罝	broader	罗网	luówǎng	kaikki	en-羅網-zh-noun-7B4XMcXg (line 58601, sense 1)	Keep a hunting net without equating hares and rabbits.
+thing:犄	replacement	犄角	jījiǎo	cedict	cedict.js:71715 sense 1	犄角 names a horn without restricting it to cattle.
+thing:革	replacement	皮革	pígé	cedict	cedict.js:76955 sense 1	The leather noun distinguishes the processed material from a raw hide.
+thing:艇	replacement	轻舟	qīngzhōu	kaikki	en-輕舟-zh-noun-PhfyBNTP (line 46436, sense 1)	轻舟 explicitly denotes a light boat without relying on bound 艇.
+thing:舶	supported	舶	bó	kaikki	en-舶-zh-character-DZmlc2Tc (line 18599, sense 1)	Kaikki specifies an oceangoing ship rather than a river craft.
+thing:楫	supported	楫	jí	kaikki	en-楫-zh-character-Dq2duLLm (line 10742, sense 1)	The literary implement sense includes paddle as well as oar.
+thing:碇	replacement	石碇	shídìng	kaikki	en-石碇-zh-noun-PYfpN~E9 (line 189195, sense 1)	石碇 names the stone anchor in its common noun sense.
+thing:碣	broader	碣	jié	cedict	cedict.js:79481 sense 1	Keep the stone tablet without specifying its top outline.
+thing:礅	replacement	磴	dèng	kaikki	en-磴-zh-character-MARsRCuz (line 15770, sense 3)	磴 denotes a stone bench or stool rather than an arbitrary block.
+thing:幢	replacement	经幢	jīngchuáng	cedict	cedict.js:85565 sense 1	The compound specifies a Buddhist stone pillar, not a banner.
+thing:碉	broader	碉堡	diāobǎo	cedict	cedict.js:79408 sense 1	Keep a military blockhouse without assigning watch duty.
+thing:incense	supported	香	xiāng	kaikki	en-香-zh-character-TJdyZ30o (line 25711, sense 7)	Kaikki explicitly includes incense alongside joss sticks.
+thing:幡	replacement	经幡	jīngfān	kaikki	en-經幡-zh-noun-urSTLAub (line 95714, sense 1)	经幡 names a prayer flag rather than any hanging banner.
+thing:钵	supported	钵	bō	cedict	cedict.js:87001 sense 2	A monk's bowl for collecting alms matches the item.
+thing:铙	supported	铙	náo	cedict	cedict.js:111975 sense 1	Great describes the size of these cymbals, not the bell sense.
+thing:偈	broader	牌匾	páibiǎn	kaikki	en-牌匾-zh-noun--6LBqOuE (line 127505, sense 1)	Keep an inscribed board without specifying hymn text.
+thing:舍	broader	盒子	hézi	cedict	cedict.js:77046 sense 1	Keep a box without claiming relic contents or sacred use.
+thing:祭	replacement	祭品	jìpǐn	kaikki	en-祭品-zh-noun-Kkf9coq0 (line 107465, sense 1)	祭品 names the sacrificial goods rather than the act of offering.
+thing:丹	replacement	仙丹	xiāndān	cedict	cedict.js:6162 sense 1	仙丹 names an elixir explicitly rather than a generic medicinal pellet.
+thing:汞	supported	汞	gǒng	cedict	cedict.js:62489 sense 1	Quicksilver is the traditional name for elemental mercury.
+thing:硫	supported	硫	liú	cedict	cedict.js:79284 sense 1	Sulphur and sulfur name the same element.
+thing:铅	supported	铅	qiān	cedict	cedict.js:110996 sense 1	The chemistry sense identifies metallic lead, not the verb.
+thing:硝	supported	硝	xiāo	kaikki	en-硝-zh-character-f5~DtfKw (line 15588, sense 1)	Kaikki gives saltpetre as the mineral also called niter.
+thing:砭	supported	砭	biān	cedict	cedict.js:79093 sense 1	The ancient acupuncture instrument is a needle made of stone.
+thing:珠	supported	珠	zhū	cedict	cedict.js:72938 sense 2	The pearl sense covers multiple pearls without invoking beads.
+thing:珂	replacement	缟玛瑙	gǎomǎnǎo	cedict	cedict.js:86382 sense 2	The explicit white agate sense is more precise than the jade-like stone.
+thing:琥	replacement	琥珀	hǔpò	cedict	cedict.js:73293 sense 1	琥珀 supplies the amber noun that 琥 merely points to.
+thing:玛	replacement	玛瑙	mǎnǎo	cedict	cedict.js:73454 sense 2	玛瑙 has an explicit agate sense separate from cornelian.
+thing:碧	broader	碧玉	bìyù	cedict	cedict.js:79493 sense 1	Keep jasper under 碧玉 without specifying green coloration.
+thing:瑙	broader	玛瑙	mǎnǎo	cedict	cedict.js:73454 sense 2	Keep agate under its full name without requiring visible banding.
+thing:琅	broader	珊瑚	shānhú	cedict	cedict.js:72892 sense 1	Keep coral without asserting a blue stone variety.
+thing:瑶	supported	瑶	yáo	cedict	cedict.js:73422 sense 1	The jade sense is confirmed as precious jade by Kaikki under traditional 瑤.
+thing:璞	supported	璞	pú	kaikki	en-璞-zh-character-GpEgCZum (line 14408, sense 1)	Kaikki specifically identifies the uncut material as jade.
+thing:翡	broader	翡翠	fěicuì	cedict	cedict.js:87920 sense 1	Keep jadeite without combining the independent kingfisher and stone senses.
+thing:瑜	broader	瑜	yú	kaikki	en-瑜-zh-character-nxyFkQCP (line 14337, sense 1)	Keep fine jade without guaranteeing freedom from flaws.
+thing:玑	supported	玑	jī	cedict	cedict.js:73517 sense 1	Uneven describes the irregular outline of a baroque pearl.
+thing:璇	broader	璇	xuán	kaikki	en-璇-zh-character-nxyFkQCP (line 14382, sense 1)	Keep fine jade without combining the gem and star senses.
+thing:珥	supported	珥	ěr	cedict	cedict.js:72973 sense 1	The specified pearl or jade ornament is an earring.
+thing:珰	replacement	耳坠子	ěrzhuìzi	cedict	cedict.js:88587 sense 1	耳坠子 explicitly denotes pendant ear jewelry, not just any earring.
+thing:玖	broader	玖	jiǔ	kaikki	en-玖-zh-character-VaKp2GrP (line 14124, sense 1)	The jade identification conflicts across dictionaries. Retain a dark gemstone without asserting jade.
+thing:玺	supported	玺	xǐ	cedict	cedict.js:73632 sense 1	A ruler's seal includes the imperial signet confirmed by Unihan.
+thing:screen	supported	屏	píng	kaikki	en-屏-zh-character-UUXelBoe (line 6206, sense 3)	Kaikki explicitly includes a folding screen under píng.
+thing:冕	broader	冕	miǎn	cedict	cedict.js:12354 sense 1	Keep the decorated ceremonial crown without assuming the hangings are beads.
+thing:笏	supported	笏	hù	kaikki	en-笏-zh-character-lHn6bpLw (line 16398, sense 1)	The tablet carried by officials at court matches the abbreviated label.
+thing:帑	broader	财宝	cáibǎo	kaikki	en-財寶-zh-noun-xIPB~n8t (line 142192, sense 1)	Keep tangible treasure without asserting state ownership or equating it with a treasury.
+thing:绶	supported	绶	shòu	cedict	cedict.js:85785 sense 1	The seal cord is identified as a silk ribbon under traditional 綬.
+thing:鼐	broader	鼐	nài	kaikki	en-鼐-zh-character-Q0J5qeZV (line 27223, sense 1)	Keep a large tripod cauldron without ranking it greatest.
+thing:尊	broader	尊	zūn	cedict	cedict.js:33894 sense 7	Keep the ancient wine vessel without specifying vase form.
+thing:彝	broader	彝	yí	cedict	cedict.js:39427 sense 2	Keep the sacrificial vessel without assuming bronze construction.
+thing:觚	supported	觚	gū	kaikki	en-觚-zh-character-iONwcJ-k (line 20985, sense 1)	The wine goblet has the distinctive trumpet-shaped mouth.
+thing:斝	supported	斝	jiǎ	kaikki	en-斝-zh-character-OPAPCcwJ (line 9467, sense 1)	Kaikki describes a ritual wine vessel with the stated three legs.
+thing:卣	broader	卣	yǒu	kaikki	en-卣-zh-character-hIcQwPHn (line 2735, sense 1)	Keep the lidded wine vessel without assuming a bucket shape.
+thing:罍	supported	罍	léi	cedict	cedict.js:87022 sense 1	A great wine urn describes the large earthenware wine jar.
+thing:簋	broader	簋	guǐ	cedict	cedict.js:83209 sense 1	Keep the ancient food vessel without asserting a tureen design.
+thing:簠	broader	簠	fǔ	kaikki	en-簠-zh-character-bTMh~JjK (line 16710, sense 1)	Keep the rectangular ritual grain vessel without requiring equal sides.
+thing:鬲	supported	鬲	lì	cedict	cedict.js:121540 sense 1	The ceramic cooking pot has three hollow legs as described.
+thing:甗	broader	蒸锅	zhēngguō	kaikki	en-蒸鍋-zh-noun-M5XqzAGk (line 126268, sense 1)	Keep the cooking steamer without claiming bronze rather than earthenware.
+thing:盉	supported	盉	hé	cedict	cedict.js:77013 sense 1	The kettle-like vessel is specifically used to warm wine.
+thing:觥	broader	觥	gōng	kaikki	en-觥-zh-character-TEJVgBSj (line 21000, sense 2)	Keep the animal-shaped wine vessel without assuming an ewer spout.
+thing:瓿	broader	罐子	guànzi	cedict	cedict.js:87026 sense 1	Keep a jar without claiming squat proportions.
+thing:璧	supported	璧	bì	cedict	cedict.js:73521 sense 1	A jade annulus is a disc pierced through its center.
+thing:琮	supported	琮	cóng	cedict	cedict.js:73301 sense 1	The ceremonial jade tube has a round bore and rectangular exterior.
+thing:圭	supported	圭	guī	cedict	cedict.js:24825 sense 1	The noble's ceremonial object is explicitly a jade tablet.
+thing:璋	broader	璋	zhāng	cedict	cedict.js:73506 sense 1	Keep the shaped ceremonial jade tablet without implying a cutting blade.
+thing:璜	supported	璜	huáng	cedict	cedict.js:73511 sense 1	Half-ring describes the semicircular outline of this jade ornament.
+thing:玦	broader	玦	jué	cedict	cedict.js:72773 sense 1	Keep the open-ring jade pendant without suggesting accidental breakage.
+thing:珩	supported	珩	héng	cedict	cedict.js:72976 sense 1	The top pendant gem is a girdle ornament; Kaikki confirms jade.
+thing:琛	replacement	传家宝	chuánjiābǎo	cedict	cedict.js:9649 sense 1	传家宝 specifies the inherited family treasure missing from 琛.
+thing:orecart	broader	矿石	kuàngshí	cedict	cedict.js:79891 sense 1	Keep ore without assuming it has been piled into a heap.
+thing:charcoal	supported	炭	tàn	kaikki	en-炭-zh-character-pbP1AB45 (line 13204, sense 1)	Kaikki gives charcoal directly, distinct from the regional coal sense.
+thing:timber	supported	材	cái	cedict	cedict.js:55829 sense 2	CEDICT and Kaikki independently attest timber as a standalone noun.
+thing:钻	supported	钻	zuàn	cedict	cedict.js:112257 sense 1	Zuàn selects the drill tool rather than the drilling action.
+thing:筐	replacement	板条箱	bǎntiáoxiāng	cedict	cedict.js:56356 sense 1	板条箱 names a crate rather than a woven basket.
+thing:伞	replacement	纸伞	zhǐsǎn	kaikki	en-紙傘-zh-noun-jJHi6T3Q (line 313672, sense 1)	纸伞 explicitly specifies a paper umbrella.
+thing:鞋	supported	鞋	xié	cedict	cedict.js:117489 sense 1	The footwear noun covers shoes in the plural.
+thing:茗	replacement	茗茶	míngchá	kaikki	en-茗茶-zh-noun-yogk9-ft (line 89967, sense 1)	Select the good tea sense, not tea leaves of a particular age.
+thing:玩	replacement	玩具	wánjù	cedict	cedict.js:72790 sense 2	Use the complete toy noun rather than the verb or a marked single-character noun.
+thing:饴	replacement	麦芽糖	màiyátáng	kaikki	en-麥芽糖-zh-noun-b-Y6KoJY (line 89424, sense 1)	麦芽糖 names maltose itself rather than only a syrup preparation.
+thing:钉	supported	钉	dīng	cedict	cedict.js:110792 sense 1	Dīng names the nail fastener regardless of English number.
+actor:me	context	你	nǐ	kaikki	en-你-zh-character-oJbDRaPU (line 1253, sense 1)	You addresses the player; 我 marks the avatar from the player's viewpoint. No classifier needed.
+actor:panda	supported	熊猫	xióngmāo	cedict	cedict.js:70252 sense 1	Panda is exact and 只 is documented; 猫 abbreviates the name, not a cat here.
+actor:tiger	supported	老虎	lǎohǔ	kaikki	en-老虎-zh-noun-ZDRhOdc8 (line 28166, sense 1)	The tiger sense explicitly lists 只 alongside other counters.
+actor:monkey	supported	猴子	hóuzi	kaikki	en-猴子-zh-noun-x3gTs34v (line 28165, sense 1)	Monkey, not the dice sense; Kaikki lists Mandarin 只.
+actor:pheasant	supported	野鸡	yějī	cedict	cedict.js:110391 sense 1	The literal pheasant reading fits 雉 and takes bird counter 只.
+actor:snake	supported	毒蛇	dúshé	kaikki	en-毒蛇-zh-noun-FHMqRVER (line 28663, sense 1)	Kaikki covers venomous snakes beyond vipers; 条 suits their length.
+actor:gibbon	supported	长臂猿	chángbìyuán	cedict	cedict.js:112518 sense 1	The complete primate name denotes a gibbon; 只 counts one ape.
+actor:elephant	supported	大象	dàxiàng	kaikki	en-大象-zh-noun-cUBi-WGu (line 29089, sense 1)	Elephant explicitly allows 头 as well as 只.
+actor:rhino	supported	犀牛	xīniú	kaikki	en-犀牛-zh-noun-sxQsAk6d (line 30145, sense 1)	The rhinoceros entry confirms Mandarin 头 despite missing raw evidence.
+actor:butterfly	supported	蝴蝶	húdié	cedict	cedict.js:96936 sense 1	The butterfly reading matches the flying insect and documented 只.
+actor:cicada	supported	蝉	chán	cedict	cedict.js:97162 sense 1	Single-character cicada noun; 只 counts an individual insect.
+actor:centipede	supported	蜈蚣	wúgōng	cedict	cedict.js:96771 sense 1	Full-tone centipede reading matches; Kaikki lists 条 for its long body.
+actor:deer	context	梅花鹿	méihuālù	cedict	cedict.js:57625 sense 1	Sika deer is the species; spotted describes its coat but can suggest chital. 头 is attested.
+actor:hare	supported	野兔	yětù	kaikki	en-野兔-zh-noun-jrW9rka9 (line 30200, sense 1)	Hare has its own reading-compatible sense with 只 besides wild rabbit.
+actor:fox	supported	狐狸	húli	cedict	cedict.js:71893 sense 1	Neutral final syllable fits the animal fox; 只 excludes a figurative person.
+actor:badger	supported	獾	huān	cedict	cedict.js:72510 sense 1	The animal is a badger, naturally counted with 只.
+actor:hedgehog	supported	刺猬	cìwei	cedict	cedict.js:14204 sense 1	CEDICT gives the neutral ending for hedgehog; Kaikki also records 只.
+actor:owl	supported	猫头鹰	māotóuyīng	kaikki	en-貓頭鷹-zh-noun-pV1-N9Zc (line 61488, sense 1)	Owl as a bird explicitly takes 只; 枭 is a suitable owl symbol.
+actor:sparrow	supported	麻雀	máquè	cedict	cedict.js:122952 sense 1	Sparrow rather than mahjong fits 雀 and the bird counter 只.
+actor:magpie	supported	喜鹊	xǐquè	cedict	cedict.js:22504 sense 1	Magpie matches the full-tone reading and Kaikki lists 只.
+actor:muskdeer	supported	麝	shè	kaikki	en-麝-zh-character-03wO~xha (line 27080, sense 1)	Musk deer, not extracted musk, is countable with 只.
+actor:bear	supported	黑熊	hēixióng	kaikki	en-黑熊-zh-noun-PedYePYT (line 48370, sense 1)	Black bear covers the Asian species; 头 fits a large mammal.
+actor:wolf	supported	狼	láng	kaikki	en-狼-zh-character-mA-6feq0 (line 13937, sense 1)	Wolf explicitly permits 只 as well as 匹 and 条.
+actor:sable	supported	紫貂	zǐdiāo	cedict	cedict.js:84849 sense 1	The scientific identification confirms sable as an animal; 只 counts one.
+actor:leopard	supported	雪豹	xuěbào	kaikki	en-雪豹-zh-noun-7Fcf2cIA (line 31996, sense 1)	Snow leopard has an explicit Mandarin 只 classifier.
+actor:crane	supported	白鹤	báihè	kaikki	en-白鶴-zh-noun-viet5-4V (line 128815, sense 1)	White crane shortens Siberian white crane; 只 counts the bird.
+actor:bee	supported	蜜蜂	mìfēng	cedict	cedict.js:96822 sense 1	Bee is explicit; 只 counts an individual rather than a swarm.
+actor:swallow	supported	燕子	yànzi	kaikki	en-燕子-zh-noun-AgT6xCFy (line 62524, sense 1)	Neutral ending and 只 match the swallow bird, not a place name.
+actor:eagle	supported	老鹰	lǎoyīng	cedict	cedict.js:88352 sense 1	Eagle is one colloquial raptor sense and 只 suits the bird.
+actor:horse	supported	马	mǎ	cedict	cedict.js:119811 sense 1	Lowercase horse noun excludes the surname and chess pieces; 匹 is standard.
+actor:sheep	supported	绵羊	miányáng	kaikki	en-綿羊-zh-noun-A-RYSB5k (line 30190, sense 1)	Sheep is explicit with Mandarin 只 rather than a flock counter.
+actor:yak	supported	牦牛	máoniú	cedict	cedict.js:61491 sense 1	The yak species is explicit; Kaikki records livestock counter 头.
+actor:antelope	supported	羚羊	língyáng	kaikki	en-羚羊-zh-noun-qXP3ika1 (line 30206, sense 1)	Antelope and classifier 只 are given together.
+actor:camel	supported	骆驼	luòtuo	cedict	cedict.js:120331 sense 1	Neutral final syllable denotes camel; raw evidence allows 头 alongside 峰.
+actor:scorpion	supported	蝎子	xiēzi	cedict	cedict.js:97241 sense 1	Scorpion takes 只 as a small individual arthropod.
+actor:goose	supported	大雁	dàyàn	cedict	cedict.js:28391 sense 1	Wild goose matches 雁; the raw entry records bird counter 只.
+actor:frog	supported	青蛙	qīngwā	kaikki	en-青蛙-zh-noun-n0ta9zBd (line 46432, sense 1)	Frog is the animal sense and explicitly takes 只.
+actor:turtle	supported	乌龟	wūguī	kaikki	en-烏龜-zh-noun-gMIbBaEW (line 38663, sense 1)	Kaikki includes turtle alongside tortoise; 只 suits the reptile.
+actor:duck	supported	鸭子	yāzi	kaikki	en-鴨子-zh-noun-6T-IqRcN (line 63236, sense 1)	Duck, not the slang person sense, has explicit Mandarin 只.
+actor:egret	supported	白鹭	báilù	cedict	cedict.js:76556 sense 1	Little egret is the named egret species; 只 suits a single bird.
+actor:alligator	supported	扬子鳄	yángzǐ'è	cedict	cedict.js:48145 sense 1	Chinese alligator matches the apostrophe-separated reading; 条 suits a long reptile.
+actor:fish	supported	鱼	yú	cedict	cedict.js:121709 sense 1	Lowercase fish noun has documented 条 alongside 尾.
+actor:carp	supported	鲤鱼	lǐyú	kaikki	en-鯉魚-zh-noun-xh3T7o~2 (line 67562, sense 1)	Common carp sense explicitly lists 条 rather than a figurative messenger.
+actor:perch	supported	鲈鱼	lúyú	cedict	cedict.js:122126 sense 2	Perch is a distinct option beside bass; 条 counts the fish.
+actor:porpoise	context	江豚	jiāngtún	kaikki	en-江豚-zh-noun-XWqWJQ9u (line 156651, sense 1)	Finless porpoise is the animal; river supplies habitat rather than the species name. 头 fits a cetacean.
+actor:shrimp	supported	虾	xiā	cedict	cedict.js:96900 sense 1	The xiā reading names shrimp rather than the toad compound; 只 counts one.
+actor:mandarin	supported	鸳鸯	yuānyāng	cedict	cedict.js:122296 sense 1	Mandarin duck is the literal bird; 只 counts one rather than a pair.
+actor:softshell	supported	甲鱼	jiǎyú	cedict	cedict.js:74546 sense 1	Softshell turtle matches 鳖; 只 counts a turtle despite the fish suffix.
+actor:otter	supported	水獭	shuǐtǎ	cedict	cedict.js:62122 sense 1	CEDICT confirms the third-tone otter ending; 只 suits a mammal.
+actor:crab	supported	螃蟹	pángxiè	kaikki	en-螃蟹-zh-noun-FsZfIHeD (line 33630, sense 1)	Crab is explicitly listed with Mandarin 只.
+actor:shark	supported	鲨鱼	shāyú	cedict	cedict.js:121954 sense 1	Shark is exact; 条 counts the individual fish.
+actor:whale	supported	鲸鱼	jīngyú	cedict	cedict.js:121986 sense 1	Whale is exact. 头 is natural for a large cetacean although the raw entry lists 条.
+actor:bat	supported	蝙蝠	biānfú	cedict	cedict.js:96888 sense 1	The zoological bat reading matches; Kaikki also lists 只.
+actor:rat	supported	老鼠	lǎoshǔ	kaikki	en-老鼠-zh-noun-jrH-JYK2 (line 29079, sense 1)	Rat is included alongside mouse with 只 for the animal.
+actor:spider	supported	蜘蛛	zhīzhū	cedict	cedict.js:96788 sense 1	Both first tones match spider; 只 counts a single arachnid.
+actor:toad	supported	蟾蜍	chánchú	kaikki	en-蟾蜍-zh-noun-DHjAQ6FI (line 31825, sense 1)	Toad has an explicit 只 classifier, distinct from the moon sense.
+actor:狸	supported	狸猫	límāo	kaikki	en-狸貓-zh-noun-hxqbNyy6 (line 120626, sense 1)	Kaikki confirms leopard cat by species; 只 suits this wild feline.
+actor:猞	supported	猞猁	shēlì	cedict	cedict.js:72129 sense 1	CEDICT confirms the first-tone lynx reading; 只 counts the cat.
+actor:豺	supported	豺	chái	cedict	cedict.js:102325 sense 3	Dhole is expressly distinguished from jackal; 只 suits a wild canid.
+actor:貉	supported	貉	hé	cedict	cedict.js:102339 sense 1	The hé reading identifies raccoon dog by species; 只 counts the animal.
+actor:鼬	supported	黄鼠狼	huángshǔláng / huángshuláng / huángshǔlángr	kaikki	en-黃鼠狼-zh-noun-4BtJeBU3 (line 63405, sense 1)	Kaikki explicitly lists huángshǔláng first for Siberian weasel; 只 counts one.
+actor:獐	supported	獐子	zhāngzi	kaikki	en-獐子-zh-noun-lxCRJJvP (line 316388, sense 1)	Water deer is given alongside river deer; 只 suits this small deer.
+actor:麂	supported	麂子	jǐzi	kaikki	en-麂子-zh-noun-KxWYCbOj (line 89486, sense 1)	Kaikki confirms muntjac with neutral suffix; 只 suits this small cervid.
+actor:麋	supported	麋鹿	mílù	cedict	cedict.js:122709 sense 1	The scientific name confirms Père David's deer; 头 fits a large deer.
+actor:狍	supported	狍子	páozi	cedict	cedict.js:71883 sense 1	Siberian roe deer supports the shorter gloss and neutral ending; 只 is natural.
+actor:驯	supported	驯鹿	xùnlù	cedict	cedict.js:120201 sense 1	Reindeer is explicit at xùnlù; 头 fits a herd animal.
+actor:彘	supported	野猪	yězhū	cedict	cedict.js:110385 sense 1	Wild boar matches the pig glyph and documented 头.
+actor:猕	revise	猕猴	míhóu	cedict	cedict.js:72508 sense 1	The species group is macaque, not specifically a snow monkey.
+actor:獴	supported	獴	měng	cedict	cedict.js:72434 sense 1	The third-tone reading directly denotes mongoose; 只 is suitable.
+actor:貘	supported	貘	mò	cedict	cedict.js:102393 sense 1	Tapir is the real mammal sense; 头 suits a bulky animal.
+actor:豪	supported	豪猪	háozhū	cedict	cedict.js:102255 sense 1	Porcupine rather than pig is the compound meaning; rodent counter 只 fits.
+actor:鼹	supported	鼹鼠	yǎnshǔ	cedict	cedict.js:123970 sense 1	The zoological mole sense suits 只 for a small burrower.
+actor:鼯	supported	鼯鼠	wúshǔ	cedict	cedict.js:123967 sense 1	Flying squirrel is the complete rodent name; 只 counts one.
+actor:羱	supported	羱羊	yuányáng	cedict	cedict.js:87796 sense 1	Ibex is directly named; 只 fits a wild goat.
+actor:獒	supported	獒犬	áoquǎn	cedict	cedict.js:72261 sense 1	Mastiff names the dog breed; 条 is conventional for dogs.
+actor:鲵	supported	娃娃鱼	wáwayú	kaikki	en-娃娃魚-zh-noun-GwbV1rWH (line 140832, sense 1)	Chinese giant salamander fits the shorter label and explicitly takes 条.
+actor:犬	revise	犬	quǎn	cedict	cedict.js:71751 sense 1	犬 means dog generally, not specifically a hunting hound. 猎犬 is precise; 条 fits either.
+actor:猩	supported	猩猩	xīngxing	cedict	cedict.js:72140 sense 1	CEDICT gives orangutan with a neutral second syllable; 只 fits an ape.
+actor:猹	revise	猹	chá	cedict	cedict.js:72203 sense 1	Brock identifies a badger, but the literary creature is only badger-like. 只 is fine.
+actor:麖	supported	水鹿	shuǐlù	cedict	cedict.js:62249 sense 1	Sambar is identified by species; 头 fits this large deer.
+actor:麃	revise	麃	páo	cedict	cedict.js:122700 sense 1	The páo sense is an unspecified deer, not necessarily red deer. 马鹿 gives red deer; 头 fits.
+actor:罴	supported	棕熊	zōngxióng	cedict	cedict.js:57920 sense 1	Brown bear is explicit; 头 suits a large bear.
+actor:羝	supported	公羊	gōngyáng	cedict	cedict.js:11871 sense 1	Lowercase ram means male sheep, not the surname; 只 fits.
+actor:牂	supported	母羊	mǔyáng	kaikki	en-母羊-zh-noun-aLNnGj1R (line 168949, sense 1)	Ewe is an explicit option alongside female goat; 只 counts either.
+actor:犛	context					Black plus yak transparently describes coat color; 头 counts the bovine.
+actor:荦	context					Flower-patterned cattle is descriptive; 荦 supplies the brindled ox interpretation. 头 fits cattle.
+actor:牤	supported	公牛	gōngniú	cedict	cedict.js:11829 sense 1	The bull reading is explicit; 头 is the cattle classifier.
+actor:驮	supported	驮马	tuómǎ	cedict	cedict.js:120173 sense 1	Pack horse differs only in spacing; 匹 counts the working horse.
+actor:骊	context	黑马	hēimǎ	cedict	cedict.js:123589 sense 1	Literal black plus horse and 骊 indicate coat color; dictionary dark horse can be figurative. 匹 fits.
+actor:骢	context					青 and 骢 suggest a greyish coat; dappling is a visual detail. 匹 counts the horse.
+actor:骝	context					骝 already means a black-maned bay; adding 马 makes the horse explicit. 匹 fits.
+actor:骠	revise					Yellow with white spots is supported for 驃, not a uniform cream horse. 匹 is appropriate.
+actor:骅	context	骅骝	huáliú	kaikki	en-驊騮-zh-noun-21KXBgU1 (line 57608, sense 1)	The compound denotes a fine horse; the chestnut color comes from 骅 alone. 匹 fits.
+actor:骐	context	骐	qí	cedict	cedict.js:120389 sense 1	CEDICT gives black horse, but traditional 騏 and Unihan support a patterned coat. 匹 fits.
+actor:骓	supported	骓	zhuī	cedict	cedict.js:120348 sense 1	The literary lowercase sense explicitly means piebald horse and takes 匹.
+actor:骏	supported	骏马	jùnmǎ	kaikki	en-駿馬-zh-noun-R1~7LqKL (line 31646, sense 1)	Fine steed is a direct Kaikki gloss; 匹 counts the horse.
+actor:骥	context	千里马	qiānlǐmǎ	cedict	cedict.js:16611 sense 2	Thousand li is the literal endurance image for a fine steed; 匹 indicates a real horse.
+actor:驽	context	驽马	númǎ	cedict	cedict.js:120248 sense 1	Inferior horse supports nag; age is suggested by 驽 but not required. 匹 fits.
+actor:兕	revise	兕	sì	kaikki	en-兕-zh-character-Dl57l9ug (line 2015, sense 1)	Wild water buffalo is one disputed identification and black is unsupported. 头 fits a large beast.
+actor:狈	context	狈	bèi	cedict	cedict.js:72051 sense 1	The legendary wolf is explicit; lameness interprets the short forelegs in Unihan. 只 fits.
+actor:尨	supported	尨	máng	cedict	cedict.js:34863 sense 1	The máng reading specifically denotes a shaggy dog; 条 is conventional.
+actor:鸽	supported	鸽子	gēzi	kaikki	en-鴿子-zh-noun-HMjYVlFO (line 47585, sense 1)	Pigeon is explicit alongside dove, with 只 for one bird.
+actor:鹑	supported	鹌鹑	ānchún	cedict	cedict.js:122402 sense 1	CEDICT confirms full-tone quail; 只 counts this game bird.
+actor:鹧	supported	鹧鸪	zhègū	cedict	cedict.js:122496 sense 1	Partridge is explicit and consistent with the francolin sense; 只 fits.
+actor:鹦	supported	鹦鹉	yīngwǔ	cedict	cedict.js:122565 sense 1	Parrot matches the exact reading and Kaikki records 只.
+actor:莺	revise	黄莺	huángyīng	cedict	cedict.js:123239 sense 1	Both dictionaries identify an oriole, not a warbler. Bird counter 只 is fine.
+actor:鹂	supported	黄鹂	huánglí	kaikki	en-黃鸝-zh-noun-Ba4OzFC9 (line 93864, sense 1)	Kaikki explicitly gives golden oriole; 只 counts one songbird.
+actor:鸥	supported	海鸥	hǎi'ōu	kaikki	en-海鷗-zh-noun-DZDVq0NC (line 83633, sense 1)	Seagull has the matching vowel boundary and explicit 只 classifier.
+actor:鹈	supported	鹈鹕	tíhú	cedict	cedict.js:122379 sense 1	Pelican is the full bird name; 只 counts one waterbird.
+actor:鸬	supported	鸬鹚	lúcí	cedict	cedict.js:122560 sense 1	Cormorant is explicit and 只 fits a single fishing bird.
+actor:鹳	supported	白鹳	báiguàn	kaikki	en-白鸛-zh-noun-5L95kwxF (line 53230, sense 1)	White stork is listed with Mandarin 只.
+actor:鹬	supported	鹬	yù	cedict	cedict.js:122519 sense 2	Sandpiper is a separate sense beside snipe; 只 counts either bird.
+actor:鸿	supported	鸿雁	hóngyàn	cedict	cedict.js:122353 sense 1	The species identification confirms swan goose; 只 indicates a bird, not a letter.
+actor:鹄	supported	天鹅	tiān'é	cedict	cedict.js:28847 sense 1	Swan matches the separated vowel spelling and 鹄; 只 fits.
+actor:鹫	supported	秃鹫	tūjiù	cedict	cedict.js:80703 sense 1	Generic vulture is explicit beside the cinereous species; 只 fits a raptor.
+actor:隼	supported	游隼	yóusǔn	cedict	cedict.js:66541 sense 1	Peregrine falcon supports the shorter falcon label; 只 fits the bird.
+actor:鸢	supported	黑鸢	hēiyuān	cedict	cedict.js:123600 sense 1	Black kite is the named bird of prey, not a toy; 只 fits.
+actor:鸠	supported	斑鸠	bānjiū	cedict	cedict.js:51328 sense 1	Turtledove differs only in spacing; 只 counts a dove.
+actor:鹎	supported	白头鹎	báitóubēi	cedict	cedict.js:76507 sense 1	Light-vented bulbul supports the broader bird label; 只 fits.
+actor:孔	supported	孔雀	kǒngquè	kaikki	en-孔雀-zh-noun-4VUx7NjM (line 38664, sense 1)	Peacock is explicit alongside peafowl and Kaikki records 只.
+actor:鹇	supported	白鹇	báixián	cedict	cedict.js:76555 sense 1	The species confirms silver pheasant, counted individually with 只.
+actor:鹮	supported	朱鹮	zhūhuán	cedict	cedict.js:55593 sense 1	Crested ibis matches the huán reading and 只 suits the wader.
+actor:翠	supported	翠鸟	cuìniǎo	cedict	cedict.js:87917 sense 1	The complete bird name gives kingfisher; 只 counts one.
+actor:啄	supported	啄木鸟	zhuómùniǎo	cedict	cedict.js:22008 sense 1	Woodpecker is explicit; 啄 evokes pecking and 只 counts the bird.
+actor:凫	supported	野鸭	yěyā	cedict	cedict.js:110399 sense 1	Wild duck fits the broad sense without restricting it to mallard; 只 is natural.
+actor:鸨	supported	大鸨	dàbǎo	cedict	cedict.js:28460 sense 1	The species is great bustard; 只 remains appropriate despite its size.
+actor:戴	supported	戴胜	dàishèng	kaikki	en-戴勝-zh-noun-hA3uquxW (line 145654, sense 1)	The hoopoe noun excludes the ornament action and deity; 只 fits.
+actor:鸫	revise	画眉鸟	huàméiniǎo	kaikki	en-畫眉鳥-zh-noun-j2~8C4Wy (line 226739, sense 1)	Chinese hwamei is a laughingthrush, not the true thrush denoted by 鸫. 只 is fine.
+actor:鹪	supported	鹪鹩	jiāoliáo	kaikki	en-鷦鷯-zh-noun-sePC7BqA (line 86844, sense 1)	Wren is explicit beside tailorbird; 只 counts a small bird.
+actor:鹞	supported	鹞鹰	yàoyīng	kaikki	en-鷂鷹-zh-noun-bcj8y7S4 (line 201310, sense 1)	Eurasian sparrowhawk supports the shorter label and bird classifier 只.
+actor:鸱	context	角鸮	jiǎoxiāo	cedict	cedict.js:99584 sense 1	CEDICT says screech owl but also mentions Otus; 鸱 and multiple 角鸮 species support scops owl. 只 fits.
+actor:鸮	supported	雕鸮	diāoxiāo	kaikki	en-雕鴞-zh-noun-ndgc8m2p (line 258268, sense 1)	Kaikki gives eagle owl directly and 只 counts this raptor.
+actor:鹜	supported	家鸭	jiāyā	cedict	cedict.js:32774 sense 1	Tame duck naturally conveys domestic duck here; 只 fits poultry.
+actor:翟	context					Long tail plus pheasant gives a transparent visual description; 只 counts the bird.
+actor:翚	supported	锦鸡	jǐnjī	cedict	cedict.js:111565 sense 1	Golden pheasant is directly attested and 只 suits a game bird.
+actor:鹲	supported	鹲	méng	cedict	cedict.js:122553 sense 1	Tropic bird differs only in spacing; 只 fits this seabird.
+actor:鹯	revise	鹯	zhān	cedict	cedict.js:122551 sense 1	A sparrow hawk sense does not support kestrel.
+actor:鹢	revise	鹢	yì	cedict	cedict.js:122487 sense 1	An aquatic bird need not be a marine heron. Both habitat and species overreach; 只 fits.
+actor:鴳	revise					鴳 supports quail, not specifically buttonquail; 三趾鹑 occurs in buttonquail names. 只 is fine.
+actor:鲫	supported	鲫鱼	jìyú	kaikki	en-鯽魚-zh-noun-7nHTXFSk (line 74846, sense 1)	Crucian carp explicitly takes 条 alongside 尾.
+actor:鲢	supported	鲢鱼	liányú	cedict	cedict.js:122045 sense 1	Silver carp is the primary named species; 条 counts the fish.
+actor:鳙	supported	鳙鱼	yōngyú	cedict	cedict.js:122066 sense 1	Bighead carp is exact and independently confirmed by species; 条 fits.
+actor:鲇	context					鲇 denotes catfish and 鱼 completes the name; 鲶鱼 is the dictionary spelling. 条 fits.
+actor:鳜	supported	鳜鱼	guìyú	cedict	cedict.js:122083 sense 1	Mandarin fish is explicit under guìyú alongside Chinese perch; 条 fits.
+actor:鳝	supported	黄鳝	huángshàn	kaikki	en-黃鱔-zh-noun-AIEINkJz (line 206532, sense 1)	Rice eel is another name for Asian swamp eel; Kaikki lists 条.
+actor:鳅	supported	泥鳅	níqiu	cedict	cedict.js:63954 sense 1	Neutral final syllable matches the CEDICT loach reading; 条 is documented.
+actor:鳗	supported	鳗鱼	mányú	cedict	cedict.js:122056 sense 1	The displayed second tone is attested for eel; 条 fits its shape.
+actor:鲟	supported	鲟鱼	xúnyú	cedict	cedict.js:122098 sense 1	Sturgeon is given by both dictionaries and takes fish counter 条.
+actor:鲑	supported	鲑鱼	guīyú	cedict	cedict.js:121903 sense 1	Salmon has its own sense beside trout; 条 counts one fish.
+actor:鳟	supported	鳟鱼	zūnyú	cedict	cedict.js:122079 sense 1	The first-tone reading directly names trout; 条 fits the fish.
+actor:鳕	supported	鳕鱼	xuěyú	cedict	cedict.js:122071 sense 1	Cod is the unshortened fish sense, not the sablefish abbreviation; 条 fits.
+actor:鲳	supported	鲳鱼	chāngyú	kaikki	en-鯧魚-zh-noun-ImJj694U (line 185558, sense 1)	Kaikki gives pomfret generally, especially silver pomfret; 条 counts one.
+actor:鲷	supported	鲷鱼	diāoyú	cedict	cedict.js:121967 sense 1	Sea bream is explicit for Sparidae, distinct from regional tilapia; 条 fits.
+actor:鲭	supported	鲭鱼	qīngyú	cedict	cedict.js:121962 sense 1	The qīng reading matches mackerel and 条 is the normal fish counter.
+actor:鲱	supported	鲱鱼	fēiyú	cedict	cedict.js:121972 sense 1	First-tone herring is attested and 条 counts the fish.
+actor:鳐	supported	鳐鱼	yáoyú	cedict	cedict.js:122039 sense 2	The colloquial ray sense goes beyond skates; 条 is suitable for fish.
+actor:鲀	supported	河豚	hétún	cedict	cedict.js:63258 sense 1	Puffer is pufferfish, not the river dolphin sense; 条 fits.
+actor:鲽	supported	比目鱼	bǐmùyú	cedict	cedict.js:61296 sense 2	Flounder has an explicit sense beyond generic flatfish; 条 counts the fish.
+actor:鱿	supported	鱿鱼	yóuyú	cedict	cedict.js:121854 sense 1	Squid is exact; 条 suits an elongated squid although Kaikki lists 只.
+actor:章	supported	章鱼	zhāngyú	kaikki	en-章魚-zh-noun-t1EuQSQ3 (line 33828, sense 1)	Octopus explicitly takes 只 despite the fish suffix.
+actor:蜇	supported	海蜇	hǎizhé	kaikki	en-海蜇-zh-noun-82UT4WqI (line 54667, sense 1)	Kaikki gives jellyfish generally and lists 只 for an individual.
+actor:鲎	supported	鲎	hòu	cedict	cedict.js:122100 sense 1	Horseshoe crab is explicit; 只 fits this shelled arthropod.
+actor:螺	supported	海螺	hǎiluó	cedict	cedict.js:65188 sense 3	Conch is directly listed among sea snails; 只 counts a living mollusk.
+actor:蛤	supported	蛤蜊	gélí	cedict	cedict.js:96689 sense 1	CEDICT confirms both full tones for clam; 只 suits the bivalve.
+actor:蚌	supported	河蚌	hébàng	kaikki	en-河蚌-zh-noun-iEoM~EeN (line 101045, sense 1)	River mussel fits the freshwater bivalve sense and 只 counts one.
+actor:蚝	supported	生蚝	shēngháo	kaikki	en-生蠔-zh-noun-Wr2aI7nq (line 75631, sense 1)	Kaikki gives oyster beyond the culinary raw sense; 只 fits an individual shellfish.
+actor:鲮	supported	鲮鱼	língyú	kaikki	en-鯪魚-zh-noun-m77~Xevf (line 209679, sense 1)	Kaikki resolves the cross-reference to mud carp and explicitly lists 条.
+actor:鲂	revise					The only Kaikki compound reads fāngyú and means John Dory. 鲂 alone gives bream, not triangular. 条 fits.
+actor:鳊	context	鳊鱼	biānyú	cedict	cedict.js:122005 sense 1	White Amur bream is the species; white bream alone can suggest a different fish. 条 fits.
+actor:鲩	supported	草鱼	cǎoyú	kaikki	en-草魚-zh-noun-OxALDxJo (line 223428, sense 1)	Grass carp is confirmed by species with Mandarin 条 alongside 尾.
+actor:鲋	uncertain	鲋	fù	cedict	cedict.js:121883 sense 1	The species identifications conflict. The selected entry says silver carp, not pond carp.
+actor:鯮	context					鯮 names a pointed-headed carp; 鱼 completes it. Spiky refers to head shape; 条 fits.
+actor:鰅	supported	鰅	yú	cedict	cedict.js:122008 sense 1	The striped fish description is explicit without identifying a species; 条 fits.
+actor:鰦	supported	鰦	zī	cedict	cedict.js:122036 sense 1	Archaic black fish fits the creature, not the slang person sense; 条 fits.
+actor:鱾	uncertain					鱾 indicates Girella but the full rudderfish name is unverified. 条 is appropriate for fish.
+actor:䲟	context					䲟 names the shark sucker and 鱼 adds the fish category; 条 fits.
+actor:魦	revise					A small shark need not be a dogfish. No exact indexed compound was found.
+actor:鲛	supported	大白鲨	dàbáishā	cedict	cedict.js:28088 sense 1	Great white shark is identified by species and counted with 条.
+actor:鼋	context	鼋	yuán	cedict	cedict.js:123851 sense 1	Simplified entry says sea turtle; traditional 黿 supports Asian giant softshell. 只 fits a turtle.
+actor:鼂	supported	海龟	hǎiguī	kaikki	en-海龜-zh-noun-1Pgl03W- (line 54887, sense 1)	Kaikki explicitly lists sea turtle with 只; 鼂 independently denotes it.
+actor:蚶	supported	蚶子	hānzi	cedict	cedict.js:96562 sense 1	Blood clam is an ark clam, consistent with 蚶; 只 counts a bivalve.
+actor:蚬	context					蚬 denotes basket clam and 子 supplies a noun suffix; 只 fits the shellfish.
+actor:蛎	revise	牡蛎	mǔlì	cedict	cedict.js:71389 sense 1	The oyster sense does not specify a rock oyster.
+actor:蚵	revise	蚵仔	ézi	cedict	cedict.js:96559 sense 1	Regional borrowing for oyster; size is not implied.
+actor:蜃	supported	砗磲	chēqú	cedict	cedict.js:79282 sense 1	Giant clam is explicit at the subfamily level; 只 fits one mollusk.
+actor:蛑	revise	蝤蛑	yóumóu / jiūmóu	kaikki	en-蝤蛑-zh-noun-r7~jGZXZ (line 152011, sense 1)	The displayed reading is listed for swimming crab, not specifically blue crab. 只 fits.
+actor:蜥	supported	蜥蜴	xīyì	kaikki	en-蜥蜴-zh-noun-wzB51NKd (line 30197, sense 1)	The lizard entry explicitly permits 只 as well as 条.
+actor:蟒	supported	蟒蛇	mǎngshé	cedict	cedict.js:97135 sense 1	Python has a separate sense beside boa; 条 fits the long snake.
+actor:蝮	supported	蝮蛇	fùshé	cedict	cedict.js:96927 sense 2	General pit viper, not just the Siberian species; 条 counts snakes.
+actor:蝾	supported	蝾螈	róngyuán	cedict	cedict.js:97247 sense 1	Newt is explicit alongside salamander; 只 suits a small amphibian.
+actor:鳄	supported	鳄鱼	èyú	cedict	cedict.js:122120 sense 1	Crocodile is included, though not exclusive; Kaikki records 条 for crocodilians.
+actor:蜗	supported	蜗牛	wōniú	cedict	cedict.js:96962 sense 1	Standard wōniú names the snail; 只 counts the individual mollusk.
+actor:蚁	supported	蚂蚁	mǎyǐ	kaikki	en-螞蟻-zh-noun-2C6mVN8y (line 54952, sense 1)	Kaikki specifies 只 for an ant, not a colony.
+actor:蚱	supported	蚱蜢	zhàměng	cedict	cedict.js:96552 sense 1	Grasshopper is the full compound's meaning; 只 fits one insect.
+actor:蝗	supported	蝗虫	huángchóng	cedict	cedict.js:96885 sense 1	Literal locust, not figurative slang; 只 counts one rather than a swarm.
+actor:螳	supported	螳螂	tángláng	kaikki	en-螳螂-zh-noun-Bec9UmNE (line 74861, sense 1)	Praying mantis is the insect counted with 只 in Kaikki.
+actor:蟋	supported	蟋蟀	xīshuài	cedict	cedict.js:97127 sense 1	The zoological cricket, not the sport; 只 is natural.
+actor:蜻	supported	蜻蜓	qīngtíng	cedict	cedict.js:96855 sense 1	The independent dragonfly noun takes ordinary insect counter 只.
+actor:蛾	supported	飞蛾	fēi'é	cedict	cedict.js:119003 sense 1	The apostrophe separates the moth syllables; 只 suits this flying insect.
+actor:瓢	supported	瓢虫	piáochóng	cedict	cedict.js:73706 sense 2	Ladybird is the beetle, not the slang sense; Kaikki also gives 只.
+actor:蜣	supported	蜣螂	qiāngláng	cedict	cedict.js:96832 sense 1	Dung beetle matches the compound; 只 counts a beetle.
+actor:蚯	supported	蚯蚓	qiūyǐn	kaikki	en-蚯蚓-zh-noun-Unm0StAh (line 30552, sense 1)	Kaikki explicitly pairs the elongated earthworm with 条.
+actor:蛭	supported	水蛭	shuǐzhì	kaikki	en-水蛭-zh-noun-lhF6E~9i (line 48044, sense 1)	The aquatic leech sense records Mandarin 条.
+actor:蚊	supported	蚊子	wénzi	kaikki	en-蚊子-zh-noun-K9UXd--r (line 27858, sense 1)	Mosquito, not the regional fly reading; Kaikki documents 只.
+actor:蝇	supported	苍蝇	cāngying	cedict	cedict.js:95044 sense 1	Housefly fits fly with neutral ying; 只 is documented.
+actor:虱	supported	虱子	shīzi	kaikki	en-蝨子-zh-noun-wYwApoy0 (line 89457, sense 1)	The louse, not a nit or tick, is counted with 只.
+actor:蚤	supported	跳蚤	tiàozao	cedict	cedict.js:104675 sense 1	Neutral zao is attested for flea; Kaikki confirms 只.
+actor:蠹	context	蠹虫	dùchóng	kaikki	en-蠹蟲-zh-noun-kCbohvmB (line 181475, sense 1)	An insect that damages books fits; avoid the figurative avid reader sense.
+actor:螟	context	螟虫	míngchóng	cedict	cedict.js:97029 sense 1	A borer is attested but its target stem is contextual; 只 fits the insect.
+actor:蝻	supported	蝗蝻	huángnǎn	cedict	cedict.js:96884 sense 1	A locust nymph is a young locust; 只 still fits the juvenile.
+actor:蚴	supported	幼虫	yòuchóng	cedict	cedict.js:37948 sense 1	Larva is exact and 蚴 reinforces it; 只 works generally, 条 for wormlike larvae.
+actor:蜩	context	蜩	tiáo	cedict	cedict.js:96838 sense 1	蜩 means cicada without size; great is a game distinction. 只 fits.
+actor:螓	supported	螓	qín	cedict	cedict.js:97007 sense 1	Small size is explicit for this square-headed cicada; 只 fits.
+actor:螀	context	寒蝉	hánchán	cedict	cedict.js:33130 sense 2	The species matches the cicada glyph 螀; autumn is seasonal coloring. Use 只.
+actor:蝈	supported	蝈蝈	guōguo	cedict	cedict.js:97121 sense 1	Neutral second guo is attested for katydid; 只 counts one.
+actor:蠮	supported	蠮螉	yēwēng	cedict	cedict.js:97310 sense 1	Sphecidae are thread-waisted wasps; 只 fits an individual wasp.
+actor:蛊	context					Legendary venomous 蛊 plus 虫 suggests a fantasy creature; 条 assumes a worm shape.
+actor:蟥	context					Traditional 馬蟥 has reading support, but 蚂蟥 is the indexed leech spelling with 条.
+actor:虺	revise	虺	huǐ	cedict	cedict.js:96496 sense 1	Huǐ denotes a venomous snake, not specifically a young viper. 条 fits.
+actor:羔	supported	羊羔	yánggāo	cedict	cedict.js:87390 sense 1	Lamb is direct; Kaikki includes 只 for a young caprine.
+actor:犊	supported	牛犊	niúdú	cedict	cedict.js:71295 sense 1	Calf means young bovine here; Kaikki expressly allows 头.
+actor:驹	supported	马驹	mǎjū	kaikki	en-馬駒-zh-noun-JJN0i5X~ (line 189009, sense 1)	Foal covers both sexes of young horse; 匹 is the horse counter.
+actor:雏	supported	小鸡	xiǎojī	cedict	cedict.js:34645 sense 1	Chick matches 小鸡 and hatchling glyph 雏; 只 counts birds.
+actor:ox	supported	水牛	shuǐniú	cedict	cedict.js:62118 sense 1	Water buffalo, despite the internal ox key; 头 fits bovine livestock.
+actor:pig	supported	猪	zhū	cedict	cedict.js:102265 sense 2	Pig is explicit and 头 is documented alongside 口.
+actor:hen	supported	母鸡	mǔjī	cedict	cedict.js:61126 sense 1	The hen sense is literal poultry, counted with 只.
+actor:dog	supported	狗	gǒu	kaikki	en-狗-zh-character-t1MmXK4s (line 158, sense 1)	Kaikki explicitly permits 条 as well as 只 for the animal.
+actor:cat	supported	猫	māo	cedict	cedict.js:102352 sense 1	Māo selects cat rather than the bending reading; 只 is documented.
+actor:crow	supported	乌鸦	wūyā	cedict	cedict.js:69281 sense 1	Crow is attested separately from raven; 只 is the bird counter.
+actor:gander	supported	鹅	é	cedict	cedict.js:122380 sense 1	Goose fits; traditional 鵝 confirms domestic rather than wild and records 只.
+actor:donkey	supported	驴	lǘ	cedict	cedict.js:120652 sense 1	Donkey matches lǘ; 头 is attested even though 匹 also counts equids.
+actor:mule	supported	骡子	luózi	kaikki	en-騾子-zh-noun-WAf4QlW5 (line 43227, sense 1)	Kaikki lists both 匹 and 头 for this animal.
+actor:corpse	context	僵尸	jiāngshī	cedict	cedict.js:60907 sense 4	The animated corpse is a fantasy monster. The counter 具 normally applies to a body.
+actor:farmer	supported	农民	nóngmín	cedict	cedict.js:106320 sense 1	Farmer is explicit alongside peasant; 个 is ordinary for one farmer.
+actor:woman	supported	女子	nǚzǐ	kaikki	en-女子-zh-noun-ikYi58Wm (line 32971, sense 1)	Kaikki gives woman and explicitly accepts 个 beside 名.
+actor:child	supported	孩童	háitóng	cedict	cedict.js:31467 sense 1	A child is the singular sense and 个 counts one naturally.
+actor:elder	supported	老翁	lǎowēng	cedict	cedict.js:88282 sense 1	Old man is literal; 位 marks respect toward an elder.
+actor:nurse	context	婆婆	pópo	kaikki	en-婆婆-zh-noun-m7ggBMhg (line 43222, sense 4)	Old woman is dialectal; standard kinship readings include mother-in-law. 位 is polite.
+actor:merchant	supported	商人	shāngrén	cedict	cedict.js:22018 sense 1	Merchant is the trade sense, not a Shang person; 个 is neutral.
+actor:scholar	supported	书生	shūshēng	cedict	cedict.js:54222 sense 1	Scholar is explicit and 儒 reinforces the learned role; 个 fits.
+actor:beggar	supported	乞丐	qǐgài	cedict	cedict.js:4280 sense 1	The beggar noun, not the archaic begging verb, takes 个.
+actor:monk	supported	僧人	sēngrén	cedict	cedict.js:9965 sense 1	Monk matches the Buddhist cleric; 位 is courteous.
+actor:nun	supported	尼姑	nígū	cedict	cedict.js:34964 sense 1	Specifically a Buddhist nun; 位 suits religious address.
+actor:daoist	supported	道士	dàoshì	cedict	cedict.js:108100 sense 1	Dàoshì is explicit for Daoist priest; 位 marks respect.
+actor:swordsman	context	侠客	xiákè	cedict	cedict.js:8188 sense 2	Knight-errant supports wandering hero; the sword is a costume detail. 位 fits.
+actor:soldier	supported	士兵	shìbīng	kaikki	en-士兵-zh-noun-L-hDPH~u (line 48208, sense 1)	Kaikki lists 名 for soldier despite the raw evidence listing only 个.
+actor:courier	context					驿 plus 卒 suggests a postal relay attendant; courier duty is inferred. 名 suits staff.
+actor:fisher	supported	渔夫	yúfū	cedict	cedict.js:67449 sense 1	Fisherman is the occupational noun; 个 is conversational.
+actor:boatman	supported	艄公	shāogōng	cedict	cedict.js:92361 sense 2	Boatman is explicit alongside helmsman; 位 is courteous.
+actor:shepherd	supported	牧人	mùrén	cedict	cedict.js:71412 sense 1	Shepherd is literal rather than ecclesiastical pastor; 名 fits the occupation.
+actor:hunter	supported	猎人	lièrén	kaikki	en-獵人-zh-noun-P8~npsoD (line 60481, sense 1)	Hunter of game is direct; 名 counts an individual by role.
+actor:woodcutter	supported	樵夫	qiáofū	cedict	cedict.js:59008 sense 2	Woodcutter is explicit, specifically a firewood cutter in Kaikki; 名 fits.
+actor:cook	supported	厨师	chúshī	cedict	cedict.js:38409 sense 1	Cook is attested alongside chef; 位 politely counts the professional.
+actor:actor	supported	伶人	língrén	cedict	cedict.js:6928 sense 1	The historical stage actor fits 伶; 名 counts a performer.
+actor:父	supported	父亲	fùqīn	cedict	cedict.js:71053 sense 1	Full qīn is attested for father; Kaikki lists 位 beside 个.
+actor:母	supported	母亲	mǔqīn	cedict	cedict.js:61121 sense 1	Mother has the stated full-tone reading; Kaikki confirms 位.
+actor:兄	supported	哥哥	gēge	cedict	cedict.js:21627 sense 1	Older brother matches elder brother and glyph 兄; 个 is recorded.
+actor:姐	supported	姐姐	jiějie	cedict	cedict.js:30332 sense 1	Older sister is literal kinship, not merely address; 个 is documented.
+actor:弟	supported	弟弟	dìdi	cedict	cedict.js:39018 sense 1	Younger brother uses neutral second di; 个 is attested.
+actor:妹	supported	妹妹	mèimei	cedict	cedict.js:30265 sense 1	Younger sister is distinct from young woman; 个 is documented.
+actor:婴	supported	婴儿	yīng'ér	kaikki	en-嬰兒-zh-noun-848sGsTa (line 45105, sense 1)	Baby rather than the metal; Kaikki explicitly records 个.
+actor:孕	supported	孕妇	yùnfù	cedict	cedict.js:31181 sense 1	Pregnant woman is exact; polite 位 is possible alongside neutral 名.
+actor:寡	supported	寡妇	guǎfu	cedict	cedict.js:33184 sense 1	Neutral fu is attested for widow; 位 is respectful.
+actor:娘	supported	新娘	xīnniáng	cedict	cedict.js:51634 sense 1	Bride is the ordinary wedding sense; 位 is polite.
+actor:郎	supported	新郎	xīnláng	cedict	cedict.js:51850 sense 1	Bridegroom is direct, not simply young man; 位 is natural.
+actor:夫	supported	丈夫	zhàngfu	cedict	cedict.js:1098 sense 1	Neutral fu selects husband rather than a heroic man; 位 is courteous.
+actor:妻	supported	妻子	qīzi	cedict	cedict.js:30277 sense 1	Neutral zi selects wife alone, not wife and children; 位 fits.
+actor:妾	supported	妾	qiè	cedict	cedict.js:30283 sense 1	Concubine is the noun, not humble self-reference; 位 is respectful.
+actor:嫂	supported	嫂子	sǎozi	cedict	cedict.js:30872 sense 1	The specific sister-in-law is an older brother's wife; 位 fits.
+actor:婿	supported	女婿	nǚxu	cedict	cedict.js:29725 sense 1	Daughter's husband matches son-in-law with neutral xu; 位 fits.
+actor:媳	supported	媳妇	xífù	cedict	cedict.js:30831 sense 1	Full fù selects daughter-in-law rather than dialectal wife; 位 fits.
+actor:叔	supported	叔叔	shūshu	cedict	cedict.js:18398 sense 1	Uncle is specifically father's younger brother; 位 is polite for an elder.
+actor:婶	supported	婶婶	shěnshen	cedict	cedict.js:31033 sense 1	Aunt by marriage to father's younger brother; 位 is courteous.
+actor:姑	supported	姑姑	gūgu	cedict	cedict.js:30340 sense 1	Paternal aunt means father's sister; respectful 位 also works beyond 个.
+actor:舅	supported	舅舅	jiùjiu	cedict	cedict.js:91834 sense 1	Mother's brother is explicit; 位 politely counts a maternal uncle.
+actor:侄	supported	侄子	zhízi	cedict	cedict.js:30461 sense 1	This nephew is a brother's son, contrasting with 外甥; 个 fits.
+actor:甥	supported	外甥	wàishēng	cedict	cedict.js:27030 sense 1	Sister's son is directly attested with full shēng; 个 is natural.
+actor:孙	supported	孙子	sūnzi	cedict	cedict.js:31482 sense 1	Neutral zi selects grandson, not Sun Tzu; 个 counts the relative.
+actor:娃	supported	娃娃	wáwa	cedict	cedict.js:30579 sense 2	Little one idiomatically renders small child, not doll; 个 fits.
+actor:妞	context	小妞	xiǎoniū	kaikki	en-小妞-zh-noun-XaWP98wy (line 75807, sense 1)	Lass fits the regional informal girl sense, not a neutral title. 个 works.
+actor:孤	supported	孤儿	gū'ér	cedict	cedict.js:31404 sense 1	Orphan matches the child noun and syllable break; 个 fits.
+actor:孀	revise	孀妇	shuāngfù	cedict	cedict.js:31039 sense 1	Formal widow does not imply old age; remove old. 位 is courteous.
+actor:耆	context	耆老	qílǎo	kaikki	en-耆老-zh-noun-8r5gbD0Y (line 304140, sense 1)	A venerable elder is attested, not a village office. 位 suits the elder.
+actor:侏	supported	侏儒	zhūrú	cedict	cedict.js:7690 sense 1	The human dwarfism sense fits, not necessarily a fantasy species; 位 is polite.
+actor:瞎	revise	瞎子	xiāzi	cedict	cedict.js:78423 sense 1	The term is not gender-specific. Avoid pairing a disparaging label with polite 位.
+actor:聋	revise	聋子	lóngzi	kaikki	en-聾子-zh-noun-T4f~hAuv (line 84497, sense 1)	Kaikki marks the label derogatory and gender-neutral; prefer 聋人 for deaf person. 位 fits.
+actor:哑	context	哑巴	yǎba	cedict	cedict.js:22180 sense 1	The noun fits the meaning; the register of the label and polite 位 needs review.
+actor:疯	revise	疯子	fēngzi	kaikki	en-瘋子-zh-noun-DY3x4soh (line 56409, sense 1)	The term can be derogatory and is not gender-specific. Review the polite counter.
+actor:仆	supported	仆人	púrén	cedict	cedict.js:9947 sense 1	Pú selects servant; 名 counts a member of the household staff.
+actor:婢	supported	丫鬟	yāhuan	cedict	cedict.js:3180 sense 2	Maid is explicit with neutral huan; 婢 matches the role and 名 counts staff.
+actor:佣	context	长工	chánggōng	kaikki	en-長工-zh-noun-NrYflzSN (line 79224, sense 2)	Long-term hired worker is attested; the farm setting supplies agricultural work. 名 fits.
+actor:挑	supported	挑夫	tiāofū	kaikki	en-挑夫-zh-noun-iQZg0xjt (line 118889, sense 1)	A shoulder-pole porter matches 挑 and the tiāo reading; 名 fits.
+actor:轿	supported	轿夫	jiàofū	kaikki	en-轎夫-zh-noun-T1aaRdtK (line 246039, sense 1)	Kaikki identifies a sedan chair bearer and explicitly lists 名.
+actor:车	supported	车夫	chēfū	kaikki	en-車夫-zh-noun-cHgsucsx (line 122328, sense 1)	Carter is included among cart and coach drivers; 名 counts the worker.
+actor:纤	supported	纤夫	qiànfū	cedict	cedict.js:86515 sense 1	Qiàn identifies the towing rope in barge hauler; 名 fits a crew member.
+actor:更	supported	更夫	gēngfū	cedict	cedict.js:54152 sense 1	Gēng marks the historical night watch; 名 counts the watchman.
+actor:屠	supported	屠夫	túfū	cedict	cedict.js:35324 sense 1	Literal butcher rather than ruthless ruler; 名 suits the trade.
+actor:裁	supported	裁缝	cáifeng	cedict	cedict.js:98179 sense 1	Neutral feng selects the tailor, not the verb cáiféng. 位 is polite.
+actor:木	supported	木匠	mùjiàng	cedict	cedict.js:55236 sense 1	Full jiàng is attested for carpenter; Kaikki confirms 名.
+actor:瓦	supported	瓦匠	wǎjiang	cedict	cedict.js:73721 sense 2	Neutral jiang is attested specifically for tiler; 名 counts the tradesperson.
+actor:贩	supported	小贩	xiǎofàn	cedict	cedict.js:34601 sense 1	Pedlar is a spelling variant of peddler; 名 fits a vendor.
+actor:胡	context					Historical 胡 can indicate western peoples; 商 supplies the merchant. 位 is polite.
+actor:账	supported	账房	zhàngfáng	cedict	cedict.js:103366 sense 2	The accountant sense supports bookkeeper, not the accounts room; 位 fits.
+actor:牙	supported	牙人	yárén	cedict	cedict.js:71190 sense 2	Broker is the historical intermediary, not a literal tooth; 名 fits.
+actor:贾	context					Stationary 坐 plus merchant 贾 at gǔ suggests a shop trader; 位 fits.
+actor:奴	supported	奴隶	núlì	cedict	cedict.js:29808 sense 1	The literal enslaved person sense matches; 名 counts an individual.
+actor:俗	supported	俗人	súrén	cedict	cedict.js:7991 sense 2	A layman is one of the nonclerical laity; 位 is courteous.
+actor:厮	context	小厮	xiǎosī	cedict	cedict.js:34362 sense 1	The young male servant may run errands but that duty is inferred. 名 fits.
+actor:僮	context					僮 denotes a serving boy; compare attested 书童 for a study page. 个 fits.
+actor:工	supported	工匠	gōngjiàng	cedict	cedict.js:36231 sense 1	Artisan is explicit alongside craftsman; 名 suits the trade.
+actor:掌	context	掌柜	zhǎngguì	cedict	cedict.js:47294 sense 1	Shopkeeper or manager can run an inn in context; inn is not specified. 位 fits.
+actor:乐	supported	乐师	yuèshī	cedict	cedict.js:58723 sense 1	Yuè selects music and the compound means musician; 位 is respectful.
+actor:舞	supported	舞女	wǔnǚ	kaikki	en-舞女-zh-noun-DBm5TYzH (line 118048, sense 1)	Specifically a female dancer or dance hostess; 名 counts a performer.
+actor:说	supported	说书人	shuōshūrén	kaikki	en-說書人-zh-noun-dUabeaRD (line 229156, sense 1)	The storyteller performs traditional shuoshu; 位 is courteous.
+actor:耍	context					耍猴 plus 人 suggests a monkey performer; training is inferred. 名 counts the performer.
+actor:巫	supported	巫师	wūshī	kaikki	en-巫師-zh-noun-uwQ1T3cl (line 65866, sense 1)	Shaman is explicit in Kaikki alongside sorcerer; 位 is respectful.
+actor:卜	supported	算命先生	suànmìngxiānsheng	cedict	cedict.js:82891 sense 1	Fortune-teller matches the joined reading with neutral sheng; 位 is polite.
+actor:媒	supported	媒婆	méipó	cedict	cedict.js:30794 sense 1	Specifically a female matchmaker; 位 fits the social role.
+actor:妃	supported	妃子	fēizi	cedict	cedict.js:30128 sense 1	Neutral zi is attested for an imperial concubine, a royal consort. 位 fits.
+actor:姬	supported	公主	gōngzhǔ	cedict	cedict.js:11635 sense 1	Princess is exact; 姬 also has a historical noblewoman sense. 位 fits royalty.
+actor:储	supported	太子	tàizǐ	kaikki	en-太子-zh-noun-txNqRrRc (line 33104, sense 1)	Crown prince is the heir signaled by 储; Kaikki lists 位.
+actor:宦	supported	太监	tàijiàn	cedict	cedict.js:28950 sense 1	Court eunuch fits the palace setting; 名 counts a palace functionary.
+actor:卫	context	卫士	wèishì	kaikki	en-衛士-zh-noun-WCAzDFcM (line 77466, sense 1)	A bodyguard or defender is attested; palace assignment is contextual. 名 fits.
+actor:官	supported	官员	guānyuán	cedict	cedict.js:32177 sense 1	Government official is explicit; 位 accords professional respect.
+actor:吏	context	小吏	xiǎolì	kaikki	en-小吏-zh-noun-e7voWfxK (line 182974, sense 1)	A minor official might be a clerk, but duties are unstated. 名 fits.
+actor:捕	supported	捕快	bǔkuài	kaikki	en-捕快-zh-noun-ZrhNm5L5 (line 187554, sense 1)	Constable is explicit for the historical law officer; 名 fits.
+actor:帝	supported	太上皇	tàishànghuáng	kaikki	en-太上皇-zh-noun-ISdgwslp (line 106975, sense 1)	Kaikki gives the lowercase historical retired emperor title; 位 fits royalty.
+actor:嫔	supported	嫔妃	pínfēi	cedict	cedict.js:31012 sense 1	Imperial concubine is literal; 位 politely counts the court member.
+actor:驸	supported	驸马	fùmǎ	cedict	cedict.js:120288 sense 1	Emperor's son-in-law is directly attested; 位 suits the imperial relation.
+actor:侯	context					侯 denotes marquis and 爷 adds honorific force; full reading unindexed. 位 suits rank.
+actor:爵	supported	伯爵	bójué	cedict	cedict.js:6877 sense 1	Earl is a direct rank equivalent alongside count; 位 is courteous.
+actor:卿	supported	公卿	gōngqīng	kaikki	en-公卿-zh-noun-9mAjecj3 (line 38683, sense 2)	High minister fits the literary class of senior ministers; 位 counts one member.
+actor:尹	context	府尹	fǔyǐn	cedict	cedict.js:38154 sense 2	Prefect is direct; a particular city jurisdiction is added by context. 位 fits.
+actor:使	supported	使者	shǐzhě	kaikki	en-使者-zh-noun-6JCKaWfr (line 47094, sense 1)	Envoy is explicit and Kaikki records 位 for the emissary.
+actor:史	supported	史官	shǐguān	kaikki	en-史官-zh-noun-FUklfKTp (line 47215, sense 1)	Court historian is directly attested in the historical sense; 位 fits.
+actor:尉	revise	校尉	xiàowèi	cedict	cedict.js:57055 sense 1	Xiàowèi gives military officer only; captain has jiàowèi in Kaikki, also the MOE reading. 名 fits.
+actor:帅	supported	元帅	yuánshuài	cedict	cedict.js:10269 sense 1	Marshal is the military commander rather than a civil officer; 位 honors rank.
+actor:倭	revise	倭寇	wōkòu	kaikki	en-倭寇-zh-noun-dVV64gpB (line 61636, sense 1)	Historical coastal pirates had mixed origins; from the isles overstates provenance. 名 fits.
+actor:弓	supported	弓手	gōngshǒu	kaikki	en-弓手-zh-noun-Ez~EJjOT (line 41197, sense 1)	Archer is the bowman, not just the bow glyph; 名 fits troops.
+actor:骑	supported	骑兵	qíbīng	cedict	cedict.js:120361 sense 1	Cavalry is the military arm; 名 singles out one cavalryman naturally.
+actor:哨	supported	哨兵	shàobīng	kaikki	en-哨兵-zh-noun-dAwiZ~YA (line 63170, sense 1)	Sentry is explicit alongside sentinel; 名 counts one guard.
+actor:卒	supported	小卒	xiǎozú	cedict	cedict.js:34261 sense 1	Foot soldier is literal, not chess pawn or nobody; 名 fits.
+actor:镖	context	镖师	biāoshī	kaikki	en-鏢師-zh-noun-38M-6nN7 (line 255008, sense 1)	Armed escort is attested; caravan duty is supplied by the scene. 名 fits.
+actor:旅	supported	旅人	lǚrén	cedict	cedict.js:52144 sense 1	Traveller is the British spelling of the literary traveler sense; 位 is courteous.
+actor:客	supported	游客	yóukè	cedict	cedict.js:107767 sense 1	Sightseer fits the tourist sense rather than guest player; 位 fits.
+actor:香	supported	香客	xiāngkè	kaikki	en-香客-zh-noun-HdMc0HL9 (line 86409, sense 1)	Pilgrim is explicit, with Buddhist usage in CEDICT; 位 is respectful.
+actor:采	context					采 plus medicinal 药 and agent 人 suggests a gatherer of medicinal herbs. 名 fits.
+actor:养	supported	养蜂人	yǎngfēngrén	cedict	cedict.js:119338 sense 1	Beekeeper is explicit alongside apiculturist; 名 counts the worker.
+actor:淘	context					淘金 literally means panning for gold; 人 supplies the worker and 名 counts one.
+actor:钓	context					钓鱼 means angling with hook and line; 人 supplies the angler. 位 is polite.
+actor:浣	supported	浣女	huànnǚ	cedict	cedict.js:64775 sense 1	Washerwoman matches the occupational compound; 名 counts a worker.
+actor:弥	context					小 modifies the attested novice monk 沙弥; 个 suits an informal youthful reference.
+actor:禅	context	禅师	chánshī	cedict	cedict.js:80577 sense 1	The title honors a Buddhist monk; Zen master is a narrower contextual interpretation. 位 fits.
+actor:拳	supported	拳师	quánshī	cedict	cedict.js:46431 sense 2	Pugilist master means boxing master, not merely a coach; 位 suits a teacher.
+actor:仙	supported	仙人	xiānrén	cedict	cedict.js:6163 sense 1	Daoist immortal matches the supernatural actor; 位 is honorific.
+actor:盗	supported	强盗	qiángdào	cedict	cedict.js:39251 sense 3	Robber is the agent noun, not the verb; 名 is a formal alternative to 个.
+actor:贼	supported	小偷	xiǎotōu	cedict	cedict.js:34234 sense 1	Thief is direct; 名 works for a reported offender alongside 个.
+actor:寇	supported	海盗	hǎidào	cedict	cedict.js:65151 sense 1	Pirate is the maritime robber; 名 counts an individual raider.
+actor:smith	supported	铁匠	tiějiang	cedict	cedict.js:112054 sense 1	Neutral jiang is attested for blacksmith; 个 is an ordinary personal counter.
+actor:healer	supported	医生	yīshēng	cedict	cedict.js:109950 sense 1	Healer fits a medical practitioner, not necessarily a magical one; 位 is courteous.
+actor:master	supported	师父	shīfu	kaikki	en-師父-zh-noun-UwBgtoJ2 (line 75832, sense 1)	Master is a teacher, especially of martial arts; 位 marks deference.
+actor:disciple	supported	弟子	dìzǐ	cedict	cedict.js:39017 sense 1	Disciple is the follower sense reinforced by 徒; 名 counts a student.
+actor:cultist	revise	教徒	jiàotú	cedict	cedict.js:50560 sense 2	教徒 means religious follower, not inherently a cultist or demon as 魔 suggests. 名 fits.
+actor:general	supported	将军	jiāngjūn	cedict	cedict.js:33787 sense 1	Military general rather than the chess verb; 位 marks senior rank.
+actor:king	supported	国王	guówáng	cedict	cedict.js:24244 sense 1	King is the sovereign sense and 位 is appropriate for royalty.
+actor:queen	supported	王后	wánghòu	cedict	cedict.js:72677 sense 1	Queen is specifically a consort; 位 is documented alongside 个.
+actor:minister	supported	大臣	dàchén	kaikki	en-大臣-zh-noun-2kzgx8Rb (line 33966, sense 1)	Minister in a monarchy is explicit, not a religious minister; 位 fits.
+actor:prisoner	supported	囚犯	qiúfàn	kaikki	en-囚犯-zh-noun-WI9PzrRy (line 104934, sense 1)	Kaikki directly lists 名 for prisoner or inmate.
+actor:bandit	supported	土匪	tǔfěi	cedict	cedict.js:24639 sense 1	Bandit is the literal outlaw sense; 个 is conversational.
+actor:weaver	supported	织女	zhīnǚ	kaikki	en-織女-zh-noun-unEVchU9 (line 75882, sense 1)	Lowercase common noun denotes a working weaver girl, not Vega; 个 fits.
+actor:potter	supported	陶工	táogōng	cedict	cedict.js:114541 sense 2	Potter is the person rather than pottery; 名 counts the artisan.
+actor:miner	supported	矿工	kuànggōng	kaikki	en-礦工-zh-noun-GGAd4cw5 (line 82138, sense 1)	A mine worker rather than a computing device; 名 fits the occupation.
+actor:hermit	supported	隐士	yǐnshì	cedict	cedict.js:114951 sense 1	Hermit is the reclusive person, not a tarot title; 位 is courteous.
+actor:dyer	context					Dyeing 染 plus craftsman 匠 transparently forms dyer; 名 fits the trade.
+actor:brewer	context					酒 plus 匠 suggests an alcohol artisan; glyph 酿 clarifies brewing. 名 fits.
+actor:ghost	revise	女鬼	nǚguǐ	cedict	cedict.js:29796 sense 1	Female ghost is more precise than the gender-neutral gloss.
+gear:sword	broader	剑	jiàn	cedict	cedict.js:14923 sense 1	Keep the double-edged sword without asserting an iron blade.
+gear:hat	supported	竹笠	zhúlì	kaikki	en-竹笠-zh-noun-HoJ0f1s5 (line 166221, sense 1)	Kaikki explicitly identifies a broad-rimmed bamboo hat.
+deed:bite	context	咬伤	yǎoshāng	kaikki	en-咬傷-zh-noun-g4BAESzg (line 55513, sense 1)	The combat verb means bite and wound; the listed bite is the resulting injury.
+deed:claw	context					Grabbing or scratching plus breaking the skin describes a successful claw attack.
+deed:slash	context					The chopping stroke lands its hit; the sword supplies the slashing context.
+deed:stab	context	刺穿	cìchuān	cedict	cedict.js:14192 sense 3	The result is piercing through, stronger than a bare stab but apt for a landed thrust.
+part:左臂	context					Left modifies arm directly in this anatomical target.
+part:肩膀	supported	肩膀	jiānbǎng	cedict	cedict.js:89621 sense 1	Shoulder is the joint targeted by the strike.
+part:后背	supported	后背	hòubèi	cedict	cedict.js:39895 sense 1	The anatomical back fits a victim rather than the rear of an object.
+part:右腿	context					Right specifies which leg receives the blow.
+small:雾	supported	雾	wù	cedict	cedict.js:116714 sense 1	Fog is the weather noun rather than a figurative obscurity.
+small:霜	supported	霜	shuāng	cedict	cedict.js:116686 sense 1	Weather selects frozen frost, not frosting or cosmetic cream.
+small:晴	supported	晴	qíng	kaikki	en-晴-zh-character-SlZjFavb (line 9791, sense 1)	Clear describes a cloudless sky.
+small:了	supported	了	le	cedict	cedict.js:4520 sense 1	After the attack verb this particle marks the action as completed.
+small:的	supported	的	de	cedict	cedict.js:76747 sense 1	Between victim and body part this marks possession.
+small:用	supported	用	yòng	cedict	cedict.js:74319 sense 2	Before the weapon this introduces the instrument used for the strike.
+small:一	supported	一	yī	cedict	cedict.js:290 sense 1	One before a classifier introduces a single sighted creature, rendered with an article.
+small:死	supported	死	sǐ	cedict	cedict.js:60664 sense 1	The death announcement uses the verb die, not an intensifier.
+small:亮	supported	亮	liàng	cedict	cedict.js:5540 sense 1	The brightness predicate describes being light; a change of state gives lighting up.
+small:黑	supported	黑	hēi	cedict	cedict.js:123323 sense 2	Darkness is the lighting sense of the same word used for black.
+small:该	supported	该	gāi	cedict	cedict.js:100523 sense 1	The modal expresses what ought to happen rather than a demonstrative.
+small:下	supported	下	xià	kaikki	en-下-zh-character-wAe9qNeA (line 721, sense 4)	Rain and snow can fall with this verb; down is its directional use.
+classifier:只	supported	只	zhī	cedict	cedict.js:81006 sense 2	Use zhī for birds and animals. Do not apply this reading to the adverb zhǐ.
+classifier:条	supported	条	tiáo	cedict	cedict.js:57667 sense 5	The long thin object classifier suits snakes and fish.
+classifier:头	supported	头	tóu	cedict	cedict.js:118241 sense 14	Counting cattle and pigs by head is standard; large beasts is a usage cue, not a size rule.
+classifier:匹	supported	匹	pǐ	cedict	cedict.js:16371 sense 3	The equine classifier counts the horse varieties, not bolts of cloth.
+classifier:具	supported	具	jù	cedict	cedict.js:12165 sense 13	The corpse classifier fits a zombie treated as a dead body.
+classifier:个	supported	个	gè	cedict	cedict.js:8476 sense 1	This is the default counter, including ordinary references to people without an honorific.
+classifier:位	supported	位	wèi	cedict	cedict.js:7027 sense 5	The honorific classifier politely counts people such as elders.
+classifier:名	context	名	míng	cedict	cedict.js:20081 sense 5	Formal counter for people, not limited to soldiers.
+verb:打	supported	打	dǎ	cedict	cedict.js:44370 sense 1	This combat command uses the physical striking verb.
+verb:问	context	问	wèn	cedict	cedict.js:22132 sense 1	Ask is literal; talk describes the wider action of the button.
+verb:看	context	看	kàn	kaikki	en-看-zh-character-n1l2Hb8E (line 15161, sense 3)	Inspecting a tile brings up its entry; the interface supplies the dictionary lookup.
+site:sect	supported	宗	zōng	cedict	cedict.js:32133 sense 2	A religious or martial school can bear this sect suffix.
+site:capital	supported	京城	jīngchéng	cedict	cedict.js:5499 sense 1	The national capital sense identifies the chief city.
+site:village	supported	村	cūn	cedict	cedict.js:55835 sense 1	The rural settlement is a village, not the adjective rustic.
+site:monastery	supported	寺	sì	kaikki	en-寺-zh-character-PEgS88TM (line 6072, sense 2)	The monastic institution sense fits the Buddhist site.
+site:shrine	supported	观	guàn	cedict	cedict.js:99475 sense 1	The Daoist religious building sense applies rather than the verb observe.
+site:cult	context	教	jiào	cedict	cedict.js:50519 sense 2	The suffix denotes a religion; the cultists and ritual setting supply the narrower English label.
+site:academy	supported	书院	shūyuàn	kaikki	en-書院-zh-noun-bdPtzaue (line 46690, sense 1)	An academy of classical learning suits the study halls.
+site:fortress	context	关	guān	cedict	cedict.js:113408 sense 1	A defended pass lends its name to the rampart fortress; the word alone denotes a pass.
+site:ruins	supported	废墟	fèixū	kaikki	en-廢墟-zh-noun-Qu4QAiOw (line 73325, sense 1)	Remains of deserted or destroyed settlements are ruins.
+site:altar	context	天坛	Tiāntán	cedict	cedict.js:28573 sense 1	The name evokes the Beijing complex but here describes a fictional altar to Heaven.
+site:mine	supported	矿山	kuàngshān	kaikki	en-礦山-zh-noun-dVe6UyYz (line 79532, sense 1)	This is an ore extraction site, not the mineral itself.
+site:mill	supported	磨坊	mòfáng	cedict	cedict.js:79746 sense 1	The building for grinding grain is a mill.
+site:camp	supported	寨	zhài	cedict	cedict.js:33392 sense 1	A defended stockade fits the stronghold sense.
+site:hermitage	context	庐	lú	cedict	cedict.js:38623 sense 1	The hut becomes a hermitage because a hermit lives there.
+site:battlefield	context					Ancient modifies battlefield; English omits the age of the site.
+site:town	supported	镇	zhèn	cedict	cedict.js:111814 sense 7	The settlement sense is a small town, not the verb suppress.
+site:stud	supported	马场	mǎchǎng / mǎcháng	kaikki	en-馬場-zh-noun-nkRBvPcf (line 46376, sense 2)	Pasture for raising horses fits the stud farm rather than a racetrack.
+site:orchard	supported	果园	guǒyuán	cedict	cedict.js:56530 sense 1	A cultivated fruit grove is an orchard.
+site:steles	supported	碑林	bēilín	kaikki	en-碑林-zh-noun-Rxe4ijX4 (line 207277, sense 1)	The common noun describes many steles together without requiring the Xi'an museum.
+site:teahill	context					Tea plus hill describes cultivation on a slope, not the town of Chashan.
+site:waterfort	context					Water modifies a fortified stockade in this waterside settlement.
+site:estate	supported	庄	zhuāng	cedict	cedict.js:93770 sense 3	The landed estate sense gives manor rather than village or shop.
+site:nunnery	supported	庵	ān	cedict	cedict.js:38270 sense 3	The site uses the specific nunnery sense rather than hut.
+site:vineyard	supported	葡萄园	pútaoyuán	cedict	cedict.js:94749 sense 1	A garden of grapevines is a vineyard.
+site:saltworks	supported	盐场	yánchǎng / yáncháng	kaikki	en-鹽場-zh-noun-zfXld-3R (line 115649, sense 1)	The saltern sense matches the salt production works.
+site:stilts	context					Water plus village aptly names the settlement built on stilts.
+site:pagodas	supported	塔林	Tǎlín	kaikki	en-塔林-zh-noun-eYYCJFba (line 45466, sense 1)	The clustered monastic pagodas sense is distinct from Tallinn.
+site:fair	supported	庙会	miàohuì	cedict	cedict.js:38432 sense 1	The gathering associated with a temple is a temple fair.
+site:quarry	supported	采石场	cǎishíchǎng	cedict	cedict.js:47544 sense 2	This names the place where stone is quarried.
+site:duel	supported	擂台	lèitái	cedict	cedict.js:49209 sense 1	The raised platform was used for martial contests and duels.
+site:lotusfarm	supported	荷塘	hétáng	cedict	cedict.js:93731 sense 1	The lotus pond noun can denote several ponds in English.
+site:garden	supported	园	yuán	cedict	cedict.js:24439 sense 1	Land laid out for growing plants fits this landscaped garden.
+site:harbour	supported	港	gǎng	cedict	cedict.js:66463 sense 1	Harbour is the port sense rather than the abbreviation for Hong Kong.
+site:grotto	supported	石窟	shíkū	cedict	cedict.js:78909 sense 2	The rock cave sense gives grotto irrespective of number.
+site:observatory	context	观星台	guànxīngtái	cedict	cedict.js:99500 sense 1	The platform sense fits, but the reading of 观 in this entry is disputed. No reading is supplied by the game.
+site:caravanserai	context	客栈	kèzhàn	cedict	cedict.js:32451 sense 3	The inn has a courtyard for camels and merchants, making it a caravanserai here.
+site:bath	context	汤泉	tāngquán	cedict	cedict.js:66754 sense 1	The hot spring supplies the water for the pictured bathhouses.
+site:lodge	context					Hunting plus house names the hunters' woodland lodge.
+site:tombs	supported	陵	líng	cedict	cedict.js:114518 sense 2	The burial site uses the tomb sense rather than a natural hill.
+site:post	supported	驿	yì	cedict	cedict.js:120638 sense 2	A postal relay station is a post house, distinct from its horses.
+site:cave	supported	洞	dòng	cedict	cedict.js:64327 sense 1	A natural cave is a cavern in this landscape.
+name:青云	supported	青云	qīngyún	kaikki	en-青雲-zh-noun-HO0V8EYK (line 48839, sense 1)	The literary cloud colour sense supports azure rather than official rank.
+name:白鹤	supported	白鹤	báihè	kaikki	en-白鶴-zh-noun-viet5-4V (line 128815, sense 1)	White crane is a shortened name for the Siberian white crane.
+name:卧龙	supported	卧龙	wòlóng	cedict	cedict.js:91067 sense 1	The literal sleeping dragon sense does not require a historical nickname.
+name:黑风	context					Black modifies wind to form a dramatic place name.
+name:落霞	supported	落霞	luòxiá	kaikki	en-落霞-zh-noun-IiZOpJ1S (line 208823, sense 1)	The coloured evening light is explicitly a sunset glow.
+name:寒山	supported	寒山	hánshān	kaikki	en-寒山-zh-noun-1kg1VDPZ (line 262579, sense 1)	A cold wintry mountain supplies the name's landscape image.
+name:桃花	supported	桃花	táohuā	cedict	cedict.js:57415 sense 1	The actual peach flower is intended rather than a love affair.
+name:黄沙	supported	黄沙	huángshā	kaikki	en-黃沙-zh-noun-oa6~fGop (line 48780, sense 1)	Yellow sand is the material sense, not the dust storm.
+name:清水	supported	清水	qīngshuǐ	cedict	cedict.js:66174 sense 3	The transparent water sense fits the scenic name.
+name:古柳	context					Old directly modifies a willow in this tree name.
+name:石门	supported	石门	shímén	kaikki	en-石門-zh-noun-MkqBnHnX (line 135460, sense 1)	A gate made of stone gives the literal name without a county reference.
+name:金鸡	supported	金鸡	jīnjī	kaikki	en-金雞-zh-noun-BsiT6Efh (line 171731, sense 2)	The dawn-announcing golden rooster sense exists separately from golden pheasant.
+name:白石	context					White plus stone makes a descriptive name unrelated to Shiroishi city.
+name:双溪	context					The paired brooks are composed from twin and stream, not the named district.
+name:月牙	supported	月牙	yuèyá	cedict	cedict.js:54585 sense 1	This names the lunar crescent rather than a fingernail marking.
+name:飞雪	context					Snow in flight supplies the poetic image of blowing flakes.
+name:紫竹	context	紫竹	zǐzhú	cedict	cedict.js:84821 sense 1	Purple Bamboo preserves the name's colour imagery; the species is called black bamboo in English.
+name:铁马	context	铁马	tiěmǎ	cedict	cedict.js:112168 sense 1	Iron Horse is a literal poetic rendering of the armoured warhorse image.
+name:凤凰	supported	凤凰	fènghuáng	cedict	cedict.js:122195 sense 1	Phoenix is the conventional English name for the mythical bird.
+name:孤松	context					Solitary plus pine evokes a single tree standing apart.
+name:玉泉	context					Jade modifies a water spring in the name, not the medicinal nephrite sense.
+name:红叶	supported	红叶	hóngyè	cedict	cedict.js:84343 sense 1	A red autumn leaf gives the same image as the collective foliage sense.
+name:天龙	supported	天龙	tiānlóng	kaikki	en-天龍-zh-noun-pCO9~da0 (line 110258, sense 1)	The celestial dragon sense directly supplies the heavenly epithet.
+name:明月	supported	明月	míngyuè	cedict	cedict.js:52758 sense 1	The shining moon is intended rather than a luminous pearl.
+name:虎跳	context					Tiger followed by leap becomes a leaping tiger in the English name.
+name:长风	context	长风	chángfēng	kaikki	en-長風-zh-noun-5huMUVWv (line 202629, sense 1)	Long Wind keeps the literal name imagery; the established expression denotes strong winds.
+name:碧波	supported	碧波	bìbō	kaikki	en-碧波-zh-noun-b28dTkAM (line 202475, sense 1)	Emerald conveys the rich green colour of the wave.
+name:鹿鸣	context					The deer makes the call; English renders the animal as a calling deer.
+name:云海	supported	云海	yúnhǎi	cedict	cedict.js:116059 sense 1	A cloud layer resembling a sea is the attested scenic image.
+name:听雨	revise					Rain is what someone listens to, not the listener; use Listening to Rain.
+how:青	supported	青	qīng	cedict	cedict.js:116913 sense 1	Green is one established colour choice for this broader blue-green modifier.
+how:白	supported	白	bái	cedict	cedict.js:76100 sense 1	White is the descriptive colour, not a surname.
+how:黑	supported	黑	hēi	cedict	cedict.js:123323 sense 1	The colour black modifies the following name element.
+how:红	supported	红	hóng	cedict	cedict.js:84132 sense 1	Red is the colour sense rather than figurative popularity.
+how:金	supported	金	jīn	cedict	cedict.js:110464 sense 5	Golden is explicitly adjectival and need not imply solid gold.
+how:银	supported	银	yín	cedict	cedict.js:111053 sense 2	Silver describes appearance rather than currency.
+how:玉	supported	玉	yù	cedict	cedict.js:72557 sense 1	The material jade supplies a descriptive epithet.
+how:寒	supported	寒	hán	cedict	cedict.js:33096 sense 1	Cold supplies a wintry quality rather than poverty.
+how:古	supported	古	gǔ	cedict	cedict.js:18733 sense 1	Ancient describes the age of the named feature.
+how:孤	supported	孤	gū	cedict	cedict.js:31400 sense 2	Lonely conveys the solitary quality of an isolated feature.
+how:清	supported	清	qīng	cedict	cedict.js:66104 sense 1	Clear is the transparent or limpid quality familiar in water names.
+how:紫	supported	紫	zǐ	cedict	cedict.js:84788 sense 1	The purple colour gives a direct modifier.
+how:灵	supported	灵	líng	cedict	cedict.js:116826 sense 6	Spirit supplies a supernatural noun modifier rather than mental quickness.
+how:幽	supported	幽	yōu	cedict	cedict.js:37953 sense 2	Hidden away fits a secluded landscape feature.
+how:碧	context	碧	bì	cedict	cedict.js:79483 sense 2	Emerald is a poetic green shade for a blue-green colour, not the gemstone.
+how:双	supported	双	shuāng	cedict	cedict.js:115365 sense 2	Twin expresses a doubled or paired feature.
+what:云	supported	云	yún	cedict	cedict.js:4843 sense 2	Clouds uses the sky noun, not the classical verb say.
+what:鹤	supported	鹤	hè	cedict	cedict.js:122456 sense 1	The bird supplies the crane image in names.
+what:风	supported	风	fēng	cedict	cedict.js:118690 sense 1	Moving air is the natural wind sense rather than custom or style.
+what:泉	supported	泉	quán	cedict	cedict.js:63481 sense 1	Spring denotes a source of flowing water rather than a season.
+what:石	supported	石	shí	cedict	cedict.js:78790 sense 2	Stone is the rock sense rather than a measure of grain.
+what:松	supported	松	sōng	kaikki	en-松-zh-character-VlUbTPel (line 10101, sense 1)	The pine tree noun excludes the unrelated sense loose.
+what:竹	supported	竹	zhú	kaikki	en-竹-zh-character-fJGSEh4s (line 16372, sense 1)	The plant sense identifies bamboo rather than a bamboo instrument.
+what:梅	supported	梅	méi	cedict	cedict.js:57597 sense 1	Plum is the botanical name element, not a family name.
+what:月	supported	月	yuè	cedict	cedict.js:54517 sense 1	Moon names the celestial body rather than a calendar month.
+what:霞	context	霞	xiá	cedict	cedict.js:116700 sense 1	Dawn evokes rosy sunrise clouds; the same glow can also occur at sunset.
+what:溪	supported	溪	xī / qī	kaikki	en-溪-zh-character-tq0c-5lf (line 12508, sense 1)	A small flowing stream is a brook.
+what:虎	supported	虎	hǔ	cedict	cedict.js:96229 sense 1	Tiger uses the animal sense, not figurative bravery.
+what:鹿	supported	鹿	lù	cedict	cedict.js:122677 sense 1	Deer is the animal used in the scenic compound.
+what:沙	supported	沙	shā	cedict	cedict.js:63025 sense 4	Sands is a landscape plural of the material sand.
+what:桑	supported	桑	sāng	kaikki	en-桑-zh-character-6iNmj-5j (line 10410, sense 1)	Mulberry denotes the tree rather than the surname.
+what:雁	supported	雁	yàn	cedict	cedict.js:115060 sense 1	Goose here is specifically a wild goose.
+what:枫	supported	枫	fēng	cedict	cedict.js:58224 sense 1	The tree genus is conventionally called maple.
+what:井	supported	井	jǐng	cedict	cedict.js:5077 sense 1	Well denotes the shaft for water rather than orderly arrangement.
+landmark:竹林琴台	context					The stone platform bears a zither in a bamboo grove; English omits the grove.
+landmark:林间棋局	context					The woodland board and empty mats suggest play interrupted; unfinished is inferred.
+landmark:废矿	context					Disused plus mine fits the abandoned ore cart and tools.
+landmark:山钟	context					A bell among alpine pines supplies both parts of the landmark name.
+landmark:弃营	context					Abandoned plus camp describes the scattered arms, charcoal and bones.
+landmark:伐木场	supported	伐木场	fámùchǎng	cedict	cedict.js:6791 sense 1	The timber, stumps and axe identify a logging site, called a camp here.
+landmark:古井	context	古井	gǔjǐng	kaikki	en-古井-zh-noun-CqOULLcA (line 155180, sense 1)	The word denotes an old well; surrounding ferns and banyans supply the overgrowth.
+landmark:药圃	context					A plot of medicinal plants fits the mugwort and peonies.
+landmark:敖包	supported	敖包	áobāo	kaikki	en-敖包-zh-noun-lkpjDehU (line 77983, sense 1)	The steppe stones and flag depict an ovoo, a ritual cairn.
+landmark:石人	context					Stone plus person describes the group of human statues.
+landmark:马圈	context	马圈	mǎjuàn	cedict	cedict.js:119897 sense 1	The horse enclosure is fenced around hay and a trough, hence corral rather than a stable building.
+landmark:枯井	supported	枯井	kūjǐng	kaikki	en-枯井-zh-noun-XJzNUk1f (line 323313, sense 1)	The desert well is explicitly dry.
+landmark:沙中破车	context					The Chinese describes a broken cart in sand; cargo and bones suggest a caravan wreck.
+landmark:烽燧	supported	烽燧	fēngsuì	cedict	cedict.js:69387 sense 1	A frontier fire signal tower matches the walled beacon fire.
+landmark:古树	supported	古树	gǔshù	kaikki	en-古樹-zh-noun-kisKLvak (line 318861, sense 1)	An old tree is the subject of the oversized tree landmark.
+landmark:土地庙	supported	土地庙	tǔdìmiào	kaikki	en-土地廟-zh-noun-86fSMMDK (line 246222, sense 1)	Tudigong is the local earth god honoured at the shrine.
+landmark:蜂场	context					Bee plus yard describes the apiary with rows of hives.
+landmark:柴堆	context					A heap of cut firewood beside an axe forms the woodpile.
+landmark:野冢	revise					Graves in open country need not be nameless; the layout even includes a stele.
+landmark:猎人陷阱	context					Hunter modifies trap in the arrangement of snares around bait.
+landmark:炭窑	supported	炭窑	tànyáo	kaikki	en-炭窯-zh-noun-F63xLvqJ (line 201267, sense 1)	The charcoal kiln noun directly identifies the burner's installation.
+landmark:倒树	context					The fallen tree spans many timber tiles, motivating the metaphor giant.
+landmark:仙人圈	context					A circle of mushrooms supplies the familiar fairy ring image.
+landmark:雪屋	revise					Snow house does not identify a trapper's log shelter; the plan uses logs and a hide.
+landmark:狼窝	supported	狼窝	lángwō	kaikki	en-狼窩-zh-noun-yrdLL7jV (line 57601, sense 1)	The animal lair sense fits a literal wolf den among bones.
+landmark:竹亭	context					Bamboo surrounding the pavilion motivates the arbour name.
+landmark:藤蔓古像	context					The old image among vines is a Buddha with incense, explaining the religious rendering.
+landmark:经幡	supported	经幡	jīngfān	kaikki	en-經幡-zh-noun-urSTLAub (line 95714, sense 1)	Prayer flags are explicitly named and shown in rows.
+landmark:石阵	context					The words specify a stone formation; the steles form a ring around the censer.
+landmark:窑洞	supported	窑洞	yáodòng	cedict	cedict.js:82021 sense 1	The earthen dwelling on loess matches the regional cave home.
+landmark:打谷场	supported	打谷场	dǎgǔcháng	cedict	cedict.js:44602 sense 1	The grain processing ground is a threshing floor.
+landmark:搁浅的船	context					The relative clause describes a boat run aground on the beach.
+landmark:晒鱼架	context					The rack is specifically for sun-drying fish, visible beside the net.
+landmark:鲸骨	context					Whale specifies whose bones form the large beach skeleton.
+landmark:鹿角堆	context					A heap of deer antlers supplies the full English phrase.
+landmark:渔梁	context					The fishing barrier reading fits the marsh arrangement of reeds, traps and net.
+place:桃花溪	context					Peach blossoms modify the brook in this scenic place name.
+place:彩池	context					The name emphasizes coloured pools; the descending mineral basins supply the terraces.
+place:火山	supported	火山	huǒshān	cedict	cedict.js:68636 sense 1	The geological feature is a volcano.
+place:温泉	supported	温泉	wēnquán	cedict	cedict.js:66949 sense 1	The geothermal water source sense covers multiple hot springs.
+place:绿洲	supported	绿洲	lǜzhōu	cedict	cedict.js:85720 sense 1	The watered desert refuge is an oasis.
+place:长城	context	长城	Chángchéng	cedict	cedict.js:112339 sense 1	Long Wall is a literal adaptation of the Great Wall name for generated ramparts.
+place:大运河	supported	大运河	DàYùnhé	cedict	cedict.js:28324 sense 1	The historical Grand Canal name is reused for the world's major waterway.
+place:野外	supported	野外	yěwài	kaikki	en-野外-zh-noun-Ur-c5sal (line 71848, sense 1)	Open country denotes terrain outside settlements.
+sky:地下	supported	地下	dìxià	cedict	cedict.js:24833 sense 1	Below ground is the spatial sense used in caves and tombs.
+sky:午时	context	午时	wǔshí	cedict	cedict.js:16681 sense 1	Noon is the midpoint of the traditional 11 am to 1 pm interval, used as a broad daylight label.
+sky:酉时	revise	酉时	yǒushí	kaikki	en-酉時-zh-noun--SMDJT8N (line 124683, sense 1)	The traditional evening interval fits dusk, but the brightness branch also labels dawn this way.
+sky:子时	context	子时	zǐshí	cedict	cedict.js:31087 sense 1	Midnight is the midpoint of the traditional 11 pm to 1 am interval, used for dark hours.
+sky:雨	supported	雨	yǔ	cedict	cedict.js:115882 sense 1	The weather display calls for the rain noun rather than a literary verb.
+sky:雪	supported	雪	xuě	cedict	cedict.js:115936 sense 1	Snow names the precipitation shown in cold weather.
+sky:雾	supported	雾	wù	cedict	cedict.js:116714 sense 1	The sky state describes fog reducing visibility.
+sky:晴	supported	晴	qíng	kaikki	en-晴-zh-character-xp~GZCuk (line 9791, sense 3)	The weather noun describes clear skies when no precipitation or fog is shown.
+button:play	supported	玩	wán	cedict	cedict.js:72775 sense 1	The command starts play rather than naming a toy.
+button:map	supported	图	tú	cedict	cedict.js:24520 sense 5	The map sense fits the button opening the atlas.
+button:new_world	context	新	xīn	cedict	cedict.js:51568 sense 1	New stands alone on the button; the world generator supplies the omitted noun.
+button:said	context	记	jì	cedict	cedict.js:100021 sense 1	The button opens the record of what was said; the glyph refers to recording, not speaking.
+button:watch	supported	看	kàn	kaikki	en-看-zh-character-XwfZ-ZdO (line 15161, sense 1)	Watching the tour uses the viewing verb rather than guarding something.
+button:new	supported	新	xīn	cedict	cedict.js:51568 sense 1	New directly labels starting afresh.
+ui:开天辟地	supported	开天辟地	kāitiānpìdì	kaikki	en-開天闢地-zh-phrase-ZJAHclCU (line 98200, sense 1)	The world creation idiom suits the loading screen's ongoing creation message.

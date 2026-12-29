@@ -51,7 +51,7 @@ nav button { padding: 6px 10px; }
 .result strong { font: 24px serif; }
 .result small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
 .badge { margin-left: auto; color: var(--muted); }
-.verified { color: #a7f070; } .uncertain { color: var(--gold); } .rejected { color: #ff8993; }
+.verified { color: #a7f070; } .supported { color: var(--blue); } .replacement, .broader, .uncertain { color: var(--gold); } .revise, .rejected { color: #ff8993; }
 article { padding: 22px clamp(16px, 3vw, 44px); }
 .card { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .card strong { font-size: 19px; }
@@ -93,7 +93,8 @@ dialog header button { margin-left: auto; }
   <label>Source<select name="source" id="source"><option value="">All sources</option></select></label>
   <label>Category<select name="category" id="category"><option value="">All categories</option></select></label>
   <label>Review<select name="status"><option value="">Any status</option>
-    <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+    <option>verified</option><option>supported</option><option>replacement</option><option>broader</option>
+    <option>context</option><option>revise</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
   </select></label>
   <label>Kind<select name="kind" id="kind"><option value="">All kinds</option></select></label>
   <button type="reset">Reset</button>
@@ -120,7 +121,7 @@ dialog header button { margin-left: auto; }
 'use strict';
 const $ = id => document.getElementById(id);
 const filters = $('filters'), results = $('results'), details = $('details');
-const statuses = ['verified', 'uncertain', 'rejected', 'unreviewed'];
+const statuses = [...filters.elements.status.options].map(o => o.value);
 let sources = {}, offset = 0, timer, searchRequest, wordRequest;
 
 function add(parent, tag, text, style) {
@@ -144,11 +145,28 @@ function failure(parent, error, retry) {
   add(parent, 'p', error.message);
   add(parent, 'button', 'Retry').onclick = retry;
 }
-function renderWord({word, related, labels, senses, shortlist, proposals}) {
+function renderWord({word, related, labels, senses, shortlist, proposals, findings}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
   add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
-  for (const item of proposals) {
+  for (const item of findings) {
+    add(details, 'h3', `Review · ${item.id}`);
+    const line = add(details, 'div', null, 'line');
+    add(line, 'strong', join(item.original, item.current));
+    badge(line, item.outcome);
+    add(details, 'p', item.note);
+    if (!item.word) continue;
+    const evidence = add(details, 'div', null, 'line');
+    if (item.word !== word) add(evidence, 'button', item.word).onclick = () => openWord(item.word, true);
+    else add(evidence, 'strong', item.word);
+    add(evidence, 'span', item.pinyin);
+    if (item.word === word && item.original !== word) {
+      add(evidence, 'button', `← ${item.original}`).onclick = () => openWord(item.original, true);
+    }
+    add(details, 'p', item.gloss || 'Definition available in the private full import.');
+    add(details, 'small', join(item.source, item.ref));
+  }
+  for (const item of proposals.filter(p => !findings.some(f => f.id === p.id && f.word === p.word))) {
     const original = item.glyph === word;
     add(details, 'h3', 'Compound alternative · research only');
     add(details, 'small', `Current: ${item.glyph} · ${item.current} (${item.status})`);
@@ -171,11 +189,11 @@ function renderWord({word, related, labels, senses, shortlist, proposals}) {
     const card = add(details, 'div', null, 'card');
     const line = add(card, 'div', null, 'line');
     add(line, 'strong', join(label.glyph !== label.word && label.glyph, label.word, label.pinyin));
-    badge(line, label.status);
+    badge(line, label.initial);
     add(card, 'small', join(label.kind, label.id));
     add(card, 'p', label.gloss);
     if (label.classifier) add(card, 'p', `Classifier: ${label.classifier}`);
-    if (label.reason) add(card, 'p', `Review: ${label.reason}`);
+    if (label.reason) add(card, 'p', `First pass: ${label.reason}`);
     if (label.evidence) add(card, 'p', `Evidence: ${label.evidence}`, 'muted');
   }
   if (related.length) {

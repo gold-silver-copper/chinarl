@@ -102,13 +102,82 @@ def alternatives(labels, blocked, proposals, dictionary):
     return list(found.values())
 
 
+# Only the reviewed rows from the pinned English Wiktionary extraction.
+# Full imports compare these fields with the original archive as well.
+EXCERPT = '0d018c07acfcb468aa1738ccfb07d79ae9967abb2630c24aaba156b131d76699'
+
+
+def excerpts():
+    if hashlib.sha256((HERE / 'kaikki.tsv').read_bytes()).hexdigest() != EXCERPT:
+        raise ValueError('Kaikki excerpt changed: check the source archive and review the pin')
+    for row in table('kaikki.tsv'):
+        yield tuple(row[k] for k in ('word', 'traditional', 'pinyin', 'pos', 'sense', 'ref'))
+
+
+# The MOE text stays in the private import. Pin only the selected entry,
+# reading and JSON pointer. The two homographs of 玉簪 must not be conflated.
+MOE = {
+    ('玉簪', 'yùzān'): '/94270/heteronyms/0/definitions/0',
+    ('荔枝', 'lìzhī'): '/121412/heteronyms/0/definitions/0',
+    ('甓', 'pì'): '/95676/heteronyms/0/definitions/0',
+    ('嵎', 'yú'): '/45670/heteronyms/0/definitions/0',
+}
+
+
+def review(labels, legacy, approved, blocked, findings, references):
+    old = {r['id']: r for r in legacy}
+    pending = {r['id']: r for r in labels if r['id'] not in approved and r['id'] in old}
+    for f in findings:
+        key, outcome, target, py, source, ref = (f[k] for k in ('id', 'outcome', 'word', 'pinyin', 'source', 'ref'))
+        row = pending.pop(key, None)
+        if not row or row != old[key] or not f['note'].strip():
+            raise ValueError(f'Stale, duplicate or missing review: {key}')
+        item = row['kind'] in ('thing', 'gear')
+        allowed = ('supported', 'replacement', 'broader') if item else ('supported', 'context', 'revise', 'uncertain')
+        if outcome not in allowed:
+            raise ValueError(f'Invalid outcome: {key}')
+        if not source and not item and outcome != 'supported' and not any((ref, target, py)):
+            continue
+        proof = references.get((source, ref, target, py))
+        if not proof or not py:
+            raise ValueError(f'Missing citation or reading: {key} {target} {ref}')
+        pos, gloss = proof
+        if item and (' / ' in py or not py.islower() or (source == 'kaikki' and pos.split()[0] not in ('noun', 'character'))
+                     or not physical_sense(gloss) or gloss.startswith('(bound form)')):
+            raise ValueError(f'Not an independent physical sense: {key} {target}')
+        if outcome == 'supported':
+            if target != row['word'] or (row['pinyin'] and row['pinyin'] not in py.split(' / ')):
+                raise ValueError(f'Different spelling or reading: {key}')
+            if item and blocked[key]['status'] == 'rejected':
+                raise ValueError(f'Rejected label needs a correction: {key}')
+        if outcome == 'replacement' and target == row['word']:
+            raise ValueError(f'Unchanged replacement: {key}')
+    if pending:
+        raise ValueError(f'Missing review: {next(iter(pending))}')
+
+
 def audit():
-    labels = catalogue()
+    labels, legacy = catalogue(), catalogue('--legacy')
     shortlist = list(table('research.tsv'))
     proposals = list(table('alternatives.tsv'))
-    words = {r['word'] for r in labels + shortlist + proposals}
-    dictionary = {(w, reading(p), g): ref for w, _, p, _, g, ref in entries() if w in words and p.islower()}
-    approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary)
+    findings = list(table('findings.tsv'))
+    words = {r['word'] for r in labels + shortlist + proposals + findings}
+    dictionary, references = {}, {}
+    for w, _, p, _, g, ref in entries():
+        if w in words:
+            py = reading(p)
+            references['cedict', ref, w, py] = ('', g)
+            if p.islower():
+                dictionary[w, py, g] = ref
+    nouns = {}
+    for w, _, py, pos, g, ref in excerpts():
+        references['kaikki', ref, w, py] = (pos, g)
+        if pos == 'noun' and py.islower() and ' / ' not in py:
+            nouns[w, py, g] = ref
+    for (w, py), ref in MOE.items():
+        references['moe', ref, w, py] = ('', '')
+    approved, blocked = admit(labels, legacy, table('approved.tsv'), table('decisions.tsv'), dictionary)
+    review(labels, legacy, approved, blocked, findings, references)
     seen = set()
     for r in shortlist:
         word = r['word']
@@ -116,13 +185,16 @@ def audit():
                 or not r['reason'].strip() or not r['family'].strip()):
             raise ValueError(f'Invalid research decision: {r}')
         seen.add(word)
-        ref = dictionary.get((word, r['pinyin'], r['sense']))
+        key = (word, r['pinyin'], r['sense'])
+        ref = dictionary.get(key) or nouns.get(key)
         if not ref or (r['status'] == 'verified' and not physical_sense(r['sense'])):
             raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
+        if r['reason'].startswith('Matched noun') and not (key in dictionary and key in nouns):
+            raise ValueError(f'Missing second source: {word}')
         r['ref'] = ref
-    return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary)
+    return labels, approved, blocked, shortlist, alternatives(labels, blocked, proposals, dictionary), findings
 
 
 if __name__ == '__main__':
-    labels, approved, blocked, shortlist, proposals = audit()
-    print(f'{len(labels)} labels, {len(approved)} reviewed exact approvals, {len(blocked)} review flags, {len(proposals)} alternatives')
+    labels, approved, blocked, shortlist, proposals, findings = audit()
+    print(f'{len(labels)} labels, {len(approved)} exact approvals, {len(findings)} reviews, {len(proposals)} alternatives')

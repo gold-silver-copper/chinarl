@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import shutil
+import subprocess
 import unicodedata
 
 import classical
@@ -13,7 +15,7 @@ from families import categories
 import modern
 from sources import SOURCES, archives, mdbg, wordnet
 
-DEFAULT = evidence.ROOT / '.git' / 'lexicon'
+DEFAULT = Path(subprocess.check_output(['git', 'rev-parse', '--absolute-git-dir'], cwd=evidence.ROOT, text=True).strip()) / 'lexicon'
 
 
 def records(paths):
@@ -47,6 +49,11 @@ def classify(source, rows):
         yield word, trad, pinyin, pos, gloss, ref, source, ', '.join(families), plain(spell(pinyin))
 
 
+def classifiers(rows, reading):
+    return {c for source, p, gloss in rows if source == 'mdbg' and spell(p) == spell(reading)
+            for group in re.findall(r'CL:([^)]*)', gloss) for c in re.findall(r'([㐀-鿿])\[', group)}
+
+
 def assessment(db, label, approved, flags):
     key, word, reading, gloss = (label[k] for k in ('id', 'word', 'pinyin', 'gloss'))
     rows = list(db.execute('SELECT source,pinyin,gloss FROM sense WHERE word=?', (word,)))
@@ -65,8 +72,7 @@ def assessment(db, label, approved, flags):
         reason = 'Reading matches; English differs. A paraphrase is not necessarily wrong.'
     clue = 'Exact spelling in: ' + (', '.join(sorted({s for s, _, _ in rows})) or 'none')
     if label['classifier']:
-        cls = {c for s, p, g in rows if s == 'mdbg' and spell(p) == spell(reading)
-               for group in re.findall(r'CL:([^)]*)', g) for c in re.findall(r'([㐀-鿿])\[', group)}
+        cls = classifiers(rows, reading)
         clue += '; raw CL for this reading: ' + (', '.join(sorted(cls)) or 'not documented')
     flag = flags.get(key)
     if flag:
@@ -100,14 +106,23 @@ def report(db):
         out.append(f'{kind}: {totals([r for r in scope if r[0] == kind])}')
     out.append('All: ' + totals(scope))
     out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM label GROUP BY status')))
-    out.append('\nBroad discovery by family: spellings / reviewed item names')
+    if 'mdbg' in heads:
+        evidence = Counter()
+        for word, reading, classifier in db.execute("SELECT word,pinyin,classifier FROM label WHERE classifier<>''"):
+            options = classifiers(db.execute('SELECT source,pinyin,gloss FROM sense WHERE word=?', (word,)), reading)
+            evidence['listed' if classifier in options else 'other listed' if options else 'missing'] += 1
+        out.append('Classifier annotations (not judgements): ' + ', '.join(f'{k}: {v}' for k, v in evidence.items()))
+    out.append('\nResearch shortlist (not in-game approvals):')
+    out.append(', '.join(f'{s}: {n}' for s, n in db.execute('SELECT status,count(*) FROM shortlist GROUP BY status')))
+    out.append('\nBroad discovery by family: spellings / approved labels / verified shortlist')
     out.append('Families overlap. These are search leads, including false positives and variant spellings.')
     for family, candidates, approved in db.execute('''
             SELECT f.category, count(DISTINCT f.word), count(DISTINCT l.word)
             FROM family f LEFT JOIN label l ON l.word=f.word AND l.status='verified'
               AND l.evidence=f.ref AND f.source='cedict'
             GROUP BY f.category ORDER BY f.category'''):
-        out.append(f'{family}: {candidates:,} / {approved}')
+        n = db.execute("SELECT count(*) FROM shortlist WHERE category=? AND status='verified'", (family,)).fetchone()[0]
+        out.append(f'{family}: {candidates:,} / {approved} / {n}')
     leads = db.execute('SELECT count(DISTINCT word) FROM family').fetchone()[0]
     approved = db.execute("SELECT count(DISTINCT word) FROM label WHERE status='verified'").fetchone()[0]
     out.append(f'Union: {leads:,} candidate spellings. {approved} approved item names including uncategorized.')
@@ -115,11 +130,12 @@ def report(db):
 
 
 def collect(db, paths):
-    labels, approved, flags = evidence.audit()
+    labels, approved, flags, shortlist = evidence.audit()
     db.executescript('''
         CREATE TABLE sense(word,trad,pinyin,pos,gloss,ref,source,category,sound);
         CREATE TABLE family(word,category,source,ref);
         CREATE TABLE label(id PRIMARY KEY,kind,word,pinyin,gloss,glyph,classifier,status,reason,evidence);
+        CREATE TABLE shortlist(word PRIMARY KEY,pinyin,gloss,category,status,reason,id);
         CREATE TABLE metadata(data);
     ''')
     for source, rows in records(paths):
@@ -135,6 +151,7 @@ def collect(db, paths):
                     for c in cats.split(', ')))
     db.execute('CREATE INDEX families ON family(word,category)')
     db.execute('CREATE INDEX members ON family(category,word)')
+    db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref)', shortlist)
     for row in labels:
         status, reason, citation = assessment(db, row, approved, flags)
         db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence)',
@@ -153,6 +170,7 @@ if __name__ == '__main__':
     parser.add_argument('--core', action='store_true', help='only use the bundled CC-CEDICT edition')
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(evidence.HERE / 'SOURCES.md', args.folder / 'SOURCES.md')
     paths = {} if args.core else archives(args.folder, args.fetch)
     file = args.folder / ('core.sqlite' if args.core else 'lexicon.sqlite')
     temp = file.with_suffix('.pending')

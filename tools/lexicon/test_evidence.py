@@ -1,4 +1,6 @@
 import unittest
+from collect import classifiers
+from families import categories
 from evidence import admit, reading
 
 
@@ -35,3 +37,14 @@ class Gate(unittest.TestCase):
                                 ([dict(row, gloss='new')], [], [flag])]:
             with self.assertRaises(ValueError):
                 admit(labels, [row], yes, no, proof)
+
+    def test_hairpin_is_not_the_plant(self):
+        self.assertNotIn('jewellery', categories('玉簪', '名', '植物名'))
+        self.assertIn('jewellery', categories('玉簪', '名', '首飾'))
+        self.assertEqual(reading('ma3 an1'), "mǎ'ān")
+
+    def test_classifier_evidence_stays_with_its_reading(self):
+        rows = [('mdbg', 'dāo', 'knife (CL:把[ba3])'), ('mdbg', 'Dāo', 'surname')]
+        self.assertEqual(classifiers(rows, 'dāo'), {'把'})
+        self.assertEqual(classifiers(rows, 'Dāo'), set())
+        self.assertEqual(classifiers([('mdbg', 'lǎohǔ', 'CL:隻|只[zhi1]')], 'lǎohǔ'), {'只'})

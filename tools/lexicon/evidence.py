@@ -47,12 +47,13 @@ def toned(syllable):
 
 
 def reading(raw):
-    return ''.join(toned(s) for s in raw.split())
+    syllables = raw.split()
+    return ''.join(("'" if i and s[0].lower() in 'aeo' else '') + toned(s) for i, s in enumerate(syllables))
 
 
 def table(name):
     with (HERE / name).open(encoding='utf8') as stream:
-        yield from csv.DictReader(stream, delimiter='\t')
+        yield from csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE)
 
 
 def admit(labels, legacy, approvals, decisions, dictionary):
@@ -83,12 +84,21 @@ def admit(labels, legacy, approvals, decisions, dictionary):
 
 def audit():
     labels = catalogue()
-    words = {r['word'] for r in labels}
+    shortlist = list(table('research.tsv'))
+    words = {r['word'] for r in labels + shortlist}
     dictionary = {(w, reading(p), g): ref for w, _, p, _, g, ref in entries() if w in words and p.islower()}
     approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary)
-    return labels, approved, blocked
+    seen = set()
+    for r in shortlist:
+        word = r['word']
+        if (word in seen or r['status'] not in ('verified', 'uncertain', 'rejected')
+                or not r['reason'].strip() or not r['family'].strip()):
+            raise ValueError(f'Invalid research decision: {r}')
+        seen.add(word)
+        r['ref'] = dictionary[(word, r['pinyin'], r['sense'])]
+    return labels, approved, blocked, shortlist
 
 
 if __name__ == '__main__':
-    labels, approved, blocked = audit()
+    labels, approved, blocked, shortlist = audit()
     print(f'{len(labels)} labels, {len(approved)} reviewed exact approvals, {len(blocked)} review flags')

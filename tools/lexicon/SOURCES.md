@@ -178,7 +178,7 @@ Princeton University and LICENSEE agrees to preserve same.
 - CC-CEDICT contributors, https://cc-cedict.org/, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/). The shipped dictionary
   uses `tools/build.py` to remove classifier notes and collapse scripts.
-  `approved.tsv` uses its sense texts under the same terms. The MDBG snapshot
+  `approved.tsv` and `research.tsv` use its sense texts under the same terms. The MDBG snapshot
   is another edition, not corroboration. Keep both originals and pins.
 - English Wiktionary contributors via Kaikki.org, CC BY-SA 4.0. The index
   selects entries tagged with Mandarin and displays gloss chains joined by

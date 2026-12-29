@@ -17,18 +17,22 @@ def rows(db, sql, params=()):
 
 
 def search(db, q='', view='audit', kind='', category='', status='', source='', offset='0'):
-    audit = view == 'audit'
+    audit = view in ('audit', 'shortlist')
     clauses, params = [], {'q': q.strip(), 'sound': plain(spell(q)), 'offset': max(0, min(10000000, int(offset)))}
     if audit:
-        columns = "l.*, '' AS category"
-        table = 'label l'
-        if kind:
+        if view == 'shortlist':
+            columns, table = "l.*, 'research' AS kind", 'shortlist l'
+        else:
+            columns, table = "l.*, '' AS category", 'label l'
+        if kind and view == 'audit':
             clauses.append('l.kind=:kind')
         if status:
             clauses.append('l.status=:status')
         if source:
             clauses.append('EXISTS (SELECT 1 FROM sense s WHERE s.word=l.word AND s.source=:source)')
-        if category:
+        if category and view == 'shortlist':
+            clauses.append('l.category=:category')
+        elif category:
             clauses.append('EXISTS (SELECT 1 FROM family f WHERE f.word=l.word AND f.category=:category)')
         if q:
             clauses.append('(instr(l.word,:q) OR instr(lower(l.gloss),lower(:q)) OR instr(l.pinyin,:q) OR instr(fold(l.pinyin),:sound) OR instr(l.id,:q))')
@@ -65,7 +69,8 @@ def details(db, word):
     related.extend(r[0] for r in db.execute('''
         SELECT DISTINCT word FROM family WHERE category IN (SELECT category FROM family WHERE word=?)
         AND word<>? AND instr(word,?) ORDER BY length(word),word LIMIT 24''', (word, word, word[-1:])))
-    return dict(word=word, labels=labels, senses=senses, related=list(dict.fromkeys(related)))
+    shortlist = rows(db, 'SELECT * FROM shortlist WHERE word=?', (word,))
+    return dict(word=word, shortlist=shortlist, labels=labels, senses=senses, related=list(dict.fromkeys(related)))
 
 
 class Browser(BaseHTTPRequestHandler):

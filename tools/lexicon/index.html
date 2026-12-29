@@ -85,6 +85,7 @@ dialog header button { margin-left: auto; }
   <label>Search<input type="search" name="q" placeholder="Chinese, English or pinyin" autocomplete="off"></label>
   <label>Collection<select name="view" id="view">
     <option value="audit">Game catalogue</option>
+    <option value="shortlist">Research shortlist</option>
     <option value="items">Candidate terms</option>
     <option value="all">All headwords</option>
   </select></label>
@@ -142,10 +143,16 @@ function failure(parent, error, retry) {
   add(parent, 'p', error.message);
   add(parent, 'button', 'Retry').onclick = retry;
 }
-function renderWord({word, related, labels, senses}) {
+function renderWord({word, related, labels, senses, shortlist}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
-  add(details, 'small', 'All sources shown. Reviews apply to individual game labels, not every sense.');
+  add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
+  for (const item of shortlist) {
+    add(details, 'h3', 'Research shortlist · ' + item.category);
+    badge(details, item.status);
+    add(details, 'strong', join(item.pinyin, item.gloss));
+    add(details, 'small', item.reason + ' · ' + item.id);
+  }
   if (related.length) {
     add(details, 'h3', 'Related spellings & family leads');
     const family = add(details, 'div', null, 'line');
@@ -208,7 +215,8 @@ async function search(start = 0, delay = 0) {
   }
   searchRequest = new AbortController();
   const {signal} = searchRequest;
-  for (const field of ['kind', 'status']) filters.elements[field].disabled = $('view').value !== 'audit';
+  filters.elements.kind.disabled = $('view').value !== 'audit';
+  filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
   const params = new URLSearchParams(new FormData(filters));
   params.set('offset', start);
   try {
@@ -245,7 +253,7 @@ async function init() {
     sources = meta.sources;
     $('summary').textContent = meta.summary;
     for (const [id, source] of Object.entries(sources)) {
-      add($('source'), 'option', source.title).value = id;
+      if (id !== 'pwn') add($('source'), 'option', source.title).value = id;
       const card = add($('sources'), 'div', null, 'card');
       add(card, 'strong', source.title);
       add(card, 'small', join(id, source.version, source.license));

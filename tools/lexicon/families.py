@@ -32,7 +32,7 @@ _FAMILIES = {
         'drink beverage tea juice milk coffee wine liquor beer ale spirit cider mead broth drinking_water',
         '飲料 饮料 飲品 饮品 飲用 饮用 酒類 酒类', '茶酒醪釀酿 果汁 牛奶'),
     'ingredients': (
-        'ingredient seasoning condiment spice herb vegetable fruit nut grain cereal wheat millet barley flour starch bean soybean pea seed pepper ginger garlic onion mushroom fish pork beef chicken duck egg honey sugar salt vinegar sauce cooking_oil sesame_oil lard butter yeast',
+        'ingredient seasoning condiment spice herb vegetable fruit nut grain cereal wheat millet barley flour starch bean soybean pea seed pepper ginger garlic onion scallion mushroom fish pork beef chicken duck egg honey sugar salt vinegar sauce cooking_oil sesame_oil lard butter yeast',
         '食材 調味 调味 蔬菜 水果 穀物 谷物 香料', '菜豆米粉果糖醬酱醋鹽盐肉蛋菇瓜蔥葱蒜薑姜'),
     'furniture': (
         'furniture chair armchair stool bench table desk cabinet cupboard chest wardrobe shelf shelves bookcase bed couch sofa throne screen dresser drawer',
@@ -45,17 +45,17 @@ _FAMILIES = {
         'container vessel receptacle jar urn pot teapot bottle flask jug pitcher vase cup goblet bowl plate dish saucer basin bucket pail tub barrel basket bag sack pouch box casket trunk crate hamper canister tank',
         '容器 器皿 盛器 盛水 盛酒 盛裝 盛装', '瓶罐壺壶杯盞盏碗盤盘碟盆桶甕瓮籃篮籠笼盒匣箱袋囊簍篓'),
     'tools': (
-        'tool implement hammer axe ax hatchet adze chisel saw awl file drill pliers tongs scissors shears needle spindle shuttle hoe rake plow plough spade shovel pickaxe sickle scythe scraper pestle mortar whetstone',
+        'tool implement anvil wedge hammer axe ax hatchet adze chisel saw awl file drill pliers tongs scissors shears needle spindle shuttle hoe rake plow plough spade shovel pickaxe sickle scythe scraper pestle mortar whetstone',
         '工具 農具 农具 用具 刀具', '斧鑿凿鋸锯剪針针錐锥鉗钳鏟铲鋤锄鐮镰犁耙'),
     'equipment': (
-        'equipment apparatus device appliance machine machinery engine mechanism loom wheel pulley gear pump bellows mill scale compass telescope clock chain rope net trap hook saddle bridle harness stirrup oar paddle sail anchor cart carriage boat raft banner flag tent',
+        'equipment apparatus device appliance machine machinery engine mechanism loom wheel pulley gear pump bellows mill scale compass telescope clock chain rope net trap hook saddle bridle harness stirrup yoke rudder mast oar paddle sail anchor cart carriage boat raft banner flag tent',
         '器具 器材 裝置 装置 機械 机械 設備 设备 馬具 马具 漁具 渔具', '機机器秤鞍轡辔帆槳桨舟船車车旗帳帐'),
     'materials': (
-        'material mineral ore metal iron copper bronze brass steel silver gold tin alloy jade pearl gem gemstone crystal amber coral turquoise stone coal clay brick tile porcelain ceramic pottery glass timber wood bamboo firewood charcoal leather hide fur wool silk cotton linen hemp cloth fabric textile brocade gauze satin damask velvet yarn thread fiber fibre resin wax glue lacquer dye oil',
+        'material mineral alum ore metal iron copper bronze brass steel silver gold tin alloy jade pearl gem gemstone crystal amber coral turquoise stone coal clay brick tile porcelain ceramic pottery glass timber wood bamboo firewood charcoal leather hide fur wool silk cotton linen hemp cloth fabric textile brocade gauze satin damask velvet yarn thread fiber fibre resin wax glue lacquer dye oil',
         '材料 原料 金屬 金属 礦物 矿物 寶石 宝石 木材 織物 织物 布料 皮革',
         '礦矿鐵铁銅铜鋼钢銀银玉石珠木炭磚砖布綢绸絲丝絹绢紗纱緞缎絨绒錦锦線线'),
     'medicine': (
-        'medicine medicinal medication drug remedy pill ointment salve plaster antidote poison tonic decoction elixir prescription poultice bandage',
+        'medicine medicinal ginseng medication drug remedy pill ointment salve plaster antidote poison tonic decoction elixir prescription poultice bandage',
         '藥物 药物 藥材 药材 入藥 入药 藥用 药用 中藥 中药', '藥药丸膏丹'),
     'instruments': (
         'musical_instrument percussion stringed_instrument flute whistle trumpet horn shawm oboe pipe ocarina lute harp fiddle zither guqin erhu pipa violin guitar piano drum cymbal gong bell chime',
@@ -99,7 +99,7 @@ def categories(word, pos, gloss) -> list[str]:
     text = gloss.lower().strip()
     if not text or pos in {'verb', 'adj', 'adv', 'name', 'proper noun', 'classifier', '動', '形', '副', '量'}:
         return []
-    if _skip.match(text):
+    if _skip.match(text) or text.startswith(('植物名', '動物名', '人名', '地名', '比喻', '參見', '参见')):
         return []
 
     found = set()

@@ -9,7 +9,7 @@ const QUOTES = {
     octagon: ['唐诗三百首/杜甫/八阵图', '功盖', '阵图', 'His deeds towered over a land in three; his name was made by the Eightfold Array.'],
     rings: ['唐诗三百首/李白/子夜吴歌·秋歌', '长安', '衣声', 'One moon over all Chang\'an; from ten thousand doors, the sound of clothes being beaten.'],
     canals: ['花间集/韦庄/菩萨蛮·人人尽说江南好', '春水', '雨眠', 'Spring water bluer than the sky; asleep in a painted boat, listening to the rain.'],
-    street: ['唐诗三百首/韩翃/寒食', '春城', '飞花', 'Nowhere in the spring city are blossoms not flying.'],
+    street: ['老子/德经/第八十章', '邻国', '相闻', 'The next country is in sight, and one hears its cocks and its dogs.'],
     spiral: ['唐诗三百首/李白/下终南山过斛斯山人宿置酒', '绿竹', '行衣', 'Green bamboo leads into a hidden path, and vines brush the traveller\'s clothes.'],
     tulou: ['增广贤文/上集', '远水', '近邻', 'Far water will not put out a near fire; far kin are not as good as near neighbours.'],
     wheel: ['千家诗/朱熹/观书有感（其一）', '半亩', '徘徊', 'Half an acre of pond, opened like a mirror, where skylight and cloud shadow stroll together.'],
@@ -171,7 +171,7 @@ const QUOTES = {
 function quoted([piece, from, to, en, author, title]) {
   const text = LIBRARY.get(piece), a = text.indexOf(from), b = text.indexOf(to, a) + to.length;
   const [book, ...rest] = piece.split('/'), named = rest.at(-1), poet = author ?? (rest.length === 2 && POETS.has(book) ? rest[0] : null);
-  const within = (POETS.has(book) && !author ? named : title ?? book).replace(/（.*/, '');
+  const within = (POETS.has(book) && !author ? named : title ?? (book === '诗经' ? `诗经·${named}` : book)).replace(/（.*/, '');
   return { zh: text.slice(a, b).replace(/\n/g, '') + (/[。！？]/.test(text[b]) ? text[b] : '……'), en, from: `${poet ?? ''}《${within}》` };
 }
 // The books whose pieces are named for who wrote them.
@@ -180,7 +180,8 @@ const POETS = new Set(['唐诗三百首', '千家诗', '唐诗选', '宋词三�
 function recite(quote, who) {
   const { zh, en, from } = quoted(quote);
   return {
-    zh: [...(who ? [[who.zh, who.tone, who], ['：', 'plain']] : []), [zh, 'quote'], [from, 'source']],
+    zh: [...(who ? [[who.zh, who.tone, who], ['：', 'plain']] : []), [zh, 'quote']],
+    from,
     en: [...(who ? [[`${upper([[who.en]])[0][0]}: `, who.tone]] : []), [en, 'quote']],
   };
 }

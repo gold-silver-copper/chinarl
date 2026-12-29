@@ -60,7 +60,7 @@ header b { display: block; color: var(--ink); }
 .body { color: var(--body); }
 .deed { color: var(--deed); }
 .place { color: var(--place); }
-.source { opacity: .6; font-size: 16px; margin-left: 8px; }
+.source { color: var(--faint); font-size: 16px; line-height: 20px; }
 .word { cursor: help; }
 .word:hover { color: var(--paper); background: var(--gear); }
 

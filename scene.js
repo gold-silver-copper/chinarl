@@ -31,7 +31,9 @@ const SHOWN = 100;
 const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32 };
 const SWAYS = new Set(['grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
 const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
-const TALL = new Set(['wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'ridge', 'stone', 'slabs']);
+// How light a roof is that falls each way (build.js: SLOPE).
+const FALLS = [0, 0.32, -0.2, 0.1, -0.08, 0.02];
+const TALL = new Set(['wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
 
 // A colour a little lighter or darker.
 const tinted = (hex, by) => by ? [16, 8, 0].reduce((c, at) => c | clamp((hex >> at & 255) * (1 + by), 0, 255) << at, 0) : hex;
@@ -100,7 +102,7 @@ class Scene {
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.
       const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null;
-      const [bg, fg] = LOOK.ground[house?.roof ?? ground], slope = !house ? 0 : ground === 'ridge' ? 0.3 : y < house.y + ((house.h - 1) >> 1) ? -0.14 : 0.06;
+      const named = house?.roof ?? ground, [bg, fg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], slope = house ? FALLS[world.slope[i]] : 0;
       // Broad patches of lighter and darker land, and no two trees alike.
       const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.13);
       const own = what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
@@ -109,7 +111,7 @@ class Scene {
       if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
       const shade = !TALL.has(ground) && TALL.has(covers(x, y - 1));
       const flags = (world.blood[i] && FLAG.blood) | (shade && FLAG.shade) | ((what ? what.tree || !what.blocks : SWAYS.has(ground)) && y < DEEP && FLAG.sways)
-        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | (what?.shines && FLAG.shines);
+        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array') && FLAG.shines);
       cells[k * 4] = gu | gv << 16;
       cells[k * 4 + 1] = tinted(what ? LOOK.thing[thing] : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
       cells[k * 4 + 2] = tinted(bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? 0.34 : 0)) | GROUNDS.indexOf(ground) << 24;

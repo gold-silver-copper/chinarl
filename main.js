@@ -11,6 +11,7 @@ const make = (tag, props = {}, ...children) => {
 
 let render, glyphs, scene, atlas;
 let seed, world, tour = null, now = 0, paused = false;
+let zoom = 0;                     // as much nearer as was asked for
 let dot = 2;                      // canvas pixels to one of the face's
 let pointed = null, kept = null;  // what the pointer is on, and what was clicked
 let card = null, said = 0, told = '', looked = '';
@@ -106,7 +107,8 @@ function fit() {
   const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
   // The face is enlarged a whole number of times, as many as leave two dozen
   // tiles across the map.
-  dot = clamp(Math.floor(w / (24 * TILE)), 1, 8);
+  dot = clamp(Math.floor(w / (24 * TILE)) + zoom, Math.ceil(Math.max(w, h) / ((SHOWN - 4) * TILE)), 8);
+  if (tour?.spot.far) dot = Math.max(Math.floor(dot / 2), Math.ceil(Math.max(w, h) / ((SHOWN - 4) * TILE)));
   if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
 }
 
@@ -151,7 +153,8 @@ class Atlas {
     for (let i = 0; i < out.length; i++) {
       if (!w.open_ && !w.known[i]) { out[i] = 0xff2c1c1a; continue; }
       const thing = THINGS[w.thing[i] - 1], house = w.places.houses[w.house[i]];
-      const hex = house ? LOOK.ground[house.roof][0] : THING[thing]?.tree || THING[thing]?.ore ? LOOK.thing[thing] : LOOK.ground[GROUNDS[w.ground[i]]][0];
+      const own = w.styles[w.style[i]]?.colors;
+      const hex = house ? (own?.[house.roof] ?? LOOK.ground[house.roof])[0] : THING[thing]?.tree || THING[thing]?.ore ? LOOK.thing[thing] : (own?.[GROUNDS[w.ground[i]]] ?? LOOK.ground[GROUNDS[w.ground[i]]])[0];
       // (A tree is a dot of its colour on the green.)
       const by = THING[thing]?.tree ? 0.72 : 1;
       out[i] = 0xff000000 | ((hex & 255) * by) << 16 | ((hex >> 8 & 255) * by) << 8 | (hex >> 16 & 255) * by;
@@ -197,6 +200,8 @@ function key(e) {
   else if (e.code === 'Enter') begin(!!tour);
   else if (e.code === 'KeyM') atlas.toggle();
   else if (e.code === 'KeyR') anew();
+  else if (e.code === 'Equal') zoom = Math.min(zoom + 1, 4);
+  else if (e.code === 'Minus') zoom = Math.max(zoom - 1, -4);
   else if (e.code === 'Tab' && tour) tour.next(now);
   else if (e.code === 'Space' && tour) paused = !paused;
   else if (KEYS[e.code]) {

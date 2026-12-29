@@ -45,23 +45,25 @@ function sights(world) {
     for (const k in kinds) if (!best[k] || sum[k] > best[k].good) best[k] = { good: sum[k], at: [x + 12, y + 8], when: kinds[k][1] };
   }
   const wild = Object.values(best).filter(b => b.good > 20);
-  const hours = { capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
+  const hours = { sect: 'night', cult: 'night', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
   const built = [];
-  for (const kind of ['village', 'capital', 'monastery', 'shrine', 'fortress', 'camp', 'tombs']) {
+  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'fortress', 'camp', 'tombs']) {
     for (const s of world.places.sites.filter(s => s.kind === kind)) {
-      const at = s.see ?? [s.x + (s.w >> 1), s.y + (s.h >> 1) - (kind === 'monastery' ? 3 : 0)];
-      built.push({ at, when: s.under ? 'under' : hours[kind] });
+      const at = s.see ?? [s.mx, s.my];
+      // (What is built to a figure is first seen from far enough to see it.)
+      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs'].includes(kind) });
     }
   }
   for (const s of world.places.sites.filter(s => s.kind === 'cave' && s.under)) built.push({ at: s.see, when: 'under' });
   // The great city is seen twice: by day, and with its lamps lit.
   const city = built.find(b => world.site(...b.at)?.kind === 'capital');
-  if (city) built.splice(3, 0, { at: [city.at[0], city.at[1] - 12], when: 'night' }, { at: [city.at[0], city.at[1] - 15], when: 'noon', inside: true });
+  if (city) built.splice(4, 0, { at: city.at, when: 'night' }, { at: world.places.throne, when: 'dusk', inside: true });
   // And some with their roofs lifted off.
-  for (const [kind, down] of [['village', 0], ['monastery', -7]]) {
+  for (const [kind, down] of [['village', 0], ['monastery', 0]]) {
     const n = built.findIndex(b => world.site(...b.at)?.kind === kind);
     if (n >= 0) built.splice(n + 1, 0, { at: [built[n].at[0], built[n].at[1] + down], when: 'dusk', inside: true });
   }
+  if (world.places.tower) wild.unshift({ at: world.places.tower, when: 'dusk', far: true, plan: 'wall' });
   const out = [];
   while (built.length || wild.length) (built.length && out.push(built.shift()), built.length && out.length % 3 && out.push(built.shift()), wild.length && out.push(wild.shift()));
   return out;
@@ -87,6 +89,8 @@ class Tour {
     this.world.lifted = !!this.spot.inside;
     const [zh, en] = this.world.place(...this.spot.at);
     this.world.say(now, { zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
+    const praise = !this.spot.stay && !this.world.under(this.spot.at[1]) && PRAISE[this.spot.plan ?? this.world.site(...this.spot.at)?.plan];
+    if (praise && this.spot.far) this.world.say(now, plain(...praise));
   }
 
   play(now) {

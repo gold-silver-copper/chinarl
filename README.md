@@ -8,19 +8,23 @@ It begins by showing you the land. Press any arrow to walk in it.
 
 - **Arrows, WASD or HJKL**: walk, and strike what is hostile; `.` waits
 - **Point** at anything on the map, or any word at all, for its reading and meaning; **click** to keep it, then click its characters to go into them
+- **-** and **=**: farther and nearer
 - **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
 - **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 
-Every world is new: mountains in the west, the sea in the east and south, and rivers that carry the rain between them. Climate decides whether pine, maple, bamboo or banyan grows; on it stand a walled capital with its palace, villages with their fields and herds, monasteries, a fortress, bandits' camps, and under it caves of ore and crystal and tombs with armies of clay. It is early, and there is no way to die yet.
+Every world is new: mountains in the west, the sea in the east and south, and rivers that carry the rain between them. Climate decides whether pine, maple, bamboo or banyan grows; on it stand a capital (square, eight-sided, round, or cut by canals), villages that wind, wheel or climb in terraces, mandala monasteries, yin-yang temples ringed by the trigrams, sects whose arrays glow, and the Long Wall; under it are caves of ore and crystal, labyrinths, and tombs with armies of clay. It is early, and there is no way to die yet.
 
 | File | |
 |---|---|
 | `words.js` | what there is, and the sentences about it |
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
 | `land.js` | heights, rain, rivers and climate, and what grows |
-| `places.js` | cities, villages, temples, caves, tombs, and the roads between them |
+| `shapes.js` | the geometry: forms, floors, star polygons, yin and yang, house plans |
+| `styles.js` | the peoples and schools, each with its own geometry and colours |
+| `build.js` | houses on any plan with roofs to fit, and land divided among them |
+| `places.js` | cities, villages, temples, sects, caves, tombs, the roads and the Long Wall |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |

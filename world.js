@@ -4,7 +4,7 @@
 
 const MY_LIFE = 10;
 const LONG_AGO = -100;
-const STILL = { king: 0, queen: 0, minister: 0, general: 0.02, soldier: 0.015, monk: 0.05, prisoner: 0.1, fisher: 0.04, smith: 0.05 };
+const STILL = { master: 0.02, disciple: 0.06, cultist: 0.04, king: 0, queen: 0, minister: 0, general: 0.02, soldier: 0.015, monk: 0.05, prisoner: 0.1, fisher: 0.04, smith: 0.05 };
 
 // Wild things, by what they live among: [how many in a thousand tiles, who].
 const WILD = {
@@ -28,13 +28,16 @@ class World {
     Object.assign(this, {
       seed, drawn: 0, turn: 0, night: 0, open_: false, lifted: false,
       ground: new Uint8Array(size), thing: new Uint8Array(size), house: new Uint16Array(size), blood: new Uint8Array(size),
+      style: new Uint8Array(size), slope: new Uint8Array(size), styles: [null],
       visible: new Uint8Array(size), known: new Uint8Array(size),
       actors: [], at: new Map(), log: [], pops: [], met: new Set(), been: new Set(),
     });
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
-    const home = this.places.sites.find(s => s.kind === 'village') ?? this.places.sites[0];
-    const [x, y] = this.near(home.x + (home.w >> 1), home.y + (home.h >> 1));
+    // I set out from a village that is not cut off from the city.
+    const city = this.places.sites[0], joined = this.joined(...city.gate);
+    const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
+    const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
     // Whoever a wall or a tree was built upon is not there after all.
     this.actors = this.actors.filter(a => this.open(a.who, a.x, a.y) || (this.at.delete(a.y * WIDE + a.x), false));
@@ -78,6 +81,19 @@ class World {
       if (Math.max(Math.abs(u - x), Math.abs(v - y)) === r && this.open('me', u, v)) return [u, v];
     }
     return [x, y];
+  }
+
+  // Where feet can go from a tile, stairs and all.
+  joined(x, y) {
+    const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
+    been[next[0]] = 1;
+    for (const i of next) {
+      const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
+      const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
+      for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
+      if (way) visit(...way);
+    }
+    return been;
   }
 
   wild() {
@@ -129,8 +145,7 @@ class World {
   roof(x, y) {
     const i = y * WIDE + x, id = this.house[i];
     if (!id || this.lifted || THINGS[this.thing[i] - 1] === 'door' || (!this.open_ && id === this.house[this.me.y * WIDE + this.me.x])) return null;
-    const { roof, y: top, h } = this.places.houses[id];
-    return y === top + ((h - 1) >> 1) ? 'ridge' : roof;
+    return this.slope[i] === SLOPE.crest ? 'ridge' : this.places.houses[id].roof;
   }
   under(y) { return y >= DEEP; }
 
@@ -158,7 +173,7 @@ class World {
     });
     for (const id of houses) {
       const h = this.places.houses[id];
-      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) visible[y * WIDE + x] = known[y * WIDE + x] = 1;
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (this.house[y * WIDE + x] === id) visible[y * WIDE + x] = known[y * WIDE + x] = 1;
     }
   }
 
@@ -200,6 +215,7 @@ class World {
     if (site && !this.been.has(site)) {
       this.been.add(site);
       this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
+      if (PRAISE[site.plan] && !site.under) this.say(now, plain(...PRAISE[site.plan]));
     }
     this.turn++;
     if (this.turn % 12 === 0 && me.life < MY_LIFE) me.life++;
@@ -302,6 +318,7 @@ class World {
   place(x = this.me.x, y = this.me.y) {
     const site = this.site(x, y);
     if (site) return [site.zh, site.en];
+    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return ['长城', 'The Long Wall'];
     const count = {};
     for (let v = y - 6; v <= y + 6; v += 2) for (let u = x - 8; u <= x + 8; u += 2) {
       const t = this.tile(u, v);

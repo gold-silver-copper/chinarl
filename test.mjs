@@ -184,6 +184,23 @@ test('one can walk to the city, and to nearly every place, and down into the dar
   }
 });
 
+test('the land leans, stands and deepens as it should', () => {
+  for (const w of worlds.slice(0, 2)) {
+    const at = name => Object.keys(G.GROUND).indexOf(name);
+    let low = 0, high = 0, plain = 0, peaks = 0, lit = 0, dark = 0;
+    for (let i = 0; i < G.WIDE * G.DEEP; i++) {
+      const g = w.ground[i];
+      if (g === at('peak')) (peaks++, high += w.tall[i]);
+      if (g === at('grass') && !w.thing[i]) (plain++, low += w.tall[i]);
+      if (g === at('mountain')) w.relief[i] > 128 ? lit++ : dark++;
+      if (!G.GROUND[Object.keys(G.GROUND)[g]].wet) assert.equal(w.depth[i], 0);
+    }
+    assert.ok(high / peaks > 5 && low / plain < 0.5);
+    // Every range has a bright side and a dark one.
+    assert.ok(lit > dark * 0.4 && dark > lit * 0.4, `${lit} lit, ${dark} dark`);
+  }
+});
+
 test('night draws sight in, and what was seen is remembered', () => {
   const world = new G.World(8), count = list => list.reduce((a, b) => a + b, 0);
   world.look(0);

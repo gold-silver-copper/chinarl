@@ -186,7 +186,10 @@ class Places extends Builder {
     this.each(site, (u, v) => { if (GROUND[world.tile(u, v).ground].wet) wet++; });
     const plan = site.plan = dry ? 'yurts' : this.turn(wet < 70 ? 'onDry' : 'byWater'), base = cold ? 'snow' : dry ? 'steppe' : 'grass';
     this.stream = true;
-    this.each(site, (u, v) => this.put(u, v, base, world.tile(u, v).thing));
+    // The land is cleared only about the houses, and unevenly: beyond, it stays
+    // as it was.
+    const cleared = (u, v, reach) => Math.hypot(u - mx, v - my) < reach * (0.8 + 0.42 * noise(world.seed, 63, u / 11, v / 11, 2));
+    this.each(site, (u, v) => { const t = world.tile(u, v); if (cleared(u, v, w * 0.5) && !['steppe', 'desert', 'moss', 'grass', 'snow', 'sand'].includes(t.ground)) this.put(u, v, base, t.thing); });
     const south = (dx, dy) => (dx === 0 || dx === 1) && dy > 3;
     const street = {
       street: (dx, dy) => dy === 0 || dy === 1,
@@ -222,7 +225,6 @@ class Places extends Builder {
         const a = Math.PI / 2 + (i + 0.5) * TURN / n, u = Math.round(mx + 12 * Math.cos(a)) - 2, v = Math.round(my + 11 * Math.sin(a)) - 2;
         if (!this.dry(u, v, 5, 5)) continue;
         const cos = Math.cos(a), sin = Math.sin(a);
-        this.fill(u, v, 5, 5, base);
         this.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: Math.abs(cos) > Math.abs(sin) ? (cos > 0 ? 'w' : 'e') : sin > 0 ? 'n' : 's', has: ['mat', 'stove'], who: [this.pick(['farmer', 'woman', 'elder', 'child'])] });
       }
       this.set(mx, my, 'fire');
@@ -247,7 +249,7 @@ class Places extends Builder {
     // The fields. On a hillside each step of them follows the slope.
     if (plan === 'terraces') this.each({ x: x - 14, y: y - 14, w: w + 28, h: h + 28 }, (u, v) => {
       const t = world.tile(u, v);
-      if (!t || t.house || on(u, v) || GROUND[t.ground].blocks || GROUND[t.ground].wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2)) return;
+      if (!t || t.house || on(u, v) || GROUND[t.ground].blocks || GROUND[t.ground].wet || (Math.abs(v - my) < 10 && Math.abs(u - mx) < w / 2) || !cleared(u, v, w * 0.82)) return;
       const step = i => Math.floor(slope(i)), i = v * WIDE + u;
       const bank = step(i) !== step(i + 1) || step(i) !== step(i + WIDE);
       this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');

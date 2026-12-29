@@ -120,6 +120,7 @@ class Builder {
       const d = at(u, v), dx = at(u + 1, v) - at(u - 1, v), dy = at(u, v + 1) - at(u, v - 1), edge = d < 1.5 && [-1, 0, 1].some(a => [-1, 0, 1].some(b => !is(u + a, v + b)));
       this.put(x + u, y + v, edge ? wall : floor ? floor(u - (w >> 1), v - (h >> 1)) : 'floor', null, id);
       if (!edge) rooms.push([x + u, y + v]);
+      world.tall[(y + v) * WIDE + x + u] = 1.6 + Math.min(d * (tiers ? 0.75 : 0.35), 6);
       const crest = d >= Math.max(at(u + 1, v), at(u - 1, v), at(u, v + 1), at(u, v - 1)) && d > 1.5;
       world.slope[(y + v) * WIDE + x + u] = crest ? SLOPE.crest : tiers ? (Math.floor(d * 0.72) % 2 ? SLOPE.south : SLOPE.north) : Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? SLOPE.north : SLOPE.south) : dx > 0 ? SLOPE.west : SLOPE.east;
     }

@@ -21,7 +21,7 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
     clauses, params = [], {'q': q.strip(), 'sound': plain(spell(q)), 'offset': max(0, min(10000000, int(offset)))}
     if audit:
         if view == 'alternatives':
-            columns = "l.word, l.pinyin, l.gloss, l.id, a.status, a.word AS kind, a.gloss AS category"
+            columns = "l.word, l.pinyin, l.gloss, l.id, a.status, a.word AS glyph, a.gloss AS current"
             table = 'alternative l JOIN label a USING(id)'
         elif view == 'shortlist':
             columns, table = "l.*, 'research' AS kind", 'shortlist l'

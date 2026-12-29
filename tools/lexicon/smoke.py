@@ -23,6 +23,6 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert details(db, '黄酒')['shortlist'][0]['status'] == 'uncertain'
     assert not search(db, kind='thing', status='unreviewed')['rows']
     assert not search(db, kind='gear', status='unreviewed')['rows']
-    assert search(db, view='alternatives', q='葡萄')['rows'][0]['kind'] == '葡'
+    assert search(db, view='alternatives', q='葡萄')['rows'][0]['glyph'] == '葡'
     assert details(db, '葡')['proposals'] == details(db, '葡萄')['proposals']
     assert details(db, '葡')['labels'][0]['status'] == 'rejected'

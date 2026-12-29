@@ -165,23 +165,23 @@ function renderWord({word, related, labels, senses, shortlist, proposals}) {
     badge(line, item.status);
     add(details, 'small', item.reason + ' · ' + item.id);
   }
-  if (related.length) {
-    add(details, 'h3', 'Related spellings & family leads');
-    const family = add(details, 'div', null, 'line');
-    for (const term of related) add(family, 'button', term).onclick = () => openWord(term, true);
-  }
   add(details, 'h3', `Game labels / ${labels.length}`);
   if (!labels.length) add(details, 'p', 'No game label for this spelling.', 'muted');
   for (const label of labels) {
     const card = add(details, 'div', null, 'card');
     const line = add(card, 'div', null, 'line');
-    add(line, 'strong', join(label.glyph, label.word, label.pinyin));
+    add(line, 'strong', join(label.glyph !== label.word && label.glyph, label.word, label.pinyin));
     badge(line, label.status);
     add(card, 'small', join(label.kind, label.id));
     add(card, 'p', label.gloss);
     if (label.classifier) add(card, 'p', `Classifier: ${label.classifier}`);
     if (label.reason) add(card, 'p', `Review: ${label.reason}`);
     if (label.evidence) add(card, 'p', `Evidence: ${label.evidence}`, 'muted');
+  }
+  if (related.length) {
+    add(details, 'h3', 'Related spellings & family leads');
+    const family = add(details, 'div', null, 'line');
+    for (const term of related) add(family, 'button', term).onclick = () => openWord(term, true);
   }
   add(details, 'h3', `Dictionary senses / ${senses.length}`);
   if (!senses.length) add(details, 'p', 'No indexed senses found.', 'muted');
@@ -248,9 +248,13 @@ async function search(start = 0, delay = 0) {
       const line = add(button, 'span', null, 'line');
       add(line, 'strong', row.word).lang = 'zh';
       add(line, 'span', row.pinyin, 'muted');
-      if ($('view').value === 'alternatives') add(line, 'small', `From ${row.kind} · ${row.status}`);
-      else badge(line, row.status);
-      add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
+      if ($('view').value === 'alternatives') {
+        add(line, 'small', `From ${row.glyph} · ${row.status}`);
+        add(button, 'small', row.current === row.gloss ? row.gloss : `${row.current} → ${row.gloss}`);
+      } else {
+        badge(line, row.status);
+        add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
+      }
       button.onclick = () => openWord(row.word, true, button);
     }
     results.scrollTop = 0;

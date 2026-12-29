@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'nooks', 'ruin', 'library', 'quotes', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -230,6 +230,61 @@ test('I can be sent somewhere, and get there or as near as feet can', () => {
     assert.ok(Math.hypot(x - me.x - dx, y - me.y - dy) <= Math.hypot(dx, dy));
   }
   assert.equal(w.wayTo(me.x, me.y).length, 0);
+});
+
+test('the scripts of the page can be loaded together', () => {
+  const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(scripts.includes('ui.js') && scripts.at(-1) === 'main.js');
+  // (Two that declare the same name are a syntax error, together only.)
+  new Function(scripts.map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n'));
+});
+
+// A world with nobody near me but those asked for, on open ground.
+function among(...who) {
+  const w = new G.World(8), { me } = w, free = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+  for (const a of [...w.actors]) if (a !== me && Math.hypot(a.x - me.x, a.y - me.y) < 60) (w.at.delete(a.y * G.WIDE + a.x), w.actors.splice(w.actors.indexOf(a), 1));
+  for (const [x, y] of free) w.put(me.x + x, me.y + y, 'soil', null);
+  w.unsaid = [];
+  const all = who.map((k, i) => w.arrive(k, me.x + free[i][0], me.y + free[i][1]));
+  w.look(0);
+  return { w, all };
+}
+
+test('I strike the one I choose, wherever he stands, and no other', () => {
+  const { w, all } = among('wolf', 'wolf', 'wolf', 'wolf');
+  assert.deepEqual(plain(w.beside().map(t => t.verb)), ['打', '打', '打', '打']);
+  const [a, b, c, d] = all, full = b.life;
+  for (let i = 0; i < 20 && c.life > 0; i++) w.hit(c, i);
+  assert.ok(c.life <= 0);
+  assert.deepEqual([a.life, b.life, d.life], [full, full, full]);
+  assert.equal(w.beside().filter(t => t.one === c).length, 0);
+});
+
+test('people can be talked to again and again, and say something else', () => {
+  const { w, all: [one] } = among('scholar');
+  const said = [];
+  for (let i = 0; i < 30; i++) (w.talk(one, i), said.push(w.log.findLast(l => l.kind === 'speech' && l.by === one).zh.at(-1)[0]));
+  assert.equal(new Set(said).size, 30);
+  for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && /^[位名个]$/.test(G.WHO[who].one)) assert.ok(G.sayings(who).length >= 30, who);
+});
+
+test('no verses while there is a foe about', () => {
+  const { w, all: [wolf] } = among('wolf'), verses = () => w.log.filter(l => l.kind === 'quote').length, before = verses();
+  w.unsaid = [G.QUOTES.places.town];
+  wolf.life = 99;
+  for (let i = 0; i < 3; i++) w.muse(i);
+  assert.equal(verses(), before);
+  wolf.life = 0;
+  w.muse(9);
+  assert.equal(verses(), before + 1);
+});
+
+test('a thing can be told from any ground it is on', () => {
+  for (const thing in G.THING) for (const ground of ['snow', 'soil', 'grass', 'desert', 'floor', 'plaza', 'beach']) {
+    const back = G.LOOK.ground[ground][0];
+    assert.ok(G.contrast(G.legible(G.LOOK.thing[thing], back), back) >= 2.3, `${thing} on ${ground}`);
+  }
+  assert.equal(G.legible(0xffffff, 0x101010), 0xffffff);
 });
 
 test('beasts keep to their own country, and birds out of houses', () => {

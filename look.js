@@ -91,3 +91,16 @@ weaver: 0xffb8d8, potter: 0xd8a080, miner: 0xc8a890, woodcutter: 0xb8d090, hunte
 };
 Object.assign(LOOK.thing, COLOURS.thing);
 Object.assign(LOOK.who, COLOURS.who);
+
+// A thing's colour on a ground: as it is if it can be told from it, else darker
+// on what is light and lighter on what is dark. (A grey well on snow was gone.)
+const lightness = hex => 0.05 + [0.2126, 0.7152, 0.0722].reduce((sum, by, i) => sum + by * ((hex >> 16 - 8 * i & 255) / 255) ** 2, 0);
+const contrast = (a, b) => { const [low, high] = [lightness(a), lightness(b)].sort((x, y) => x - y); return high / low; };
+function legible(color, ground) {
+  const to = lightness(ground) > 0.3 ? 0x101020 : 0xffffff;
+  for (let t = 0; t < 1; t += 0.2) {
+    const c = [16, 8, 0].reduce((all, at) => all | Math.round((color >> at & 255) * (1 - t) + (to >> at & 255) * t) << at, 0);
+    if (contrast(c, ground) >= 2.4) return c;
+  }
+  return to;
+}

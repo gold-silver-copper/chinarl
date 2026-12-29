@@ -96,7 +96,7 @@ class Tour {
     this.since = now;
     this.world.lifted = !!this.spot.inside;
     const [zh, en] = this.world.place(...this.spot.at);
-    this.world.say(now, { zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
+    this.world.say(now, { kind: 'place', zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
     if (this.spot.stay) return;
     const site = this.world.site(...this.spot.at), said = QUOTES.places[this.spot.plan ?? site?.plan] ?? QUOTES.places[site?.kind] ?? QUOTES.land[zh];
     if (said) this.world.say(now, recite(said));

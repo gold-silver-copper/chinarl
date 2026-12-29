@@ -4,15 +4,16 @@ A roguelike in which every tile, creature and drop of rain is the Chinese charac
 
 Plain HTML, CSS and JavaScript: no build, no server, no dependencies. Clone it and open `index.html`.
 
-It begins by showing you the land. Press any arrow to walk in it.
+It begins by showing you the land. Tap 玩, or press any arrow, to walk in it. A phone and a computer have the same page: the map is all of it, and what is said lies on the land.
 
-- **Click or tap** a tile to walk there, or a foe beside you to strike it; you stop when a new foe comes into sight. **Arrows, WASD or HJKL** walk too, and `.` waits
-- **Point** at anything on the map for its reading and meaning; at any character that is written, for every word it is in there, the longest first, with all that they mean; **click or tap** a character to hold that open, and what is in it can be looked up in turn. On the map, a **long press or the right button** does the same
+- **Tap** (or click) a tile to walk there, someone to go and talk to them, a foe beside you to strike it. You stop when a new foe comes into sight. **Arrows, WASD or HJKL** walk too, and `.` waits
+- **打** strikes and **问** talks to whoever is beside you. When there are several it asks which; in a fight the list stays open, a tap a blow (keys: **F**, **T**, and the number of a row)
+- **看** is the dictionary, of anything: press it and tap a person, a thing, the ground or a word; or slide from it onto one (**E**). Holding a tile, or the right button, does the same
+- **Tap a character** that is written for every word it is in there, the longest first, with all that they mean. A mouse need only point
+- **Tap yourself** for where and how you are, the map, and all that was said
 - **-** and **=**, the wheel, or two fingers: farther and nearer
 - **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
 - **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go
-
-A phone held upright has the same page, with the map over the words.
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 
@@ -55,7 +56,8 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |
-| `main.js`, `style.css` | the page: words, card, keys |
+| `ui.js`, `style.css` | what lies over the map: speech, the three verbs, the dictionary |
+| `main.js` | the page: every frame, the map of the whole, walking, keys |
 | `tools/build.py`, `tools/library.py` | make `cedict.js` and the typefaces, and `library.js`, from what others publish |
 
 `node --test` checks the rules. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.

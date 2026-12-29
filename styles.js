@@ -81,5 +81,7 @@ const PRAISE = {
   stud: ['骊骢骝骠，各色骏马。', 'Black, dapple, bay and cream: fine horses of every coat.'],
   orchard: ['四季有果，鸟比人先尝。', 'Fruit in every season, and the birds taste it before anyone.'],
   steles: ['石碑成林，字字千年。', 'A forest of stones, and every word a thousand years old.'],
+  teahill: ['茶树成行，绕山而上。', 'Rows of tea climb round and round the hill.'],
+  waterfort: ['湖心水寨，船藏墙内。', 'A stronghold in the lake, its boats hidden behind the wall.'],
   star: ['城墙多角，如一颗星。', 'Its walls have many points, like a star.'],
 };

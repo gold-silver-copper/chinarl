@@ -13,7 +13,7 @@ const TEEMING = {
 };
 // Which country a ground is; where there are two, some of it is each.
 const HOME = {
-  water: ['clear'], great: ['clear', 'great'], bay: ['deep'], brook: ['shallow', 'cool'], ravine: ['cool'], gully: ['loess'], alkali: ['desert'], islet: ['marsh'], sand: ['shallow', 'grass'], clay: ['grass'],
+  water: ['clear'], great: ['clear', 'great'], bay: ['deep'], waterway: ['clear'], estuary: ['clear', 'great'], reservoir: ['lake'], rapids: ['cool'], brook: ['shallow', 'cool'], ravine: ['cool'], gully: ['loess'], alkali: ['desert'], islet: ['marsh'], sand: ['shallow', 'grass'], clay: ['grass'],
   cliff: ['rock'], hotspring: ['hot'], ...Object.fromEntries(['grass', 'moss', 'soil', 'snow', 'slope', 'hill', 'ridgeway', 'valley'].map(g => [g, ['green']])),
 };
 // And who may be met there: [how many in a thousand tiles, among whom].
@@ -157,7 +157,7 @@ class World {
     let edge = [];
     for (let i = 0; i < ground.length; i++) {
       const x = i % WIDE, y = (i - x) / WIDE, what = THING[THINGS[this.thing[i] - 1]], g = GROUNDS[ground[i]];
-      if (!GROUND[g].wet || g === 'bridge') (far[i] = 0, edge.push(i));
+      if (!GROUND[g].wet || SPANS.has(g)) (far[i] = 0, edge.push(i));
       if (y >= DEEP) continue;
       // The light comes from the north-west, as on a painted map.
       const dx = (at(x + 1, y) - at(x - 1, y)) * steep, dy = (at(x, y + 1) - at(x, y - 1)) * steep;
@@ -430,6 +430,7 @@ class World {
     const wonder = !this.under(y) && this.land.wonders.find(w => Math.hypot(w.at[0] - x, w.at[1] - y) < (w.name === 'volcano' ? 16 : 7));
     if (wonder) return { volcano: ['火山', 'Volcano'], hot: ['温泉', 'Hot Springs'], oasis: ['绿洲', 'Oasis'] }[wonder.name];
     for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return ['长城', 'The Long Wall'];
+    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 5; u <= x + 5; u++) if (this.tile(u, v)?.ground === 'waterway') return ['大运河', 'The Grand Canal'];
     const count = {};
     for (let v = y - 6; v <= y + 6; v += 2) for (let u = x - 8; u <= x + 8; u += 2) {
       const t = this.tile(u, v);
@@ -440,7 +441,7 @@ class World {
     const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0];
     if (THING[most]) return [THING[most].zh + '林', `${upper([[THING[most].en.replace(/( blossom)? tree$/, '')]])[0][0]} Forest`];
     return {
-      great: ['大江', 'Great River'], brook: ['溪边', 'By a Brook'], ravine: ['山涧', 'Mountain Stream'], spring: ['泉边', 'By a Spring'], pool: ['深潭', 'Deep Pool'], bay: ['海湾', 'Bay'], islet: ['小洲', 'River Island'],
+      great: ['大江', 'Great River'], estuary: ['江口', 'River Mouth'], rapids: ['急流', 'Rapids'], reservoir: ['水塘', 'Reservoir'], brook: ['溪边', 'By a Brook'], ravine: ['山涧', 'Mountain Stream'], spring: ['泉边', 'By a Spring'], pool: ['深潭', 'Deep Pool'], bay: ['海湾', 'Bay'], islet: ['小洲', 'River Island'],
       cliff: ['悬崖', 'Cliffs'], tundra: ['冻原', 'Tundra'], alpine: ['高山草甸', 'Mountain Meadow'], loess: ['黄土高原', 'Loess Plateau'], alkali: ['盐碱地', 'Salt Flats'], karst: ['石峰林', 'Forest of Stone Peaks'], glacier: ['冰川', 'Glacier'], tidal: ['潮滩', 'Tidal Flats'], reef: ['珊瑚礁', 'Coral Reef'], hotspring: ['温泉', 'Hot Springs'], lava: ['火山', 'Volcano'], ash: ['火山', 'Volcano'],
       slope: ['山坡', 'Hillside'], hill: ['丘陵', 'Hills'], ridgeway: ['山岗', 'Ridge'], valley: ['山谷', 'Valley'], gully: ['沟壑', 'Gullies'], clay: ['泥滩', 'Clay Flats'], highway: ['大道', 'Highway'], path: ['小径', 'Footpath'], cliffway: ['栈道', 'Cliff Walkway'], causeway: ['长堤', 'Causeway'],
       deep: ['大海', 'Open Sea'], shallow: ['水边', 'Water\'s Edge'], lake: ['湖上', 'On the Lake'], water: ['河边', 'Riverside'], beach: ['海滩', 'Seashore'],

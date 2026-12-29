@@ -218,7 +218,7 @@ function makeLand(seed, put) {
       if (c < 0.3 * smoothstep(0.1, 0.5, patch) || (toWater[i] === 0 && c < 0.02)) thing = flora('pond', w, grove(seed, 18, x, y, 7));
     } else if (water[i]) {
       const f = stream[i], drop = down[i] >= 0 ? smooth[i] - smooth[down[i]] : 0;
-      ground = h > foot ? (steep[i] > sloping && drop > 0 && h > hill ? 'falls' : 'ravine') : !core[i] ? 'shallow' : f > 5200 ? 'great' : f > 800 ? 'water' : 'brook';
+      ground = h > foot ? (steep[i] > sloping && drop > 0 && h > hill ? 'falls' : 'ravine') : !core[i] ? 'shallow' : f > 800 && toSea[i] < 9 ? 'estuary' : steep[i] > sloping && drop > 0 ? 'rapids' : f > 5200 ? 'great' : f > 800 ? 'water' : 'brook';
       if (['shallow', 'brook'].includes(ground) && c < 0.12) thing = flora('marsh', w, grove(seed, 19, x, y, 8));
     } else if (toSea[i] < 3 + 2 * patch && h < foot) {
       ground = toSea[i] < 3 && noise(seed, 20, x / 17, y / 17, 2) > 0.35 ? 'tidal' : 'beach';

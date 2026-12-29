@@ -38,7 +38,9 @@ class World {
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
     // I set out from a village that is not cut off from the city.
-    const city = this.places.sites[0], joined = this.joined(...city.gate);
+    const city = this.places.sites[0];
+    this.places.doorsteps(city.gate);
+    const joined = this.joined(...city.gate);
     const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();

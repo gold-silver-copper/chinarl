@@ -105,6 +105,12 @@ const PLANS = {
   // Rooms round a court: 口 closed, 凵 open to the south.
   court: (x, y, w, h) => x < 4 || y < 4 || x >= w - 4 || y >= h - 4,
   wings: (x, y, w, h) => y < Math.ceil(h * 0.5) || x < 4 || x >= w - 4,
+  // As the pavilions of old gardens are: an open fan, two rings linked, five
+  // petals of plum blossom, and a corner turned twice.
+  fan: (x, y, w, h) => { const r = Math.hypot(x - (w - 1) / 2, 2 * h - y); return r <= 2 * h + 0.4 && r >= h + 0.6; },
+  links: (x, y, w, h) => [(h - 1) / 2, w - (h + 1) / 2].some(c => Math.hypot(x - c, y - (h - 1) / 2) <= h / 2),
+  blossom: (x, y, w, h) => { const a = x - (w - 1) / 2, b = y - (h - 1) / 2; return Math.hypot(a, b) <= w / 2 * (0.86 + 0.16 * Math.cos(5 * Math.atan2(b, a) - Math.PI / 2)); },
+  zigzag: (x, y, w, h) => (x < w * 0.72 && y < h * 0.62) || (x >= w * 0.28 && y >= h * 0.38),
   ring: (x, y, w, h) => {
     const r = Math.hypot(x - (w - 1) / 2, y - (h - 1) / 2), out = w / 2;
     return r <= out && r > out - 4.2;

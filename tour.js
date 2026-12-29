@@ -51,11 +51,11 @@ function sights(world) {
   const wild = Object.values(best).filter(b => b.good > 20);
   const hours = { sect: 'night', cult: 'night', academy: 'noon', altar: 'dusk', mine: 'noon', ruins: 'dusk', battlefield: 'dusk', hermitage: 'rain', mill: 'mist', town: 'noon', stud: 'noon', orchard: 'noon', steles: 'mist', teahill: 'noon', waterfort: 'dusk', garden: 'mist', harbour: 'noon', grotto: 'dusk', observatory: 'night', caravanserai: 'dusk', lodge: 'snow', bath: 'night', post: 'dusk', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
   const built = [];
-  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'town', 'stud', 'orchard', 'steles', 'teahill', 'waterfort', 'garden', 'harbour', 'grotto', 'observatory', 'caravanserai', 'bath', 'lodge', 'tombs', 'post']) {
+  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'town', 'stud', 'orchard', 'steles', 'teahill', 'waterfort', ...Object.keys(NOOKS), 'garden', 'harbour', 'grotto', 'observatory', 'caravanserai', 'bath', 'lodge', 'tombs', 'post']) {
     for (const s of world.places.sites.filter(s => s.kind === kind)) {
       const at = s.see ?? [s.mx, s.my];
       // (What is built to a figure is first seen from far enough to see it.)
-      built.push({ at, when: s.under ? 'under' : hours[kind], far: !s.under && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine', 'lodge', 'bath', 'grotto', 'caravanserai', 'stud', 'orchard', 'steles', 'teahill', 'waterfort'].includes(kind) });
+      built.push({ at, when: s.under ? 'under' : hours[kind] ?? NOOKS[kind].hour, far: !s.under && !(kind in NOOKS) && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine', 'lodge', 'bath', 'grotto', 'caravanserai', 'stud', 'orchard', 'steles', 'teahill', 'waterfort'].includes(kind) });
     }
   }
   for (const s of world.places.sites.filter(s => s.kind === 'cave' && s.under)) built.push({ at: s.see, when: 'under' });

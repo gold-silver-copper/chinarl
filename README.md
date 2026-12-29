@@ -28,6 +28,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `trades.js` | what villages live by, from the field to the shop: silk, pottery, wine, tea, paper, salt... |
 | `ruin.js` | what time, war and fire leave |
 | `places.js` | cities, villages, temples, sects, caves, tombs, the roads and the Long Wall |
+| `nooks.js` | the smaller places, one entry each: a nunnery, a vineyard, a temple fair |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |

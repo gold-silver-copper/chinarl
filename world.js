@@ -267,6 +267,14 @@ class World {
     this.say(now, recite(QUOTES.people[one.who], WHO[one.who]));
   }
 
+  // Talked to, people always have something more to say.
+  talk(one, now) {
+    const own = QUOTES.people[one.who], all = sayings(one.who, hash(this.seed, 88, ...one.home));
+    one.said ??= one.greeted && own ? 1 : 0;
+    one.greeted = true;
+    this.say(now, recite(all[one.said++ % all.length], WHO[one.who]));
+  }
+
   // I step, or strike the foe who stands there (a friend changes places with
   // me); then everyone near takes a turn. False when the way is blocked.
   go(dx, dy, now) {

@@ -3,7 +3,9 @@
 
 const KEYS8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 const VERB = { 打: 'strike', 问: 'talk to', 看: 'look at' };
-const verbOf = (one, what) => what.tone === 'foe' ? '打' : one && QUOTES.people[one.who] && !one.greeted ? '问' : '看';
+// (Anybody can be talked to, as often as I like.)
+const person = one => one && /^[位名个]$/.test(WHO[one.who].one) && !hostile(one.who);
+const verbOf = (one, what) => what.tone === 'foe' ? '打' : person(one) ? '问' : '看';
 const rankOf = t => '打问看'.indexOf(t.verb) * 10 + (t.one ? 0 : 5);
 
 // What is on the eight tiles beside me.
@@ -31,7 +33,7 @@ const BASE = {
     this.shut();
     const near = Math.max(Math.abs(t.x - world.me.x), Math.abs(t.y - world.me.y)) <= 1;
     if (t.verb === '打') near ? (world.strike(world.me, t.one, now), world.go(0, 0, now)) : send([t.x, t.y]);
-    else if (t.verb === '问') near ? (world.greet(t.one, now), world.go(0, 0, now)) : send([t.one.x, t.one.y]);
+    else if (t.verb === '问') near ? (world.talk(t.one, now), world.go(0, 0, now)) : send([t.one.x, t.one.y]);
     else this.look(t.what);
   },
   tap(x, y) {
@@ -176,6 +178,89 @@ const THUMBS = [
         el('three3', ...Object.keys(VERB).map((v, i) => { const n = by(v).length, e = touch(el(`verb6 v${i} ${n ? '' : 'none'} ${this.open === v ? 'on' : ''}`, Z('b', v), make('small', { textContent: `${VERB[v].split(' ')[0]}${n > 1 ? ' ' + n : ''}` })), { tap: () => { if (n === 1) (this.open = null, this.act(by(v)[0])); else if (n) (this.open = this.open === v ? null : v, this.draw()); } }); e.dataset.v = v; return e; })));
     },
     async reach(h, t) { if (this.open !== t.verb || !h.item(t.key)) await h.tapOn(this.ui.querySelector(`[data-v="${t.verb}"]`)); return this.near.filter(o => o.verb === t.verb).length > 1 && this.open ? h.tapItem(t.key) : true; },
+  },
+  { // 7. The verbs again: 看 is the dictionary, of anything at all.
+    intro: 'Three verbs, and nothing else on the screen.',
+    init() {
+      this.told = new Map(); this.k = this.was = this.last = this.aimed = null; this.reading = false; this.quiet = 0;
+      root.append(this.frame = el('frame7', make('p', { textContent: 'tap anything: a person, a thing, the ground, a word' })), this.ui = el('ui verbs7'));
+      this.keys = Object.fromEntries(Object.keys(VERB).map((v, i) => [v, this.key(v, i)]));
+      this.ui.append(this.list = el('list7'), el('three7', ...Object.values(this.keys)));
+    },
+    // A key is tapped, or slid from: to one of its list, or, from 看, to anything.
+    key(v, i) {
+      const e = touch(el(`verb7 v${i}`), v === '看'
+        ? { tap: () => this.read(!this.reading), hold: (x, y) => this.aim(x, y), move: (x, y) => this.aim(x, y), end: () => this.lift() }
+        : { tap: () => this.press(v), hold: () => this.ask(v), move: (x, y) => { if (this.asked !== v) this.ask(v); this.over = document.elementsFromPoint(x, y).find(e => e.t); for (const o of this.list.children) o.classList.toggle('on', o === this.over); }, end: () => { const { over } = this; this.over = null; if (over) this.pickOne(over.t); else if (over === undefined && this.asked && this.slid) this.ask(null); } });
+      e.dataset.v = v;
+      return e;
+    },
+    of(v) { const all = this.near.filter(t => t.verb === v), rank = t => (t.one === this.last ? 0 : 1) * 100 + (v === '打' ? t.one.life : 0); return all.map((t, i) => [t, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([t]) => t); },
+    press(v) { const all = this.of(v); if (!all.length) return; if (v === '打' || all.length === 1) this.pickOne(all[0]); else this.ask(this.asked === v ? null : v); },
+    pickOne(t) { this.last = t.one; this.ask(null); this.read(false); this.quiet = performance.now() + 380; this.act(t); },
+    ask(v) { this.asked = v; if (v) (this.shut(), this.read(false)); this.list.replaceChildren(...(v ? this.of(v).map(t => { const e = touch(el(`item7 v${'打问看'.indexOf(v)}`, Z('b', t.what.glyph ?? t.key), Z('span', t.key), make('small', { textContent: t.what.noun.en })), { tap: () => this.pickOne(t), hold: () => this.open({ text: t.key, at: 0, noun: t.what.noun }) }); e.t = t; e.dataset.k = t.key; return e; }).reverse() : [])); this.draw(); },
+    read(on) { this.reading = on; this.frame.classList.toggle('on', on); if (on) this.ask(null); this.draw(); },
+    // What a finger is on, said over it, so that it can be seen what it is on.
+    aim(px, py) {
+      const s = document.elementsFromPoint(px, py).find(e => e.what), box = this.ui.lastChild.getBoundingClientRect(), [x, y] = tileAt({ clientX: px, clientY: py }), seen = !s && py < box.top - 4 && world.seen(x, y);
+      this.aimed = s ? { what: s.what, s, py } : seen ? { what: { text: seen.noun.zh, at: 0, noun: seen.noun }, py, xy: [x, y] } : null;
+      this.tip?.remove(); this.ring?.remove(); this.tip = this.ring = null;
+      if (!this.aimed) return;
+      const [e] = entries(this.aimed.what);
+      this.tip = el('tip7', Z('b', e.zh), make('i', { textContent: e.pinyin }), make('small', { textContent: (e.en ?? '').slice(0, 26) })); root.append(this.tip);
+      this.tip.style.translate = `${clamp(px - this.tip.offsetWidth / 2, 6, innerWidth - this.tip.offsetWidth - 6)}px ${py - 104 < 4 ? py + 40 : py - 104}px`;
+      if (this.aimed.xy) this.ring = pin(el('ring7'), this.aimed.xy, { up: null, keep: -99 });
+    },
+    slide(x, y) { this.aim(x, y); },
+    lift() { const { aimed } = this; this.tip?.remove(); this.ring?.remove(); this.aimed = this.tip = this.ring = null; if (aimed) this.open(aimed.what, aimed.s, aimed.py); },
+    // While reading, a tap on the map is a look and not a walk.
+    raw(x, y) { if (performance.now() < this.quiet) return true; if (!this.reading) return false; this.aim(x, y); this.lift(); return true; },
+    open(what, s, py = 0) {
+      this.shut();
+      const c = el(`card3 card7 pop ${(s ? s.getBoundingClientRect().top : py) < innerHeight * 0.45 ? 'low' : ''}`, dict(what)); root.append(c);
+      if (s) { const [{ from = what.at, zh }] = Dictionary.around(what.text, what.at), kids = [...s.parentNode.children], first = kids.indexOf(s) - (what.at - from); for (const k of kids.slice(first, first + [...zh].length)) k.classList.add('lit7'); }
+    },
+    closed() { for (const s of root.querySelectorAll('.lit7')) s.classList.remove('lit7'); },
+    look(what, x, y, px, py) { px === undefined ? this.open({ text: what.noun.zh, at: 0, noun: what.noun }) : this.aim(px, py); },
+    word(what, s) { this.open(what, s); }, holdWord(what, s, x, y) { this.aim(x, y); },
+    draw() {
+      for (const [v, e] of Object.entries(this.keys)) {
+        const all = this.of(v), one = all[0], n = all.length;
+        e.replaceChildren(Z('b', v), make('small', { textContent: v === '看' ? (this.reading ? 'done' : 'look up') : !n ? VERB[v].split(' ')[0] : v === '打' || n === 1 ? one.what.noun.en.split(' ').at(-1) : `${n} people` }));
+        e.classList.toggle('none', v !== '看' && !n); e.classList.toggle('on', v === '看' ? this.reading : this.asked === v);
+      }
+      if (this.asked && !this.of(this.asked).length) this.ask(null);
+    },
+    async reach(h, t) {
+      const key = this.keys[t.verb], [x, y] = h.centre(key), b = key.getBoundingClientRect(), alone = t.verb === '打' ? this.of('打')[0].key === t.key : t.verb === '问' && this.of('问').length === 1;
+      if (alone) return h.tapOn(key);
+      h.size(b.height); await h.go(x, y, 300); await h.press(60);
+      if (t.verb === '看') { await h.slideTo(...spotOf(t.x, t.y), 480); h.size(TILE * scale()); }
+      else { await h.slideTo(x, y - 30, 120); const e = h.item(t.key); if (!e) { await h.lift(); return false; } h.size(e.getBoundingClientRect().height); await h.slideTo(...h.centre(e), 260); }
+      h.swipes++; await h.wait(260); await h.lift(); return true;
+    },
+    async demo(t) {
+      const key = v => `.verb7[data-v="${v}"]`;
+      await t.cap(this.intro); await t.wait(1200);
+      await t.walk(5, 0, 'Walking past things: each says what it is in English, and is quiet again.');
+      await t.meet('Somebody to talk to.'); await t.wait(900);
+      const near = () => this.near.some(n => n.verb === '问');
+      for (const say of ['问: talk. And again…', '…and again. There is always more to say.']) if (near()) { await t.tap(key('问'), say); await t.wait(500); if (this.asked) await t.tap('.item7:last-child'); await t.wait(1700); }
+      await t.tap('.bubble .c:nth-child(3)', 'A word of what was said: tap it. No button needed.'); await t.wait(1900);
+      await t.tap('.bubble .c:nth-child(6)', 'And another. The speech waits while I read.'); await t.wait(1900); await t.close();
+      await t.tap(key('看'), '看: now a tap means "what is this?"'); await t.wait(700);
+      const list = about(6), kinds = [['a person', list.find(n => person(n.one))], ['a thing', list.find(n => !n.one)]];
+      for (const [name, n] of kinds) if (n) { await t.cap(`…${name}`); await t.go(...spotOf((n.one ?? n).x, (n.one ?? n).y)); await t.press(); await t.lift(); await t.wait(1500); }
+      const { me } = world, bare = KEYS8.map(([a, b]) => [me.x + a * 2, me.y + b * 2]).find(([x, y]) => world.sees(x, y) && !world.tile(x, y).thing && !world.standing(x, y) && document.elementFromPoint(...spotOf(x, y)) === $('map'));
+      if (bare) { await t.cap('…the ground itself'); await t.go(...spotOf(...bare)); await t.press(); await t.lift(); await t.wait(1500); }
+      await t.tap('.card7 .c', 'And a character of the answer, to go into it.'); await t.wait(1500);
+      await t.tap(key('看'), 'Done looking.'); await t.close();
+      await t.cap('Or in one stroke: slide from 看 onto it, and let go.');
+      await t.go(...t.centre(t.find(key('看')))); await t.press(120); for (const n of about(5).slice(0, 3)) { await t.slideTo(...spotOf(n.x, n.y), 420); await t.wait(500); } await t.lift(); await t.wait(1500); await t.close();
+      await t.tapMe('I tap myself for the rest.'); await t.wait(1500); await t.close();
+      await trial(t, this);
+      await t.cap('A real fight: 打 stays on the one I am fighting.'); await brawl(t, this);
+    },
   },
 ].map(d => Object.assign(Object.create(null), BASE, d));
 

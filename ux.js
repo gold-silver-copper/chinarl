@@ -11,7 +11,8 @@ const englishOf = line => line.en.map(r => r[0]).join('');
 const kindOf = line => line.from ? (line.zh.length > 1 ? 'speech' : 'quote') : /^你看见/.test(textOf(line)) ? 'sight' : /^你来到/.test(textOf(line)) ? 'arrive' : 'deed';
 const long = line => 2600 + 190 * textOf(line).length;
 const later = (f, ms) => setTimeout(f, ms);
-const gone = (e, ms) => later(() => { e.classList.add('out'); later(() => e.remove(), 500); }, ms);
+// (What is being read about waits.)
+const gone = (e, ms) => later(() => { if (e.matches('.bubble, .sky') && root.querySelector('.card3')) return gone(e, 1500); e.classList.add('out'); later(() => e.remove(), 500); }, ms);
 
 // ------------------------------------------------------------ fingers
 
@@ -391,7 +392,7 @@ const DESIGNS = [
   },
 ];
 const D = (SET === 2 ? THUMBS : DESIGNS)[N - 1];
-D.shut = () => { for (const p of root.querySelectorAll('.pop')) p.remove(); };
+D.shut = () => { D.closed?.(); for (const p of root.querySelectorAll('.pop')) p.remove(); };
 
 // ------------------------------------------------------------ in the page's place
 
@@ -414,7 +415,7 @@ handle = map => {
   map.addEventListener('contextmenu', e => e.preventDefault());
   const shutFirst = () => { const open = root.querySelector('.pop') || !$('atlas').hidden; if (!$('atlas').hidden) atlas.toggle(); D.shut(); return open; };
   touch(map, {
-    tap: (x, y) => { const at = tileAt({ clientX: x, clientY: y }); if (shutFirst()) return; if (tour) return begin(true); if (!D.tap?.(...at)) (send(at), due = 0); },
+    tap: (x, y) => { const at = tileAt({ clientX: x, clientY: y }); if (!tour && $('atlas').hidden && D.raw?.(x, y)) return; if (shutFirst()) return; if (tour) return begin(true); if (!D.tap?.(...at)) (send(at), due = 0); },
     hold: (x, y) => { const at = tileAt({ clientX: x, clientY: y }), what = world.seen(...at); if (what && !tour) (shutFirst(), D.look(what, ...at, x, y)); },
     move: (x, y, dx, dy, held) => held && D.slide?.(x, y),
     end: (x, y, dx, dy, held) => held ? D.lift?.() : D.swipe?.(dy, y - dy, dx),

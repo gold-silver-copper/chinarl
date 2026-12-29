@@ -1,22 +1,31 @@
 # ChinaRL
 
-A roguelike in which every tile, creature and drop of rain is the Chinese character for it. Plain HTML, CSS and JavaScript: no build, no server, no dependencies.
+A roguelike in which every tile, creature and drop of rain is the Chinese character for it: 沙 is sand, 竹 is bamboo, and 虎 is a problem. Chinese-themed first, and very good for picking up Chinese second.
 
-Open `index.html`. It shows one walk, over and over. The game's look is the pixel one (GNU Unifont at sixteen pixels, Fusion Pixel at eight for petals and fireflies); nine other art directions are still there to compare, and `all.html` shows all ten at once.
+Plain HTML, CSS and JavaScript: no build, no server, no dependencies. Clone it and open `index.html`.
 
-- **1 to 9, 0, Tab**: another art direction, at the same moment of the walk
-- **Space**: stop and go on
-- **Enter**, or any arrow: play it yourself (arrows, WASD or HJKL; `.` waits; Esc goes back to the walk)
-- Point at anything on the map, or a word in the log, for its reading and meaning.
+It begins by playing itself. Press any arrow to take over.
 
-`index.html#ink` opens in one look; `index.html#ink@8.6` is that second of the walk, still.
+- **Arrows, WASD or HJKL**: walk, and strike what is hostile; `.` waits
+- **Point** at anything on the map, or any word at all, for its reading and meaning; **click** to keep it, then click its characters to go into them
+- **Enter**: play, or watch; **Space**: stop the walk; **Esc**: let go
+
+What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
+
+It is early: there is a village, a river, a forest, a temple and a tiger, and no way to die yet.
 
 | File | |
 |---|---|
-| `words.js` | every word, and sentences made in Chinese and English from one meaning |
-| `world.js`, `story.js` | the land and its turns; the walk |
-| `glyphs.js`, `scene.js`, `render.js` | characters as coverage and edge distance; a moment as tiles and figures; WebGL 2 |
-| `looks/` | the art directions: a typeface, colours and a shader each |
+| `words.js` | what there is, and the sentences about it |
+| `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
+| `world.js`, `sight.js` | the land and its turns; what can be seen from where |
+| `story.js` | the walk it plays by itself |
+| `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |
 | `main.js`, `style.css` | the page: words, card, keys |
+| `tools/build.py` | makes `cedict.js` and the typefaces from what others publish |
 
-The typefaces are cut down to the game's characters by `fonts/subset.sh` and are under the SIL Open Font License (`fonts/OFL.txt`).
+`node --test` checks the rules. `index.html#9.7` is that second of the walk, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
+
+## Licences
+
+The code is under MIT or Apache-2.0, as you like. `cedict.js` is [CC-CEDICT](https://cc-cedict.org), CC BY-SA 4.0. The typefaces are cut from [GNU Unifont](https://unifoundry.com/unifont/) and [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1 (`fonts/OFL.txt`).

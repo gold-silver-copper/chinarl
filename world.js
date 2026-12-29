@@ -64,9 +64,17 @@ class World {
     });
     this.me = this.actors[0];
     this.lamp = this.lamps();
+    this.visible = new Uint8Array(WIDE * HIGH);
+    this.known = new Uint8Array(WIDE * HIGH);
+    this.night = 0;
+    this.look();
     this.log = [];
     this.pops = [];
     this.met = new Set();
+    this.places = [
+      [t => t.ground === 'bridge', arrive('你走上', '石桥', 'You step onto the', 'stone bridge')],
+      [(t, x) => x > 60 && t.ground === 'floor', arrive('你来到', '山中古寺', 'You come to the', 'old mountain temple')],
+    ];
     this.turn = 0;
     this.say(0, plain('天亮了，该上路了。', 'Day breaks. Time to set out.'));
   }
@@ -175,6 +183,38 @@ class World {
     return !!t?.house && t.thing !== 'door' && t.house !== this.tile(this.me.x, this.me.y).house;
   }
 
+  hides(x, y) {
+    const t = this.tile(x, y);
+    return !t || !!GROUND[t.ground].hides || !!THING[t.thing]?.hides;
+  }
+  sees(x, y) { return !!this.tile(x, y) && this.visible[y * WIDE + x] === 1; }
+  knows(x, y) { return !!this.tile(x, y) && this.known[y * WIDE + x] === 1; }
+
+  // What I see from where I stand: far by day, near by night but for what a
+  // lamp lights. A house is seen whole when any of it is. `light` is a tile
+  // lit from the sky (the dragon's head), and what lies round it is seen
+  // whatever stands between.
+  look(night = this.night, light = null) {
+    const { me, visible, known, lamp } = this;
+    this.night = night;
+    visible.fill(0);
+    const reach = lerp(28, 7.5, night), houses = new Set();
+    const see = (x, y) => {
+      const tile = this.tile(x, y);
+      if (!tile) return;
+      visible[y * WIDE + x] = 1;
+      if (this.roofed(x, y)) houses.add(tile.house);
+    };
+    lookAround(me.x, me.y, 30, (x, y) => this.hides(x, y), (x, y) => {
+      if (Math.hypot(x - me.x, y - me.y) <= reach || (this.tile(x, y) && lamp[y * WIDE + x] > 0.12)) see(x, y);
+    });
+    if (light) for (let y = light[1] - 6; y <= light[1] + 6; y++) for (let x = light[0] - 6; x <= light[0] + 6; x++) {
+      if (Math.hypot(x - light[0], y - light[1]) < 6) see(x, y);
+    }
+    if (houses.size) this.tiles.forEach((t, i) => { if (houses.has(t.house)) visible[i] = 1; });
+    for (let i = 0; i < known.length; i++) known[i] |= visible[i];
+  }
+
   say(now, line) { this.log.push({ when: now, ...line }); }
   standing(x, y) { return this.actors.find(a => a.life > 0 && a.x === x && a.y === y); }
 
@@ -199,6 +239,10 @@ class World {
         this.walk(me, x, y, now);
       }
     }
+    this.look();
+    // Somewhere I had not been is told of once.
+    const come = this.places.findIndex(([here]) => here(this.tile(me.x, me.y), me.x));
+    if (come >= 0) this.say(now, this.places.splice(come, 1)[0][1]);
     this.turn++;
     for (const a of this.actors) if (a !== me && a.life > 0) this.think(a, now);
     return true;
@@ -226,14 +270,16 @@ class World {
   think(a, now) {
     const dx = this.me.x - a.x, dy = this.me.y - a.y;
     const far = Math.max(Math.abs(dx), Math.abs(dy));
-    if (far <= 8 && WHO[a.who].one && !this.met.has(a.who)) {
+    const met = this.sees(a.x, a.y);
+    if (met && far <= 8 && WHO[a.who].one && !this.met.has(a.who)) {
       this.met.add(a.who);
       this.say(now, sight(a.who));
     }
     let step;
     if (hostile(a.who)) {
       if (Math.abs(dx) + Math.abs(dy) === 1) return this.strike(a, this.me, now);
-      if (far > 8) return;
+      // (Sight goes both ways.)
+      if (far > 8 || !met) return;
       step = this.way([a.x, a.y], [this.me.x, this.me.y]);
       if (!step) return;
     } else {
@@ -258,33 +304,34 @@ class World {
     return null;
   }
 
-  // What is at a tile, for the card: its character, its word and its tone.
+  // What I see at a tile or remember there, for the card.
   seen(x, y) {
-    if (this.roofed(x, y)) return { glyph: '瓦', noun: GROUND.roof, tone: 'plain' };
-    const a = this.standing(x, y);
+    if (!this.knows(x, y)) return null;
+    if (this.roofed(x, y)) return { noun: GROUND.roof, tone: 'plain' };
+    const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     const t = this.tile(x, y);
     if (!t) return null;
     const noun = THING[t.thing] ?? GROUND[t.ground];
-    return { glyph: noun.zh, noun, tone: 'plain' };
+    return { noun, tone: 'plain' };
   }
 
   // What is most worth a look near me: a foe, then anyone, then a thing.
   notable() {
     const { me } = this;
     const far = (x, y) => Math.max(Math.abs(x - me.x), Math.abs(y - me.y));
-    const others = this.actors.filter(a => a !== me && a.life > 0 && !this.roofed(a.x, a.y));
+    const others = this.actors.filter(a => a !== me && a.life > 0 && this.sees(a.x, a.y) && !this.roofed(a.x, a.y));
     const nearest = (list, reach) => list.filter(a => far(a.x, a.y) <= reach).sort((a, b) => far(a.x, a.y) - far(b.x, b.y))[0];
     const who = nearest(others.filter(a => hostile(a.who)), 6) ?? nearest(others, 3);
     if (who) return this.seen(who.x, who.y);
     const things = [];
     for (let y = me.y - 3; y <= me.y + 3; y++) for (let x = me.x - 3; x <= me.x + 3; x++) {
-      if (this.tile(x, y)?.thing && !this.roofed(x, y)) things.push({ x, y });
+      if (this.sees(x, y) && this.tile(x, y).thing && !this.roofed(x, y)) things.push({ x, y });
     }
     const thing = nearest(things, 3);
     if (thing) return this.seen(thing.x, thing.y);
     const ground = GROUND[this.tile(me.x, me.y).ground];
-    return { glyph: ground.zh, noun: ground, tone: 'plain' };
+    return { noun: ground, tone: 'plain' };
   }
 
   place() {

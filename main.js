@@ -24,6 +24,7 @@ function begin(play) {
   [now, said, card, told, looked, kept, pointed] = [0, 0, null, '', '', null, null];
   scene?.begin();
   atlas?.begin(world);
+  sheet.close();
   $('log').replaceChildren();
   $('play').textContent = play ? '看 Watch' : '玩 Play';
   location.hash = seed;
@@ -41,17 +42,51 @@ function anew() {
 // A Chinese text as words that can be pointed at and clicked. What the game
 // means by one is known (`noun`); the rest is looked up.
 function wordsOf(text, tone, noun) {
-  const words = noun ? [text] : Dictionary.cut(text);
-  return words.map(zh => {
-    if (!chinese(zh)) return zh;
-    const what = { zh, noun: noun ?? SMALL[zh], tone };
-    const span = make('span', { className: `word ${tone}`, textContent: zh });
-    span.onpointerenter = () => pointed = what;
-    span.onpointerleave = () => pointed = null;
-    span.onclick = e => (kept = what, e.stopPropagation());
+  const spans = [...text].map((c, at) => {
+    if (!chinese(c)) return c;
+    const span = make('span', { className: `word ${tone}`, textContent: c }), show = held => sheet.show({ text, at, tone, noun, spans }, held);
+    // (A finger has no hover: it only clicks.)
+    span.onpointerenter = e => e.pointerType === 'touch' || show(false);
+    span.onpointerleave = e => e.pointerType === 'touch' || sheet.leave();
+    span.onclick = e => (show(true), e.stopPropagation());
     return span;
   });
+  return spans;
 }
+
+// The dictionary, open beside the text: every word that the character pointed
+// at is in, the longest first, with all that they mean. A click holds it open,
+// and what is written in it can be pointed at in turn.
+const sheet = {
+  held: false,
+  show(what, held) {
+    if (this.held && !held) return;
+    this.close();
+    const { text, at, tone, noun, spans } = what, found = Dictionary.around(text, at);
+    if (noun && !found.some(f => f.zh === noun.zh)) found.unshift({ zh: noun.zh, from: 0 });
+    this.lit = spans?.slice(found[0].from, found[0].from + [...found[0].zh].length).filter(s => s.classList) ?? [];
+    for (const s of this.lit) s.classList.add('lit');
+    $('sheet').replaceChildren(...found.map(({ zh }) => {
+      const own = noun?.zh === zh ? noun : SMALL[zh], all = Dictionary.find(zh);
+      // The game's own meaning of a word is first, in its own reading.
+      if (own) all.sort((a, b) => (b.pinyin === own.pinyin) - (a.pinyin === own.pinyin));
+      return make('section', {}, make('h2', { lang: 'zh', className: own ? tone : '' }, ...([...zh].length > 1 && held ? wordsOf(zh, 'plain') : [zh])),
+        ...(own ? [make('p', { className: 'own' }, make('i', { textContent: own.pinyin }), ` ${own.en}`)] : []),
+        ...all.map(f => make('div', {}, make('i', { textContent: f.pinyin }), make('ol', {}, ...[...f.meanings, ...f.rest].map(m => make('li', { textContent: m }))))),
+        ...(own || all.length ? [] : [make('p', { textContent: Dictionary.words.size ? 'not in the dictionary' : 'the dictionary is still coming' })]));
+    }));
+    $('sheet').hidden = false;
+    $('sheet').scrollTop = 0;
+    this.held = held;
+    $('sheet').classList.toggle('held', held);
+  },
+  leave() { if (!this.held) this.close(); },
+  close() {
+    for (const s of this.lit ?? []) s.classList.remove('lit');
+    [this.lit, this.held] = [[], false];
+    $('sheet').hidden = true;
+  },
+};
 const zh = runs => make('p', { lang: 'zh' }, ...runs.flatMap(run => wordsOf(...run)));
 const en = runs => make('p', { lang: 'en' }, ...runs.map(([text, tone]) => make('span', { className: tone, textContent: text })));
 
@@ -80,7 +115,7 @@ function showCard() {
   $('en').textContent = e.en;
   $('parts').replaceChildren(...e.parts.map(p => {
     const part = make('button', {}, make('b', { textContent: p.zh, lang: 'zh' }), make('i', { textContent: p.pinyin }), ` ${p.en}`);
-    part.onclick = c => (kept = { zh: p.zh, tone: 'plain' }, pointed = null, c.stopPropagation());
+    part.onclick = c => (sheet.show({ text: e.zh, at: [...e.zh].indexOf(p.zh), tone: 'plain' }, true), c.stopPropagation());
     return part;
   }));
   // (What the game itself points out is kept short.)
@@ -195,7 +230,8 @@ function walk() {
 
 function key(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.code === 'Escape' && kept) kept = null;
+  if (e.code === 'Escape' && !$('sheet').hidden) (sheet.close(), kept = null);
+  else if (e.code === 'Escape' && kept) kept = null;
   else if (e.code === 'Escape' && !$('atlas').hidden) atlas.toggle();
   else if (e.code === 'Escape' && !tour) begin(false);
   else if (e.code === 'Enter') begin(!!tour);
@@ -209,6 +245,7 @@ function key(e) {
     if (tour) begin(true);
     // (What was under the pointer has moved on.)
     kept = pointed = null;
+    sheet.close();
     paused = false;
     if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
   } else return;
@@ -249,14 +286,20 @@ async function start() {
   addEventListener('blur', () => held.clear());
   $('map').addEventListener('pointermove', e => pointed = under(e));
   $('map').addEventListener('pointerleave', () => pointed = null);
-  $('map').addEventListener('click', e => kept = under(e));
-  document.querySelector('aside').addEventListener('click', () => kept = null);
+  $('map').addEventListener('click', e => {
+    kept = under(e);
+    const zh = kept && (kept.zh ?? kept.noun.zh);
+    if (zh) sheet.show({ text: zh, at: 0, tone: kept.tone, noun: kept.noun }, true);
+    else sheet.close();
+  });
+  document.querySelector('aside').addEventListener('click', () => (sheet.close(), kept = null));
   requestAnimationFrame(time => { last = time; loop(time); });
   // The dictionary is long: it comes once the game is up, and what was said
   // before is said again, now in its words.
   dictionaryCame = text => {
     Dictionary.read(text);
     card = pointed = null;
+    sheet.close();
     said = Math.max(world.log.length - 14, 0);
     $('log').replaceChildren();
   };

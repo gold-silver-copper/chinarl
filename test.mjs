@@ -214,6 +214,12 @@ test('every quote is in the library, whole and once', () => {
   for (const w of worlds) for (const s of w.places.sites) if (s.plan) assert.ok(G.QUOTES.places[s.plan] ?? G.QUOTES.places[s.kind], `nothing is said of ${s.plan}`);
 });
 
+test('a character is looked up in all the words it is in, by its usual reading', () => {
+  assert.deepEqual(plain(G.Dictionary.around('葡萄美酒夜光杯', 3).map(f => f.zh)), ['美酒', '酒']);
+  assert.deepEqual(plain(G.Dictionary.around('一马当先', 1).map(f => f.zh)), ['一马当先', '马']);
+  for (const [c, sound] of Object.entries({ 石: 'shí', 长: 'cháng', 行: 'xíng', 了: 'le', 都: 'dōu', 重: 'zhòng', 乐: 'lè', 中: 'zhōng', 大: 'dà', 少: 'shǎo', 觉: 'jué', 朝: 'cháo' })) assert.equal(G.Dictionary.find(c)[0].pinyin, sound, c);
+});
+
 test('beasts keep to their own country, and birds out of houses', () => {
   for (const w of worlds.slice(0, 2)) for (const a of w.actors) {
     const g = Object.values(G.GROUND)[w.ground[a.y * G.WIDE + a.x]], who = G.WHO[a.who];

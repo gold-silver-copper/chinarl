@@ -23,9 +23,13 @@ const reading = pinyin => pinyin.split(' ').map(toned).join(' ').replace(/ ([,·
 // Meanings that say only where else to look, or that it is a name.
 const POOR = /^(old |unofficial |archaic |erhua |Japanese |used in )*(variant|surname|see |abbr\. for|euphemistic variant|used in)/;
 
+// The usual readings of the small words, which are in few longer ones.
+const USUAL = { 了: 'le5', 的: 'de5', 着: 'zhe5', 得: 'de5', 地: 'di4', 都: 'dou1', 还: 'hai2', 和: 'he2', 只: 'zhi3', 为: 'wei4', 个: 'ge4', 不: 'bu4', 那: 'na4', 吗: 'ma5', 呢: 'ne5', 吧: 'ba5', 啊: 'a5', 么: 'me5', 过: 'guo4', 与: 'yu3', 没: 'mei2', 兮: 'xi1' };
+
 const Dictionary = {
   words: new Map(),  // each word's lines
   longest: 1,
+  heard: new Map(),  // how many longer words each character has each reading in
 
   read(text) {
     for (const line of text.split('\n')) {
@@ -34,6 +38,9 @@ const Dictionary = {
       if (had) had.push(line);
       else this.words.set(word, [line]);
       if (word.length > this.longest) this.longest = word.length;
+      if (word.length < 2 || word.length > 4) continue;
+      const sounds = line.slice(word.length + 1, line.indexOf('\t', word.length + 1)).split(' ');
+      if (sounds.length === word.length) for (let i = 0; i < word.length; i++) { const k = word[i] + sounds[i].toLowerCase(); this.heard.set(k, (this.heard.get(k) ?? 0) + 1); }
     }
   },
 
@@ -44,8 +51,20 @@ const Dictionary = {
       // (得[de2] in a meaning is 得 dé.)
       const all = meanings.replace(/\[([\w: ,·]+)\]/g, (_, p) => ` ${reading(p)}`).split('/');
       const good = all.filter(m => !POOR.test(m));
-      return { zh, pinyin: reading(pinyin), meanings: good.length ? good : all, poor: !good.length || /^[A-Z]/.test(pinyin) };
-    }).sort((a, b) => a.poor - b.poor);
+      const often = USUAL[zh] === pinyin ? Infinity : this.heard.get(zh + pinyin) ?? 0;
+      return { zh, pinyin: reading(pinyin), meanings: good.length ? good : all, rest: good.length ? all.filter(m => POOR.test(m)) : [], poor: !good.length || /^[A-Z]/.test(pinyin), often };
+    }).sort((a, b) => a.poor - b.poor || (b.often > a.often) - (b.often < a.often));
+  },
+
+  // Every word of a text that has its character at `at` in it, the longest
+  // first, down to the character alone.
+  around(text, at) {
+    const chars = [...text], found = [];
+    for (let n = Math.min(this.longest, chars.length, 12); n; n--) for (let i = Math.max(at - n + 1, 0); i <= at && i + n <= chars.length; i++) {
+      const zh = chars.slice(i, i + n).join('');
+      if (n === 1 || this.words.has(zh)) found.push({ zh, from: i });
+    }
+    return found;
   },
 
   // A text cut into words, the longest there is at each place.

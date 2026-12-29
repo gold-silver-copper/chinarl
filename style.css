@@ -61,8 +61,22 @@ header b { display: block; color: var(--ink); }
 .deed { color: var(--deed); }
 .place { color: var(--place); }
 .source { color: var(--faint); font-size: 16px; line-height: 20px; }
-.word { cursor: help; }
+.word { cursor: pointer; }
+.word.lit { color: var(--paper); background: var(--faint); }
 .word:hover { color: var(--paper); background: var(--gear); }
+
+#sheet { position: fixed; right: 480px; top: 0; width: min(432px, 100vw - 480px); max-height: 100vh; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px; background: var(--paper); color: var(--faint); box-shadow: inset 0 0 0 3px var(--faint); scrollbar-color: var(--faint) var(--paper); }
+#sheet[hidden] { display: none; }
+#sheet:not(.held) { pointer-events: none; }
+#sheet.held { box-shadow: inset 0 0 0 3px var(--gear); }
+#sheet section + section { margin-top: 18px; }
+#sheet h2 { font-weight: normal; color: var(--ink); }
+#sheet .own { color: var(--ink); }
+#sheet div, #sheet ol, #sheet li { display: inline; }
+#sheet div { display: block; }
+#sheet ol { margin-left: 8px; }
+#sheet li + li::before { content: " · "; color: var(--gear); }
+#sheet div + div { margin-top: 6px; }
 
 nav { position: fixed; left: 16px; bottom: 16px; display: flex; gap: 8px; }
 nav button { padding: 6px 12px; font: 16px/20px pixel; color: var(--ink); background: var(--paper); border: 2px solid var(--faint); cursor: pointer; opacity: .6; }

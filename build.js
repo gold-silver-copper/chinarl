@@ -181,7 +181,7 @@ class Builder {
       if (built >= most) return built;
       if (!free(u, v) || taken.has(key(u, v))) continue;
       for (const [bw, bh, plan] of this.shuffled(sizes)) {
-        let ok = true;
+        let ok = u + bw <= x + w && v + bh <= y + h;
         for (let b = v - 1; ok && b <= v + bh; b++) for (let a = u - 1; ok && a <= u + bw; a++) {
           const inside = a >= u && b >= v && a < u + bw && b < v + bh;
           if (taken.has(key(a, b)) || (inside && !free(a, b))) ok = false;

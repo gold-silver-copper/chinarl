@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'ruin', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -31,7 +31,7 @@ test('pinyin has its marks where they belong', () => {
 });
 
 test("the game's readings are the dictionary's", () => {
-  const all = [G.GROUND, G.THING, G.WHO, G.GEAR, G.PARTS, G.DEED, G.SMALL].flatMap(g => Object.values(g));
+  const all = [G.GROUND, G.THING, G.WHO, G.GEAR, G.PARTS, G.DEED, G.SMALL, G.KIND_OF].flatMap(g => Object.values(g));
   const same = s => s.toLowerCase().replace(/[\s'’]/g, '');
   for (const { zh, pinyin } of all) {
     const found = G.Dictionary.find(zh);
@@ -41,7 +41,7 @@ test("the game's readings are the dictionary's", () => {
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE), ...Object.values(G.TRADES).map(t => t.praise), ...G.HOW, ...G.WHAT]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
+  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE), ...Object.values(G.TRADES).map(t => t.praise), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
   assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
 });
 
@@ -170,6 +170,15 @@ test('all that lives has a place that it is met in, and all places have life', (
   for (const place of ['wood', 'under', 'open', 'shore', 'marsh', 'farm']) for (let warm = -10; warm <= 100; warm += 5) assert.ok(G.flora(place, warm, 0.5), `${place} at ${warm}`);
 });
 
+test('every character on the map has a card that says that character', () => {
+  for (const g of Object.values(G.GROUND)) for (const c of g.drawn) assert.ok(c === g.zh || G.KIND_OF[c] || Object.values(G.GROUND).some(o => o.zh === c), `${c} (${g.en})`);
+  for (const list of Object.values(G.STOCK)) for (const key of list) assert.ok(G.THING[key], key);
+  for (const [country, , zh, , plan, legend] of G.LANDMARKS) {
+    assert.ok(G.FAUNA[country], country);
+    for (const c of plan.join('').replace(/[ .]/g, '')) assert.ok(legend[c]?.startsWith('_') ? G.GROUND[legend[c].slice(1)] : G.THING[legend[c] ?? c], `${zh}: ${c}`);
+  }
+});
+
 test('beasts keep to their own country, and birds out of houses', () => {
   for (const w of worlds.slice(0, 2)) for (const a of w.actors) {
     const g = Object.values(G.GROUND)[w.ground[a.y * G.WIDE + a.x]], who = G.WHO[a.who];
@@ -198,14 +207,15 @@ test('no two villages of a world live by the same trade, and a world shows most 
     assert.equal(new Set(trades).size, trades.length);
     trades.forEach(t => all.add(t));
     const grounds = Object.values(G.GROUND), things = Object.values(G.THING);
-    for (const g of new Set(w.ground)) for (const c of grounds[g].drawn) shown.add(c);
+    const names = Object.keys(G.GROUND);
+    for (let i = 0; i < w.ground.length; i++) shown.add(G.drawnAs(w.seed, names[w.ground[i]], i % G.WIDE, Math.floor(i / G.WIDE)));
     for (const t of new Set(w.thing)) if (t) shown.add(things[t - 1].zh);
     for (const a of w.actors) shown.add(G.WHO[a.who].glyph);
-    assert.ok(shown.size > 440, `${w.seed} shows ${shown.size} characters`);
+    assert.ok(shown.size > 800, `${w.seed} shows ${shown.size} characters`);
     shown.forEach(c => every.add(c));
   }
   assert.ok(all.size >= 10, [...all].join());
-  assert.ok(every.size > 560, `${every.size} characters in all`);
+  assert.ok(every.size > 1000, `${every.size} characters in all`);
   console.log(`characters in six worlds: ${every.size}`);
 });
 

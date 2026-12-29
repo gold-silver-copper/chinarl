@@ -141,6 +141,12 @@ class Builder {
       const [a, b] = side === 's' || side === 'n' ? [u + k, v] : [u, v + k];
       if (is(a, b) && at(a, b) < 1.5) this.put(x + a, y + b, 'floor', 'door', id);
     }
+    // (A door on a slant is cut through until it meets the room.)
+    for (const [u, v, dx = 0, dy = 0] of opened) for (let k = 1; k < 4 && (dx || dy); k++) {
+      const [a, b] = [x + u + dx * k, y + v + dy * k];
+      if (world.open('me', a, b)) break;
+      this.put(a, b, 'floor', null, id);
+    }
     // What is in it: the greatest thing at the back, the rest by the walls.
     if (back) {
       const line = lines[side];

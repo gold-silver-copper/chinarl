@@ -314,11 +314,11 @@ class Places extends Builder {
         this.raise({ kind: 'cells', x: u - 2, y: v - 2, w: 5, h: 5, plan: 'octagon', side: Math.abs(cos) > Math.abs(sin) + 0.1 ? (cos > 0 ? 'w' : 'e') : sin > 0 ? 'n' : 's', roof: 'gilded', wall: 'palace', tiers: true, back: i % 2 ? 'buddha' : 'scripture', has: ['mat'], who: i % 2 ? [] : ['monk'] });
       } else {
         // A cloister round it, broken where the ways go through.
-        const inner = 0.62, outer = 0.8, doors = [];
+        const inner = 0.57, outer = 0.82, doors = [];
         const round = (u, v) => { const r = form((u - (w >> 1)) / R, (v - (h >> 1)) / R); return r > inner && r <= outer && Math.min(Math.abs(u - (w >> 1)), Math.abs(v - (h >> 1))) > 2; };
         for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const s of [-6, 6]) for (let k = 3; k < R; k++) {
           const [u, v] = [(w >> 1) + a * k + b * s, (h >> 1) + b * k + a * s];
-          if (round(u, v)) { doors.push([u, v]); break; }
+          if (round(u, v)) { doors.push([u, v, a, b]); break; }
         }
         this.raise({ kind: 'cloister', x: site.x, y: site.y, w, h, plan: round, doors, roof: 'gilded', wall: 'palace', has: Array.from({ length: 22 }, (_, i) => ['bed', 'mat', 'scripture', 'bed', 'candle', 'book'][i % 6]), who: ['monk', 'monk', 'monk', 'monk', 'nun', 'nun'] });
       }

@@ -17,11 +17,6 @@ const FORMS = {
     const a = Math.max(Math.abs(u), Math.abs(v)), b = Math.min(Math.abs(u), Math.abs(v));
     return Math.max(a, b > 0.62 ? a / 0.86 : 0, b > 0.78 ? a / 0.74 : 0);
   },
-  // Four petals: the begonia of garden windows.
-  begonia: (u, v) => {
-    const a = Math.abs(u), b = Math.abs(v);
-    return Math.min(Math.hypot(a - 0.45, b), Math.hypot(a, b - 0.45)) / 0.55;
-  },
   // Walls that go in and out, so that each point is covered from two others.
   star: (u, v) => Math.hypot(u, v) / (0.86 + 0.14 * Math.cos(8 * Math.atan2(v, u))),
 };

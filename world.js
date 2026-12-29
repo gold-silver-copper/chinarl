@@ -34,8 +34,10 @@ class World {
     });
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
-    const home = this.places.sites.find(s => s.kind === 'village') ?? this.places.sites[0];
-    const [x, y] = this.near(home.x + (home.w >> 1), home.y + (home.h >> 1));
+    // I set out from a village that is not cut off from the city.
+    const city = this.places.sites[0], joined = this.joined(...city.gate);
+    const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
+    const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
     // Whoever a wall or a tree was built upon is not there after all.
     this.actors = this.actors.filter(a => this.open(a.who, a.x, a.y) || (this.at.delete(a.y * WIDE + a.x), false));
@@ -79,6 +81,19 @@ class World {
       if (Math.max(Math.abs(u - x), Math.abs(v - y)) === r && this.open('me', u, v)) return [u, v];
     }
     return [x, y];
+  }
+
+  // Where feet can go from a tile, stairs and all.
+  joined(x, y) {
+    const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
+    been[next[0]] = 1;
+    for (const i of next) {
+      const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
+      const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
+      for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
+      if (way) visit(...way);
+    }
+    return been;
   }
 
   wild() {

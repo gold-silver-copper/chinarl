@@ -84,20 +84,7 @@ test('who I see sees me, and walls hide', () => {
   assert.ok(seen.every(([x, y]) => Math.abs(x) <= 3 && Math.abs(y) <= 3) && new Set(seen.map(String)).size === 49);
 });
 
-const worlds = [8, 1, 2, 3, 77, 1234].map(seed => new G.World(seed));
-
-// Where feet can go from a place, stairs and all.
-function reach(w, x, y) {
-  const been = new Uint8Array(G.WIDE * G.HIGH), next = [y * G.WIDE + x];
-  been[next[0]] = 1;
-  for (const i of next) {
-    const u = i % G.WIDE, v = (i - u) / G.WIDE, way = w.places.links.get(i);
-    for (const [a, b] of [...G.WAYS.map(([dx, dy]) => [u + dx, v + dy]), ...(way ? [way] : [])]) {
-      if (w.open('me', a, b) && !been[b * G.WIDE + a]) (been[b * G.WIDE + a] = 1, next.push(b * G.WIDE + a));
-    }
-  }
-  return been;
-}
+const worlds = [8, 1, 2, 30, 77, 1234].map(seed => new G.World(seed));
 
 test('every form is the same turned and mirrored, and grows outward', () => {
   for (const [name, form] of Object.entries(G.FORMS)) for (let u = 0.05; u < 1; u += 0.13) for (let v = 0.05; v < 1; v += 0.17) {
@@ -135,8 +122,8 @@ test('yin and yang are the same shape, and each holds the other\'s eye', () => {
 });
 
 test('every room of every plan can be walked to from its door', () => {
-  for (const w of worlds.slice(0, 3)) {
-    const been = reach(w, w.me.x, w.me.y);
+  for (const w of worlds.slice(0, 4)) {
+    const been = w.joined(w.me.x, w.me.y);
     let shut = 0, open = 0;
     w.places.houses.forEach((h, id) => {
       if (!h) return;
@@ -185,7 +172,7 @@ test('rivers run downhill to the sea', () => {
 
 test('one can walk to the city, and to nearly every place, and down into the dark', () => {
   for (const w of worlds) {
-    const been = reach(w, w.me.x, w.me.y);
+    const been = w.joined(w.me.x, w.me.y);
     const got = w.places.sites.map(s => {
       let n = 0;
       for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) n += been[y * G.WIDE + x];

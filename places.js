@@ -342,7 +342,7 @@ class Places extends Builder {
       const halls = [[9, 5, h - 12], [13, 7, Math.floor(h * 0.42)], [19, 9, 4]];
       halls.forEach(([bw, bh, down], i) => this.raise({ kind: 'hall', x: mx - (bw >> 1), y: site.y + down, w: bw, h: bh, wide: 3, roof: 'gilded', wall: 'palace', back: i ? 'buddha' : 'bell', has: i ? ['incense', 'incense', 'candle', 'candle', 'mat', 'mat', 'mat'] : ['drum'], who: ['monk'], doors: i < 2 ? [[bw >> 1, bh - 1], [bw >> 1, 0]] : undefined }));
       for (const s of [-1, 1]) {
-        for (const [kind, down] of [['cells', 9], ['library', Math.floor(h * 0.6)]]) this.raise({ kind, x: mx + s * Math.floor(R * 0.72) - 3, y: site.y + down, w: 7, h: 9, side: s < 0 ? 'e' : 'w', roof: 'gilded', wall: 'palace' });
+        for (const [kind, down] of [['cells', 9], ['library', Math.min(Math.floor(h * 0.6), h - 19)]]) this.raise({ kind, x: mx + s * Math.floor(R * 0.72) - 3, y: site.y + down, w: 7, h: 8, side: s < 0 ? 'e' : 'w', roof: 'gilded', wall: 'palace' });
         this.raise({ kind: 'pagoda', x: mx + s * Math.floor(R * 0.72) - 3, y: site.y + h - 10, w: 7, h: 7, plan: 'octagon', roof: 'gilded', wall: 'palace', tiers: true, back: 'buddha', has: ['candle'], who: [] });
       }
     } else {

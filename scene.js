@@ -28,13 +28,17 @@ function glide(a, now) {
 // The part of the world that is drawn, in tiles: no window shows more.
 const SHOWN = 100;
 // What the shader is told of a tile beside its colours.
-const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32 };
+const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32, soft: 64, open: 128 };
+// What nature made: such ground runs raggedly into its neighbours.
+const SOFT = new Set(['road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'ice', 'cavern']);
 const SWAYS = new Set(['grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
 const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
 // How light a roof is that falls each way (build.js: SLOPE).
 const FALLS = [0, 0.32, -0.2, 0.1, -0.08, 0.02];
-const TALL = new Set(['wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
+const TALL = new Set(['window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
 
+// A colour between two.
+const mixed = (a, b, t) => [16, 8, 0].reduce((c, at) => c | lerp(a >> at & 255, b >> at & 255, t) << at, 0);
 // A colour a little lighter or darker.
 const tinted = (hex, by) => by ? [16, 8, 0].reduce((c, at) => c | clamp((hex >> at & 255) * (1 + by), 0, 255) << at, 0) : hex;
 
@@ -42,6 +46,9 @@ class Scene {
   constructor(glyphs) {
     this.glyphs = glyphs;
     this.cells = new Uint32Array(SHOWN * SHOWN * 4);
+    // Four numbers a tile that the shader reads smoothly between tiles: how
+    // the land leans to the light, sunlight, depth of water, height.
+    this.lie = new Uint8Array(SHOWN * SHOWN * 4);
     this.figures = new Float32Array(FIGURE * 1400);
     this.begin();
   }
@@ -84,13 +91,35 @@ class Scene {
     this.corner = this.view.map(v => Math.floor(v / TILE) - 1);
   }
 
+  // How much of the sun a tile has: none behind what stands higher than the
+  // ray to it. It comes from the west, and lower as the day goes.
+  sun(x, y) {
+    const { world: { tall }, sky } = this, i = y * WIDE + x;
+    if (sky.under || sky.night > 0.8 || y >= DEEP) return 1;
+    const low = lerp(1.5, 0.3, clamp(sky.night * 2, 0, 1)), far = lerp(5, 15, clamp(sky.night * 2, 0, 1));
+    let dark = 0;
+    for (let k = 1; k <= far && dark < 1; k++) {
+      const u = Math.round(x - k * 0.92), v = Math.round(y - k * 0.4);
+      if (u < 0 || v < 0) break;
+      dark = Math.max(dark, clamp((tall[v * WIDE + u] - tall[i] - k * low) * 2.2, 0, 1));
+    }
+    return 1 - dark * (1 - smoothstep(0.5, 0.8, sky.night));
+  }
+
+  // The green of a place by its climate.
+  green(i) {
+    const { warmth, rainfall } = this.world.land, [dry, wet] = LOOK.green, t = clamp((warmth[i] - 0.15) / 0.75, 0, 1) * 2;
+    const at = list => mixed(list[Math.floor(Math.min(t, 1.999))], list[Math.floor(Math.min(t, 1.999)) + 1], t - Math.floor(Math.min(t, 1.999)));
+    return mixed(at(dry), at(wet), smoothstep(0.02, 0.5, rainfall[i]));
+  }
+
   tiles(dt) {
-    const { world, cells, glyphs, corner: [x0, y0] } = this, bytes = new Uint8Array(cells.buffer);
+    const { world, cells, glyphs, lie, sky, corner: [x0, y0] } = this, bytes = new Uint8Array(cells.buffer);
     const ease = 1 - Math.exp(-dt * 7), across = Math.min(Math.ceil(this.wide / TILE) + 3, SHOWN), down = Math.min(Math.ceil(this.high / TILE) + 3, SHOWN);
     const covers = (x, y) => y < 0 || (y < DEEP) !== (y0 + 2 < DEEP) ? 'void' : world.roof(x, y) ?? GROUNDS[world.ground[y * WIDE + x]];
     for (let v = 0; v < down; v++) for (let u = 0; u < across; u++) {
       const x = x0 + u, y = y0 + v, k = v * SHOWN + u, i = y * WIDE + x;
-      if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) { cells.fill(0, k * 4, k * 4 + 4); cells[k * 4] = 0xffff; continue; }
+      if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) { cells.fill(0, k * 4, k * 4 + 4); cells[k * 4] = 0xffff; lie.fill(255, k * 4, k * 4 + 4); continue; }
       const [known, clear] = world.open_ ? [1, 1] : [world.known[i], world.visible[i]];
       this.known[i] += (known - this.known[i]) * (world.open_ ? 1 : ease);
       this.clear[i] += (clear - this.clear[i]) * (world.open_ ? 1 : ease);
@@ -102,19 +131,25 @@ class Scene {
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.
       const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null;
-      const named = house?.roof ?? ground, [bg, fg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], slope = house ? FALLS[world.slope[i]] : 0;
+      const named = house && (ground === 'ridge' || ground === house.roof) ? house.roof : ground, [bg, fg] = world.styles[world.style[i]]?.colors[named] ?? LOOK.ground[named], slope = house && ground !== 'window' && named === house.roof ? FALLS[world.slope[i]] : 0;
+      const green = !bare && y < DEEP && (ground === 'grass' || ground === 'moss') ? this.green(i) : null;
       // Broad patches of lighter and darker land, and no two trees alike.
-      const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.13);
+      const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.1);
       const own = what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
       // Under trees it is dim, the more of them the dimmer.
       let canopy = what?.tree ? 1.5 : 0;
       if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
       const shade = !TALL.has(ground) && TALL.has(covers(x, y - 1));
       const flags = (world.blood[i] && FLAG.blood) | (shade && FLAG.shade) | ((what ? what.tree || !what.blocks : SWAYS.has(ground)) && y < DEEP && FLAG.sways)
-        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array') && FLAG.shines);
+        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array' || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72)) && FLAG.shines)
+        | (SOFT.has(ground) && FLAG.soft) | (y < DEEP && FLAG.open);
+      lie[k * 4] = world.relief[i];
+      lie[k * 4 + 1] = this.sun(x, y) * 255;
+      lie[k * 4 + 2] = world.depth[i];
+      lie[k * 4 + 3] = Math.min(world.tall[i] * 30, 255);
       cells[k * 4] = gu | gv << 16;
-      cells[k * 4 + 1] = tinted(what ? LOOK.thing[thing] : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
-      cells[k * 4 + 2] = tinted(bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? 0.34 : 0)) | GROUNDS.indexOf(ground) << 24;
+      cells[k * 4 + 1] = tinted(what ? LOOK.thing[thing] : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
+      cells[k * 4 + 2] = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0)) | GROUNDS.indexOf(ground) << 24;
       bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
     }
   }

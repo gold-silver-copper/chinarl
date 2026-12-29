@@ -13,8 +13,9 @@ uniform vec2 view;       // its top left in the world
 uniform vec2 corner;     // the first tile that is told of
 uniform float now, night;
 uniform vec2 me;         // where I am
-uniform vec3 day, lamplight;
+uniform vec3 day, lamplight, shadow;
 uniform usampler2D cells, atlas;
+uniform sampler2D lie;   // of each tile, smooth between them: lean, sun, depth, height
 
 const uint ${GROUNDS.map((g, i) => `${g.toUpperCase()} = ${i}u`).join(', ')};
 const uint ${Object.entries(KIND).map(([k, i]) => `${k.toUpperCase()} = ${i}u`).join(', ')};
@@ -23,6 +24,16 @@ const vec3 DARK = vec3(0.0060, 0.0066, 0.0130);
 vec3 bright(vec3 c) { return pow(max(c, 0.0), vec3(1.0 / 2.2)); }
 vec3 linear(vec3 c) { return pow(c, vec3(2.2)); }
 vec3 linear(uint c) { return linear(vec3(uvec3(c >> 16, c >> 8, c) & 255u) / 255.0); }
+
+float hash(vec2 p) {
+  vec2 q = fract(p * vec2(0.1031, 0.1030));
+  q += dot(q, q.yx + 33.33);
+  return fract((q.x + q.y) * q.x);
+}
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p), s = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), s.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), s.x), s.y);
+}
 
 // A pixel's rank among the sixteen round it: of what is half there, the
 // pixels of lower rank are on.
@@ -44,11 +55,20 @@ vec3 state_at(vec2 w) {
 }
 // Daylight and lamplight in six steps, one breaking up into the next: the
 // lamps', and my own at night.
-vec3 light_at(vec2 w, float lamps) {
+vec4 lie_at(vec2 w) { return textureLod(lie, (w / ${TILE}.0 - corner) / ${SHOWN}.0, 0.0); }
+// Clouds go over the land by day, and leave their shadows on it.
+float cloud_at(vec2 w) {
+  vec2 p = (w + vec2(now * 9.0, now * 3.0)) / 230.0;
+  return smoothstep(0.52, 0.68, noise(p) * 0.6 + noise(p * 2.1 + 7.0) * 0.28 + noise(p * 4.3) * 0.12);
+}
+vec3 light_at(vec2 w, float lamps, float sun) {
   float mine = 0.55 * night * (1.0 - smoothstep(0.0, 5.0, distance(w, me) / ${TILE}.0));
   float flicker = 0.92 + 0.08 * sin(now * 7.0 + w.x * 0.03) * sin(now * 11.3 + w.y * 0.04);
   float lamp = (1.0 - (1.0 - lamps) * (1.0 - mine)) * flicker;
-  return day + lamplight * floor(lamp * 6.0 + rank(w)) / 6.0 * (0.1 + 0.9 * night);
+  // Shadow has its edge in single pixels, like everything else.
+  float dark = max(1.0 - sun, night < 0.8 ? 0.55 * cloud_at(w) : 0.0);
+  vec3 sky = day * (dark > rank(w + 2.0) ? shadow : vec3(1.0));
+  return sky + lamplight * floor(lamp * 6.0 + rank(w)) / 6.0 * (0.1 + 0.9 * night);
 }
 // The face's pixel being drawn, from the map's top left.
 vec2 here(float high) { return floor(vec2(gl_FragCoord.x, high - gl_FragCoord.y) / dot_); }
@@ -72,6 +92,26 @@ void main() {
   uint ground = cell.b >> 24, thing = cell.g >> 24, flags = cell.a >> 24;
   if (ground == 0u) return;
   vec3 fore = linear(cell.g), back = linear(cell.b);
+  vec4 land = lie_at(w + 0.5);
+  // Where nature's grounds meet, the one is let into the other: the ground at
+  // a pixel is that of a place a little way off, here one way and there another.
+  if ((flags & ${FLAG.soft}u) > 0u) {
+    vec2 off = vec2(noise(w / 6.0 + 3.0), noise(w / 6.0 + 91.0)) - 0.5 + 0.35 * (vec2(noise(w / 2.0), noise(w / 2.0 + 47.0)) - 0.5);
+    uvec4 near = texelFetch(cells, ivec2(floor((w + 0.5 + off * 19.0) / ${TILE}.0)) - ivec2(corner), 0);
+    if ((near.a >> 24 & ${FLAG.soft}u) > 0u) {
+      ground = near.b >> 24;
+      back = linear(near.b);
+      flags = (flags & ~${FLAG.wet}u) | (near.a >> 24 & ${FLAG.wet}u);
+    }
+  }
+  bool wet = (flags & ${FLAG.wet}u) > 0u;
+  // The lean of the land, in steps of light: strong on the heights.
+  if ((flags & ${FLAG.open}u) > 0u && !wet) {
+    float lean = land.r * 2.0 - 1.0, strong = ground == MOUNTAIN || ground == ROCK ? 0.95 : ground == PEAK || ground == SNOW ? 0.62 : (flags & ${FLAG.soft}u) > 0u ? 0.5 : 0.0;
+    float step_ = floor(clamp(lean * 0.5 + 0.5, 0.0, 1.0) * 7.0 + r) / 7.0 * 2.0 - 1.0;
+    back *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.68 : ground == PEAK || ground == SNOW ? 0.4 : 0.9);
+    fore *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.5 : 0.7);
+  }
   bool ink = (cell.r & 65535u) != 65535u
     && texelFetch(atlas, ivec2(cell.r & 65535u, cell.r >> 16) + ivec2(w - vec2(at) * ${TILE}.0) + 1, 0).r > 0u;
 
@@ -85,7 +125,16 @@ void main() {
     // Water falling: streaks that run down, and spray.
     float run = fract(w.y * 0.045 - now * 1.6 + 0.37 * floor(w.x / 2.0) + 0.21 * sin(w.x));
     if (run < 0.4) back = mix(back, vec3(0.85, 0.96, 1.0), 0.75);
-  } else if ((flags & ${FLAG.wet}u) > 0u) {
+  } else if (wet) {
+    // Deeper water is darker; at the shore it is pale and breaks in foam.
+    float far = land.b * 9.1;
+    bool open_ = ground == DEEP || ground == SHALLOW || ground == LAKE || ground == WATER;
+    if (open_) {
+      float down = floor(clamp(far / 7.0, 0.0, 1.0) * 6.0 + r) / 6.0;
+      back = mix(back * 1.25 + vec3(0.0, 0.03, 0.03), back * vec3(0.55, 0.62, 0.78), down);
+      float wash = far + 0.55 * noise(w / 7.0) - 0.62 - 0.22 * sin(now * 1.3 + noise(w / 40.0) * 9.0);
+      if (abs(wash) < 0.10 + 0.05 * r && ground != WATER) back = mix(back, vec3(0.75, 0.88, 0.92), 0.8);
+    }
     // A glint goes along the water, over its characters and between them.
     float swell = sin(w.x * 0.09 + w.y * 0.05 + sin(w.y * 0.21) * 1.5 - floor(now * 8.0) * 0.22);
     if (swell > 0.55 && thing == 0u) fore = mix(fore, vec3(0.75, 0.92, 1.0), 0.45);
@@ -105,7 +154,9 @@ void main() {
   // An array breathes.
   if (ground == ARRAY) { fore *= 0.75 + 0.45 * sin(now * 1.6 - distance(w, floor(w / 640.0) * 640.0) * 0.05); back = mix(back, fore, 0.3); }
   bool shines = (flags & ${FLAG.shines}u) > 0u;
-  vec3 light = light_at(w, state.r);
+  vec3 light = light_at(w, state.r, land.g);
+  // Lit windows are warm from within.
+  if (ground == WINDOW && shines) { fore = vec3(1.0, 0.62, 0.20); back = mix(back, fore, 0.42); light = max(light, vec3(0.8)); }
   made = vec4(bright(ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : light)), 1);
 }`;
 
@@ -145,7 +196,7 @@ void main() {
   }
   // Petals, smoke and rain go pixel by pixel, and are not seen in the dark.
   if (kind == MOTE) {
-    if (ink && color.a * 1.35 > r && state.b > r) made = vec4(bright(body * (0.35 + 0.65 * light_at(w, state.r))), 1);
+    if (ink && color.a * 1.35 > r && state.b > r) made = vec4(bright(body * (0.35 + 0.65 * light_at(w, state.r, 1.0))), 1);
     return;
   }
   // The character, and an outline one of its pixels thick.
@@ -165,6 +216,11 @@ class Render {
     gl.bindTexture(gl.TEXTURE_2D, this.cells);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32UI, SHOWN, SHOWN);
     for (const side of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, side, gl.NEAREST);
+    this.lie = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this.lie);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, SHOWN, SHOWN);
+    for (const side of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, side, gl.LINEAR);
+    for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, way, gl.CLAMP_TO_EDGE);
     this.nothing = gl.createVertexArray();
     this.quads = gl.createVertexArray();
     this.buffer = gl.createBuffer();
@@ -202,9 +258,12 @@ class Render {
     const day = sky.under ? LOOK.below : noon.map((v, i) => t < 1 ? lerp(v, dusk[i], t) : lerp(dusk[i], midnight[i], t - 1));
     const uniforms = {
       dot_: [dot], size: [canvas.width / dot, canvas.height / dot], view: scene.view, corner: scene.corner, now: [scene.now], night: [sky.night],
-      me: scene.mine, day, lamplight: sky.under === 'cave' ? LOOK.crystal : LOOK.lamp, high: [canvas.height],
+      me: scene.mine, day, shadow: LOOK.shadow, lamplight: sky.under === 'cave' ? LOOK.crystal : LOOK.lamp, high: [canvas.height],
     };
     gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, this.lie);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SHOWN, SHOWN, gl.RGBA, gl.UNSIGNED_BYTE, scene.lie);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, glyphs.texture);
     gl.activeTexture(gl.TEXTURE0);
@@ -218,6 +277,7 @@ class Render {
       for (const [name, value] of Object.entries(uniforms)) if (at[name]) gl[`uniform${value.length}fv`](at[name], value);
       gl.uniform1i(at.cells, 0);
       gl.uniform1i(at.atlas, 1);
+      gl.uniform1i(at.lie, 2);
       const quads = program === this.figures.program;
       gl.bindVertexArray(quads ? this.quads : this.nothing);
       gl[quads ? 'enable' : 'disable'](gl.BLEND);

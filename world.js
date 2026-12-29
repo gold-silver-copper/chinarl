@@ -29,6 +29,7 @@ class World {
       seed, drawn: 0, turn: 0, night: 0, open_: false, lifted: false,
       ground: new Uint8Array(size), thing: new Uint8Array(size), house: new Uint16Array(size), blood: new Uint8Array(size),
       style: new Uint8Array(size), slope: new Uint8Array(size), styles: [null],
+      tall: new Float32Array(size), relief: new Uint8Array(size).fill(128), depth: new Uint8Array(size),
       visible: new Uint8Array(size), known: new Uint8Array(size),
       actors: [], at: new Map(), log: [], pops: [], met: new Set(), been: new Set(),
     });
@@ -47,6 +48,7 @@ class World {
     this.actors.splice(this.actors.indexOf(this.me), 1);
     this.actors.unshift(this.me);
     this.lamp = this.lamps();
+    this.shape();
     this.look();
     this.say(0, plain('天亮了，该上路了。', 'Day breaks. Time to set out.'));
   }
@@ -117,6 +119,42 @@ class World {
     }
   }
 
+  // How the world stands to the light: which way the land leans, how tall each
+  // tile is (in tiles, for its shadow; roofs have theirs already), and how
+  // far from the shore water is.
+  shape() {
+    const { land, relief, tall, depth, ground } = this, { height, foot, top } = land;
+    // (Small bumps would only be noise: the land is smoothed first.)
+    const smooth = new Float32Array(height.length);
+    for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
+      let sum = 0, all = 0;
+      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
+        const u = clamp(x + a, 0, WIDE - 1), v = clamp(y + b, 0, DEEP - 1), by = 2 - Math.abs(a) - Math.abs(b) + 0.5;
+        (sum += by * height[v * WIDE + u], all += by);
+      }
+      smooth[y * WIDE + x] = sum / all;
+    }
+    const steep = 9 / (top - foot), at = (x, y) => smooth[clamp(y, 0, DEEP - 1) * WIDE + clamp(x, 0, WIDE - 1)];
+    const far = new Uint8Array(ground.length).fill(9);
+    let edge = [];
+    for (let i = 0; i < ground.length; i++) {
+      const x = i % WIDE, y = (i - x) / WIDE, what = THING[THINGS[this.thing[i] - 1]], g = GROUNDS[ground[i]];
+      if (!GROUND[g].wet || g === 'bridge') (far[i] = 0, edge.push(i));
+      if (y >= DEEP) continue;
+      // The light comes from the north-west, as on a painted map.
+      const dx = (at(x + 1, y) - at(x - 1, y)) * steep, dy = (at(x, y + 1) - at(x, y - 1)) * steep;
+      relief[i] = clamp(0.5 + 0.5 * (dx * 0.8 + dy * 0.6) / Math.hypot(1, dx, dy) * 1.25, 0, 1) * 255;
+      const rise = ['mountain', 'peak', 'rock', 'falls', 'snow'].includes(g) ? 7 * clamp((smooth[i] - foot) / (top - foot), 0, 1.4) : 0;
+      tall[i] = Math.max(tall[i], rise + (what?.tree ? 1.3 : what?.hides ? 3 : what?.blocks ? 0.7 : 0), { wall: 1.6, palace: 1.8, rampart: 2.6, palisade: 1.5, earth: 2 }[g] ?? 0);
+    }
+    for (let d = 1; d < 9; d++) {
+      const next = [];
+      for (const i of edge) for (const j of [i - 1, i + 1, i - WIDE, i + WIDE]) if (far[j] === 9) (far[j] = d, next.push(j));
+      edge = next;
+    }
+    for (let i = 0; i < far.length; i++) depth[i] = far[i] * 28;
+  }
+
   // Lamplight on each tile, 0 to 1; walls stop it.
   lamps() {
     const lamp = new Float32Array(WIDE * HIGH);
@@ -145,6 +183,9 @@ class World {
   roof(x, y) {
     const i = y * WIDE + x, id = this.house[i];
     if (!id || this.lifted || THINGS[this.thing[i] - 1] === 'door' || (!this.open_ && id === this.house[this.me.y * WIDE + this.me.x])) return null;
+    // The front of a house, its south wall, is seen under the eaves, and every
+    // other pace of it is a window.
+    if (this.house[i + WIDE] !== id && this.slope[i] !== SLOPE.crest) return (x - this.places.houses[id].x) % 2 ? 'window' : GROUNDS[this.ground[i]];
     return this.slope[i] === SLOPE.crest ? 'ridge' : this.places.houses[id].roof;
   }
   under(y) { return y >= DEEP; }

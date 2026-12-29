@@ -43,6 +43,7 @@ const GROUND = {
   palace: { ...noun('宫', 'gōng', 'palace wall'), drawn: '宫', blocks: true, hides: true },
   palisade: { ...noun('栅', 'zhà', 'palisade'), drawn: '栅', blocks: true, hides: true },
   earth: { ...noun('夯', 'hāng', 'rammed earth'), drawn: '夯', blocks: true, hides: true },
+  window: { ...noun('窗', 'chuāng', 'window'), drawn: '窗', blocks: true, hides: true },
   // Roofs, over what is inside.
   tiles: { ...noun('瓦', 'wǎ', 'roof tile'), drawn: '瓦' },
   thatch: { ...noun('茅', 'máo', 'thatch'), drawn: '茅' },

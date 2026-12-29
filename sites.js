@@ -148,7 +148,7 @@ const SITES = {
       };
       // One corner of the crossing is the market.
       const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
-      const kinds = p.shuffled(['inn', 'inn', 'smithy', 'shop', 'shop', 'healer', 'school', 'weaver', 'barracks', 'barracks', 'manor', 'manor', 'theatre', 'theatre', 'teahouse', 'teahouse', 'inkshop', 'chinashop', 'armoury', 'kitchen', 'granary', 'study', 'dyeworks', 'brewery', 'carpenter', 'tailor', 'butcher', 'bakery', 'noodles', 'oilshop', 'hatter', 'umbrellas', 'jeweller', 'bank', 'pawnshop', 'instruments', 'brothel', 'gambling', 'bathhouse', 'boxing', 'yamen', 'gaol', 'guild', 'godhouse', 'fortune', 'alchemist', 'stables', 'birdshop', 'cookhouse', 'ancestors', 'grocer', 'armourer', 'saddler', 'cartwright', 'drapers', 'embroidery', 'goldsmith', 'furrier', 'printer', 'musichall', 'dicehouse', 'apothecary', 'bower', 'treasury', 'cellar']);
+      const kinds = p.shuffled(HOUSING.city);
       const sizes = [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
       p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }));
       p.each(site, (x, y, dx, dy) => {
@@ -212,7 +212,7 @@ const SITES = {
       p.each(site, (u, v, dx, dy) => { if (street(dx, dy)) p.put(u, v, 'road'); });
       if (plan === 'street' || plan === 'terraces') [gate[0], gate[1]] = [x, my];
 
-      const kinds = [...p.shuffled(['inn', 'smithy', 'shop', 'healer', 'school', 'barn', 'granary', 'teahouse', 'study', 'noodles', 'toolshed', 'henhouse', 'butcher', 'bakery', 'godhouse', 'fortune', 'boxing', 'ancestors', 'cellar', 'grocer', 'saddler', 'cartwright', 'apothecary', 'tithe', 'dicehouse', ...(facts.sea ? ['tacklehouse'] : [])]).slice(0, 5), ...trade.works], kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
+      const kinds = [...p.shuffled([...HOUSING.village, ...(facts.sea ? ['tacklehouse'] : [])]).slice(0, 5), ...trade.works], kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
       const other = [1, 2, 3, 4].map(() => flora('farm', warm * 100, p.random()) ?? 'greens');
       const crops = [...trade.crops.filter(c => !(cold || dry) || !(THING[c].tree || ['rice', 'tea'].includes(c))), ...other];
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
@@ -440,7 +440,7 @@ const SITES = {
       // The way down to the cells is in the general's own hall.
       const [gx, gy] = p.heart;
       p.dungeon(gx + 5, gy);
-      const street = (x, y) => Math.abs(x - mx) <= 1 && y > my, kinds = p.shuffled(['smithy', 'arsenal', 'arsenal', 'stables', 'cookhouse', 'healer', 'gaol']);
+      const street = (x, y) => Math.abs(x - mx) <= 1 && y > my, kinds = p.shuffled(HOUSING.fort);
       const free = (x, y) => form((x - mx) / R, (y - my) / R) < 0.83 && !street(x, y) && !(Math.abs(x - mx) < 10 && y > my - 11 && y < my + 9);
       p.pack(site, free, street, [[9, 6, 'hall'], [7, 6, 'hall'], [7, 7, 'octagon'], [5, 5, 'octagon']], () => kinds.pop() ?? 'barracks', 14);
       p.ranks('soldier', mx - 8, my + 2, 3, 3);
@@ -587,7 +587,7 @@ const SITES = {
         if (form(dx, dy) > 1) return;
         p.put(u, v, square(dx, dy) ? 'plaza' : lanes(dx, dy) ? 'street' : 'soil');
       });
-      const kinds = p.shuffled(['inn', 'grocer', 'butcher', 'bakery', 'noodles', 'tailor', 'drapers', 'apothecary', 'smithy', 'saddler', 'cartwright', 'dicehouse', 'teahouse', 'ancestors', 'school', 'furrier', 'oilshop', 'hatter', 'umbrellas', 'pawnshop', 'printer', 'musichall', 'godhouse', 'goldsmith', 'yamen', 'stables', 'brewery', 'carpenter']);
+      const kinds = p.shuffled(HOUSING.town);
       p.pack(site, (u, v) => form(u - mx, v - my) < 0.98 && !square(u - mx, v - my) && !lanes(u - mx, v - my) && world.tile(u, v).ground === 'soil', (u, v) => lanes(u - mx, v - my) || square(u - mx, v - my),
         [[7, 5, 'hall'], [7, 6, 'hall'], [6, 5, 'hall'], [9, 5, 'hall'], [5, 5, 'octagon'], [7, 7, 'octagon'], [9, 8, 'ell']], () => kinds.pop() ?? p.pick(['home', 'manor', 'home']), 26);
       p.stream = false;
@@ -864,7 +864,7 @@ const SITES = {
       const { x, y, w, h, mx, my } = site, { world } = p;
       p.stream = true;
       p.each(site, (u, v) => p.put(u, v, 'plaza'));
-      const lanes = (u, v) => Math.abs(u - mx) <= 1 || Math.abs(v - my) <= 1, kinds = p.shuffled(['warehouse', 'warehouse', 'warehouse', 'sailmaker', 'shipwright', 'fishhouse', 'inn', 'gambling', 'guild', 'noodles', 'godhouse', 'boatyard']);
+      const lanes = (u, v) => Math.abs(u - mx) <= 1 || Math.abs(v - my) <= 1, kinds = p.shuffled(HOUSING.harbour);
       p.pack(site, (u, v) => u > x && v > y && u < x + w - 1 && v < y + h - 1 && !lanes(u, v) && world.tile(u, v).ground === 'plaza', lanes, [[7, 5, 'hall'], [6, 5, 'hall'], [6, 4, 'hall'], [7, 4, 'hall'], [13, 5, 'hall']], () => kinds.pop() ?? 'warehouse', 16);
       p.stream = false;
       // Which way the sea is nearest, from each side.

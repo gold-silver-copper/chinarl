@@ -148,33 +148,33 @@ function follow() {
   if (!went || (!to && !route.steps.length) || me.life < route.life || world.foes().some(f => !route.foes.has(f))) route = null;
 }
 
-function key(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const verb = { KeyF: '打', KeyT: '问', KeyE: '看' }[e.code], row = /^Digit([1-8])$/.exec(e.code)?.[1];
-  if (e.code === 'Escape') {
+// What else a key does. (What only one who plays, or only one who watches, can
+// do is nothing to the other.)
+const ACTIONS = {
+  Escape: () => {
     if (!$('atlas').hidden) atlas.toggle();
     else if (ui.shut()) return;
-    else if (ui.reading) ui.read(false);
-    else if (ui.asked) ui.ask(null);
+    else if (ui.mode) ui.turnTo(null);
     else if (!tour) begin(false);
-  } else if (verb && !tour) verb === '看' ? ui.read(!ui.reading) : ui.press(verb);
-  else if (row && ui.asked) { const t = ui.list.children[row - 1]?.target_; if (t) ui.choose(t); }
-  else if (e.code === 'Enter') begin(!!tour);
-  else if (e.code === 'KeyM') atlas.toggle();
-  else if (e.code === 'KeyR') anew();
-  else if (e.code === 'Equal') zoom = Math.min(zoom + 1, 4);
-  else if (e.code === 'Minus') zoom = Math.max(zoom - 1, -4);
-  else if (e.code === 'Tab' && tour) tour.next(now);
-  else if (e.code === 'Space' && tour) paused = !paused;
-  else if (KEYS[e.code]) {
-    if (tour) begin(true);
-    // (What was under the pointer has moved on.)
-    route = null;
-    ui.shut();
-    paused = false;
-    if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
-  } else return;
+  },
+  Enter: () => begin(!!tour), KeyM: () => atlas.toggle(), KeyR: anew,
+  Equal: () => nearer(1), Minus: () => nearer(-1),
+  Tab: () => tour?.next(now), Space: () => paused = !!tour && !paused,
+  KeyF: () => tour || ui.press('打'), KeyT: () => tour || ui.press('问'), KeyE: () => tour || ui.press('看'),
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [`Digit${n}`, () => { const row = ui.list?.children[n - 1]?.target_; if (row) ui.choose(row); }])),
+};
+const nearer = by => zoom = clamp(zoom + by, -4, 4);
+
+function key(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey || !(ACTIONS[e.code] ?? KEYS[e.code])) return;
   e.preventDefault();
+  if (ACTIONS[e.code]) return ACTIONS[e.code]();
+  if (tour) begin(true);
+  // (What was under the pointer has moved on.)
+  route = null;
+  ui.shut();
+  paused = false;
+  if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
 }
 
 const tileAt = (...at) => at.map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE));
@@ -183,7 +183,7 @@ const tileAt = (...at) => at.map((v, i) => Math.floor((v * devicePixelRatio / do
 // the right button, looks a tile up; two fingers, or the wheel, go nearer and
 // farther. A mouse that only points is told what it is on.
 function handle(map) {
-  const fingers = new Map(), nearer = by => zoom = clamp(zoom + by, -4, 4);
+  const fingers = new Map();
   const apart = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
   let wide = 0;
   map.addEventListener('pointerdown', e => {

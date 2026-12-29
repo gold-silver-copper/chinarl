@@ -83,7 +83,7 @@ const ui = {
     this.pins = new Set();
     this.passed = new Map();  // when each kind of thing last said its name
     this.foes = [];           // who has which row of the list
-    Object.assign(this, { play, turn: null, asked: null, over: null, reading: false, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
+    Object.assign(this, { play, turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
     $('ui').replaceChildren();
     if (!play) {
       $('ui').append(box('keys', this.button('玩', 'play', () => begin(true)), this.button('图', 'map', () => atlas.toggle()), this.button('新', 'new world', anew)));
@@ -210,62 +210,59 @@ const ui = {
 
   // A key is tapped, or slid from: to one of its list, or from 看 to anything.
   key(verb) {
-    const e = touch(box(`key ${VERBS[verb].tone}`), verb === '看' ? {
-      tap: () => this.read(!this.reading), hold: (x, y) => this.aim(x, y), move: (x, y) => this.aim(x, y), end: () => this.lift(),
+    return touch(box(`key ${VERBS[verb].tone}`), verb === '看' ? {
+      tap: () => this.press(verb), hold: (x, y) => this.aim(x, y), move: (x, y) => this.aim(x, y), end: () => this.lift(),
     } : {
-      tap: () => this.press(verb), hold: () => this.ask(verb),
+      tap: () => this.press(verb), hold: () => this.turnTo(verb),
       move: (x, y) => {
-        if (this.asked !== verb) this.ask(verb);
+        if (this.mode !== verb) this.turnTo(verb);
         this.over = document.elementsFromPoint(x, y).find(e => e.target_)?.target_ ?? null;
         for (const row of this.list.children) row.classList.toggle('on', !!row.target_ && row.target_ === this.over);
       },
       end: () => { const { over } = this; this.over = null; if (over) this.choose(over); },
     });
-    return e;
   },
   // Those near that a verb is for: whom I last spoke to is the first.
   of(verb) { return this.near.filter(t => t.verb === verb).sort((a, b) => (b.one.spoke ?? -1) - (a.one.spoke ?? -1)); },
+  // Pressed again, a verb is let go of; and where there is only one to do it to,
+  // it is done.
   press(verb) {
     const all = this.of(verb);
-    if (this.asked === verb) this.ask(null);
-    else if (all.length === 1) this.choose(all[0]);
-    else if (all.length) this.ask(verb);
+    if (this.mode === verb) this.turnTo(null);
+    else if (verb === '看' || all.length > 1) this.turnTo(verb);
+    else if (all.length) this.choose(all[0]);
   },
   choose(target) {
-    if (target.verb !== '打') this.asked = null;
-    this.read(false);
+    if (this.mode !== '打') this.mode = null;
     this.shut();
     this.quiet = performance.now() + QUIET;
     route = null;
     target.verb === '打' ? world.hit(target.one, now) : world.talk(target.one, now);
   },
-  ask(verb) {
-    this.asked = verb;
-    if (verb) (this.shut(), this.reading = false);
-    this.keys();
-  },
-  read(on) {
-    this.reading = on;
-    if (on) this.asked = null;
+  // What a tap means now: whom to strike or talk to, what to look up, or (null)
+  // where to go.
+  turnTo(mode) {
+    this.mode = mode;
+    if (mode) this.shut();
     this.keys();
   },
 
   keys() {
-    if (this.asked && !this.of(this.asked).length) this.asked = null;
+    if (this.mode !== '看' && !this.of(this.mode).length) this.mode = null;
     this.rows();
-    this.frame.classList.toggle('on', this.reading);
+    this.frame.classList.toggle('on', this.mode === '看');
     for (const [verb, e] of Object.entries(this.verbs)) {
       const all = this.of(verb), look = verb === '看', { en, many } = VERBS[verb];
-      e.replaceChildren(hanzi('b', verb), small(look ? (this.reading ? 'done' : en) : !all.length ? en : all.length === 1 ? all[0].what.noun.en.split(' ').at(-1) : `${all.length} ${many}`));
+      e.replaceChildren(hanzi('b', verb), small(look ? (this.mode === verb ? 'done' : en) : !all.length ? en : all.length === 1 ? all[0].what.noun.en.split(' ').at(-1) : `${all.length} ${many}`));
       e.classList.toggle('none', !look && !all.length);
-      e.classList.toggle('on', look ? this.reading : this.asked === verb);
+      e.classList.toggle('on', this.mode === verb);
     }
   },
   // Who there is to choose from. In a fight the list stays open, a tap a blow,
   // and a row is one foe's as long as the fight lasts: when he falls it is
   // empty, so that the next tap is never for somebody else.
   rows() {
-    const verb = this.asked, all = verb ? this.of(verb) : [], fight = verb === '打';
+    const verb = this.mode, all = this.of(verb), fight = verb === '打';
     if (!fight) this.foes = [];
     else for (const t of all) if (!this.foes.includes(t.one)) this.foes.push(t.one);
     const rows = fight ? this.foes.map(one => all.find(t => t.one === one)) : all;
@@ -343,7 +340,7 @@ const ui = {
   tap(x, y) {
     if (this.play && performance.now() < this.quiet) return;
     if (!$('atlas').hidden) return atlas.toggle();
-    if (this.reading || (!this.play && !this.card)) return (this.aim(x, y), this.lift());
+    if (this.mode === '看' || (!this.play && !this.card)) return (this.aim(x, y), this.lift());
     if (this.shut() || !this.play) return;
     const at = tileAt(x, y), one = world.sees(...at) && world.standing(...at), near = this.near.find(t => t.one && t.one === one);
     if (one === world.me) this.self();

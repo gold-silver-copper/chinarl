@@ -41,17 +41,16 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 
 | File | |
 |---|---|
-| `words.js` | what there is, and the sentences about it |
+| `catalogue.js` | everything there is, a line each: what it is called, how it looks, what it is like, where it is found |
+| `words.js` | the sentences, in both languages from one meaning |
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
 | `land.js` | heights, rain, rivers and climate, and what grows |
 | `shapes.js` | the geometry: forms, floors, star polygons, yin and yang, house plans |
 | `styles.js` | the peoples and schools, each with its own geometry and colours |
 | `build.js` | houses on any plan with roofs to fit, and land divided among them |
-| `life.js` | every plant, beast and person, a line each: where it lives, how warm it likes it, how common it is |
-| `trades.js` | what villages live by, from the field to the shop: silk, pottery, wine, tea, paper, salt... |
-| `ruin.js` | what time, war and fire leave |
-| `places.js` | cities, villages, temples, sects, caves, tombs, the roads and the Long Wall |
-| `nooks.js` | the smaller places, one entry each: a nunnery, a vineyard, a temple fair |
+| `trades.js` | what villages live by, from the field to the shop, and what is in every kind of house |
+| `sites.js` | every kind of place, an entry each: its name, its hour, who suits it, how it is built |
+| `places.js` | who gets which site; caves and tombs; canals, roads and the Long Wall between them |
 | `library.js`, `quotes.js` | old books, and what the game quotes from them |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |

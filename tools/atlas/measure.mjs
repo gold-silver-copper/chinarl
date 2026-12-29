@@ -59,6 +59,7 @@ function measure({ World, WIDE, DEEP, drawnAs, WHO, TRADES }, seed) {
     if (shown >= (pans ? 2 : 5)) trades.add(s.trade);
   }
   return {
+    marks: new Set(w.places.marks.map(m => m.zh)).size, wonders: new Set(w.land.wonders.map(m => m.name)).size,
     trades: trades.size, glyphs: glyphs.size, grounds: Math.exp(entropy), plans: new Set(entered.map(s => s.plan)).size,
     connected: 100 * visited / open, sites: 100 * entered.length / sites.length,
     whole: houses.size - shut.size, shut: shut.size, ms,
@@ -89,6 +90,8 @@ function row(key, label, lower = false) {
 }
 row('glyphs', 'Distinct map glyphs');
 row('grounds', 'Effective ground types');
+row('marks', 'Distinct small scenes');
+row('wonders', 'Natural wonder types');
 row('plans', 'Distinct plans entered');
 row('connected', 'Open surface reached (%)');
 row('sites', 'Sites entered (%)');

@@ -11,7 +11,7 @@ try {
   await page.goto(pathToFileURL(resolve('compare.html')).href);
   async function wait(seed) {
     await page.waitForFunction(seed => document.body.dataset.ready === String(seed) || document.querySelector('output').value.includes('Error'), seed, { timeout: 90000 });
-    assert.equal(await page.getAttribute('body', 'data-ready'), String(seed), await page.locator('output').inputValue().catch(() => 'Failed to load'));
+    assert.equal(await page.getAttribute('body', 'data-ready'), String(seed), await page.locator('output').textContent());
   }
   await wait(8);
   await page.selectOption('#spot', 'capital:1');
@@ -23,9 +23,7 @@ try {
   await page.click('#out');
   await page.locator('#divider').dragTo(page.locator('main'), { targetPosition: { x: 320, y: 100 } });
   assert.ok(await page.evaluate(() => split < 30));
-  // Lay out both full views side by side, each with its own 640px viewport.
-  await page.addStyleTag({ content: `main { width:640px; overflow:visible } #divider { display:none }
-    #before { clip-path:none } #after { left:640px; right:auto; width:640px }` });
+  await page.selectOption('#mode', 'Pair');
   async function shot(name, key, sky = 'noon') {
     await page.selectOption('#sky', sky);
     await page.selectOption('#spot', key);
@@ -34,6 +32,9 @@ try {
   await shot('map', '');
   await shot('village', 'village:1');
   await shot('cave', 'cave-below:1');
+  await shot('blossom', 'blossom:1');
+  await shot('pools', 'pools:1');
+  await shot('volcano', 'volcano:1');
   await shot('temple', 'monastery:1', 'dusk');
   for (const seed of [77233, 25227, 20140]) {
     await page.fill('#seed', String(seed));

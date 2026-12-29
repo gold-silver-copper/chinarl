@@ -6,7 +6,7 @@
 @font-face { font-family: pixel; src: url(fonts/unifont.woff2) }
 @font-face { font-family: tiny; src: url(fonts/fusion8.ttf) }
 * { box-sizing: border-box }
-body { margin: 0; background: #101324; color: #f7f1df; font: 14px system-ui; display: flex; flex-direction: column; height: 100dvh }
+body { margin: 0; background: #101324; color: #f7f1df; font: 14px system-ui, pixel; display: flex; flex-direction: column; height: 100dvh }
 form, footer { display: flex; align-items: center; gap: 6px; padding: 8px; flex-wrap: wrap }
 strong { color: #ffcd75; letter-spacing: .1em; margin: 0 6px }
 button, select, input { font: inherit; border: 1px solid #454961; border-radius: 5px; background: #23273b; color: inherit; padding: 6px; cursor: pointer }
@@ -18,6 +18,8 @@ section, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 canvas { image-rendering: pixelated; object-fit: contain }
 section { background: #0f1020 }
 #before { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+.pair #before { clip-path: none; right: 50% }
+.pair #after { left: 50% }
 #divider { position: absolute; left: var(--split); top: 0; height: 100%; width: 24px; transform: translateX(-50%); cursor: ew-resize; background: linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%) }
 #divider:after { content: '◀ ▶'; position: absolute; top: 50%; left: -7px; padding: 6px; background: #ffcd75; color: #151527; border-radius: 20px; white-space: nowrap }
 output { margin: auto; color: #73eff7 }
@@ -25,7 +27,7 @@ footer { justify-content: space-between; color: #bfc9de }
 [hidden] { display: none }
 </style>
 <form>
-  <strong>山水 ATLAS</strong>
+  <strong>ChinaRL · ATLAS</strong>
   <input id="seed" type="number" min="1" max="2147483647" required value="8" aria-label="Seed">
   <button>Load</button><button type="button" id="random">Random</button>
   <select id="spot" aria-label="Landmark"></select>
@@ -33,7 +35,7 @@ footer { justify-content: space-between; color: #bfc9de }
   <select id="sky" aria-label="Light"><option>noon</option><option>dusk</option><option>night</option><option>mist</option><option>rain</option><option>snow</option></select>
   <label><input type="checkbox" id="inside">Inside</label>
   <button type="button" id="out">−</button><button type="button" id="in">+</button>
-  <select id="mode" aria-label="Comparison"><option>Split</option><option>Before</option><option>After</option></select>
+  <select id="mode" aria-label="Comparison"><option>Split</option><option>Before</option><option>After</option><option>Pair</option></select>
   <button type="button" id="full">Fullscreen</button>
 </form>
 <main hidden>
@@ -48,18 +50,23 @@ const editions = [/* editions */];
 const $ = id => document.getElementById(id);
 const stage = document.querySelector('main'), statusLine = document.querySelector('output');
 const sides = [$('before'), $('after')], spot = $('spot'), mode = $('mode');
-let views, lists, anchors, start, scale = 1, split = 50, offset = [0, 0];
+let views, lists, anchors, start, xy = [300, 210], scale = 1, split = 50, offset = [0, 0];
 function divide() {
   $('divider').hidden = mode.value !== 'Split';
-  stage.style.setProperty('--split', `${[split, 100, 0][mode.selectedIndex]}%`);
+  stage.classList.toggle('pair', mode.value === 'Pair');
+  stage.style.setProperty('--split', `${[split, 100, 0, 50][mode.selectedIndex]}%`);
 }
 function draw() {
   if (stage.hidden) return;
-  const w = stage.clientWidth, h = stage.clientHeight;
+  const w = sides[0].clientWidth, h = stage.clientHeight;
   scale = Math.max(scale, Math.ceil(Math.max(w, h) / 1536));
   sides.forEach((side, i) => {
     const [canvas, map] = side.children;
-    const at = anchors[$('same').checked ? 0 : i].map((n, j) => n + offset[j]);
+    const anchor = anchors[$('same').checked ? 0 : i];
+    const at = anchor.map((n, j) => {
+      const below = j && n >= 420;
+      return Math.max(below ? 420 : 0, Math.min(j ? (below ? 551 : 419) : 599, n + offset[j]));
+    });
     $(i ? 'right' : 'left').textContent = (i ? 'After · PR' : 'Before · b3acb74') + (spot.value ? ` / ${at.map(Math.round).join(', ')}` : '');
     canvas.hidden = !spot.value;
     map.hidden = !canvas.hidden;
@@ -69,7 +76,7 @@ function draw() {
   });
 }
 function locate() {
-  anchors = lists.map(list => list.get(spot.value)?.at ?? [0, 0]);
+  anchors = lists.map(list => list.get(spot.value)?.at ?? lists[1].get(spot.value)?.at ?? xy);
   offset = [0, 0];
   draw();
 }
@@ -87,7 +94,8 @@ function load(seed) {
     });
     spot.replaceChildren(new Option('Whole world', ''), new Option('Coordinates', 'xy'));
     for (const [key, { label }] of lists[0]) if (lists[1].has(key)) spot.add(new Option(label, key));
-    if (lists[0].has(last) && lists[1].has(last)) spot.value = last;
+    for (const [key, { label }] of lists[1]) if (!lists[0].has(key)) spot.add(new Option(`${label} · new (XY)`, key));
+    if (lists[1].has(last) || last === 'xy') spot.value = last;
     statusLine.hidden = true;
     stage.hidden = false;
     locate();
@@ -99,19 +107,19 @@ $('out').onclick = () => zoom(-1);
 $('in').onclick = () => zoom(1);
 $('sky').onchange = $('inside').onchange = $('same').onchange = draw;
 spot.onchange = locate;
-mode.onchange = divide;
+mode.onchange = () => { divide(); draw(); };
 $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.querySelector('form').onsubmit = e => { e.preventDefault(); load(+$('seed').value); };
 $('random').onclick = () => load($('seed').value = 1 + Math.floor(Math.random() * 99999));
 stage.onwheel = e => { e.preventDefault(); zoom(-Math.sign(e.deltaY)); };
 stage.onpointerdown = e => {
   if (e.target !== $('divider') && !spot.value) {
-    const rect = stage.getBoundingClientRect(), factor = Math.min(rect.width / 600, rect.height / 420);
+    const rect = e.target.getBoundingClientRect(), factor = Math.min(rect.width / 600, rect.height / 420);
     const at = [300 + (e.clientX - rect.left - rect.width / 2) / factor, 210 + (e.clientY - rect.top - rect.height / 2) / factor];
     if (at[0] < 0 || at[0] >= 600 || at[1] < 0 || at[1] >= 420) return;
     spot.value = 'xy';
-    anchors = [at, at];
-    draw();
+    xy = at.map(Math.floor);
+    locate();
     return;
   }
   stage.setPointerCapture(e.pointerId);

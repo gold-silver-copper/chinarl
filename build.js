@@ -254,7 +254,7 @@ class Builder {
   }
 
   field(x, y, w, h, crop) {
-    const wet = crop === 'rice', trees = THING[crop].tree || crop === 'tea';
+    const wet = floodedCrop(crop), trees = THING[crop].tree || crop === 'tea';
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       const bank = (u - x) % 7 === 6 || (wet && (v - y) % 4 === 3);
       const grows = !bank && (trees ? (u - x) % 2 === 0 && (v - y) % 2 === 0 : wet ? (u + v) % 2 === 0 : (v - y) % 2 === 0);

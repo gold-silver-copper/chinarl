@@ -5,58 +5,108 @@
 
 const TRADES = {
   silk: {
-    suits: e => e.warm > 0.42 && e.wet ? 3 : 0, crops: ['mulberry', 'mulberry', 'mulberry', 'rice'], yard: ['satin', 'dye', 'satin'], who: ['weaver', 'dyer', 'weaver'],
+    goods: 'satin', suits: e => e.warm > 0.42 && e.wet ? 3 : 0, crops: ['mulberry', 'mulberry', 'mulberry', 'rice'], yard: ['satin', 'dye', 'satin'], who: ['weaver', 'dyer', 'weaver'],
     works: ['silkhouse', 'reelery', 'weaver', 'dyeworks'],
   },
   pottery: {
-    suits: e => e.clay * 0.1 + 1, crops: ['wheat', 'greens', 'beans'], yard: ['clayware', 'kiln', 'pottery', 'clayware'], ground: 'clay', who: ['potter', 'potter'],
+    goods: 'porcelain', suits: e => e.clay * 0.1 + 1, crops: ['wheat', 'greens', 'beans'], yard: ['clayware', 'kiln', 'pottery', 'clayware'], ground: 'clay', who: ['potter', 'potter'],
     works: ['pottery', 'chinashop'],
   },
   wine: {
-    suits: e => e.warm > 0.3 ? 1.5 : 0.5, crops: ['rice', 'millet', 'rice'], yard: ['vat', 'yeast', 'vat'], who: ['brewer', 'brewer'],
+    goods: 'wine', suits: e => e.warm > 0.3 ? 1.5 : 0.5, crops: ['rice', 'millet', 'rice'], yard: ['vat', 'yeast', 'vat'], who: ['brewer', 'brewer'],
     works: ['brewery', 'inn', 'inn'],
   },
   tea: {
-    suits: e => (e.high ? 1.5 : 0) + (e.warm > 0.45 ? 1.4 : 0), crops: ['tea', 'tea', 'tea'], yard: ['tea', 'creel', 'tea'], who: ['woman', 'farmer'],
+    goods: 'tea', suits: e => (e.high ? 1.5 : 0) + (e.warm > 0.45 ? 1.4 : 0), crops: ['tea', 'tea', 'tea'], yard: ['tea', 'creel', 'tea'], who: ['woman', 'farmer'],
     works: ['teahouse', 'roastery'],
   },
   paper: {
-    suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', 'pulp', 'paper'], who: ['scholar', 'weaver'],
+    goods: 'paper', suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', 'pulp', 'paper'], who: ['scholar', 'weaver'],
     works: ['papermill', 'inkshop', 'school'],
   },
   iron: {
-    suits: e => e.high ? 2 : 0, crops: ['millet', 'greens'], yard: ['charcoal', 'iron', 'plough', 'anvil'], who: ['smith', 'miner'],
+    goods: 'plough', suits: e => e.high ? 2 : 0, crops: ['millet', 'greens'], yard: ['charcoal', 'iron', 'plough', 'anvil'], who: ['smith', 'miner'],
     works: ['smithy', 'smithy', 'armoury'],
   },
   stone: {
-    suits: e => e.high ? 1.8 : 0, crops: ['greens', 'chestnut'], yard: ['statue', 'boulder', 'stele', 'lion'], who: ['smith'],
+    goods: 'statue', suits: e => e.high ? 1.8 : 0, crops: ['greens', 'chestnut'], yard: ['statue', 'boulder', 'stele', 'lion'], who: ['smith'],
     works: ['mason'],
   },
   timber: {
-    suits: e => e.wood * 0.03 + (e.cold ? 1.5 : 0), crops: ['greens', 'wheat'], yard: ['timber', 'stump', 'timber'], who: ['woodcutter', 'woodcutter'],
+    goods: 'timber', suits: e => e.wood * 0.03 + (e.cold ? 1.5 : 0), crops: ['greens', 'wheat'], yard: ['timber', 'stump', 'timber'], who: ['woodcutter', 'woodcutter'],
     works: ['carpenter', 'carpenter'],
   },
   fishing: {
-    suits: e => e.sea ? 4 : e.water > 60 ? 1.6 : 0, crops: ['greens', 'beans'], yard: ['driedfish', 'net', 'creel', 'driedfish'], ground: 'sand', who: ['fisher', 'fisher', 'boatman'],
+    goods: 'driedfish', suits: e => e.sea ? 4 : e.water > 60 ? 1.6 : 0, crops: ['greens', 'beans'], yard: ['driedfish', 'net', 'creel', 'driedfish'], ground: 'sand', who: ['fisher', 'fisher', 'boatman'],
     works: ['boatyard', 'fishhouse'],
   },
   salt: {
-    suits: e => e.sea ? 3.8 : 0, crops: ['greens'], pans: true, yard: ['salt', 'charcoal'], who: ['farmer', 'farmer'],
+    goods: 'salt', suits: e => e.sea ? 3.8 : 0, crops: ['greens'], pans: true, yard: ['salt', 'charcoal'], who: ['farmer', 'farmer'],
     works: ['saltern'],
   },
   herding: {
-    suits: e => e.dry ? 5 : e.cold ? 1.2 : 0, crops: ['millet', 'hemp'], yard: ['hide', 'cheese', 'saddle'], who: ['shepherd', 'shepherd'],
+    goods: 'cheese', suits: e => e.dry ? 5 : e.cold ? 1.2 : 0, crops: ['millet', 'hemp'], yard: ['hide', 'cheese', 'saddle'], who: ['shepherd', 'shepherd'],
     works: ['barn'],
   },
   healing: {
-    suits: e => 1.1 + (e.high ? 0.3 : 0), crops: ['ginseng', 'peony', 'mugwort', 'chrysanthemum', 'ginger'], yard: ['medicine', 'mortar', 'medicine'], who: ['healer', 'nurse'],
+    goods: 'medicine', suits: e => 1.1 + (e.high ? 0.3 : 0), crops: ['ginseng', 'peony', 'mugwort', 'chrysanthemum', 'ginger'], yard: ['medicine', 'mortar', 'medicine'], who: ['healer', 'nurse'],
     works: ['healer', 'healer'],
   },
   orchard: {
-    suits: e => 1.2, crops: ['pear', 'persimmon', 'tangerine', 'jujube', 'apricot', 'lychee'], yard: ['hive', 'creel', 'hive'], who: ['farmer', 'child'],
+    goods: '果', suits: e => 1.2, crops: ['pear', 'persimmon', 'tangerine', 'jujube', 'apricot', 'lychee'], yard: ['hive', 'creel', 'hive'], who: ['farmer', 'child'],
     works: ['barn'],
   },
 };
+
+function farmland(p, { x, y, w, h, mx, my }) {
+  const { land, world } = p, i = my * WIDE + mx;
+  const by = (name, d) => p.sum(name, x - d, y - d, w + 2 * d, h + 2 * d);
+  let bamboo = 0;
+  for (let v = y - 10; v < y + h + 10; v++) for (let u = x - 10; u < x + w + 10; u++) {
+    if (world.tile(u, v)?.thing === 'bamboo') bamboo++;
+  }
+  return {
+    warm: land.warmth[i] - 0.5 * smoothstep(land.foot, land.top, land.height[i]),
+    dry: ['desert', 'steppe'].includes(world.groundAt(i).key), cold: world.groundAt(i).key === 'snow',
+    wet: by('water', 6) > 20, sea: by('sea', 12) > 90, high: by('high', 16) > 250,
+    water: by('water', 10), wood: by('wood', 8), clay: by('clay', 8), bamboo: 200 * bamboo / ((w + 20) * (h + 20)),
+  };
+}
+
+// Each trade goes to at most one village. For each subset of the eight
+// villages keep the best division so far. Descending masks prevent reuse.
+function matchTrades(facts) {
+  const best = Array(1 << facts.length);
+  best[0] = { score: 0, names: [] };
+  for (const [name, trade] of Object.entries(TRADES)) {
+    const fit = facts.map(trade.suits);
+    for (let mask = best.length - 1; mask >= 0; mask--) {
+      if (!best[mask]) continue;
+      for (let i = 0; i < facts.length; i++) {
+        const next = mask | (1 << i), score = best[mask].score + fit[i];
+        if (next === mask || best[next]?.score >= score) continue;
+        const names = best[mask].names.slice();
+        names[i] = name;
+        best[next] = { score, names };
+      }
+    }
+  }
+  return best.at(-1).names;
+}
+
+const floodedCrop = key => ['rice', '秧', '糯', '粳', '籼', '藕'].includes(key);
+function planting({ cold, dry, warm }, trade, random) {
+  const climate = [...FLORA.farm, ...FLORA.wood, ...FLORA.under, ...FLORA.open];
+  const grows = key => {
+    if ((cold || dry) && (THING[key].tree || floodedCrop(key) || key === 'tea')) return false;
+    const ranges = climate.filter(e => e.key === key);
+    return !ranges.length || ranges.some(e => e.lo <= warm * 100 && warm * 100 <= e.hi);
+  };
+  const fields = FLORA.farm.filter(e => grows(e.key));
+  const suited = trade.crops.filter(grows), crops = [...suited];
+  for (let i = 0; i < 4; i++) crops.push(fields.length ? drawn_(fields, random()).key : 'greens');
+  return { crops, suited, grain: ['rice', 'wheat', '薯'].find(grows) ?? 'greens' };
+}
 
 // The houses, a line each: the roofs it may have, the sign it has out, the
 // stores it is filled from (catalogue.js), the towns that have one (or more:

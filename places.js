@@ -25,7 +25,6 @@ class Places extends Builder {
     super(world, land);
     Object.assign(this, { sites: [], marks: [], links: new Map(), below: 0, mazes: this.upto(2) });
     this.names = [...this.shuffled(HOW.flatMap(([a, b]) => WHAT.map(([c, d]) => [a + c, `${b} ${d}`]))), ...this.shuffled(NAMES)];
-    this.trades = new Set();
     // The plans go round, so that no two neighbours are built alike.
     this.plans = Object.fromEntries(Object.entries({
       // (Great figures want dry ground; by the water there are streets and steps.)
@@ -39,7 +38,17 @@ class Places extends Builder {
     this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(i => list.includes(world.ground[i]))]));
     this.sums.wood = this.summed(i => world.thingAt(i)?.tree);
 
-    for (const [kind, many, gap, limits, suits] of SURVEY) this.site(kind, many, gap, limits, suits);
+    // Reserve the villages first. Their trades depend on one another.
+    const lastVillage = SURVEY.findLastIndex(([kind]) => kind === 'village');
+    for (const [i, rule] of SURVEY.entries()) {
+      this.site(...rule);
+      if (i === lastVillage) {
+        const villages = this.sites.filter(s => s.kind === 'village');
+        const facts = villages.map(s => farmland(this, s));
+        const trades = matchTrades(facts);
+        villages.forEach((site, j) => SITES.village.build(this, site, facts[j], trades[j]));
+      }
+    }
     for (const { name, at: [x, y] } of land.wonders) {
       const [kind, w, h, down] = { hot: ['bath', 19, 15, -7], oasis: ['caravanserai', 23, 17, 7] }[name] ?? [];
       const box = [x - (w >> 1), y + down, w, h];
@@ -73,7 +82,7 @@ class Places extends Builder {
         const at = [x, y, w, h];
         if (this.sum('damp', ...at) > wet * w * h || this.sum('high', ...at) > steep * w * h || this.sum('sea', ...at) || this.sites.some(s => touches(s, at, gap))) continue;
         // (Nobody builds on a mountain of fire, or over a spring.)
-        if (this.land.wonders.some(({ name, at: [a, b] }) => { const far = name === 'volcano' ? 17 : 9; return a > x - far && a < x + w + far && b > y - far && b < y + h + far; })) continue;
+        if (this.land.wonders.some(({ name, radius, at: [a, b] }) => { const far = radius ?? (name === 'volcano' ? 17 : 9); return a > x - far && a < x + w + far && b > y - far && b < y + h + far; })) continue;
         const good = suits(this.about(at)) + 0.08 * chance(this.world.seed, 72 + n, x, y);
         if (good > top) [best, top] = [at, good];
       }
@@ -87,7 +96,7 @@ class Places extends Builder {
     const { name: [zh, en], build } = SITES[kind], [name, called] = this.names.pop();
     const site = { kind, x, y, w, h, mx: x + (w >> 1), my: y + (h >> 1), zh: name + zh, en: `${called} ${en}`, gate: [x + (w >> 1), y + h - 1], plan: kind, ...more };
     this.sites.push(site);
-    build?.(this, site);
+    if (kind !== 'village') build?.(this, site);
     this.paint = 0;
     this.stream = false;
     return site;
@@ -222,7 +231,9 @@ class Places extends Builder {
       const [, , zh, en, plan, legend] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
       if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
-      plan.forEach((line, v) => [...line].forEach((c, u) => {
+      const mirror = chance(world.seed, 91, x, y) < 0.5;
+      plan.forEach((line, v) => [...line].forEach((c, column) => {
+        const u = mirror ? w - column - 1 : column;
         if (c === '.') return;
         const what = legend[c] ?? (THING[c] ? c : null);
         if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
@@ -269,7 +280,7 @@ class Places extends Builder {
       count--;
       const site = this.found('cave', x - 8, y - 5, 17, 12);
       site.gate = [x, y + 1];
-      const down = this.cavern(area);
+      const down = this.cavern(area, x, y);
       this.put(x, y, 'rock');
       this.descend(site, [x, y], 'cave', down, area, this.heart);
     }
@@ -277,9 +288,8 @@ class Places extends Builder {
 
   // A ring round a mass of bedrock, a winding gorge, or the branches of
   // an underground river. Each chamber wears into the one before it.
-  cavern({ x, y, w, h }) {
-    const { world } = this, seed = world.seed + this.below * 101, form = (seed >>> 0) % 3;
-    const site = this.sites.at(-1), mouthX = site.mx, mouthY = site.y + (site.kind === 'mine' ? 3 : 5);
+  cavern({ x, y, w, h }, mouthX, mouthY) {
+    const { world } = this, seed = hash(world.seed, 80, mouthX, mouthY), form = seed % 3;
     const open = new Uint8Array(w * h), hollow = [];
     const wear = (a, b, r) => {
       if (!hollow.length) hollow.push([a, b]);
@@ -443,6 +453,7 @@ class Places extends Builder {
       const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && t.key !== 'boulder');
       cost[i] = shut ? Infinity : (dear[g] ?? 1) + (t?.ore ? 12 : t ? 0.5 : 0) + 0.7 * chance(world.seed, 74, i);
     }
+    for (const i of this.links.keys()) if (i < size) cost[i] = Infinity;
     // Nobody drives a road through a garden: it goes round, and in by the gate.
     for (const s of this.sites) if (!s.under && s.kind !== 'cave') for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) {
       if (!world.groundAt(y * WIDE + x).road) cost[y * WIDE + x] += 30;
@@ -500,7 +511,7 @@ class Places extends Builder {
       if (linked.has(i) || linked.has(j)) continue;
       if (++tries > 8) break;
       const link = cheapest(size, [i], inland, (k, far) => k === j || far > 3 * distance);
-      if (link.end !== j) continue;
+      if (link.end !== j || link.far[j] > 3 * distance) continue;
       const way = wayBack(link.back, j);
       if (way.length > 2 * distance || way.filter(k => !use[k]).length < distance / 3) continue;
       add(way);

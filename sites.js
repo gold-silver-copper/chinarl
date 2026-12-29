@@ -9,17 +9,13 @@ const GRAND = { roof: 'gilded', wall: 'palace' };
 
 // What leaves a village. At market the stalls facing a particular village
 // tend to have its wares, with nearer villages taking more of the square.
-const WARES = {
-  silk: 'satin', pottery: 'porcelain', wine: 'wine', tea: 'tea', paper: 'paper', iron: 'plough', stone: 'statue',
-  timber: 'timber', fishing: 'driedfish', salt: 'salt', herding: 'cheese', healing: 'medicine', orchard: '果',
-};
 function suppliers(p, { mx, my }) {
   const villages = p.sites.filter(s => s.trade).map(s => {
     const x = s.mx - mx, y = s.my - my, far = Math.hypot(x, y);
-    return { x: x / far, y: y / far, far, goods: WARES[s.trade] };
+    return { x: x / far, y: y / far, far, goods: TRADES[s.trade].goods };
   });
   return (dx, dy) => {
-    let best = -Infinity, goods = 'stall';
+    let best = 0, goods = 'stall';
     for (const v of villages) {
       const score = (dx * v.x + dy * v.y) / Math.sqrt(v.far);
       if (score > best) [best, goods] = [score, v.goods];
@@ -202,17 +198,10 @@ const SITES = {
   },
   village: {
     name: ['村', 'Village'], hour: 'noon', sizes: [[43, 41], [39, 37]], vast: true,
-    build(p, site) {
-      const { x, y, w, h, mx, my, gate } = site, { land, world } = p, here = my * WIDE + mx;
-      const warm = land.warmth[here] - 0.5 * smoothstep(land.foot, land.top, land.height[here]);
-      const dry = ['desert', 'steppe'].includes(world.groundAt(here).key), cold = world.groundAt(here).key === 'snow';
-      let wet = 0;
-      p.each(site, (u, v) => { if (world.tile(u, v).is.wet) wet++; });
-      const by = (name, more) => p.sum(name, x - more, y - more, w + 2 * more, h + 2 * more), bamboo = [...Array(200)].filter(() => world.tile(x - 10 + p.upto(w + 20), y - 10 + p.upto(h + 20))?.thing === 'bamboo').length;
-      const facts = { warm, dry, cold, wet: by('water', 6) > 20, sea: by('sea', 12) > 90, high: by('high', 16) > 250, water: by('water', 10), wood: by('wood', 8), clay: by('clay', 8), bamboo };
-      // It lives by what its country suits best, that no other village lives by yet.
-      const name = Object.keys(TRADES).filter(t => !p.trades.has(t)).sort((a, b) => TRADES[b].suits(facts) - TRADES[a].suits(facts))[0] ?? 'orchard', trade = TRADES[name];
-      p.trades.add(name);
+    build(p, site, facts = farmland(p, site), name = matchTrades([facts])[0]) {
+      const { x, y, w, h, mx, my, gate } = site, { land, world } = p;
+      const { warm, dry, cold } = facts, wet = p.sum('damp', x, y, w, h);
+      const trade = TRADES[name];
       site.trade = name;
       const style = villageStyle(p, site, facts);
       const tree = flora('wood', warm * 100, chance(world.seed, 98, mx, my)) ?? 'pine';
@@ -235,17 +224,10 @@ const SITES = {
       p.each(site, (u, v, dx, dy) => { if (street(dx, dy)) p.put(u, v, 'road'); });
       if (plan === 'street' || plan === 'terraces') [gate[0], gate[1]] = [x, my];
 
-      const local = facts.sea ? 'tacklehouse' : dry ? 'saddler' : cold ? 'cabin' : facts.wet ? 'mill' : 'granary';
+      const local = facts.sea ? 'tacklehouse' : cold ? 'cabin' : facts.wet ? 'mill' : 'granary';
       const kinds = [...p.shuffled(HOUSING.village.filter(k => k !== local && !trade.works.includes(k))).slice(0, 3), 'home', local, ...trade.works];
       const kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
-      const other = [1, 2, 3, 4].map(() => flora('farm', (dry || cold ? Math.min(warm, 0.38) : warm) * 100, p.random()) ?? 'greens');
-      const climate = [...FLORA.farm, ...FLORA.wood, ...FLORA.under, ...FLORA.open];
-      const suited = trade.crops.filter(c => {
-        if ((cold || dry) && (THING[c].tree || c === 'rice' || c === 'tea')) return false;
-        const ranges = climate.filter(e => e.key === c);
-        return !ranges.length || ranges.some(e => e.lo <= warm * 100 && warm * 100 <= e.hi);
-      });
-      const crops = [...suited, ...other];
+      const { crops, suited, grain } = planting(facts, trade, () => p.random());
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
       const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
@@ -260,16 +242,17 @@ const SITES = {
           for (const s of [-1, 1]) p.set(cx + s, cy + s, 'lantern');
           const work = HOUSES[trade.works[i % trade.works.length]];
           p.set(cx - 1, cy + 1, work.has[0]);
-          p.set(cx + 1, cy - 1, WARES[name]);
+          p.set(cx + 1, cy - 1, trade.goods);
           p.live(work.who[0], cx, cy + 1);
           for (let i = 0; i < 3; i++) p.live(p.pick(['hen', 'child', 'dog', 'hen']), cx - 1 + p.upto(3), cy - 1 + p.upto(3));
         }
       } else if (plan === 'yurts') {
-        for (const [i, [dx, dy]] of circle(7, 12, 2.25, 11).entries()) {
+        const works = [...trade.works];
+        for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
           const u = Math.round(mx + dx) - 2, v = Math.round(my + dy) - 2;
           if (!p.dry(u, v, 5, 5)) continue;
-          const work = HOUSES[trade.works[i]];
-          p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? [work.has[0], WARES[name], 'mat'] : ['mat', 'stove'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
+          const work = HOUSES[works.pop()];
+          p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? [work.has[0], trade.goods, 'mat'] : ['mat', 'stove'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');
@@ -317,7 +300,6 @@ const SITES = {
         const own = ((level % 5) + 5) % 5 < 2 && crop !== 'rice' ? crop : null;
         if (own) p.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || p.random() > 0.7 ? null : own);
         else {
-          const grain = !cold && warm > 0.42 ? 'rice' : 'wheat';
           p.put(u, v, bank ? 'soil' : grain === 'rice' ? 'paddy' : 'field', bank || p.random() > 0.5 ? null : grain);
         }
       });
@@ -503,7 +485,6 @@ const SITES = {
       p.stream = false;
       site.plan = burnt ? 'burnt' : 'overgrown';
       // (What it lived by, another may.)
-      p.trades.delete(site.trade);
       delete site.trade;
       undo(p, site, burnt);
     },
@@ -541,11 +522,11 @@ const SITES = {
       for (let i = 0; i < 6; i++) p.live('miner', mx - 5 + p.upto(11), y + 7 + p.upto(h - 9));
       const area = p.deep();
       if (!area) return;
-      const [u, v] = p.cavern(area);
+      const [u, v] = p.cavern(area, mx, y + 3);
       p.fill(mx - 3, y + 1, 7, 3, 'mountain');
       p.put(mx, y + 4, 'rock');
       p.put(mx, y + 3, 'rock');
-            for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
+      for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
       p.descend({ ...site, kind: 'cave', plan: 'cave' }, [mx, y + 3], 'cave', [u, v], area, p.heart);
     },
   },
@@ -1086,11 +1067,19 @@ const SURVEY = [
 // A lost cargo is drawn from the same goods that reach the markets. Split
 // the weight so a new trade does not make wrecks more common.
 function wrecks(country, weight, zh, en, plan, legend) {
-  const goods = Object.values(WARES);
+  const goods = Object.values(TRADES).map(t => t.goods);
   return goods.map(cargo => [country, weight / goods.length, zh, en, plan, { ...legend, c: cargo }]);
 }
 
 const LANDMARKS = [
+  ['bamboo', 3, '竹林琴台', 'Zither Terrace', ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
+  ['trees', 2, '林间棋局', 'Unfinished Game', ['p . p', '.mcm.', '. t .'], { p: 'pine', m: 'mat', c: 'chessboard', t: 'teapot' }],
+  ['rock', 3, '废矿', 'Abandoned Mine', ['.b.bo', ' c h ', '.t.t.'], { b: 'boulder', o: 'orecart', c: 'coal', h: 'hammer', t: 'timber' }],
+  ['alpine', 3, '山钟', 'Mountain Bell', ['p.s.p', '..b..', '.ici.', '..m..'], { p: 'pine', s: 'statue', b: 'bell', i: 'incense', c: 'censer', m: 'mat' }],
+  ['steppe', 2, '弃营', 'Abandoned Camp', ['h..s.', '.a f.', '... b'], { h: 'helmet', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
+  ['taiga', 2, '伐木场', 'Logging Camp', ['.s.sa', 't t .', 't t s'], { s: 'stump', a: 'axe', t: 'timber' }],
+  ['jungle', 2, '古井', 'Overgrown Well', ['b.f.b', '.fwf.', '...f.'], { b: 'banyan', f: 'fern', w: 'well' }],
+  ['grass', 2, '药圃', 'Herb Plot', ['mmm.p', ' ... ', 'ccc.b'], { m: 'mugwort', p: 'peony', c: 'chrysanthemum', b: 'creel' }],
   ['steppe', 4, '敖包', 'Cairn', ['. o .', 'o B o', 'ooooo'], { o: 'boulder', B: '幡' }],
   ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
   ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],

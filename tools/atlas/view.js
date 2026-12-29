@@ -15,7 +15,7 @@ return {
       if (s.kind === 'cave' && !s.under) continue;
       add(s.kind + (s.under ? '-below' : ''), SITES[s.kind].name.join(' · ') + (s.under ? ' ↓' : ''), s.see ?? [s.mx, s.my]);
     }
-    for (const { name, at } of world.land.wonders) add(name, name, at);
+    for (const { name, at, label } of world.land.wonders) add(name, label?.join(' · ') ?? name, at);
     for (const m of world.places.marks) add(m.en, m.zh + ' · ' + m.en, [m.x + (m.w >> 1), m.y + (m.h >> 1)]);
     return spots;
   },

@@ -447,5 +447,35 @@ function makeLand(seed, put) {
     });
     wonders.push({ name: 'oasis', at });
   }
+  // Peach trees on both banks, an open strip between blossom and water.
+  const peach = best(i => water[i] === 1 && flow[i] >= 260 && flow[i] < 800 && height[i] < foot && toSea[i] > 7
+    && warmth[i] > 0.34 && warmth[i] < 0.68 ? 1 + 0.4 * smoothstep(0, sinks, swell[i]) - steep[i] : 0, 42);
+  if (peach) {
+    disc(peach, 18, (i, x, y, d) => {
+      if (d > 16 || !lowland(x, y) || toWater[i] > 7 || warmth[i] < 0.3 || warmth[i] > 0.72) return;
+      const density = smoothstep(8, 3, toWater[i]) * smoothstep(16, 9, d);
+      const c = chance(seed, 46, x, y);
+      put(x, y, toWater[i] === 1 ? 'sand' : 'grass', toWater[i] > 1 && c < density * 0.44 ? 'peach' : c > 0.83 ? 'flower' : null);
+    });
+    wonders.push({ name: 'blossom', label: ['桃花溪', 'Peach Blossom Brook'], at: peach, radius: 14 });
+  }
+  // A chain of mineral pools. The lips follow contours of the same inclined
+  // basin, so each descending terrace has a shallow rim and a deep side.
+  const pools = best(i => height[i] > foot && height[i] < hill && toWater[i] > 6 && toSea[i] > 6
+    ? 1 + smoothstep(sloping, 0, steep[i]) : 0, 38);
+  if (pools) {
+    const angle = chance(seed, 47, 0) * Math.PI, a = Math.cos(angle), b = Math.sin(angle);
+    disc(pools, 16, (i, x, y, d) => {
+      if (isSea[i] || water[i] || d > 14) return;
+      const dx = x - pools[0], dy = y - pools[1], along = dx * a + dy * b, across = dy * a - dx * b;
+      const bend = across + 2 * Math.sin(along / 4), edge = Math.hypot(along, bend * 1.65) + d * 0.25;
+      if (edge > 15) return;
+      const t = (along + 0.1 * bend ** 2 + noise(seed, 48, x / 4, y / 4, 2)) / 4.5;
+      const depth = t - Math.floor(t);
+      if (edge > 12 || depth < 0.24) put(x, y, 'rock', edge > 13 && chance(seed, 49, x, y) < 0.28 ? 'pine' : null);
+      else put(x, y, depth < 0.52 ? 'shallow' : depth < 0.84 ? 'pond' : 'pool');
+    });
+    wonders.push({ name: 'pools', label: ['彩池', 'Terraced Pools'], at: pools, radius: 12 });
+  }
   return { height, warmth, rainfall, flow, wonders, foot, top, sea, toWater, toSea };
 }

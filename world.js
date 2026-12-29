@@ -480,8 +480,8 @@ class World {
     if (site) return [site.zh, site.en];
     const mark = this.places.marks.find(m => x >= m.x - 1 && y >= m.y - 1 && x <= m.x + m.w && y <= m.y + m.h);
     if (mark) return [mark.zh, mark.en];
-    const wonder = !this.under(y) && this.land.wonders.find(w => Math.hypot(w.at[0] - x, w.at[1] - y) < (w.name === 'volcano' ? 16 : 7));
-    if (wonder) return { volcano: ['火山', 'Volcano'], hot: ['温泉', 'Hot Springs'], oasis: ['绿洲', 'Oasis'] }[wonder.name];
+    const wonder = !this.under(y) && this.land.wonders.find(w => Math.hypot(w.at[0] - x, w.at[1] - y) < (w.radius ?? (w.name === 'volcano' ? 16 : 7)));
+    if (wonder) return wonder.label ?? { volcano: ['火山', 'Volcano'], hot: ['温泉', 'Hot Springs'], oasis: ['绿洲', 'Oasis'] }[wonder.name];
     for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return ['长城', 'The Long Wall'];
     for (let v = y - 4; v <= y + 4; v++) for (let u = x - 5; u <= x + 5; u++) if (this.tile(u, v)?.ground === 'waterway') return ['大运河', 'The Grand Canal'];
     const count = {};

@@ -64,6 +64,12 @@ function taiji(u, v) {
 // lines from within outward: 1 whole, 0 broken.
 const TRIGRAMS = [[1, 0, 1], [0, 0, 0], [1, 1, 0], [1, 1, 1], [0, 1, 0], [0, 0, 1], [1, 0, 0], [0, 1, 1]];
 
+// `n` places on a circle, or on an ellipse, from the east sunwise: how far each
+// is from the middle. The first is `from` steps along.
+const circle = (n, r, from = 0, down = r) => Array.from({ length: n }, (_, i) => { const a = (i + from) * TURN / n; return [r * Math.cos(a), down * Math.sin(a)]; });
+// The side of a house at (dx, dy) that looks to the middle.
+const inward = (dx, dy) => Math.abs(dx) > Math.abs(dy) + 1e-9 ? (dx > 0 ? 'w' : 'e') : dy > 0 ? 'n' : 's';
+
 // How far a point is from the line between two.
 function toLine(x, y, [x0, y0], [x1, y1]) {
   const dx = x1 - x0, dy = y1 - y0, t = clamp(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1);

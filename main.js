@@ -20,10 +20,10 @@ let said = 0, looked = '';         // how much of the log has been shown, and wh
 function begin(play) {
   world = new World(seed);
   tour = play ? null : new Tour(world);
-  [now, said, looked, route] = [0, 0, '', null];
+  [now, said, looked, route, paused] = [0, 0, '', null, false];
   scene?.begin();
   atlas?.begin(world);
-  ui.begin(play);
+  ui.begin();
   location.hash = seed;
 }
 
@@ -86,11 +86,10 @@ class Atlas {
     const { world: w, pen } = this, image = pen.createImageData(WIDE, DEEP), out = new Uint32Array(image.data.buffer);
     for (let i = 0; i < out.length; i++) {
       if (!w.open_ && !w.known[i]) { out[i] = 0xff2c1c1a; continue; }
-      const thing = THINGS[w.thing[i] - 1], house = w.places.houses[w.house[i]];
-      const own = w.styles[w.style[i]]?.colors;
-      const hex = house ? (own?.[house.roof] ?? LOOK.ground[house.roof])[0] : THING[thing]?.tree || THING[thing]?.ore ? LOOK.thing[thing] : (own?.[GROUNDS[w.ground[i]]] ?? LOOK.ground[GROUNDS[w.ground[i]]])[0];
+      const roof = w.places.houses[w.house[i]]?.roof, thing = roof ? null : w.thingAt(i), ground = roof ?? w.groundAt(i).key;
+      const hex = thing?.tree || thing?.ore ? thing.color : (w.styles[w.style[i]]?.colors[ground] ?? GROUND[ground].colors)[0];
       // (A tree is a dot of its colour on the green.)
-      const by = THING[thing]?.tree ? 0.72 : 1;
+      const by = thing?.tree ? 0.72 : 1;
       out[i] = 0xff000000 | ((hex & 255) * by) << 16 | ((hex >> 8 & 255) * by) << 8 | (hex >> 16 & 255) * by;
     }
     pen.putImageData(image, 0, 0);
@@ -149,33 +148,34 @@ function follow() {
   if (!went || (!to && !route.steps.length) || me.life < route.life || world.foes().some(f => !route.foes.has(f))) route = null;
 }
 
-function key(e) {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const verb = { KeyF: '打', KeyT: '问', KeyE: '看' }[e.code], row = /^Digit([1-8])$/.exec(e.code)?.[1];
-  if (e.code === 'Escape') {
+// What else a key does, while it is played or while it is watched.
+const ALWAYS = {
+  Escape: () => {
     if (!$('atlas').hidden) atlas.toggle();
     else if (ui.shut()) return;
-    else if (ui.reading) ui.read(false);
-    else if (ui.asked) ui.ask(null);
+    else if (ui.mode) ui.turnTo(null);
     else if (!tour) begin(false);
-  } else if (verb && !tour) verb === '看' ? ui.read(!ui.reading) : ui.press(verb);
-  else if (row && ui.asked) { const t = ui.list.children[row - 1]?.target_; if (t) ui.choose(t); }
-  else if (e.code === 'Enter') begin(!!tour);
-  else if (e.code === 'KeyM') atlas.toggle();
-  else if (e.code === 'KeyR') anew();
-  else if (e.code === 'Equal') zoom = Math.min(zoom + 1, 4);
-  else if (e.code === 'Minus') zoom = Math.max(zoom - 1, -4);
-  else if (e.code === 'Tab' && tour) tour.next(now);
-  else if (e.code === 'Space' && tour) paused = !paused;
-  else if (KEYS[e.code]) {
-    if (tour) begin(true);
-    // (What was under the pointer has moved on.)
-    route = null;
-    ui.shut();
-    paused = false;
-    if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
-  } else return;
+  },
+  Enter: () => begin(!!tour), KeyM: () => atlas.toggle(), KeyR: anew,
+  Equal: () => nearer(1), Minus: () => nearer(-1),
+};
+const WATCHING = { Tab: () => tour.next(now), Space: () => paused = !paused };
+const PLAYING = {
+  KeyF: () => ui.press('打'), KeyT: () => ui.press('问'), KeyE: () => ui.press('看'),
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [`Digit${n}`, () => { const row = ui.list.children[n - 1]?.target_; if (row) ui.choose(row); }])),
+};
+const nearer = by => zoom = clamp(zoom + by, -4, 4);
+
+function key(e) {
+  const act = ALWAYS[e.code] ?? (tour ? WATCHING : PLAYING)[e.code];
+  if (e.ctrlKey || e.metaKey || e.altKey || !(act ?? KEYS[e.code])) return;
   e.preventDefault();
+  if (act) return act();
+  if (tour) begin(true);
+  // (What was under the pointer has moved on.)
+  route = null;
+  ui.shut();
+  if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
 }
 
 const tileAt = (...at) => at.map((v, i) => Math.floor((v * devicePixelRatio / dot + scene.view[i]) / TILE));
@@ -184,7 +184,7 @@ const tileAt = (...at) => at.map((v, i) => Math.floor((v * devicePixelRatio / do
 // the right button, looks a tile up; two fingers, or the wheel, go nearer and
 // farther. A mouse that only points is told what it is on.
 function handle(map) {
-  const fingers = new Map(), nearer = by => zoom = clamp(zoom + by, -4, 4);
+  const fingers = new Map();
   const apart = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
   let wide = 0;
   map.addEventListener('pointerdown', e => {

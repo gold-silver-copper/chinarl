@@ -17,7 +17,7 @@ uniform vec3 day, lamplight, shadow;
 uniform usampler2D cells, atlas;
 uniform sampler2D lie;   // of each tile, smooth between them: lean, sun, depth, height
 
-const uint ${GROUNDS.map((g, i) => `${g.toUpperCase()} = ${i}u`).join(', ')};
+const uint ${GROUNDS.map(g => `${g.key.toUpperCase()} = ${g.n}u`).join(', ')};
 const uint ${Object.entries(KIND).map(([k, i]) => `${k.toUpperCase()} = ${i}u`).join(', ')};
 const vec3 DARK = vec3(0.0060, 0.0066, 0.0130);
 

@@ -34,11 +34,11 @@ function sights(world) {
   const size = [24, 16], best = {};
   const kinds = {
     maple: [t => t.thing === 'maple', 'dusk'], bamboo: [t => t.thing === 'bamboo', 'rain'], blossom: [t => ['cherry', 'peach', 'plum'].includes(t.thing), 'noon'],
-    desert: [t => t.ground === 'desert', 'dusk'], taiga: [t => t.ground === 'snow' && THING[t.thing]?.tree, 'snow'], falls: [t => t.ground === 'falls' ? 6 : 0, 'noon'],
+    desert: [t => t.ground === 'desert', 'dusk'], taiga: [t => t.ground === 'snow' && t.on?.tree, 'snow'], falls: [t => t.ground === 'falls' ? 6 : 0, 'noon'],
     lake: [t => t.thing === 'lotus' ? 2 : ['lake', 'grass'].includes(t.ground) ? 0.4 : 0, 'mist'], coast: [t => t.thing === 'coconut' ? 5 : t.ground === 'beach' ? 1 : 0, 'noon'],
     karst: [t => t.ground === 'karst', 'mist'], reef: [t => t.thing === '珊' ? 2 : t.ground === 'reef', 'noon'], alpine: [t => t.ground === 'alpine', 'noon'], tundra: [t => t.ground === 'tundra', 'snow'], loess: [t => ['loess', 'gully'].includes(t.ground), 'dusk'], glacier: [t => t.ground === 'glacier', 'noon'],
     steppe: [t => t.ground === 'steppe', 'noon'], jungle: [t => ['banyan', 'lychee', 'banana', '桫', '槟', 'palm'].includes(t.thing), 'rain'], tidal: [t => t.ground === 'tidal' ? 2 : 0, 'dusk'],
-    ore: [t => THING[t.thing]?.ore ? 3 : 0, 'noon'],
+    ore: [t => t.on?.ore ? 3 : 0, 'noon'],
   };
   for (let y = 0; y + size[1] < DEEP; y += 8) for (let x = 0; x + size[0] < WIDE; x += 8) {
     const sum = {};
@@ -49,16 +49,10 @@ function sights(world) {
     for (const k in kinds) if (!best[k] || sum[k] > best[k].good) best[k] = { good: sum[k], at: [x + 12, y + 8], when: kinds[k][1] };
   }
   const wild = Object.values(best).filter(b => b.good > 20);
-  const hours = { sect: 'night', cult: 'night', academy: 'noon', altar: 'dusk', mine: 'noon', ruins: 'dusk', battlefield: 'dusk', hermitage: 'rain', mill: 'mist', town: 'noon', stud: 'noon', orchard: 'noon', steles: 'mist', teahill: 'noon', waterfort: 'dusk', garden: 'mist', harbour: 'noon', grotto: 'dusk', observatory: 'night', caravanserai: 'dusk', lodge: 'snow', bath: 'night', post: 'dusk', capital: 'noon', village: 'noon', monastery: 'night', shrine: 'dusk', fortress: 'dusk', camp: 'night', tombs: 'night', cave: 'under' };
-  const built = [];
-  for (const kind of ['sect', 'capital', 'village', 'monastery', 'shrine', 'cult', 'academy', 'fortress', 'ruins', 'altar', 'mine', 'mill', 'camp', 'hermitage', 'battlefield', 'town', 'stud', 'orchard', 'steles', 'teahill', 'waterfort', ...Object.keys(NOOKS), 'garden', 'harbour', 'grotto', 'observatory', 'caravanserai', 'bath', 'lodge', 'tombs', 'post']) {
-    for (const s of world.places.sites.filter(s => s.kind === kind)) {
-      const at = s.see ?? [s.mx, s.my];
-      // (What is built to a figure is first seen from far enough to see it.)
-      built.push({ at, when: s.under ? 'under' : hours[kind] ?? NOOKS[kind].hour, far: !s.under && !(kind in NOOKS) && !['camp', 'tombs', 'mill', 'hermitage', 'post', 'mine', 'lodge', 'bath', 'grotto', 'caravanserai', 'stud', 'orchard', 'steles', 'teahill', 'waterfort'].includes(kind) });
-    }
-  }
-  for (const s of world.places.sites.filter(s => s.kind === 'cave' && s.under)) built.push({ at: s.see, when: 'under' });
+  const built = Object.entries(SITES).flatMap(([kind, { hour, vast }]) => world.places.sites
+    // (Of a cave there is nothing to see but from within.)
+    .filter(s => s.kind === kind && (s.under || kind !== 'cave'))
+    .map(s => ({ at: s.see ?? [s.mx, s.my], when: s.under ? 'under' : hour, far: vast && !s.under })));
   // The great city is seen twice: by day, and with its lamps lit.
   const city = built.find(b => world.site(...b.at)?.kind === 'capital');
   if (city) built.splice(4, 0, { at: city.at, when: 'night' }, { at: world.places.throne, when: 'dusk', inside: true });
@@ -98,7 +92,7 @@ class Tour {
     const [zh, en] = this.world.place(...this.spot.at);
     this.world.say(now, { kind: 'place', zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
     if (this.spot.stay) return;
-    const site = this.world.site(...this.spot.at), said = QUOTES.places[this.spot.plan ?? site?.plan] ?? QUOTES.places[site?.kind] ?? QUOTES.land[zh];
+    const site = this.world.site(...this.spot.at), said = saidOf(this.spot.plan ? this.spot : site) ?? QUOTES.land[zh];
     if (said) this.world.say(now, recite(said));
     if (site?.trade) this.world.say(now, recite(QUOTES.trades[site.trade]));
   }

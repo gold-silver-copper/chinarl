@@ -236,7 +236,7 @@ class Places extends Builder {
     const other = cold ? ['wheat', 'greens', 'garlic'] : dry ? ['melon', 'hemp', 'wheat', 'millet'] : warm > 0.55 ? ['rice', 'greens', 'ginger', 'beans', 'banana'] : ['wheat', 'greens', 'rice', 'beans', 'scallion', 'chives', 'melon'];
     const crops = [...trade.crops.filter(c => !(cold || dry) || !(THING[c].tree || ['rice', 'tea'].includes(c))), this.pick(other), this.pick(other)];
     const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
-    const on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
+    const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
     if (plan === 'tulou') {
       // Round houses about their own wells, each a village in itself.
@@ -288,14 +288,31 @@ class Places extends Builder {
       if (own) this.put(u, v, bank ? 'soil' : 'field', bank || (THING[own].tree && (u + v) % 2) || this.random() > 0.7 ? null : own);
       else this.put(u, v, bank ? 'soil' : cold ? 'field' : 'paddy', bank || this.random() > 0.5 ? null : cold ? 'wheat' : 'rice');
     });
+    // The trade is found its ground first, wherever there is room for it.
     let yards = 0;
+    if (plan !== 'terraces') for (const [wide, high] of [[11, 6], [9, 5], [7, 3]]) {
+      const spots = [];
+      for (let v = y - 8; v < y + h + 8 - high; v++) for (let u = x - 8; u < x + w + 8 - wide; u++) {
+        let ok = true;
+        for (let b = v - 1; ok && b <= v + high; b++) for (let a = u - 1; ok && a <= u + wide; a++) {
+          const t = world.tile(a, b);
+          if (!t || on(a, b) || GROUND[t.ground].wet || GROUND[t.ground].blocks || Math.hypot(a - mx, b - my) < 6) ok = false;
+        }
+        if (ok) spots.push([Math.hypot(u + wide / 2 - mx, v + high / 2 - my), u, v]);
+      }
+      if (!spots.length) continue;
+      const [, u, v] = spots.sort((a, b) => a[0] - b[0])[0];
+      this.yard(u, v, wide, high, trade);
+      for (let b = v; b < v + high; b++) for (let a = u; a < u + wide; a++) mine.add(b * WIDE + a);
+      yards = 1;
+      break;
+    }
     if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {
       const [wide, high] = [11, 6];
       let ok = u + wide <= x + w && v + high <= y + h;
-      for (let b = v - 1; ok && b <= v + high; b++) for (let a = u - 1; ok && a <= u + wide; a++) if (on(a, b) || GROUND[world.tile(a, b)?.ground]?.wet || (Math.hypot(a - mx, b - my) < (plan === 'yurts' ? 17 : 8))) ok = false;
+      for (let b = v - 1; ok && b <= v + high; b++) for (let a = u - 1; ok && a <= u + wide; a++) if (on(a, b) || mine.has(b * WIDE + a) || GROUND[world.tile(a, b)?.ground]?.wet || (Math.hypot(a - mx, b - my) < (plan === 'yurts' ? 17 : 8))) ok = false;
       if (!ok) continue;
-      // The first ground is the trade's, and more of it after.
-      if (!yards || (yards < 3 && this.random() < 0.3)) (this.yard(u, v, wide, high, trade), yards++);
+      if (yards < 3 && this.random() < 0.3) (this.yard(u, v, wide, high, trade), yards++);
       else if (this.random() < 0.3) (this.pen(u, v, 9, high, this.pick(stock), 3), this.set(u + 2, v + high - 2, 'trough'));
       else this.field(u, v, wide, high, this.pick(crops));
       u += wide;

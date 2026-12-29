@@ -124,7 +124,7 @@ test('yin and yang are the same shape, and each holds the other\'s eye', () => {
 test('every room of every plan can be walked to from its door', () => {
   for (const w of worlds.slice(0, 4)) {
     const been = w.joined(w.me.x, w.me.y);
-    let shut = 0, open = 0;
+    let shut = 0, open = 0, stand = 0;
     w.places.houses.forEach((h, id) => {
       if (!h) return;
       let door = false, inside = 0, got = 0;
@@ -136,13 +136,14 @@ test('every room of every plan can be walked to from its door', () => {
         if (Object.keys(G.THING)[w.thing[i] - 1] === 'door') door = true;
       }
       if (!inside) return;  // (it has fallen)
+      stand++;
       assert.ok(door, `${w.seed}: a ${h.kind} at ${h.x},${h.y} has no door`);
       // (Either all of it can be reached, or none: it stands where nobody can go.)
       if (got && got < inside) shut++;
       open += got > 0;
     });
     assert.equal(shut, 0, `${w.seed}: ${shut} houses with rooms shut off`);
-    assert.ok(open > w.places.houses.length * 0.8);
+    assert.ok(open > stand * 0.8, `${w.seed}: ${open} of ${stand} houses can be entered`);
   }
 });
 
@@ -188,6 +189,17 @@ test('no two villages of a world live by the same trade, and a world shows most 
   assert.ok(all.size >= 10, [...all].join());
   assert.ok(every.size > 330, `${every.size} characters in all`);
   console.log(`characters in six worlds: ${every.size}`);
+});
+
+test('a village has about it what it is said to live by', () => {
+  for (const w of worlds) for (const s of w.places.sites.filter(s => s.trade)) {
+    const { yard, pans } = G.TRADES[s.trade], names = Object.keys(G.THING), seen = {};
+    for (let y = s.y - 8; y < s.y + s.h + 8; y++) for (let x = s.x - 8; x < s.x + s.w + 8; x++) {
+      const thing = names[w.thing[y * G.WIDE + x] - 1];
+      if (thing) seen[thing] = (seen[thing] ?? 0) + 1;
+    }
+    assert.ok(yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= (pans ? 2 : 5), `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(yard.map(t => seen[t]))}`);
+  }
 });
 
 test('rivers run downhill to the sea', () => {

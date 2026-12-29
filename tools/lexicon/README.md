@@ -162,6 +162,14 @@ Review the exact raw source sense, reading, context and possible aliases in
 `catalogue.js`, `trades.js` and the earlier shortlist. A substring in a
 historical work is not enough: 瓜子金 and 银鱼袋 do not corroborate a food.
 
+The remaining 379 approvals were then compared with the game and with
+one another. In **Research shortlist**, search `Overlap:`, `Period:` or
+`Scope:` for the resulting holds. Overlap includes contextual reuse of the
+same prop, not just strict synonyms. Period is a need for a setting or
+technology decision, not proof of an anachronism. Scope covers physical
+parts, class names and environmental effects without a distinct item role.
+MOE numbers in the notes are record offsets in the pinned Revised JSON.
+
 A term may move to `uncertain` because it would duplicate an object or
 needs stronger period evidence even when its dictionary sense is exact.
 A qualified name can still be useful for an existing object. Check the

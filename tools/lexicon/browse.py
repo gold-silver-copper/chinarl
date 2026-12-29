@@ -48,6 +48,8 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', i
             if view == 'audit':
                 for relation in ('finding', 'followup'):
                     match += f' OR EXISTS (SELECT 1 FROM {relation} f WHERE f.id=l.id AND (instr(f.word,:q) OR instr(lower(f.note),lower(:q))))'
+            if view == 'shortlist':
+                match += ' OR instr(lower(l.reason),lower(:q))'
             if view == 'alternatives':
                 match += ' OR instr(lower(a.gloss),lower(:q))'
             clauses.append('(' + match + ')')

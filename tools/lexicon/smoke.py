@@ -46,3 +46,8 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert search(db, view='shortlist', batch='Workshop', status='uncertain', q='木料')['rows'][0]['word'] == '木料'
     assert details(db, '印台')['shortlist'][0]['status'] == 'uncertain'
     assert details(db, '竹篾')['shortlist'][0]['status'] == 'verified'
+    for prefix, word in [('Overlap:', '磨刀石'), ('Period:', '砂轮'), ('Scope:', '农具')]:
+        held = search(db, view='shortlist', batch='Workshop', status='uncertain', q=prefix)
+        assert word in {row['word'] for row in held['rows']}
+    assert details(db, '水车')['shortlist'][0]['status'] == 'verified'
+    assert details(db, '千张')['shortlist'][0]['status'] == 'verified'

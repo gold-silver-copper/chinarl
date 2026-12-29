@@ -76,7 +76,7 @@ test('who I see sees me, and walls hide', () => {
     const wall = new Set();
     for (let i = 0; i < 400; i++) if (random() < 0.25) wall.add(i);
     const opaque = (x, y) => x < 0 || y < 0 || x > 19 || y > 19 || wall.has(y * 20 + x);
-    const from = (x, y) => { const s = new Set(); G.lookAround(x, y, 30, opaque, (u, v) => s.add(v * 20 + u)); return s; };
+    const from = (x, y) => { const s = new Set(); G.lookAround(x, y, 30, opaque, (u, v) => { if (u >= 0 && u < 20) s.add(v * 20 + u); }); return s; };
     const floor = Array.from({ length: 400 }, (_, i) => i).filter(i => !wall.has(i));
     const a = floor[Math.floor(random() * floor.length)], seen = from(a % 20, Math.floor(a / 20));
     for (const b of floor) assert.equal(seen.has(b), from(b % 20, Math.floor(b / 20)).has(a), `${a} and ${b}`);

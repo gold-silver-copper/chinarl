@@ -21,7 +21,7 @@ const world = () => playing ?? story.world;
 function begin(play) {
   playing = play ? new World(SEED) : null;
   if (!play) story = new Story(SEED);
-  [now, said, card, told, looked, kept] = [0, 0, null, '', '', null];
+  [now, said, card, told, looked, kept, pointed] = [0, 0, null, '', '', null, null];
   scene?.begin();
   $('log').replaceChildren();
   $('play').textContent = play ? '看 Watch' : '玩 Play';
@@ -160,7 +160,8 @@ function key(e) {
   else if (e.code === 'Space' && !playing) paused = !paused;
   else if (KEYS[e.code]) {
     if (!playing) begin(true);
-    kept = null;
+    // (What was under the pointer has moved on.)
+    kept = pointed = null;
     paused = false;
     if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
   } else return;
@@ -201,7 +202,7 @@ async function start() {
   // before is said again, now in its words.
   dictionaryCame = text => {
     Dictionary.read(text);
-    card = null;
+    card = pointed = null;
     said = Math.max(world().log.length - 14, 0);
     $('log').replaceChildren();
   };

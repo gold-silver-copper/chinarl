@@ -33,6 +33,7 @@ for line in (there / "cedict").read_text().splitlines():
             if meaning.startswith("CL:"):
                 continue
             meaning = re.sub(r"[^\s|()\[\],;:]+\|", "", meaning)
+            meaning = re.sub(r"\s*\(CL:[^)]*\)", "", meaning)
             same = VARIANT.fullmatch(meaning)
             if same and same[1] in (old, new):
                 continue

@@ -69,5 +69,12 @@ const PRAISE = {
   burnt: ['大火之后，只有灰和炭。', 'After the great fire, only ash and charcoal.'],
   overgrown: ['人去楼空，青藤满墙。', 'The people are gone, the halls empty, and vines are over every wall.'],
   battlefield: ['刀枪生锈，白骨无名。', 'The blades are rusted, and the white bones have no names.'],
+  garden: ['一步一景，九曲桥上看荷花。', 'A new view at every step, and lotus from the bridge of nine turns.'],
+  harbour: ['千帆进港，百货上岸。', 'A thousand sails come in, and a hundred goods go ashore.'],
+  grotto: ['石壁之上，尽是佛像。', 'All along the wall of stone, Buddhas.'],
+  observatory: ['高台观星，一年十二石。', 'A high terrace for the stars, and twelve stones for the year.'],
+  caravanserai: ['沙海孤店，驼铃声声。', 'A lone inn in the sea of sand, and camel bells.'],
+  bath: ['热泉如汤，猴子也来洗澡。', 'The spring is hot as soup, and the monkeys come to bathe too.'],
+  lodge: ['林中木屋，猎人围火。', 'A log house in the woods, and hunters round the fire.'],
   star: ['城墙多角，如一颗星。', 'Its walls have many points, like a star.'],
 };

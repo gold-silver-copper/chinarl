@@ -3,7 +3,7 @@
 // lies in the east and south; every river is the rain of its own country
 // finding the way down.
 
-const WIDE = 520, DEEP = 360;  // the land; below it in the same map lies what is under it
+const WIDE = 600, DEEP = 420;  // the land; below it in the same map lies what is under it
 const HIGH = DEEP + 132;
 
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -70,19 +70,17 @@ class Heap {
 
 const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-// Forests, each of a few kinds of tree: the first makes most of it.
-const FORESTS = {
-  cold: [['pine', 'fir'], ['birch', 'pine'], ['fir', 'birch'], ['cypress', 'pine'], ['birch', 'poplar']],
-  mild: [['maple', 'oak'], ['oak', 'elm'], ['pagodaTree', 'elm'], ['pine', 'maple'], ['poplar', 'elm'], ['bamboo', 'maple'], ['peach', 'apricot'], ['cherry', 'plum'], ['zelkova', 'oak'], ['chestnut', 'oak'], ['paulownia', 'toon'], ['persimmon', 'jujube'], ['pear', 'plum'], ['lacquer', 'maple']],
-  warm: [['bamboo', 'camphor'], ['camphor', 'osmanthus'], ['banyan', 'bamboo'], ['bamboo', 'osmanthus'], ['peach', 'plum'], ['mulberry', 'camphor'], ['tea', 'osmanthus'], ['nanmu', 'camphor'], ['tangerine', 'pomelo'], ['lychee', 'banyan'], ['banana', 'palm'], ['sandalwood', 'bamboo']],
-};
-// What grows low in each, and in the open.
-const UNDER = {
-  cold: ['mushroom', 'fern', 'lingzhi'], mild: ['mushroom', 'fern', 'vine', 'ginseng', 'flower'], warm: ['fern', 'vine', 'orchid', 'lingzhi', 'ginger'],
-};
-const MEADOW = {
-  cold: ['wormwood', 'flower'], mild: ['flower', 'chrysanthemum', 'peony', 'rose', 'mugwort', 'sunflower'], warm: ['orchid', 'flower', 'rose', 'peony', 'cotton'],
-};
+// The grove or the drift of flowers a place is in: which of a scatter of
+// points is nearest, told as a number from 0 to 1.
+function grove(seed, salt, x, y, wide) {
+  const gx = Math.floor(x / wide), gy = Math.floor(y / wide);
+  let best = Infinity, which = 0;
+  for (let v = gy - 1; v <= gy + 1; v++) for (let u = gx - 1; u <= gx + 1; u++) {
+    const h = hash(seed, salt, u, v), dx = (u + (h & 255) / 256) * wide - x, dy = (v + (h >>> 8 & 255) / 256) * wide - y, far = dx * dx + dy * dy;
+    if (far < best) [best, which] = [far, (h >>> 16) / 65536];
+  }
+  return which;
+}
 
 // Fills `put(x, y, ground, thing)` for the whole land, and tells what was
 // found of it: { height, warmth, wet, flow }.
@@ -197,9 +195,11 @@ function makeLand(seed, put) {
   });
   const toWater = near(i => water[i]), toSea = near(i => isSea[i]), toLand = near(i => !isSea[i]);
 
+  const loessy = rain(0.27), wonders = [];
   each((i, x, y) => {
     const h = height[i], c = chance(seed, 9, x, y), warm = warmth[i] - 0.5 * smoothstep(foot, top, h), wet = rainfall[i];
     const patch = noise(seed, 10, x / 26, y / 26, 3), kind = noise(seed, 11, x / 44, y / 44, 2) * 0.5 + 0.5;
+    const w = warm * 100, grows = (place, salt = 15) => flora(place, w, chance(seed, salt, x, y));
     let ground = 'grass', thing = null;
     const pick = list => list.find(([p]) => c < p)?.[1] ?? null;
     if (isSea[i]) {
@@ -210,22 +210,24 @@ function makeLand(seed, put) {
         for (let k = 0; k < 16; k++) { const j = i + Math.round(9 * Math.cos(k * Math.PI / 8)) + WIDE * Math.round(9 * Math.sin(k * Math.PI / 8)); if (j >= 0 && j < size && !isSea[j]) n++; }
         if (n >= 9) ground = 'bay';
       }
+      // Coral, where the sea is warm.
+      if (warm > 0.58 && toLand[i] > 2 && noise(seed, 17, x / 13, y / 13, 2) > 0.42) (ground = c < 0.6 ? 'reef' : 'shallow', thing = c < 0.42 ? '珊' : c > 0.9 ? '藻' : null);
     }
     else if (water[i] === 2) {
       ground = 'lake';
-      if (c < 0.09 && patch > 0.1 && warm > 0.3) thing = c < 0.05 ? 'lotus' : c < 0.07 ? 'duckweed' : 'caltrop';
+      if (c < 0.3 * smoothstep(0.1, 0.5, patch) || (toWater[i] === 0 && c < 0.02)) thing = flora('pond', w, grove(seed, 18, x, y, 7));
     } else if (water[i]) {
       const f = stream[i], drop = down[i] >= 0 ? smooth[i] - smooth[down[i]] : 0;
       ground = h > foot ? (steep[i] > sloping && drop > 0 && h > hill ? 'falls' : 'ravine') : !core[i] ? 'shallow' : f > 5200 ? 'great' : f > 800 ? 'water' : 'brook';
-      if (['shallow', 'brook'].includes(ground) && c < 0.12) thing = c < 0.05 ? 'cattail' : 'reed';
+      if (['shallow', 'brook'].includes(ground) && c < 0.12) thing = flora('marsh', w, grove(seed, 19, x, y, 8));
     } else if (toSea[i] < 3 + 2 * patch && h < foot) {
-      ground = 'beach';
-      thing = pick([[warm > 0.6 && toSea[i] > 1 ? 0.13 : 0, 'coconut'], [0.02, 'boulder']]);
+      ground = toSea[i] < 3 && noise(seed, 20, x / 17, y / 17, 2) > 0.35 ? 'tidal' : 'beach';
+      thing = ground === 'beach' ? pick([[toSea[i] > 1 ? 0.13 : 0, grows('beach')], [0.15, 'boulder']]) : pick([[0.03, 'reed']]);
     } else if (isle[i]) {
       ground = 'islet';
-      thing = pick([[0.1, warm > 0.3 ? 'willow' : 'pine'], [0.25, 'reed'], [0.3, 'nest']]);
+      thing = pick([[0.1, warm > 0.3 ? 'willow' : 'pine'], [0.25, grows('shore')], [0.3, 'nest']]);
     } else if (steep[i] > sheer && h > foot * 0.9 && h < top && chance(seed, 14, x >> 1, y >> 1) < 0.8) ground = 'cliff';
-    else if (h > top) ground = 'peak';
+    else if (h > top) ground = warm < -0.16 && noise(seed, 21, x / 15, y / 15, 2) > -0.1 ? 'glacier' : 'peak';
     else if (h > hill) {
       ground = 'mountain';
       // Ore shows where the rock is broken.
@@ -236,8 +238,9 @@ function makeLand(seed, put) {
         if (c < 0.42) thing = ores[Math.floor(ores.length * (noise(seed, 13, x / 30, y / 30, 1) * 0.4 + 0.5) ** 1.3) % ores.length] ?? 'iron';
       }
     } else if (h > foot) {
-      ground = warm < 0.2 ? 'snow' : 'rock';
-      thing = pick([[0.12, 'boulder'], [0.3, warm < 0.45 ? 'pine' : 'cypress'], [0.32, 'dead']]);
+      ground = warm < 0.12 ? 'snow' : patch > 0.12 ? 'alpine' : 'rock';
+      thing = ground === 'alpine' ? pick([[0.04, 'boulder'], [0.26, flora('alpine', w, grove(seed, 22, x, y, 9))]])
+        : pick([[0.12, 'boulder'], [0.27, warm < 0.45 ? 'pine' : 'cypress'], [0.31, grows('rock')], [0.33, 'dead']]);
     } else {
       const cold = warm < 0.24, dry = wet < dryish;
       if (dry) ground = flow[i] > 60 && flow[i] < 260 ? 'gully' : wet < arid ? 'desert' : 'steppe';
@@ -250,18 +253,38 @@ function makeLand(seed, put) {
       else if (steep[i] > sloping) ground = 'slope';
       else if (patch < -0.55) ground = 'soil';
       const forest = !dry && patch > (cold ? 0.0 : 0.08) - 0.15 * smoothstep(dryish, soaked, wet) + 0.08;
-      if (toWater[i] < 3 && !cold && ground !== 'marsh') {
-        if (patch < -0.1 && toWater[i] < 2) ground = kind < 0.35 ? 'clay' : 'sand';
-        thing = pick([[0.13, dry ? 'poplar' : 'willow'], [0.2, 'reed'], [0.22, 'cattail'], [0.25, 'flower']]);
-      } else if (ground === 'marsh') thing = pick([[0.2, 'reed'], [0.3, 'cattail'], [0.36, 'lotus'], [0.4, 'dead'], [0.44, 'duckweed']]);
-      else if (ground === 'desert') thing = pick([[0.012, 'thorn'], [0.02, 'boulder'], [0.024, 'bones']]);
+      if (!dry && wet < loessy && !cold && warm < 0.56) ground = steep[i] > sloping ? 'gully' : 'loess';
+      if (cold && !dry && warm < 0.07 && patch < 0.05) ground = 'tundra';
+      // Green peaks that stand alone out of the plain, where it is warm and wet.
+      const stone = noise(seed, 23, x / 50, y / 50, 2);
+      if (warm > 0.5 && wet > loessy && stone > 0.3) {
+        const gx = Math.floor(x / 8), gy = Math.floor(y / 8);
+        for (let v = gy - 1; v <= gy + 1; v++) for (let u = gx - 1; u <= gx + 1; u++) {
+          const n = hash(seed, 24, u, v);
+          if ((n & 7) < 6 && Math.hypot((u + (n >> 3 & 31) / 32) * 8 - x, ((v + (n >> 8 & 31) / 32) * 8 - y) * 1.25) < 1.5 + (n >>> 13 & 15) / 9 && toWater[i] > 1) ground = 'karst';
+        }
+      }
+      if (ground === 'karst') thing = null;
+      else if (toWater[i] < 3 && !cold && ground !== 'marsh') {
+        if (dry && toWater[i] < 2 && patch < 0.1) ground = 'alkali';
+        else if (patch < -0.1 && toWater[i] < 2) ground = kind < 0.35 ? 'clay' : 'sand';
+        if (ground !== 'alkali') thing = pick([[0.2, flora('shore', w, grove(seed, 25, x, y, 9))], [0.25, grows('open')]]);
+      } else if (ground === 'marsh') thing = pick([[0.42, flora('marsh', w, grove(seed, 26, x, y, 8))], [0.45, 'dead'], [0.5, grows('pond')]]);
+      else if (ground === 'desert') thing = pick([[0.035, grows('desert')], [0.043, 'boulder'], [0.046, 'bones']]);
+      else if (ground === 'tundra') thing = pick([[0.16, flora('tundra', w, grove(seed, 27, x, y, 9))], [0.18, 'boulder']]);
+      else if (ground === 'steppe') thing = pick([[0.04 + 0.08 * Math.max(patch, 0), flora('steppe', w, grove(seed, 28, x, y, 10))]]);
+      else if (ground === 'loess' || ground === 'gully') thing = pick([[0.08, flora('loess', w, grove(seed, 29, x, y, 9))], [0.09, grows('wood')]]);
       else if (forest) {
-        const zone = cold ? 'cold' : warm < 0.58 ? 'mild' : 'warm', low = UNDER[zone];
-        const list = FORESTS[zone], [first, second] = list[Math.floor(clamp(kind, 0, 0.999) * list.length)];
-        const thick = 0.24 + 0.16 * smoothstep(0, 0.5, patch);
-        thing = pick([[thick * 0.8, first], [thick, second], [thick + 0.05, low[Math.floor(chance(seed, 15, x, y) ** 1.6 * low.length)]]]);
-      } else thing = pick([[0.012, cold ? 'pine' : 'pagodaTree'], [0.02, 'boulder'], ...(cold ? [] : [[0.05 + 0.1 * Math.max(patch + 0.3, 0), MEADOW[warm < 0.58 ? 'mild' : 'warm'][Math.floor(clamp(noise(seed, 16, x / 14, y / 14, 1) * 0.5 + 0.5, 0, 0.999) * MEADOW[warm < 0.58 ? 'mild' : 'warm'].length)]]])]);
-      if (dry && !thing && ground === 'steppe' && c > 0.985) thing = c > 0.993 ? 'wormwood' : 'thorn';
+        // A grove has a tree that leads it, one or two that follow, and what
+        // grows in their shade.
+        const id = grove(seed, 30, x, y, 21), thick = 0.24 + 0.16 * smoothstep(0, 0.5, patch), other = k => (id * k) % 1;
+        thing = pick([[thick * 0.7, flora('wood', w, id)], [thick * 0.88, flora('wood', w, other(7.3))], [thick, flora('wood', w, other(13.7))],
+          [thick + 0.06, flora('under', w, (grove(seed, 31, x, y, 7) + 0.3 * chance(seed, 32, x, y)) % 1)]]);
+      } else {
+        // Out of the woods lone trees stand, and flowers grow in drifts.
+        const drift = grove(seed, 33, x, y, 12);
+        thing = pick([[0.012, cold ? 'pine' : grows('wood')], [0.02, 'boulder'], [cold ? 0.03 : 0.05 + 0.3 * smoothstep(0.55, 1, drift), flora('open', w, (drift * 5.7) % 1)]]);
+      }
     }
     put(x, y, ground, thing);
   });
@@ -276,5 +299,48 @@ function makeLand(seed, put) {
       if (!isSea[j] && height[j] <= hill) put(j % WIDE, Math.floor(j / WIDE), 'pool', null);
     }
   });
-  return { height, warmth, rainfall, flow, steep, foot, hill, top, sea, toWater, toSea };
+  // ---- wonders: single things that a land has one or a few of.
+  const lowland = (x, y) => { const i = y * WIDE + x; return !isSea[i] && !water[i] && height[i] < foot; };
+  const best = (score, away = 0) => {
+    let at = null, top_ = -Infinity;
+    for (let y = 22; y < DEEP - 22; y += 2) for (let x = 22; x < WIDE - 22; x += 2) {
+      const good = score(y * WIDE + x, x, y) + 0.12 * chance(seed, 34, x, y);
+      if (good > top_ && wonders.every(w => Math.hypot(w.at[0] - x, w.at[1] - y) > away)) [at, top_] = [[x, y], good];
+    }
+    return top_ > 0.5 ? at : null;
+  };
+  const disc = ([cx, cy], r, f) => { for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) { const i = y * WIDE + x; if (x >= 0 && y >= 0 && x < WIDE && y < DEEP) f(i, x, y, Math.hypot(x - cx, y - cy) + 1.6 * noise(seed, 35, x / 5, y / 5, 2)); } };
+  // A mountain of fire, and what has run down from it.
+  const fire = best((i, x, y) => height[i] > hill && height[i] < top ? 0.9 : 0);
+  if (fire) {
+    disc(fire, 17, (i, x, y, d) => {
+      if (d < 2.3) put(x, y, 'crater');
+      else if (d < 9) put(x, y, chance(seed, 36, x, y) < 0.6 ? 'ash' : 'char', chance(seed, 37, x, y) < 0.05 ? 'embers' : null);
+      else if (d < 15 && !isSea[i]) put(x, y, chance(seed, 36, x, y) < 0.45 ? 'ash' : 'rubble', chance(seed, 37, x, y) < 0.09 ? 'dead' : null);
+    });
+    for (let k = 0; k < 4; k++) {
+      let i = fire[1] * WIDE + fire[0] + [2, -2, 2 * WIDE, -2 * WIDE][k];
+      for (let n = 0; n < 11 + (hash(seed, 38, k, 0) & 7) && i >= 0; n++, i = down[i]) for (const j of n < 7 ? [i, i + 1] : [i]) if (!isSea[j]) put(j % WIDE, Math.floor(j / WIDE), 'lava');
+    }
+    wonders.push({ name: 'volcano', at: fire });
+  }
+  for (let n = 0; n < 4; n++) {
+    const at = best((i, x, y) => height[i] > foot * 0.96 && height[i] < hill && !water[i] ? 0.8 + (fire ? 0.3 * smoothstep(130, 30, Math.hypot(x - fire[0], y - fire[1])) : 0) : 0, 45);
+    if (!at) break;
+    disc(at, 5, (i, x, y, d) => d < 1.7 ? put(x, y, 'hotspring') : d < 3.4 && put(x, y, 'rock', chance(seed, 39, x, y) < 0.2 ? 'boulder' : null));
+    wonders.push({ name: 'hot', at });
+  }
+  // Water and palms in the desert.
+  for (let n = 0; n < 3; n++) {
+    const at = best((i, x, y) => rainfall[i] < arid && lowland(x, y) && toWater[i] > 7 && toSea[i] > 7 ? 0.8 : 0, 40);
+    if (!at) break;
+    disc(at, 8, (i, x, y, d) => {
+      if (isSea[i] || water[i]) return;
+      const w = Math.max(warmth[i] * 100, 40);
+      if (d < 2.6) put(x, y, 'pond', chance(seed, 40, x, y) < 0.12 ? 'reed' : null);
+      else if (d < 6) put(x, y, 'grass', chance(seed, 40, x, y) < 0.34 ? ['poplar', 'jujube', 'palm', '柽', 'willow'][Math.floor(chance(seed, 41, x >> 1, y >> 1) * 5)] : null);
+    });
+    wonders.push({ name: 'oasis', at });
+  }
+  return { height, warmth, rainfall, flow, steep, wonders, foot, hill, top, sea, toWater, toSea };
 }

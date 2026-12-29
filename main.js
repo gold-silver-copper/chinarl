@@ -29,10 +29,11 @@ function begin(play) {
   location.hash = seed;
 }
 
-// Another world.
+// Another world. (It takes a moment to make one, and the page says so first.)
 function anew() {
   seed = 1 + Math.floor(Math.random() * 99999);
-  begin(!tour);
+  $('making').hidden = false;
+  setTimeout(() => { begin(!tour); $('making').hidden = true; }, 40);
 }
 
 // ------------------------------------------------------------ the words
@@ -223,6 +224,8 @@ const wrong = e => $('wrong') ?? document.body.append(make('pre', { id: 'wrong',
 
 async function start() {
   await Promise.all([...document.fonts].map(f => f.load()));
+  // (So that the page is seen before the world is made.)
+  await new Promise(done => setTimeout(done, 40));
   render = new Render($('map'));
   glyphs = new Glyphs(render.gl);
   scene = new Scene(glyphs);
@@ -235,6 +238,7 @@ async function start() {
   const [of, sight] = location.hash.slice(1).split('@').map(Number);
   seed = of || 1 + Math.floor(Math.random() * 99999);
   begin(false);
+  $('making').hidden = true;
   if (sight >= 0) {
     while (tour.n < sight % tour.list.length) tour.next(0);
     tour.spot = { ...tour.spot, stay: true };

@@ -30,14 +30,14 @@ const SHOWN = 100;
 // What the shader is told of a tile beside its colours.
 const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32, soft: 64, open: 128 };
 // What nature made: such ground runs raggedly into its neighbours.
-const SOFT = new Set(['brook', 'ravine', 'great', 'spring', 'pool', 'bay', 'islet', 'cliff', 'slope', 'hill', 'ridgeway', 'valley', 'gully', 'clay', 'path', 'highway', 'rubble', 'ash', 'char', 'waste', 'pond', 'road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'ice', 'cavern']);
-const SWAYS = new Set(['slope', 'hill', 'ridgeway', 'valley', 'islet', 'waste', 'grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
+const SOFT = new Set(['tundra', 'alpine', 'loess', 'alkali', 'karst', 'glacier', 'tidal', 'reef', 'hotspring', 'lava', 'crater', 'brook', 'ravine', 'great', 'spring', 'pool', 'bay', 'islet', 'cliff', 'slope', 'hill', 'ridgeway', 'valley', 'gully', 'clay', 'path', 'highway', 'rubble', 'ash', 'char', 'waste', 'pond', 'road', 'falls', 'deep', 'shallow', 'water', 'lake', 'beach', 'sand', 'desert', 'steppe', 'grass', 'moss', 'marsh', 'soil', 'rock', 'mountain', 'peak', 'snow', 'cavern']);
+const SWAYS = new Set(['alpine', 'slope', 'hill', 'ridgeway', 'valley', 'islet', 'waste', 'grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
 // Grounds that are green, and how light each is.
 const GREEN = { grass: 0, moss: -0.08, slope: 0.1, hill: 0.2, ridgeway: 0.3, valley: -0.2, waste: -0.12 };
 const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
 // How light a roof is that falls each way (build.js: SLOPE).
 const FALLS = [0, 0.32, -0.2, 0.1, -0.08, 0.02];
-const TALL = new Set(['cliff', 'frieze', 'window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
+const TALL = new Set(['karst', 'logs', 'masonry', 'wattle', 'shingle', 'slate', 'sod', 'cliff', 'frieze', 'window', 'wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'felt', 'earth', 'ridge', 'stone', 'slabs']);
 
 // A colour between two.
 const mixed = (a, b, t) => [16, 8, 0].reduce((c, at) => c | lerp(a >> at & 255, b >> at & 255, t) << at, 0);
@@ -146,15 +146,15 @@ class Scene {
       if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
       const shade = !TALL.has(ground) && TALL.has(covers(x, y - 1));
       const flags = (world.blood[i] && FLAG.blood) | (shade && FLAG.shade) | ((what ? what.tree || !what.blocks : SWAYS.has(ground)) && y < DEEP && FLAG.sways)
-        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array' || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72)) && FLAG.shines)
+        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | ((what?.shines || ground === 'array' || GLOWS[ground] || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72)) && FLAG.shines)
         | (SOFT.has(ground) && FLAG.soft) | (y < DEEP && FLAG.open);
       lie[k * 4] = world.relief[i];
       lie[k * 4 + 1] = this.sun(x, y) * 255;
       lie[k * 4 + 2] = world.depth[i];
       lie[k * 4 + 3] = Math.min(world.tall[i] * 30, 255);
       cells[k * 4] = gu | gv << 16;
-      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? LOOK.thing[thing] : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
-      cells[k * 4 + 2] = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0)) | GROUNDS.indexOf(ground) << 24;
+      cells[k * 4 + 1] = tinted(what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length] : what ? LOOK.thing[thing] : frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : fg, what ? own : patch) | (what ? 1 : 0) << 24;
+      cells[k * 4 + 2] = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (SOFT.has(ground) ? 0.08 : 0.34) : 0)) | GROUND_NO.get(ground) << 24;
       bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
     }
   }
@@ -192,7 +192,7 @@ class Scene {
         peach: [1, '花', LOOK.thing.flower, 5], cherry: [2, '花', LOOK.thing.cherry, 5], plum: [1, '花', LOOK.thing.plum, 6],
         maple: [1, '叶', LOOK.thing.maple, 6], osmanthus: [1, '花', LOOK.thing.osmanthus, 7],
         fire: [3, '烟', LOOK.smoke, 3.2], stove: [2, '烟', LOOK.smoke, 4], forge: [3, '烟', LOOK.smoke, 3], incense: [2, '烟', LOOK.smoke, 4], censer: [2, '烟', LOOK.smoke, 4.5],
-      }[thing] ?? [0];
+      }[thing] ?? { hotspring: [1, '烟', LOOK.snow, 3.5], crater: [2, '烟', LOOK.smoke, 5] }[GROUNDS[world.ground[y * WIDE + x]]] ?? [0];
       if (!count || (c !== '烟' && chance(world.seed, 30, x, y) > 0.4)) continue;
       const [cx, cy] = middle(x, y);
       for (let i = 0; i < count; i++) {

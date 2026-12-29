@@ -6,35 +6,30 @@ const MY_LIFE = 10;
 const LONG_AGO = -100;
 const STILL = { master: 0.02, disciple: 0.06, cultist: 0.04, king: 0, queen: 0, minister: 0, general: 0.02, soldier: 0.015, monk: 0.05, prisoner: 0.1, fisher: 0.04, smith: 0.05 };
 
-// Wild things, by what they live among: [how many in a thousand tiles, who].
-const WILD = {
-  bamboo: [[3, 'panda'], [1.6, 'tiger'], [2.4, 'monkey'], [1.5, 'pheasant'], [1, 'snake']],
-  jungle: [[1.8, 'gibbon'], [1.6, 'monkey'], [1.2, 'elephant'], [0.6, 'tiger'], [0.8, 'snake'], [2.4, 'butterfly'], [1.6, 'cicada'], [0.6, 'centipede'], [0.4, 'rhino']],
-  trees: [[2, 'deer'], [1.6, 'hare'], [1.2, 'fox'], [1, 'pheasant'], [1, 'badger'], [1, 'hedgehog'], [1.2, 'owl'], [1.6, 'sparrow'], [1, 'magpie'], [1.4, 'cicada'], [0.7, 'muskdeer'], [0.4, 'tiger'], [0.4, 'bear']],
-  taiga: [[1.5, 'deer'], [1.3, 'wolf'], [1.1, 'hare'], [1, 'sable'], [0.7, 'bear'], [0.7, 'owl'], [0.4, 'leopard'], [0.8, 'muskdeer']],
-  grass: [[1, 'hare'], [0.8, 'deer'], [0.4, 'fox'], [0.5, 'crane'], [1.4, 'butterfly'], [1, 'bee'], [1.2, 'sparrow'], [0.9, 'swallow'], [0.6, 'pheasant'], [0.3, 'eagle']],
-  steppe: [[1.8, 'horse'], [1.4, 'sheep'], [0.6, 'yak'], [1.2, 'antelope'], [0.8, 'wolf'], [0.6, 'hare'], [0.5, 'eagle']],
-  desert: [[1, 'camel'], [0.8, 'snake'], [1.2, 'scorpion'], [0.4, 'antelope']],
-  marsh: [[3, 'crane'], [2, 'goose'], [3, 'frog'], [1.5, 'turtle'], [1.5, 'duck'], [2.4, 'egret'], [0.9, 'alligator']],
-  clear: [[8, 'fish'], [5, 'carp'], [3, 'perch'], [1.2, 'porpoise']],
-  lake: [[8, 'fish'], [5, 'carp'], [2, 'shrimp']],
-  shallow: [[4, 'duck'], [3, 'crane'], [3, 'egret'], [2.4, 'mandarin'], [2, 'softshell'], [2, 'otter'], [3, 'frog']],
-  beach: [[6, 'crab'], [2, 'turtle']],
-  deep: [[3, 'fish'], [1.2, 'shrimp'], [0.5, 'shark'], [0.35, 'whale']],
-  rock: [[0.8, 'leopard'], [0.8, 'hare'], [1, 'eagle'], [0.9, 'antelope'], [0.5, 'yak']],
+// How many beginnings of herds there are in a thousand tiles of each country.
+const TEEMING = {
+  bamboo: 14, jungle: 13, trees: 9, taiga: 7, grass: 6, steppe: 3.4, desert: 5, alpine: 6, loess: 6, tundra: 5, marsh: 15, clear: 16, great: 14, lake: 11, shallow: 9, cool: 12,
+  beach: 18, tidal: 26, deep: 2.6, reef: 22, mangrove: 18, rock: 6, hot: 90, paddy: 9,
 };
-// Which of these a ground is home to.
+// Which country a ground is; where there are two, some of it is each.
 const HOME = {
-  water: 'clear', great: 'clear', bay: 'deep', brook: 'shallow', ravine: 'shallow', gully: 'desert', islet: 'marsh', sand: 'grass', clay: 'grass', cliff: 'rock',
-  ...Object.fromEntries(['grass', 'moss', 'soil', 'snow', 'slope', 'hill', 'ridgeway', 'valley'].map(g => [g, 'green'])),
+  water: ['clear'], great: ['clear', 'great'], bay: ['deep'], brook: ['shallow', 'cool'], ravine: ['cool'], gully: ['loess'], alkali: ['desert'], islet: ['marsh'], sand: ['shallow', 'grass'], clay: ['grass'],
+  cliff: ['rock'], hotspring: ['hot'], ...Object.fromEntries(['grass', 'moss', 'soil', 'snow', 'slope', 'hill', 'ridgeway', 'valley'].map(g => [g, ['green']])),
 };
+// And who may be met there: [how many in a thousand tiles, among whom].
+const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wild'], taiga: [0.4, 'wild'], alpine: [0.6, 'wild'], steppe: [0.5, 'steppe'], desert: [0.35, 'desert'], beach: [2.5, 'coast'], tidal: [2, 'coast'], sand: [5, 'shore'], clay: [5, 'shore'], rock: [0.1, 'peak'] };
+// Grounds that give light, and how far.
+const GLOWS = { crater: 9, lava: 5 };
+
+// The beasts that hunt others.
+const FEEDS = new Set(['tiger', 'wolf', 'leopard', '猞', '豺', '蟒', '鳄', 'alligator', 'bear']);
 
 class World {
   constructor(seed) {
     const size = WIDE * HIGH;
     Object.assign(this, {
       seed, drawn: 0, turn: 0, night: 0, open_: false, lifted: false,
-      ground: new Uint8Array(size), thing: new Uint8Array(size), house: new Uint16Array(size), blood: new Uint8Array(size),
+      ground: new Uint8Array(size), thing: new Uint16Array(size), house: new Uint16Array(size), blood: new Uint8Array(size),
       style: new Uint8Array(size), slope: new Uint8Array(size), styles: [null],
       tall: new Float32Array(size), relief: new Uint8Array(size).fill(128), depth: new Uint8Array(size),
       visible: new Uint8Array(size), known: new Uint8Array(size),
@@ -72,8 +67,8 @@ class World {
   put(x, y, ground, thing = null, house) {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return;
     const i = y * WIDE + x;
-    if (ground) (this.ground[i] = GROUNDS.indexOf(ground), this.house[i] = house ?? 0);
-    this.thing[i] = THINGS.indexOf(thing) + 1;
+    if (ground) (this.ground[i] = GROUND_NO.get(ground), this.house[i] = house ?? 0);
+    this.thing[i] = THING_NO.get(thing) ?? 0;
   }
 
   arrive(who, x, y) {
@@ -105,24 +100,40 @@ class World {
     return been;
   }
 
+  // Settles a kind of creature about a tile: one leads, and the rest keep near.
+  settle({ key, many }, x, y) {
+    const lead = this.arrive(key, x, y), n = many > 1 ? 1 + Math.round((many - 1) * (0.6 + 0.8 * chance(this.seed, 52, x, y))) : 1;
+    for (let i = 1; lead && i < n; i++) {
+      const h = hash(this.seed, 53 + i, x, y), a = this.arrive(key, x + (h & 255) % 7 - 3, y + (h >>> 8 & 255) % 7 - 3);
+      if (a) a.lead = lead;
+    }
+    return lead;
+  }
+
+  // The country a tile is, for what lives there.
+  country(x, y) {
+    const t = this.tile(x, y), homes = HOME[t.ground] ?? [t.ground], warm = this.land.warmth[y * WIDE + x];
+    let home = homes[hash(this.seed, 54, x >> 3, y >> 3) % homes.length];
+    if (t.ground === 'shallow' && warm > 0.7 && this.land.toSea[y * WIDE + x] < 3) home = hash(this.seed, 55, x >> 2, y >> 2) & 1 ? 'mangrove' : 'shallow';
+    if (home !== 'green') return home;
+    const by = WAYS.map(([dx, dy]) => this.tile(x + dx * 2, y + dy * 2)?.thing).find(n => THING[n]?.tree);
+    if (t.ground === 'snow') return by || warm > 0.06 ? 'taiga' : 'tundra';
+    return by === 'bamboo' ? 'bamboo' : by ? (warm > 0.66 ? 'jungle' : 'trees') : 'grass';
+  }
+
   wild() {
+    const towns = this.places.sites.filter(s => !s.under && !['cave', 'battlefield', 'ruins', 'hermitage', 'lodge', 'mill'].includes(s.kind));
     for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
-      const t = this.tile(x, y);
-      if (t.thing || t.house) continue;
-      let among = HOME[t.ground] ?? t.ground;
-      if (among === 'green') {
-        const by = WAYS.map(([dx, dy]) => this.tile(x + dx * 2, y + dy * 2)?.thing).find(n => THING[n]?.tree);
-        among = by === 'bamboo' ? 'bamboo' : by ? (t.ground === 'snow' ? 'taiga' : this.land.warmth[y * WIDE + x] > 0.66 ? 'jungle' : 'trees') : t.ground === 'snow' ? 'taiga' : 'grass';
-      }
-      let c = chance(this.seed, 51, x, y) * 1000;
-      for (const [often, who] of WILD[among] ?? []) {
-        if ((c -= often) >= 0) continue;
-        // (Nobody is born among the houses.)
-        if (this.places.sites.some(s => !s.under && !['cave', 'battlefield', 'ruins', 'hermitage'].includes(s.kind) && x > s.x - 4 && x < s.x + s.w + 4 && y > s.y - 4 && y < s.y + s.h + 4)) break;
-        this.arrive(who, x, y);
-        if (WHO[who].herd) for (let i = 1; i < 5; i++) this.arrive(who, x + (hash(this.seed, 52 + i, x, y) % 5) - 2, y + (hash(this.seed, 62 + i, x, y) % 5) - 2);
-        break;
-      }
+      const c = chance(this.seed, 51, x, y) * 1000, d = chance(this.seed, 56, x, y) * 1000;
+      if (c > 100 && d > 6) continue;
+      const i = y * WIDE + x;
+      if (this.thing[i] || this.house[i]) continue;
+      const home = this.country(x, y), ground = GROUNDS[this.ground[i]], [often, folk] = ROAMED[ground] ?? ROAMED[home] ?? [0];
+      if (c >= (TEEMING[home] ?? 0) && d >= often) continue;
+      // (Nobody is born among the houses but what lives in the fields.)
+      if (home !== 'paddy' && towns.some(s => x > s.x - 3 && x < s.x + s.w + 3 && y > s.y - 3 && y < s.y + s.h + 3)) continue;
+      if (c < (TEEMING[home] ?? 0) && FAUNA[home]) this.settle(drawn_(FAUNA[home], chance(this.seed, 57, x, y)), x, y);
+      else if (d < often) this.settle(drawn_(FOLK[folk], chance(this.seed, 58, x, y)), x, y);
     }
   }
 
@@ -151,8 +162,8 @@ class World {
       // The light comes from the north-west, as on a painted map.
       const dx = (at(x + 1, y) - at(x - 1, y)) * steep, dy = (at(x, y + 1) - at(x, y - 1)) * steep;
       relief[i] = clamp(0.5 + 0.5 * (dx * 0.8 + dy * 0.6) / Math.hypot(1, dx, dy) * 1.25, 0, 1) * 255;
-      const rise = ['mountain', 'peak', 'rock', 'falls', 'snow', 'cliff', 'ravine'].includes(g) ? 7 * clamp((smooth[i] - foot) / (top - foot), 0, 1.4) : 0;
-      tall[i] = Math.max(tall[i], rise + (what?.tree ? 1.3 : what?.hides ? 3 : what?.blocks ? 0.7 : 0), { wall: 1.6, palace: 1.8, rampart: 2.6, palisade: 1.5, earth: 2 }[g] ?? 0);
+      const rise = ['mountain', 'peak', 'rock', 'falls', 'snow', 'cliff', 'ravine', 'glacier', 'alpine', 'crater', 'lava'].includes(g) ? 7 * clamp((smooth[i] - foot) / (top - foot), 0, 1.4) : 0;
+      tall[i] = Math.max(tall[i], rise + (what?.tree ? 1.3 : what?.hides ? 3 : what?.blocks ? 0.7 : 0), { wall: 1.6, palace: 1.8, rampart: 2.6, palisade: 1.5, earth: 2, logs: 1.6, masonry: 1.6, wattle: 1.4, karst: 4.5 }[g] ?? 0);
     }
     for (let d = 1; d < 9; d++) {
       const next = [];
@@ -174,7 +185,7 @@ class World {
       return true;
     };
     for (let i = 0; i < lamp.length; i++) {
-      const reach = THING[THINGS[this.thing[i] - 1]]?.shines;
+      const reach = THING[THINGS[this.thing[i] - 1]]?.shines ?? GLOWS[GROUNDS[this.ground[i]]];
       if (!reach) continue;
       const x = i % WIDE, y = Math.floor(i / WIDE), r = Math.ceil(reach);
       for (let v = Math.max(y - r, 0); v <= Math.min(y + r, HIGH - 1); v++) for (let u = Math.max(x - r, 0); u <= Math.min(x + r, WIDE - 1); u++) {
@@ -237,10 +248,13 @@ class World {
   say(now, line) { this.log.push({ when: now, ...line }); }
   standing(x, y) { return this.at.get(y * WIDE + x); }
 
-  // Whether `who` can be there: what swims in deep water, the rest on land.
+  // Whether `who` can be there: what swims in deep water, birds
+  // anywhere under the sky, the rest on land.
   open(who, x, y) {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return false;
     const i = y * WIDE + x, g = GROUND[GROUNDS[this.ground[i]]], t = THING[THINGS[this.thing[i] - 1]];
+    // (Birds go over water and trees, not through walls or under the ground.)
+    if (WHO[who].flies) return y < DEEP && !this.house[i] && !g.hides && !['wall', 'palace', 'rampart'].includes(GROUNDS[this.ground[i]]);
     return !t?.blocks && (WHO[who].swims ? !!g.wet && !!g.blocks : !g.blocks);
   }
 
@@ -283,7 +297,10 @@ class World {
 
   // Everyone within reach of a place takes a turn.
   live(now, x, y) {
-    for (const a of [...this.actors]) if (a !== this.me && a.life > 0 && Math.abs(a.x - x) < 44 && Math.abs(a.y - y) < 34) this.think(a, now);
+    const near = this.actors.filter(a => a !== this.me && a.life > 0 && Math.abs(a.x - x) < 44 && Math.abs(a.y - y) < 34);
+    this.hunters = near.filter(a => hostile(a.who) && WHO[a.who].tone === 'foe' && FEEDS.has(a.who));
+    this.prey = near.filter(a => WHO[a.who].shy);
+    for (const a of near) if (a.life > 0) this.think(a, now);
   }
 
   walk(a, x, y, now) {
@@ -320,6 +337,37 @@ class World {
       if (Math.abs(dx) + Math.abs(dy) === 1) return this.strike(a, this.me, now);
       step = this.way([a.x, a.y], [this.me.x, this.me.y]);
     }
+    const nearest = (list, reach) => {
+      let best = null, top = reach + 1;
+      for (const b of list) { const d = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)); if (d < top && b !== a && b.life > 0) [best, top] = [b, d]; }
+      return best;
+    };
+    if (!step && WHO[a.who].shy) {
+      // What is shy runs from what hunts it, and from me.
+      const feared = nearest(this.hunters, 5) ?? (met && far <= 4 ? this.me : null);
+      if (feared) {
+        const [dx, dy] = [a.x - feared.x, a.y - feared.y], away = Math.abs(dx) >= Math.abs(dy) ? [[Math.sign(dx) || 1, 0], [0, Math.sign(dy) || 1]] : [[0, Math.sign(dy) || 1], [Math.sign(dx) || 1, 0]];
+        step = away.find(([u, v]) => this.open(a.who, a.x + u, a.y + v) && !this.standing(a.x + u, a.y + v)) ?? null;
+      }
+    }
+    if (!step && FEEDS.has(a.who) && !a.fed && this.random() < 0.6) {
+      const prey = nearest(this.prey, 6);
+      if (prey) {
+        const [dx, dy] = [prey.x - a.x, prey.y - a.y];
+        if (Math.abs(dx) + Math.abs(dy) === 1) {
+          a.struck = { when: now, x: prey.x, y: prey.y };
+          prey.hurt = now;
+          if ((prey.life -= 2) <= 0) (this.at.delete(prey.y * WIDE + prey.x), this.blood[prey.y * WIDE + prey.x] = 1, a.fed = true);
+          return;
+        }
+        step = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+      }
+    }
+    // A herd keeps by the one that leads it.
+    if (!step && a.lead?.life > 0 && Math.max(Math.abs(a.lead.x - a.x), Math.abs(a.lead.y - a.y)) > 4 && this.random() < 0.6) {
+      const [dx, dy] = [a.lead.x - a.x, a.lead.y - a.y];
+      step = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
+    }
     if (!step) {
       if (this.random() > (STILL[a.who] ?? 0.2)) return;
       step = this.pick(WAYS);
@@ -327,7 +375,7 @@ class World {
       if (Math.abs(a.x + step[0] - a.home[0]) > 9 || Math.abs(a.y + step[1] - a.home[1]) > 9) return;
     }
     const x = a.x + step[0], y = a.y + step[1];
-    if (THINGS[this.thing[y * WIDE + x] - 1] === 'gate' && WHO[a.who].herd) return;
+    if (THINGS[this.thing[y * WIDE + x] - 1] === 'gate' && (WHO[a.who].herd || a.kept)) return;
     if (this.open(a.who, x, y) && !this.standing(x, y) && !this.places.links.has(y * WIDE + x)) this.walk(a, x, y, now);
   }
 
@@ -376,6 +424,8 @@ class World {
   place(x = this.me.x, y = this.me.y) {
     const site = this.site(x, y);
     if (site) return [site.zh, site.en];
+    const wonder = !this.under(y) && this.land.wonders.find(w => Math.hypot(w.at[0] - x, w.at[1] - y) < (w.name === 'volcano' ? 16 : 7));
+    if (wonder) return { volcano: ['火山', 'Volcano'], hot: ['温泉', 'Hot Springs'], oasis: ['绿洲', 'Oasis'] }[wonder.name];
     for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return ['长城', 'The Long Wall'];
     const count = {};
     for (let v = y - 6; v <= y + 6; v += 2) for (let u = x - 8; u <= x + 8; u += 2) {
@@ -388,7 +438,8 @@ class World {
     if (THING[most]) return [THING[most].zh + '林', `${upper([[THING[most].en.replace(/( blossom)? tree$/, '')]])[0][0]} Forest`];
     return {
       great: ['大江', 'Great River'], brook: ['溪边', 'By a Brook'], ravine: ['山涧', 'Mountain Stream'], spring: ['泉边', 'By a Spring'], pool: ['深潭', 'Deep Pool'], bay: ['海湾', 'Bay'], islet: ['小洲', 'River Island'],
-      cliff: ['悬崖', 'Cliffs'], slope: ['山坡', 'Hillside'], hill: ['丘陵', 'Hills'], ridgeway: ['山岗', 'Ridge'], valley: ['山谷', 'Valley'], gully: ['沟壑', 'Gullies'], clay: ['泥滩', 'Clay Flats'], highway: ['大道', 'Highway'], path: ['小径', 'Footpath'], cliffway: ['栈道', 'Cliff Walkway'], causeway: ['长堤', 'Causeway'],
+      cliff: ['悬崖', 'Cliffs'], tundra: ['冻原', 'Tundra'], alpine: ['高山草甸', 'Mountain Meadow'], loess: ['黄土高原', 'Loess Plateau'], alkali: ['盐碱地', 'Salt Flats'], karst: ['石峰林', 'Forest of Stone Peaks'], glacier: ['冰川', 'Glacier'], tidal: ['潮滩', 'Tidal Flats'], reef: ['珊瑚礁', 'Coral Reef'], hotspring: ['温泉', 'Hot Springs'], lava: ['火山', 'Volcano'], ash: ['火山', 'Volcano'],
+      slope: ['山坡', 'Hillside'], hill: ['丘陵', 'Hills'], ridgeway: ['山岗', 'Ridge'], valley: ['山谷', 'Valley'], gully: ['沟壑', 'Gullies'], clay: ['泥滩', 'Clay Flats'], highway: ['大道', 'Highway'], path: ['小径', 'Footpath'], cliffway: ['栈道', 'Cliff Walkway'], causeway: ['长堤', 'Causeway'],
       deep: ['大海', 'Open Sea'], shallow: ['水边', 'Water\'s Edge'], lake: ['湖上', 'On the Lake'], water: ['河边', 'Riverside'], beach: ['海滩', 'Seashore'],
       sand: ['河滩', 'Sandbank'], desert: ['大漠', 'Great Desert'], steppe: ['草原', 'Steppe'], marsh: ['沼泽', 'Marshland'], snow: ['雪原', 'Snowfield'],
       rock: ['山脚', 'Foothills'], mountain: ['群山', 'Mountains'], peak: ['高峰', 'High Peaks'], falls: ['瀑布', 'Waterfall'], road: ['路上', 'On the Road'],

@@ -24,6 +24,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `shapes.js` | the geometry: forms, floors, star polygons, yin and yang, house plans |
 | `styles.js` | the peoples and schools, each with its own geometry and colours |
 | `build.js` | houses on any plan with roofs to fit, and land divided among them |
+| `life.js` | every plant, beast and person, a line each: where it lives, how warm it likes it, how common it is |
 | `trades.js` | what villages live by, from the field to the shop: silk, pottery, wine, tea, paper, salt... |
 | `ruin.js` | what time, war and fire leave |
 | `places.js` | cities, villages, temples, sects, caves, tombs, the roads and the Long Wall |

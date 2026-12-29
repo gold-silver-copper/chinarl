@@ -25,7 +25,6 @@ const GROUND = {
   mountain: { ...noun('山', 'shān', 'mountain'), drawn: '山山岭岳', blocks: true },
   peak: { ...noun('峰', 'fēng', 'peak'), drawn: '峰峰巅', blocks: true },
   snow: { ...noun('雪', 'xuě', 'snow'), drawn: '雪' },
-  ice: { ...noun('冰', 'bīng', 'ice'), drawn: '冰' },
   // What people have made of it.
   road: { ...noun('路', 'lù', 'road'), drawn: '路路道' },
   street: { ...noun('街', 'jiē', 'street'), drawn: '街' },
@@ -84,6 +83,26 @@ const GROUND = {
   plaque: { ...noun('匾', 'biǎn', 'plaque'), drawn: '匾', blocks: true, hides: true },
   finial: { ...noun('吻', 'wěn', 'roof dragon'), drawn: '吻' },
   couplet: { ...noun('联', 'lián', 'door couplet'), drawn: '联', blocks: true, hides: true },
+  // Rarer country.
+  tundra: { ...noun('冻', 'dòng', 'frozen ground'), drawn: '冻冻雪' },
+  alpine: { ...noun('甸', 'diàn', 'mountain meadow'), drawn: '甸草' },
+  loess: { ...noun('塬', 'yuán', 'loess plateau'), drawn: '塬土' },
+  alkali: { ...noun('碱', 'jiǎn', 'alkali flat'), drawn: '碱' },
+  karst: { ...noun('峦', 'luán', 'steep green peak'), drawn: '峦峦岫', blocks: true, hides: true },
+  glacier: { ...noun('冰', 'bīng', 'glacier'), drawn: '冰冰雪', blocks: true },
+  tidal: { ...noun('潮', 'cháo', 'tidal flat'), drawn: '潮沙泥', wet: true },
+  reef: { ...noun('礁', 'jiāo', 'reef'), drawn: '礁水', blocks: true, wet: true },
+  hotspring: { ...noun('汤', 'tāng', 'hot spring'), drawn: '汤', wet: true },
+  lava: { ...noun('熔', 'róng', 'lava'), drawn: '熔', blocks: true },
+  crater: { ...noun('焰', 'yàn', 'crater'), drawn: '焰熔', blocks: true },
+  // Walls by what the country has to build with.
+  logs: { ...noun('木', 'mù', 'log wall'), drawn: '木', blocks: true, hides: true },
+  masonry: { ...noun('砌', 'qì', 'dry-stone wall'), drawn: '砌', blocks: true, hides: true },
+  wattle: { ...noun('篱', 'lí', 'bamboo wall'), drawn: '篱', blocks: true, hides: true },
+  shingle: { ...noun('椽', 'chuán', 'shingled roof'), drawn: '椽' },
+  slate: { ...noun('板', 'bǎn', 'slate roof'), drawn: '板' },
+  sod: { ...noun('草', 'cǎo', 'turf roof'), drawn: '草' },
+  pier: { ...noun('栈', 'zhàn', 'pier'), drawn: '栈' },
   // Under it.
   cavern: { ...noun('穴', 'xué', 'cave floor'), drawn: '穴石土' },
   stone: { ...noun('岩', 'yán', 'bedrock'), drawn: '岩', blocks: true, hides: true },
@@ -418,7 +437,6 @@ const WHO = {
 };
 const hostile = who => WHO[who].tone === 'foe';
 
-const GROUNDS = Object.keys(GROUND), THINGS = Object.keys(THING);
 
 const GEAR = {
   sword: noun('铁剑', 'tiějiàn', 'iron sword'),

@@ -88,3 +88,45 @@ Object.assign(HOUSES.inn, { sign: 'wine' });
 Object.assign(HOUSES.shop, { sign: 'cloth', has: ['shelf', 'scales', 'cloth', 'table', 'teapot', 'bowl'] });
 Object.assign(HOUSES.healer, { sign: 'medicine', has: ['medicine', 'mortar', 'shelf', 'scales', 'bed', 'ginseng'] });
 Object.assign(HOUSES.smithy, { has: ['forge', 'anvil', 'hammer', 'charcoal', 'sword', 'plough'], sign: 'hammer' });
+// What a town has besides.
+Object.assign(HOUSES, {
+  tailor: { has: ['衣', 'satin', '尺', '衣', '镜', 'cloth'], who: ['裁'], roof: ['tiles'], sign: '衣' },
+  butcher: { has: ['肉', '肉', 'knife', '桶', '肉'], who: ['屠'], roof: thatch, sign: 'knife' },
+  bakery: { has: ['stove', '饼', '糕', '饼', '糖', 'table'], who: ['cook'], roof: thatch, sign: '饼' },
+  noodles: { has: ['锅', '面', 'table', 'bench', '饺', '醋', 'bench'], who: ['cook', 'child'], roof: thatch, sign: '面' },
+  oilshop: { has: ['油', '油', '碾', '油', '醋'], who: ['merchant'], roof: ['tiles'], sign: '油' },
+  hatter: { has: ['帽', '靴', '鞋', '帽', '柜'], who: ['裁'], roof: ['tiles'], sign: '帽' },
+  umbrellas: { has: ['伞', '扇', '伞', '扇', '柜'], who: ['woman'], roof: ['tiles'], sign: '伞' },
+  jeweller: { has: ['珠', 'jade', '冠', '镜', '柜', '珠'], who: ['merchant'], roof: ['tiles'], sign: '珠' },
+  bank: { has: ['钱', '算', '柜', '钱', 'scales', 'table'], who: ['账'], roof: ['tiles'], sign: '钱' },
+  pawnshop: { has: ['柜', '瓶', '衣', '钱', 'sword', '镜'], who: ['账', 'beggar'], roof: ['tiles'], sign: '钱' },
+  instruments: { has: ['琵', '笛', 'zither', 'drum', '锣'], who: ['乐'], roof: ['tiles'], sign: '琵' },
+  brothel: { has: ['毯', '琵', 'wine', '镜', 'screen', 'bed'], who: ['舞', '乐', 'scholar'], roof: ['tiles'], sign: 'lantern' },
+  gambling: { has: ['table', '钱', 'bench', 'wine', 'table', '钱'], who: ['swordsman', '贩', 'beggar'], roof: ['tiles'], sign: 'lantern' },
+  bathhouse: { has: ['盆', '桶', 'jar', 'bench', '盆', '衣'], who: ['elder', '仆'], roof: ['tiles'], sign: '桶' },
+  boxing: { has: ['spear', '毯', '毯', 'drum', 'halberd', '毯'], who: ['拳', 'disciple', 'disciple'], roof: ['tiles'], sign: 'banner' },
+  yamen: { has: ['table', '鞭', 'drum', 'screen', 'book', 'chain'], who: ['官', '吏', '捕'], roof: ['tiles'], sign: 'drum' },
+  gaol: { has: ['mat', 'chain', 'mat', 'chain', '桶'], who: ['prisoner', '捕'], roof: ['tiles'] },
+  guild: { has: ['算', 'table', '椅', '椅', 'scales', '钱'], who: ['merchant', '牙', '胡'], roof: ['tiles'], sign: 'banner' },
+  godhouse: { has: ['incense', 'candle', '幡', '铃', 'mat'], who: ['香'], roof: ['tiles'], sign: 'censer' },
+  fortune: { has: ['符', 'table', '铃', '算', 'incense'], who: ['卜'], roof: thatch, sign: '幡' },
+  alchemist: { has: ['forge', '丹', '丹', 'medicine', '瓶', '符'], who: ['daoist'], roof: ['tiles'], sign: '瓶' },
+  stables: { has: ['trough', 'hay', 'saddle', '鞭', 'hay'], who: ['仆', 'horse', 'horse'], roof: ['thatch'] },
+  arsenal: { has: ['弩', '箭', '炮', '箭', '弩', 'shield'], who: ['弓', '哨'], roof: ['tiles'] },
+  warehouse: { has: ['筐', '筐', '袋', '筐', '袋', '缆', '筐'], who: ['挑'], roof: thatch },
+  sailmaker: { has: ['帆', '缆', '帆', 'loom'], who: ['weaver'], roof: thatch, sign: '缆' },
+  shipwright: { has: ['舟', 'timber', '桅', 'saw', '锚'], who: ['木'], roof: thatch },
+  toolshed: { has: ['锄', '镰', '耙', 'plough', '篮', '袋'], who: ['佣'], roof: ['thatch'] },
+  henhouse: { has: ['窝', '窝', '蛋', '窝', '蛋'], who: ['hen', '雏', 'hen'], roof: ['thatch'] },
+  birdshop: { has: ['笼', '笼', '笼', '笼'], who: ['elder', 'child'], roof: ['tiles'], sign: '笼' },
+  cabin: { has: ['hide', 'bed', 'stove', '箭', '肉', 'axe'], who: ['hunter'], roof: ['shingle'] },
+  cookhouse: { has: ['stove', '锅', '勺', 'bowl', '篮', '盘', '杯'], who: ['cook'], roof: ['tiles'] },
+  starroom: { has: ['仪', '尺', 'book', 'painting', '仪'], who: ['scholar', 'daoist'], roof: ['tiles'] },
+});
+Object.assign(HOUSES.home, { has: ['bed', 'table', 'stove', '柜', '椅', 'jar', '枕', '锅', 'chest', '篮', 'bench', '盆', '杯'], who: ['父', '母', 'farmer', 'woman', 'child', 'elder', '兄', '姐', '弟', '妹', '婴', 'nurse'] });
+Object.assign(HOUSES.manor, { has: ['bed', 'screen', '椅', '瓶', '毯', 'book', '镜', '柜', 'zither', '扇'], who: ['scholar', 'woman', '仆', '婢', '孕', '娘'] });
+
+// What the towns of each country are built of: [walls, roofs].
+const BUILT = {
+  forest: ['logs', ['shingle', 'shingle', 'sod']], heights: ['masonry', ['slate', 'slate', 'sod']], loess: ['earth', ['sod', 'thatch']], south: ['wattle', ['thatch', 'thatch', 'tiles']],
+};

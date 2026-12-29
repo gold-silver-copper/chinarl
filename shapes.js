@@ -94,6 +94,14 @@ const PLANS = {
   // Two halls joined at the waist, as the character 工.
   gong: (x, y, w, h) => y < h * 0.36 || y >= h * 0.64 || Math.abs(x - (w - 1) / 2) <= w * 0.2,
   cross: (x, y, w, h) => (x >= w * 0.24 && x < w * 0.76) || (y >= h * 0.24 && y < h * 0.76),
+  // A corner house, one with a wing behind, and one of four petals.
+  ell: (x, y, w, h) => x < (w >> 1) + 2 || y >= Math.floor(h * 0.45),
+  tee: (x, y, w, h) => y < (h >> 1) + 2 || Math.abs(x - (w - 1) / 2) <= w * 0.24,
+  petals: (x, y, w, h) => {
+    const a = Math.abs(x - (w - 1) / 2) / (w / 2), b = Math.abs(y - (h - 1) / 2) / (h / 2);
+    return Math.min(Math.hypot(a - 0.42, b), Math.hypot(a, b - 0.42)) < 0.56;
+  },
+  hexagon: (x, y, w, h) => Math.abs(y - (h - 1) / 2) <= h / 2 - 0.55 * Math.max(0, Math.abs(x - (w - 1) / 2) - w * 0.22) * 1.6,
   // Rooms round a court: 口 closed, 凵 open to the south.
   court: (x, y, w, h) => x < 4 || y < 4 || x >= w - 4 || y >= h - 4,
   wings: (x, y, w, h) => y < Math.ceil(h * 0.5) || x < 4 || x >= w - 4,

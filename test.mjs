@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'ruin', 'world', 'tour', 'look', 'cedict'];
+const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'ruin', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -160,6 +160,24 @@ test('every world has some of everything', () => {
   }
 });
 
+test('all that lives has a place that it is met in, and all places have life', () => {
+  for (const [map, things] of [[G.FLORA, G.THING], [G.FAUNA, G.WHO], [G.FOLK, G.WHO]]) for (const [place, list] of Object.entries(map)) {
+    assert.ok(list.length, place);
+    for (const e of list) assert.ok(things[e.key] && e.often > 0, `${place}: ${e.key}`);
+  }
+  for (const home of Object.keys(G.TEEMING)) assert.ok(G.FAUNA[home], `nothing lives in ${home}`);
+  // Wherever something could grow, something does, from the snows to the far south.
+  for (const place of ['wood', 'under', 'open', 'shore', 'marsh', 'farm']) for (let warm = -10; warm <= 100; warm += 5) assert.ok(G.flora(place, warm, 0.5), `${place} at ${warm}`);
+});
+
+test('beasts keep to their own country, and birds out of houses', () => {
+  for (const w of worlds.slice(0, 2)) for (const a of w.actors) {
+    const g = Object.values(G.GROUND)[w.ground[a.y * G.WIDE + a.x]], who = G.WHO[a.who];
+    if (who.swims) assert.ok(g.wet && g.blocks, `${who.en} on ${g.en}`);
+    if (who.flies) assert.equal(w.house[a.y * G.WIDE + a.x], 0, who.en);
+  }
+});
+
 test('every trade and every house has what is there to have', () => {
   for (const [name, t] of Object.entries(G.TRADES)) {
     for (const thing of [...t.crops, ...t.yard]) assert.ok(G.THING[thing], `${name}: ${thing}`);
@@ -183,11 +201,11 @@ test('no two villages of a world live by the same trade, and a world shows most 
     for (const g of new Set(w.ground)) for (const c of grounds[g].drawn) shown.add(c);
     for (const t of new Set(w.thing)) if (t) shown.add(things[t - 1].zh);
     for (const a of w.actors) shown.add(G.WHO[a.who].glyph);
-    assert.ok(shown.size > 280, `${w.seed} shows ${shown.size} characters`);
+    assert.ok(shown.size > 440, `${w.seed} shows ${shown.size} characters`);
     shown.forEach(c => every.add(c));
   }
   assert.ok(all.size >= 10, [...all].join());
-  assert.ok(every.size > 330, `${every.size} characters in all`);
+  assert.ok(every.size > 560, `${every.size} characters in all`);
   console.log(`characters in six worlds: ${every.size}`);
 });
 

@@ -1,0 +1,245 @@
+// The second round (`ux.html?set=2&ux=1`): one thumb, and up to eight things
+// round me. All six share BASE; what differs is how one of the eight is chosen.
+
+const KEYS8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+const VERB = { 打: 'strike', 问: 'talk to', 看: 'look at' };
+const verbOf = (one, what) => what.tone === 'foe' ? '打' : one && QUOTES.people[one.who] && !one.greeted ? '问' : '看';
+const rankOf = t => '打问看'.indexOf(t.verb) * 10 + (t.one ? 0 : 5);
+
+// What is on the eight tiles beside me.
+function eight() {
+  const { me } = world;
+  return KEYS8.flatMap(([dx, dy]) => {
+    const [x, y] = [me.x + dx, me.y + dy], one = world.standing(x, y);
+    if (!world.sees(x, y) || (!one && (!world.tile(x, y).thing || world.roof(x, y)))) return [];
+    const what = world.seen(x, y);
+    return what ? [{ x, y, dx, dy, one, what, verb: verbOf(one, what), key: what.noun.zh }] : [];
+  });
+}
+const ranked = list => list.map((t, i) => [t, i]).sort((a, b) => rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]).map(([t]) => t);
+
+const BASE = {
+  init() {
+    this.told = new Map(); this.k = this.was = null;
+    this.eye = touch(el('eye3', make('span', { textContent: '译', lang: 'zh' })), { tap: () => this.gloss(!this.on), hold: () => this.gloss(true), end: (x, y, dx, dy, held) => held && this.gloss(false) });
+    root.append(this.eye, this.ui = el('ui'));
+    this.on = false;
+    this.build?.();
+  },
+  // The first thing to do to someone or something, wherever it is.
+  act(t) {
+    this.shut();
+    const near = Math.max(Math.abs(t.x - world.me.x), Math.abs(t.y - world.me.y)) <= 1;
+    if (t.verb === '打') near ? (world.strike(world.me, t.one, now), world.go(0, 0, now)) : send([t.x, t.y]);
+    else if (t.verb === '问') near ? (world.greet(t.one, now), world.go(0, 0, now)) : send([t.one.x, t.one.y]);
+    else this.look(t.what);
+  },
+  tap(x, y) {
+    const { me } = world;
+    if (x === me.x && y === me.y) { root.append(el('card3 pop self3', lives(), gear(), el('row', button('图', 'map', openMap), button('记', 'said', () => { this.shut(); root.append(el('card3 pop', history(12))); }), button('看', 'watch', () => begin(!!tour)), button('新', 'new', anew)))); return true; }
+    const t = eight().find(t => t.x === x && t.y === y);
+    if (t && !(t.one && t.verb === '看')) return this.act(t), true;
+  },
+  look(what) { this.shut(); root.append(el('card3 pop', dict({ text: what.noun.zh, at: 0, noun: what.noun }))); },
+  word(what) { this.shut(); root.append(el('card3 pop', dict(what))); },
+  place(zh, en) { root.querySelector('.land')?.remove(); const p = el('land', el('zh', ...words(zh)), make('small', { textContent: en })); root.append(p); gone(p, 2200); },
+  say(line, kind) {
+    if (kind === 'arrive' || kind === 'sight') return;
+    if (kind === 'deed') { root.querySelector('.hit')?.remove(); return gone(pin(el('hit', ...wordsIn(line)), [world.me.x, world.me.y - 1], { up: 22 }), 1200); }
+    root.querySelector('.bubble, .sky')?.remove();
+    const small = make('small', { textContent: line.from }), en = make('p', { textContent: englishOf(line).replace(/^[^:]{1,20}: /, '') });
+    const e = kind === 'speech' ? pin(el('bubble', el('zh', ...words(line.zh.slice(2).map(r => r[0]).join(''))), small, en), speaker(line), { up: 26 }) : el('sky', el('zh', ...wordsIn(line)), small, en);
+    if (kind !== 'speech') root.append(e);
+    gone(e, long(line) + 2200);
+  },
+  life(n) {
+    if (this.was !== null && n < MY_LIFE) { this.bar ??= pin(el('hurt3'), world.me, { up: -22, keep: -99 }); this.bar.style.setProperty('--left', `${n / MY_LIFE * 100}%`); }
+    if (n === MY_LIFE) (this.bar?.remove(), this.bar = null);
+    this.was = n;
+  },
+  gloss(on) {
+    this.on = on; this.eye.classList.toggle('on', on);
+    for (const l of root.querySelectorAll('.label')) l.remove();
+    if (!on) return;
+    for (const t of about(9).slice(0, 24)) pin(el(`label ${t.what.tone}`, make('i', { textContent: t.what.noun.pinyin }), make('small', { textContent: t.what.noun.en })), t.one ?? [t.x, t.y], { up: -13, keep: 2 });
+    place(); this.sift('.label');
+  },
+  // Of labels that would lie on one another, the nearer to me is kept.
+  sift(what) { const taken = [...root.querySelectorAll('.eye3, .ui > *, .bubble, .sky, .card3')].map(e => e.getBoundingClientRect()); for (const l of root.querySelectorAll(what)) { const b = l.getBoundingClientRect(); if (taken.some(t => t.width && b.left < t.right - 2 && t.left < b.right - 2 && b.top < t.bottom - 2 && t.top < b.bottom - 2)) l.remove(); else taken.push(b); } },
+  // Whatever I pass says what it is, in passing.
+  pass() {
+    for (const t of about(3)) {
+      const near = Math.max(Math.abs(t.x - world.me.x), Math.abs(t.y - world.me.y)), last = this.told.get(t.what.noun.zh) ?? -99;
+      if (near > 2 || world.turn - last < 45 || root.querySelectorAll('.tag').length > 3) continue;
+      this.told.set(t.what.noun.zh, world.turn);
+      gone(pin(el('tag', ...words(t.what.noun.zh, t.what.tone, t.what.noun), make('small', { textContent: t.what.noun.en })), t.one ?? [t.x, t.y], { up: 15 }), 1900);
+    }
+    place(); this.sift('.tag');
+  },
+  each() {
+    const k = `${world.turn} ${world.me.x} ${world.me.y} ${this.again ?? ''}`;
+    if (k === this.k) return;
+    this.k = k; this.near = eight(); this.draw?.();
+    if (this.on) this.gloss(true); else if (this.near.length < 5) this.pass();
+  },
+  async demo(t) {
+    await t.cap(this.intro); await t.wait(1900);
+    await t.walk(5, 0, 'Walking past things: each says what it is in English, and is quiet again.');
+    await t.meet('People speak over their own heads.');
+    await t.hold('.eye3', 'Hold 译 when lost: everything in sight explains itself.', 2300);
+    await t.tapMe('No button for me: I tap myself.'); await t.wait(1700); await t.close();
+    await trial(t, this);
+    await t.cap('And with everything moving: a real fight.');
+    await brawl(t, this);
+  },
+};
+const chip3 = (t, cls, ...kids) => { const e = touch(el(`${cls} v${'打问看'.indexOf(t.verb)}`, ...kids), { tap: () => D.act(t), hold: () => D.look(t.what) }); e.dataset.k = t.key; return e; };
+const Z = (tag, text) => make(tag, { textContent: text, lang: 'zh' });
+
+const THUMBS = [
+  { // 1. One row, the likeliest first; the rest is a swipe away.
+    intro: 'A row of verb and noun, the most pressing first. It scrolls.',
+    build() { this.ui.className = 'ui row3'; },
+    draw() {
+      const near = ranked(this.near), far = about(7).filter(t => t.one && !near.some(n => n.one === t.one)).map(t => ({ ...t, verb: verbOf(t.one, t.what), key: t.what.noun.zh })).filter(t => t.verb !== '看').slice(0, 3);
+      this.ui.replaceChildren(...[...near, ...far].map(t => chip3(t, 'chip3', el('zh', Z('b', t.verb), Z('span', t.key)), make('small', { textContent: `${VERB[t.verb]} ${t.what.noun.en}` }))));
+      this.ui.scrollLeft = 0;
+    },
+    async reach(h, t) { const e = h.item(t.key); if (!e) return false; const b = e.getBoundingClientRect(); if (b.right > innerWidth - 4 || b.left < 0) { await h.go(b.left > 0 ? innerWidth - 70 : 70, innerHeight - 46, 260); await h.press(50); this.ui.scrollBy({ left: b.left - 60, behavior: 'smooth' }); await h.slideTo(clamp(h.at[0] - (b.left - 60), 30, innerWidth - 30), h.at[1], 300); h.swipes++; await h.liftOff(); await h.wait(350); } return h.tapItem(t.key); },
+  },
+  { // 2. A pad whose keys are the tiles about me.
+    intro: 'Nine keys, laid out as the ground is: what is on my left is the left key. An empty way is a step.',
+    build() { this.ui.className = 'ui pad3'; },
+    draw() {
+      const { me } = world;
+      this.ui.replaceChildren(...[[-1, -1], [0, -1], [1, -1], [-1, 0], [0, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([dx, dy]) => {
+        const t = this.near.find(t => t.dx === dx && t.dy === dy);
+        if (t) return chip3(t, 'key3', Z('span', t.what.glyph ?? t.key), make('small', { textContent: t.what.noun.en.split(' ').at(-1).slice(0, 8) }));
+        if (!dx && !dy) return touch(el('key3 mid3', Z('span', '等'), make('small', { textContent: 'wait' })), { tap: () => world.go(0, 0, now) });
+        const way = !(dx && dy) && world.open('me', me.x + dx, me.y + dy);
+        return touch(el(`key3 ${way ? 'way3' : 'no3'}`, make('b', { textContent: way ? { '0,-1': '▲', '0,1': '▼', '-1,0': '◀', '1,0': '▶' }[`${dx},${dy}`] : '' })), { tap: () => way && (this.shut(), world.go(dx, dy, now)) });
+      }));
+    },
+    reach: (h, t) => h.tapItem(t.key),
+  },
+  { // 3. All of them at once, in two short rows, and nothing when there is nobody.
+    intro: 'Nothing on the screen until something is beside me; then all of it at once, four to a row.',
+    build() { this.ui.className = 'ui grid3'; },
+    draw() { this.ui.replaceChildren(...ranked(this.near).map(t => chip3(t, 'cell3', el('zh', Z('b', t.verb), Z('span', t.what.glyph ?? t.key)), make('small', { textContent: t.what.noun.en.split(' ').at(-1).slice(0, 9) })))); },
+    reach: (h, t) => h.tapItem(t.key),
+  },
+  { // 4. No buttons: when it is crowded I am shown it from nearer.
+    intro: 'No buttons at all. When there are several about me the view comes in, until the tiles are the size of a thumb.',
+    build() { zoom = 0; },
+    draw() {
+      const n = this.near.length, close = this.close_ ? n > 1 : n > 2;
+      if (close !== this.close_) (this.close_ = close, zoom = close ? 3 : 0);
+      for (const l of root.querySelectorAll('.verb3')) l.remove();
+      if (close) for (const t of this.near) pin(el(`verb3 v${'打问看'.indexOf(t.verb)}`, Z('b', t.verb), make('small', { textContent: t.what.noun.en.split(' ').at(-1).slice(0, 8) })), t.one ?? [t.x, t.y], { up: -23, keep: 2 });
+    },
+    async reach(h, t) { await h.go(...spotOf(t.x, t.y), 340); h.size(TILE * scale()); await h.press(70); await h.lift(); return true; },
+  },
+  { // 5. One button that knows the likeliest thing; a slide from it means another.
+    intro: 'One button, always in one place. Tap: the obvious thing. Slide from it towards someone: them.',
+    build() {
+      this.ui.className = 'ui one3';
+      this.pick = null;
+      const at = (dx, dy) => Math.hypot(dx, dy) < 26 ? null : KEYS8.map(k => [k, (k[0] * dx + k[1] * dy) / Math.hypot(...k)]).sort((a, b) => b[1] - a[1])[0][0];
+      const aim = (dx, dy) => { const k = at(dx, dy); this.pick = k && { k, t: this.near.find(t => t.dx === k[0] && t.dy === k[1]) }; this.rose(true); };
+      this.btn = touch(el('btn3'), { tap: () => this.best && this.act(this.best), hold: () => this.rose(true), move: (x, y, dx, dy) => aim(dx, dy), end: () => { const { pick } = this; this.pick = null; this.rose(false); if (pick?.t) this.act(pick.t); else if (pick && !(pick.k[0] && pick.k[1])) world.go(...pick.k, now); } });
+      this.ui.append(this.btn);
+    },
+    rose(on) {
+      for (const e of this.ui.querySelectorAll('.petal3')) e.remove();
+      this.mark?.remove();
+      if (on) for (const t of this.near) { const hot = this.pick?.t === t, e = el(`petal3 v${'打问看'.indexOf(t.verb)} ${hot ? 'on' : ''}`, Z('span', t.what.glyph ?? t.key), make('small', { textContent: t.what.noun.en.split(' ').at(-1).slice(0, 8) })), r = 92 / Math.hypot(t.dx, t.dy); e.style.translate = `${t.dx * r}px ${t.dy * r}px`; this.ui.append(e); if (hot) this.mark = pin(el('mark'), [t.x, t.y], { up: null, keep: -99 }); }
+      const t = this.pick?.t ?? (this.pick ? null : this.best);
+      this.btn.replaceChildren(Z('b', t ? t.verb : this.pick ? '走' : '等'), Z('span', t ? t.key : ''), make('small', { textContent: t ? `${VERB[t.verb]} ${t.what.noun.en}` : this.pick ? 'step' : 'nothing near' }));
+      if (t) this.btn.dataset.k = t.key; else delete this.btn.dataset.k;
+      this.btn.className = `btn3 v${t ? '打问看'.indexOf(t.verb) : 9}`;
+    },
+    draw() { this.best = ranked(this.near)[0]; this.rose(false); },
+    async reach(h, t) {
+      const b = this.btn.getBoundingClientRect(); h.size(this.best?.key === t.key ? b.width : 48);
+      await h.go(b.left + b.width / 2, b.top + b.height / 2, 260); await h.press(70);
+      if (this.best?.key !== t.key) { const n = Math.hypot(t.dx, t.dy), [x, y] = h.at; await h.slideTo(x + t.dx / n * 62, y + t.dy / n * 62, 260); h.swipes++; await h.wait(180); }
+      await h.lift(); return true;
+    },
+  },
+  { // 6. First what to do, then to whom.
+    intro: 'Three keys that never move: 打 strike, 问 talk, 看 look, and how many there are of each. One: it is done. Several: it asks which.',
+    build() { this.ui.className = 'ui verbs3'; this.open = null; },
+    draw() {
+      const by = v => this.near.filter(t => t.verb === v);
+      if (this.open && by(this.open).length < 2) this.open = null;
+      this.ui.replaceChildren(...(this.open ? [el('list3', ...by(this.open).map(t => chip3(t, 'item3', Z('span', t.key), make('small', { textContent: t.what.noun.en }))))] : []),
+        el('three3', ...Object.keys(VERB).map((v, i) => { const n = by(v).length, e = touch(el(`verb6 v${i} ${n ? '' : 'none'} ${this.open === v ? 'on' : ''}`, Z('b', v), make('small', { textContent: `${VERB[v].split(' ')[0]}${n > 1 ? ' ' + n : ''}` })), { tap: () => { if (n === 1) (this.open = null, this.act(by(v)[0])); else if (n) (this.open = this.open === v ? null : v, this.draw()); } }); e.dataset.v = v; return e; })));
+    },
+    async reach(h, t) { if (this.open !== t.verb || !h.item(t.key)) await h.tapOn(this.ui.querySelector(`[data-v="${t.verb}"]`)); return this.near.filter(o => o.verb === t.verb).length > 1 && this.open ? h.tapItem(t.key) : true; },
+  },
+].map(d => Object.assign(Object.create(null), BASE, d));
+
+// ------------------------------------------------------------ the same crowd for all
+
+// Eight about me, who stand still while each design is asked for six of them.
+const CROWD = [['wolf', 1], ['well', 0], ['scholar', 1], ['child', 1], ['merchant', 1], ['lantern', 0], ['dog', 1], ['stele', 0]];
+const ASKED = ['wolf', 'child', 'stele', 'merchant', 'well', 'scholar'];
+function stage() {
+  const { me } = world, free = (x, y) => KEYS8.concat([[0, 0]]).every(([a, b]) => { const t = world.tile(x + a, y + b), o = world.standing(x + a, y + b); return t && !t.house && !t.thing && (!o || o === me) && world.open('me', x + a, y + b); });
+  let spot = null;
+  for (let r = 0; r < 40 && !spot; r++) for (let y = me.y - r; y <= me.y + r && !spot; y++) for (let x = me.x - r; x <= me.x + r; x++) if (Math.max(Math.abs(x - me.x), Math.abs(y - me.y)) === r && free(x, y)) { spot = [x, y]; break; }
+  if (!spot) return null;
+  world.at.delete(me.y * WIDE + me.x); world.walk(me, ...spot, now); me.from = [...spot]; me.life = MY_LIFE;
+  world.think = () => {};
+  // (On bare earth, for on snow a well can hardly be seen.)
+  for (const [a, b] of [...KEYS8, [0, 0]]) world.put(me.x + a, me.y + b, 'soil', null);
+  const made = {};
+  CROWD.forEach(([who, alive], i) => { const [x, y] = [me.x + KEYS8[i][0], me.y + KEYS8[i][1]]; if (alive) { made[who] = world.arrive(who, x, y); if (made[who]) (made[who].life = who === 'wolf' ? 1 : 9, made[who].greeted = false); } else world.put(x, y, undefined, who); });
+  world.look(0); world.turn++;
+  return { spot, made };
+}
+async function trial(h, d) {
+  await h.close();
+  for (const e of root.querySelectorAll('.bubble, .sky, .tag')) e.remove();
+  await h.cap('Now the hard part: eight things round me at once.');
+  const s = stage(); if (!s) return tell('miss', 'no open ground');
+  await h.wait(1900);
+  let clear = 0, all = 0;
+  for (let y = 8; y < innerHeight; y += 16) for (let x = 8; x < innerWidth; x += 16) { all++; const e = document.elementFromPoint(x, y); if (e === $('map') || e?.closest('.tag')) clear++; }
+  Object.assign(h, { taps: 0, swipes: 0, travel: 0, least: 999, bits: 0, right: 0, slips: 0, timing: true });
+  // (The thumb rests low on the right.)
+  await h.go(innerWidth - 80, innerHeight - 110, 200); h.travel = 0; h.bits = 0;
+  for (const who of ASKED) {
+    const noun = (WHO[who] ?? THING[who]), t = d.near.find(t => t.what.noun === noun || t.key === noun.zh);
+    if (!t) { tell('miss', `${who} is not there`); continue; }
+    await h.cap(`${VERB[t.verb][0].toUpperCase()}${VERB[t.verb].slice(1)} the ${noun.en}.`);
+    const before = world.log.length, foe = s.made.wolf?.life;
+    const did = await d.reach(h, t);
+    await h.wait(650);
+    // Would a second tap, in the same place, have been for somebody else?
+    const now_ = document.elementFromPoint(...h.pressed)?.closest('[data-k]')?.dataset.k;
+    if (now_ && now_ !== t.key) h.slips++;
+    const text = world.log.slice(before).map(l => l.zh.map(r => r[0]).join('')).join(), card = root.querySelector('.card3')?.textContent ?? '';
+    const ok = t.verb === '打' ? s.made.wolf.life < foe : t.verb === '问' ? t.one.greeted && text.includes(noun.zh) : card.includes(noun.zh);
+    if (did && ok) h.right++; else tell('miss', `${VERB[t.verb]} ${noun.en}`);
+    await h.wait(900);
+    for (const e of root.querySelectorAll('.bubble')) e.remove();
+    d.shut();
+  }
+  h.timing = false;
+  tell('score', JSON.stringify({ right: `${h.right}/${ASKED.length}`, taps: h.taps, slides: h.swipes, slips: h.slips, travel: Math.round(h.travel), least: Math.round(h.least), bits: +h.bits.toFixed(1), cover: Math.round(100 * (1 - clear / all)) }));
+}
+async function brawl(h, d) {
+  const { me } = world, at = [];
+  for (const [a, b] of KEYS8) { const one = world.standing(me.x + a, me.y + b); if (one) (world.at.delete(one.y * WIDE + one.x), world.actors.splice(world.actors.indexOf(one), 1)); world.put(me.x + a, me.y + b, undefined, null); }
+  delete world.think;
+  for (const [dx, dy] of [[0, -1], [1, 0], [-1, 0]]) { if (at.length === 2) break; if (world.open('wolf', me.x + dx, me.y + dy) && !world.standing(me.x + dx, me.y + dy)) { const w = world.arrive('wolf', me.x + dx, me.y + dy); w.life = 3; at.push(w); } }
+  world.look(0); world.turn++; await h.wait(700);
+  for (let i = 0; i < 26 && at.some(w => w.life > 0); i++) {
+    const t = d.near.find(t => t.verb === '打');
+    if (t) await d.reach(h, t); else { await h.wait(120); if (!d.near.some(t => t.verb === '打')) world.go(0, 0, now); }
+    await h.wait(130);
+  }
+  if (!at.length) tell('miss', 'no wolves'); if (at.some(w => w.life > 0)) tell('miss', 'the wolves lived');
+  await h.wait(1500);
+}

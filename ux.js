@@ -2,8 +2,8 @@
 // `ux.html?ux=3#8` plays the third, and `&demo=1` shows it being used.
 // It takes the page's functions (main.js) and puts its own in their place.
 
-const ASK = new URLSearchParams(location.search), N = clamp(+(ASK.get('ux') ?? 1), 1, 10);
-const root = make('div', { id: 'ux', className: `ux${N}` });
+const ASK = new URLSearchParams(location.search), SET = +(ASK.get('set') ?? 1), N = clamp(+(ASK.get('ux') ?? 1), 1, SET === 2 ? THUMBS.length : 10);
+const root = make('div', { id: 'ux', className: SET === 2 ? `th th${N}` : `ux${N}` });
 document.body.append(root);
 const el = (cls, ...kids) => make('div', { className: cls }, ...kids.filter(k => k !== null && k !== undefined));
 const textOf = line => line.zh.map(r => r[0]).join('');
@@ -33,6 +33,7 @@ function touch(e, h) {
       clearTimeout(timer);
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
       if (touch.two) return;
+      if (u.type === 'pointercancel') return;
       if (held || moved) h.end?.(u.clientX, u.clientY, u.clientX - x0, u.clientY - y0, held);
       else h.tap?.(x0, y0, e);
     };
@@ -389,7 +390,7 @@ const DESIGNS = [
     },
   },
 ];
-const D = DESIGNS[N - 1];
+const D = (SET === 2 ? THUMBS : DESIGNS)[N - 1];
 D.shut = () => { for (const p of root.querySelectorAll('.pop')) p.remove(); };
 
 // ------------------------------------------------------------ in the page's place
@@ -400,7 +401,7 @@ showState = () => {
   if (tour) return;
   const site = world.site(), [zh, en] = world.place();
   if (toldPlace !== zh && (site || toldPlace === null || !world.site() )) { if (toldPlace === null || site || now - (showState.when ?? -9) > 6) (toldPlace = zh, showState.when = now, D.place?.(zh, en)); }
-  if (toldLife !== world.me.life) (toldLife !== null || N !== 1) && D.life?.(world.me.life), toldLife = world.me.life;
+  if (toldLife !== world.me.life) (toldLife !== null || SET === 2 || N !== 1) && D.life?.(world.me.life), toldLife = world.me.life;
 };
 showCard = () => { D.each?.(); place(); };
 handle = map => {
@@ -431,9 +432,18 @@ class Hand {
   stop() { if (this.off) return; this.off = true; this.e.remove(); tell('taken'); }
   wait(ms) { return new Promise((yes, no) => later(() => this.off ? no('taken') : yes(), ms)); }
   async cap(text) { if (text) (tell('cap', text), await this.wait(450)); }
-  async go(x, y, ms = 420) { this.e.style.transitionDuration = `${ms}ms`; this.e.style.translate = `${x}px ${y}px`; this.at = [x, y]; if (ms) await this.wait(ms + 40); }
+  // What it cost: how far it went, and how hard that was for its size (Fitts).
+  size(w) { this.least = Math.min(this.least, w); this.wide = w; }
+  item(k) { return root.querySelector(`[data-k="${k}"]`); }
+  async tapOn(e) { if (!e) return false; const b = e.getBoundingClientRect(); this.size(Math.min(b.width, b.height)); await this.go(...this.centre(e), 340); await this.press(70); await this.lift(); return true; }
+  tapItem(k) { return this.tapOn(this.item(k)); }
+  // (A swipe that lets go of nothing.)
+  async liftOff() { this.fire('pointercancel'); this.e.classList.remove('down'); await this.wait(80); }
+  async go(x, y, ms = 420) {
+    if (this.timing) { const far = Math.hypot(x - this.at[0], y - this.at[1]); this.travel += far; if (ms) this.bits += Math.log2(far / (this.wide || 48) + 1); } this.e.style.transitionDuration = `${ms}ms`; this.e.style.translate = `${x}px ${y}px`; this.at = [x, y]; if (ms) await this.wait(ms + 40);
+  }
   fire(type, on) { const [clientX, clientY] = this.at; (on ?? document.elementFromPoint(clientX, clientY) ?? document.body).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, clientX, clientY, pointerId: 7, pointerType: 'touch', isPrimary: true, button: 0 })); }
-  async press(ms = 90) { this.e.classList.add('down'); this.fire('pointerdown'); await this.wait(ms); }
+  async press(ms = 90) { if (this.timing) this.taps++; this.pressed = [...this.at]; this.e.classList.add('down'); this.fire('pointerdown'); await this.wait(ms); }
   async lift() { this.fire('pointerup'); this.e.classList.remove('down'); await this.wait(160); }
   find(what) { const all = [...document.querySelectorAll(what)].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight; }); return all[0]; }
   centre(e) { const b = e.getBoundingClientRect(); return [clamp(b.left + b.width / 2, 3, innerWidth - 3), clamp(b.top + b.height / 2, 3, innerHeight - 3)]; }

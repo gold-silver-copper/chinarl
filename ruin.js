@@ -13,7 +13,7 @@ const Ruins = {
       const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
       if (t.house && !fallen.has(t.house)) continue;
       if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
-      const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
+      const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze', 'logs', 'masonry', 'wattle'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
       if (built && much > 0.5) this.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
       else if (floor && much > 0.4 + 0.2 * c) this.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
       else if (floor && t.thing && THING[t.thing].blocks && c < 0.5) world.put(u, v, undefined, null);
@@ -24,6 +24,7 @@ const Ruins = {
     }
     // Nobody lives here any more, but for what likes it so.
     world.actors = world.actors.filter(a => a.x < x || a.y < y || a.x >= x + w || a.y >= y + h || !(world.at.delete(a.y * WIDE + a.x), true));
+    for (let i = 0; i < 3; i++) this.live(this.among('ruin'), x + this.upto(w), y + this.upto(h));
     for (const who of burnt ? ['crow', 'crow', 'crow', 'rat', 'beggar'] : ['fox', 'snake', 'owl', 'crow', 'ghost', 'toad', 'hedgehog', 'butterfly']) this.live(who, x + this.upto(w), y + this.upto(h));
   },
 

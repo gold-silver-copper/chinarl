@@ -240,8 +240,8 @@ class Builder {
       const grows = !bank && (trees ? (u - x) % 2 === 0 && (v - y) % 2 === 0 : wet ? (u + v) % 2 === 0 : (v - y) % 2 === 0);
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
-    if (this.random() < 0.5) this.live('farmer', x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough']));
+    if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough', '锄', '耙', '镰', '篮']));
   }
 
   pen(x, y, w, h, who, count) {
@@ -250,7 +250,12 @@ class Builder {
     this.put(x + (w >> 1), y + h - 1, 'soil', 'gate');
     this.stand(x + 1, y + 1, 'hay');
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
+    const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
+    if (young) for (let i = 0; i < 2; i++) { const a = this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3)); if (a) a.kept = true; }
   }
+
+  // Someone who is met in such a place (life.js).
+  among(place) { return drawn_(FOLK[place], this.random()).key; }
 
   // Men in rows.
   ranks(who, x, y, across, down) { for (let v = 0; v < down; v++) for (let u = 0; u < across; u++) this.live(who, x + u * 2, y + v * 2); }

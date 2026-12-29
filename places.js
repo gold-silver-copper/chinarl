@@ -19,6 +19,7 @@ const KINDS = {
   capital: ['京城', 'Capital'], village: ['村', 'Village'], monastery: ['寺', 'Monastery'], shrine: ['观', 'Daoist Temple'], sect: ['宗', 'Sect'], cult: ['教', 'Cult'],
   fortress: ['关', 'Fortress'], camp: ['寨', 'Stronghold'], tombs: ['陵', 'Tombs'], cave: ['洞', 'Cavern'],
   mine: ['矿山', 'Mine'], academy: ['书院', 'Academy'], altar: ['天坛', 'Altar of Heaven'], hermitage: ['庐', 'Hermitage'], mill: ['磨坊', 'Mill'], post: ['驿', 'Post House'], market: ['集', 'Market'], ruins: ['废墟', 'Ruins'], battlefield: ['古战场', 'Battlefield'],
+  garden: ['园', 'Garden'], harbour: ['港', 'Harbour'], grotto: ['石窟', 'Grottoes'], observatory: ['观星台', 'Observatory'], caravanserai: ['客栈', 'Caravanserai'], lodge: ['猎屋', 'Hunting Lodge'], bath: ['汤泉', 'Hot Baths'],
 };
 
 const ROADS = new Set(['road', 'street', 'bridge', 'path', 'highway', 'cliffway', 'causeway', 'lane']);
@@ -38,7 +39,7 @@ class Places extends Builder {
     // what a place wants near it.
     const of = (...names) => names.map(n => GROUNDS.indexOf(n));
     const damp = GROUNDS.filter(g => GROUND[g].wet && g !== 'marsh').map(g => GROUNDS.indexOf(g));
-    const kinds = { damp, high: of('mountain', 'peak', 'cliff'), water: of('water', 'lake', 'shallow', 'brook', 'great'), sea: of('deep', 'bay'), brook: of('brook'), clay: of('clay'), snow: of('snow'), dry: of('desert', 'steppe') };
+    const kinds = { damp, high: of('mountain', 'peak', 'cliff', 'karst', 'glacier', 'lava', 'crater'), water: of('water', 'lake', 'shallow', 'brook', 'great'), sea: of('deep', 'bay'), brook: of('brook'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'steppe') };
     this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(i => list.includes(world.ground[i]))]));
     this.sums.wood = this.summed(i => THING[THINGS[world.thing[i] - 1]]?.tree);
 
@@ -61,6 +62,11 @@ class Places extends Builder {
     this.site('camp', 2, [[28, 24]], 10, [0.04, 0.3], (...r) => 2 * wood(...r) + Math.min(high(...r), 0.2));
     this.site('tombs', 2, [[28, 22]], 10, [0.02, 0.3], (...r) => 0.6 * dry(...r) + 0.4 * wood(...r) + Math.min(high(...r), 0.1));
     this.site('village', 5, towns, 16, [0.12, 0.02], (...r) => 3 * Math.min(water(...r), 0.1) + 0.5 * wood(...r) - snow(...r) - dry(...r));
+    this.site('harbour', 1, [[33, 25], [29, 21]], 8, [0.12, 0.02], (...r) => 3 * Math.min(sea(...r), 0.3) - snow(...r));
+    this.site('garden', 1, [[41, 33], [35, 29]], 8, [0.2, 0.05], (...r) => Math.min(water(...r), 0.1) * 4 - snow(...r) - dry(...r));
+    this.site('grotto', 1, [[31, 15]], 8, [0.02, 0.95], (x, y, w, h) => Math.min(this.sum('high', x, y - 6, w, h) / (w * h), 0.9) - this.sum('high', x, y + h, w, 8) / (w * 8));
+    this.site('observatory', 1, [[23, 23]], 8, [0.02, 0.6], (...r) => 1.5 * Math.min(high(...r), 0.4) - snow(...r));
+    this.site('lodge', 4, [[17, 12]], 12, [0.03, 0.05], (...r) => wood(...r) + 0.7 * snow(...r) - dry(...r));
     this.site('mine', 2, [[25, 23]], 8, [0.04, 0.5], (...r) => 2 * Math.min(high(...r), 0.5) - snow(...r));
     this.site('academy', 1, [[35, 39]], 6, [0.05, 0.7], (...r) => wood(...r) + Math.min(water(...r), 0.1) - snow(...r) - dry(...r));
     this.site('altar', 1, [[31, 31], [27, 27]], 8, [0.02, 0.4], (...r) => 0.3 * wood(...r) - snow(...r));
@@ -68,6 +74,13 @@ class Places extends Builder {
     this.site('battlefield', 1, [[37, 29]], 6, [0.06, 0.1], (...r) => dry(...r) + 0.2 - wood(...r));
     this.site('mill', 4, [[15, 13]], 6, [0.45, 0.1], (x, y, w, h) => { const n = this.sum('damp', x, y, w, h); return this.sum('brook', x + 2, y + 2, w - 4, h - 4) > 5 ? 1 - Math.abs(n - 26) * 0.02 : -1; });
     this.site('hermitage', 4, [[13, 11]], 14, [0.02, 0.8], (...r) => 1.5 * Math.min(high(...r), 0.6) + 0.3 * wood(...r));
+    for (const { name, at: [x, y] } of land.wonders) {
+      const [kind, w, h, down] = { hot: ['bath', 19, 15, -7], oasis: ['caravanserai', 23, 17, 7] }[name] ?? [];
+      const box = [x - (w >> 1), y + down, w, h];
+      if (!kind || box[1] < 4 || box[1] + h > DEEP - 4 || box[0] < 4 || box[0] + w > WIDE - 4 || this.sites.some(s => box[0] < s.x + s.w + 3 && s.x < box[0] + w + 3 && box[1] < s.y + s.h + 3 && s.y < box[1] + h + 3)) continue;
+      if (this.sum('sea', ...box) || this.sum('high', ...box) > w * h * 0.75) continue;
+      this.found(kind, ...box);
+    }
     this.caves(5);
     this.roads();
     this.wayside();
@@ -82,6 +95,8 @@ class Places extends Builder {
       for (let y = 4; y < DEEP - h - 4; y += 3) for (let x = 4; x < WIDE - w - 4; x += 3) {
         if (this.sum('damp', x, y, w, h) > wet * w * h || this.sum('high', x, y, w, h) > steep * w * h || this.sum('sea', x, y, w, h)) continue;
         if (this.sites.some(s => x < s.x + s.w + gap && s.x < x + w + gap && y < s.y + s.h + gap && s.y < y + h + gap)) continue;
+        // (Nobody builds on a mountain of fire, or over a spring.)
+        if (this.land.wonders.some(({ name, at: [a, b] }) => { const far = name === 'volcano' ? 17 : 9; return a > x - far && a < x + w + far && b > y - far && b < y + h + far; })) continue;
         const good = score(x, y, w, h) + 0.08 * chance(this.world.seed, 72 + n, x, y);
         if (good > top) [best, top] = [[x, y], good];
       }
@@ -95,7 +110,7 @@ class Places extends Builder {
     const [zh, en] = KINDS[kind], [name, called] = this.names.pop() ?? ['无名', 'Nameless'];
     const site = { kind, x, y, w, h, mx: x + (w >> 1), my: y + (h >> 1), zh: name + zh, en: `${called} ${en}`, gate: [x + (w >> 1), y + h - 1], plan: null };
     this.sites.push(site);
-    this[kind]?.(site);
+    (kind === 'garden' ? this.park : this[kind])?.call(this, site);
     this.paint = 0;
     this.stream = false;
     return site;
@@ -160,6 +175,7 @@ class Places extends Builder {
       this.ranks('soldier', mx + 6, my + foot - 4, 2, 2);
     }
 
+    this.each(site, (x, y, dx, dy) => { if (inPalace(dx, dy) && this.random() < 0.03 && !this.world.tile(x, y).ground.startsWith('pal')) this.live(this.among('palace'), x, y); });
     this.throne = this.world.actors.filter(p => p.who === 'king').map(p => [p.x, p.y])[0] ?? [mx, my];
     // The wards: the ground between the streets, divided among its houses.
     const inside = (x, y) => {
@@ -168,15 +184,15 @@ class Places extends Builder {
     };
     // One corner of the crossing is the market.
     const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
-    const kinds = this.shuffled(['inn', 'inn', 'smithy', 'shop', 'shop', 'healer', 'school', 'weaver', 'barracks', 'barracks', 'manor', 'manor', 'theatre', 'theatre', 'teahouse', 'teahouse', 'inkshop', 'chinashop', 'armoury', 'kitchen', 'granary', 'study', 'dyeworks', 'brewery', 'carpenter']);
-    const sizes = [[13, 12, 'court'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
+    const kinds = this.shuffled(['inn', 'inn', 'smithy', 'shop', 'shop', 'healer', 'school', 'weaver', 'barracks', 'barracks', 'manor', 'manor', 'theatre', 'theatre', 'teahouse', 'teahouse', 'inkshop', 'chinashop', 'armoury', 'kitchen', 'granary', 'study', 'dyeworks', 'brewery', 'carpenter', 'tailor', 'butcher', 'bakery', 'noodles', 'oilshop', 'hatter', 'umbrellas', 'jeweller', 'bank', 'pawnshop', 'instruments', 'brothel', 'gambling', 'bathhouse', 'boxing', 'yamen', 'gaol', 'guild', 'godhouse', 'fortune', 'alchemist', 'stables', 'birdshop', 'cookhouse']);
+    const sizes = [[13, 12, 'court'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']];
     this.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? this.pick(['home', 'home', 'manor', 'shop']), 60, { roof: 'tiles' });
     this.each(site, (x, y, dx, dy) => {
       const t = this.world.tile(x, y);
       if (t.thing || t.house) return;
       const c = chance(this.world.seed, 60, x, y);
       if (t.ground === 'plaza' && market(x, y)) {
-        if (dx % 3 === 0 && dy % 3 === 0) { this.set(x, y, this.pick(['stall', 'stall', 'cloth', 'satin', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'scales', 'painting', 'pottery'])); if (c < 0.7) this.live('merchant', x, y - 1); }
+        if (dx % 3 === 0 && dy % 3 === 0) { this.set(x, y, this.pick(['stall', 'stall', 'cloth', 'satin', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'scales', 'painting', 'pottery', '伞', '扇', '帽', '鞋', '筐', '面', '饼', '珠', '笼', '肉', '袋', '瓶', '镜'])); if (c < 0.8) this.live(this.among('market'), x, y - 1); }
       } else if (t.ground === 'plaza' && c < 0.13) this.set(x, y, this.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
       else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) this.set(x, y, 'lantern');
       else if (t.ground === 'water' && c < 0.05) this.stand(x, y, 'boat');
@@ -193,10 +209,9 @@ class Places extends Builder {
       const [x, y] = [mx + Math.round(a * w * 0.455) + b * s, my + Math.round(b * h * 0.455) + a * s];
       (this.set(x, y, 'banner'), this.live('soldier', x - a + (b ? -Math.sign(s) : 0), y - b + (a ? -Math.sign(s) : 0)));
     }
-    const crowd = ['woman', 'child', 'elder', 'scholar', 'actor', 'cook', 'nurse', 'courier', 'donkey', 'beggar', 'swordsman', 'monk', 'soldier', 'farmer', 'dog', 'cat', 'merchant', 'daoist'];
-    for (let i = 0; i < 900 && crowd.length && this.world.actors.length < 210; i++) {
+    for (let i = 0; i < 900 && this.world.actors.length < 210; i++) {
       const x = site.x + this.upto(w), y = site.y + this.upto(h);
-      if (this.world.tile(x, y).ground === 'street') this.live(this.pick(crowd), x, y);
+      if (this.world.tile(x, y).ground === 'street') this.live(this.random() < 0.08 ? this.pick(['dog', 'cat', 'donkey', 'mule']) : this.among('street'), x, y);
     }
   }
 
@@ -213,6 +228,7 @@ class Places extends Builder {
     const name = Object.keys(TRADES).filter(t => !this.trades.has(t)).sort((a, b) => TRADES[b].suits(facts) - TRADES[a].suits(facts))[0] ?? 'orchard', trade = TRADES[name];
     this.trades.add(name);
     site.trade = name;
+    const style = cold && facts.wood > 200 ? BUILT.forest : by('alpine', 14) > 60 || (facts.high && cold) ? BUILT.heights : by('loess', 6) > 300 ? BUILT.loess : warm > 0.68 ? BUILT.south : null, built = style ? { wall: style[0] } : {};
     const plan = site.plan = dry ? 'yurts' : this.turn(wet < 70 ? 'onDry' : 'byWater'), base = cold ? 'snow' : dry ? 'steppe' : 'grass';
     this.stream = true;
     // The land is cleared only about the houses, and unevenly: beyond, it stays
@@ -232,9 +248,9 @@ class Places extends Builder {
     this.each(site, (u, v, dx, dy) => { if (street(dx, dy)) this.put(u, v, 'road'); });
     if (plan === 'street' || plan === 'terraces') [gate[0], gate[1]] = [x, my];
 
-    const kinds = [...this.shuffled(['inn', 'smithy', 'shop', 'healer', 'school', 'barn', 'granary', 'teahouse', 'study']).slice(0, 4), ...trade.works], kind = () => kinds.pop() ?? this.pick(['home', 'home', 'home', 'manor']);
-    const other = cold ? ['wheat', 'greens', 'garlic'] : dry ? ['melon', 'hemp', 'wheat', 'millet'] : warm > 0.55 ? ['rice', 'greens', 'ginger', 'beans', 'banana'] : ['wheat', 'greens', 'rice', 'beans', 'scallion', 'chives', 'melon'];
-    const crops = [...trade.crops.filter(c => !(cold || dry) || !(THING[c].tree || ['rice', 'tea'].includes(c))), this.pick(other), this.pick(other)];
+    const kinds = [...this.shuffled(['inn', 'smithy', 'shop', 'healer', 'school', 'barn', 'granary', 'teahouse', 'study', 'noodles', 'toolshed', 'henhouse', 'butcher', 'bakery', 'godhouse', 'fortune', 'boxing']).slice(0, 5), ...trade.works], kind = () => kinds.pop() ?? this.pick(['home', 'home', 'home', 'manor']);
+    const other = [1, 2, 3, 4].map(() => flora('farm', warm * 100, this.random()) ?? 'greens');
+    const crops = [...trade.crops.filter(c => !(cold || dry) || !(THING[c].tree || ['rice', 'tea'].includes(c))), ...other];
     const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
     const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
@@ -263,10 +279,12 @@ class Places extends Builder {
     } else {
       if (plan === 'spiral') (this.set(mx, my, 'banyan'), this.set(mx + 2, my + 1, 'well'));
       if (plan === 'wheel') this.each(site, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < 4.6) (this.stream = false, taiji(dx / 4.6, dy / 4.6) ? this.put(u, v, 'moss', this.random() < 0.2 ? 'flower' : null) : this.put(u, v, 'lake', this.random() < 0.2 ? 'lotus' : null), this.stream = true); });
+      const roofs = style?.[1] ?? [];
+      let turn_ = 0;
       const far = plan === 'street' || plan === 'terraces' ? (dx, dy) => Math.abs(dy) < 10 && Math.abs(dx) < w / 2 - 1 : (dx, dy) => Math.hypot(dx, dy) < 19.5 && Math.hypot(dx, dy) > 4.5;
       // (Trees give way to houses.)
       this.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => far(u - mx, v - my) && !street(u - mx, v - my), (u, v) => street(u - mx, v - my),
-        [[9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall'], [9, 8, 'wings'], [7, 7, 'octagon'], [6, 7, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']], kind, plan === 'terraces' ? 8 : 15);
+        [[9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall'], [9, 8, 'wings'], [7, 7, 'octagon'], [9, 8, 'ell'], [9, 8, 'tee'], [6, 7, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']], kind, plan === 'terraces' ? 8 : 15, style ? { ...built, get roof() { return roofs[(turn_++) % roofs.length]; } } : {});
       this.set(mx + 3, my - 1, 'well');
     }
 
@@ -322,7 +340,7 @@ class Places extends Builder {
       if (!['road', 'bridge'].includes(world.tile(u, v).ground)) return;
       if ((dx * 3 + dy * 5) % 17 === 0) for (const [a, b] of this.shuffled(WAYS)) if (!on(u + a, v + b) && this.set(u + a, v + b, 'lantern')) break;
     });
-    const folk = ['farmer', 'farmer', 'woman', 'woman', 'child', 'child', 'elder', 'dog', 'cat', 'hen', 'hen', 'hen', 'merchant', 'duck', 'scholar'];
+    const folk = ['dog', 'cat', 'hen', 'hen', 'hen', 'duck', '雏', '雏', ...Array.from({ length: 11 }, () => this.among(facts.sea && this.random() < 0.3 ? 'coast' : 'village'))];
     for (let i = 0; i < 400 && folk.length; i++) { const u = x + this.upto(w), v = y + this.upto(h); if (on(u, v) && !world.tile(u, v).house && this.live(folk.at(-1), u, v)) folk.pop(); }
     // Boats, where there is water by.
     let boats = 4;
@@ -390,6 +408,7 @@ class Places extends Builder {
     for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) this.set(mx + a * Math.round(R * 0.5) + (a ? 0 : 2), my + b * Math.round(R * 0.5) + (b ? 0 : 2), 'censer');
     for (const [a, b] of [[-7, 9], [4, 9]]) this.ranks('monk', mx + a, my + b, 2, 2);
     this.live('swordsman', mx + 1, my + Math.round(R * 0.85));
+    for (let i = 0; i < 12; i++) this.live(this.among('temple'), mx + (this.random() - 0.5) * R * 1.5, my + (this.random() - 0.5) * R * 1.5);
   }
 
   shrine(site) {
@@ -569,6 +588,126 @@ class Places extends Builder {
     this.sites.pop();
   }
 
+  // A garden of the south: a lake that nobody would think was dug, a walk
+  // round it under a roof, and at every turn something to stop for.
+  park(site) {
+    const { x, y, w, h, mx, my } = site, { world } = this, style = this.manner('letters');
+    site.plan = 'garden';
+    const deep = (u, v) => Math.hypot((u - mx) / (w * 0.36), (v - my - 1) / (h * 0.34)) + 0.42 * noise(world.seed, 65, u / 8, v / 8, 2);
+    this.each(site, (u, v, dx, dy) => {
+      const edge = Math.abs(dx) === w >> 1 || Math.abs(dy) === h >> 1, d = deep(u, v), isle = Math.hypot(dx - 4, dy - 1) < 2.6;
+      this.put(u, v, edge ? (Math.abs(dx) <= 1 && dy > 0 ? 'slab' : 'palace') : isle ? 'moss' : d < 0.86 ? 'pond' : d < 1.02 ? 'gallery' : 'grass', edge && Math.abs(dx) <= 1 && dy > 0 ? 'gate' : null);
+    });
+    // The bridge has nine turns, for ghosts and for the view.
+    let [u, v] = [mx - Math.round(w * 0.36), my + 3];
+    for (let k = 0; u < mx + 4; k++) for (let n = 0; n < (k % 2 ? 2 : 4); n++) { this.put(u, v, 'bridge'); k % 2 ? v += k % 4 === 1 ? -1 : 1 : u++; }
+    this.set(mx + 4, my + 1, 'pavilion');
+    this.raise({ kind: 'study', x: mx - 5, y: y + 1, w: 11, h: 7, plan: 'hall', wide: 3, roof: 'gilded', wall: 'palace', back: 'painting' });
+    for (const [a, b, plan, kind] of [[2, h - 9, 'hexagon', 'teahouse'], [w - 11, h - 9, 'petals', 'instruments'], [w - 10, 2, 'octagon', 'library'], [2, 2, 'ell', 'manor']]) this.raise({ kind, x: x + a, y: y + b, w: 9, h: 7, plan, roof: 'gilded', wall: 'palace', side: b > 9 ? 'n' : 's' });
+    this.each(site, (u, v, dx, dy) => {
+      const t = world.tile(u, v), c = this.random();
+      if (t.ground === 'pond' && c < 0.12) this.stand(u, v, this.pick(['lotus', '荷', '荇']));
+      else if (t.ground === 'pond' && c > 0.96) this.live(this.pick(['carp', 'mandarin']), u, v);
+      else if (t.ground === 'grass' && c < 0.2) this.set(u, v, this.pick(['bamboo', 'plum', 'rockery', 'rockery', 'peony', '棠', '芙', 'willow', 'pine', 'maple', 'orchid']));
+      else if (t.ground === 'gallery' && c < 0.03) this.set(u, v, 'lantern');
+    });
+    for (const who of ['scholar', '乐', 'woman', '婢', 'crane', 'child', '孔']) this.live(who, mx - 9 + this.upto(19), my + 8 + this.upto(3));
+  }
+
+  // Storehouses along a quay, and piers out to where the water is deep.
+  harbour(site) {
+    const { x, y, w, h, mx, my } = site, { world } = this;
+    site.plan = 'harbour';
+    this.stream = true;
+    this.each(site, (u, v) => this.put(u, v, 'plaza'));
+    const lanes = (u, v) => Math.abs(u - mx) <= 1 || Math.abs(v - my) <= 1, kinds = this.shuffled(['warehouse', 'warehouse', 'warehouse', 'sailmaker', 'shipwright', 'fishhouse', 'inn', 'gambling', 'guild', 'noodles', 'godhouse', 'boatyard']);
+    this.pack(site, (u, v) => u > x && v > y && u < x + w - 1 && v < y + h - 1 && !lanes(u, v) && world.tile(u, v).ground === 'plaza', lanes, [[7, 5, 'hall'], [6, 5, 'hall'], [6, 4, 'hall'], [7, 4, 'hall'], [13, 5, 'hall']], () => kinds.pop() ?? 'warehouse', 16);
+    this.stream = false;
+    // Which way the sea is nearest, from each side.
+    const sides = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => {
+      for (let k = 0; k < 60; k++) { const u = mx + dx * k, v = my + dy * k; if (['deep', 'bay'].includes(world.tile(u, v)?.ground)) return [k, dx, dy]; }
+      return [99, dx, dy];
+    }).sort((a, b) => a[0] - b[0]);
+    const [far, dx, dy] = sides[0];
+    if (far < 99) for (const s of [-9, 0, 9]) for (let k = 0; k < far + 7; k++) for (const e of [0, 1]) {
+      const u = mx + dx * k + (s + e) * Math.abs(dy), v = my + dy * k + (s + e) * Math.abs(dx), t = world.tile(u, v);
+      if (!t || t.house || (s && k < (dx ? w : h) >> 1) || (GROUND[t.ground].blocks && !GROUND[t.ground].wet)) continue;
+      if (GROUND[t.ground].wet) {
+        this.put(u, v, 'pier');
+        const [a, b] = [u + (e ? 1 : -1) * Math.abs(dy), v + (e ? 1 : -1) * Math.abs(dx)];
+        if (k % 5 === 2 && ['deep', 'bay', 'shallow'].includes(world.tile(a, b)?.ground)) this.stand(a, b, this.pick(['boat', '帆', '舟', '筏', 'boat']));
+      } else if (t.ground !== 'plaza') this.put(u, v, 'road');
+    }
+    for (let i = 0; i < 24; i++) this.set(x + this.upto(w), y + this.upto(h), this.pick(['筐', '袋', '锚', '缆', 'net', 'driedfish', '桶', 'lantern']));
+    for (let i = 0; i < 22; i++) this.live(this.pick([this.among('coast'), this.among('market'), '挑', '纤']), x + this.upto(w), y + this.upto(h));
+  }
+
+  // Buddhas cut in the living rock, a chamber each, along one face of it.
+  grotto(site) {
+    const { x, y, w, h, mx } = site;
+    this.manner('dharma');
+    site.plan = 'grotto';
+    this.fill(x, y, w, h - 5, 'cliff');
+    this.fill(x, y + h - 5, w, 5, 'slab');
+    for (let u = x + 2, k = 0; u + 3 < x + w; u += 4, k++) {
+      const great = Math.abs(u + 1 - mx) < 3, deep = great ? 7 : 3 + (k * 5) % 3;
+      this.fill(u, y + h - 5 - deep, 3, deep, 'mosaic');
+      this.stand(u + 1, y + h - 5 - deep, 'buddha');
+      if (great) this.fill(u, y + h - 5 - deep, 3, 1, 'brocade', 'buddha');
+      for (const s of [0, 2]) this.set(u + s, y + h - 6, s ? 'candle' : 'incense');
+    }
+    for (let u = x + 1; u < x + w; u += 6) this.set(u, y + h - 2, '幡');
+    for (let i = 0; i < 9; i++) this.live(this.among('temple'), x + this.upto(w), y + h - 4 + this.upto(3));
+  }
+
+  // A round tower to watch the stars from, and the year laid out about it in
+  // twelve stones.
+  observatory(site) {
+    const { mx, my, w } = site, style = this.manner('dao'), R = w / 2;
+    site.plan = 'observatory';
+    this.each(site, (u, v, dx, dy) => { const r = Math.hypot(dx, dy); if (r < R) this.put(u, v, r > R - 3 ? 'grass' : Math.abs(r - R * 0.62) < 0.6 ? 'array' : 'slab'); });
+    this.raise({ kind: 'starroom', x: mx - 4, y: my - 4, w: 9, h: 9, plan: 'round', ways: 4, roof: 'gilded', wall: 'palace', tiers: true, back: '仪', floor: (a, b) => this.inlay(style, a, b) });
+    for (let k = 0; k < 12; k++) this.set(mx + (R - 2.6) * Math.cos(k * TURN / 12), my + (R - 2.6) * Math.sin(k * TURN / 12), k % 3 ? 'stele' : '仪');
+    for (const who of ['daoist', 'scholar', 'disciple']) this.live(who, mx - 6 + this.upto(13), my + 6);
+  }
+
+  // Four walls against the sand, rooms inside them, and camels in the court.
+  caravanserai(site) {
+    const { x, y, w, h, mx, my } = site;
+    site.plan = 'caravanserai';
+    site.gate = [mx, y + h];
+    this.fill(x, y, w, h, 'soil');
+    this.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', '毯', 'table', 'teapot', 'wine', 'bed', '毯', 'stove', '袋', '筐', 'bed', '毯', '饼', 'jar', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
+    this.set(mx, my, 'well');
+    for (const [thing, a, b] of [['trough', 3, 0], ['hay', -4, 1], ['筐', 5, -2], ['袋', -5, -2], ['fire', -2, -2]]) this.set(mx + a, my + b, thing);
+    for (let i = 0; i < 6; i++) this.live('camel', mx - 5 + this.upto(11), my - 2 + this.upto(5));
+  }
+
+  // Baths about a hot spring, where the monkeys come too.
+  bath(site) {
+    const { x, y, w, h, mx, my } = site, { world } = this;
+    site.plan = 'bath';
+    this.each(site, (u, v, dx, dy) => {
+      const edge = Math.abs(dx) === w >> 1 || Math.abs(dy) === h >> 1;
+      if (world.tile(u, v).ground === 'hotspring') return;
+      this.put(u, v, edge ? (Math.abs(dx) < 1 && dy > 0 ? 'slab' : 'palisade') : 'slab', edge && Math.abs(dx) < 1 && dy > 0 ? 'gate' : null);
+    });
+    for (const s of [-1, 1]) for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) this.put(mx + s * 6 + a, my + 3 + b, 'hotspring');
+    for (const s of [-1, 1]) this.raise({ kind: 'bathhouse', x: mx + s * 5 - 3, y: y + 1, w: 7, h: 5, roof: 'shingle', wall: 'logs' });
+    for (const [thing, a, b] of [['lantern', -3, 5], ['lantern', 3, 5], ['pine', -8, 0], ['maple', 8, 0], ['桶', -4, 2], ['盆', 4, 2], ['boulder', 3, -2], ['bamboo', -8, 5]]) this.set(mx + a, my + b, thing);
+    for (const who of ['elder', 'nurse', '客', '母', '猕', '猕', '猕', '婢']) this.live(who, mx - 6 + this.upto(13), my + this.upto(6));
+  }
+
+  // Cabins of whole logs in the deep wood.
+  lodge(site) {
+    const { x, y, w, h, mx, my } = site;
+    site.plan = 'lodge';
+    this.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / (w / 2), dy / (h / 2)) < 0.95) this.put(u, v, 'soil'); });
+    for (const [a, b, wide] of [[2, 1, 7], [10, 4, 6]]) this.raise({ kind: 'cabin', x: x + a, y: y + b, w: wide, h: 5, wall: 'logs', roof: 'shingle' });
+    for (const [thing, a, b] of [['fire', -1, 3], ['hide', -4, 3], ['hide', -5, 1], ['timber', 3, 4], ['stump', -3, 4], ['肉', 1, 4], ['axe', 4, 5]]) this.set(mx + a, my + b, thing);
+    for (const who of ['hunter', 'woodcutter', 'dog', 'dog', '采']) this.live(who, mx - 3 + this.upto(7), my + 2 + this.upto(3));
+  }
+
   // ------------------------------------------------------- the strong places
 
   fortress(site) {
@@ -583,12 +722,13 @@ class Places extends Builder {
     // The way down to the cells is in the general's own hall.
     const [gx, gy] = this.heart;
     this.dungeon(gx + 5, gy);
-    const street = (x, y) => Math.abs(x - mx) <= 1 && y > my, kinds = this.shuffled(['smithy', 'inn', 'barn', 'healer']);
+    const street = (x, y) => Math.abs(x - mx) <= 1 && y > my, kinds = this.shuffled(['smithy', 'arsenal', 'arsenal', 'stables', 'cookhouse', 'healer', 'gaol']);
     const free = (x, y) => form((x - mx) / R, (y - my) / R) < 0.83 && !street(x, y) && !(Math.abs(x - mx) < 10 && y > my - 11 && y < my + 9);
     this.pack(site, free, street, [[9, 6, 'hall'], [7, 6, 'hall'], [7, 7, 'octagon'], [5, 5, 'octagon']], () => kinds.pop() ?? 'barracks', 14);
     this.ranks('soldier', mx - 8, my + 2, 3, 3);
     this.ranks('soldier', mx + 4, my + 2, 3, 3);
-    for (const s of [-1, 1]) for (const [thing, a, b] of [['banner', 3, 1], ['banner', 3, 8], ['fire', 9, 8]]) this.set(mx + s * a, my + b, thing);
+    for (let i = 0; i < 14; i++) this.live(this.among('fort'), mx + (this.random() - 0.5) * R * 1.5, my + 4 + this.random() * R * 0.6);
+    for (const s of [-1, 1]) for (const [thing, a, b] of [['banner', 3, 1], ['banner', 3, 8], ['fire', 9, 8], ['炮', 12, 4], ['弩', 12, 6]]) this.set(mx + s * a, my + b, thing);
   }
 
   camp({ x, y, w, h, gate }) {
@@ -852,6 +992,7 @@ class Places extends Builder {
     const lone = (x, y, far) => !this.site_(x, y) && done.every(([a, b]) => Math.hypot(a - x, b - y) > far);
     for (const way of this.ways) way.forEach((i, n) => {
       const x = i % WIDE, y = Math.floor(i / WIDE), much = use[i];
+      if (this.random() < 0.035 / Math.sqrt(much) && !this.site_(x, y)) this.live(this.among('road'), x, y);
       if (n && use[way[n - 1]] !== much && much > 1 && lone(x, y, 9) && WAYS.some(([a, b]) => this.set(x + 2 * a, y + 2 * b, 'signpost'))) done.push([x, y]);
       else if (GROUNDS[world.ground[i]] === 'bridge' && n && GROUNDS[world.ground[way[n - 1]]] !== 'bridge' && lone(x, y, 8) && [...WAYS, [2, 0], [-1, 1], [2, 1], [-1, -1], [0, 2]].some(([a, b]) => this.set(x + a, y + b, 'ferry'))) done.push([x, y]);
       else if (much > 1 && n % 12 === 5 && lone(x, y, 12) && this.sites.every(s => s.kind !== 'post' || Math.hypot(s.mx - x, s.my - y) > 70)) {

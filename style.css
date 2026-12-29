@@ -68,3 +68,6 @@ nav button { padding: 6px 12px; font: 16px/20px pixel; color: var(--ink); backgr
 nav button:hover { opacity: 1; }
 #atlas { position: fixed; left: calc((100vw - 480px) / 2); top: 50vh; translate: -50% -50%; width: min(100vw - 520px, 880px); image-rendering: pixelated; border: 3px solid var(--faint); outline: 6px solid var(--paper); cursor: crosshair; }
 #wrong { position: fixed; inset: 0; padding: 40px; background: #200; color: #fcc; font: 14px/1.5 monospace; white-space: pre-wrap; }
+#making { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--paper); color: var(--faint); }
+#making[hidden] { display: none; }
+#making b { font-size: 96px; line-height: 104px; color: var(--ink); }

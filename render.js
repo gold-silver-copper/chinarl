@@ -107,7 +107,7 @@ void main() {
   bool wet = (flags & ${FLAG.wet}u) > 0u;
   // The lean of the land, in steps of light: strong on the heights.
   if ((flags & ${FLAG.open}u) > 0u && !wet) {
-    float lean = land.r * 2.0 - 1.0, strong = ground == MOUNTAIN || ground == ROCK || ground == CLIFF ? 0.95 : ground == PEAK || ground == SNOW ? 0.62 : (flags & ${FLAG.soft}u) > 0u ? 0.5 : 0.0;
+    float lean = land.r * 2.0 - 1.0, strong = ground == MOUNTAIN || ground == ROCK || ground == CLIFF || ground == ALPINE ? 0.95 : ground == PEAK || ground == SNOW || ground == GLACIER ? 0.62 : (flags & ${FLAG.soft}u) > 0u ? 0.5 : 0.0;
     float step_ = floor(clamp(lean * 0.5 + 0.5, 0.0, 1.0) * 7.0 + r) / 7.0 * 2.0 - 1.0;
     back *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.68 : ground == PEAK || ground == SNOW ? 0.4 : 0.9);
     fore *= 1.0 + step_ * strong * (step_ < 0.0 ? 0.5 : 0.7);
@@ -151,18 +151,24 @@ void main() {
   if ((flags & ${FLAG.glints}u) > 0u && sin(w.x * 0.9 + w.y * 0.7 - now * 3.0 + float(at.x * 7 + at.y * 13)) > 0.93) fore = mix(fore, vec3(1.0), 0.8);
   // What is tall shades the ground south of it.
   if ((flags & ${FLAG.shade}u) > 0u && mod(w.y, ${TILE}.0) < 5.0 + 3.0 * r) back *= 0.62;
+  // Lava creeps, bright where its crust is broken.
+  if (ground == LAVA || ground == CRATER) {
+    float hot = noise(w / 9.0 + vec2(now * 0.25, now * -0.4)) * 0.65 + noise(w / 3.5 - now * 0.2) * 0.35;
+    back = mix(vec3(0.16, 0.02, 0.01), mix(vec3(1.0, 0.16, 0.01), vec3(1.0, 0.72, 0.12), floor(smoothstep(0.5, 0.8, hot) * 4.0 + r) / 4.0), floor(smoothstep(0.34, 0.6, hot) * 4.0 + r) / 4.0);
+    fore = back * 1.35;
+  }
   // An array breathes.
   if (ground == ARRAY) { fore *= 0.75 + 0.45 * sin(now * 1.6 - distance(w, floor(w / 640.0) * 640.0) * 0.05); back = mix(back, fore, 0.3); }
   bool shines = (flags & ${FLAG.shines}u) > 0u;
   vec3 light = light_at(w, state.r, land.g);
   // Lit windows are warm from within.
   if (ground == WINDOW && shines) { fore = vec3(1.0, 0.62, 0.20); back = mix(back, fore, 0.42); light = max(light, vec3(0.8)); }
-  vec3 seen = ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : light);
+  vec3 seen = ink ? fore * (shines ? vec3(1) : light) : back * (ground == ARRAY ? vec3(0.9) : ground == LAVA || ground == CRATER ? vec3(1.0) : light);
   if (fog > 0.0) {
     // Fog lies in banks, and drifts.
     vec2 p = (w - vec2(now * 7.0, now * 1.5)) / vec2(150.0, 60.0);
     float thick = fog * smoothstep(0.25, 0.75, noise(p) * 0.65 + noise(p * 2.3 + 5.0) * 0.35);
-    seen = mix(seen, vec3(0.52, 0.57, 0.64) * (0.25 + 0.75 * day), floor(thick * 4.0 + r) / 4.0 * 0.78);
+    seen = mix(seen, vec3(0.52, 0.57, 0.64) * (0.25 + 0.75 * day), floor(thick * 4.0 + r) / 4.0 * 0.56);
   }
   made = vec4(bright(seen), 1);
 }`;

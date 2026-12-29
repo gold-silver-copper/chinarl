@@ -296,6 +296,7 @@ class World {
     const own = QUOTES.people[one.who], all = sayings(one.who, hash(this.seed, 88, ...one.home));
     one.said ??= one.greeted && own ? 1 : 0;
     one.greeted = true;
+    one.spoke = this.turn;
     this.say(now, { ...recite(all[one.said++ % all.length], WHO[one.who]), by: one });
     this.go(0, 0, now);
   }

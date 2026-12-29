@@ -83,7 +83,7 @@ const ui = {
     this.pins = new Set();
     this.passed = new Map();  // when each kind of thing last said its name
     this.foes = [];           // who has which row of the list
-    Object.assign(this, { play, turn: null, asked: null, last: null, over: null, reading: false, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
+    Object.assign(this, { play, turn: null, asked: null, over: null, reading: false, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
     $('ui').replaceChildren();
     if (!play) {
       $('ui').append(box('keys', this.button('玩', 'play', () => begin(true)), this.button('图', 'map', () => atlas.toggle()), this.button('新', 'new world', anew)));
@@ -118,7 +118,7 @@ const ui = {
     for (const p of this.pins) {
       if (!p.e.isConnected) { this.pins.delete(p); continue; }
       const [x, y] = [p.at.x, p.at.y].map((v, i) => ((v + 0.5) * TILE - scene.view[i]) * by), w = p.e.offsetWidth, h = p.e.offsetHeight;
-      const top = p.up === null ? y - h / 2 : y - h - p.up < p.edge ? y + Math.abs(p.up) : y - h - p.up;
+      const top = p.up === null ? y - h / 2 : p.up < 0 || y - h - p.up < p.edge ? y + Math.abs(p.up) : y - h - p.up;
       p.e.style.translate = `${clamp(Math.round(x - w / 2), p.edge, Math.max(innerWidth - w - p.edge, p.edge))}px ${clamp(Math.round(top), p.edge, Math.max(innerHeight - h - p.edge, p.edge))}px`;
     }
   },
@@ -134,7 +134,10 @@ const ui = {
       this.fade(this.pin(box('blow', ...wordsIn(line)), { x: world.me.x, y: world.me.y - 1 }, 22), 1200);
     } else if (kind === 'speech') {
       $('ui').querySelector('.speech')?.remove();
-      this.fade(this.pin(e, line.by, 26), reads(line) + 2200);
+      // (Over his head, or under him who stands lower than I, not to hide me.)
+      const low = line.by.y > world.me.y;
+      e.classList.toggle('low', low);
+      this.fade(this.pin(e, line.by, low ? -26 : 26), reads(line) + 2200);
     } else if (kind === 'quote') {
       // (While the land is only shown, all that is said of a place is there
       // together, until the next.)
@@ -221,7 +224,7 @@ const ui = {
     return e;
   },
   // Those near that a verb is for: whom I last spoke to is the first.
-  of(verb) { return this.near.filter(t => t.verb === verb).sort((a, b) => (b.one === this.last) - (a.one === this.last)); },
+  of(verb) { return this.near.filter(t => t.verb === verb).sort((a, b) => (b.one.spoke ?? -1) - (a.one.spoke ?? -1)); },
   press(verb) {
     const all = this.of(verb);
     if (this.asked === verb) this.ask(null);
@@ -229,7 +232,7 @@ const ui = {
     else if (all.length) this.ask(verb);
   },
   choose(target) {
-    if (target.verb !== '打') (this.last = target.one, this.asked = null);
+    if (target.verb !== '打') this.asked = null;
     this.read(false);
     this.shut();
     this.quiet = performance.now() + QUIET;
@@ -353,7 +356,7 @@ const ui = {
     this.show([
       box('head', ...words(zh, 'place'), small(en)), box('head', ...words(hour_), small(when)),
       box('life', ...Array.from({ length: MY_LIFE }, (_, i) => Object.assign(hanzi('span', '命'), { className: i < world.me.life ? '' : 'lost' }))),
-      box('gear', ...Object.values(GEAR).map(g => box('', ...words(g.zh, 'gear', g), small(g.en)))),
+      box('things', ...Object.values(GEAR).map(g => box('', ...words(g.zh, 'gear', g), small(g.en)))),
       box('keys', this.button('图', 'map', () => (this.shut(), atlas.toggle())), this.button('记', 'said', () => this.log()), this.button('看', 'watch', () => begin(false)), this.button('新', 'new', anew)),
     ]);
   },

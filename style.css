@@ -34,6 +34,7 @@ small:empty { display: none; }
 .speech { max-width: min(330px, 100vw - 16px); padding: 8px 12px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 3px var(--paper); animation: fade .3s; }
 .speech small, .speech p { color: #4a5578; }
 .speech::after { content: ""; position: absolute; left: calc(50% - 8px); bottom: -14px; border: 8px solid transparent; border-bottom: 0; border-top: 12px solid var(--ink); }
+.speech.low::after { bottom: auto; top: -14px; border-top: 0; border-bottom: 12px solid var(--ink); }
 .sky { left: 14px; right: 14px; top: calc(12px + env(safe-area-inset-top)); display: grid; gap: 10px; justify-items: center; text-align: center; pointer-events: none; animation: fade 1s; }
 .said { max-width: 640px; }
 .sky .word { pointer-events: auto; }
@@ -81,7 +82,8 @@ small:empty { display: none; }
 .card.log { max-height: calc(100dvh - var(--foot) - var(--keys) - 36px); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; }
 .head > :is(i, b, small) { margin-left: 8px; }
-.life { display: flex; gap: 4px; }
+.life, .things { display: flex; gap: 4px; }
+.things { gap: 18px; }
 .life span { font-size: 16px; line-height: 20px; color: var(--life); }
 .life .lost { opacity: .18; }
 

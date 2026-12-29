@@ -171,7 +171,7 @@ function makeLand(seed, put) {
     if (isSea[i]) ground = toLand[i] < 3 ? 'shallow' : 'deep';
     else if (water[i] === 2) {
       ground = 'lake';
-      if (c < 0.09 && patch > 0.1) thing = 'lotus';
+      if (c < 0.09 && patch > 0.1 && warm > 0.3) thing = 'lotus';
     } else if (water[i]) {
       ground = h > hill ? 'falls' : flow[i] < 700 ? 'shallow' : 'water';
       if (ground === 'shallow' && c < 0.12) thing = 'reed';

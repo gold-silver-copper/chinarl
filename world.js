@@ -309,6 +309,31 @@ class World {
     return true;
   }
 
+  // My steps to a tile over what I know of the land, or to as near it as feet
+  // can come; onto a foe only from beside it. Stairs are not taken on the way.
+  wayTo(x, y) {
+    const { me } = this, other = this.sees(x, y) && this.standing(x, y), start = me.y * WIDE + me.x, goal = y * WIDE + x;
+    if (other && other !== me && hostile(other.who) && Math.abs(x - me.x) + Math.abs(y - me.y) === 1) return [[x, y]];
+    const back = new Map([[start, -1]]), next = [start], off = i => Math.hypot(i % WIDE - x, Math.floor(i / WIDE) - y);
+    let best = start;
+    for (const i of next) {
+      if (off(i) < off(best)) best = i;
+      if (i === goal || next.length > 9000) break;
+      const u = i % WIDE, v = (i - u) / WIDE;
+      for (const [dx, dy] of WAYS) {
+        const j = (v + dy) * WIDE + u + dx, one = this.sees(u + dx, v + dy) && this.standing(u + dx, v + dy);
+        if (back.has(j) || !this.open('me', u + dx, v + dy) || !this.knows(u + dx, v + dy) || (one && one !== me && hostile(one.who)) || (j !== goal && this.places.links.has(j))) continue;
+        back.set(j, i);
+        next.push(j);
+      }
+    }
+    const steps = [];
+    for (let i = best; i !== start; i = back.get(i)) steps.push([i % WIDE, Math.floor(i / WIDE)]);
+    return steps.reverse();
+  }
+  // The foes in my sight.
+  foes() { return this.actors.filter(a => a !== this.me && a.life > 0 && hostile(a.who) && this.sees(a.x, a.y)); }
+
   // Everyone within reach of a place takes a turn.
   live(now, x, y) {
     const near = this.actors.filter(a => a !== this.me && a.life > 0 && Math.abs(a.x - x) < 44 && Math.abs(a.y - y) < 34);

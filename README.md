@@ -4,27 +4,30 @@ A roguelike in which every tile, creature and drop of rain is the Chinese charac
 
 Plain HTML, CSS and JavaScript: no build, no server, no dependencies. Clone it and open `index.html`.
 
-It begins by playing itself. Press any arrow to take over.
+It begins by showing you the land. Press any arrow to walk in it.
 
 - **Arrows, WASD or HJKL**: walk, and strike what is hostile; `.` waits
 - **Point** at anything on the map, or any word at all, for its reading and meaning; **click** to keep it, then click its characters to go into them
-- **Enter**: play, or watch; **Space**: stop the walk; **Esc**: let go
+- **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
+- **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 
-It is early: there is a village, a river, a forest, a temple and a tiger, and no way to die yet.
+Every world is new: mountains in the west, the sea in the east and south, and rivers that carry the rain between them. Climate decides whether pine, maple, bamboo or banyan grows; on it stand a walled capital with its palace, villages with their fields and herds, monasteries, a fortress, bandits' camps, and under it caves of ore and crystal and tombs with armies of clay. It is early, and there is no way to die yet.
 
 | File | |
 |---|---|
 | `words.js` | what there is, and the sentences about it |
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
-| `world.js`, `sight.js` | the land and its turns; what can be seen from where |
-| `story.js` | the walk it plays by itself |
+| `land.js` | heights, rain, rivers and climate, and what grows |
+| `places.js` | cities, villages, temples, caves, tombs, and the roads between them |
+| `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
+| `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |
 | `main.js`, `style.css` | the page: words, card, keys |
 | `tools/build.py` | makes `cedict.js` and the typefaces from what others publish |
 
-`node --test` checks the rules. `index.html#9.7` is that second of the walk, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
+`node --test` checks the rules. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
 
 ## Licences
 

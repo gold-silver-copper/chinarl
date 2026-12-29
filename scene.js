@@ -6,9 +6,9 @@
 const TILE = 16;
 
 // The kinds of figure, as the shader numbers them.
-const KIND = { actor: 1, mote: 2, glow: 3, pop: 4, dragon: 5 };
+const KIND = { actor: 1, mote: 2, glow: 3, pop: 4 };
 
-const FIGURE = 16;  // numbers a figure: [x, y, side, enlarged], [atlas x, y, kind, param], colour, back
+const FIGURE = 16;  // numbers a figure: [x, y, side, 0], [atlas x, y, kind, param], colour, outline
 const rgb = hex => [(hex >> 16 & 255) / 255, (hex >> 8 & 255) / 255, (hex & 255) / 255];
 const middle = (x, y) => [(x + 0.5) * TILE, (y + 0.5) * TILE];
 
@@ -25,19 +25,22 @@ function glide(a, now) {
   return [x, y];
 }
 
-// The dragon's path: in from far off, round and round the temple.
-function dragonAt(u) {
-  const [x, y] = middle(...TEMPLE);
-  const reach = (8.2 + 24 * Math.exp(-u * 1.15)) * TILE, turn = 3.5 + u * 1.12;
-  const wave = Math.sin(u * 5.2) * 0.9 * TILE;
-  return [x + Math.cos(turn) * (reach + wave), y + Math.sin(turn) * (reach * 0.72 + wave)];
-}
+// The part of the world that is drawn, in tiles: no window shows more.
+const SHOWN = 100;
+// What the shader is told of a tile beside its colours.
+const FLAG = { blood: 1, shade: 2, sways: 4, wet: 8, glints: 16, shines: 32 };
+const SWAYS = new Set(['grass', 'moss', 'steppe', 'marsh', 'paddy', 'field']);
+const IS_TREE = [false, ...THINGS.map(t => !!THING[t].tree)];
+const TALL = new Set(['wall', 'rampart', 'palace', 'palisade', 'mountain', 'peak', 'tiles', 'thatch', 'gilded', 'ridge', 'stone', 'slabs']);
+
+// A colour a little lighter or darker.
+const tinted = (hex, by) => by ? [16, 8, 0].reduce((c, at) => c | clamp((hex >> at & 255) * (1 + by), 0, 255) << at, 0) : hex;
 
 class Scene {
   constructor(glyphs) {
     this.glyphs = glyphs;
-    this.cells = new Uint32Array(WIDE * HIGH * 4);
-    this.figures = new Float32Array(FIGURE * 1024);
+    this.cells = new Uint32Array(SHOWN * SHOWN * 4);
+    this.figures = new Float32Array(FIGURE * 1400);
     this.begin();
   }
 
@@ -50,120 +53,136 @@ class Scene {
     this.clear = new Float32Array(WIDE * HIGH);
   }
 
-  // The world at `now` seconds, for a map `wide` by `high` of its pixels.
-  build(world, sky, now, wide, high) {
+  // The world at `now` seconds, for a map `wide` by `high` of its pixels;
+  // `eye` is the tile to look at when it is not mine.
+  build(world, sky, now, wide, high, eye = null) {
     const dt = this.eye ? clamp(now - this.eye.when, 0, 1) : 1;
     Object.assign(this, { world, sky, now, wide, high, count: 0 });
-    this.mine = glide(world.me, now);
-    this.head = sky.dragon === null ? [-9999, -9999] : dragonAt(sky.dragon);
-    this.follow(dt);
+    this.mine = eye ? [-9999, -9999] : glide(world.me, now);
+    this.follow(dt, eye);
     this.tiles(dt);
     this.motes();
-    this.actors();
-    if (sky.dragon !== null) this.serpent();
-    this.rain();
+    this.actors(eye);
+    this.weather();
     this.pops();
   }
 
-  follow(dt) {
+  follow(dt, eye) {
+    const to = eye ? [(eye[0] + 0.5) * TILE, (eye[1] + 0.5) * TILE] : this.mine;
+    // (Above and below are apart, though they are one map.)
+    const deep = to[1] >= DEEP * TILE, from = [0, deep ? DEEP * TILE : 0], upto = [WIDE * TILE, (deep ? HIGH : DEEP) * TILE];
     const goal = [0, 1].map(i => {
-      const half = [this.wide, this.high][i] / 2, far = [WIDE, HIGH][i] * TILE;
-      return far < half * 2 ? far / 2 : clamp(this.mine[i], half, far - half);
+      const half = [this.wide, this.high][i] / 2;
+      return upto[i] - from[i] < half * 2 ? (from[i] + upto[i]) / 2 : clamp(to[i], from[i] + half, upto[i] - half);
     });
-    const k = this.eye && dt < 1 ? 1 - Math.exp(-dt * 5) : 1;
+    const leap = !this.eye || dt >= 1 || Math.hypot(goal[0] - this.eye.at[0], goal[1] - this.eye.at[1]) > 20 * TILE;
+    const k = leap || eye ? 1 : 1 - Math.exp(-dt * 5);
     this.eye = { at: goal.map((v, i) => k === 1 ? v : lerp(this.eye.at[i], v, k)), when: this.now };
     this.view = [Math.round(this.eye.at[0] - this.wide / 2), Math.round(this.eye.at[1] - this.high / 2)];
+    this.corner = this.view.map(v => Math.floor(v / TILE) - 1);
   }
 
   tiles(dt) {
-    const { world, cells, glyphs } = this, bytes = new Uint8Array(cells.buffer);
-    const taken = new Set(world.actors.filter(a => a.life > 0 && world.sees(a.x, a.y)).map(a => a.y * WIDE + a.x));
-    const ease = 1 - Math.exp(-dt * 7);
-    world.tiles.forEach((tile, i) => {
-      this.known[i] += (world.known[i] - this.known[i]) * ease;
-      this.clear[i] += (world.visible[i] - this.clear[i]) * ease;
-      const x = i % WIDE, y = Math.floor(i / WIDE);
-      const ground = world.roofed(x, y) ? 'roof' : tile.ground, thing = ground === 'roof' ? null : tile.thing;
-      const { drawn } = GROUND[ground], c = thing ? THING[thing].zh : drawn[hash(world.seed, 21, x, y) % drawn.length];
-      const [u, v] = taken.has(i) ? [0xffff, 0] : glyphs.get('full', c);
-      const [bg, fg] = LOOK.ground[ground];
-      cells[i * 4] = u | v << 16;
-      cells[i * 4 + 1] = (thing ? LOOK.thing[thing] : fg) | (THINGS.indexOf(thing) + 1) << 24;
-      cells[i * 4 + 2] = bg | GROUNDS.indexOf(ground) << 24;
-      bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, tile.blood], i * 16 + 12);
-    });
+    const { world, cells, glyphs, corner: [x0, y0] } = this, bytes = new Uint8Array(cells.buffer);
+    const ease = 1 - Math.exp(-dt * 7), across = Math.min(Math.ceil(this.wide / TILE) + 3, SHOWN), down = Math.min(Math.ceil(this.high / TILE) + 3, SHOWN);
+    const covers = (x, y) => y < 0 || (y < DEEP) !== (y0 + 2 < DEEP) ? 'void' : world.roof(x, y) ?? GROUNDS[world.ground[y * WIDE + x]];
+    for (let v = 0; v < down; v++) for (let u = 0; u < across; u++) {
+      const x = x0 + u, y = y0 + v, k = v * SHOWN + u, i = y * WIDE + x;
+      if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) { cells.fill(0, k * 4, k * 4 + 4); cells[k * 4] = 0xffff; continue; }
+      const [known, clear] = world.open_ ? [1, 1] : [world.known[i], world.visible[i]];
+      this.known[i] += (known - this.known[i]) * (world.open_ ? 1 : ease);
+      this.clear[i] += (clear - this.clear[i]) * (world.open_ ? 1 : ease);
+      const ground = covers(x, y), bare = ground !== GROUNDS[world.ground[i]];
+      const thing = bare ? null : THINGS[world.thing[i] - 1] ?? null, what = THING[thing];
+      const h = hash(world.seed, 21, x, y), a = !bare && world.standing(x, y);
+      const { drawn, wet } = GROUND[ground], c = what ? what.zh : drawn[h % drawn.length];
+      const [gu, gv] = (a && world.sees(x, y)) || ground === 'void' ? [0xffff, 0] : glyphs.get('full', c);
+      // A roof is dark to the north and light to the south, and its ridge of its
+      // own colour.
+      const house = bare && ground !== 'void' ? world.places.houses[world.house[i]] : null;
+      const [bg, fg] = LOOK.ground[house?.roof ?? ground], slope = !house ? 0 : ground === 'ridge' ? 0.3 : y < house.y + ((house.h - 1) >> 1) ? -0.14 : 0.06;
+      // Broad patches of lighter and darker land, and no two trees alike.
+      const patch = slope + Math.round(noise(world.seed, 22, x / 9, y / 9, 2) * 3) / 3 * (bare || !SWAYS.has(ground) ? 0.05 : 0.13);
+      const own = what?.tree ? ((h >>> 8) % 5 - 2) * 0.075 : 0;
+      // Under trees it is dim, the more of them the dimmer.
+      let canopy = what?.tree ? 1.5 : 0;
+      if (!bare && y < DEEP) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && IS_TREE[world.thing[i + d * WIDE + e]]) canopy++;
+      const shade = !TALL.has(ground) && TALL.has(covers(x, y - 1));
+      const flags = (world.blood[i] && FLAG.blood) | (shade && FLAG.shade) | ((what ? what.tree || !what.blocks : SWAYS.has(ground)) && y < DEEP && FLAG.sways)
+        | (wet && FLAG.wet) | (what?.ore && FLAG.glints) | (what?.shines && FLAG.shines);
+      cells[k * 4] = gu | gv << 16;
+      cells[k * 4 + 1] = tinted(what ? LOOK.thing[thing] : fg, what ? own : patch) | (THINGS.indexOf(thing) + 1) << 24;
+      cells[k * 4 + 2] = tinted(bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? 0.34 : 0)) | GROUNDS.indexOf(ground) << 24;
+      bytes.set([world.lamp[i] * 255, this.known[i] * 255, this.clear[i] * 255, flags], k * 16 + 12);
+    }
   }
 
-  // A character with its middle at a point of the world, `times` its size.
-  figure(kind, c, [x, y], color, alpha, { face = 'full', times = 1, param = 0, back = LOOK.outline } = {}) {
-    const [u, v, side] = this.glyphs.get(face, c), wide = side * times;
-    const left = Math.round(x - this.view[0] - wide / 2), top = Math.round(y - this.view[1] - wide / 2);
-    if (left > this.wide || top > this.high || left < -wide || top < -wide) return;
+  // A character with its middle at a point of the world.
+  figure(kind, c, [x, y], color, alpha, { face = 'full', param = 0 } = {}) {
+    const [u, v, side] = this.glyphs.get(face, c);
+    const left = Math.round(x - this.view[0] - side / 2), top = Math.round(y - this.view[1] - side / 2);
+    if (left > this.wide || top > this.high || left < -side || top < -side) return;
     if ((this.count + 1) * FIGURE > this.figures.length) return;
-    this.figures.set([left, top, side, times, u, v, KIND[kind], param, ...rgb(color), alpha, ...rgb(back), 1], this.count++ * FIGURE);
+    this.figures.set([left, top, side, 0, u, v, KIND[kind], param, ...rgb(color), alpha, ...rgb(LOOK.outline), 1], this.count++ * FIGURE);
   }
 
-  actors() {
-    const { world, now } = this;
+  actors(eye) {
+    const { world, now, corner: [x0, y0] } = this;
     // (I am drawn last, over everyone.)
     for (const a of [...world.actors].reverse()) {
+      if (a.x < x0 - 1 || a.y < y0 - 1 || a.x > x0 + SHOWN || a.y > y0 + SHOWN || (eye && a === world.me)) continue;
       const gone = a.life > 0 ? 0 : (now - a.hurt - 0.15) / 0.7;
-      if (gone >= 1 || !world.sees(a.x, a.y) || world.roofed(a.x, a.y)) continue;
+      if (gone >= 1 || !world.sees(a.x, a.y) || world.roof(a.x, a.y)) continue;
       const param = clamp(1 - (now - a.hurt) / 0.35, 0, 1);
       this.figure('actor', WHO[a.who].glyph, glide(a, now), LOOK.who[a.who], 1 - Math.max(gone, 0), { param });
     }
   }
 
-  // Petals from the peach trees, smoke from the fires, fireflies at night.
+  // Petals, falling leaves, smoke from the fires and the chimneys, and
+  // fireflies at night.
   motes() {
-    const { world, now, view: [vx, vy], wide, high, sky } = this;
-    const x0 = Math.floor(vx / TILE) - 2, y0 = Math.floor(vy / TILE) - 2;
+    const { world, now, view: [vx, vy], wide, high, sky, corner: [x0, y0] } = this;
     for (let y = y0; y < y0 + high / TILE + 4; y++) for (let x = x0; x < x0 + wide / TILE + 4; x++) {
-      if (!world.sees(x, y) || world.roofed(x, y)) continue;
-      const thing = world.tile(x, y).thing;
+      if (!world.sees(x, y)) continue;
+      const thing = THINGS[world.thing[y * WIDE + x] - 1], roof = world.roof(x, y);
+      if (roof && thing !== 'stove' && thing !== 'forge') continue;
       const [count, c, color, long] = {
-        peach: [1, '花', LOOK.thing.flower, 5],
-        fire: [3, '烟', LOOK.smoke, 3.2],
-        incense: [2, '烟', LOOK.smoke, 4],
+        peach: [1, '花', LOOK.thing.flower, 5], cherry: [2, '花', LOOK.thing.cherry, 5], plum: [1, '花', LOOK.thing.plum, 6],
+        maple: [1, '叶', LOOK.thing.maple, 6], osmanthus: [1, '花', LOOK.thing.osmanthus, 7],
+        fire: [3, '烟', LOOK.smoke, 3.2], stove: [2, '烟', LOOK.smoke, 4], forge: [3, '烟', LOOK.smoke, 3], incense: [2, '烟', LOOK.smoke, 4], censer: [2, '烟', LOOK.smoke, 4.5],
       }[thing] ?? [0];
+      if (!count || (c !== '烟' && chance(world.seed, 30, x, y) > 0.4)) continue;
       const [cx, cy] = middle(x, y);
       for (let i = 0; i < count; i++) {
         const seed = chance(world.seed, 31 + i, x, y) + i / count, t = (now / long + seed) % 1;
         const sway = Math.sin(now * 1.7 + seed * 40);
-        const at = thing === 'peach' ? [cx + 6 + t * 40 + sway * 5, cy + t * 30] : [cx + t * 11 + sway * 4, cy - 6 - t * 46];
+        const at = c !== '烟' ? [cx + 6 + t * 40 + sway * 5, cy + t * 30] : [cx + t * 11 + sway * 4, cy - 6 - t * 46];
         this.figure('mote', c, at, color, Math.sin(t * Math.PI), { face: 'tiny' });
       }
     }
+    if (sky.under) return;
     // Each keeps to its own place in the world, and wanders there.
     const wrap = (v, about, span) => about + (((v - about) % span) + span) % span;
-    const flies = 26 * smoothstep(0.75, 1, sky.night) * (wide * high) / (480 * 360);
+    const flies = 22 * smoothstep(0.75, 1, sky.night) * (wide * high) / (480 * 360);
     for (let i = 0; i < Math.floor(flies); i++) {
       const a = chance(world.seed, 41, i), b = chance(world.seed, 42, i);
-      const at = [
-        wrap(a * 9000, vx, wide) + Math.sin(now * 0.7 + a * 60) * 16,
-        wrap(b * 7000, vy, high) + Math.cos(now * 0.9 + b * 60) * 12,
-      ];
+      const at = [wrap(a * 9000, vx, wide) + Math.sin(now * 0.7 + a * 60) * 16, wrap(b * 7000, vy, high) + Math.cos(now * 0.9 + b * 60) * 12];
       this.figure('glow', '萤', at, LOOK.thing.lantern, 1, { face: 'tiny', param: 0.5 + 0.5 * Math.sin(now * 2.3 + a * 50) });
     }
   }
 
-  serpent() {
-    const long = 34, u = this.sky.dragon;
-    // Tail first, so that each part lies over the one behind it.
-    for (let i = long; i >= 0; i--) {
-      const [c, times] = !i ? ['龙', 3] : i === long ? ['尾', 1] : i % 9 === 4 ? ['爪', i < 9 ? 2 : 1] : ['鳞', i < 5 ? 2 : 1];
-      this.figure('dragon', c, dragonAt(u - (i ? 0.07 + i * 0.082 : 0)), LOOK.who.dragon, 1, { times, param: i / long, back: LOOK.scales });
-    }
-  }
-
-  rain() {
-    const { now, wide, high, view: [vx, vy] } = this;
-    const count = 230 * this.sky.rain * (wide * high) / (480 * 360);
-    for (let i = 0; i < count; i++) {
+  weather() {
+    const { now, wide, high, view: [vx, vy], sky } = this, area = (wide * high) / (480 * 360);
+    for (let i = 0; i < 230 * sky.rain * area; i++) {
       const near = 0.6 + 0.4 * chance(5, 43, i), whole = i % 6 === 0;
       const fall = (chance(5, 44, i) + now * 1.15 * near) % 1;
       const span = wide + 20, x = ((chance(5, 45, i) * span - fall * 44) % span + span) % span - 10;
       this.figure('mote', whole ? '雨' : '丶', [vx + x, vy + fall * (high + 20) - 10], LOOK.rain, near * 0.8, { face: whole ? 'tiny' : 'full' });
+    }
+    for (let i = 0; i < 90 * sky.snow * area; i++) {
+      const slow = 0.6 + 0.4 * chance(5, 46, i), fall = (chance(5, 47, i) + now * 0.11 * slow) % 1, span = wide + 20;
+      const x = ((chance(5, 48, i) * span + Math.sin(now * 0.8 + i) * 12 + fall * 60) % span + span) % span - 10;
+      this.figure('mote', '雪', [vx + x, vy + fall * (high + 20) - 10], LOOK.snow, slow, { face: 'tiny' });
     }
   }
 

@@ -63,6 +63,8 @@ header b { display: block; color: var(--ink); }
 .word { cursor: help; }
 .word:hover { color: var(--paper); background: var(--gear); }
 
-#play { position: fixed; left: 16px; bottom: 16px; padding: 6px 12px; font: 16px/20px pixel; color: var(--ink); background: var(--paper); border: 2px solid var(--faint); cursor: pointer; opacity: .6; }
-#play:hover { opacity: 1; }
+nav { position: fixed; left: 16px; bottom: 16px; display: flex; gap: 8px; }
+nav button { padding: 6px 12px; font: 16px/20px pixel; color: var(--ink); background: var(--paper); border: 2px solid var(--faint); cursor: pointer; opacity: .6; }
+nav button:hover { opacity: 1; }
+#atlas { position: fixed; left: calc((100vw - 480px) / 2); top: 50vh; translate: -50% -50%; width: min(100vw - 520px, 880px); image-rendering: pixelated; border: 3px solid var(--faint); outline: 6px solid var(--paper); cursor: crosshair; }
 #wrong { position: fixed; inset: 0; padding: 40px; background: #200; color: #fcc; font: 14px/1.5 monospace; white-space: pre-wrap; }

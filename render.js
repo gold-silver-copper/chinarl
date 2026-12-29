@@ -10,13 +10,13 @@ precision highp usampler2D;
 uniform float dot_;      // canvas pixels to one of the face's
 uniform vec2 size;       // the canvas, in the face's pixels
 uniform vec2 view;       // its top left in the world
+uniform vec2 corner;     // the first tile that is told of
 uniform float now, night;
-uniform vec2 me, dragon; // where I am, and the dragon's head
+uniform vec2 me;         // where I am
 uniform vec3 day, lamplight;
 uniform usampler2D cells, atlas;
 
 const uint ${GROUNDS.map((g, i) => `${g.toUpperCase()} = ${i}u`).join(', ')};
-const uint ${THINGS.map((t, i) => `${t.toUpperCase()}_ = ${i + 1}u`).join(', ')};
 const uint ${Object.entries(KIND).map(([k, i]) => `${k.toUpperCase()} = ${i}u`).join(', ')};
 const vec3 DARK = vec3(0.0060, 0.0066, 0.0130);
 
@@ -34,7 +34,7 @@ float rank(vec2 at) {
 
 // Lamplight, what is known and what is seen, smooth from tile to tile.
 vec3 state_of(ivec2 c) {
-  uint v = texelFetch(cells, clamp(c, ivec2(0), ivec2(${WIDE - 1}, ${HIGH - 1})), 0).a;
+  uint v = texelFetch(cells, clamp(c - ivec2(corner), ivec2(0), ivec2(${SHOWN - 1})), 0).a;
   return vec3(uvec3(v, v >> 8, v >> 16) & 255u) / 255.0;
 }
 vec3 state_at(vec2 w) {
@@ -43,12 +43,11 @@ vec3 state_at(vec2 w) {
   return mix(mix(state_of(i), state_of(i + ivec2(1, 0)), f.x), mix(state_of(i + ivec2(0, 1)), state_of(i + ivec2(1, 1)), f.x), f.y);
 }
 // Daylight and lamplight in six steps, one breaking up into the next: the
-// lamps', my own at night, the dragon's.
+// lamps', and my own at night.
 vec3 light_at(vec2 w, float lamps) {
   float mine = 0.55 * night * (1.0 - smoothstep(0.0, 5.0, distance(w, me) / ${TILE}.0));
-  float its = 0.8 * (1.0 - smoothstep(0.0, 8.0, distance(w, dragon) / ${TILE}.0));
   float flicker = 0.92 + 0.08 * sin(now * 7.0 + w.x * 0.03) * sin(now * 11.3 + w.y * 0.04);
-  float lamp = (1.0 - (1.0 - lamps) * (1.0 - mine) * (1.0 - its)) * flicker;
+  float lamp = (1.0 - (1.0 - lamps) * (1.0 - mine)) * flicker;
   return day + lamplight * floor(lamp * 6.0 + rank(w)) / 6.0 * (0.1 + 0.9 * night);
 }
 // The face's pixel being drawn, from the map's top left.
@@ -65,18 +64,16 @@ void main() {
   vec2 w = here(high) + view;
   made = vec4(bright(DARK), 1);
   ivec2 at = ivec2(floor(w / ${TILE}.0));
-  if (any(lessThan(at, ivec2(0))) || any(greaterThanEqual(at, ivec2(${WIDE}, ${HIGH})))) return;
-  uvec4 cell = texelFetch(cells, at, 0);
+  uvec4 cell = texelFetch(cells, at - ivec2(corner), 0);
   vec3 state = state_at(w + 0.5);
   float r = rank(w);
   if (state.g <= r) return;
 
-  uint ground = cell.b >> 24, thing = cell.g >> 24;
+  uint ground = cell.b >> 24, thing = cell.g >> 24, flags = cell.a >> 24;
+  if (ground == 0u) return;
   vec3 fore = linear(cell.g), back = linear(cell.b);
   bool ink = (cell.r & 65535u) != 65535u
     && texelFetch(atlas, ivec2(cell.r & 65535u, cell.r >> 16) + ivec2(w - vec2(at) * ${TILE}.0) + 1, 0).r > 0u;
-  // What stands on the ground has it a shade darker behind.
-  if (thing > 0u) back *= 0.6;
 
   if (state.b <= r) {
     // Remembered: its shape in one cold colour, with no light on it.
@@ -84,14 +81,28 @@ void main() {
     made = vec4(bright(mix(vec3(dot(c, vec3(0.2, 0.7, 0.1))), c, 0.2) * vec3(0.13, 0.16, 0.26) + DARK), 1);
     return;
   }
-  if (ground == WATER || ground == SHALLOW) {
+  if (ground == FALLS) {
+    // Water falling: streaks that run down, and spray.
+    float run = fract(w.y * 0.045 - now * 1.6 + 0.37 * floor(w.x / 2.0) + 0.21 * sin(w.x));
+    if (run < 0.4) back = mix(back, vec3(0.85, 0.96, 1.0), 0.75);
+  } else if ((flags & ${FLAG.wet}u) > 0u) {
     // A glint goes along the water, over its characters and between them.
     float swell = sin(w.x * 0.09 + w.y * 0.05 + sin(w.y * 0.21) * 1.5 - floor(now * 8.0) * 0.22);
     if (swell > 0.55 && thing == 0u) fore = mix(fore, vec3(0.75, 0.92, 1.0), 0.45);
     if (swell > 0.93 && mod(w.y, 5.0) < 1.0) back = fore;
   }
-  if (cell.a >> 24 > 0u && r < 0.75) back = vec3(0.30, 0.02, 0.05);
-  bool shines = thing == LANTERN_ || thing == FIRE_;
+  if ((flags & ${FLAG.blood}u) > 0u && r < 0.75) back = vec3(0.30, 0.02, 0.05);
+  // Wind goes over the grass and through the leaves in long gusts.
+  if ((flags & ${FLAG.sways}u) > 0u) {
+    float gust = sin(w.x * 0.021 + w.y * 0.013 - now * 1.5 + 1.8 * sin(w.y * 0.017 + now * 0.23)) * sin(w.x * 0.007 - now * 0.31);
+    fore *= 1.0 + 0.38 * floor(max(gust, 0.0) * 3.0 + r) / 3.0;
+    if (thing == 0u && gust > 0.55 + 0.4 * r) back = mix(back, fore, 0.22);
+  }
+  // Ore and crystal catch the light, now here and now there.
+  if ((flags & ${FLAG.glints}u) > 0u && sin(w.x * 0.9 + w.y * 0.7 - now * 3.0 + float(at.x * 7 + at.y * 13)) > 0.93) fore = mix(fore, vec3(1.0), 0.8);
+  // What is tall shades the ground south of it.
+  if ((flags & ${FLAG.shade}u) > 0u && mod(w.y, ${TILE}.0) < 5.0 + 3.0 * r) back *= 0.62;
+  bool shines = (flags & ${FLAG.shines}u) > 0u;
   vec3 light = light_at(w, state.r);
   made = vec4(bright(ink ? fore * (shines ? vec3(1) : light) : back * light), 1);
 }`;
@@ -105,7 +116,7 @@ layout(location = 3) in vec4 back_;
 uniform vec2 size;
 flat out vec4 rect, tile, color, back;
 void main() {
-  vec2 px = rect_.xy + vec2(gl_VertexID & 1, gl_VertexID >> 1) * rect_.z * rect_.w;
+  vec2 px = rect_.xy + vec2(gl_VertexID & 1, gl_VertexID >> 1) * rect_.z;
   gl_Position = vec4(px.x / size.x * 2.0 - 1.0, 1.0 - px.y / size.y * 2.0, 0, 1);
   rect = rect_; tile = tile_; color = color_; back = back_;
 }`;
@@ -116,7 +127,7 @@ flat in vec4 rect, tile, color, back;
 out vec4 made;
 void main() {
   vec2 px = here(high), w = px + view;
-  uvec2 g = texelFetch(atlas, ivec2(tile.xy) + ivec2(clamp((px - rect.xy) / rect.w, vec2(0), vec2(rect.z - 1.0))), 0).rg;
+  uvec2 g = texelFetch(atlas, ivec2(tile.xy) + ivec2(clamp(px - rect.xy, vec2(0), vec2(rect.z - 1.0))), 0).rg;
   bool ink = g.r > 0u, near = g.g > 0u;
   uint kind = uint(tile.z);
   float param = tile.w, r = rank(w);
@@ -138,7 +149,6 @@ void main() {
   // The character, and an outline one of its pixels thick.
   if (color.a <= r) return;
   if (kind == ACTOR && param > 0.3) body = param > 0.75 ? vec3(1) : vec3(1.0, 0.1, 0.15);
-  if (kind == DRAGON) body = mix(vec3(1.0, 0.66, 0.10), vec3(1.0, 0.95, 0.70), step(0.55, sin(param * 34.0 - floor(now * 12.0) * 0.8)));
   made = vec4(bright(ink ? body : linear(back.rgb)), 1);
 }`;
 
@@ -151,7 +161,7 @@ class Render {
     this.figures = this.program(FIGURE_VS, FIGURE_FS);
     this.cells = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.cells);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32UI, WIDE, HIGH);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32UI, SHOWN, SHOWN);
     for (const side of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, side, gl.NEAREST);
     this.nothing = gl.createVertexArray();
     this.quads = gl.createVertexArray();
@@ -187,10 +197,10 @@ class Render {
   draw(scene, glyphs, dot) {
     const { gl, canvas } = this, { sky } = scene;
     const [noon, dusk, midnight] = LOOK.sky, t = sky.night * 2;
-    const day = noon.map((v, i) => t < 1 ? lerp(v, dusk[i], t) : lerp(dusk[i], midnight[i], t - 1));
+    const day = sky.under ? LOOK.below : noon.map((v, i) => t < 1 ? lerp(v, dusk[i], t) : lerp(dusk[i], midnight[i], t - 1));
     const uniforms = {
-      dot_: [dot], size: [canvas.width / dot, canvas.height / dot], view: scene.view, now: [scene.now], night: [sky.night],
-      me: scene.mine, dragon: scene.head, day, lamplight: LOOK.lamp, high: [canvas.height],
+      dot_: [dot], size: [canvas.width / dot, canvas.height / dot], view: scene.view, corner: scene.corner, now: [scene.now], night: [sky.night],
+      me: scene.mine, day, lamplight: sky.under === 'cave' ? LOOK.crystal : LOOK.lamp, high: [canvas.height],
     };
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.activeTexture(gl.TEXTURE1);
@@ -198,7 +208,7 @@ class Render {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.cells);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, WIDE, HIGH, gl.RGBA_INTEGER, gl.UNSIGNED_INT, scene.cells);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, SHOWN, SHOWN, gl.RGBA_INTEGER, gl.UNSIGNED_INT, scene.cells);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
     gl.bufferData(gl.ARRAY_BUFFER, scene.figures.subarray(0, scene.count * FIGURE), gl.DYNAMIC_DRAW);
     for (const { program, at } of [this.map, this.figures]) {

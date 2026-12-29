@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'nooks', 'ruin', 'world', 'tour', 'look', 'cedict'];
+const files = ['words', 'life', 'dictionary', 'sight', 'land', 'shapes', 'styles', 'build', 'trades', 'places', 'nooks', 'ruin', 'library', 'quotes', 'world', 'tour', 'look', 'cedict'];
 const source = files.map(f => readFileSync(new URL(`${f}.js`, import.meta.url), 'utf8')).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, PRAISE, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, KINDS, LOOK, strike, death, number, toned, Dictionary, entry, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, TRADES, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -41,7 +41,7 @@ test("the game's readings are the dictionary's", () => {
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...Object.values(G.PRAISE), ...Object.values(G.TRADES).map(t => t.praise), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
+  for (const [zh] of [...G.NAMES, ...Object.values(G.KINDS), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) for (const word of G.Dictionary.cut(zh)) if (/\p{Script=Han}/u.test(word)) assert.ok(G.entry(word).pinyin && G.entry(word).en, `${word} in ${zh}`);
   assert.deepEqual(plain(G.Dictionary.cut('你看见一只老虎。')), ['你', '看见', '一', '只', '老虎', '。']);
 });
 
@@ -193,6 +193,25 @@ test('nobody is shut up in their house', () => {
     for (let i = 0; i < G.WIDE * G.DEEP; i++) if (w.house[i] && w.open('me', i % G.WIDE, Math.floor(i / G.WIDE))) within.set(w.house[i], within.get(w.house[i]) || been[i] === 1);
     for (const [id, out] of within) assert.ok(out, `${w.seed}: ${JSON.stringify(w.places.houses[id])}`);
   }
+});
+
+test('every quote is in the library, whole and once', () => {
+  const heard = new Set();
+  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of Object.entries(list)) {
+    const [piece, from, to, en, author, title] = quote, text = G.LIBRARY.get(piece);
+    assert.ok(text, `${kind} ${key}: no piece ${piece}`);
+    assert.ok(text.includes(from) && text.indexOf(to, text.indexOf(from)) > 0, `${piece}: ${from}…${to}`);
+    const { zh } = G.quoted(quote);
+    assert.ok(zh.length >= 5 && zh.length < 48 && en.length > 9, zh);
+    assert.ok(text.replaceAll('\n', '').includes(zh.replace(/……$/, '')), zh);
+    for (const name of [author, title]) if (name) assert.ok(text.includes(name), `${name} is not in ${piece}`);
+    assert.ok(!heard.has(zh), `twice: ${zh}`);
+    heard.add(zh);
+    for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.entry(c).pinyin, `${c} in ${zh}`);
+  }
+  for (const trade in G.TRADES) assert.ok(G.QUOTES.trades[trade], trade);
+  for (const who in G.QUOTES.people) assert.ok(G.WHO[who] && G.WHO[who].tone !== 'foe', who);
+  for (const w of worlds) for (const s of w.places.sites) if (s.plan) assert.ok(G.QUOTES.places[s.plan] ?? G.QUOTES.places[s.kind], `nothing is said of ${s.plan}`);
 });
 
 test('beasts keep to their own country, and birds out of houses', () => {

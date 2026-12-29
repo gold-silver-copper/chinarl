@@ -1,8 +1,9 @@
 // One moment of the world as what the GPU draws: every tile with its
 // character and colours, and the figures over them.
 
-let TILE = 40;  // CSS pixels: the look's own (main.js: wear)
-const EM = 36;  // a map character's size
+// A tile's side and a map character's size, in CSS pixels. A bitmap look has
+// them the same, a whole number of times its face's own size (main.js: fit).
+let TILE = 40, EM = 36;
 
 // The kinds of figure, as the shaders number them.
 const KIND = { actor: 1, mote: 3, dragon: 4, pop: 5, rain: 6, glow: 7 };
@@ -66,7 +67,7 @@ class Scene {
   // A character of the map's face in the atlas.
   glyph(c, px) {
     const { look, glyphs } = this;
-    if (look.bitmap) return glyphs.bitmap(look.map, c, px, look.bitmap);
+    if (look.bitmap) return px < EM ? glyphs.bitmap(look.tiny, c, px, 8) : glyphs.bitmap(look.map, c, px, look.bitmap);
     return glyphs.get(look.map, c, Math.round(px * look.swell));
   }
 
@@ -120,10 +121,9 @@ class Scene {
   // A character of the map's face, its middle at a point of the world.
   figure(kind, c, px, [x, y], color, alpha, { back = 0, param = 0, turn = 0, seed = 0 } = {}) {
     if (this.look.bitmap) {
-      // Every pixel the same size and upright: large characters are twice or
-      // three times the rest, and what would be small is a single dot.
-      if (px < 20) c = '丶';
-      px = Math.max(Math.round(px / EM), 1) * EM;
+      // Upright, on one grid: what is small has a face of eight pixels, not
+      // smaller ones; what is large is twice or three times the rest.
+      px = px < 20 ? EM * 8 / this.look.bitmap : Math.max(Math.round(px / 36), 1) * EM;
       turn = 0;
     }
     const [u, v, w, h] = this.glyph(c, px);

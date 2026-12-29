@@ -2,7 +2,7 @@
 
 A roguelike in which every tile, creature and drop of rain is the Chinese character for it. Plain HTML, CSS and JavaScript: no build, no server, no dependencies.
 
-Open `index.html`. It shows one walk, over and over, in any of ten art directions; `all.html` shows all ten at once.
+Open `index.html`. It shows one walk, over and over. The game's look is the pixel one (GNU Unifont at sixteen pixels, Fusion Pixel at eight for petals and fireflies); nine other art directions are still there to compare, and `all.html` shows all ten at once.
 
 - **1 to 9, 0, Tab**: another art direction, at the same moment of the walk
 - **Space**: stop and go on

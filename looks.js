@@ -6,8 +6,8 @@
 //   vec3 panel(vec2 px)              what lies under the words
 //   vec3 finish(vec2 px)             the finished picture
 // `swell` is the map typeface's size against the usual, `bitmap` a pixel
-// face's own size (its map has `tile` pixels a side, a whole number of
-// characters' pixels), `vary` how much a colour drifts, `rough` how far grounds mix.
+// face's own size (its tiles are whole multiples of it) and `tiny` an eight
+// pixel one for small things, `vary` how much a colour drifts, `rough` how far grounds mix.
 // In the shaders g is a character's coverage (0 to 1) and the distance from its edge
 // (pixels, positive inside). render.js has what they all draw with. The world
 // never knows which is on.

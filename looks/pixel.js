@@ -1,10 +1,10 @@
-// 像素, Cartridge. A twelve pixel bitmap face (Fusion Pixel) and nothing else: each of its
-// pixels three wide, a tile exactly one character, flat colours, and one light
-// to a tile. The shader only fills in colours.
+// 像素, Cartridge. A sixteen pixel bitmap face (GNU Unifont), a tile exactly one character;
+// petals, smoke, rain and fireflies are an eight pixel one (Fusion Pixel) on
+// the same grid. The shader only says what colour each of their pixels is.
 
 addLook({
   key: 'pixel', zh: '像素', en: 'Cartridge',
-  map: 'pixel', bitmap: 12, tile: 36, text: 'pixel', vary: 0, rough: 0,
+  map: 'pixel', bitmap: 16, tiny: 'tiny', text: 'pixel', vary: 0, rough: 0,
   sky: [[1.0, 1.0, 1.0], [0.72, 0.48, 0.56], [0.16, 0.18, 0.4]],
   lamp: [1.7, 1.0, 0.42], rain: 0x73c8f0,
   words: {
@@ -33,27 +33,53 @@ addLook({
     ghost: [0xa0ffe8, 0x1a1c2c], ox: [0xc0c8d8, 0x1a1c2c], dragon: [0xffe070, 0xb13e53],
   },
   glsl: /* glsl */ `
-// One light to a tile, in five steps.
+// The face's own pixel at a place of the world, and its rank among sixteen:
+// what is half there has the lower half of them on.
+vec2 dot_at(vec2 w) { return floor(w / (u.size.z / 16.0)); }
+float rank(vec2 at) {
+  uvec2 q = uvec2(ivec2(at) & 3);
+  uint a = q.x ^ q.y;
+  return (float(((a & 1u) << 3u) | ((q.y & 1u) << 2u) | (a & 2u) | ((q.y & 2u) >> 1u)) + 0.5) / 16.0;
+}
+
+// Lamplight in six steps, one breaking up into the next.
 vec3 steps(vec2 w) {
-  float lamp = lamp_at((floor(w / u.size.z) + 0.5) * u.size.z);
-  return u.day.rgb + u.lamp.rgb * floor(lamp * 5.0 + 0.5) / 5.0 * (0.1 + 0.9 * night());
+  vec2 at = dot_at(w);
+  float lamp = floor(lamp_at((at + 0.5) * u.size.z / 16.0) * 6.0 + rank(at)) / 6.0;
+  return u.day.rgb + u.lamp.rgb * lamp * (0.1 + 0.9 * night());
 }
 
 vec3 ground(Tile c, vec2 g) {
   // What stands on the ground has it a shade darker behind.
-  vec3 back = c.thing > 0u ? c.bg * 0.6 : c.bg;
-  if (c.blood > 0.0) back = vec3(0.30, 0.02, 0.05);
+  vec3 back = c.thing > 0u ? c.bg * 0.6 : c.bg, fore = c.fg;
+  vec2 at = dot_at(c.w);
+  if (is_water(c.kind)) {
+    // A glint goes along the water, over its characters and between them.
+    float swell = sin(at.x * 0.09 + at.y * 0.05 + sin(at.y * 0.21) * 1.5 - floor(now() * 8.0) * 0.22);
+    if (swell > 0.55 && c.thing == 0u) fore = mix(c.fg, vec3(0.75, 0.92, 1.0), 0.45);
+    if (swell > 0.93 && mod(at.y, 5.0) < 1.0) back = c.fg;
+  }
+  if (c.blood > 0.0 && rank(at) < 0.75) back = vec3(0.30, 0.02, 0.05);
   bool shines = c.thing == 7u || c.thing == 8u;
   vec3 light = steps(c.w);
-  return g.x > 0.5 ? c.fg * (shines ? vec3(1.0) : light) : back * light;
+  return g.x > 0.5 ? fore * (shines ? vec3(1.0) : light) : back * light;
 }
 
 vec4 figure(Figure q, vec2 g) {
   bool on = g.x > 0.5;
-  if (q.kind == GLOW || q.kind == RAIN || q.kind == MOTE) return over(q.color.rgb, on && q.color.a > 0.3 ? 1.0 : 0.0);
+  float there = rank(dot_at(q.px + u.view.xy));
+  if (q.kind == GLOW) {
+    // A firefly: brighter and dimmer, its light spilling one pixel round it.
+    vec3 lit_ = mix(vec3(0.20, 0.42, 0.10), vec3(0.85, 1.0, 0.35), q.param);
+    return on ? over(lit_, 1.0) : over(lit_ * 0.35, g.y > -2.0 && q.param > 0.6 ? 0.6 : 0.0);
+  }
+  // Petals, smoke and rain go pixel by pixel.
+  if (q.kind == RAIN || q.kind == MOTE) return over(q.color.rgb * (0.35 + 0.65 * lit(q.lamp)), on && q.color.a * 1.35 > there ? 1.0 : 0.0);
   // The character, and an outline one of its pixels thick.
-  vec3 body = q.kind == ACTOR && q.param > 0.3 ? vec3(1.0, 0.1, 0.15) : q.color.rgb;
-  return over(on ? body : q.back.rgb, g.y > -2.0 && q.color.a > 0.3 ? 1.0 : 0.0);
+  vec3 body = q.color.rgb;
+  if (q.kind == ACTOR && q.param > 0.3) body = q.param > 0.75 ? vec3(1.0) : vec3(1.0, 0.1, 0.15);
+  if (q.kind == DRAGON) body = mix(vec3(1.0, 0.66, 0.10), vec3(1.0, 0.95, 0.70), step(0.55, sin(q.param * 34.0 - floor(now() * 12.0) * 0.8)));
+  return over(on ? body : q.back.rgb, g.y > -2.0 && q.color.a > there ? 1.0 : 0.0);
 }
 
 vec3 panel(vec2 px) {

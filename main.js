@@ -19,14 +19,13 @@ let card = null, said = 0, told = '';
 const world = () => playing ?? story.world;
 
 function wear(key) {
-  look = LOOKS.find(l => l.key === key) ?? LOOKS[0];
+  // (The pixel look is the game's own.)
+  look = LOOKS.find(l => l.key === key) ?? LOOKS.find(l => l.key === 'pixel');
   const root = document.documentElement;
   for (const [name, hex] of Object.entries(look.words)) root.style.setProperty('--' + name, css(hex));
   root.style.setProperty('--map', look.map);
   root.style.setProperty('--text', look.text);
   root.dataset.look = look.key;
-  TILE = look.tile ?? 40;
-  if (scene) scene.eye = null;
   for (const b of $('looks').children) b.ariaPressed = b.value === look.key;
   document.title = `ChinaRL · ${look.zh}`;
   $('name').replaceChildren(make('b', { textContent: look.zh }), look.en);
@@ -99,6 +98,14 @@ function showState(sky) {
 
 function fit() {
   const { innerWidth: w, innerHeight: h } = window, scale = clamp(devicePixelRatio, 1, 2);
+  // A bitmap face is enlarged a whole number of times, as many as leave two
+  // dozen tiles across the map.
+  const zoom = clamp(Math.floor((w - PANEL) / (24 * look.bitmap)), 2, 4) * look.bitmap;
+  const [tile, em] = look.bitmap ? [zoom, zoom] : [40, 36];
+  if (tile !== TILE) {
+    [TILE, EM] = [tile, em];
+    if (scene) scene.eye = null;
+  }
   if (render.w === w && render.h === h && render.scale === scale) return;
   render.resize(w, h, scale);
   if (glyphs?.scale !== scale) {

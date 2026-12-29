@@ -19,7 +19,7 @@ cut() { # name, file, weight of a variable font
         in="$from/$1.cut.ttf"
     fi
     $tool pyftsubset "$in" --text-file="$chars" --unicodes=U+20-7E --output-file="$1.ttf" \
-        --layout-features='kern,mark,mkmk,ccmp' --no-hinting --desubroutinize --name-IDs='0,13,14'
+        --layout-features='kern,mark,mkmk,ccmp' --no-hinting --desubroutinize --no-prune-unicode-ranges --name-IDs='0,13,14'
 }
 cut serif notoserif.ttf 600
 cut black notoserif.ttf 900
@@ -29,4 +29,5 @@ cut kai wenkai.ttf
 cut brush mashan.ttf
 cut carved xiaowei.ttf
 cut poster huangyou.ttf
-cut pixel fusion/fusion-pixel-12px-monospaced-zh_hans.ttf
+cut unifont unifont.otf
+cut fusion8 fusion8.ttf

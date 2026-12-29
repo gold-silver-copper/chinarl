@@ -9,7 +9,8 @@
 @font-face { font-family: brush; src: url(fonts/brush.ttf); }
 @font-face { font-family: carved; src: url(fonts/carved.ttf); }
 @font-face { font-family: poster; src: url(fonts/poster.ttf); }
-@font-face { font-family: pixel; src: url(fonts/pixel.ttf); }
+@font-face { font-family: pixel; src: url(fonts/unifont.ttf); }
+@font-face { font-family: tiny; src: url(fonts/fusion8.ttf); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { overflow: hidden; background: #000; color: var(--ink); font: 18px/1.35 var(--text), kai, song, serif; }
@@ -43,7 +44,7 @@ header b { display: block; color: var(--ink); font-size: 42px; line-height: 1.2;
 #card.foe #glyph, #card.foe #zh { color: var(--foe); }
 
 /* The newest is lowest, and what no longer fits is cut off at the top. */
-#log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column-reverse; gap: 13px; }
+#log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column-reverse; gap: 13px; mask: linear-gradient(transparent, #000 60px); }
 #log li { animation: said .25s; }
 #log [lang=zh] { font-size: 25px; }
 #log li:nth-child(n+2) { opacity: .84; }
@@ -75,14 +76,16 @@ button[aria-pressed=true] { background: #b02a1c; }
 kbd { font: 11px monospace; opacity: .6; margin-right: 5px; }
 #wrong { position: fixed; inset: 0; padding: 40px; background: #200; color: #fcc; font: 14px/1.5 monospace; white-space: pre-wrap; }
 
-/* A bitmap face is only itself at whole multiples of its twelve pixels. */
+/* A bitmap face is only itself at whole multiples of its sixteen pixels. */
 [data-look=pixel] {
-  body, b, #log [lang], #gear [lang], #hour b, #pinyin, #en { font-size: 24px; line-height: 30px; }
-  header b, #life, #zh { font-size: 36px; line-height: 42px; }
-  #glyph { font-size: calc(144px / var(--long, 1)); }
-  #name b { font-size: 108px; line-height: 120px; }
-  #name { font-size: 24px; text-shadow: 3px 3px var(--paper), -3px -3px var(--paper), 3px -3px var(--paper), -3px 3px var(--paper); }
+  body, [lang=en], #gear [lang=en] { font-size: 16px; line-height: 20px; }
   [lang=en] { opacity: 1; color: var(--faint); }
-  aside { gap: 12px; padding: 24px 30px; }
-  #card { gap: 18px; height: 156px; }
+  #hour b, #log [lang=zh], #gear [lang=zh], #life { font-size: 32px; line-height: 36px; }
+  #pinyin, #en { font-size: 32px; line-height: 36px; }
+  header b, #zh { font-size: 48px; line-height: 52px; }
+  #glyph { width: 144px; font-size: calc(144px / var(--long, 1)); }
+  #name b { font-size: 112px; line-height: 120px; }
+  #name { font-size: 32px; line-height: 36px; text-shadow: 3px 3px var(--paper), -3px -3px var(--paper), 3px -3px var(--paper), -3px 3px var(--paper); }
+  aside { padding: 24px 30px; }
+  #card { height: 156px; }
 }

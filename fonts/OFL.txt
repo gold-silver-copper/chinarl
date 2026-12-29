@@ -19,7 +19,11 @@ carved.ttf: ZCOOL XiaoWei
 poster.ttf: ZCOOL QingKe HuangYou
   Copyright 2018 The ZCOOL QingKe HuangYou Project Authors (https://www.github.com/googlefonts/zcool-qingke-huangyou)
 
-pixel.ttf: Fusion Pixel 12px
+unifont.ttf: GNU Unifont 18.0.02, 16px
+  Copyright (C) 1998-2026 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller,
+  Johnnie Weaver, David Corbett, Ælla Chiana Moskopp, Rebecca Bettencourt, Ho-Seok Ee, et al.
+
+fusion8.ttf: Fusion Pixel 8px
   Fusion Pixel Font
   https://github.com/TakWolf/fusion-pixel-font
   Copyright (c) 2022, TakWolf (https://takwolf.com).

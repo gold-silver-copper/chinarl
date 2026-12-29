@@ -13,7 +13,8 @@
 // key:character, the characters it is drawn with, reading, name, colours of
 // the ground and of its character, what it is like, and what a stretch of it
 // is called. `soft` ground runs into its neighbours, `sways` in the wind,
-// stands `high=` or `rises` with the land, and is `green=` by the climate.
+// stands `high=` or `rises` with the land, and is `green=` by the climate. A
+// `road` leads somewhere, a `span` over water; a `wall` is built, and `rock` is not.
 const GROUNDS_ = `
   void:空       -        kōng   nothing            0c0d16 0c0d16 blocks,hides
   // The land.
@@ -31,8 +32,8 @@ const GROUNDS_ = `
   marsh:沼      沼泥     zhǎo   marsh              3c5a50 587868 wet,soft,sways                  沼泽/Marshland
   soil:土       -        tǔ     soil               6a4a44 866058 soft
   rock:石       -        shí    stone              5c6478 7c869a soft,rises                      山脚/Foothills
-  mountain:山   山山岭岳 shān   mountain           46506c 6a7698 blocks,soft,tall,rises          群山/Mountains
-  peak:峰       峰峰巅   fēng   peak               a8b8d4 7890b8 blocks,soft,tall,rises          高峰/High_Peaks
+  mountain:山   山山岭岳 shān   mountain           46506c 6a7698 blocks,soft,tall,rises,rock     群山/Mountains
+  peak:峰       峰峰巅   fēng   peak               a8b8d4 7890b8 blocks,soft,tall,rises,rock     高峰/High_Peaks
   snow:雪       -        xuě    snow               bccedc 90aac0 soft,rises                      雪原/Snowfield
   // What people have made of it.
   road:路       路路道   lù     road               8a6a5a a88470 soft,road                       路上/On_the_Road
@@ -46,11 +47,11 @@ const GROUNDS_ = `
   paddy:田      -        tián   paddy_field        3a7a78 58a09a wet,sways
   field:垄      垄土     lǒng   field_ridge        7a5a3c 94704c sways
   floor:地      -        dì     floor              5c4048 785660 -
-  wall:墙       -        qiáng  wall               94707a b8949a blocks,hides,tall,high=1.6
-  rampart:城    -        chéng  city_wall          5a5c6c 82869a blocks,hides,tall,high=2.6
-  palace:宫     -        gōng   palace_wall        a03038 d05850 blocks,hides,tall,high=1.8
-  palisade:栅   -        zhà    palisade           6c4830 9c7048 blocks,hides,tall,high=1.5
-  earth:夯      -        hāng   rammed_earth       a07048 c49468 blocks,hides,tall,high=2
+  wall:墙       -        qiáng  wall               94707a b8949a blocks,hides,tall,high=1.6,wall
+  rampart:城    -        chéng  city_wall          5a5c6c 82869a blocks,hides,tall,high=2.6,wall
+  palace:宫     -        gōng   palace_wall        a03038 d05850 blocks,hides,tall,high=1.8,wall
+  palisade:栅   -        zhà    palisade           6c4830 9c7048 blocks,hides,tall,high=1.5,wall
+  earth:夯      -        hāng   rammed_earth       a07048 c49468 blocks,hides,tall,high=2,wall
   window:窗     -        chuāng window             4c4454 c8b088 blocks,hides,tall
   // Roofs, over what is inside.
   tiles:瓦      -        wǎ     roof_tile          333c57 54607e tall
@@ -68,7 +69,7 @@ const GROUNDS_ = `
   islet:洲      洲草沙   zhōu   river_island       8c9c58 a8b870 soft,sways                      小洲/River_Island
   canal:渠      -        qú     irrigation_ditch   3c88a8 6cb4cc wet
   pond:池       池水     chí    pond               2f74a0 58a0c4 blocks,wet,soft
-  cliff:崖      崖崖壁   yá     cliff              3c4258 5c6480 blocks,hides,soft,tall,rises    悬崖/Cliffs
+  cliff:崖      崖崖壁   yá     cliff              3c4258 5c6480 blocks,hides,soft,tall,rises,rock 悬崖/Cliffs
   slope:坡      坡草     pō     slope              3c7850 559468 soft,sways,green=0.1            山坡/Hillside
   hill:丘       丘丘草   qiū    hill               4c8854 68a468 soft,sways,green=0.2            丘陵/Hills
   ridgeway:岗   -        gǎng   ridge              5c8c58 78a86c soft,sways,green=0.3            山岗/Ridge
@@ -88,7 +89,7 @@ const GROUNDS_ = `
   ash:灰        -        huī    ash                4c484c 68646a soft                            火山/Volcano
   char:焦       -        jiāo   scorched_earth     2c2424 4c3c38 soft
   waste:荒      荒草     huāng  wasteland          5c6844 788458 soft,sways,green=-0.12
-  frieze:壁     -        bì     spirit_screen      a89890 c8b8b0 blocks,hides,tall
+  frieze:壁     -        bì     spirit_screen      a89890 c8b8b0 blocks,hides,tall,wall
   plaque:匾     -        biǎn   plaque             3c2c34 f0c050 blocks,hides
   finial:吻     -        wěn    roof_dragon        4c5674 f0d060 -
   couplet:联    -        lián   door_couplet       a83038 ffd070 blocks,hides
@@ -116,24 +117,24 @@ const GROUNDS_ = `
   alpine:甸     甸草     diàn   mountain_meadow    5c9c58 7cb870 soft,sways,rises                高山草甸/Mountain_Meadow
   loess:塬      塬土     yuán   loess_plateau      b8904c d0a864 soft                            黄土高原/Loess_Plateau
   alkali:碱     -        jiǎn   alkali_flat        c8c4b0 e4e0d0 soft                            盐碱地/Salt_Flats
-  karst:峦      峦峦岫   luán   steep_green_peak   2c6050 4c8c70 blocks,hides,soft,tall,high=4.5 石峰林/Forest_of_Stone_Peaks
-  glacier:冰    冰冰雪   bīng   glacier            88c0e0 c4ecfc blocks,soft,rises               冰川/Glacier
+  karst:峦      峦峦岫   luán   steep_green_peak   2c6050 4c8c70 blocks,hides,soft,tall,high=4.5,rock 石峰林/Forest_of_Stone_Peaks
+  glacier:冰    冰冰雪   bīng   glacier            88c0e0 c4ecfc blocks,soft,rises,rock          冰川/Glacier
   tidal:潮      潮沙泥   cháo   tidal_flat         8c8c78 a8a890 wet,soft                        潮滩/Tidal_Flats
   reef:礁       礁水     jiāo   reef               2c98a0 58c4c4 blocks,wet,soft                 珊瑚礁/Coral_Reef
   hotspring:汤  -        tāng   hot_spring         58c0b0 a8f0e0 wet,soft                        温泉/Hot_Springs
   lava:熔       -        róng   lava               c83810 ffb030 blocks,soft,rises,shines=5      火山/Volcano
   crater:焰     焰熔     yàn    crater             f06010 ffe060 blocks,soft,rises,shines=9
   // Walls by what the country has to build with.
-  logs:木       -        mù     log_wall           6c4830 946844 blocks,hides,tall,high=1.6
-  masonry:砌    -        qì     dry-stone_wall     787880 9c9ca4 blocks,hides,tall,high=1.6
-  wattle:篱     -        lí     bamboo_wall        8c8840 b4b05c blocks,hides,tall,high=1.4
+  logs:木       -        mù     log_wall           6c4830 946844 blocks,hides,tall,high=1.6,wall
+  masonry:砌    -        qì     dry-stone_wall     787880 9c9ca4 blocks,hides,tall,high=1.6,wall
+  wattle:篱     -        lí     bamboo_wall        8c8840 b4b05c blocks,hides,tall,high=1.4,wall
   shingle:椽    -        chuán  shingled_roof      5c4438 7c6050 tall
   slate:板      -        bǎn    slate_roof         54606c 74808c tall
   sod:草        -        cǎo    turf_roof          4c7c40 6c9c58 tall
   pier:栈       -        zhàn   pier               7c5838 a07850 -
   // Under it.
   cavern:穴     穴石土   xué    cave_floor         3c3848 524e62 soft
-  stone:岩      -        yán    bedrock            1c1c28 2c2c3c blocks,hides,tall
+  stone:岩      -        yán    bedrock            1c1c28 2c2c3c blocks,hides,tall,rock
   crypt:墓      墓砖砖   mù     tomb_floor         484454 5e5a6e -
   slabs:壁      -        bì     tomb_wall          2a2838 444258 blocks,hides,tall
 `;

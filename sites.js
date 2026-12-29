@@ -30,7 +30,7 @@ function undo(p, { x, y, w, h }, burnt) {
     const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
     if (t.house && !fallen.has(t.house)) continue;
     if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
-    const built = ['wall', 'palace', 'rampart', 'earth', 'palisade', 'frieze', 'logs', 'masonry', 'wattle'].includes(t.ground), floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
+    const built = t.is.wall, floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
     if (built && much > 0.5) p.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : null, world.house[i]);
     else if (floor && much > 0.4 + 0.2 * c) p.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
     else if (floor && t.thing && t.on.blocks && c < 0.5) world.put(u, v, undefined, null);
@@ -505,9 +505,8 @@ const SITES = {
       p.fill(mx - 3, y + 1, 7, 3, 'mountain');
       p.put(mx, y + 4, 'rock');
       p.put(mx, y + 3, 'rock');
-      p.link(mx, y + 3, 'cave', u, v);
-      for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
-      p.sites.push({ ...site, ...area, kind: 'cave', under: true, see: p.heart, plan: 'cave' });
+            for (const s of [-1, 1]) p.set(mx + s, y + 4, 'lantern');
+      p.descend({ ...site, kind: 'cave', plan: 'cave' }, [mx, y + 3], 'cave', [u, v], area, p.heart);
     },
   },
   mill: {

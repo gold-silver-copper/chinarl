@@ -112,7 +112,7 @@ class Places extends Builder {
     const ends = new Set(['great', 'estuary', 'bay', 'deep']);
     for (let i = 0; i < size; i++) {
       const g = world.groundAt(i).key, t = world.thingAt(i);
-      cost[i] = world.house[i] || steep.has(g) || (t?.blocks && !t.tree && world.thingAt(i)?.key !== 'boulder') ? Infinity : hard[g] ?? 1;
+      cost[i] = world.house[i] || steep.has(g) || (t?.blocks && !t.tree && t.key !== 'boulder') ? Infinity : hard[g] ?? 1;
     }
     // (Not under the city's walls, but away from them.)
     for (let y = Math.max(city.y - 16, 0); y < Math.min(city.y + city.h + 16, DEEP); y++) for (let x = Math.max(city.x - 16, 0); x < Math.min(city.x + city.w + 16, WIDE); x++) cost[y * WIDE + x] += 6;
@@ -242,13 +242,15 @@ class Places extends Builder {
     return n < 12 ? area : null;
   }
 
-  // A way between two tiles: `thing` above at (x, y), a ladder below; each
-  // lets out a step south of the other.
-  link(x, y, thing, u, v) {
+  // A way down from a site: `thing` above at (x, y) and a ladder below at
+  // (u, v), each of which lets out a step south of the other. What is there is a
+  // site too, best seen from `see`.
+  descend(site, [x, y], thing, [u, v], area, see) {
     this.put(x, y, undefined, thing);
     this.put(u, v, undefined, 'ladder');
     this.links.set(y * WIDE + x, [u, v + 1]);
     this.links.set(v * WIDE + u, [x, y + 1]);
+    this.sites.push({ ...site, ...area, under: true, see });
   }
 
   caves(count) {
@@ -267,10 +269,9 @@ class Places extends Builder {
       count--;
       const site = this.found('cave', x - 8, y - 5, 17, 12);
       site.gate = [x, y + 1];
-      const [u, v] = this.cavern(area);
+      const down = this.cavern(area);
       this.put(x, y, 'rock');
-      this.link(x, y, 'cave', u, v);
-      this.sites.push({ ...site, ...area, under: true, see: this.heart });
+      this.descend(site, [x, y], 'cave', down, area, this.heart);
     }
   }
 
@@ -314,26 +315,24 @@ class Places extends Builder {
     return [x + u, y + v];
   }
 
-  room(x, y, w, h, floor, wall) {
-    this.fill(x, y, w, h, floor);
-    for (let v = y - 1; v <= y + h; v++) for (let u = x - 1; u <= x + w; u++) {
-      const inside = u >= x && v >= y && u < x + w && v < y + h;
-      if (!inside && this.world.tile(u, v)?.ground === 'stone') this.put(u, v, wall);
-    }
+  // A room cut in the rock, and its walls.
+  room(x, y, w, h) {
+    this.each({ x: x - 1, y: y - 1, w: w + 2, h: h + 2 }, (u, v) => { if (this.world.tile(u, v)?.ground === 'stone') this.put(u, v, 'slabs'); });
+    this.fill(x, y, w, h, 'crypt');
   }
 
   crypt(x, y) {
     const area = this.deep();
     if (!area) return;
     if (this.mazes++ % 2) return this.maze(x, y, area);
-    const mid = area.x + (area.w >> 1), top = area.y + 3, R = (...r) => this.room(...r, 'crypt', 'slabs');
+    const mid = area.x + (area.w >> 1), top = area.y + 3;
     // A shaft, the hall of clay soldiers, and the chamber beyond it.
-    R(mid - 2, top, 5, 5);
-    R(mid, top + 5, 1, 4);
-    R(mid - 15, top + 9, 31, 18);
-    R(mid, top + 27, 1, 4);
-    R(mid - 8, top + 31, 17, 12);
-    for (const s of [-1, 1]) (R(mid + s * 20 - 4, top + 13, 9, 9), R(Math.min(mid + s * 15, mid + s * 17), top + 17, 3, 1));
+    this.room(mid - 2, top, 5, 5);
+    this.room(mid, top + 5, 1, 4);
+    this.room(mid - 15, top + 9, 31, 18);
+    this.room(mid, top + 27, 1, 4);
+    this.room(mid - 8, top + 31, 17, 12);
+    for (const s of [-1, 1]) (this.room(mid + s * 20 - 4, top + 13, 9, 9), this.room(Math.min(mid + s * 15, mid + s * 17), top + 17, 3, 1));
     for (let v = top + 11; v < top + 25; v += 2) for (let u = mid - 13; u <= mid + 13; u += 2) if (Math.abs(u - mid) > 1) this.stand(u, v, 'warrior');
     for (let v = top + 10; v < top + 27; v += 5) for (const u of [mid - 1, mid + 1]) this.stand(u, v, 'candle');
     this.fill(mid - 1, top + 36, 3, 2, 'crypt', 'coffin');
@@ -341,21 +340,19 @@ class Places extends Builder {
     for (let u = -7; u <= 7; u += 2) for (const v of [31, 42]) if (Math.abs(u) > 1) this.stand(mid + u, top + v, this.pick(STOCK.tomb));
     for (const s of [-1, 1]) for (let i = 0; i < 9; i += 2) for (const v of [13, 21]) this.stand(mid + s * 20 - 4 + i, top + v, this.random() < 0.8 ? this.pick(STOCK.tomb) : this.pick(['chest', 'gold', 'bones']));
     for (const [who, u, v] of [['corpse', 0, 34], ['corpse', -4, 38], ['ghost', 20, 18], ['ghost', -20, 18], ['rat', 1, 13], ['rat', -1, 22]]) this.live(who, mid + u, top + v);
-    this.link(x, y, 'steps', mid, top);
-    const above = this.sites.at(-1);
-    this.sites.push({ ...above, ...area, under: true, see: [mid, top + 18] });
+    this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, top + 18]);
   }
 
   // A labyrinth, the same on both sides of its middle: a tree that reaches
   // every cell of one half, and its image.
   maze(x, y, area) {
     const mid = area.x + (area.w >> 1), top = area.y + 3, across = Math.floor((area.w - 6) / 4), down = Math.floor((area.h - 10) / 2);
-    const cell = (i, j) => [i * 2 + 1, top + 6 + j * 2], dig = (dx, v) => (this.room(mid + dx, v, 1, 1, 'crypt', 'slabs'), this.room(mid - dx, v, 1, 1, 'crypt', 'slabs'));
-    this.room(mid - 2, top, 5, 5, 'crypt', 'slabs');
-    for (let v = top + 5; v < top + 7; v++) this.room(mid, v, 1, 1, 'crypt', 'slabs');
+    const cell = (i, j) => [i * 2 + 1, top + 6 + j * 2], dig = (dx, v) => (this.room(mid + dx, v, 1, 1), this.room(mid - dx, v, 1, 1));
+    this.room(mid - 2, top, 5, 5);
+    for (let v = top + 5; v < top + 7; v++) this.room(mid, v, 1, 1);
     const been = new Set(['0,0']), stack = [[0, 0]];
     dig(...cell(0, 0));
-    this.room(mid, top + 6, 1, 1, 'crypt', 'slabs');
+    this.room(mid, top + 6, 1, 1);
     while (stack.length) {
       const [i, j] = stack.at(-1), next = this.shuffled(WAYS).map(([a, b]) => [i + a, j + b]).find(([a, b]) => a >= 0 && b >= 0 && a < across && b < down && !been.has(`${a},${b}`));
       if (!next) { stack.pop(); continue; }
@@ -367,7 +364,7 @@ class Places extends Builder {
     }
     // The dead lie at its heart, and what was theirs at the ends of the ways.
     const heart = top + 6 + 2 * Math.floor(down / 2);
-    this.room(mid - 4, heart - 3, 9, 7, 'crypt', 'slabs');
+    this.room(mid - 4, heart - 3, 9, 7);
     this.stand(mid, heart, 'coffin');
     for (const [a, b] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) this.stand(mid + a, heart + b, 'candle');
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
@@ -378,19 +375,18 @@ class Places extends Builder {
     }
     this.live('ghost', mid - 2, heart + 1);
     this.live('corpse', mid + 2, heart - 1);
-    this.link(x, y, 'steps', mid, top);
-    this.sites.push({ ...this.sites.at(-1), ...area, under: true, see: [mid, heart] });
+    this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, heart]);
   }
 
   dungeon(x, y) {
     const area = this.deep();
     if (!area) return;
-    const left = area.x + 6, top = area.y + 8, R = (...r) => this.room(...r, 'crypt', 'slabs');
-    R(left, top, 5, 5);
-    R(left + 5, top + 2, 44, 2);
+    const left = area.x + 6, top = area.y + 8;
+    this.room(left, top, 5, 5);
+    this.room(left + 5, top + 2, 44, 2);
     for (let i = 0; i < 8; i++) for (const north of [true, false]) {
       const u = left + 8 + i * 5, v = north ? top - 3 : top + 5;
-      R(u, v, 4, 4);
+      this.room(u, v, 4, 4);
       for (let k = 0; k < 4; k++) this.put(u + k, north ? top + 1 : top + 4, 'crypt', k === 1 ? 'gate' : 'bars');
       for (const [thing, a, b] of [['chain', 0, 0], ['mat', 3, 0], ['bones', 2, 3]]) if (this.random() < 0.6) this.stand(u + a, v + b, thing);
       if (this.random() < 0.6) this.live('prisoner', u + 2, v + 1);
@@ -398,9 +394,7 @@ class Places extends Builder {
     }
     this.live('soldier', left + 6, top + 2);
     this.live('rat', left + 20, top + 3);
-    this.link(x, y, 'steps', left + 2, top);
-    const above = this.sites.at(-1);
-    this.sites.push({ ...above, ...area, under: true, see: [left + 24, top + 3] });
+    this.descend(this.sites.at(-1), [x, y], 'steps', [left + 2, top], area, [left + 24, top + 3]);
   }
 
   // ------------------------------------------------------- the roads
@@ -412,7 +406,7 @@ class Places extends Builder {
     const dear = { mountain: 15, peak: 60, cliff: 24, glacier: 30, karst: 24, water: 9, great: 12, brook: 4, ravine: 7, pool: 30, pond: 40, spring: 5, lake: 14, shallow: 6, deep: 40, bay: 30, falls: 25, saltpan: 9, canal: 9, waterway: 9, reservoir: 40, rapids: 6, estuary: 14, marsh: 3, paddy: 9, field: 9, rock: 2, snow: 1.4, desert: 1.3 };
     for (let i = 0; i < size; i++) {
       const g = world.groundAt(i).key, t = world.thingAt(i);
-      const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && world.thingAt(i)?.key !== 'boulder');
+      const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && t.key !== 'boulder');
       cost[i] = shut ? Infinity : (dear[g] ?? 1) + (t?.ore ? 12 : t ? 0.5 : 0) + 0.7 * chance(world.seed, 74, i);
     }
     // Nobody drives a road through a garden: it goes round, and in by the gate.
@@ -446,11 +440,9 @@ class Places extends Builder {
       return trees > 3 ? 'trail' : 'path';
     };
     const lay = (x, y, much, crossing) => {
-      const t = world.tile(x, y), g = t?.ground;
-      if (!t || t.house || GROUND[g].road || g === 'plaza' || (t.on?.blocks && !t.on.tree && !t.on.ore && t.thing !== 'boulder')) return;
-      const rock = ['mountain', 'peak', 'cliff', 'glacier', 'karst'].includes(g);
-      if (GROUND[g].blocks && !GROUND[g].wet && !rock) return;
-      this.put(x, y, rock ? 'cliffway' : g === 'marsh' ? 'causeway' : GROUND[g].wet && !['paddy', 'canal', 'saltpan'].includes(g) ? crossing ?? 'bridge' : much > 5 ? 'highway' : much > 1 ? 'road' : small(x, y, g));
+      const t = world.tile(x, y), { ground, is, on } = t ?? {};
+      if (!t || t.house || is.road || ground === 'plaza' || (fixed(t) && !on.ore && t.thing !== 'boulder') || (is.blocks && !is.wet && !is.rock)) return;
+      this.put(x, y, is.rock ? 'cliffway' : ground === 'marsh' ? 'causeway' : is.wet && !['paddy', 'canal', 'saltpan'].includes(ground) ? crossing : much > 5 ? 'highway' : much > 1 ? 'road' : small(x, y, ground));
     };
     // (A bridge is of one kind from bank to bank, by the deepest it goes over.)
     const wet = i => world.groundAt(i).wet && world.groundAt(i).key !== 'marsh';
@@ -497,12 +489,12 @@ class Places extends Builder {
       } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(STOCK.wayside) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
     });
   }
-  site_(x, y) { return this.sites.some(s => !s.under && x > s.x - 2 && y > s.y - 2 && x < s.x + s.w + 2 && y < s.y + s.h + 2); }
+  site_(x, y) { return this.sites.some(s => touches(s, [x, y, 0, 0], 2)); }
 
   // Whoever is shut in digs a way out: from every house that no road comes to,
   // the cheapest way to where one does, through trees, rock, water and walls.
   doorsteps(start) {
-    const { world } = this, rock = new Set(['mountain', 'peak', 'cliff', 'karst', 'glacier', 'stone']), walls = new Set(['wall', 'palace', 'palisade', 'rampart', 'earth', 'logs', 'masonry', 'wattle', 'frieze']);
+    const { world } = this;
     for (let round = 0; round < 2; round++) {
       const been = world.joined(...start);
       this.houses.forEach((h, id) => {
@@ -512,18 +504,18 @@ class Places extends Builder {
         if (!rooms.length || rooms.some(i => been[i])) return;
         const { end, back } = cheapest(WIDE * DEEP, rooms, (i, to) => {
           for (const [dx, dy] of WAYS) {
-            const j = i + dy * WIDE + dx, u = j % WIDE, v = (j - u) / WIDE, open = world.open('me', u, v), { key, blocks, wet } = world.groundAt(j);
+            const j = i + dy * WIDE + dx, u = j % WIDE, v = (j - u) / WIDE, open = world.open('me', u, v), { wall, rock, blocks, wet } = world.groundAt(j);
             if (u < 1 || v < 1 || u >= WIDE - 1 || v >= DEEP - 1 || (world.house[j] === id && !open)) continue;
-            to(j, open ? 1 : world.house[j] ? 24 : walls.has(key) ? 14 : rock.has(key) ? 5 : !blocks ? 2 : wet ? 4 : Infinity);
+            to(j, open ? 1 : world.house[j] ? 24 : wall ? 14 : rock ? 5 : !blocks ? 2 : wet ? 4 : Infinity);
           }
         }, (i, far) => been[i] || far > 160);
         if (!been[end]) return;
         for (const j of wayBack(back, end)) {
-          const u = j % WIDE, v = (j - u) / WIDE, { key, blocks, wet } = world.groundAt(j);
+          const u = j % WIDE, v = (j - u) / WIDE, { wall, rock, blocks, wet } = world.groundAt(j);
           if (world.open('me', u, v)) continue;
           if (world.house[j]) blocks ? this.put(u, v, 'floor', 'door', world.house[j]) : this.stand(u, v, null);
-          else if (walls.has(key)) this.put(u, v, 'slab', 'gate');
-          else if (rock.has(key)) this.put(u, v, 'steps');
+          else if (wall) this.put(u, v, 'slab', 'gate');
+          else if (rock) this.put(u, v, 'steps');
           else if (wet && blocks) this.put(u, v, 'bridge');
           else this.stand(u, v, null);
         }

@@ -105,7 +105,6 @@ material:river-sand	pan	砂金		library.js	library.js:天工开物/下篇/五金
 金箔	stick on	贴金	material:glue	library.js	library.js:天工开物/下篇/五金「粘铺物面，可盖纵横三尺」	
 金;水银	dissolve, brush on and heat	镀金	material:fire	general knowledge		
 金	hammer and solder	金钗	硼砂;铁锤	general knowledge		
-银	hammer up from sheet	银杯	铁锤;铁砧	general knowledge		
 铅矿	wash and smelt	铅	炉;木炭	library.js	library.js:天工开物/下篇/五金「取出淘洗煎炼」	
 铅	melt with sulphur, saltpetre and vinegar	黄丹	醋;material:sulphur;material:saltpetre	library.js	library.js:天工开物/下篇/五金「熔铅成汁，下醋点之」	
 铅	corrode over vinegar	胡粉	醋;甑	library.js	library.js:天工开物/下篇/五金「铅片皆生霜粉」	
@@ -145,23 +144,12 @@ material:limestone	burn in a kiln	石灰	煤炭	Classical-Modern	Classical-Moder
 青稞	parch and grind	糌粑	石磨	general knowledge		
 小麦	grind, wet, press into bricks and let mould	曲	石磨;material:water;模子	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「用稻秸罨黄，经四十九日取用」	
 白米	steam and let red mould grow	红曲	甑	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡丹曲一种，法出近代」	
-糯米;曲	steam, mix and ferment	黄酒	甑;瓮;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡酿酒必资曲药」	
-黄酒	press	酒糟	material:bag	general knowledge		
-酒糟;黄酒	heat in a still and condense	烧酒	甑	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「用浓酒和糟入甑，蒸令气上」	
-葡萄	crush and ferment	葡萄酒	瓮	general knowledge		
-黄酒	let turn sour	醋	瓮	general knowledge		
-白米	ferment past wine	米醋	曲;瓮	general knowledge		
-马奶	churn and ferment	马奶酒	material:bag	general knowledge		
 大麦	soak and sprout	麦芽	material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「用稻麦之类浸湿，生芽暴干」	
 麦芽;糯米	mash, strain and boil down	饴糖	锅	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「生芽暴干，然后煎炼调化而成」	
-黄豆	soak and grind with water	豆浆	石磨;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「水浸碎，滤去滓」	
 黄豆	soak, grind and strain	豆渣	石磨;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「水浸碎，滤去滓」	
-豆浆	boil and curdle	豆腐脑	盐卤;石膏;锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「以盐卤汁或山矾叶或酸浆、醋淀就釜收之」	
 豆腐脑	press in cloth	豆腐	麻布;material:board	general knowledge		
-豆浆	lift the skin and dry	豆腐皮	锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「其面上凝结者，揭取晾干，名豆腐皮」	
 豆腐	press hard and dry	豆腐干	麻布	general knowledge		
 豆腐	freeze	冻豆腐	冰	general knowledge		
-豆腐	mould and salt	腐乳	盐;黄酒	general knowledge		
 黄豆	sprout in water	豆芽	material:water	general knowledge		
 绿豆	soak and keep damp	绿豆芽	material:water	wikisource	wikisource:易牙遺意@2354251「将绿豆冷水浸两宿」	
 黑豆	boil, let mould, salt and dry	豆豉	盐	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃粒「凡为豉、为酱、为腐」	
@@ -190,7 +178,6 @@ material:lake-brine	let the sun and south wind dry it	池盐	盐池	library.js	l
 牛乳	boil and skim	奶皮	锅	wikisource	wikisource:齊民要術/卷第六@328778「掠取乳皮，着别器中」	
 牛乳	warm and sour with old curd	酪	锅	wikisource	wikisource:齊民要術/卷第六@328778「用此为酵也」	
 酪	churn, add hot then cold water	酥	瓮	wikisource	wikisource:齊民要術/卷第六@328778「以手接酥，沈手盆水中」	
-酪	churn	酪浆	瓮	wikisource	wikisource:齊民要術/卷第六@328778「抨酥酪浆，中和飧粥」	
 酥油	simmer and strain	醍醐	锅	Classical-Modern	Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「醍醐油取上等酥油」	
 牛乳	curdle and press	乳饼	醋;麻布	general knowledge		
 羊肉	cut, spice with bean liquor and dry in shade	脯	豉汁;葱;盐	wikisource	wikisource:齊民要術/卷第八@10040951「于屋北檐下阴干」	
@@ -217,7 +204,11 @@ material:shrimp	boil, dry and shell	虾米	盐	general knowledge
 枣子	steep in honey	蜜枣	蜂蜜	general knowledge		
 荔枝	steep in honey	蜜煎	蜂蜜	general knowledge		
 橘子	dry the peel	陈皮		general knowledge		
-茶叶	steam, pound, press, dry	茶饼	甑;杵臼;茶焙	Classical-Modern	Classical-Modern@4e746ea:茶经/三之造「采之、蒸之、捣之、焙之」	
-茶饼	grind and sift	末茶	碾子;筛子	general knowledge		
-末茶	pour on boiling water	茶汤	茶盏;汤瓶;material:water	general knowledge		
-material:tea-shoots	pick, wilt and dry	茶叶		general knowledge		
+黄豆	soak, grind with water and strain	material:bean-slurry	石磨;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「水浸碎，滤去滓」	
+material:bean-slurry	boil and curdle	豆腐脑	盐卤;石膏;锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「以盐卤汁或山矾叶或酸浆、醋淀就釜收之」	
+material:bean-slurry	boil, lift the skin and dry	豆腐皮	锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「其面上凝结者，揭取晾干，名豆腐皮」	
+豆腐	mould and salt	腐乳	盐;material:liquor	general knowledge		
+material:liquor	let turn sour	醋	瓮	general knowledge		
+白米	ferment until sour	米醋	曲;瓮	general knowledge		
+material:liquor	press and keep the dregs	糟	material:bag	general knowledge		
+银	hammer up from sheet	银盘	铁锤;铁砧	general knowledge		

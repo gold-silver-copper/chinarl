@@ -1,6 +1,6 @@
 # Words of cloth, metal and food
 
-One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design.
+One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design. Food covers what is eaten, with the ingredients, tools and places it needs.
 
 - `words.tsv`: the words
 - `processes.tsv`: how one thing becomes another
@@ -12,11 +12,11 @@ One list for every builder. It says what a thing must be for a word to be true o
 | domain | attested | plausible | all |
 |---|---|---|---|
 | cloth | 256 | 41 | 297 |
-| metal | 235 | 37 | 272 |
-| food | 399 | 73 | 472 |
-| all | 890 | 151 | 1041 |
+| metal | 226 | 36 | 262 |
+| food | 354 | 63 | 417 |
+| all | 836 | 140 | 976 |
 
-Senses come from 732 cedict, 199 kaikki, 101 moe, 9 zhwiki. There are 222 processes: 129 cite a text and 93 are general knowledge. 135 words are held.
+Senses come from 698 cedict, 179 kaikki, 91 moe, 8 zhwiki. There are 213 processes: 125 cite a text and 88 are general knowledge. 127 words are held.
 
 ## words.tsv
 
@@ -47,7 +47,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 - cloth `form`: animal bag banner bedding belt blanket boll carpet cloth cocoon cord detergent dyestuff egg embroidery fan felt fibre floss footwear furniture garment hanging headwear kerchief leaf lining machine mordant net painting paste patch plant rope sail sheet sliver tent thread tool toy vessel waste wick workplace wrapper writing yarn
 - cloth `fibre`: asbestos bamboo banana coir cotton down feather fur gold hemp kudzu paper ramie silk waste-silk wild-silk wool
-- cloth `weave`: brocade crepe figured gauze net pile plain satin tapestry twill
+- cloth `weave`: brocade crepe figured gauze net plain satin tapestry twill
 - cloth `dye`: black blue clamp-resist patterned printed purple red resist undyed wax-resist white yellow
 - cloth `finish`: degummed embroidered ginned gold lacquered lined oiled padded pasted patched pleated raw unlined
 - metal `form`: anchor armour bell belt building cage chain coin cymbal drum fitting flux fuel furnace gong horn ingot instrument lamp leaf lock metal mineral mirror molten mould ore ornament pigment powder resin rust scale scrap seal sheet slag solder staff statue tack tally technique tool type vessel wax weapon weight wire workplace
@@ -55,10 +55,10 @@ An axis is given only if the definition, the cited text or the word itself says 
 - metal `alloy`: amalgam brass bronze pewter steel white-copper
 - metal `smelting`: native pig refined wrought
 - metal `working`: beaten cast drawn filigree forged gilt hammered inlaid
-- food `form`: batter bread brine byproduct cake coagulant condiment cooked-grain curd dairy dish dough drink dumpling egg fat filling flour fruit fungus gluten grain hearth honey ice jelly juice liquor machine malt meat noodle nut offal oil oilseed pickle plant porridge pulse ration roe root salt sauce sausage seafood seaweed snack soup spice starch starter sugar sweet syrup tea tool vegetable vessel workplace
-- food `ingredient`: bamboo-shoot barley barnyard-millet beef blood broad-bean buckwheat chicken chrysanthemum citrus coix cowpea crab dog donkey duck euryale fish fruit glutinous-rice goose grape hare honey horse hyacinth-bean jujube kudzu lotus-root lotus-seed malt meat milk millet mung-bean mutton oat pea persimmon pork rapeseed red-bean rice sesame shrimp sorghum soybean sugar-cane sword-bean tea tea-seed venison water-caltrop wheat wild-rice
+- food `form`: batter bread brine byproduct cake coagulant condiment cooked-grain curd dairy dish dough dumpling egg fat filling flour fruit fungus gluten grain hearth honey ice jelly juice machine malt meat milk noodle nut offal oil oilseed pickle plant porridge pulse ration roe root salt sauce sausage seafood seaweed snack soup spice starch starter sugar sweet syrup tool vegetable vessel workplace
+- food `ingredient`: bamboo-shoot barley barnyard-millet beef blood broad-bean buckwheat chicken citrus coix cowpea crab dog donkey duck euryale fish glutinous-rice goose grape hare horse hyacinth-bean jujube kudzu lotus-root lotus-seed malt meat milk millet mung-bean mutton oat pea persimmon pork rapeseed red-bean rice sesame shrimp sorghum soybean sugar-cane sword-bean tea-seed venison water-caltrop wheat wild-rice
 - food `cut`: ground minced powder shredded sliced
-- food `method`: baked boiled curdled distilled fermented fried ground infused parched pounded pressed raw roasted sprouted steamed stir-fried
+- food `method`: baked boiled curdled fermented fried parched pounded pressed raw roasted sprouted steamed stir-fried
 - food `seasoning`: salty sour sweet
 - food `keeping`: aged cured dried frozen limed salted sauce smoked sugared wine
 
@@ -68,6 +68,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 - `material:bag`
 - `material:bamboo`
+- `material:bean-slurry`
 - `material:beehive`
 - `material:board`
 - `material:clay`
@@ -77,6 +78,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:lake-brine`
 - `material:leaf`
 - `material:limestone`
+- `material:liquor`
 - `material:mountain`
 - `material:oil`
 - `material:ox`
@@ -86,7 +88,6 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:seawater`
 - `material:shrimp`
 - `material:sulphur`
-- `material:tea-shoots`
 - `material:water`
 - `material:wood`
 
@@ -98,7 +99,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 ## How good it is
 
-Samples of 60, 20 from each domain, were judged against the full definitions and the passages. No word was drawn twice.
+Samples of 60, 20 from each domain, were drawn from successive drafts and judged against the full definitions and the passages. No word was drawn twice.
 
 | sample | errors | kind |
 |---|---|---|
@@ -106,14 +107,15 @@ Samples of 60, 20 from each domain, were judged against the full definitions and
 | 2, after rereading every citation | 6 (10.0%) | 3 axes or domains with no source, 2 bad citations, 1 unmarked memory |
 | 3, after an audit of the axes | 6 (10.0%) | all `plausible` rows with no real reason |
 | 4, after rewriting those reasons | 1 (1.7%) | a citation that named a clay, not a grain |
+| 5, final draft | 3 (5.0%) | a citation to another fruit, a gloss that said too much, 1 unmarked memory |
 
-With 60 rows, 1 error means a true rate of up to about 9%. The same curator judged all four, so shared blind spots remain.
+The faults found were corrected. After sample 5 every gloss of our own was reread against its source, which found five more to correct. Samples 4 and 5 together give 4 errors in 120, a true rate of up to about 8%. The same curator judged them all, so shared blind spots remain.
 
 ## What is missing
 
 - Metal: co-fused steel (灌钢, 团钢), gong bronze (响铜), vitriol copper (胆铜) and many tools are in the texts but in no dictionary here. The words for heat treatment and for solder are thin.
 - Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades were not collected.
-- Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Chilled drinks, cooked vegetable dishes and river fish are thin.
+- Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Cooked vegetable dishes and river fish are thin.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

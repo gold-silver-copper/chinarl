@@ -83,9 +83,6 @@ word	domain	kind	reason
 麦曲	food	no dictionary sense	Attested in 天工开物. Use 曲.
 绿豆粉	food	no dictionary sense	Attested in 天工开物.
 雕胡	food	no dictionary sense	Attested in 齐民要术. Use 菰米.
-散茶	food	no dictionary sense	Attested in 茶经 for loose tea.
-茶碾	food	no dictionary sense	Attested in 岭外代答. Use 碾子.
-茶磨	food	no dictionary sense	Attested in 王祯农书.
 牢丸	food	no dictionary sense	Attested in 酉阳杂俎; what it was is argued.
 毕罗	food	wrong sense	Attested in 东京梦华录 for a filled pastry, but the one sense is a verb.
 饆饠	food	late or doubtful	The gloss gives pilaf or pastry; which one is argued.
@@ -106,8 +103,6 @@ word	domain	kind	reason
 烟草	food	American	Tobacco.
 火锅	food	late or doubtful	The one hit is army kit. 山家清供 has the dish as 拨霞供.
 糖葫芦	food	late or doubtful	No hit. Often claimed as Song; no evidence here.
-酸梅汤	food	late or doubtful	No hit. 武林旧事 has 卤梅水.
-豆汁	food	wrong sense	The hits are plain bean liquor. The fermented drink is Beijing and late.
 梅干菜	food	late or doubtful	No hit; probably Qing.
 雪里蕻	food	late or doubtful	No hit; probably late Ming.
 榨菜	food	late	Sichuan, about 1898 (from memory).
@@ -116,10 +111,6 @@ word	domain	kind	reason
 红烧肉	food	late	No hit; a modern dish name.
 涮羊肉	food	late	No hit; the Yuan legend is modern.
 叫花鸡	food	late	No sense and no hit.
-红茶	food	late	No hit; oxidised tea is about the end of the Ming.
-绿茶	food	late or doubtful	No hit as a class name; pointless before red tea.
-龙井	food	wrong sense	The hits are a place. The tea is Ming, not checked.
-奶茶	food	late or doubtful	No hit.
 面包	food	late	The hits are a verb phrase. The bread is modern.
 奶酪	food	late or doubtful	Use 乳酪 or 酪.
 奶油	food	late or doubtful	No hit. Use 酥油.
@@ -134,3 +125,4 @@ word	domain	kind	reason
 绯	cloth	wrong sense	Red silk by definition, but in the passages read only the colour. The English gloss says purple.
 缥	cloth	wrong sense	Pale blue silk by definition, but in the passages read only the colour.
 缇	cloth	wrong sense	Orange-red silk by definition; the passages mix soil, silk and riders' dress.
+菱粉	food	wrong sense	Water caltrop starch by its letters, but the one dictionary sense is tapioca, which is American.

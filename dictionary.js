@@ -26,6 +26,11 @@ const POOR = /^(old |unofficial |archaic |erhua |Japanese |used in )*(variant|su
 // The usual readings of the small words, which are in few longer ones.
 const USUAL = { 了: 'le5', 的: 'de5', 着: 'zhe5', 得: 'de5', 地: 'di4', 都: 'dou1', 还: 'hai2', 和: 'he2', 只: 'zhi3', 为: 'wei4', 个: 'ge4', 不: 'bu4', 那: 'na4', 吗: 'ma5', 呢: 'ne5', 吧: 'ba5', 啊: 'a5', 么: 'me5', 过: 'guo4', 与: 'yu3', 没: 'mei2', 兮: 'xi1' };
 
+// One reading however it is spaced: mógu and mó gu.
+const soundOf = pinyin => pinyin.toLowerCase().replace(/[\s'’-]/g, '');
+// The word that a poor meaning sends its reader on to: 枇 is `used in 枇杷`.
+const sentTo = meaning => /[\p{Script=Han}]+/u.exec(meaning)?.[0];
+
 const Dictionary = {
   words: new Map(),  // each word's lines
   longest: 1,
@@ -54,6 +59,13 @@ const Dictionary = {
       const often = USUAL[zh] === pinyin ? Infinity : this.heard.get(zh + pinyin) ?? 0;
       return { zh, pinyin: reading(pinyin), meanings: good.length ? good : all, rest: good.length ? all.filter(m => POOR.test(m)) : [], poor: !good.length || /^[A-Z]/.test(pinyin), often };
     }).sort((a, b) => a.poor - b.poor || (b.often > a.often) - (b.often < a.often));
+  },
+
+  // Where a word that has no meaning of its own sends its reader, once each.
+  beyond(zh) {
+    const all = this.find(zh), out = new Set();
+    if (all.every(f => f.meanings.every(m => POOR.test(m)))) for (const f of all) for (const m of f.meanings) { const on = sentTo(m); if (on && on !== zh && this.find(on).some(f => !f.poor)) out.add(on); }
+    return [...out].slice(0, 2);
   },
 
   // Every word of a text that has its character at `at` in it, the longest

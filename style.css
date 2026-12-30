@@ -19,6 +19,7 @@ small { font-size: 16px; }
 small, p { display: block; color: var(--faint); }
 small:empty { display: none; }
 [lang=zh] { font-size: 32px; line-height: 36px; }
+:is(small, p) > [lang=zh] { font-size: 16px; line-height: inherit; }
 
 #map { position: fixed; inset: 0; width: 100vw; height: 100dvh; image-rendering: pixelated; }
 #ui > * { position: fixed; }
@@ -37,7 +38,7 @@ small:empty { display: none; }
 .speech.low::after { bottom: auto; top: -14px; border-top: 0; border-bottom: 12px solid var(--ink); }
 .sky { left: 14px; right: 14px; top: calc(12px + env(safe-area-inset-top)); display: grid; gap: 10px; justify-items: center; text-align: center; pointer-events: none; animation: fade 1s; }
 .said { max-width: 640px; }
-.sky .word { pointer-events: auto; }
+.said { pointer-events: auto; }
 .sky, .title, .blow, .tag { text-shadow: var(--cut); }
 .sky small, .sky p, .title small, .tag small { color: #fff; }
 .title { left: 0; right: 0; top: 30%; text-align: center; pointer-events: none; animation: fade .6s; }
@@ -48,7 +49,7 @@ small:empty { display: none; }
 .tag [lang=zh] { font-size: 16px; line-height: 18px; }
 .tag small { line-height: 16px; }
 .hurt { width: 40px; height: 6px; background: linear-gradient(90deg, var(--life) var(--left), #000a var(--left)); box-shadow: 0 0 0 2px var(--paper); }
-.ring { width: 36px; height: 36px; box-shadow: 0 0 0 3px var(--gear); }
+.ring { box-shadow: 0 0 0 3px var(--gear); }
 .tip { z-index: 3; display: grid; justify-items: center; padding: 4px 12px; background: var(--glass); box-shadow: 0 0 0 3px var(--gear); pointer-events: none; }
 
 /* Under the thumb. */
@@ -76,10 +77,9 @@ small:empty { display: none; }
 .frame.on p { display: block; }
 
 /* What is looked up, and what I am. */
-.card { z-index: 2; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 420px; max-height: 46dvh; margin: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--glass); box-shadow: 0 0 0 3px var(--faint); scrollbar-color: var(--faint) var(--paper); }
-.card.low { top: auto; bottom: calc(var(--foot) + var(--keys) + 12px); }
+.card { z-index: 2; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 420px; max-height: 46dvh; margin: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--paper); box-shadow: 0 0 0 3px var(--faint); scrollbar-color: var(--faint) var(--paper); }
 .card.passing { pointer-events: none; }
-.card.log { max-height: calc(100dvh - var(--foot) - var(--keys) - 36px); }
+.card:is(.log, .self) { max-height: calc(100dvh - var(--foot) - var(--keys) - 36px); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; }
 .head > :is(i, b, small) { margin-left: 8px; }
 .life, .things { display: flex; gap: 4px; }

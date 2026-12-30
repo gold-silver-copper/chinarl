@@ -15,17 +15,21 @@ const input = (element, type, f, options) => element.addEventListener(type, guar
 }), options);
 
 let render, glyphs, scene, atlas;
+let kept = null;                   // the world that I left to look at the land, as it was
 let seed, world, tour = null, now = 0, paused = false;
 let zoom = 0;                     // as much nearer as was asked for
 let dot = 2;                      // canvas pixels to one of the face's
 let said = 0, looked = '';         // how much of the log has been shown, and what I saw from
 
-// Begins to show the world, or to play it. (Each has it fresh: what lived
-// while it was shown did not happen.)
+// Begins to show the world, or to play it. (What lived while it was shown did
+// not happen; and what I left to look at it, I come back to as it was.)
 function enter(play, sight) {
-  world = new World(seed);
+  if (world && !tour) kept = { world, now, said };
+  if (kept?.world.seed !== seed) kept = null;
+  const back = play && kept;
+  world = back ? back.world : new World(seed);
   tour = play ? null : new Tour(world);
-  [now, said, looked, route, paused] = [0, 0, '', null, false];
+  [now, said, looked, route, paused] = [back ? back.now : 0, back ? back.said : 0, '', null, false];
   scene.begin();
   atlas.begin(world);
   ui.begin();
@@ -126,6 +130,8 @@ const loop = guard(time => {
   last = time;
   if (making.hidden && !render.gl.isContextLost()) {
     if (!paused) now += dt;
+    // (The land waits while a word of it is read.)
+    if (tour && ui.card && !paused) tour.since += dt;
     walk();
     frame();
   }
@@ -145,7 +151,8 @@ let route = null;                 // where I was sent, and what I knew of when I
 
 // A step a press, and more while it is held.
 function walk() {
-  if (tour || now < due) return;
+  // (Nobody walks with his eyes on the map.)
+  if (tour || !$('atlas').hidden || now < due) return;
   if (held.size) world.go(...[...held.values()].at(-1), now);
   else if (route) follow();
   else return;
@@ -178,12 +185,12 @@ const ALWAYS = {
     if (!$('atlas').hidden) atlas.toggle();
     else if (ui.shut()) return;
     else if (ui.mode) ui.turnTo(null);
-    else if (!tour) begin(false);
+    else if (!tour) ui.self();
   },
-  Enter: () => begin(!!tour), KeyM: () => atlas.toggle(), KeyR: anew,
+  Enter: () => begin(!!tour), KeyM: () => atlas.toggle(),
   Equal: () => nearer(1), Minus: () => nearer(-1),
 };
-const WATCHING = { Tab: () => tour.next(now), Space: () => paused = !paused };
+const WATCHING = { KeyR: anew, Tab: () => tour.next(now), Space: () => paused = !paused };
 const PLAYING = {
   KeyF: () => ui.press('打'), KeyT: () => ui.press('问'), KeyE: () => ui.press('看'),
   ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map(n => [`Digit${n}`, () => { const row = ui.list.children[n - 1]?.target_; if (row) ui.choose(row); }])),
@@ -196,9 +203,10 @@ function key(e) {
   e.preventDefault();
   if (act) return act();
   if (tour) begin(true);
-  // (What was under the pointer has moved on.)
   route = null;
-  ui.shut();
+  if (!$('atlas').hidden) return atlas.toggle();
+  // (What was under the pointer has moved on.)
+  ui.clear();
   if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
 }
 

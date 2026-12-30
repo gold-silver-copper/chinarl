@@ -145,11 +145,18 @@ function layRoom(p, id, own, wants, heart, facing, great) {
   }
   if (!steps.length) return;
   // The ways, by the middle of the rooms wherever they have one.
-  const { far, back } = cheapest(w * h, [steps.at(-1)], (c, to) => { for (const d of WAYS) { const n = step(c, d); if (floor.has(n)) to(n, edge(n) ? 3 : 1); } });
-  const last = [...floor].reduce((best, c) => far[c] < Infinity && far[c] > far[best] ? c : best, steps.at(-1));
+  const walk = from => cheapest(w * h, from, (c, to) => { for (const d of WAYS) { const n = step(c, d); if (floor.has(n)) to(n, edge(n) ? 3 : 1); } });
+  const { far, back } = walk([steps.at(-1)]), farthest = far => [...floor].reduce((best, c) => far[c] < Infinity && far[c] > far[best] ? c : best, steps.at(-1));
+  const last = farthest(far);
   for (const end of [...steps, last]) {
     const way = wayBack(back, end), first = end === last ? way.findIndex(c => !edge(c)) : 0;
     for (const c of way.slice(Math.max(first, 1))) clear.add(c);
+  }
+  // (And into each other wing of the house, whichever is still far from them.)
+  for (let n = 0; n < 3; n++) {
+    const { far, back } = walk([...clear].filter(c => floor.has(c))), end = farthest(far);
+    if (far[end] < 12) break;
+    for (const c of wayBack(back, end).slice(1)) clear.add(c);
   }
   // Once round the walls.
   const hc = heart ? (heart[1] - y) * w + heart[0] - x : -1, left = new Set([...floor].filter(c => edge(c) && !clear.has(c) && c !== hc)), round = [];

@@ -686,7 +686,8 @@ test('every country has what everybody needs, and something that the others have
     }
     for (const [region, land] of lands) {
       if (land.places < 8) continue;
-      for (const tag of ['tool', 'crock', 'basket', 'grain', 'cooked', 'wear']) assert.ok(land.tags.has(tag), `${w.seed}: no ${tag} in ${region}`);
+      // (A staple is had in the husk, husked or ground.)
+      for (const any of [['tool'], ['crock'], ['basket'], ['paddy', 'grain', 'flour'], ['cooked'], ['wear']]) assert.ok(any.some(tag => land.tags.has(tag)), `${w.seed}: no ${any} in ${region}`);
       const own = [...land.words].filter(([word, n]) => n > 2 && n / land.things > 2 * all.get(word) / things);
       assert.ok(own.length > 4, `${w.seed}: ${region} is like the others`);
     }

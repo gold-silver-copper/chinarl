@@ -136,9 +136,10 @@ class Lives {
       if (key && !(world.house[i] && TRAPS.has(key))) note(i, key);
     }
     // A tool that no house has is taken up by somebody in a town, who gives it a
-    // place by a wall; and an art that nobody has is somebody's secret.
+    // place by a wall, far from where I begin if there is a town there; and an art that nobody has is somebody's secret.
+    const away = ({ x, y }) => Math.hypot(x - this.outset.mx, y - this.outset.my) > 0.3 * WIDE;
     const towns = this.homes.filter(h => h && HOUSES[h.kind].wants.length && h.kind !== 'court' && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
-    for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns)) {
+    for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns).sort((a, b) => away(b) - away(a))) {
       const at = [...home.spare ?? [], ...(home.rest ?? []).map(r => r.i)].find(i => this.been[i] && this.p.set(i % WIDE, Math.floor(i / WIDE), key));
       if (at) { note(at, key); break; }
     }
@@ -149,7 +150,7 @@ class Lives {
     // somebody's secret.
     this.masters = new Set();
     for (const rule of RULES) if (rule.at && rule.art > 1) {
-      const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do)), away = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) > 0.3 * WIDE;
+      const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do));
       const from = [able.filter(away), all.filter(away), able, all].find(list => list.length);
       if (!from || (rule.art === 2 && all.some(shop => this.knows(shop, rule)))) continue;
       const far = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) * (0.7 + 0.3 * chance(this.seed, 113, rule.n, shop.i));
@@ -163,6 +164,7 @@ class Lives {
     if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
     return rule.art === 2 && !!shop.home?.works.has(rule.do) && chance(this.seed, 114, rule.n, Math.floor(shop.home.spot.region * 1e6)) < 0.4;
   }
+
   // The tiles of all the roads, by number, and those next to each on a road.
   network() {
     const { use = [] } = this.p, tiles = [], number = new Map();

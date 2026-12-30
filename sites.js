@@ -263,15 +263,21 @@ const SITES = {
           p.raise({ kind: 'home', x: u, y: v, w: 7, h: 7, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? ['stove', 'bed', work.has[0], 'mat', '?cooked', '?bedding', '?dairy', '?wear'] : ['stove', 'bed', 'saddle', 'mat', '?cooked', '?bedding', '?dairy', '?tool.stirrup'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
-        for (const s of [-1, 1]) (p.set(mx + 3 * s, my - 2, 'banner'), p.set(mx + 9 * s, my + 16, s < 0 ? 'fold' : 'byre'));
+        for (const s of [-1, 1]) {
+          p.set(mx + 3 * s, my - 2, 'banner');
+          if (!world.tile(mx + 9 * s, my + 16)?.house) p.set(mx + 9 * s, my + 16, s < 0 ? 'fold' : 'byre');
+        }
         for (let i = 0; i < 26; i++) { const a = i * GOLDEN, r = 13 + 1.3 * Math.sqrt(i * 3); p.live(p.pick(stock), mx + r * Math.cos(a), my + r * Math.sin(a)); }
       } else {
         if (plan === 'spiral') (p.set(mx, my, tree), p.set(mx + 2, my + 1, 'well'));
         if (plan === 'wheel') p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < 4.6) (p.stream = false, taiji(dx / 4.6, dy / 4.6) ? p.put(u, v, 'moss', p.random() < 0.2 ? 'flower' : null) : p.put(u, v, 'lake', p.random() < 0.2 ? 'lotus' : null), p.stream = true); });
         const far = plan === 'street' || plan === 'terraces' ? (dx, dy) => Math.abs(dy) < 10 && Math.abs(dx) < w / 2 - 1 : (dx, dy) => Math.hypot(dx, dy) < 19.5 && Math.hypot(dx, dy) > 4.5;
         // (Trees give way to houses.)
-        p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => far(u - mx, v - my) && !street(u - mx, v - my), (u, v) => street(u - mx, v - my),
-          style.sizes, kind, plan === 'terraces' ? 8 : 15, style.house);
+        const box = { x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, by = (u, v) => street(u - mx, v - my);
+        const built = p.pack(box, (u, v) => far(u - mx, v - my) && !by(u, v), by, style.sizes, kind, plan === 'terraces' ? 8 : 15, style.house);
+        // (Where water took the room by the street, some live farther from it.)
+        const clear = (u, v) => Math.hypot(u - mx, v - my) > 5 && !by(u, v) && p.all(u - 1, v - 1, 3, 3, t => t && !t.house);
+        if (built < 6) p.pack(box, clear, by, [[7, 6, 'hall'], [7, 5, 'hall'], [6, 5, 'hall']], kind, 6 - built, style.house);
         p.set(mx + 3, my - 1, 'well');
       }
 

@@ -40,6 +40,8 @@ jobs:
       - run: node tools/phone.mjs ../main ../before . 8 77 4021 | tee -a measured.txt
       - run: for at in ../before .; do node tools/journey.mjs $at 9020 9021 9022 9023 9024 9025; done | tee -a measured.txt
         if: always()
+      - run: node tools/plan.mjs 1 459,28
+        if: always()
       - run: node tools/countries.mjs 8 77 4021 | tee countries.txt
         if: always()
       - run: node tools/shots.mjs 8 77 4021

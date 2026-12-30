@@ -30,6 +30,7 @@ class Lives {
       const down = site.under && [...places.links].find(([, [x, y]]) => x >= site.x && y >= site.y && x < site.x + site.w && y < site.y + site.h)?.[0];
       return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: regionAt(this.seed, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my), costs: new Map(), shops: new Map(), bound: new Map() };
     });
+    this.lanes = this.network();
     this.homes = places.houses.map((h, id) => h && { ...h, id, tools: new Map(), spot: this.spotAt(h.x + (h.w >> 1), h.y + (h.h >> 1)) });
     this.traps();
     this.equip();
@@ -41,9 +42,10 @@ class Lives {
     this.wreck(2);
     for (const house of [...this.homes, ...places.houses]) if (house) (delete house.rest, delete house.spare);
     delete this.found;
+    delete this.lanes;
     delete this.menus;
     delete this.lots;
-    for (const spot of this.spots) (spot.costs = spot.shops = spot.bound = spot.laid = null);
+    for (const spot of this.spots) (spot.costs = spot.shops = spot.bound = spot.laid = spot.roads = null);
   }
 
   random() { return chance(this.seed, 110, this.drawn++); }
@@ -142,13 +144,14 @@ class Lives {
     }
     // (Nobody in this world has these: only for looking into.)
     this.lacks = [...tools].filter(key => !found.get(key).length);
-    // The rarest arts are each known to two houses at the most, of those that do such
-    // work the ones farthest from where I begin; an art that no country knows is
+    // The rarest arts are each known to two houses at the most, far from where I begin,
+    // and of those that do such work if any there does; an art that no country knows is
     // somebody's secret.
     this.masters = new Set();
     for (const rule of RULES) if (rule.at && rule.art > 1) {
-      const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do)), from = able.length ? able : all;
-      if (!from.length || (rule.art === 2 && all.some(shop => this.knows(shop, rule)))) continue;
+      const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do)), away = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) > 0.3 * WIDE;
+      const from = [able.filter(away), all.filter(away), able, all].find(list => list.length);
+      if (!from || (rule.art === 2 && all.some(shop => this.knows(shop, rule)))) continue;
       const far = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) * (0.7 + 0.3 * chance(this.seed, 113, rule.n, shop.i));
       for (const shop of from.sort((a, b) => far(b) - far(a)).slice(0, rule.art > 2 ? 2 : 1)) this.masters.add(`${rule.n} ${shop.i}`);
     }
@@ -160,9 +163,36 @@ class Lives {
     if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
     return rule.art === 2 && !!shop.home?.works.has(rule.do) && chance(this.seed, 114, rule.n, Math.floor(shop.home.spot.region * 1e6)) < 0.4;
   }
+  // The tiles of all the roads, by number, and those next to each on a road.
+  network() {
+    const { use = [] } = this.p, tiles = [], number = new Map();
+    for (let i = 0; i < use.length; i++) if (use[i]) (number.set(i, tiles.length), tiles.push(i));
+    const next = new Int32Array(tiles.length * 4).fill(-1);
+    tiles.forEach((i, n) => [1, -1, WIDE, -WIDE].forEach((d, k) => next[n * 4 + k] = number.get(i + d) ?? -1));
+    return { number, next };
+  }
+
+  // How far goods are carried from a workshop to a place: by the roads from gate
+  // to gate, or where none goes, the long way over open country.
+  carried(shop, spot) {
+    const straight = Math.hypot(shop.x - spot.x, shop.y - spot.y), from = shop.home?.spot ?? shop.spot, gate = s => this.lanes.number.get(s.site.gate[1] * WIDE + s.site.gate[0]);
+    if (!from || from === spot) return straight;
+    if (!spot.roads) {
+      const { next } = this.lanes, far = spot.roads = new Int32Array(next.length / 4).fill(-1), queue = new Int32Array(far.length), start = gate(spot);
+      let many = 0;
+      if (start !== undefined) (far[start] = 0, queue[many++] = start);
+      for (let k = 0; k < many; k++) for (let d = 0; d < 4; d++) {
+        const n = next[queue[k] * 4 + d];
+        if (n >= 0 && far[n] < 0) (far[n] = far[queue[k]] + 1, queue[many++] = n);
+      }
+    }
+    const far = spot.roads[gate(from)] ?? -1;
+    return far < 0 ? straight * 1.5 : Math.max(far, straight);
+  }
+
   shops(rule, spot) {
     if (!spot.shops.has(rule.n)) {
-      const all = rule.at.flatMap(key => this.found.get(key)).filter(shop => this.knows(shop, rule)).map(shop => [Math.hypot(shop.x - spot.x, shop.y - spot.y), shop]);
+      const all = rule.at.flatMap(key => this.found.get(key)).filter(shop => this.knows(shop, rule)).map(shop => [this.carried(shop, spot), shop]);
       spot.shops.set(rule.n, all.sort((a, b) => a[0] - b[0]).slice(0, 2));
     }
     return spot.shops.get(rule.n);
@@ -281,8 +311,10 @@ class Lives {
       const type = types[lo], offer = made ? this.own(type, home) : this.offer(type, spot, home);
       if (!offer || offer.far === Infinity || (made && offer.way.rule.do !== goal.slice(1))) continue;
       if (offer.raw && !KEY_OF.has(offer.raw.word)) continue;
-      const word = offer.raw?.word ?? type.key, taste = 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
-      const much = taste * Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + shy * (had.get(word) ?? 0));
+      const word = offer.raw?.word ?? type.key;
+      // (What everybody needs is liked alike in every country; the rest is not.)
+      const taste = type.tags.has('everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
+      const much = taste * Math.exp(-offer.far / (60 + 50 * who.wealth)) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }

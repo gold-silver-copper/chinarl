@@ -405,6 +405,7 @@ const KINDS_ = `
   arms       weapon armour helmet
   crockery   crock basket pot kettle dish tinware cauldron griddle flagon
   cookware   pot griddle cauldron steamer
+  everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
   comfort    lampstand candlestick handwarmer brazier censer
   ware       cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;

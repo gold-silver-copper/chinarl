@@ -663,3 +663,32 @@ test('a town, a village and a harbour have houses in them', () => {
     assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);
   }
 });
+
+test('the rarest arts are known to two workshops at the most', () => {
+  for (const w of worlds) {
+    const by = new Map();
+    for (const { lot } of w.lives.goods.values()) if (lot.rule?.art > 2) by.set(lot.rule.n, (by.get(lot.rule.n) ?? new Set()).add(lot.at));
+    for (const [n, shops] of by) assert.ok(shops.size <= 2, `${w.seed}: art ${n} is known to ${shops.size}`);
+  }
+});
+
+test('every country has what everybody needs, and something that the others have less of', () => {
+  for (const w of worlds) {
+    const lands = new Map(), all = new Map();
+    let things = 0;
+    for (const { region } of w.lives.spots) lands.set(region, { places: (lands.get(region)?.places ?? 0) + 1, words: new Map(), tags: new Set(), things: 0 });
+    for (const [i, { lot }] of w.lives.goods) {
+      const land = lands.get(w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region), word = w.thingAt(i).zh;
+      for (const tag of lot.type.tags) land.tags.add(tag);
+      for (const of of [land.words, all]) of.set(word, (of.get(word) ?? 0) + 1);
+      land.things++;
+      things++;
+    }
+    for (const [region, land] of lands) {
+      if (land.places < 8) continue;
+      for (const tag of ['tool', 'crock', 'basket', 'grain', 'cooked', 'wear']) assert.ok(land.tags.has(tag), `${w.seed}: no ${tag} in ${region}`);
+      const own = [...land.words].filter(([word, n]) => n > 2 && n / land.things > 2 * all.get(word) / things);
+      assert.ok(own.length > 4, `${w.seed}: ${region} is like the others`);
+    }
+  }
+});

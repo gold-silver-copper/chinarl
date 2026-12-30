@@ -539,7 +539,7 @@ const VERBS_ = `
   榨 榨 method=pressed
   和 案板
   擀 擀面杖
-  煮 锅,釜,铁锅,砂锅 method=boiled
+  煮 锅,釜,砂锅 method=boiled
   蒸 甑,蒸笼 method=steamed
   烙 鏊子,铛 method=baked
   炸 铛 method=fried
@@ -926,7 +926,7 @@ const HOUSEHOLD_ = `
   court       -                      朝服,金印,编钟,鼎
   worship     -                      香炉,烛台,幡
   elixirs     炉                     香炉,道袍 0
-  command     -                      战袍,铜印,铜鼓
+  command     -                      战袍,铜印,铜鼓,旗,剑,旗
   hall        -                      剑
 `;
 

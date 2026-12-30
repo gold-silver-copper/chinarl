@@ -236,8 +236,8 @@ const SITES = {
 
       if (plan === 'tulou') {
         // Round houses about their own wells, each a village in itself.
-        const has = ['bed', 'stove', 'table', 'bed', 'jar', 'chest', 'bed', 'stove', 'table', 'loom', 'bench', 'bed', 'jar', 'stove'], who = ['farmer', 'woman', 'elder', 'child', 'woman', 'farmer', 'child'], first = p.houses.length;
-        p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => !street(u - mx, v - my), (u, v) => street(u - mx, v - my), [[17, 17, 'ring'], [17, 17, 'ring'], [13, 13, 'ring']], () => 'home', 5, () => ({ wall: 'earth', roof: 'tiles', has, who }));
+        const has = ['bed', 'table', 'bed', 'chest', 'bed', 'table', 'bench', 'bed', 'mat', 'bed'], rounds = [...trade.works], who = ['farmer', 'woman', 'elder', 'child', 'woman', 'farmer', 'child'], first = p.houses.length;
+        p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, (u, v) => !street(u - mx, v - my), (u, v) => street(u - mx, v - my), [[17, 17, 'ring'], [17, 17, 'ring'], [13, 13, 'ring']], () => rounds.pop() ?? 'home', 5, () => ({ wall: 'earth', roof: 'tiles', has, who }));
         for (const [i, house] of p.houses.slice(first).entries()) {
           const [cx, cy] = [house.x + (house.w >> 1), house.y + (house.h >> 1)];
           p.each(house, (u, v, dx, dy) => { if (Math.hypot(dx, dy) < house.w / 2 - 4 && !world.tile(u, v).house) p.put(u, v, 'plaza'); });
@@ -463,7 +463,7 @@ const SITES = {
         if (r > 1) return;
         p.put(x, y, r > 0.86 ? (gate ? 'street' : 'rampart') : gate ? 'street' : 'plaza', gate && r > 0.94 ? 'gate' : null);
       });
-      p.raise({ kind: 'command', x: mx - 7, y: my - 9, w: 15, h: 9, wide: 3, roof: 'tiles', wall: 'rampart', back: 'throne', has: ['banner', 'banner', 'sword', 'sword', 'table'], who: ['general'] });
+      p.raise({ kind: 'command', x: mx - 7, y: my - 9, w: 15, h: 9, wide: 3, roof: 'tiles', wall: 'rampart', back: 'throne', has: ['table'], who: ['general'] });
       // The way down to the cells is in the general's own hall.
       const [gx, gy] = p.heart;
       p.dungeon(gx + 5, gy);
@@ -747,7 +747,7 @@ const SITES = {
       const { mx, y } = site;
       p.each(site, (u, v, dx, dy) => { const lane = dx === 0 || dy % 3 === 0; p.put(u, v, lane ? 'balk' : 'field', !lane && p.random() < 0.9 ? '葡' : null); });
       p.fill(mx - 7, y, 15, 8, 'soil');
-      p.raise({ kind: 'brewery', x: mx - 5, y: y + 1, w: 11, h: 6, has: ['vat', 'vat', 'wine', '葡', 'vat', '桶', '桶'] });
+      p.raise({ kind: 'brewery', x: mx - 5, y: y + 1, w: 11, h: 6, has: ['vat', 'vat', 'wine', 'vat', '桶', '桶'] });
       for (const [thing, a] of [['篮', -6], ['筐', 6], ['桶', -7]]) p.set(mx + a, y + 7, thing);
       gather(p, mx, y + 10, 5, 'farmer', '佣', '妞', 'child', 'merchant', 'donkey');
     },

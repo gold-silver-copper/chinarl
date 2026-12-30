@@ -23,7 +23,7 @@ const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wil
 // What can be done to those beside me: how it is said, what several of them
 // are called, and its colour.
 // Each ground as it is drawn with another of its characters.
-const DRAWN = new Map(), VARIED = GROUNDS.map(g => new Set(g.drawn).size > 1);
+const DRAWN = GROUNDS.map(g => new Set(g.drawn).size > 1 ? {} : null);
 const VERBS = { 打: { en: 'strike', many: 'foes', tone: 'foe' }, 问: { en: 'talk', many: 'people', tone: 'friend' }, 看: { en: 'look up', many: '', tone: 'gear' } };
 class World {
   constructor(seed) {
@@ -67,10 +67,10 @@ class World {
   // A tile: what its ground and the thing on it are called, and what they are.
   tile(x, y) {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return undefined;
-    const i = y * WIDE + x, ground = this.groundAt(i), on = this.thingAt(i), zh = VARIED[this.ground[i]] ? drawnAs(this.seed, ground.key, x, y) : ground.zh;
+    const i = y * WIDE + x, ground = this.groundAt(i), on = this.thingAt(i), drawn = DRAWN[this.ground[i]];
     // (`is` and `on` have the characters that are drawn there.)
     let is = ground;
-    if (zh !== ground.zh && !(is = DRAWN.get(ground.key + zh))) DRAWN.set(ground.key + zh, is = { ...ground, zh });
+    if (drawn) { const zh = ground.drawn[hash(this.seed, 21, x, y) % ground.drawn.length]; if (zh !== ground.zh) is = drawn[zh] ??= { ...ground, zh }; }
     return { ground: ground.key, is, thing: on?.key ?? null, on, house: this.house[i] };
   }
   // Ground (or what was there), what stands on it, and the house it is in.

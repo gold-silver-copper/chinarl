@@ -679,7 +679,7 @@ class Places extends Builder {
     const lone = (x, y, far) => !this.site_(x, y) && done.every(([a, b]) => Math.hypot(a - x, b - y) > far);
     for (const way of this.ways) way.forEach((i, n) => {
       const x = i % WIDE, y = Math.floor(i / WIDE), much = use[i];
-      if (this.random() < 0.035 / Math.sqrt(much) && !this.site_(x, y)) this.live(this.among('road'), x, y);
+      if (this.random() < 0.07 / Math.sqrt(much) && !this.site_(x, y)) this.live(this.among(this.random() < 0.5 ? 'wise' : 'road'), x, y);
       if (n && use[way[n - 1]] !== much && much > 1 && lone(x, y, 9) && WAYS.some(([a, b]) => this.set(x + 2 * a, y + 2 * b, 'signpost'))) done.push([x, y]);
       else if (world.groundAt(i).span && n && !world.groundAt(way[n - 1]).span && lone(x, y, 8) && [...WAYS, [2, 0], [-1, 1], [2, 1], [-1, -1], [0, 2]].some(([a, b]) => this.set(x + a, y + b, 'ferry'))) done.push([x, y]);
       else if (much > 1 && n % 12 === 5 && lone(x, y, 12) && this.sites.every(s => s.kind !== 'post' || Math.hypot(s.mx - x, s.my - y) > 70)) {

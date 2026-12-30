@@ -1,0 +1,37 @@
+name: Regions
+on:
+  push:
+    branches: [bakeoff-judge]
+    paths: [tools/regions/**, .github/workflows/regions.yml]
+permissions:
+  contents: read
+jobs:
+  told-apart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEEDS: 794926,48841,158595,699921,732151,799484,870538,72811,366190,240940,341626,52762
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The judge is still the frozen one
+        run: git diff --exit-code bakeoff-judge-v1 -- tools/judge ':!tools/judge/requests' .github/workflows/judge.yml .github/workflows/judge-score.yml
+      - run: for f in tools/regions/*.mjs tools/regions/*.js; do node --check "$f"; done
+      - run: |
+          mkdir out
+          git show bakeoff-evidence-v2:tools/evidence/words.tsv > "$RUNNER_TEMP/words.tsv"
+          jq -r 'to_entries[] | "\(.key) \(.value.extra | map("tools/" + .) | join(","))"' tools/regions/expected.json |
+            xargs -P 4 -L 1 sh -c 'timeout 600 node tools/regions/regions.mjs report --root . --name "$0" --extra "$1" --seeds "$SEEDS" --seed 1 --evidence "$RUNNER_TEMP/words.tsv" --out "out/$0" > /dev/null || echo "$0 broke"'
+          status=0
+          node tools/regions/regions.mjs check --out out > /dev/null || status=$?
+          cat out/found.md out/*/regions.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regions
+          path: out

@@ -1,0 +1,20 @@
+{
+ "ref": "main",
+ "seeds": [
+  287009,
+  904390,
+  28293,
+  325264
+ ],
+ "roll": 3,
+ "domains": "cloth,metal,food",
+ "extra": [
+  "judge/fakes/main.js",
+  "regions/strew.js",
+  "regions/lands.js"
+ ],
+ "evidence": {
+  "ref": "bakeoff-evidence-v2",
+  "path": "tools/evidence/words.tsv"
+ }
+}

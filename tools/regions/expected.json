@@ -1,0 +1,32 @@
+{
+  "lands": {
+    "extra": ["judge/fakes/main.js", "regions/strew.js", "regions/lands.js"],
+    "why": "Real regions. Its parts differ much, farther ones and ones on other land more; many types are rare and keep to few parts; new types keep coming.",
+    "says": [["apart", "lo", ">", 0.15], ["near", "lo", ">", 0], ["land", "lo", ">", 0], ["rare", "mid", ">", 0.15], ["strewn", "hi", "<", 0.8], ["later", "lo", ">", 0.05]]
+  },
+  "even": {
+    "extra": ["judge/fakes/main.js", "regions/strew.js", "regions/even.js"],
+    "why": "All types everywhere. No part differs, nothing is rare, and all is met as soon as by dealing.",
+    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.15], ["land", "size", "<", 0.15], ["middling", "mid", ">", 0.9], ["strewn", "lo", ">", 0.9], ["later", "hi", "<", 0.05]]
+  },
+  "random": {
+    "extra": ["judge/fakes/main.js", "judge/fakes/engine.js", "judge/fakes/random.js"],
+    "why": "Types by chance. As the even world, but for noise.",
+    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.15], ["land", "size", "<", 0.15], ["middling", "mid", ">", 0.8], ["strewn", "lo", ">", 0.85], ["later", "hi", "<", 0.05]]
+  },
+  "reshuffled": {
+    "extra": ["judge/fakes/main.js", "judge/fakes/engine.js", "judge/fakes/reshuffled.js"],
+    "why": "The control's goods dealt out again: its amounts, so its rarity, but no regions and no reason. It is one world, so its intervals say nothing of other worlds.",
+    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.2], ["later", "hi", "<", 0.1]]
+  },
+  "control": {
+    "extra": ["judge/fakes/main.js", "judge/fakes/engine.js"],
+    "why": "Goods made of near land and carried to near places: parts differ, near ones less, and types keep to few parts. It has only seventeen types and few goods.",
+    "says": [["apart", "lo", ">", 0], ["near", "lo", ">", 0], ["strewn", "hi", "<", 1], ["later", "lo", ">", 0]]
+  },
+  "main": {
+    "extra": ["judge/fakes/main.js"],
+    "why": "One stock list for all, but a trade for each village: parts differ a little, less than real regions, and most types are met about as soon as by dealing.",
+    "says": [["apart", "lo", ">", 0], ["apart", "hi", "<", 0.3], ["later", "mid", "<", 0.1]]
+  }
+}

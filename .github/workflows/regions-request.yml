@@ -1,0 +1,40 @@
+name: Regions of a build
+on:
+  push:
+    branches: [bakeoff-judge, regions-request/**]
+    paths: [tools/judge/requests/regions.json]
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          R=tools/judge/requests/regions.json
+          find() { git rev-parse --verify --quiet "origin/$1^{commit}" || git rev-parse --verify "$1^{commit}"; }
+          ref=$(jq -r .ref $R)
+          commit=$(find "$ref")
+          mkdir -p out build base
+          git archive "$commit" | tar x -C build
+          git archive 4a491fc95453ef7f157b81b1decb7228c2040b8c | tar x -C base
+          echo "$ref is $commit, described by $(git rev-parse HEAD)" | tee out/what.txt
+          set -- --seeds "$(jq -r '.seeds | join(",")' $R)" --seed "$(jq -r '.roll // 1' $R)" --domains "$(jq -r '.domains // "cloth,metal,food"' $R)"
+          if [ "$(jq -r '.evidence // empty | .path' $R)" ]; then
+            git show "$(find "$(jq -r .evidence.ref $R)"):$(jq -r .evidence.path $R)" > out/evidence.tsv
+            set -- "$@" --evidence out/evidence.tsv
+          fi
+          node tools/regions/regions.mjs report --root build --name build --extra "$(jq -r '.extra // [] | map("tools/" + .) | join(",")' $R)" --out out/build "$@"
+          node tools/regions/regions.mjs report --root base --name main --extra tools/judge/fakes/main.js --out out/main "$@"
+          cat out/what.txt out/build/regions.md out/main/regions.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regions-of-a-build
+          path: out

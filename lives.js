@@ -82,13 +82,14 @@ class Lives {
       for (let tries = 0; tries < 260 && many; tries++) {
         const x = site.mx + Math.round((this.random() - 0.5) * 2 * far), y = site.my + Math.round((this.random() - 0.5) * 2 * far), t = world.tile(x, y);
         if (!t || y >= DEEP || t.thing || t.house || t.is.road || !ok(t, x, y) || this.foot(y * WIDE + x) < 0) continue;
+        if (THING[key].blocks && world.open('me', x, y) && !p.spare(x, y)) continue;
         p.stand(x, y, key);
         many--;
       }
     };
     const wood = (t, x, y) => !t.is.wet && world.open('me', x, y) && !p.site_(x, y) && WAYS.some(([a, b]) => world.tile(x + 2 * a, y + 2 * b)?.on?.tree);
     const shore = (t, x, y) => t.is.wet && !['paddy', 'canal', 'saltpan', 'hotspring'].includes(t.ground) && WAYS.some(([a, b]) => { const s = world.tile(x + a, y + b); return s && !s.is.wet && !s.is.blocks; });
-    const behind = (t, x, y) => vacant(t) && p.spare(x, y) && WAYS.some(([a, b]) => world.tile(x + 2 * a, y + 2 * b)?.house);
+    const behind = (t, x, y) => vacant(t) && WAYS.some(([a, b]) => world.tile(x + 2 * a, y + 2 * b)?.house);
     for (const site of p.sites) {
       if (site.under) continue;
       if (['village', 'town', 'estate'].includes(site.kind)) (lay(site, site.w / 2, 'pigsty', 1, behind), lay(site, site.w / 2, '窝', 2, behind));

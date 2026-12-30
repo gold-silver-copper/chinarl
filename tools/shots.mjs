@@ -27,5 +27,6 @@ for (const seed of process.argv.slice(2)) {
   await page.evaluate(() => { const [i] = [...world.lives.goods].find(([i, g]) => g.lot.parts?.[0]?.parts && i < WIDE * DEEP && !world.house[i]); tour.next(now, { at: [i % WIDE, Math.floor(i / WIDE)], when: 'noon', stay: true }); ui.open(askedOf(world.seen(i % WIDE, Math.floor(i / WIDE))), { y: 500 }); });
   await page.waitForTimeout(700);
   await page.screenshot({ path: `shots/${seed}-card.png` });
+  console.log(seed, 'card:', (await page.innerText('.card')).replace(/\s+/g, ' ').slice(0, 400));
 }
 await browser.close();

@@ -68,6 +68,7 @@ const LEDGER = (() => {
       return { materials: [{ word: thing.zh, at: xy(id) }], steps: [], routes: [], maker: null, owner: null, condition: thing.ore || thing.key === 'coal' ? 'wild' : 'growing' };
     }
     const materials = [], steps = [], routes = [], told = new Set();
+    let cut = false;
     const tell = lot => {
       if (told.has(lot)) return;
       told.add(lot);
@@ -79,11 +80,12 @@ const LEDGER = (() => {
       if (together(world, a, b) || told.has(`${a} ${b}`)) return;
       told.add(`${a} ${b}`);
       const way = route(world, a, b);
-      if (way) routes.push(way);
+      way ? routes.push(way) : cut = true;
     };
     const { lot, home, seller, condition } = good, { site } = world.lives.spotAt(...xy(id));
     tell(lot);
     carry(lot.at, id);
+    if (cut) return { unknown: true, why: 'the way that it came by is gone' };
     const who = home ? WHO[world.lives.homes[home].who]?.zh ?? '主人' : seller ? '小贩' : null;
     return {
       materials, steps, routes, maker: lot.rule ? { at: xy(lot.at) } : null,

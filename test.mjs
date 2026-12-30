@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { verify } from './tools/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
 const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
@@ -462,7 +463,7 @@ test('the tour shows many different places', () => {
 // ------------------------------------------------------------ cloth, metal and food
 
 const L = new Function(`${source}
-;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary }`)();
+;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS }`)();
 const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
@@ -484,46 +485,6 @@ test('the rules are plain data, and all their words can be looked up', () => {
   for (const [w, from] of Object.entries(yields)) assert.ok(from.length && from.every(c => [...c].length === 1), w);
 });
 
-// What a trace claims, looked for on the map as somebody would who knows
-// nothing of how it was made.
-function verify(w, thing, trace) {
-  const { yields, steps } = L.LEDGER.rules, wrong = [], shows = ([x, y]) => { const t = w.tile(x, y); return [t.on?.zh, G.drawnAs(w.seed, t.ground, x, y), t.is.zh]; };
-  const near = ([x, y], [u, v], n) => Math.abs(x - u) <= n && Math.abs(y - v) <= n, house = ([x, y]) => w.tile(x, y).house;
-  const together = (a, b) => near(a, b, 3) || (house(a) && house(a) === house(b));
-  const have = [];
-  for (const m of trace.materials) (shows(m.at).some(c => yields[m.word]?.includes(c)) || wrong.push(`no ${m.word} at ${m.at}`), have.push({ word: m.word, at: m.at }));
-  const used = new Set(), joined = (a, b) => {
-    if (together(a, b)) return true;
-    return trace.routes.some(r => together(r.path[0], a) && together(r.path.at(-1), b));
-  };
-  for (const s of trace.steps) {
-    const rule = steps[s.do];
-    if (!rule?.makes.some(m => m.out === s.out && String(m.in) === String(s.in))) wrong.push(`no rule ${s.do} ${s.in} > ${s.out}`);
-    if (![[0, 0], ...G.WAYS].some(([a, b]) => shows([s.at[0] + a, s.at[1] + b]).some(c => rule?.at.includes(c)))) wrong.push(`nothing to ${s.do} with at ${s.at}`);
-    for (const word of s.in) {
-      const from = have.filter(h => h.word === word);
-      if (!from.length) wrong.push(`${word} from nowhere`);
-      else if (!from.some(h => joined(h.at, s.at))) wrong.push(`no way for ${word} to ${s.at}`);
-      from.forEach(h => used.add(h));
-    }
-    have.push({ word: s.out, at: s.at });
-  }
-  const last = have.at(-1);
-  if (last?.word !== thing.word) wrong.push(`${last?.word} is not ${thing.word}`);
-  else if (!joined(last.at, thing.at)) wrong.push(`no way for ${thing.word} to where it is`);
-  if (have.some(h => h !== last && !used.has(h))) wrong.push('something is left over');
-  for (const { path } of trace.routes) path.forEach(([x, y], k) => {
-    const [u, v] = path[k - 1] ?? [x, y], stair = (a, b) => w.places.links.get(a[1] * L.WIDE + a[0])?.join() === b.join();
-    if (stair([u, v], [x, y]) || stair([x, y], [u, v])) return;
-    if (u !== x && v !== y) return void wrong.push(`a road jumps at ${x},${y}`);
-    for (let [a, b] = [u, v]; ; a += Math.sign(x - a), b += Math.sign(y - b)) {
-      if (!w.open('me', a, b)) { wrong.push(`a road through ${a},${b}`); break; }
-      if (a === x && b === y) break;
-    }
-  });
-  return wrong;
-}
-
 test('what is told of a thing is there to be seen', () => {
   for (const w of [new L.World(8), new L.World(77), new L.World(4021)]) {
     const all = L.LEDGER.things(w).filter(t => SCORED.includes(t.domain)), made = all.filter(t => w.lives.goods.has(t.id)), by = {};
@@ -534,7 +495,7 @@ test('what is told of a thing is there to be seen', () => {
       const trace = L.LEDGER.trace(w, t.id);
       seen++;
       assert.deepEqual(JSON_(trace), trace);
-      for (const what of verify(w, t, trace)) (wrong[what.replace(/[\d,]+/g, '#')] ??= []).push(`${t.word} ${t.at}`);
+      for (const what of verify(L, w, t, trace)) (wrong[what.replace(/[\d,]+/g, '#')] ??= []).push(`${t.word} ${t.at}`);
     }
     const nobody = {};
     for (const t of all) if (!w.lives.goods.has(t.id) && L.LEDGER.trace(w, t.id).unknown) (unknown++, nobody[t.word] = (nobody[t.word] ?? 0) + 1);

@@ -83,6 +83,13 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
         with:
           path: _site/chinarl
+  history:
+    if: github.event_name == 'pull_request' && github.head_ref == 'bakeoff-c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node tools/history-sample.mjs
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
     needs: [test, evidence, site]

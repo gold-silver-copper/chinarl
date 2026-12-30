@@ -48,6 +48,7 @@ class World {
     this.me = this.arrive('me', x, y);
     this.actors.splice(this.actors.indexOf(this.me), 1);
     this.actors.unshift(this.me);
+    if (typeof tellPast === 'function') tellPast(this);
     this.lamp = this.lamps();
     this.shape();
     this.look();

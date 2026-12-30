@@ -8,7 +8,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, LEDGER, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -457,4 +457,43 @@ test('the tour shows many different places', () => {
   for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
   for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
+});
+
+test('what was made can be asked about, and the same seed tells it the same way', () => {
+  const w = worlds[0];
+  assert.ok(G.LEDGER && G.LEDGER.rules.yields && G.LEDGER.rules.steps);
+  assert.ok(Object.keys(G.LEDGER.rules.yields).length > 10 && Object.keys(G.LEDGER.rules.steps).length > 10);
+  const things = G.LEDGER.things(w);
+  const ids = new Set();
+  let cloth = 0, metal = 0, food = 0, made = 0;
+  for (const thing of things) {
+    assert.ok(!ids.has(thing.id), thing.id);
+    ids.add(thing.id);
+    assert.ok(w.thing[thing.id]);
+    assert.deepEqual(thing.at, [thing.id % G.WIDE, Math.floor(thing.id / G.WIDE)]);
+    assert.ok([...thing.word].includes(thing.glyph), thing.word);
+    const trace = G.LEDGER.trace(w, thing.id);
+    assert.ok(trace && (trace.unknown === true || Array.isArray(trace.steps)), thing.word);
+    if (!trace.unknown) {
+      assert.ok(trace.condition);
+      if (trace.steps.length) {
+        made++;
+        assert.equal(trace.steps.at(-1).out, thing.word);
+      }
+      if (w.house[thing.id]) assert.ok(trace.owner && trace.owner.who, thing.word);
+    }
+    if (thing.domain === 'cloth') cloth++;
+    else if (thing.domain === 'metal') metal++;
+    else if (thing.domain === 'food') food++;
+  }
+  let onMap = 0;
+  for (const id of w.thing) if (id) onMap++;
+  assert.equal(things.length, onMap);
+  assert.ok(cloth > 0 && metal > 0 && food > 0, `cloth ${cloth} metal ${metal} food ${food}`);
+  assert.ok(made > 0, 'nothing was made');
+  const againW = new G.World(w.seed);
+  assert.deepEqual(G.LEDGER.things(againW), things);
+  assert.deepEqual(G.LEDGER.places(againW), G.LEDGER.places(w));
+  if (things[0]) assert.deepEqual(G.LEDGER.trace(againW, things[0].id), G.LEDGER.trace(w, things[0].id));
+  assert.ok(G.LEDGER.places(w).length >= 20 && G.LEDGER.places(w).some(place => place.chief));
 });

@@ -279,7 +279,7 @@ class Making {
       }
       // (A house sells what it has near at hand, not what it must send far for.)
       const [, wants, most] = HOUSEHOLD.get(h.kind) ?? [[], [], 0], least = Math.min(...plans.map(([, plan]) => plan.cost));
-      const wares = plans.filter(([, plan]) => plan.cost <= 1.3 * least + 25).sort((a, b) => a[0] - b[0]).slice(0, most);
+      const wares = plans.filter(([, plan]) => plan.cost <= 2 * least + 80).sort((a, b) => a[0] - b[0]).slice(0, most);
       for (const [, plan] of wares) this.keep(id, plan.word, plan, 'new');
       if (site?.trade) for (const [, plan] of wares) push(made, site, plan);
       // What its people want, in no order: a small house has not room for all.

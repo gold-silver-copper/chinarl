@@ -253,10 +253,11 @@ const SITES = {
       } else if (plan === 'yurts') {
         const works = [...trade.works];
         for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
-          const u = Math.round(mx + dx) - 2, v = Math.round(my + dy) - 2;
-          if (!p.dry(u, v, 5, 5)) continue;
+          // (The tents that the work is done in are the greater.)
+          const wide = works.length ? 7 : 5, u = Math.round(mx + dx) - (wide >> 1), v = Math.round(my + dy) - (wide >> 1);
+          if (!p.dry(u, v, wide, wide)) continue;
           const work = works.pop();
-          p.raise({ kind: work ?? 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
+          p.raise({ kind: work ?? 'home', x: u, y: v, w: wide, h: wide, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');

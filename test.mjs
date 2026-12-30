@@ -417,17 +417,18 @@ test('a village has about it what it is said to live by', () => {
 });
 
 test('whatever is of cloth, metal or food can tell how it came to be, and tells it truly', () => {
-  for (const w of worlds.slice(0, 2)) {
-    const report = audit(G, w, 1);
+  for (const w of worlds.slice(0, 3)) {
+    const report = audit(G, w, 2);
     assert.deepEqual(report.wrong.slice(0, 12), [], `${w.seed}`);
     assert.ok(report.unknown < report.sampled * 0.1, `${w.seed}: ${report.unknown} of ${report.sampled} cannot be told`);
     assert.ok(Object.values(report.words).flat().length > 200, `${w.seed}: ${Object.values(report.words).flat().length} words`);
     // Each thing is listed once, and asking twice gives the same answer.
     const things = G.LEDGER.things(w);
     assert.equal(new Set(things.map(t => t.id)).size, things.length);
-    assert.equal(JSON.stringify(G.LEDGER.things(new G.World(w.seed)).slice(0, 4000)), JSON.stringify(things.slice(0, 4000)));
-    const some = things.filter(t => t.domain !== 'other').filter((t, k) => k % 97 === 0);
-    assert.equal(JSON.stringify(some.map(t => G.LEDGER.trace(w, t.id))), JSON.stringify(some.map(t => G.LEDGER.trace(new G.World(w.seed), t.id))));
+    const again = new G.World(w.seed);
+    assert.equal(JSON.stringify(G.LEDGER.things(again)), JSON.stringify(things));
+    const some = things.filter(t => t.domain !== 'other').filter((t, k) => k % 23 === 0);
+    assert.equal(JSON.stringify(some.map(t => G.LEDGER.trace(w, t.id))), JSON.stringify(some.map(t => G.LEDGER.trace(again, t.id))));
   }
   const places = G.LEDGER.places(worlds[0]);
   assert.ok(places.length >= 20 && places.filter(p => p.chief).length === 1);

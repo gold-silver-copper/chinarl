@@ -9,7 +9,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, BOOKS, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -210,6 +210,7 @@ test('every quote is in the library, whole and once', () => {
     heard.add(zh);
     for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.find(c)[0].pinyin, `${c} in ${zh}`);
   }
+  for (const piece of G.LIBRARY.keys()) assert.ok(G.BOOKS[piece.split('/')[0]], `${piece}: a book without a name in English`);
   for (const trade in G.TRADES) assert.ok(G.QUOTES.trades[trade], trade);
   for (const who in G.QUOTES.people) assert.ok(G.WHO[who] && G.WHO[who].tone !== 'foe', who);
   for (const w of worlds) for (const s of w.places.sites) if (s.plan) assert.ok(G.QUOTES.places[s.plan] ?? G.QUOTES.places[s.kind], `nothing is said of ${s.plan}`);
@@ -270,6 +271,15 @@ test('people can be talked to again and again, and say something else', () => {
   for (let i = 0; i < 30; i++) (w.talk(one, i), said.push(w.log.findLast(l => l.kind === 'speech' && l.by === one).zh.at(-1)[0]));
   assert.equal(new Set(said).size, 30);
   for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && G.WHO[who].person) assert.ok(G.sayings(who).length >= 30, who);
+});
+
+test('each school has much to say of its own, and no two begin alike', () => {
+  for (const who of ['monk', 'daoist', 'healer', 'swordsman', 'scholar', '说']) {
+    const folk = new Set(G.QUOTES.talk.folk), own = G.sayings(who).filter(q => !folk.has(q));
+    assert.ok(own.length >= 10, who);
+    assert.equal(new Set(own.map((_, i) => G.sayings(who, i)[0])).size, own.length);
+    assert.ok(G.sayings(who, 7).slice(0, own.length).every(q => !folk.has(q)), who);
+  }
 });
 
 test('no verses while there is a foe about', () => {

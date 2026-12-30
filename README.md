@@ -19,9 +19,9 @@ What happens is said in Chinese and English made from one meaning, with what mat
 
 ## Words that are not ours
 
-Whatever the game says that is worth saying, somebody said first. When you come to a lotus pond it is 杨万里 who speaks, at the salt works it is 天工开物, and a farmer you pass quotes a Tang poem about farmers. None of that Chinese is written in the code:
+Whatever the game says that is worth saying, somebody said first. Monks have the sutras and the Zen masters, Daoists 庄子 and 老子, healers 黄帝内经 and 孙思邈, boxers and swordsmen the old books of war, boxing and the sword, and storytellers the fables. When you come to a lotus pond it is 杨万里 who speaks, at the salt works it is 天工开物, and a farmer you pass quotes a Tang poem about farmers. None of that Chinese is written in the code:
 
-- `library.js` is the books themselves: 唐诗三百首, 诗经, 论语, 老子, 孙子兵法, 增广贤文, 茶经, 园冶 and others whole, and chapters of greater ones.
+- `library.js` is the books themselves: 唐诗三百首, 诗经, 论语, 老子, 孙子兵法, 增广贤文, 茶经, 园冶, 金刚经, 无门关 and others whole, and chapters or pages of greater ones.
 - `quotes.js` only points into them: a piece, the characters where the quote begins, the characters where it ends, and our English for it. A test fails if a pointer leads nowhere, so nothing can be misquoted.
 - To add one, point to it, then run `tools/library.py` if it is from a book that is not here yet. Read the piece first: that a word is in it does not mean that it is about that.
 
@@ -80,4 +80,4 @@ Drinks were added so: tea from the bush to the whisked bowl, wine from the mash 
 
 ## Licences
 
-The code is under MIT or Apache-2.0, as you like. `cedict.js` is [CC-CEDICT](https://cc-cedict.org), CC BY-SA 4.0. `library.js` is made from [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) and [Classical-Modern](https://github.com/NiuTrans/Classical-Modern), both MIT; the works in it belong to everyone. The typefaces are cut from [GNU Unifont](https://unifoundry.com/unifont/) and [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1 (`fonts/OFL.txt`).
+The code is under MIT or Apache-2.0, as you like. `cedict.js` is [CC-CEDICT](https://cc-cedict.org), CC BY-SA 4.0. `library.js` is made from [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry), [Wikisource](https://zh.wikisource.org) and [Classical-Modern](https://github.com/NiuTrans/Classical-Modern), both MIT; the works in it belong to everyone. The typefaces are cut from [GNU Unifont](https://unifoundry.com/unifont/) and [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1 (`fonts/OFL.txt`).

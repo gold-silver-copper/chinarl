@@ -13,7 +13,7 @@ const every = {}, tally = (all, key, by = 1) => all[key] = (all[key] ?? 0) + by;
 
 // What of a trace is not to be seen on the map.
 function wrong(world, trace) {
-  const shows = ([x, y]) => (world.tile(x, y).on ?? { zh: G.drawnAs(world.seed, world.tile(x, y).ground, x, y) }).zh;
+  const shows = ([x, y]) => { const t = world.tile(x, y); return t && (t.on?.zh ?? G.drawnAs(world.seed, t.ground, x, y)); };
   if (!trace.materials.every(m => yields[m.word]?.includes(shows(m.at)))) return 'material';
   for (const step of trace.steps) {
     let seen = false;

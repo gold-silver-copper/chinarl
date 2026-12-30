@@ -200,14 +200,15 @@ class Builder {
 
   // Divides a ground among houses: wherever one of `sizes` fits on tiles that
   // are `free`, one is raised, looking toward the nearest `street`.
-  pack({ x, y, w, h }, free, street, sizes, kind, most, more = () => null) {
+  // (`gap` is how far they stand apart: in a city, wall to wall.)
+  pack({ x, y, w, h }, free, street, sizes, kind, most, more = () => null, gap = 1) {
     const taken = new Set(), key = (u, v) => v * WIDE + u;
     let built = 0;
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       if (built >= most) return built;
       if (!free(u, v) || taken.has(key(u, v))) continue;
       for (const [bw, bh, plan] of this.shuffled(sizes)) {
-        if (u + bw > x + w || v + bh > y + h || !this.all(u - 1, v - 1, bw + 2, bh + 2, (t, a, b) => !taken.has(key(a, b)))
+        if (u + bw > x + w || v + bh > y + h || !this.all(u - gap, v - gap, bw + 2 * gap, bh + 2 * gap, (t, a, b) => !taken.has(key(a, b)))
           || !this.all(u, v, bw, bh, (t, a, b) => free(a, b)) || (this.stream && !this.dry(u, v, bw, bh))) continue;
         const cx = u + (bw >> 1), cy = v + (bh >> 1);
         let side = 's', best = 99;

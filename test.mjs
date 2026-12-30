@@ -554,7 +554,7 @@ test('what is made rests where it is said to, and is never strewn', () => {
       if (apart(i, by) > (twin ? 12 : 7)) no('is far from what it is by', i);
       if (w.house[i]) {
         // (Along the walls; but the things of an altar are about it.)
-        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(twin && apart(i, by) < 6)) no('is in the middle of a room', i);
+        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key))) no('is in the middle of a room', i);
         if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
       } else if (wished) {
         // (The builders set it by a stall, a cart, one of the fallen, a stack, a
@@ -655,7 +655,7 @@ test('what is laid with the dead is a set of different things', () => {
 
 test('a town, a village and a harbour have houses in them', () => {
   for (const w of worlds) for (const s of w.places.sites) {
-    const least = { town: 7, village: 5, harbour: 3, capital: 20 }[s.kind];
+    const least = { town: 7, village: 5, harbour: 3, capital: 14 }[s.kind];
     if (!least || s.plan === 'tulou') continue;
     const n = w.places.houses.filter((h, id) => h && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length;
     assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);

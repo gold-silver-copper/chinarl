@@ -187,7 +187,7 @@ function layRoom(p, id, own, wants, heart, facing) {
     const its = goal[0] === '=' ? tool && parts.has(PART_OF[tool]) && PART_OF[tool] : restOf(goal).within.find(q => parts.has(q));
     if (its) of(its).want += +n * (all > 30 ? 2 : 1);
   }
-  for (let room = Math.max(Math.floor(all * (all < 14 ? 0.86 : 0.78)) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
+  for (let room = Math.max(Math.min(Math.floor(all * (all < 14 ? 0.86 : 0.78)), all - 2) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
     // (The hearth and the bed are the last to go without.)
     const spares = ([part, { want }]) => want ? want * 2 + (part === 'hearth' || part === 'bed' ? 0 : 1) : 0;
     [...parts].reduce((a, b) => spares(b) > spares(a) ? b : a)[1].want--;
@@ -209,7 +209,7 @@ function layRoom(p, id, own, wants, heart, facing) {
     // (One in the midst of a hall has its things about it, and the ways to it
     // from all four sides are clear.)
     const midst = facing && [-1, -2].every(d => floor.has(before(d, 0)));
-    const order = midst ? [[1, 1], [-1, 1], [1, 2], [-1, 2], [2, 1], [-2, 1], [2, 2], [-2, 2], [1, 3], [-1, 3]].flatMap(([d, side]) => [before(d, side), before(d, -side)]).filter(c => floor.has(c) && !edge(c)) : [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
+    const order = midst ? [[1, 1], [-1, 1], [1, 2], [-1, 2], [2, 1], [-2, 1], [2, 2], [-2, 2], [1, 3], [-1, 3]].map(([d, side]) => [before(d, side), before(d, -side)]).filter(two => two.every(c => floor.has(c) && !edge(c))).flat() : [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
     // (Alike on both sides: the first before it, the rest beside it.)
     const kinds = [...new Set(altar.own.map(o => o.key))], fore = facing && !midst ? [before(1, -1), before(1, 1)] : [];
     for (const key of kinds) for (let k = 0; k < 2; k++) {

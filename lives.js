@@ -134,7 +134,7 @@ class Lives {
     }
     // A tool that no house has is taken up by somebody in a town, who gives it a
     // place by a wall; and an art that nobody has is somebody's secret.
-    const towns = this.homes.filter(h => h && ['home', 'shop', 'manor', 'guild'].includes(h.kind) && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
+    const towns = this.homes.filter(h => h && HOUSES[h.kind].wants.length && h.kind !== 'court' && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
     for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns)) {
       const at = [...home.spare ?? [], ...(home.rest ?? []).map(r => r.i)].find(i => this.been[i] && this.p.set(i % WIDE, Math.floor(i / WIDE), key));
       if (at) { note(at, key); break; }

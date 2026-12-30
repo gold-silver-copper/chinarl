@@ -167,8 +167,10 @@ const SITES = {
       // One corner of the crossing is the market.
       const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
       const kinds = p.shuffled(HOUSING.city);
-      const sizes = [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [6, 5, 'hall']];
-      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }));
+      // Square wards are ten tiles by ten: a great house, or rows of small ones back
+      // to back.
+      const sizes = !centred ? [[10, 10, 'court'], [10, 5, 'hall'], [10, 5, 'hall'], [5, 5, 'hall'], [5, 5, 'hall'], [5, 10, 'hall'], [7, 5, 'hall'], [7, 5, 'hall']] : [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [6, 5, 'hall']];
+      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }), centred ? 1 : 0);
       p.each(site, (x, y, dx, dy) => {
         const t = p.world.tile(x, y);
         if (t.thing || t.house) return;

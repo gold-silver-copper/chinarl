@@ -23,7 +23,7 @@ One list for every builder. It says what a thing must be for a word to be true o
 | dyes | 79 | 0 | 79 |
 | all | 1877 | 195 | 2072 |
 
-Senses come from 1279 cedict, 446 kaikki, 288 moe, 59 zhwiki. There are 457 processes: 231 cite a text and 226 are general knowledge. 361 words are held.
+Senses come from 1279 cedict, 446 kaikki, 288 moe, 59 zhwiki. There are 457 processes: 232 cite a text and 225 are general knowledge. 361 words are held.
 
 ## words.tsv
 
@@ -112,6 +112,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 `input`, `output` and `needs` hold words from `words.tsv`, split by semicolons, or one of the materials below. All inputs are used together. `needs` lists the usual tools and helpers, and some do the same job, such as two fuels. `source` is where `ref` was read, or `general knowledge`. A cited line supports the step. It does not always name the output by the same word, and `note` says so where it matters.
 
+- `material:ash-channel`
 - `material:bag`
 - `material:bamboo`
 - `material:bamboo-fibre`
@@ -132,6 +133,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:coal-seam`
 - `material:cobalt-stone`
 - `material:cocklebur`
+- `material:condenser-bowl`
 - `material:copper-filings`
 - `material:copper-tank`
 - `material:deer`
@@ -141,6 +143,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:fire`
 - `material:fish-bladder`
 - `material:forest`
+- `material:furnace`
 - `material:gem-well`
 - `material:gilt-leather`
 - `material:glaze-mud`
@@ -165,6 +168,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:lotus-husks`
 - `material:mountain`
 - `material:mugwort`
+- `material:muntjac`
 - `material:musk-deer`
 - `material:ochre-hills`
 - `material:oil`
@@ -195,6 +199,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:snake`
 - `material:straw`
 - `material:sulphur`
+- `material:sulphur-stone`
 - `material:tiger`
 - `material:toad`
 - `material:tree-peony`
@@ -249,8 +254,9 @@ For the later domains, samples of 60 are drawn from two or three domains togethe
 | 9, medicine, stone, hides and dyes, after the corrections | 2 (3.3%) | 2 citations to another thing |
 | 10, ceramics, wood and paper, 42 | 2 (4.8%) | 2 citations that read across word boundaries |
 | 11, processes, 40 of the 247 new ones | 12 (30.0%) | 7 that left out the one thing that makes the output what it is, 3 with a tool or input of the wrong trade, 2 steps that the cited text does not bear out |
+| 12, processes, 146 audited by two reviewers of other models | none condemned by both | of 70 rows untouched since v3 and 68 repaired for v4, neither reviewer called one plainly wrong; 8 were marked a fault by one reviewer alone and 21 doubted |
 
-The faults found were corrected, and each kind was looked for across its domains. After sample 8 every gloss of our own in medicine, stone, hides and dyes was reread against its source, and every note there that leans on the cited text was reread in its place. That found and corrected six more. Sample 9 was drawn after that, 15 from each: 2 errors in 60, a true rate of up to about 11%. The rates of samples 6 to 8 are those of drafts. Sample 11 was of processes, not words, and an outside reviewer of another model drew it. Processes were written with a looser hand than words, and the sample shows it: nearly a third were wrong, most often because a step named no mordant, flux, glaze or adhesive, so a builder following it would get nothing. All 12 were corrected, and the same kinds were then looked for in every new process, which changed 24 more. No process sample was drawn after that, so the true rate now is unknown and may still be high. Sample 10 was drawn after the word corrections.
+The faults found were corrected, and each kind was looked for across its domains. After sample 8 every gloss of our own in medicine, stone, hides and dyes was reread against its source, and every note there that leans on the cited text was reread in its place. That found and corrected six more. Sample 9 was drawn after that, 15 from each: 2 errors in 60, a true rate of up to about 11%. The rates of samples 6 to 8 are those of drafts. Sample 11 was of processes, not words, and an outside reviewer of another model drew it. Processes were written with a looser hand than words, and the sample shows it: nearly a third were wrong, most often because a step named no mordant, flux, glaze or adhesive, so a builder following it would get nothing. All 12 were corrected, and the same kinds were then looked for in every new process, which changed 24 more. Sample 12 then audited 146 processes twice over, each reviewer working alone and not knowing which rows had been repaired, which were untouched and which were planted falsehoods. Both caught all eight planted ones. Of the 70 untouched rows neither called one plainly wrong, and nor of the 68 repaired, and nothing was condemned by both; so the repairs hold and the older rows are sound. All 29 remaining remarks were judged here and the rows mended, four of them not in the way asked: 附子 stays one row for harvest and cure, 五石散 keeps the disputed five stones with its citation dropped rather than restating a thirteen-drug prescription, 玛瑙 keeps the wet-sand cutting as an assumption from the jade work, and 熟皮 drops the brains from the step rather than listing them. Each says so in its note. Sample 10 was drawn after the word corrections.
 
 ## What is missing
 
@@ -264,6 +270,7 @@ The faults found were corrected, and each kind was looked for across its domains
 - Stone: vessels and figures are the largest gap. Pillar bases, stone pagodas, outer coffins, chairs, lamps and most jade cups, bowls and seals are attested and undefined. Most garden and seal stones have no old entry. Sorts of building stone are few, because the names used now are modern.
 - Hides: named skins are the largest gap. Horse, leopard, fox, bear, otter and shark skins, leather belts and leather armour are attested and undefined. How a skin was tanned is hardly told in these books, so those steps are general knowledge.
 - Dyes: the words a painter or dyer used for raw stuff are often undefined: lac (紫矿), red ochre (土朱), acorn cups (皂斗), bayberry bark and lotus husks. A shade is a colour a thing shows, not a stuff. Its recipe follows 天工开物, which is late Ming, and other ages dyed the same shade in other ways.
+- The commonest fault in the processes, found by both the samples here and the outside audits, is a citation that is near the step but not of it. Where a quote now carries less than the step, the note says what the text gives and what is ours. Steps that rest on no text at all are marked `general knowledge`, which is a weaker claim than a citation, not a stronger one.
 - Disputable, where a reviewer of another model read 350 words and all 247 new processes and we did not follow it: 人中黄 is liquorice steeped in a cesspit, so the reviewer would file it under plants; 本草纲目 files it under human drugs, for what it is steeped in, and the note now says so. The seed suffix 子 is read in the neutral tone in three rows (茺蔚子, 地肤子, 木鳖子) because the one source that gives a reading gives it so; the third tone is usual, and the notes say that.
 - Disputable: 芦木 in the dyer's list is read as 黄栌, smoke-tree. 青矾 is read as 皂矾. 月白 and 天青 follow the MOE definitions, pale blue and red-black, and not the modern ones. 石墨 in early texts may be coal. 碧玉 is glossed jasper but often means green jade. Old plant names carry modern species: where a dictionary gloss named a European, Indian or African plant for a Chinese drug, the gloss was taken from the Chinese Wiktionary instead, and where no source gave the right one, the gloss is marked as ours. 五石散 follows the powder of 金匮要略; which five stones it held is argued. 硬黄 is waxed by 辍耕录 and dyed by 洞天清录, and the row keeps both.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.

@@ -410,11 +410,15 @@ class Making {
       if (path) routes.push({ by: 'foot', path });
       else cut = true;
     };
-    const follow = plan => {
-      if (!plan.verb) { materials.push({ word: plan.word, at: [plan.at % WIDE, Math.floor(plan.at / WIDE)] }); return plan.at; }
-      const shop = MARKS.get(plan.verb)[0] === '*' ? i : plan.shop;
-      const went = plan.ins.map(q => (carry(follow(q), shop), q.word));
-      steps.push({ do: plan.verb, at: [shop % WIDE, Math.floor(shop / WIDE)], in: went, out: plan.word });
+    // (What two things in it are made of is had once, and from one place.)
+    const got = new Map(), follow = plan => {
+      if (got.has(plan.word)) return got.get(plan.word);
+      const shop = !plan.verb ? plan.at : MARKS.get(plan.verb)[0] === '*' ? i : plan.shop, at = [shop % WIDE, Math.floor(shop / WIDE)];
+      if (plan.verb) {
+        const went = plan.ins.map(q => (carry(follow(q), shop), q.word));
+        steps.push({ do: plan.verb, at, in: went, out: plan.word });
+      } else materials.push({ word: plan.word, at });
+      got.set(plan.word, shop);
       return shop;
     };
     carry(follow(had.plan), i);

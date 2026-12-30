@@ -481,6 +481,8 @@ function tellPast(world) {
       site.shops.set(name, shop);
       return shop;
     }
+    // There is no room for it here, and it need not be tried again.
+    site.make = site.make.filter(w => w !== name);
     return null;
   }
   function ownerFor(at, site, cond) {
@@ -645,7 +647,8 @@ function tellPast(world) {
     return best;
   }
   // The road from one place to another, but for what of it is out of the way
-  // of a carrier who goes from one tile to another.
+  // of a carrier who goes from one tile to another. It is in several legs where
+  // something stands in it and is gone round.
   function roadBetween(a, b, from, to) {
     const wa = wayOf(a), wb = wayOf(b);
     if (!wa || !wb) return null;
@@ -658,24 +661,29 @@ function tellPast(world) {
     for (let i = ib - 1; i >= 0; i--) idx.push(wb[i]);
     const tiles = idx.map(t => [t % W, (t / W) | 0]);
     const nearest = at => tiles.reduce((best, t, n) => manh(t, at) < manh(tiles[best], at) ? n : best, 0);
-    const pts = compress(tiles.slice(nearest(from), nearest(to) + 1));
-    return pathOk(pts) ? pts : null;
+    const runs = [[]], legs = [];
+    for (const t of tiles.slice(nearest(from), nearest(to) + 1)) world.open('me', ...t) ? runs.at(-1).push(t) : runs.push([]);
+    let last = null;
+    for (const run of runs.filter(r => r.length)) {
+      const round = last && carry(last, run[0], 40);
+      if (round === false) return null;
+      if (round) legs.push(round.path);
+      if (run.length > 1) legs.push(compress(run));
+      last = run.at(-1);
+    }
+    return legs.length ? legs : null;
   }
-  function attachRoad(i, dest, path) {
+  function attachRoad(i, dest, legs) {
     const d = draft.get(i);
-    if (!d || !path) return false;
-    const extra = [];
-    const hop = together(d.trace.maker.at, path[0]) ? null : carry(d.trace.maker.at, path[0], 40);
-    if (hop === false) return missed('hop from ' + Math.min(99, manh(d.trace.maker.at, path[0])));
-    if (hop) extra.push({ by: 'foot', path: hop.path.map(pt => [pt[0], pt[1]]) });
-    extra.push({ by: 'foot', path: path.map(pt => [pt[0], pt[1]]) });
-    const hop2 = together(path[path.length - 1], dest) ? null : carry(path[path.length - 1], dest, 40);
-    if (hop2 === false) return missed('hop to ' + Math.min(99, manh(path[path.length - 1], dest)));
-    if (hop2) extra.push({ by: 'foot', path: hop2.path.map(pt => [pt[0], pt[1]]) });
-    d.trace.routes.push(...extra);
+    if (!d || !legs) return false;
+    const start = legs[0][0], end = legs.at(-1).at(-1);
+    const hop = together(d.trace.maker.at, start) ? null : carry(d.trace.maker.at, start, 60);
+    const hop2 = hop === false || together(end, dest) ? null : carry(end, dest, 60);
+    if (hop === false || hop2 === false) return false;
+    const all = [hop?.path, ...legs, hop2?.path].filter(Boolean);
+    d.trace.routes.push(...all.map(path => ({ by: 'foot', path: path.map(pt => [pt[0], pt[1]]) })));
     return true;
   }
-  const miss = {}, missed = why => { miss[why] = (miss[why] ?? 0) + 1; return false; };
   function placeFar(from, name, cond, destSite, spot, outside, dest = null) {
     const key = HIST.keyOf(HIST.word.get(name).glyph);
     if (!key) return false;
@@ -685,15 +693,15 @@ function tellPast(world) {
     if (!dest) dest = findSpot([destSite.mx, destSite.my], 6, key, outside) || findSpot(destSite.gate, 5, key, outside);
     if (!dest) return false;
     const i = placeProduct(from, name, cond, dest, spot, true, outside);
-    if (!i) return missed(budget <= 0 ? 'budget' : from.shops.get(name) ? 'spot' : 'shop');
-    const d = draft.get(i), path = roadBetween(from, destSite, d.trace.maker.at, dest);
-    if (path && attachRoad(i, dest, path)) return true;
+    if (!i) return false;
+    const d = draft.get(i);
+    if (attachRoad(i, dest, roadBetween(from, destSite, d.trace.maker.at, dest))) return true;
     if (d && together(d.trace.maker.at, dest)) return true;
     const hop = d && carry(d.trace.maker.at, dest, 48);
     if (hop) { d.trace.routes.push(hop); return true; }
     if (hop === null) return true;
     undo(i);
-    return missed(path ? 'hop' : 'road ' + (wayOf(from) ? 1 : 0) + (wayOf(destSite) ? 1 : 0));
+    return false;
   }
   function makerOf(words) {
     for (const name of words) for (const site of sites) if (!site.under && site.make.includes(name)) return { site, name };
@@ -752,14 +760,14 @@ function tellPast(world) {
       if (!pathOk(along)) continue;
       const i = placeProduct(poor, name, 'lost', dest, first ? 'flight' : null, true, true);
       if (!i) continue;
-      if (!attachRoad(i, dest, along)) undo(i);
+      if (!attachRoad(i, dest, [along])) undo(i);
       else { left--; first = false; }
     }
   }
   // Every kind of house in turn is given what its people use: what is made
   // about them, and to those who buy, what a road brings from the nearest that
   // makes it. What they have least of comes first.
-  budget = Math.max(budget, 0) + HIST.used.size * 3;
+  budget = Math.max(budget, 0) + HIST.used.size * 4;
   const turns = new Map(), users = [], given = new Map();
   let brought = 0;
   world.places.houses.forEach((h, id) => {
@@ -773,7 +781,7 @@ function tellPast(world) {
   for (const { h, id, site } of users.sort((a, b) => a.turn - b.turn || a.id - b.id)) {
     const had = name => given.get(h.kind + name) ?? 0, roll = name => hash(seed, 17, id, HIST.word.get(name).i);
     const wants = HIST.use.get(h.kind).filter(name => HIST.buys.has(h.kind) || site.make.includes(name)).sort((a, b) => had(a) - had(b) || roll(a) - roll(b));
-    let left = 3;
+    let left = 2;
     for (const name of wants) {
       if (!left || budget <= 0) break;
       const own = site.make.includes(name), { glyph } = HIST.word.get(name), key = HIST.keyOf(glyph);
@@ -890,7 +898,7 @@ function tellPast(world) {
   world.past = {
     list, byId, places: placeList, spots, card,
     note: {
-      budget, brought, miss, placed: [...draft.values()].filter(d => d.placed).length,
+      budget, brought, placed: [...draft.values()].filter(d => d.placed).length,
       shops: sites.reduce((n, s) => n + s.shops.size, 0),
       can: sites.filter(s => s.make.length).length,
     },

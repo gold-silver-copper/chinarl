@@ -53,6 +53,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `places.js` | who gets which site; caves and tombs; canals, roads and the Long Wall between them |
 | `library.js`, `quotes.js` | old books, and what the game quotes from them |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
+| `made.js`, `chronicle.js` | the words of cloth, metal, food and drink, how each is made and who uses it; and the past that made, carried and left them |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |
 | `ui.js`, `style.css` | what lies over the map: speech, the three verbs, the dictionary |

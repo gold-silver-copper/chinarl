@@ -168,7 +168,7 @@ const PAST = {"w":[["桑叶","sāngyè","mulberry leaf","cloth","form=leaf","N",
 ["home|kitchen","米汤|豆浆|浊酒|米酒|醪糟|熟水|马奶酒|酪浆|酥油茶|菊花酒|屠苏酒"],
 ["manor|bower|court","龙团|蜡茶|团茶|清酒|老酒|金盏|金杯|银杯|银瓶|茶盏",1],
 ["study|school","茶汤|末茶|茶盏|茶壶|茶筅|菊花酒",1],
-["worship|cells|hut|library","茶壶|茶汤|末茶|熟水|蜜水|茶盏|汤瓶|茶筅",1],
+["worship|cells|hut|library","茶壶|茶汤|末茶|熟水|蜜水|茶盏|汤瓶",1],
 ["ancestors|godhouse","醴|清酒|酒|椒酒"],
 ["healer|apothecary","药酒|雄黄酒|椒酒|屠苏酒|熟水",1],
 ["goldsmith|jeweller","金盏|金杯|银杯|银瓶",1]

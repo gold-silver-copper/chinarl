@@ -463,7 +463,7 @@ test('the tour shows many different places', () => {
 // ------------------------------------------------------------ cloth, metal and food
 
 const L = new Function(`${source}
-;return { LEDGER, TYPES, LEXICON, RULES, KINDS_, GROUPS, answers, is, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
+;return { LEDGER, Lives, TYPES, LEXICON, RULES, KINDS_, GROUPS, answers, is, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
 const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper', 'stone', 'medicine', 'dyes'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
@@ -861,4 +861,19 @@ test('of every great ware that people use there is enough to know its country by
     }
   }
   assert.deepEqual(thin, []);
+});
+
+test('a ware that has no village is shown besides, and nothing else is moved for it', () => {
+  const { lone } = L.Lives.prototype, tell = ({ word, at, rule, parts = [] }) => [word, at, rule?.n, parts.map(tell)];
+  // (Every made thing by its tile: what it is, whose, in what state, and its whole history.)
+  const goods = w => new Map([...w.lives.goods].map(([i, { lot, home, condition }]) => [i, JSON.stringify([w.thingAt(i).key, home, condition, tell(lot)])]));
+  L.Lives.prototype.lone = () => [];
+  let without;
+  try { without = new L.World(1); } finally { L.Lives.prototype.lone = lone; }
+  const w = new L.World(1), was = goods(without), is = goods(w), more = [...is.keys()].filter(i => !was.has(i));
+  for (const [i, one] of was) assert.equal(is.get(i), one);
+  assert.deepEqual(w.ground, without.ground);
+  for (let i = 0; i < w.thing.length; i++) if (w.thing[i] !== without.thing[i]) assert.ok(more.includes(i) && !without.thing[i]);
+  assert.ok(more.length && more.every(i => w.lives.goods.get(i).lot.rule.homed));
+  console.log(`1: ${was.size} made things as they were, and besides ${more.map(i => `${w.thingAt(i).zh} ${i % L.WIDE},${Math.floor(i / L.WIDE)}`).join(' ')}`);
 });

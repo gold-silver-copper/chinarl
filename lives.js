@@ -50,6 +50,7 @@ class Lives {
     for (const spot of this.spots) this.outside(spot);
     for (const wish of places.wishes) this.grant(wish);
     this.wreck(2);
+    for (const spot of this.spots) this.outside(spot, this.lone(spot));
     for (const house of [...this.homes, ...places.houses]) if (house) (delete house.rest, delete house.spare);
     delete this.found;
     delete this.lanes;
@@ -470,12 +471,21 @@ class Lives {
     return from[this.upto(from.length)] ?? null;
   }
 
+  // The arts of a country that has no village of their craft are shown where the
+  // workshops are that know them, in two rows as a village has. (Last of all, so
+  // that nothing else moves for it.)
+  lone(spot) {
+    const homes = this.homes.filter(h => h?.spot === spot), here = ({ region }) => region === spot.region;
+    const arts = RULES.filter(r => r.homed && homes.some(h => h.works.has(r.do) && r.at.some(key => this.masters.has(`${r.n} ${h.tools.get(key)?.i}`))));
+    return [...new Set(arts.map(r => r.do))].filter(verb => !this.spots.some(s => here(s) && SITES[s.site.kind].craft === verb)).flatMap(verb => [`=${verb}*4`, `=${verb}*4`]);
+  }
+
   // What stands in the open at a place: rows of one thing each, that begin at
   // something (rests.js). Where there is nothing for them to begin at, or no
   // room there, there are none.
-  outside(spot) {
-    const { world } = this, { site } = spot, who = this.who(spot, null), had = new Map(), rows = new Map(), homes = who.about.length ? this.homes.filter(h => h?.spot === spot) : [];
-    for (const text of who.about) {
+  outside(spot, about = this.who(spot, null).about) {
+    const { world } = this, { site } = spot, who = this.who(spot, null), had = new Map(), rows = new Map(), homes = about.length ? this.homes.filter(h => h?.spot === spot) : [];
+    for (const text of about) {
       const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : goal[0] === '=' ? this.pride(goal, homes) : { key: goal };
       if (!one) continue;
       let row = null;

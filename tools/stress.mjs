@@ -10,6 +10,11 @@ setTimeout(() => { console.error('Six minute limit:', current); process.exit(1);
 // and between uncovering a new world and its first animation frame. Hold the
 // dictionary back until we have looked something up without it.
 function impatient({ phone, early }) {
+  window.pointers = [];
+  for (const type of ['pointerdown', 'pointerup', 'pointercancel']) addEventListener(type, e => {
+    pointers.push([type, e.target.id || e.target.className, e.pointerType, e.pointerId, e.button, e.clientX, e.clientY]);
+    if (pointers.length > 6) pointers.shift();
+  }, true);
   const append = Element.prototype.append;
   Element.prototype.append = function (...nodes) {
     if (nodes[0]?.src?.endsWith('/cedict.js')) {
@@ -47,6 +52,7 @@ async function exercise(page, seed, phone) {
   page.setDefaultTimeout(20000);
   const press = code => (act(code), page.keyboard.press(code));
   const tap = (x, y) => (act(`tap ${x},${y}`), phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  const click = locator => phone ? locator.tap() : locator.click();
   const key = zh => page.locator('.keys .key').filter({ hasText: zh }).first();
   const ready = async () => {
     await page.waitForFunction(() => document.querySelector('#wrong') || (document.querySelector('#making').hidden && scene.eye));
@@ -62,7 +68,7 @@ async function exercise(page, seed, phone) {
   await page.goto(new URL(`../index.html#${seed}`, import.meta.url).href);
   await ready();
   act('玩; click and keys on reveal');
-  await key('玩').tap();
+  await click(key('玩'));
   await ready();
   act('看 without dictionary');
   await page.evaluate(() => {
@@ -73,7 +79,7 @@ async function exercise(page, seed, phone) {
   });
   await page.locator('.card').waitFor();
   act('tap word; load dictionary');
-  await page.locator('.card .word').first().tap();
+  await click(page.locator('.card .word').first());
   await page.evaluate(() => deliver());
   await page.waitForFunction(() => Dictionary.words.size > 0);
   await press('Escape');
@@ -147,12 +153,12 @@ for (const engine of [chromium, firefox]) {
   try {
     for (const seed of seeds) for (const phone of [false, true]) {
       current = { browser: engine.name(), phone, seed, acts: [] };
-      const page = await browser.newPage({ hasTouch: true, viewport: phone ? { width: 375, height: 812 } : { width: 1100, height: 720 } });
+      const page = await browser.newPage({ hasTouch: phone, viewport: phone ? { width: 375, height: 812 } : { width: 1100, height: 720 } });
       try {
         await exercise(page, seed, phone);
         console.log('ok', JSON.stringify(current));
       } catch (error) {
-        const state = await page.evaluate(() => ({ play: !!document.querySelector('.foot'), mode: ui.mode,
+        const state = await page.evaluate(() => ({ play: !!document.querySelector('.foot'), mode: ui.mode, pointers,
           card: !!ui.card, many: touch.many, error: document.querySelector('#wrong')?.textContent })).catch(() => null);
         console.error(JSON.stringify(current), state, error);
         process.exitCode = 1;

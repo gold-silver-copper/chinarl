@@ -24,7 +24,7 @@ const QUARTERS_ = `
 // What a part of a room is filled up with, where there is still a place kept in
 // it that nobody has asked for anything for.
 const SUITS = {
-  hearth: ['?cooked', '?cookware', '?kept', '?cooked'], table: ['?drink', '?crockery', '?fruit', '?cake'], altar: ['?fruit', '?cake', '?comfort'], store: ['?kept', '?crock', '?grain'],
+  hearth: ['?cooked', '?cookware', '?staple', '?cooked'], table: ['?drink', '?crockery', '?fruit', '?cake'], altar: ['?fruit', '?cake', '?comfort'], store: ['?kept', '?crock', '?grain'],
   chest: ['?wear', '?linen', '?wear'], bed: ['?bedding', '?wear', '?comfort'], rack: ['?arms'], shelf: ['?ware'], work: ['?tool', '?basket'], desk: ['?linen', '?drink'],
 };
 

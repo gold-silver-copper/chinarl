@@ -135,7 +135,7 @@ function planting({ cold, dry, warm }, trade, random) {
 const HOUSES = Object.fromEntries(rows(`
   home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?staple,?wear*2,?kept,?cooked,?linen,?drink
   manor       tiles               -         study          city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,椅,瓶,book,柜,zither,扇,+3,?wear*3,?jewel,?mirror,?bedding,?curtain,?comfort,?ware*2,?tea,?cup
-  inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?kept*2,?crockery,?cookware,?comfort,?flagon
+  inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?staple,?kept,?crockery,?cookware,?comfort,?flagon
   tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?cup,?flagon
   smithy      tiles               -         -              city,village,town,fort      smith                              forge,anvil,hammer,=锻*4,=炼,?ingot,?fuel
   foundry     tiles               -         -              city                        工,smith                           forge,模子,坩埚,=铸*4,=熔,?ingot.copper,?fuel
@@ -146,7 +146,7 @@ const HOUSES = Object.fromEntries(rows(`
   barn        thatch              -         farm           village                     farmer,cat                         mill,mortar,hay,hay,mat,?tool.~farm*3,?kept*2,?straw,?grain,?paddy
   barracks    tiles               -         weapons        city*2                      soldier,soldier                    bed,bed,bed,bed,chest,~soldier,?weapon*2,?armour,?garment.robe.~soldier,?hat,?ration,?helmet
   armory      gilded              -         weapons        -                           disciple                           chest,shelf,?weapon*5,?armour
-  cells       gilded              -         temple         -                           monk                               stove,bed,mat,bed,mat,book,?garment.robe.~monk,?cooked*2,?crockery,?linen,?kept,?tea
+  cells       gilded              -         temple         -                           monk                               stove,bed,mat,bed,mat,book,?garment.robe.~monk,?cooked*2,?crockery,?linen,?staple,?tea
   library     gilded              -         study          -                           monk                               scripture,scripture,scripture,book,table
   den         thatch              -         weapons        -                           bandit,bandit                      bed,chest,table,?wine*2,?weapon*2,?meat.roast,?ware*2,?jewel,?flagon
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       silkworm,silkworm,mat,=养*4,?basket
@@ -172,7 +172,7 @@ const HOUSES = Object.fromEntries(rows(`
   study       tiles               -         study          city,village                scholar                            book,painting,zither,chessboard,writing_brush,inkstone,~scholar,?garment.robe.~scholar,?hat,?comfort
   mill        thatch              -         -              -                           farmer                             mill,mortar,盆,granary,=磨*3,=舂*2,?grain.wheat
   hut         thatch              -         study          -                           hermit                             stove,mat,book,teapot,?soup,?porridge,?garment,?veg*2,?crockery,?drink
-  post        tiles               lantern   tack           -                           courier,merchant                   stove,bed,table,bed,bench,teapot,saddle,?ration*2,?cooked,?wine
+  post        tiles               lantern   tack           -                           courier,merchant                   stove,bed,table,bed,bench,teapot,saddle,?ration*2,?cooked,?staple,?wine
   tailor      tiles               -         -              city,town                   裁                                 剪刀,尺,table,shelf,=缝*6,=裁,?cloth*2
   butcher     tiles,thatch        -         -              city,village,town           屠                                 砧板,瓮,桶,=宰*4,=腌*2,=切,?tool.knife
   bakery      tiles,thatch        -         -              city,village,town           cook                               stove,蒸笼,鏊子,table,=蒸*3,=烙*2,=炸
@@ -202,7 +202,7 @@ const HOUSES = Object.fromEntries(rows(`
   toolshed    thatch              -         farm           village                     佣                                 chest,篮,?tool.~farm*5,?sack,?rope,?basket
   henhouse    thatch              -         -              village                     hen,雏,hen                         窝,窝,窝,?egg*2
   birdshop    tiles               笼        -              city                        elder,child                        笼,笼,笼,笼
-  cabin       shingle             -         hunt           -                           hunter                             stove,hide,bed,箭,mat,瓮,?meat.venison,=晒,=腌,?garment,?tool.chopper
+  cabin       shingle             -         hunt           -                           hunter                             stove,hide,bed,箭,mat,瓮,?meat.venison,?staple,=晒,=腌,?garment,?tool.chopper
   cookhouse   tiles               -         kitchen        city,fort                   cook                               stove,mill,蒸笼,杯,?meal,?cooked*3,?cookware*2,?kept*2,?drink
   starroom    tiles               -         -              -                           scholar,daoist                     仪,尺,book,painting
   ancestors   tiles               -         temple         city,village,town           耆,elder                           candle,incense,screen,+3,?ding,?fruit,?cake,?curtain,?wine.malted
@@ -224,7 +224,7 @@ const HOUSES = Object.fromEntries(rows(`
   bower       tiles               -         ladies         city                        妾,婢                              screen,bed,+3,~bride,?comfort,?mirror,?jewel*2,?garment*2,?curtain,?shoe,?fan,?purse
   treasury    tiles               -         palace,jewels  city                        卫,账                              chest,chest,+4,?ingot.gold*2,?ingot.silver*2,?coin*2,?cloth.brocade*2
   tithe       thatch              -         farm           village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
-  minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?garment.coarse
+  minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?staple,?garment.coarse
   court       tiles               -         palace         -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?ding*2,?cup,?tea.cake
   worship     tiles               -         temple         -                           monk                               ?streamer,?comfort,?fruit,?cake,?handbell,?tea
   elixirs     tiles               -         temple,alchemy -                           daoist                             ?ding,?garment.robe.~daoist,?handbell,?quicksilver

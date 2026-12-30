@@ -17,9 +17,10 @@ One list for every builder. It says what a thing must be for a word to be true o
 | ceramics | 112 | 42 | 154 |
 | wood | 204 | 10 | 214 |
 | paper | 154 | 17 | 171 |
-| all | 1306 | 209 | 1515 |
+| medicine | 270 | 1 | 271 |
+| all | 1576 | 210 | 1786 |
 
-Senses come from 1010 cedict, 300 kaikki, 196 moe, 9 zhwiki. There are 316 processes: 173 cite a text and 143 are general knowledge. 212 words are held.
+Senses come from 1155 cedict, 401 kaikki, 210 moe, 20 zhwiki. There are 360 processes: 183 cite a text and 177 are general knowledge. 247 words are held.
 
 ## words.tsv
 
@@ -82,6 +83,10 @@ An axis is given only if the definition, the cited text or the word itself says 
 - paper `method`: cut handwritten printed rubbed woodblock
 - paper `finish`: dyed gold oiled patterned plain ruled waxed
 - paper `content`: accounts birth calendar calligraphy charm contract couplet examination games genealogy imperial lawsuit map medicine name official private register scripture war
+- medicine `form`: antler bark bone book box cake decoction drug egg-case elixir excretion flower fruit fungus gall glue herb horn husk leaf mineral moxa needle ointment pill plaster powder resin root scale seed shed-skin shell stem stone technique tool whole-animal wood workplace
+- medicine `source`: animal fungus human mineral plant
+- medicine `method`: boiled fermented ground sliced steamed
+- medicine `use`: acupuncture anaesthetic antidote moxibustion poison purge scent worms
 
 ## processes.tsv
 
@@ -96,14 +101,20 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:block-wood`
 - `material:board`
 - `material:brush`
+- `material:camphor-wood`
+- `material:cave`
+- `material:cicada`
 - `material:clay`
 - `material:cobalt-stone`
+- `material:deer`
+- `material:donkey-hide`
 - `material:fern`
 - `material:fire`
 - `material:forest`
 - `material:glue`
 - `material:hare-skin`
 - `material:hemp-rags`
+- `material:incense-tree`
 - `material:ink`
 - `material:inkstone-rock`
 - `material:inscribed-stone`
@@ -113,7 +124,9 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:liquor`
 - `material:mountain`
 - `material:mugwort`
+- `material:musk-deer`
 - `material:oil`
+- `material:old-bones`
 - `material:old-vines`
 - `material:ox`
 - `material:paper`
@@ -122,13 +135,17 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:river-sand`
 - `material:river-valley`
 - `material:saltpetre`
+- `material:seashore`
 - `material:seawater`
 - `material:shell`
 - `material:shrimp`
 - `material:silk-ground`
 - `material:sized-paper`
+- `material:snake`
 - `material:straw`
 - `material:sulphur`
+- `material:tiger`
+- `material:toad`
 - `material:tung-nuts`
 - `material:water`
 - `material:wax-insects`
@@ -148,6 +165,7 @@ These were met again in the later domains and already stand in cloth, metal or f
 - ceramics: 模子 金砖 碗 罐子 瓮 缸 香炉 坩埚
 - wood: 竹笋 描金 食盒 衣架 簸箕 蒸笼 锯 凿 锉 松香 木炭 棕绳 木耳 碓 纺车 椰子 门环 纺锤 连枷
 - paper: 破布 稻草 纸被 帛画 活字 浆糊 黄檗 泥金
+- medicine: 茯苓 桂皮 陈皮 杏仁 黄檗 薄荷 紫苏 桑叶 山药 栀子 蚕沙 朱砂 辰砂 水银 密陀僧 炉甘石 石膏 硼砂 磁石 自然铜 胆矾 砒霜 丁香 豆蔻 草果 砂仁 胡椒 槟榔 红花 苏木 百合 芡实 莲子 乌梅 茜草 槐花 木瓜 蜂蜜 药酒 香囊 黄蜡 赤小豆 灯心 芥子 金箔 空青 绿豆 马齿苋 麦芽 桑椹 薏苡仁 针
 
 ## How good it is
 
@@ -168,6 +186,7 @@ For the later domains, samples of 60 are drawn from two or three domains togethe
 | sample | errors | kind |
 |---|---|---|
 | 6, ceramics and wood | 5 (8.3%) | 2 citations to another thing, 2 unmarked memories, 1 `where` that said less than its text |
+| 7, paper and medicine | 6 (10.0%) | 5 axes with no source or not quite true, 1 citation to another thing |
 
 ## What is missing
 
@@ -177,6 +196,7 @@ For the later domains, samples of 60 are drawn from two or three domains togethe
 - Ceramics: many wares are plausible only, because the books read name few kilns. Pillows, saggars, warming bowls and half-round tile are attested and undefined. Shapes of vases, and decoration by carving, stamping and slip, are thin.
 - Wood: joinery terms, furniture shapes and the parts of boats and carts are thin, because the dictionaries define few of them and only the contents of 营造法式 could be read. Dyed, burnt and turned bamboo wares are missing.
 - Paper: what is written is better covered than how a book is bound, for the names of bindings are modern. Song paper bed curtains, rat-whisker brushes and several bookshop words are attested and undefined. Painting subjects were left out.
+- Medicine: famous pills and brews, such as 苏合香丸, 牛黄清心丸 and 四君子汤, are attested and undefined, and so are the drug mill (药碾), the doctor's bag (药囊) and the drug market (药市). Doctors and other people were left out. Which plant an old name means is often argued, and the glosses give the modern identity. This list is of goods, not of cures.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

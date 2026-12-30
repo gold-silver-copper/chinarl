@@ -481,10 +481,16 @@ const SPEAKERS = {
   food: ['cook', 'brewer', '屠'], young: ['child', '娃', '妞', '弟', '妹', '孙', '侄', '甥', '孤', '厮', '婴'], home: ['woman', '母', '父', '妻', '夫', '娘', '郎', '妾', '嫂', '媳', '婿', '叔', '婶', '姑', '舅', '姐', '兄', '孕', 'weaver', '浣', '婢', '仆', '奴', '姬', '妃', '嫔'], road: ['旅', '客', 'courier', 'boatman', 'fisher', '钓', 'woodcutter', '胡', '纤', 'actor', '乐', '舞'],
 };
 // All that one may say, in order: his own line and those of his kind, from
-// somewhere among them, and then the folk's likewise.
+// somewhere among them and from book to book, and then the folk's likewise.
 function sayings(who, seed = 0) {
   const own = QUOTES.people[who], kind = Object.keys(SPEAKERS).find(k => SPEAKERS[k].includes(who));
-  const from = all => all.map((_, i) => all[(seed + i) % all.length]);
+  // (A stride that shares no factor with how many there are comes to each once.)
+  const shared = (a, b) => b ? shared(b, a % b) : a;
+  const from = all => {
+    let stride = Math.max(Math.round(all.length * 0.382), 1);
+    while (shared(stride, all.length) > 1) stride++;
+    return all.map((_, i) => all[(seed + i * stride) % all.length]);
+  };
   return [...from([...(own ? [own] : []), ...(QUOTES.talk[kind] ?? [])]), ...from(QUOTES.talk.folk)];
 }
 // What is said of a place: of its plan, or of all of its kind.

@@ -53,6 +53,7 @@ const QUOTES = {
     stilts: ['唐诗三百首/王维/山居秋暝', '竹喧', '渔舟', 'The bamboo is loud: the washing girls are going home. The lotus stirs: a fishing boat comes down.'],
     pagodas: ['千家诗/杜牧/江南春', '南朝', '雨中', 'Four hundred and eighty temples of the southern courts: how many towers there in the misty rain?'],
     fair: ['宋词三百首/辛弃疾/青玉案', '东风', '千树', 'By night the east wind opens a thousand trees of flowers.'],
+    kilns: ['天工开物/中篇/陶埏', '凡缸、瓶窑', '山冈之上', 'Kilns for vats and bottles are never on level ground, but always on the slope of a hill.'],
     quarry: ['诗经/鹤鸣', '他山之石，可以攻', '攻玉', 'A stone from another mountain can polish jade.'],
     duel: ['千家诗/骆宾王/易水送别', '此地', '冲冠', 'Here he took leave of Prince Dan of Yan, and the brave man\'s hair stood up under his cap.'],
     lotusfarm: ['千家诗/杨万里/晓出净慈寺送林子方', '接天', '样红', 'Lotus leaves to the sky, green without end; lotus flowers in the sun, red as nothing else is.'],

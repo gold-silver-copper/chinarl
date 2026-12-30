@@ -433,7 +433,7 @@ function makeLand(seed, put) {
   const lowland = (x, y) => { const i = y * WIDE + x; return !isSea[i] && !water[i] && height[i] < foot; };
   const best = (score, away = 0) => {
     let at = null, top_ = 0.5;
-    for (let y = 22; y < DEEP - 22; y += 3) for (let x = 22; x < WIDE - 22; x += 3) {
+    for (let y = 22; y < DEEP - 22; y += 4) for (let x = 22; x < WIDE - 22; x += 4) {
       // (What comes to nothing much is not looked at any further.)
       const base = score(y * WIDE + x, x, y);
       if (base + 0.12 <= top_) continue;

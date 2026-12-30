@@ -19,6 +19,9 @@ for (const seed of process.argv.slice(2)) {
   const spots = await page.evaluate(() => {
     const out = {}, seen = new Set();
     for (const { site, region } of world.lives.spots) if (site.kind === 'village' && !seen.has(region)) (seen.add(region), out[`country-${seen.size}-${site.trade}`] = [site.mx, site.my]);
+    const tents = world.lives.spots.find(({ site }) => site.plan === 'yurts')?.site;
+    if (tents) out.tents = [tents.mx, tents.my];
+    world.places.sites.filter(s => s.ends).slice(0, 2).forEach((s, n) => out[`border-${n + 1}`] = [s.mx, s.my]);
     for (const s of world.places.sites) if (['capital', 'town', 'harbour'].includes(s.kind)) out[s.kind] ??= [s.mx, s.my];
     return out;
   });

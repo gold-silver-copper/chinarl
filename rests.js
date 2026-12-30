@@ -44,10 +44,14 @@ const RESTS_ = `
   fruit,nut,cake                                    table,altar,shelf,hearth,store,work stall,^censer,^buddha,^pagoda,^grave,^stele,pavilion,筐,tithe,barn,home,brewery
   cooked,ration,curd,dairy,butter,egg,fish.raw      hearth,table,work,shelf,store,rack,altar stall,^censer,fire,inn
   meat,offal,fat,fish,shrimp                        work,hearth,store,shelf,table     fishhouse,driedfish,net,butcher,cabin,boat
-  salt,brine                                        store,hearth,work,shelf,table     saltern,warehouse,boat
+  salt,brine                                        store,hearth,work,shelf,table     saltern
   milk,fleece                                       store,hearth,work,shelf            fold,byre,barn
   vinegar,oil,sauce,soysauce,beans,pickle,sugar,honey,wax,juice,cane,spice,veg,root,flower  store,hearth,shelf,table,work  stall,barn,tithe,home
-  paddy,grain,pulse,seed,flour,starch,bran,straw    store,hearth,shelf,work,table     granary,mill,barn,tithe,stables,post,warehouse,boat
+  // (What would blow away or be eaten is out of doors only in a sack or a granary.)
+  paddy,grain,pulse,seed,flour,starch               store,hearth,shelf,work,table     -
+  bran,straw                                        store,hearth,shelf,work,table     granary,mill,barn,tithe,stables,post
+  sack                                              store,hearth,work,chest,shelf     warehouse,mill,granary,barn,tithe,stables,boat
+  machine.granary                                   store,work                        warehouse,mill,granary,barn,tithe
   // Worked with, and worked.
   coin.~old,mirror.~old,knifemoney,hookclasp,gui,yi,ewer,jue,gu,you,jia,he,bellset,weapon.dagger-axe  chest,altar,desk  coffin
   coin,seal,jewel,leafmetal,ingot.silver,ingot.gold chest,desk,table,work,shelf        stall

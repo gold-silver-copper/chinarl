@@ -255,12 +255,12 @@ const SITES = {
       } else if (plan === 'yurts') {
         const works = [...trade.works];
         // (Nearer or farther out where there is water in the way.)
-        for (const [ax, ay] of circle(7, 12, 2.25, 11)) {
-          const [dx, dy] = [1, 1.3, 0.75].map(far => [ax * far, ay * far]).find(([a, b]) => p.dry(Math.round(mx + a) - 3, Math.round(my + b) - 3, 7, 7) && p.all(Math.round(mx + a) - 3, Math.round(my + b) - 3, 7, 7, t => t && !t.house)) ?? [];
-          if (dx === undefined) continue;
-          const u = Math.round(mx + dx) - 3, v = Math.round(my + dy) - 3;
+        const free = (cx, cy) => p.all(cx - 4, cy - 4, 9, 9, (t, a, b) => !PLANS.round(a - cx + 4, b - cy + 4, 9, 9) || (t && !t.house && !t.is.wet));
+        for (const [dx, dy] of circle(7, 14, 2.25, 13)) {
+          const at = [1, 1.12, 0.8].map(far => [Math.round(mx + dx * far), Math.round(my + dy * far)]).find(c => free(...c));
+          if (!at) continue;
           const work = HOUSES[works.pop()];
-          p.raise({ kind: 'home', x: u, y: v, w: 7, h: 7, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? ['stove', 'bed', work.has[0], 'mat', '?cooked', '?bedding', '?dairy', '?wear'] : ['stove', 'bed', 'saddle', 'mat', '?cooked', '?bedding', '?dairy', '?tool.stirrup'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
+          p.raise({ kind: 'home', x: at[0] - 4, y: at[1] - 4, w: 9, h: 9, plan: 'round', roof: 'felt', wall: 'felt', side: inward(dx / 14, dy / 13), midst: 'stove', has: ['bed', work ? work.has[0] : 'saddle', 'chest', 'mat', 'bed', '?cooked', '?bedding', '?dairy', work ? '?wear' : '?tool.stirrup'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) {
@@ -1029,11 +1029,12 @@ const SITES = {
   // Where the couriers change horses.
   post: {
     name: ['驿', 'Post House'], hour: 'dusk',
-    build(p, { x, y, w, side }) {
-      p.fill(x, y, w, 7, 'soil');
-      p.raise({ kind: 'post', x, y, w, h: 6, side });
-      for (let k = 0; k < 2; k++) p.live('horse', x + 3 * k + 1, y + 6);
-      p.set(x + 9, y + 6, 'trough');
+    // (By a border it is an inn, between the two places at the `ends` of the road.)
+    build(p, { x, y, w, h, side, ends }) {
+      p.fill(x, y, w, h, 'soil');
+      p.raise({ x, y, w, h: h - 1, side, ...(ends ? { kind: 'inn', has: ['stove', 'table', 'bed', 'shelf', 'chest', 'bench', 'table', 'bed', 'shelf', '?ware*6', '?drink', '?cake'] } : { kind: 'post' }) });
+      for (let k = 0; k < 2; k++) p.live('horse', x + 3 * k + 1, y + h - 1);
+      p.set(x + 9, y + h - 1, 'trough');
     },
   },
   cave: {

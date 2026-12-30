@@ -33,6 +33,21 @@ for (const seed of process.argv.slice(2).map(Number)) {
     console.log(`   more than elsewhere: ${own.slice(0, 26).map(([z, k]) => z + k).join(' ')}`);
     console.log(`   only here: ${only.slice(0, 40).join(' ')}`);
   }
+  // The inns by the borders: what is in them, and how much of it was made or had
+  // in the one country, in the other, and elsewhere.
+  const land = (x, y) => G.regionAt(seed, x, y);
+  console.log(`${w.places.trunks.length} great roads, of ${w.places.trunks.map(t => t.way.length).join(' ')} steps`);
+  for (const s of w.places.sites.filter(s => s.ends)) {
+    const [a, b] = s.ends.map(e => land(...e.gate)), from = [0, 0, 0], held = [];
+    for (const [i, { lot }] of w.lives.goods) {
+      const x = i % W, y = Math.floor(i / W);
+      if (x < s.x || y < s.y || x >= s.x + s.w || y >= s.y + s.h) continue;
+      const of_ = land(lot.at % W, Math.floor(lot.at / W));
+      from[of_ === a ? 0 : of_ === b ? 1 : 2]++;
+      held.push(w.thingAt(i).zh);
+    }
+    console.log(`border inn ${s.zh} ${s.mx},${s.my} between ${s.ends.map(e => e.zh).join(' and ')}: ${from.join('/')}: ${held.join(' ')}`);
+  }
   // The rarest arts, and how far they are from where I begin.
   const rare = new Map();
   for (const [i, { lot }] of w.lives.goods) if (lot.rule?.art > 2) { const [x, y] = [lot.at % W, Math.floor(lot.at / W)]; rare.set(`${w.thingAt(i).zh} at ${w.place(x, y)[0]} ${Math.round(Math.hypot(x - w.me.x, y - w.me.y))}`, 1); }

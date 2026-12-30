@@ -367,6 +367,10 @@ class Lives {
     const { spot } = home, who = this.who(spot, home), had = new Map(), room = {}, kept = [], ruined = spot.site.kind === 'ruins';
     for (const { part } of rest) room[part] = (room[part] ?? 0) + 1;
     const twins = rest.some(r => r.twin) ? 'altar' : null;
+    // (An inn by a border has goods of both countries, by turns.)
+    const ends = spot.site.ends?.map(s => this.spots.find(t => t.site === s));
+    let turn = 0;
+    const whence = () => ends ? ends[turn++ % 2] : spot;
     const keep = (one, parts, condition, tool) => {
       const part = parts.find(q => room[q] > 0);
       if (!part) return false;
@@ -384,7 +388,7 @@ class Lives {
     for (let round = 0; round < 16 && kept.length < rest.length; round++) for (const [goal, many = 1] of goals) {
       if (round >= many * (twins ? 1 : great) || (goal[0] === '?' && !restOf(goal).within.some(q => room[q] > 0))) continue;
       // (Of what they have, no two alike if it can be helped.)
-      const one = this.choose(goal, who, spot, home, had, goal[0] === '?' ? 20 : 4);
+      const one = this.choose(goal, who, goal[0] === '?' ? whence() : spot, home, had, goal[0] === '?' ? 20 : 4);
       if (!one) continue;
       const { within } = restOf(one.type), { way, shop } = one.offer;
       if (goal[0] === '?') { keep(one, goal === '?ware' ? ['shelf', ...within] : within, ruined ? 'broken' : this.worn(one.type)); continue; }
@@ -397,7 +401,7 @@ class Lives {
     }
     // Places that are still kept go to whatever else suits that part of the room.
     if (!ruined && goals.length) for (const part in room) for (let n = 0, all = this.shuffled(SUITS[part]); room[part] > 0 && n < 6; n++) {
-      const one = this.choose(all[n % all.length], who, spot, home, had, 20);
+      const one = this.choose(all[n % all.length], who, whence(), home, had, 20);
       if (one && restOf(one.type).within.concat('shelf').includes(part)) keep(one, [part], this.worn(one.type));
     }
     const first = (list, of) => { const at = new Map(); for (const k of list) if (!at.has(k[of])) at.set(k[of], at.size); return k => at.get(k[of]); };

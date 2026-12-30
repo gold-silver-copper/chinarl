@@ -564,7 +564,7 @@ class Places extends Builder {
     let tries = 0;
     for (const { i, j, distance } of pairs.sort((a, b) => b.saving - a.saving)) {
       if (linked.has(i) || linked.has(j)) continue;
-      if (++tries > 12 * SPAN) break;
+      if (++tries > 8 * SPAN) break;
       const link = cheapest(size, [i], inland, (k, far) => k === j || far > 3 * distance);
       if (link.end !== j || link.far[j] > 3 * distance) continue;
       const way = wayBack(link.back, j);
@@ -573,6 +573,7 @@ class Places extends Builder {
       linked.add(i);
       linked.add(j);
     }
+    this.trunks = this.join(use, ways, inland);
     // What a way is depends on what it crosses, and on how many go by it.
     const span = (run, much) => {
       const over = new Set(run.map(i => world.groundAt(i).key)), any = (...list) => list.some(g => over.has(g));
@@ -616,8 +617,58 @@ class Places extends Builder {
   // What stands by the roads: an inn for the post on the great ones, a
   // pavilion to rest in every ten li, shrines, posts where ways part, and a
   // landing where a bridge begins over a great river.
+  // A great road between every two countries that lie side by side, from the two
+  // places nearest to each other, by such roads as there are: { way, ends }.
+  join(use, ways, inland) {
+    const { world } = this, region = (x, y) => regionAt(world.seed, x, y), beside = new Map(), out = [];
+    const places = this.sites.filter(s => ['capital', 'town', 'harbour', 'village'].includes(s.kind) && use[s.gate[1] * WIDE + s.gate[0]]).map(s => ({ s, land: region(...s.gate) }));
+    let above = [];
+    for (let y = 6; y < DEEP; y += 12) {
+      const row = [];
+      for (let x = 6; x < WIDE; x += 12) row.push(['deep', 'bay'].includes(world.groundAt(y * WIDE + x).key) ? null : region(x, y));
+      row.forEach((a, k) => { for (const b of [row[k - 1], above[k]]) if (a !== null && b != null && a !== b) { const id = [a, b].sort().join(); beside.set(id, (beside.get(id) ?? 0) + 1); } });
+      above = row;
+    }
+    for (const [id, long] of beside) {
+      if (long < 4) continue;
+      const [a, b] = id.split(',').map(land => places.filter(p => p.land === +land));
+      let best = null, near = 300;
+      for (const { s } of a) for (const { s: t } of b) { const far = Math.hypot(s.gate[0] - t.gate[0], s.gate[1] - t.gate[1]); if (far < near) [best, near] = [[s, t], far]; }
+      if (!best) continue;
+      const [from, to] = best.map(s => s.gate[1] * WIDE + s.gate[0]);
+      const link = cheapest(use.length, [from], (i, go) => inland(i, (j, price) => go(j, use[j] ? price * 0.4 : price)), (i, far) => i === to || far > 4 * near);
+      if (link.end !== to) continue;
+      const way = wayBack(link.back, to);
+      ways.push(way);
+      out.push({ way, ends: [best[1], best[0]] });
+    }
+    for (const { way } of out) for (const i of way) use[i] = Math.max(use[i], 6);
+    return out;
+  }
+
+  // Builds one by the road at a tile, if there is room for it.
+  beside(kind, x, y, w, h, more) {
+    for (const [a, b] of [[-(w >> 1), -h - 2], [-(w >> 1), 4], [4, -((h + 1) >> 1)], [-w - 4, -((h + 1) >> 1)], [-(w >> 1), -h - 4], [-(w >> 1), 6]]) {
+      const box = [x + a, y + b, w, h];
+      if (this.all(...box, vacant) && !this.sites.some(s => !s.under && touches(s, box, 1))) return this.found(kind, ...box, { side: b < 0 ? 's' : 'n', ...more });
+    }
+    return null;
+  }
+
+  // An inn on every such road, as near as may be to where it goes from one
+  // country into the other.
+  borders() {
+    for (const { way, ends } of this.trunks ?? []) {
+      const land = i => regionAt(this.world.seed, i % WIDE, Math.floor(i / WIDE)), first = land(way[0]), at = way.findIndex(i => land(i) !== first);
+      if (at < 0) continue;
+      let inn = null;
+      for (const [w, h] of [[15, 9], [11, 8]]) for (let d = 0; d < 80 && !inn; d++) for (const n of d ? [at + d, at - d] : [at]) if (!inn && way[n] !== undefined) inn = this.beside('post', way[n] % WIDE, Math.floor(way[n] / WIDE), w, h, { ends });
+    }
+  }
+
   wayside() {
     const { world, use } = this, done = [];
+    this.borders();
     const lone = (x, y, far) => !this.site_(x, y) && done.every(([a, b]) => Math.hypot(a - x, b - y) > far);
     for (const way of this.ways) way.forEach((i, n) => {
       const x = i % WIDE, y = Math.floor(i / WIDE), much = use[i];
@@ -626,13 +677,7 @@ class Places extends Builder {
       else if (world.groundAt(i).span && n && !world.groundAt(way[n - 1]).span && lone(x, y, 8) && [...WAYS, [2, 0], [-1, 1], [2, 1], [-1, -1], [0, 2]].some(([a, b]) => this.set(x + a, y + b, 'ferry'))) done.push([x, y]);
       else if (much > 1 && n % 12 === 5 && lone(x, y, 12) && this.sites.every(s => s.kind !== 'post' || Math.hypot(s.mx - x, s.my - y) > 70)) {
         // A post house, wherever there is room for one.
-        for (const [a, b] of [[-5, -9], [-5, 4], [4, -4], [-15, -4], [-5, -11], [-5, 6]]) {
-          const [u, v] = [x + a, y + b];
-          if (!this.all(u, v, 11, 7, vacant) || this.sites.some(s => !s.under && touches(s, [u, v, 11, 7], 1))) continue;
-          this.found('post', u, v, 11, 7, { side: b < 0 ? 's' : 'n' });
-          done.push([x, y]);
-          break;
-        }
+        if (this.beside('post', x, y, 11, 7)) done.push([x, y]);
       } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(STOCK.wayside) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
     });
   }

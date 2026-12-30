@@ -1073,7 +1073,7 @@ const LIFE_ = `
   capital          3 man,woman,official,scholar,inn silk,jewel,tea                         -                                        柴*3,柴*3,筐*3,?crock*3
   village          1 man,woman,farm,poor,inn      -                                      brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
   town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,筐*3
-  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?salt*4,?paddy*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,筐*4,筐*3,桶*3,?ox
+  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,筐*4,筐*3,桶*3,?ox
   monastery        2 monk,temple                  bronze,curd,tea                        flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
   nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?fruit*3
   shrine           2 daoist,temple                bronze,steeped                         flesh,fish,arms,offal,fur                ?streamer*2,?fruit*3,?wine.steeped*3
@@ -1084,7 +1084,7 @@ const LIFE_ = `
   camp             1 poor,camp,man                roast                                  silk                                     ?arms*4,?arms*3,?meat.roast*2,柴*2
   waterfort        1 boat,camp,man                fish                                   silk                                     ?arms*3,?net*3,?rope*3
   mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,timber*4,?tool.hammer*2,?basket*2
-  mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?paddy*3,?ox
+  mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?machine.granary*2,?ox
   hermitage        0 poor,daoist                  fern,mushroom,plain                    flesh,fish,silk,arms                     柴*3,?crock*2
   lodge            1 man,poor                     fur,venison,hare                       silk                                     柴*4,hide*3,?meat.dried*2,?tool.chopper
   stud             1 man,steppe                   wool,felt,mare                         -                                        ?straw*4,?tool.stirrup*2

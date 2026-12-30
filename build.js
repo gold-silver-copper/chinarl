@@ -116,7 +116,7 @@ class Builder {
   // A house on any plan. `side` is where its doors look; `ways` opens it on
   // all four; `floor` lays its floor. Its roof rises from the eaves inward,
   // so that it is hipped, round or many-sided as the plan is.
-  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
+  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, midst, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
     const { world } = this, what = HOUSES[kind], within = typeof plan === 'function' ? plan : PLANS[plan];
     const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand, wants: (has ?? []).filter(h => h[0] === '?'), who: who?.[0] }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
@@ -191,7 +191,10 @@ class Builder {
     const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], calling = kind === 'home' && !has ? CALLINGS[this.callings ? this.pick(this.callings) : this.pick(Object.keys(CALLINGS))] : null;
     if (calling) (own.splice(2, 0, ...calling.has), who ??= [calling.who, this.pick(what.who)], Object.assign(this.houses[id], { who: calling.who, wants: calling.wants }));
     const wants = [...this.houses[id].wants, ...what.wants];
+    // (In a round tent the hearth is in the middle, and food and pots are about it.)
+    const mid = [x + cu, y + cv], lit = midst && this.set(...mid, midst);
     layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side], wide > 1);
+    if (lit) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) this.houses[id].rest.push({ i: (mid[1] + b) * WIDE + mid[0] + a, part: PART_OF[midst], by: mid[1] * WIDE + mid[0], key: midst });
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
     return { id, x, y, w, h };

@@ -9,7 +9,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -553,8 +553,9 @@ test('what is made rests where it is said to, and is never strewn', () => {
       const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)], [u, v] = [by % L.WIDE, Math.floor(by / L.WIDE)], twin = [y * L.WIDE + 2 * u - x, (2 * v - y) * L.WIDE + x].some(j => j !== i && w.thing[j] === w.thing[i]);
       if (apart(i, by) > (twin ? 12 : 7)) no('is far from what it is by', i);
       if (w.house[i]) {
-        // (Along the walls; but the things of an altar are about it.)
-        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key))) no('is in the middle of a room', i);
+        // (Along the walls; but the things of an altar are about it, and those of a
+        // hearth in the middle of a tent.)
+        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key))) && !(apart(i, by) < 3 && w.thingAt(by)?.key === 'stove' && !ways.some(d => w.groundAt(by + d).blocks)) no('is in the middle of a room', i);
         if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
       } else if (wished) {
         // (The builders set it by a stall, a cart, one of the fallen, a stack, a
@@ -690,6 +691,39 @@ test('every country has what everybody needs, and something that the others have
       for (const any of [['tool'], ['crock'], ['basket'], ['paddy', 'grain', 'flour'], ['cooked'], ['wear']]) assert.ok(any.some(tag => land.tags.has(tag)), `${w.seed}: no ${any} in ${region}`);
       const own = [...land.words].filter(([word, n]) => n > 2 && n / land.things > 2 * all.get(word) / things);
       assert.ok(own.length > 4, `${w.seed}: ${region} is like the others`);
+    }
+  }
+});
+
+test('a felt tent is round, with its hearth in the middle and its bed by the wall', () => {
+  let tents = 0;
+  for (const w of worlds) for (const h of w.places.houses) {
+    if (h?.roof !== 'felt') continue;
+    tents++;
+    const keys = new Set();
+    for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) keys.add(w.tile(x, y).thing);
+    assert.equal(w.tile(h.x + (h.w >> 1), h.y + (h.h >> 1)).thing, 'stove', `${w.seed}: ${h.x},${h.y}`);
+    assert.ok(keys.has('bed'), `${w.seed}: no bed at ${h.x},${h.y}`);
+  }
+  assert.ok(tents > 0);
+});
+
+test('no grain lies loose out of doors', () => {
+  for (const w of worlds) for (const [i, { lot, by, wished, condition }] of w.lives.goods) {
+    if (by === undefined || wished || condition === 'lost' || w.house[i]) continue;
+    assert.ok(!['paddy', 'grain', 'pulse', 'flour'].some(tag => lot.type.tags.has(tag)), `${w.seed}: ${w.thingAt(i).zh} ${spot(i)}`);
+  }
+});
+
+test('great roads join the countries, with an inn near most borders', () => {
+  for (const w of worlds) {
+    const { trunks, sites } = w.places, inns = sites.filter(s => s.ends), land = ([x, y]) => L.regionAt(w.seed, x, y);
+    assert.ok(trunks.length >= 3, `${w.seed}: ${trunks.length} roads`);
+    for (const { ends: [a, b] } of trunks) assert.notEqual(land(a.gate), land(b.gate), `${w.seed}`);
+    assert.ok(inns.length * 2 >= trunks.length, `${w.seed}: ${inns.length} inns on ${trunks.length} roads`);
+    for (const s of inns) {
+      const goods = [...w.lives.goods.keys()].filter(i => { const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)]; return w.house[i] && x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h; });
+      assert.ok(goods.length >= 6, `${w.seed}: ${s.en} has ${goods.length} things`);
     }
   }
 });

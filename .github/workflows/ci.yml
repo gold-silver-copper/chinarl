@@ -13,5 +13,4 @@ jobs:
         with:
           fetch-depth: 0
       - run: |
-          mkdir ../was && git archive 8c8bd7c | tar x -C ../was
-          for at in ../was .; do node tools/wares.mjs $at 1 2 8 30 77 1234 4021 $(seq 9100 9116); done
+          for at in .; do node tools/wares.mjs $at 1 2 8 30 77 1234 4021 $(seq 9100 9116); done

@@ -1,6 +1,6 @@
-# Words of cloth, metal and food
+# Words of made things
 
-One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design. Food covers what is eaten, with the ingredients, tools and places it needs.
+One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design. Food covers what is eaten, with the ingredients, tools and places it needs. Cloth, metal and food are the lists of `bakeoff-evidence-v2`, unchanged. Later domains are added one at a time.
 
 - `words.tsv`: the words
 - `processes.tsv`: how one thing becomes another
@@ -14,9 +14,10 @@ One list for every builder. It says what a thing must be for a word to be true o
 | cloth | 256 | 41 | 297 |
 | metal | 226 | 36 | 262 |
 | food | 354 | 63 | 417 |
-| all | 836 | 140 | 976 |
+| ceramics | 112 | 42 | 154 |
+| all | 948 | 182 | 1130 |
 
-Senses come from 698 cedict, 179 kaikki, 91 moe, 8 zhwiki. There are 213 processes: 125 cite a text and 88 are general knowledge. 127 words are held.
+Senses come from 767 cedict, 220 kaikki, 135 moe, 8 zhwiki. There are 239 processes: 145 cite a text and 94 are general knowledge. 155 words are held.
 
 ## words.tsv
 
@@ -31,6 +32,8 @@ Senses come from 698 cedict, 179 kaikki, 91 moe, 8 zhwiki. There are 213 process
   - `attested`: `note` opens with `cite:`, a text from before 1644 and the words quoted from it. Each quote was found in the text by program and read in its place.
   - `plausible`: no clean quote was found. `note` gives the reason. A reason that names no text is general knowledge.
 - `(written X)` means the text uses another spelling, X, of the same word.
+- `where:` ends the note of a word that belongs somewhere in particular: a climate, a kind of place, a rank, a faith or a season. It rests on the definition or the cited line, or on the text it names. Otherwise it says `from memory`. No `where:` means nothing is claimed.
+- `Second sense.` opens the note of a word that already stands with another physical sense.
 - Any other remark in `note` is the curator's. It is not evidence, and `from memory` means unchecked.
 
 Quoted texts:
@@ -61,6 +64,12 @@ An axis is given only if the definition, the cited text or the word itself says 
 - food `method`: baked boiled curdled fermented fried parched pounded pressed raw roasted sprouted steamed stir-fried
 - food `seasoning`: salty sour sweet
 - food `keeping`: aged cured dried frozen limed salted sauce smoked sugared wine
+- ceramics `form`: basin bed blank bottle bowl box brick building building-material clay coffin colour cup dish effect figure glaze inkstone instrument jar lamp pattern pellet pipe pot roof-ornament seal tile tool vase vat ware waste water-pot workplace
+- ceramics `body`: earthenware porcelain stoneware
+- ceramics `glaze`: none
+- ceramics `colour`: black blue green red white yellow
+- ceramics `decoration`: carved coloured-glaze crackled moulded painted
+- ceramics `kiln`: cizhou ding ge guan jian jizhou jun longquan ru xing yaozhou yue
 
 ## processes.tsv
 
@@ -72,6 +81,8 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:beehive`
 - `material:board`
 - `material:clay`
+- `material:cobalt-stone`
+- `material:fern`
 - `material:fire`
 - `material:glue`
 - `material:ink`
@@ -83,12 +94,16 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:oil`
 - `material:ox`
 - `material:paper`
+- `material:porcelain-paste`
+- `material:river-mud`
 - `material:river-sand`
+- `material:river-valley`
 - `material:saltpetre`
 - `material:seawater`
 - `material:shrimp`
 - `material:sulphur`
 - `material:water`
+- `material:white-clay-hills`
 - `material:wood`
 
 ## held.tsv
@@ -97,9 +112,15 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `wrong sense`: the dictionaries have the letters but not this meaning, or the texts do not bear the meaning out.
 - `late`, `late or doubtful`, `American`, `foreign`: as they say.
 
+## Words not repeated
+
+These were met again in the later domains and already stand in cloth, metal or food, or in the drinks rows of `tools/judge/requests/words-drinks.tsv` at tag `bakeoff-judge-v1-drinks`. Use them where they are.
+
+- ceramics: 模子 金砖 碗 罐子 瓮 缸 香炉 坩埚
+
 ## How good it is
 
-Samples of 60, 20 from each domain, were drawn from successive drafts and judged against the full definitions and the passages. No word was drawn twice.
+For cloth, metal and food, samples of 60, 20 from each domain, were drawn from successive drafts and judged against the full definitions and the passages. No word was drawn twice.
 
 | sample | errors | kind |
 |---|---|---|
@@ -116,6 +137,7 @@ The faults found were corrected. After sample 5 every gloss of our own was rerea
 - Metal: co-fused steel (灌钢, 团钢), gong bronze (响铜), vitriol copper (胆铜) and many tools are in the texts but in no dictionary here. The words for heat treatment and for solder are thin.
 - Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades were not collected.
 - Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Cooked vegetable dishes and river fish are thin.
+- Ceramics: many wares are plausible only, because the books read name few kilns. Pillows, saggars, warming bowls and half-round tile are attested and undefined. Shapes of vases, and decoration by carving, stamping and slip, are thin.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

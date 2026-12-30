@@ -212,3 +212,29 @@ material:liquor	let turn sour	醋	瓮	general knowledge
 白米	ferment until sour	米醋	曲;瓮	general knowledge		
 material:liquor	press and keep the dregs	糟	material:bag	general knowledge		
 银	hammer up from sheet	银盘	铁锤;铁砧	general knowledge		
+material:river-valley	dig sand-free sticky clay	陶土		library.js	library.js:天工开物/中篇/陶埏「择取无沙粘土而为之」	
+material:white-clay-hills	dig white clay	白土		library.js	library.js:天工开物/中篇/陶埏「土出婺源、祁门两山」	Hard and soft clay come from two hills and are mixed.
+陶土	water, tread with oxen, press into a wooden frame and dry	砖坯	material:water;material:ox;material:wood	library.js	library.js:天工开物/中篇/陶埏「踏成稠泥，然后填满木匡之中」	
+material:clay	press into a frame and dry in the sun	土坯	material:water;material:wood	general knowledge		Used as it is, never fired.
+陶土	slice, wrap round a drum, dry and split in four	坯	material:water;material:wood	library.js	library.js:天工开物/中篇/陶埏「周包圆桶之上」	Blanks for roof tile.
+砖坯	fire a day and a night, then quench from above with water	砖	砖窑;material:wood;煤炭;material:water	library.js	library.js:天工开物/中篇/陶埏「二百钧则倍时而足」	Wood and a water quench give dark brick, coal gives pale.
+坯	fire a day or two	瓦	瓦窑;material:wood;material:water	library.js	library.js:天工开物/中篇/陶埏「堆积窑中燃薪举火」	
+瓦	coat with colour and fire again with less wood	琉璃瓦	窑;松香;material:wood	library.js	library.js:天工开物/中篇/陶埏「再入别窑，减杀薪火」	Green and yellow have their own recipes.
+陶土	turn on the wheel	坯子	陶钧;material:water	library.js	library.js:天工开物/中篇/陶埏「两人扶泥旋转，一捏而就」	
+material:fern	burn, sieve, mix the ash with red mud and water	灰釉	红土;material:water	library.js	library.js:天工开物/中篇/陶埏「每灰二碗参以红土泥水一碗」	The text names a fern, 蕨蓝草, of the south.
+坯子	dip in glaze and fire in a kiln that climbs a hill	缸	灰釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡缸、瓶窑不于平地，必于斜阜山冈之上」	
+坯子	dip in glaze and fire in a kiln that climbs a hill	罐	灰釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡瓶窑烧小器」	
+坯子	fire without glaze	砂锅	窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「沙锅沙罐不釉，利于透火性以熟烹也」	
+白土	pound a day, settle in vats and keep what floats	material:porcelain-paste	杵臼;缸;material:water	library.js	library.js:天工开物/中篇/陶埏「入臼舂一日，然后入缸水澄」	
+material:porcelain-paste	turn on the wheel, press on a form, dry and trim	坯子	陶钧;material:wood	library.js	library.js:天工开物/中篇/陶埏「过利刀二次」	
+material:porcelain-paste	press in a mould of yellow clay	坯子	material:clay	library.js	library.js:天工开物/中篇/陶埏「先以黄泥塑成模印」	For bottles, boxes and screens.
+material:river-mud	mix with the ash of leaves	瓷釉	material:water	library.js	library.js:天工开物/中篇/陶埏「和桃竹叶灰调成」	
+坯子	glaze, set in a clay box and fire twelve double hours	白瓷	瓷釉;瓷窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「火以十二时辰为足」	The box is the saggar, 匣钵.
+坯子	glaze green and fire	青瓷	青釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「处郡青瓷釉未详所出」	The text does not know the glaze.
+坯子	paint in blue, glaze and fire	青花	瓷釉;瓷窑;material:cobalt-stone;material:wood	library.js	library.js:天工开物/中篇/陶埏「调研时色如皂，入火则成青碧色」	The text calls the colour 无名异.
+坯子	dry very hot, dip once in water and fire	碎瓷	瓷釉;瓷窑;material:water;material:wood	library.js	library.js:天工开物/中篇/陶埏「入清水一蘸而起，烧出自成裂纹」	
+胶泥	wash fine, shape, fire and wax	澄泥砚	窑;material:water	general knowledge		
+瓦	cut from an old palace tile	瓦砚	凿;磨刀石	general knowledge		
+material:clay	model, dry and paint	泥人	material:water	general knowledge		
+泥胎	paint and gild	泥菩萨	金箔;胶泥	general knowledge		The clay is built on a frame of wood and straw (from memory).
+方砖	carve	砖雕	凿	general knowledge		

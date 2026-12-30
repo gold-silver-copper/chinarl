@@ -975,3 +975,157 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 饼	bǐng	round flat cake	food	form=bread;ingredient=wheat	attested	cedict	cedict.js:119273 sense 1	cite: wikisource:齊民要術/卷第九@10040910「作饼酵法」
 缸	gāng	vat	food	form=vessel	attested	cedict	cedict.js:86961 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「少者入桶与缸」
 鬲	lì	ancient ceramic three-legged vessel used for cooking with cord markings on the outside and hollow legs	food	form=vessel	plausible	cedict	cedict.js:121540 sense 1	Hollow-legged cooking pot, antique by the Song (from memory).
+陶土	táotǔ	potter's clay	ceramics	form=clay	attested	cedict	cedict.js:114539 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷二百五十四「陶土为釜」 where: tile clay lies within a hundred li of anywhere, says 天工开物
+白土	báitǔ	white potter's clay; kaolin; china clay	ceramics	form=clay;body=porcelain	attested	kaikki	en-白土-zh-noun-BOWM-Np1 (line 35867, sense 2)	cite: library.js:天工开物/中篇/陶埏「凡白土曰垩土，为陶家」 Porcelain clay in the cited text; elsewhere any chalky earth. where: few places: the text names Dingzhou, Huating, Pingding, Yuzhou, Dehua and the hills of Wuyuan and Qimen
+高岭土	gāolǐngtǔ	kaolin (clay)	ceramics	form=clay;body=porcelain	plausible	cedict	cedict.js:121043 sense 1	天工开物 names the hill of 高梁山 for the hard clay; this word was not found. where: hills near the porcelain town of Jingdezhen (from memory)
+胶泥	jiāoní	clay	ceramics	form=clay	attested	cedict	cedict.js:90811 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/技艺「其法用胶泥刻字」 Sticky clay. The cited line makes type of it.
+红土	hóngtǔ	red soil	ceramics	form=clay	plausible	cedict	cedict.js:84164 sense 1	Red clay. 天工开物 mixes red mud into ash glaze under other words. where: much of Fujian and Guangdong, says 天工开物 of red mud
+黏土	niántǔ	clay	ceramics	form=clay	attested	cedict	cedict.js:123285 sense 1	cite: Classical-Modern@4e746ea:太平御览/工艺部/卷九「埴，黏土也」
+坯	pī	unfired brick, tile or pottery	ceramics	form=blank;glaze=none	attested	cedict	cedict.js:25293 sense 2	cite: library.js:天工开物/中篇/陶埏「凡坯既成，干燥之后」 Shaped and dry but not fired.
+坯子	pēizi	shaped piece not yet fired	ceramics	form=blank;glaze=none	attested	moe	/31838/heteronyms/0/definitions/0	cite: wikisource:農政全書/卷20@2432622「取瓶缶坯子一具」
+泥坯	nípī	raw brick or tile not yet fired	ceramics	form=blank;glaze=none	attested	moe	/83297/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「始以泥坯烧作瓦」
+砖坯	zhuānpī	unburnt brick; adobe	ceramics	form=blank;glaze=none	attested	kaikki	en-磚坯-zh-noun---8VA1n~ (line 251535, sense 1)	cite: Classical-Modern@4e746ea:农桑辑要/簇蚕缫丝等法/缲丝「半破砖坯，圆垒一遭」
+土坯	tǔpī	sun-dried mud brick; adobe	ceramics	form=brick;glaze=none	attested	kaikki	en-土坯-zh-noun-oVYqqeRY (line 44246, sense 1)	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十五「与人脱土坯的」 Used unfired, dried in the sun. where: dry northern country (from memory)
+土墼	tǔjī	sun-dried mudbrick; adobe brick	ceramics	form=brick;glaze=none	attested	cedict	cedict.js:24658 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷四/风土门「小民垒土墼为墙」 where: walls of common people, in the cited line in the far south
+釉	yòu	glaze (of porcelain)	ceramics	form=glaze	attested	cedict	cedict.js:110021 sense 1	cite: library.js:天工开物/中篇/陶埏「器精者中外皆过釉」
+瓷釉	cíyòu	porcelain glaze	ceramics	form=glaze;body=porcelain	attested	cedict	cedict.js:73789 sense 1	cite: library.js:天工开物/中篇/陶埏「凡饶镇白瓷釉用小港嘴泥浆」
+灰釉	huīyòu	ash glaze	ceramics	form=glaze	plausible	kaikki	en-灰釉-zh-noun-VIaRyFOD (line 311296, sense 1)	天工开物 makes glaze of plant ash and red mud, without this word.
+青釉	qīngyòu	celadon, classic Chinese style of ceramic glaze	ceramics	form=glaze;colour=green	plausible	cedict	cedict.js:117044 sense 1	The glaze of green wares, which are attested; this word was not found.
+白釉	báiyòu	white glaze	ceramics	form=glaze;colour=white	plausible	kaikki	en-白釉-zh-noun-UdmDNJ4k (line 258728, sense 1)	The glaze of white wares, which are attested; this word was not found.
+绿釉	lǜyòu	green glaze	ceramics	form=glaze;colour=green	plausible	kaikki	en-綠釉-zh-noun-r5hIWX1F (line 258726, sense 1)	Green glazed tile is described in 天工开物; this word was not found.
+黄釉	huángyòu	yellow glaze	ceramics	form=glaze;colour=yellow	plausible	kaikki	en-黃釉-zh-noun-LXAB8FFM (line 258727, sense 1)	Yellow glazed tile is described in 天工开物; this word was not found.
+回青	huíqīng	fine imported blue for painting on porcelain	ceramics	form=colour;colour=blue	attested	moe	/30072/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「又回青乃西域大青」 where: from the western regions, for palace wares, in the Ming
+苏麻离青	sūmálíqīng	Samarra blue, a cobalt blue pigment from Persia, especially that used in Jingdezhen porcelain.	ceramics	form=colour;colour=blue	plausible	kaikki	en-蘇麻離青-zh-noun-dPtjoMKY (line 319685, sense 1)	A Persian cobalt of the early Ming (from memory); the word was not found. where: imported, Jingdezhen palace kilns (from memory)
+瓷	cí	porcelain	ceramics	form=ware;body=porcelain	attested	cedict	cedict.js:73782 sense 2	cite: library.js:天工开物/下篇/五金「底铺瓷屑、炭灰」
+瓷器	cíqì	porcelain	ceramics	form=ware;body=porcelain	attested	cedict	cedict.js:73783 sense 2	cite: library.js:天工开物/中篇/陶埏「两土和合，瓷器方成」 磁器 is another spelling.
+陶器	táoqì	pottery; earthenware	ceramics	form=ware;body=earthenware	attested	kaikki	en-陶器-zh-noun-vQDU0rVU (line 28611, sense 1)	cite: library.js:天工开物/中篇/陶埏「陶器皆有底」 陶 is the same.
+瓦器	wǎqì	fired earthen vessels	ceramics	form=ware;body=earthenware	attested	moe	/95560/heteronyms/0/definitions/0	cite: wikisource:真臘風土記@5447188「一锡器或瓦器盛水」 where: poor households (from memory)
+土器	tǔqì	earthenware	ceramics	form=ware;body=earthenware	plausible	cedict	cedict.js:24642 sense 1	Same as 瓦器. The hits are a digging tool.
+炻器	shíqì	stoneware	ceramics	form=ware;body=stoneware	plausible	cedict	cedict.js:69135 sense 1	Stoneware is old in China, but the word is a modern term.
+白瓷	báicí	white porcelain, best known from Dingzhou, Jingdezhen and Fujian	ceramics	form=ware;body=porcelain;colour=white	attested	moe	/98808/heteronyms/0/definitions/0	cite: wikisource:墨法集要@2585983「于白瓷盆」 where: Dingzhou in the north, Jingdezhen and Dehua in the south, by the MOE entry
+青瓷	qīngcí	celadon (pottery)	ceramics	form=ware;colour=green	attested	cedict	cedict.js:116985 sense 1	cite: Classical-Modern@4e746ea:太平御览/鳞介部/卷十五「其壳莹净，滑如青瓷碗」 where: Zhejiang, at Yuezhou and later Longquan (from memory)
+秘色	mìsè	celadon glaze	ceramics	form=ware;colour=green	attested	kaikki	en-秘色-zh-noun-w69R8B4j (line 197861, sense 1)	cite: wikisource:雲麓漫鈔@2618453「云出自李王，号秘色」 The secret colour of Yue ware (from memory). where: the text gives it to the southern courts of Li or Qian
+青花	qīnghuā	blue and white (porcelain)	ceramics	form=ware;body=porcelain;colour=blue;decoration=painted	plausible	cedict	cedict.js:117018 sense 1	天工开物 describes painting in blue under the glaze. The hits are marks in inkstones. where: Jingdezhen, Yuan and later (from memory)
+釉里红	yòulǐhóng	underglaze red (a kind of porcelain decoration technique)	ceramics	form=ware;body=porcelain;colour=red;decoration=painted	plausible	kaikki	en-釉裡紅-zh-noun-W0QALLGn (line 253497, sense 1)	Red painted under the glaze, Yuan and Ming (from memory); the word was not found. where: Jingdezhen (from memory)
+五彩	wǔcǎi	porcelain painted in several colours	ceramics	form=ware;body=porcelain;decoration=painted	plausible	moe	/7046/heteronyms/0/definitions/1	Ming enamelled ware (from memory). The hits mean many colours in general. where: Jingdezhen in the Ming (from memory)
+唐三彩	tángsāncǎi	sancai pottery	ceramics	form=ware;body=earthenware;decoration=coloured-glaze	plausible	kaikki	en-唐三彩-zh-noun-spi47EWV (line 183453, sense 1)	Tang lead-glazed ware, mostly for tombs (from memory). The name is modern. where: Tang tombs near the two capitals (from memory)
+白陶	báitáo	white pottery (of Shang Dynastry 16-11th century BC)	ceramics	form=ware;colour=white	attested	cedict	cedict.js:76471 sense 1	cite: Classical-Modern@4e746ea:夷坚志/夷坚丙志/卷十四「上列白陶缶数十」 In the gloss a Shang ware; the cited line has plain white jars in a drug shop.
+碎瓷	suìcí	porcelain whose glaze has cracked into a net of lines	ceramics	form=ware;body=porcelain;decoration=crackled	plausible	moe	/103238/heteronyms/0/definitions/0	天工开物 has the same as 碎器.
+冰裂纹	bīnglièwén	ice-crack pattern in a glaze	ceramics	form=pattern;decoration=crackled	attested	moe	/16825/heteronyms/0/definitions/0	cite: library.js:园冶/卷三/铺地「斗冰裂纹，宜于山堂」 The cited line lays paving in the same pattern.
+窑变	yáobiàn	unplanned colours that come in the firing	ceramics	form=effect	attested	moe	/106704/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「竞传窑变」
+汝窑	rǔyáo	Ru ware, mostly pale blue-green	ceramics	form=ware;colour=green;kiln=ru	attested	moe	/81279/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷七「水晶玻璃天青汝窑金瓶」 where: Ruzhou in Henan, for the Northern Song court
+官窑	guānyáo	ware of the Song court's own kilns	ceramics	form=ware;kiln=guan	attested	moe	/41007/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷19@14225439「官窑碗碟」 where: the capital: Kaifeng, later Hangzhou (from memory)
+哥窑	gēyáo	ware of the elder Zhang brother's kiln	ceramics	form=ware;kiln=ge	attested	moe	/27444/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「古董行所谓哥窑器者」 where: Longquan in Zhejiang, says the cited text
+定窑	dìngyáo	thin white ware of Dingzhou	ceramics	form=ware;colour=white;kiln=ding	plausible	moe	/41168/heteronyms/0/definitions/0	武林旧事 has the ware as 定器. where: Dingzhou in Hebei
+钧窑	jūnyáo	ware of Junzhou with changing glaze colours	ceramics	form=ware;kiln=jun	plausible	moe	/143985/heteronyms/0/definitions/0	Named from its town. The word was not found. where: Junzhou in Henan
+建窑	jiànyáo	kiln in Fujian known for black glazed ware	ceramics	form=ware;colour=black;kiln=jian	plausible	moe	/49172/heteronyms/0/definitions/0	Its bowls are in 太平惠民和剂局方 as 建盏. where: Jian'an in Fujian
+龙泉窑	lóngquányáo	ware of Longquan	ceramics	form=ware;colour=green;kiln=longquan	plausible	moe	/160659/heteronyms/0/definitions/0	天工开物 describes the Longquan kilns; this word was not found. where: Longquan in Zhejiang
+越窑	yuèyáo	Tang kiln at Yuezhou	ceramics	form=ware;kiln=yue	attested	moe	/135285/heteronyms/0/definitions/0	cite: wikisource:雲麓漫鈔@2618453「九秋风露越窑开」 where: Yuezhou in Zhejiang, Tang
+邢窑	xíngyáo	Tang kiln known for white ware	ceramics	form=ware;colour=white;kiln=xing	plausible	moe	/141534/heteronyms/0/definitions/0	茶经 praises the ware as 邢瓷. where: Xingzhou in Hebei, Tang
+磁州窑	cízhōuyáo	ware of Cizhou	ceramics	form=ware;kiln=cizhou	plausible	moe	/103472/heteronyms/0/definitions/0	Popular northern ware of the Song (from memory); the word was not found. where: Cizhou in Hebei
+耀州窑	yàozhōuyáo	ware of Yaozhou	ceramics	form=ware;kiln=yaozhou	plausible	moe	/114269/heteronyms/0/definitions/0	Northern green ware of the Song (from memory); the word was not found. where: near Xi'an, in Shaanxi
+吉州窑	jízhōuyáo	ware of Jizhou	ceramics	form=ware;kiln=jizhou	plausible	moe	/25234/heteronyms/0/definitions/0	Song kiln by the MOE entry; the word was not found. where: Jizhou in Jiangxi
+砖	zhuān	brick	ceramics	form=brick	attested	cedict	cedict.js:79715 sense 1	cite: library.js:天工开物/中篇/陶埏「凡埏泥造砖」
+砖头	zhuāntou	brick	ceramics	form=brick	attested	cedict	cedict.js:79722 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十四「把砖头瓦片」
+方砖	fāngzhuān	square paving brick	ceramics	form=brick	attested	moe	/68165/heteronyms/0/definitions/0	cite: library.js:园冶/卷三/墙垣「皆可用磨成方砖」
+花砖	huāzhuān	ornamental slab for paving the floor	ceramics	form=brick;decoration=moulded	attested	kaikki	en-花磚-zh-noun-3WnFNZV4 (line 178282, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷九十七·新乐府辞八「久立花砖鹓凤行」 where: palaces and temples (from memory)
+红砖	hóngzhuān	red brick	ceramics	form=brick;colour=red	plausible	moe	/109506/heteronyms/0/definitions/0	Bricks fired without a last quenching with water are red (from memory). The word was not found. where: Fujian coast (from memory)
+地砖	dìzhuān	floor brick	ceramics	form=brick	attested	moe	/31481/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:古今谭概/鸷忍部「自拾簪触地砖数次」
+砖瓦	zhuānwǎ	tiles and bricks	ceramics	form=building-material	attested	cedict	cedict.js:79717 sense 1	cite: library.js:天工开物/中篇/陶埏「砖瓦百钧用水四十石」
+砖雕	zhuāndiāo	brick carving	ceramics	form=brick;decoration=carved	plausible	kaikki	en-磚雕-zh-noun-P7e9fCRg (line 147017, sense 1)	A builder's craft on square bricks; the word was not found. where: rich houses, temples, tombs (from memory)
+甓	pì	an old word for brick	ceramics	form=brick	attested	moe	/95676/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:尔雅/释宫「瓴甋谓之甓」 Literary. The gloss of glazed tile is not used.
+瓦	wǎ	roof tile	ceramics	form=tile	attested	cedict	cedict.js:73713 sense 1	cite: library.js:天工开物/中篇/陶埏「凡埏泥造瓦」
+瓦片	wǎpiàn	tile	ceramics	form=tile	attested	cedict	cedict.js:73741 sense 1	cite: wikisource:真臘風土記@5447188「瓦片不敢上屋」
+板瓦	bǎnwǎ	flat tile	ceramics	form=tile	attested	kaikki	en-板瓦-zh-noun-5Ds7IT1U (line 248954, sense 1)	cite: Classical-Modern@4e746ea:千金方/脾脏方/热痢第七「以板瓦覆着炭火上」
+屋瓦	wūwǎ	roof tile	ceramics	form=tile	attested	kaikki	en-屋瓦-zh-noun-Nxy868lB (line 167155, sense 1)	cite: Classical-Modern@4e746ea:梦溪笔谈/异事异疾附「屋瓦皆成面花之状」
+瓦当	wǎdāng	eaves-tile	ceramics	form=tile;decoration=moulded	plausible	cedict	cedict.js:73743 sense 1	The round end tile of the eaves is ancient (from memory); the word was not found.
+琉璃瓦	liúliwǎ	glazed roof tile	ceramics	form=tile;decoration=coloured-glaze	attested	cedict	cedict.js:73276 sense 1	cite: library.js:天工开物/中篇/陶埏「其制为琉璃瓦者，或为板片」 where: palaces, princes' halls and temples only: forbidden to commoners, says the text
+琉璃砖	liúlízhuān	glazed brick	ceramics	form=brick;decoration=coloured-glaze	attested	moe	/95038/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「其琉璃砖色料」 where: palaces and monuments, by the MOE entry
+琉璃塔	liúlitǎ	glazed pagoda	ceramics	form=building;decoration=coloured-glaze	attested	cedict	cedict.js:73274 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「左右有两瓶琉璃塔」 where: Buddhist temples
+鸱吻	chīwěn	ceramic ornament shaped like an owl's mouth open upward at either end of a roof ridge	ceramics	form=roof-ornament	attested	kaikki	en-鴟吻-zh-noun-FNQ42w8A (line 163898, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百六十八「太庙鸱吻为雷雨坏」 where: palaces and temples
+鸱尾	chīwěi	ornament on a roof ridge in the shape of an owl's tail	ceramics	form=roof-ornament	attested	kaikki	en-鴟尾-zh-noun-qe1IFsQ3 (line 298314, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百五十九「内北门鸱尾灾」 where: palaces, before 鸱吻 (from memory)
+瓦砾	wǎlì	rubble	ceramics	form=waste	attested	cedict	cedict.js:73745 sense 1	cite: wikisource:硯箋@1546339「无为瓦砾看」
+陶管	táoguǎn	ceramic pipe	ceramics	form=pipe;body=earthenware	plausible	kaikki	en-陶管-zh-noun-8tIFkRab (line 107900, sense 1)	Fired drain pipes are ancient (from memory); the word was not found. where: towns and palaces (from memory)
+窑	yáo	kiln	ceramics	form=workplace	attested	cedict	cedict.js:82017 sense 1	cite: library.js:天工开物/中篇/陶埏「堆积窑中燃薪举火」
+瓷窑	cíyáo	porcelain kiln	ceramics	form=workplace;body=porcelain	attested	moe	/95633/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「真、开等郡瓷窑所出」 where: the text names Dingzhou, Kaifeng, Dehua, Lishui and above all Jingdezhen
+瓦窑	wǎyáo	tile or brick kiln	ceramics	form=workplace	attested	kaikki	en-瓦窯-zh-noun-BMjqcukS (line 144503, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「烧瓦窑上黑土」 where: any town, near clay (from memory)
+砖窑	zhuānyáo	brick kiln	ceramics	form=workplace	plausible	cedict	cedict.js:79719 sense 1	天工开物 describes brick kilns fired with wood or coal, without this word.
+龙窑	lóngyáo	dragon kiln (form of long, sloped kiln traditionally used in China, which can achieve very high temperatures)	ceramics	form=workplace	plausible	kaikki	en-龍窯-zh-noun-y9exqndh (line 294133, sense 1)	天工开物 describes linked kilns climbing a slope, without this word. where: hill slopes of the south (from memory)
+窑场	yáocháng	(Yuan dynasty) porcelain kilns (under imperial administration)	ceramics	form=workplace	attested	cedict	cedict.js:82022 sense 1	cite: Classical-Modern@4e746ea:元史/志/卷三十八「平则门窑场」 The gloss means the imperial kilns.
+陶钧	táojūn	potter's wheel	ceramics	form=tool	attested	kaikki	en-陶鈞-zh-noun-na7Oi6M5 (line 96419, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷七十八·杂曲歌辞十「乃能出陶钧」 Literary. 天工开物 calls the wheel 陶车.
+陶轮	táolún	potter's wheel	ceramics	form=tool	plausible	kaikki	en-陶輪-zh-noun-na7Oi6M5 (line 96420, sense 1)	The wheel is in 天工开物 as 陶车; this word was not found.
+罐	guàn	jar	ceramics	form=jar	attested	cedict	cedict.js:87025 sense 2	cite: library.js:天工开物/中篇/陶埏「小者瓶罐」
+坛子	tánzi	jug (earthenware with a big belly and a small opening)	ceramics	form=jar;body=earthenware	plausible	cedict	cedict.js:87018 sense 1	A big-bellied jar for wine, vinegar or sauce. The hits are a fruit and an altar.
+坛	tán	earthen jar	ceramics	form=jar;body=earthenware	attested	cedict	cedict.js:26593 sense 4	cite: library.js:天工开物/中篇/陶埏「匝口、坛瓮亦两截」
+瓿	pǒu	small earthen jar	ceramics	form=jar	attested	moe	/95639/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「悬于酱瓿上生霜」
+罂	yīng	earthen jar with small mouth	ceramics	form=jar;body=earthenware	attested	cedict	cedict.js:87020 sense 1	cite: library.js:天工开物/中篇/陶埏「罂瓮凡陶家为缶属」
+甏	bèng	a squat jar for holding wine, sauces etc	ceramics	form=jar	attested	cedict	cedict.js:73819 sense 1	cite: wikisource:易牙遺意@2354251「纳入酒甏候甘美」
+缶	fǒu	earthen pot or jar for storing an alcoholic drink	ceramics	form=jar;body=earthenware	attested	kaikki	en-缶-zh-character-dKcfviAS (line 17644, sense 1)	cite: wikisource:夢粱錄/卷18@2619994「以小缶贮馈之」
+盎	àng	earthen basin, big-bellied and small-mouthed	ceramics	form=basin;body=earthenware	attested	moe	/99941/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷三「园丁以瓦盎别种」
+水缸	shuǐgāng	water jar	ceramics	form=vat	attested	cedict	cedict.js:62163 sense 1	cite: wikisource:夢粱錄/卷13@14227883「砂盆、水缸、乌盆」 where: kitchens and courtyards (from memory)
+米缸	mǐgāng	vat or container to store rice	ceramics	form=vat	attested	kaikki	en-米缸-zh-noun-5JeCkc3V (line 175057, sense 1)	cite: Classical-Modern@4e746ea:三遂平妖传/第二十回「一隻米桶，一隻米缸」
+鱼缸	yúgāng	vat for keeping fish	ceramics	form=vat	attested	moe	/157617/heteronyms/0/definitions/0	cite: library.js:园冶/卷三/掇山「金鱼缸如理山石池法」 where: gardens of the rich (from memory)
+瓦盆	wǎpén	earthen basin	ceramics	form=basin;body=earthenware	attested	moe	/95590/heteronyms/0/definitions/0	cite: wikisource:墨法集要@2585983「用圆厚瓦盆」
+瓦罐	wǎguàn	earthen jar for drawing water	ceramics	form=jar;body=earthenware	attested	moe	/95593/heteronyms/0/definitions/0	cite: wikisource:本草衍義@2187271「出新瓦罐，满注热水」
+药罐	yàoguàn	pot for decocting herbal medicine	ceramics	form=pot	attested	cedict	cedict.js:95942 sense 1	cite: Classical-Modern@4e746ea:三国演义/第二十三回「教取药罐，当面煎之」
+汤罐	tāngguàn	hot water jar in an old-style kitchen range for heating water	ceramics	form=pot	attested	kaikki	en-湯罐-zh-noun-z3nOa7B4 (line 210844, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第三十一回「正在那汤罐边埋怨」 Sunk in the stove top; pottery or iron.
+盆	pén	basin	ceramics	form=basin	attested	cedict	cedict.js:76990 sense 1	cite: wikisource:夢粱錄/卷13@14227883「砂盆、水缸、乌盆」 Pottery, wood or metal.
+花盆	huāpén	flower pot	ceramics	form=pot	attested	cedict	cedict.js:92872 sense 1	cite: wikisource:農政全書/卷37@2626098「实土花盆内种之」
+脸盆	liǎnpén	basin for washing hands and face	ceramics	form=basin	attested	cedict	cedict.js:90962 sense 2	cite: Classical-Modern@4e746ea:警世通言/卷四十「洗脸盆及碗盏之类」 Pottery, wood or copper.
+水盆	shuǐpén	basin	ceramics	form=basin	attested	cedict	cedict.js:62141 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「倾入清水盆内」
+水罐	shuǐguàn	container for holding and pouring water (or other liquid): jug, pitcher, clay jar, jerry can, water bottle etc	ceramics	form=jar	attested	cedict	cedict.js:62164 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「唾盂、水罐、果垒」 The cited one is carried in the emperor's train.
+瓷碗	cíwǎn	porcelain bowl	ceramics	form=bowl;body=porcelain	attested	cedict	cedict.js:73787 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「用青瓷碗片为末」
+饭碗	fànwǎn	rice bowl	ceramics	form=bowl	attested	cedict	cedict.js:119171 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零二回「只得放下饭碗」
+汤碗	tāngwǎn	soup bowl	ceramics	form=bowl	attested	cedict	cedict.js:66758 sense 1	cite: wikisource:農政全書/卷29@2606279「以一匙投汤碗中」
+茶碗	cháwǎn	tea bowl; teacup	ceramics	form=bowl	attested	kaikki	en-茶碗-zh-noun-N0AXPaV~ (line 62664, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「一圆孔如茶碗口大」
+瓯	ōu	(pottery) bowl or drinking vessel	ceramics	form=bowl	attested	cedict	cedict.js:73815 sense 1	cite: wikisource:香譜@2366241「以沸汤一大瓯」
+盏	zhǎn	a small cup	ceramics	form=cup	attested	cedict	cedict.js:77119 sense 1	cite: wikisource:太平惠民和劑局方@2187376「用瓷盏盛」
+盘子	pánzi	plate; dish	ceramics	form=dish	attested	kaikki	en-盤子-zh-noun-qvJrfAxv (line 54560, sense 1)	cite: wikisource:易牙遺意@2354251「排在汤盘子内」 Pottery, lacquer or metal.
+瓷盘	cípán	ceramic plate	ceramics	form=dish;body=porcelain	attested	kaikki	en-瓷盤-zh-noun-IzduiKFG (line 253456, sense 1)	cite: Classical-Modern@4e746ea:元史/志/卷二十五「或青瓷盘，馔未入」
+碟子	diézi	small dish	ceramics	form=dish	attested	cedict	cedict.js:79478 sense 2	cite: wikisource:香譜@2366241「取白角碟子」 The cited one is of horn.
+碟	dié	dish	ceramics	form=dish	attested	cedict	cedict.js:79476 sense 1	cite: wikisource:夢粱錄/卷19@14225439「官窑碗碟」
+盂	yú	wide-mouthed jar or pot	ceramics	form=bowl	attested	cedict	cedict.js:76984 sense 2	cite: library.js:天工开物/上篇/作咸「其底平如盂」
+瓶	píng	bottle	ceramics	form=bottle	attested	cedict	cedict.js:73769 sense 1	cite: library.js:天工开物/中篇/陶埏「凡瓶窑烧小器」
+瓷瓶	cípíng	porcelain bottle	ceramics	form=bottle;body=porcelain	attested	cedict	cedict.js:73786 sense 1	cite: wikisource:本草衍義@2187271「瓷瓶中慢火烧」
+花瓶	huāpíng	flower vase	ceramics	form=vase	attested	cedict	cedict.js:92859 sense 1	cite: wikisource:夢粱錄/卷01@852981「御校椅、金花瓶」 The cited one is gold.
+胆瓶	dǎnpíng	long-necked vase shaped like a hanging gall	ceramics	form=vase	attested	moe	/117763/heteronyms/0/definitions/0	cite: wikisource:山家清供@2621257「胆瓶清气撩诗兴」 where: studies of scholars (from memory)
+梅瓶	méipíng	plum vase	ceramics	form=vase	plausible	kaikki	en-梅瓶-zh-noun-TWKgqPvQ (line 253457, sense 1)	The shape is Song, then a wine bottle (from memory); the name was not found.
+净瓶	jìngpíng	water bottle a monk washes his hands with	ceramics	form=bottle	attested	moe	/85574/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:夷坚志/夷坚甲志/卷二「僧执净瓶呼神授名」 where: Buddhist monks
+军持	jūnchí	water vessel (used by monastics for carrying water and in rituals)	ceramics	form=bottle	attested	kaikki	en-軍持-zh-noun-JKyHwW-U (line 296489, sense 1)	cite: Classical-Modern@4e746ea:大唐西域记/卷十　十七国「旧曰军持，讹略也」 Copper or pottery. where: Buddhist monks
+葫芦瓶	húlupíng	gourd-shaped vase	ceramics	form=vase	plausible	kaikki	en-葫蘆瓶-zh-noun-rUnkWQak (line 253459, sense 1)	A gourd shape in pottery is Song and later (from memory); the word was not found.
+执壶	zhíhú	ewer with a handle at the side	ceramics	form=pot	plausible	moe	/32147/heteronyms/0/definitions/1	Song wine ewers have this shape (from memory). The hits mean to hold a pot.
+注子	zhùzi	long-necked wine ewer	ceramics	form=pot	attested	moe	/83382/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「酒盏、注子、偏提」 Pottery or metal.
+水盂	shuǐyú	water pot or goblet (for Chinese calligraphy)	ceramics	form=water-pot	attested	cedict	cedict.js:62140 sense 1	cite: wikisource:洞天清錄@2607897「晋人水盂」 where: a scholar's desk
+水注	shuǐzhù	tiny pot that holds water for an inkstone	ceramics	form=water-pot	plausible	kaikki	en-水注-zh-noun-6hnDBLoA (line 275163, sense 1)	Song desk ware (from memory). The hits are water flowing in. where: a scholar's desk (from memory)
+陶砚	táoyàn	ink stone made of pottery	ceramics	form=inkstone;body=earthenware	attested	cedict	cedict.js:114549 sense 1	cite: wikisource:硯史@503304「相州土人自制陶砚」 where: Xiangzhou in Henan, in the cited text
+澄泥砚	chéngníyàn	inkstone fired from fine washed mud	ceramics	form=inkstone;body=earthenware	attested	moe	/88441/heteronyms/0/definitions/0	cite: wikisource:硯箋@1546339「澄泥砚泽州金道人」 where: Zezhou in Shanxi, in the cited text
+瓦砚	wǎyàn	ink stone or ink slab made from an antique palace tile	ceramics	form=inkstone;body=earthenware	attested	cedict	cedict.js:73744 sense 1	cite: wikisource:硯箋@1546339「瓦砚如骑驴也」 Cut from an old palace tile. where: Ye, from the ruins of the Bronze Bird Terrace (from memory)
+瓷砚	cíyàn	porcelain inkstone	ceramics	form=inkstone;body=porcelain	plausible	kaikki	en-瓷硯-zh-noun-WqO0PABM (line 275165, sense 1)	Tang green-ware inkstones survive (from memory); the word was not found.
+灯盏	dēngzhǎn	uncovered oil lamp	ceramics	form=lamp	attested	cedict	cedict.js:70596 sense 2	cite: Classical-Modern@4e746ea:水浒传/第七十三回「原来把灯盏砍翻了」 Pottery or iron.
+唾盂	tuòyú	spittoon	ceramics	form=basin	attested	kaikki	en-唾盂-zh-noun-X5rW86R~ (line 191654, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「如金交椅、唾盂」 The cited one is in the emperor's train.
+夜壶	yèhú	chamber pot	ceramics	form=pot	attested	cedict	cedict.js:27389 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十一「拿出一个夜壶来」
+便壶	biànhú	bed urinal	ceramics	form=pot	plausible	cedict	cedict.js:7861 sense 1	Same as 夜壶, which is attested.
+溺器	niàoqì	vessel for urine	ceramics	form=pot	attested	moe	/87086/heteronyms/0/definitions/0	cite: wikisource:本草衍義@2187271「当覆其溺器」
+粉盒	fěnhé	(cosmetics) powder box	ceramics	form=box	attested	cedict	cedict.js:83530 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷三「红粉妓倾翻粉盒」 Porcelain, silver or lacquer. where: a woman's dressing table
+扑满	pūmǎn	clay money box with one slit	ceramics	form=box;body=earthenware	attested	moe	/64456/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:西京杂记/卷五「扑满一枚，书题遗之」
+俑	yǒng	tomb figurine	ceramics	form=figure	attested	kaikki	en-俑-zh-character-mScWs3eT (line 1427, sense 1)	cite: Classical-Modern@4e746ea:孟子/梁惠王章句上/第四节「始作俑者」 where: tombs; rare after the Tang (from memory)
+陶俑	táoyǒng	a pottery figurine buried with the dead	ceramics	form=figure;body=earthenware	plausible	cedict	cedict.js:114532 sense 1	Clay tomb figures are ancient (from memory); the word was not found. where: tombs, Qin to Tang (from memory)
+泥人	nírén	clay figurine	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63909 sense 1	cite: wikisource:真臘風土記@5447188「装塑泥人、泥兽」 Dried, not fired.
+泥塑	nísù	clay figurine or statue	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63916 sense 2	cite: Classical-Modern@4e746ea:水浒传/第九十六回「都是泥塑金装彩画」 where: temples
+土偶	tǔ'ǒu	clay idol; clay figurine	ceramics	form=figure;glaze=none	attested	kaikki	en-土偶-zh-noun-SfcVYCE6 (line 161569, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷八「乃小塑土偶耳」
+磨喝乐	móhēlè	doll offered on the Seventh Night festival	ceramics	form=figure	attested	moe	/103597/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷八「皆卖磨喝乐」 Clay, wood or wax. where: city markets, seventh day of the seventh month
+泥孩	níhái	clay doll	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63918 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷三「及泥孩儿号摩罗」 where: city markets, at the Seventh Night festival
+泥娃娃	níwáwa	clay doll	ceramics	form=figure;glaze=none	attested	kaikki	en-泥娃娃-zh-noun-x7Eu-jcF (line 95780, sense 1)	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十五「便买个泥娃娃」
+泥菩萨	nípúsà	clay Bodhisattva	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63946 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷四十「正是泥菩萨落水」 where: Buddhist temples
+泥胎	nítāi	clay idol before paint or gold	ceramics	form=figure;glaze=none	plausible	moe	/83351/heteronyms/0/definitions/0	Every painted clay god begins so; the word was not found. where: temples
+土牛	tǔniú	clay ox	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:24699 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集01@14152451「季冬“出土牛”」 where: before the county office, at the beginning of spring
+埙	xūn	xun; egg-shaped flute made of clay or ceramic	ceramics	form=instrument;body=earthenware	attested	kaikki	en-塤-zh-character-QOSoq4BV (line 4866, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷九「箫、笙、埙、篪」 where: court and temple music
+瓮棺	wèngguān	funerary urn	ceramics	form=coffin;body=earthenware	plausible	cedict	cedict.js:73830 sense 1	Jar burial is old (from memory); the word was not found.
+骨坛	gǔtán	jar for the ashes of the dead	ceramics	form=jar	plausible	moe	/156263/heteronyms/0/definitions/0	Song people often burned the dead (from memory); the word was not found. where: Buddhist burials (from memory)
+弹丸	dànwán	ball shot from a pellet bow	ceramics	form=pellet	attested	moe	/49945/heteronyms/0/definitions/0	cite: wikisource:硯譜@2343269「有黄石如弹丸」
+泥丸	níwán	small clay ball	ceramics	form=pellet;glaze=none	attested	kaikki	en-泥丸-zh-noun-MTcyRSYr (line 121769, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「旋烧泥丸子」
+封泥	fēngní	sealing clay	ceramics	form=seal;glaze=none	plausible	cedict	cedict.js:33691 sense 1	Clay that seals a tied document, Qin to Tang (from memory). The hits are for sealing wine jars. where: old government offices (from memory)
+火炕	huǒkàng	kang; heatable brick bed	ceramics	form=bed	attested	kaikki	en-火炕-zh-noun-tg3woK~~ (line 303415, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷二十七「侧边便是个火炕」 where: the cold north
+土炕	tǔkàng	heated brick common bed	ceramics	form=bed	attested	cedict	cedict.js:24698 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十八回「今日呜呼丧土炕」 where: the cold north
+钵	bō	a monk's alms bowl	ceramics	form=bowl	attested	cedict	cedict.js:87001 sense 2	cite: wikisource:雲林石譜@2395742「徒弟折衣钵得此石」 Pottery or iron (from memory). where: Buddhist monks
+壶	hú	big-bellied vessel for liquids, of pottery or metal	ceramics	form=pot	attested	moe	/33439/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/工艺部/卷十「使人执壶」

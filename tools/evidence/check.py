@@ -13,7 +13,7 @@ import evidence  # noqa: E402
 WORDS = ['word', 'pinyin', 'gloss', 'domain', 'axes', 'period', 'source', 'ref', 'note']
 STEPS = ['input', 'process', 'output', 'needs', 'source', 'ref', 'note']
 HELD = ['word', 'domain', 'kind', 'reason']
-DOMAINS = {'cloth', 'metal', 'food'}
+DOMAINS = {'cloth', 'metal', 'food', 'ceramics', 'wood', 'paper', 'medicine', 'stone', 'hides', 'dyes'}
 KINDS = {'no dictionary sense', 'wrong sense', 'late', 'late or doubtful', 'American', 'foreign'}
 ELSEWHERE = {
     'kaikki': r'en-.+ \(line \d+, sense \d+\)',
@@ -91,6 +91,8 @@ def main():
         if key in seen:
             fail(where, 'repeated')
         seen.add(key)
+        if row['word'] in words and not re.search(r'(^|」 |\) )Second sense\.', row['note']):
+            fail(where, 'the word stands already: say Second sense or drop it')
         words.add(row['word'])
         if not all(row[c] for c in WORDS[:8]):
             fail(where, 'empty cell')
@@ -129,6 +131,10 @@ def main():
                 fail(where, 'plausible without a reason')
         else:
             fail(where, 'period ' + row['period'])
+        # Quoted texts are Chinese, so this mark can only be the curator's.
+        place = re.split(r'(?:^| )where:', note)
+        if len(place) > 2 or (len(place) == 2 and len(place[1].strip()) < 4):
+            fail(where, 'where: must come once, last, and say something')
 
     for key in axes.keys() | used.keys():
         if axes.get(key, set()) != used.get(key, set()):

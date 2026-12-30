@@ -42,6 +42,7 @@ const SOURCES_ = `
   炉甘石 calamine             ore.calamine        calamine
   // For what the work is done with.
   陶土   clay                 clay                clay
+  细沙   fine_sand            sand                sand,beach,desert,dune
   白土   white_clay           clay.porcelain      karst,scree
   回青   imported_blue        pigment.cobalt      desert,dune
   石头   boulders             boulder             boulder
@@ -396,7 +397,8 @@ const WORKS_ = `
   锯     joined        saw        wood.common                              furniture.table/furniture.stool/furniture.chair/furniture.bed/furniture.shelf/furniture.cabinet/furniture.chest 1
   锯     joined        saw        wood.camphor                             furniture.chest/furniture.cabinet/box                             1
   锯     joined        saw        wood.fine                                furniture.table/furniture.chair/furniture.cabinet/furniture.square/furniture.desk.~scholar/furniture.armchair/furniture.couch/furniture.stand/furniture.screen/furniture.bookcase.~scholar 2
-  锯     joined        saw        wood.cypress/wood.juniper                furniture.offering.~temple/tablet.~temple/coffin                  1
+  锯     joined        saw        wood.cypress/wood.juniper                furniture.offering.~temple/tablet.~temple                         1
+  涂     sealed_with_lacquer 桶   wood.cypress+lacquer                     coffin                                                            1
   锯     joined        saw        wood.elm                                 furniture.folding/furniture.square/furniture.couch/furniture.screen 1
   锯     hooped        saw        wood.fir/wood.pine                       tub/tub.chamber                                                   1
   锯     sawn          saw        wood.birch/wood.zelkova                  comb/box/tray/clogs/abacus/spoon                                  1
@@ -436,12 +438,11 @@ const WORKS_ = `
   蒙     covered_with_hide saw    hide.beef+wood.common                    drum.-beef                                                        1
   造     built         saw        bamboo+horn+glue                         weapon.bow                                                        2
   扎     bound         柴刀       feather+bamboo                           fan.feather                                                       1
-  // Paper: pulped, dipped on a screen of bamboo, and what is done with it.
-  捣     pulped        mortar     bark                                     pulp.bark                                                         1
-  捣     pulped        mortar     bamboo                                   pulp.bamboo                                                       1
-  捣     pulped        mortar     straw                                    pulp.straw                                                        1
-  捣     pulped        mortar     stalk.hemp                               pulp                                                              1
-  抄     dipped        竹帘       pulp                                     paper                                                             1
+  // Paper: beaten in water, dipped on a screen of bamboo, and what is done with it.
+  抄     dipped        竹帘       bark                                     paper.bark                                                        1
+  抄     dipped        竹帘       bamboo                                   paper.bamboo                                                      1
+  抄     dipped        竹帘       straw                                    paper.straw                                                       1
+  抄     dipped        竹帘       stalk.hemp                               paper                                                             1
   涂     oiled         桶         paper.bark+tungoil                       oilpaper.-bark                                                    1
   染     dyed          dye        paper.bark+^dyestuff                     notepaper.-bark                                                   2
   洒     sprinkled     桶         notepaper.red+leafmetal.gold+glue        notepaper.goldflecked                                             3
@@ -468,7 +469,8 @@ const WORKS_ = `
   // Of clay: thrown, glazed and fired. Each of the great wares is an art of its own,
   // known in some countries and not in others.
   拉     thrown        potwheel   clay                                     blank                                                             1
-  烧     fired         kiln       blank.!porcelain                         crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
+  烧     fired         kiln       blank.!porcelain                         crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
+  烧     fired         kiln       clay.!porcelain+sand                     crock.pot                                                         1
   烧     fired         kiln       blank.!porcelain                         crock.tan/crock.basin/crock.plate/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
   烧     fired         kiln       blank.!porcelain                         brick/rooftile/figure.~old                                         1
   烧     fired         kiln       blank.!porcelain                         ocarina/inkstone.fired.~scholar                                   2
@@ -1068,7 +1070,7 @@ const WORDS_ = `
   clayware:坯     pī             unfired_pots                 blank                              blocks
   potwheel:陶钧*钧 táojūn         potter's_wheel               machine.potwheel                   blocks
   kiln:窑         yáo            kiln                         kiln                               blocks,shines=6
-  灰釉*釉          huīyòu         ash_glaze                    glaze                              -
+  釉               yòu            glaze                        glaze                              -
   瓷釉*釉          cíyòu          porcelain_glaze              glaze.white                        -
   青釉*釉          qīngyòu        celadon_glaze                glaze.celadon                      -
   pottery:陶器*陶  táoqì          earthenware                  crock.heap                         blocks
@@ -1213,7 +1215,6 @@ const WORDS_ = `
   羽扇             yǔshàn         feather_fan                  fan.feather                        -
   == paper
   // Paper, by what it is made of and what was done to it.
-  pulp:纸浆*浆     zhǐjiāng       paper_pulp                   pulp                               blocks
   paper:皮纸       pízhǐ          paper_of_bark                paper.bark                         blocks
   竹纸             zhúzhǐ         bamboo_paper                 paper.bamboo                       blocks
   麻纸             mázhǐ          hemp_paper                   paper.hemp                         blocks
@@ -1279,7 +1280,6 @@ const TINTS_ = `
   papercut f05858
   papermoney e8c860
   kite f08898
-  pulp e8e8d8
   soot 686870
   ink 787c90
   brush e0c0a0

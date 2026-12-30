@@ -21,7 +21,7 @@ const TRADES = {
     works: ['teahouse', 'roastery'],
   },
   paper: {
-    goods: 'paper', suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', 'pulp', 'paper'], who: ['scholar', 'weaver'],
+    goods: 'paper', suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', '桶', 'paper'], who: ['scholar', 'weaver'],
     works: ['papermill', 'inkshop', 'school'],
   },
   iron: {
@@ -157,7 +157,7 @@ const HOUSES = Object.fromEntries(rows(`
   brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
   teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
   roastery    tiles,thatch        -         -              -                           farmer                             茶焙,甑,stove,碾,creel,~tea,=焙*3,=蒸*3,=碾,?tea.bud
-  papermill   tiles,thatch        -         -              city,village                farmer                             mortar,竹帘,pulp,桶,=捣*2,=抄*5,?oilpaper
+  papermill   tiles,thatch        -         -              city,village                farmer                             mortar,竹帘,桶,竹帘,=抄*7,?oilpaper
   inkshop     tiles               ink       -              city                        scholar                            模子,ink,shelf,writing_brush,table,=压*2,?brush*2,?inkstone*2,?notepaper*2,?paper*2,?painting
   armoury     tiles               -         weapons        city                        smith                              shelf,chest,?arms*7
   mason       tiles,thatch        -         -              -                           smith                              chisel,statue,stele,hammer,=凿*3

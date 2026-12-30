@@ -102,7 +102,7 @@ const RESTS_ = `
   music                                             desk,altar,table,shelf,chest,work,rack stall
   // Of hide.
   hide                                              work,store                         cabin,barn,furrier,saddler,butcher
-  dehaired,lime,abrasive                            work,store,shelf                   -
+  dehaired,lime,abrasive,bayberrybark                            work,store,shelf                   -
   leather,glue,horn,sinew,soot                            work,store                         -
   saddle,bridle,whip                                store,rack,work,chest              stables
   bag,sheath,quiver                                 chest,rack,shelf,store,bed         stall

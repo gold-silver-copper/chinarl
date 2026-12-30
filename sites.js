@@ -57,6 +57,12 @@ function undo(p, { x, y, w, h }, burnt) {
     if (burnt) { if (built && d < 0.08) p.set(u, v, 'embers'); }
     else if (d < 0.34) p.set(u, v, d < 0.09 ? 'vine' : d < 0.15 ? 'wormwood' : d < 0.26 ? 'fern' : p.pick(['paulownia', 'elm', 'pine', 'dead']));
   }
+  // (What has fallen is no house any more, nor any corner of it.)
+  for (const id of fallen) {
+    const o = p.houses[id];
+    for (let v = o.y; v < o.y + o.h; v++) for (let u = o.x; u < o.x + o.w; u++) { const i = v * WIDE + u; if (world.house[i] === id) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0); }
+    p.houses[id] = null;
+  }
   // Nobody lives here any more, but for what likes it so.
   world.leave(a => a.x >= x && a.y >= y && a.x < x + w && a.y < y + h);
   for (let i = 0; i < 3; i++) p.live(p.among('ruin'), x + p.upto(w), y + p.upto(h));

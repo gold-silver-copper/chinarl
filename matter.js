@@ -383,7 +383,7 @@ const WORKS_ = `
   // known in some countries and not in others.
   拉     thrown        potwheel   clay                                     blank                                                             1
   烧     fired         kiln       blank.!porcelain                         crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
-  烧     fired         kiln       blank.!porcelain                         crock.tan/crock.basin/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
+  烧     fired         kiln       blank.!porcelain                         crock.tan/crock.basin/crock.plate/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
   烧     fired         kiln       blank.!porcelain                         brick/rooftile/figure.~old                                         1
   烧     fired         kiln       blank.!porcelain                         ocarina/inkstone.fired.~scholar                                   2
   捏     modelled      potwheel   clay.!porcelain                          clayfigure.~child/clayfigure.~autumn                              1
@@ -983,8 +983,7 @@ const WORDS_ = `
   瓷釉*釉          cíyòu          porcelain_glaze              glaze.white                        -
   青釉*釉          qīngyòu        celadon_glaze                glaze.celadon                      -
   pottery:陶器*陶  táoqì          earthenware                  crock.heap                         blocks
-  porcelain:瓷器*瓷 cíqì          porcelain                    chinaware                          blocks
-  白瓷             báicí          white_porcelain              chinaware.whiteware                blocks
+  porcelain:白瓷  báicí          white_porcelain              chinaware.whiteware                blocks
   青瓷             qīngcí         celadon                      chinaware.celadon                  blocks
   青花             qīnghuā        blue-and-white_porcelain     chinaware.bluewhite                blocks
   建窑*建          jiànyáo        black_Jian_ware              chinaware.jian                     blocks

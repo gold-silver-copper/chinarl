@@ -152,12 +152,16 @@ class World {
     // The most that could be met on each kind of ground, whichever country it is of:
     // most tiles have nobody, and need no more looking into.
     const kinds = { green: ['taiga', 'tundra', 'bamboo', 'jungle', 'trees', 'grass'], shallow: ['shallow', 'mangrove'] }, homes = GROUNDS.map(g => (HOME[g.key] ?? [g.key]).flatMap(h => kinds[h] ?? [h]));
-    const beasts = homes.map(all => Math.max(...all.map(h => TEEMING[h] ?? 0))), folks = homes.map((all, n) => ROAMED[GROUNDS[n].key]?.[0] ?? Math.max(...all.map(h => ROAMED[h]?.[0] ?? 0)));
-    for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
-      const h = hash(this.seed, 51, x, y), c = (h & 0xffff) / 65.536, d = (h >>> 16) / 65.536;
-      const i = y * WIDE + x;
-      if (c >= beasts[this.ground[i]] && d >= folks[this.ground[i]]) continue;
-      if (this.thing[i] || this.house[i]) continue;
+    // (In parts of 65536, as they are drawn.)
+    const beasts = Float64Array.from(homes, all => 65.536 * Math.max(...all.map(h => TEEMING[h] ?? 0))), folks = Float64Array.from(homes, (all, n) => 65.536 * (ROAMED[GROUNDS[n].key]?.[0] ?? Math.max(...all.map(h => ROAMED[h]?.[0] ?? 0))));
+    const { seed, ground: on, thing, house } = this, some = [];
+    for (let y = 0, i = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++, i++) {
+      if (thing[i] || house[i]) continue;
+      const h = hash(seed, 51, x, y);
+      if ((h & 0xffff) < beasts[on[i]] || (h >>> 16) < folks[on[i]]) some.push(i, h);
+    }
+    for (let k = 0; k < some.length; k += 2) {
+      const i = some[k], h = some[k + 1], x = i % WIDE, y = (i - x) / WIDE, c = (h & 0xffff) / 65.536, d = (h >>> 16) / 65.536;
       const home = this.country(x, y), ground = this.groundAt(i).key, [often, folk] = ROAMED[ground] ?? ROAMED[home] ?? [0];
       if (c >= (TEEMING[home] ?? 0) && d >= often) continue;
       // (Nobody is born among the houses but what lives in the fields.)

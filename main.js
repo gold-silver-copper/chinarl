@@ -17,7 +17,7 @@ let said = 0, looked = '';         // how much of the log has been shown, and wh
 
 // Begins to show the world, or to play it. (Each has it fresh: what lived
 // while it was shown did not happen.)
-function begin(play) {
+function enter(play) {
   world = new World(seed);
   tour = play ? null : new Tour(world);
   [now, said, looked, route, paused] = [0, 0, '', null, false];
@@ -27,11 +27,16 @@ function begin(play) {
   location.hash = seed;
 }
 
-// Another world. (It takes a moment to make one, and the page says so first.)
+// (It takes a moment to make one, and the page says so first.)
+function begin(play) {
+  $('making').hidden = false;
+  setTimeout(() => { enter(play); $('making').hidden = true; }, 60);
+}
+
+// Another world.
 function anew() {
   seed = 1 + Math.floor(Math.random() * 99999);
-  $('making').hidden = false;
-  setTimeout(() => { begin(!tour); $('making').hidden = true; }, 40);
+  begin(!tour);
 }
 
 // ------------------------------------------------------------ every frame
@@ -223,7 +228,7 @@ async function start() {
   // `#8` is that world; `#8@3` its third sight, still.
   const [of, sight] = location.hash.slice(1).split('@').map(Number);
   seed = of || 1 + Math.floor(Math.random() * 99999);
-  begin(false);
+  enter(false);
   $('making').hidden = true;
   if (sight >= 0) {
     while (tour.n < sight % tour.list.length) tour.next(0);

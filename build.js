@@ -24,12 +24,11 @@ class Builder {
     return out;
   }
 
-  summed(is) {
+  // How many tiles there are above and before each of what `is` says, by number,
+  // of the grounds or the things of the land.
+  summed(is, of) {
     const all = new Int32Array((WIDE + 1) * (DEEP + 1));
-    for (let y = 0; y < DEEP; y++) for (let x = 0, row = 0; x < WIDE; x++) {
-      row += is(y * WIDE + x) ? 1 : 0;
-      all[(y + 1) * (WIDE + 1) + x + 1] = all[y * (WIDE + 1) + x + 1] + row;
-    }
+    for (let y = 0, i = 0, k = WIDE + 2; y < DEEP; y++, k++) for (let x = 0, row = 0; x < WIDE; x++, i++, k++) all[k] = all[k - WIDE - 1] + (row += is[of[i]]);
     return all;
   }
   sum(name, x, y, w, h) {

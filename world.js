@@ -23,6 +23,9 @@ const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wil
 // What can be done to those beside me: how it is said, what several of them
 // are called, and its colour.
 const VERBS = { 打: { en: 'strike', many: 'foes', tone: 'foe' }, 问: { en: 'talk', many: 'people', tone: 'friend' }, 看: { en: 'look up', many: '', tone: 'gear' } };
+// What stops feet, by the number of a ground or a thing.
+const SHUTS = { ground: Uint8Array.from(GROUNDS, g => g.blocks ? 1 : 0), thing: Uint8Array.from(THINGS, t => t?.blocks ? 1 : 0) };
+
 class World {
   constructor(seed) {
     const size = WIDE * HIGH;
@@ -39,9 +42,9 @@ class World {
     // I set out from a village that is not cut off from the city.
     const city = this.places.sites[0];
     this.places.doorsteps(city.gate);
-    const joined = this.joined(...city.gate);
-    this.lives = new Lives(this);
-    const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
+    const joined = this.joined(...city.gate), begin = [...this.places.sites.filter(s => s.kind === 'village'), city], reached = s => { const [u, v] = this.near(s.mx, s.my); return joined[v * WIDE + u]; };
+    this.lives = new Lives(this, begin.find(reached) ?? city);
+    const starts = begin.map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
     // Whoever a wall or a tree was built upon is not there after all.
@@ -102,13 +105,19 @@ class World {
   // Where feet can go from a tile, stairs and all; or, not going `over` a stair,
   // only where they come who are at its other end when they step on it.
   joined(x, y, over = true) {
-    const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
-    been[next[0]] = 1;
-    for (const i of next) {
-      const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
-      const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
-      if (over || !way) for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
-      if (way) visit(...way);
+    const { ground, thing } = this, been = new Uint8Array(WIDE * HIGH), next = new Int32Array(WIDE * HIGH), { links } = this.places;
+    let many = 0;
+    const visit = i => { if (!been[i] && !SHUTS.ground[ground[i]] && !SHUTS.thing[thing[i]]) (been[i] = 1, next[many++] = i); };
+    been[next[many++] = y * WIDE + x] = 1;
+    for (let k = 0; k < many; k++) {
+      const i = next[k], u = i % WIDE, way = links.get(i);
+      if (over || !way) {
+        if (u < WIDE - 1) visit(i + 1);
+        if (u > 0) visit(i - 1);
+        if (i + WIDE < been.length) visit(i + WIDE);
+        if (i >= WIDE) visit(i - WIDE);
+      }
+      if (way) visit(way[1] * WIDE + way[0]);
     }
     return been;
   }
@@ -137,7 +146,7 @@ class World {
   wild() {
     const towns = this.places.sites.filter(s => !s.under && !['cave', 'battlefield', 'ruins', 'hermitage', 'lodge', 'mill'].includes(s.kind));
     for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
-      const c = chance(this.seed, 51, x, y) * 1000, d = chance(this.seed, 56, x, y) * 1000;
+      const h = hash(this.seed, 51, x, y), c = (h & 0xffff) / 65.536, d = (h >>> 16) / 65.536;
       if (c > 100 && d > 6) continue;
       const i = y * WIDE + x;
       if (this.thing[i] || this.house[i]) continue;
@@ -157,13 +166,9 @@ class World {
     const { land, relief, tall, depth, ground } = this, { height, foot, top } = land;
     // (Small bumps would only be noise: the land is smoothed first.)
     const smooth = new Float32Array(height.length);
-    for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
-      let sum = 0, all = 0;
-      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
-        const u = clamp(x + a, 0, WIDE - 1), v = clamp(y + b, 0, DEEP - 1), by = 2 - Math.abs(a) - Math.abs(b) + 0.5;
-        (sum += by * height[v * WIDE + u], all += by);
-      }
-      smooth[y * WIDE + x] = sum / all;
+    for (let y = 0, i = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++, i++) {
+      const l = x ? 1 : 0, r = x < WIDE - 1 ? 1 : 0, u = y ? WIDE : 0, d = y < DEEP - 1 ? WIDE : 0;
+      smooth[i] = (2.5 * height[i] + 1.5 * (height[i - l] + height[i + r] + height[i - u] + height[i + d]) + 0.5 * (height[i - u - l] + height[i - u + r] + height[i + d - l] + height[i + d + r])) / 10.5;
     }
     const steep = 9 / (top - foot), at = (x, y) => smooth[clamp(y, 0, DEEP - 1) * WIDE + clamp(x, 0, WIDE - 1)];
     const far = new Uint8Array(ground.length).fill(9);

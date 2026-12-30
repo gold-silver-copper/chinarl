@@ -234,7 +234,7 @@ const SITES = {
       const kinds = [...p.shuffled(HOUSING.village.filter(k => k !== local && !trade.works.includes(k))).slice(0, 3), 'home', local, ...trade.works];
       const kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
       // (Neighbours sow alike, and one country not what another does.)
-      const { crops, suited, grain } = planting(facts, trade, () => (grove(world.seed, 120, mx, my, 170) + 0.45 * p.random()) % 1);
+      const { crops, suited, grain } = planting(facts, trade, () => (regionAt(world.seed, mx, my) * 7 + 0.4 * p.random()) % 1);
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
       const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
@@ -1033,7 +1033,8 @@ const SITES = {
   },
 };
 
-// Who chooses a site when: how many of a kind, how far from any other, how much
+// Who chooses a site when: how many of a kind on the first land (of a kind that is
+// 1.4 there is one, and two on a larger land; of one that is 1 only ever one), how far from any other, how much
 // of its ground may be water and how much mountain (a town has its stream, the
 // city's moat drinks its river, and a monastery is cut into the hillside), and
 // how well a country suits it. Those are shares of the ground about it;
@@ -1042,23 +1043,23 @@ const SURVEY = [
   ['capital', 1, 0, [0.12, 0.1], by => 3 * Math.min(by.water, 0.12) - 2 * by.snow - 2 * by.high - by.sea - by.dry],
   ['sect', 2, 14, [0.03, 0.9], by => 2 * Math.min(by.high, 0.6) - by.sea - 0.5 * by.dry],
   ['monastery', 2, 14, [0.03, 0.85], by => 2 * Math.min(by.high, 0.5) - by.sea - 0.4 * by.snow - by.dry],
-  ['village', 1, 16, [0.12, 0.02], by => 3 * Math.min(by.sea, 0.25) + 0.4 * by.wood],
-  ['village', 1, 16, [0.12, 0.02], by => 2 * Math.min(by.dry, 0.5) + 2 * Math.min(by.water, 0.05)],
-  ['village', 1, 16, [0.12, 0.02], by => by.snow + Math.min(by.water, 0.1)],
-  ['fortress', 1, 12, [0.04, 0.7], by => by.snow + 0.8 * Math.min(by.high, 0.4)],
+  ['village', 1.4, 16, [0.12, 0.02], by => 3 * Math.min(by.sea, 0.25) + 0.4 * by.wood],
+  ['village', 1.4, 16, [0.12, 0.02], by => 2 * Math.min(by.dry, 0.5) + 2 * Math.min(by.water, 0.05)],
+  ['village', 1.4, 16, [0.12, 0.02], by => by.snow + Math.min(by.water, 0.1)],
+  ['fortress', 1.4, 12, [0.04, 0.7], by => by.snow + 0.8 * Math.min(by.high, 0.4)],
   ['shrine', 2, 12, [0.03, 0.85], by => 1.5 * Math.min(by.high, 0.4) + by.wood - by.snow],
   ['monastery', 1, 14, [0.03, 0.5], by => by.wood - by.snow - by.dry],
   ['cult', 1, 12, [0.04, 0.8], by => by.wood + 0.5 * by.dry + Math.min(by.high, 0.3)],
   ['camp', 2, 10, [0.04, 0.3], by => 2 * by.wood + Math.min(by.high, 0.2)],
   ['tombs', 2, 10, [0.02, 0.3], by => 0.6 * by.dry + 0.4 * by.wood + Math.min(by.high, 0.1)],
-  ['village', 5, 16, [0.12, 0.02], by => 3 * Math.min(by.water, 0.1) + 0.5 * by.wood - by.snow - by.dry],
+  ['village', 4.5, 16, [0.12, 0.02], by => 3 * Math.min(by.water, 0.1) + 0.5 * by.wood - by.snow - by.dry],
   ['town', 3, 20, [0.1, 0.02], by => 2 * Math.min(by.water, 0.1) - 0.6 * by.snow - 0.5 * by.dry - 0.5 * by.sea],
-  ['harbour', 1, 8, [0.12, 0.02], by => 3 * Math.min(by.sea, 0.3) - by.snow],
+  ['harbour', 1.4, 8, [0.12, 0.02], by => 3 * Math.min(by.sea, 0.3) - by.snow],
   ['garden', 1, 8, [0.2, 0.05], by => Math.min(by.water, 0.1) * 4 - by.snow - by.dry],
   ['grotto', 1, 8, [0.02, 0.95], ({ count, x, y, w, h }) => Math.min(count('high', x, y - 6, w, h) / (w * h), 0.9) - count('high', x, y + h, w, 8) / (w * 8)],
   ['observatory', 1, 8, [0.02, 0.6], by => 1.5 * Math.min(by.high, 0.4) - by.snow],
   ['lodge', 4, 12, [0.03, 0.05], by => by.wood + 0.7 * by.snow - by.dry],
-  ['stud', 1, 8, [0.04, 0.02], by => 2 * by.dry - by.high],
+  ['stud', 1.4, 8, [0.04, 0.02], by => 2 * by.dry - by.high],
   ['orchard', 2, 8, [0.05, 0.02], by => by.wood - by.snow - by.dry],
   ['steles', 1, 8, [0.03, 0.4], by => by.wood + Math.min(by.high, 0.2) - by.snow],
   ['teahill', 2, 8, [0.02, 0.2], by => 2 * Math.min(by.high, 0.3) + by.wood - 2 * by.snow - by.dry],
@@ -1073,11 +1074,11 @@ const SURVEY = [
   ['estate', 2, 5, [0.06, 0.06], by => 2 * Math.min(by.water, 0.06) + 0.3 * by.wood - by.snow - by.dry - by.high],
   ['nunnery', 1, 7, [0.02, 0.3], by => by.wood + Math.min(by.high, 0.2) - by.snow - by.dry],
   ['vineyard', 1, 7, [0.03, 0.05], by => 1.5 * Math.min(by.dry, 0.6) - by.snow - by.high],
-  ['saltworks', 1, 7, [0.15, 0.02], by => 3 * Math.min(by.sea, 0.3) - by.snow],
+  ['saltworks', 1.4, 7, [0.15, 0.02], by => 3 * Math.min(by.sea, 0.3) - by.snow],
   ['stilts', 2, 6, [1, 0], by => by.lake],
   ['pagodas', 1, 7, [0.02, 0.4], by => by.wood + Math.min(by.high, 0.3) - by.snow - by.dry],
   ['fair', 1, 7, [0.03, 0.05], by => 0.5 * by.wood - by.snow - by.dry - by.high],
-  ['quarry', 1, 7, [0.02, 0.8], by => 2 * Math.min(by.high, 0.5) - by.snow],
+  ['quarry', 1.4, 7, [0.02, 0.8], by => 2 * Math.min(by.high, 0.5) - by.snow],
   ['duel', 1, 7, [0.03, 0.2], by => 0.3 * by.wood - by.snow + 0.2 * Math.min(by.high, 0.3)],
   ['lotusfarm', 2, 7, [0.3, 0.02], by => 3 * Math.min(by.water, 0.12) - 2 * by.snow - by.dry - by.sea],
 ];

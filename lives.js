@@ -18,16 +18,17 @@ const TRAPS = new Set(['夹', '罝', '笱', '罾', '筌']);
 const NEAR = Array.from({ length: 49 }, (_, i) => [i % 7 - 3, Math.floor(i / 7) - 3]).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 
 class Lives {
-  constructor(world) {
-    Object.assign(this, { world, p: world.places, seed: world.seed, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map() });
+  // (`outset` is the place that I shall begin from.)
+  constructor(world, outset) {
+    Object.assign(this, { world, p: world.places, seed: world.seed, outset, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map() });
     this.season = SEASONS[hash(this.seed, 111, 0) % 4];
     const { places } = world, city = places.sites[0];
     this.been = world.joined(...world.near(...city.gate), false);
     // What is under the ground is as far as the way down to it.
-    // (Each region has its own ways and its own fortune: `taste` and `fate`.)
+    // (Each country has its own ways and its own fortune: `taste` and `fate`.)
     this.spots = places.sites.map((site, n) => {
       const down = site.under && [...places.links].find(([, [x, y]]) => x >= site.x && y >= site.y && x < site.x + site.w && y < site.y + site.h)?.[0];
-      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: grove(this.seed, 117, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my, 150), costs: new Map(), shops: new Map(), bound: new Map() };
+      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: regionAt(this.seed, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my), costs: new Map(), shops: new Map(), bound: new Map() };
     });
     this.homes = places.houses.map((h, id) => h && { ...h, id, tools: new Map(), spot: this.spotAt(h.x + (h.w >> 1), h.y + (h.h >> 1)) });
     this.traps();
@@ -141,17 +142,23 @@ class Lives {
     }
     // (Nobody in this world has these: only for looking into.)
     this.lacks = [...tools].filter(key => !found.get(key).length);
+    // The rarest arts are each known to two houses at the most, of those that do such
+    // work the ones farthest from where I begin; an art that no country knows is
+    // somebody's secret.
     this.masters = new Set();
     for (const rule of RULES) if (rule.at && rule.art > 1) {
-      const all = rule.at.flatMap(key => found.get(key));
-      if (all.length && !all.some(shop => this.knows(shop, rule))) this.masters.add(`${rule.n} ${all[this.upto(all.length)].i}`);
+      const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do)), from = able.length ? able : all;
+      if (!from.length || (rule.art === 2 && all.some(shop => this.knows(shop, rule)))) continue;
+      const far = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) * (0.7 + 0.3 * chance(this.seed, 113, rule.n, shop.i));
+      for (const shop of from.sort((a, b) => far(b) - far(a)).slice(0, rule.art > 2 ? 2 : 1)) this.masters.add(`${rule.n} ${shop.i}`);
     }
   }
-  // The greater arts are not known to all who have the tools, and the greatest
-  // to few: whoever wants such a thing must go or send to them.
+
+  // What is anybody's work is done wherever there are the tools. A greater art is
+  // known in some countries and not in others, and there to those whose work it is.
   knows(shop, rule) {
     if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
-    return !!shop.home?.works.has(rule.do) && chance(this.seed, 112 + rule.art, rule.n, shop.home.id) < (rule.art > 2 ? 0.4 : 0.75);
+    return rule.art === 2 && !!shop.home?.works.has(rule.do) && chance(this.seed, 114, rule.n, Math.floor(shop.home.spot.region * 1e6)) < 0.4;
   }
   shops(rule, spot) {
     if (!spot.shops.has(rule.n)) {
@@ -274,7 +281,7 @@ class Lives {
       const type = types[lo], offer = made ? this.own(type, home) : this.offer(type, spot, home);
       if (!offer || offer.far === Infinity || (made && offer.way.rule.do !== goal.slice(1))) continue;
       if (offer.raw && !KEY_OF.has(offer.raw.word)) continue;
-      const word = offer.raw?.word ?? type.key, taste = 6 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
+      const word = offer.raw?.word ?? type.key, taste = 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
       const much = taste * Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };

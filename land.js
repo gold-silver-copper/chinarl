@@ -3,8 +3,12 @@
 // lies in the east and south; every river is the rain of its own country
 // finding the way down.
 
-const WIDE = 600, DEEP = 420;  // the land; below it in the same map lies what is under it
-const HIGH = DEEP + 132;
+// How large it all is. The land is WIDE by DEEP tiles, and below it in the same map
+// lies what is under it, in rows of plots, each for one place of its own. All
+// else is told from these: SPAN is how much longer a side is than of the land
+// that the numbers here were first made for, and a country is as wide as REGION.
+const WIDE = 850, DEEP = 594, PLOT = [100, 66], PLOTS = 3;
+const HIGH = DEEP + PLOTS * PLOT[1], SPAN = Math.sqrt(WIDE * DEEP / (600 * 420)), REGION = 285;
 
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -24,14 +28,25 @@ function hash(seed, salt, x, y) {
 const chance = (seed, salt, x, y = 0) => hash(seed, salt, x, y) / 2 ** 32;
 
 // Smooth noise in `layers`, each twice as fine and half as strong: about -1 to 1.
+// The four corners of the cell that each layer was last asked of are kept, for
+// whoever goes over the land tile by tile asks of the same cell again and again.
+const CELLS = { seed: new Int32Array(4096), i: new Int32Array(4096).fill(0x7fffffff), j: new Int32Array(4096), at: new Float64Array(4 * 4096) };
 function noise(seed, salt, x, y, layers = 3) {
+  const { at } = CELLS;
   let sum = 0, all = 0;
-  for (let i = 0, fine = 1, weight = 1; i < layers; i++, fine *= 2, weight *= 0.5) {
-    const u = x * fine, v = y * fine, i0 = Math.floor(u), j0 = Math.floor(v);
-    const s = smoothstep(0, 1, u - i0), t = smoothstep(0, 1, v - j0);
-    const a = chance(seed, salt * 16 + fine, i0, j0), b = chance(seed, salt * 16 + fine, i0 + 1, j0);
-    const c = chance(seed, salt * 16 + fine, i0, j0 + 1), d = chance(seed, salt * 16 + fine, i0 + 1, j0 + 1);
-    sum += weight * (2 * lerp(lerp(a, b, s), lerp(c, d, s), t) - 1);
+  for (let n = 0, fine = 1, weight = 1; n < layers; n++, fine *= 2, weight *= 0.5) {
+    const u = x * fine, v = y * fine, i = Math.floor(u), j = Math.floor(v), k = salt * 16 + fine, c = k * 4;
+    if (CELLS.i[k] !== i || CELLS.j[k] !== j || CELLS.seed[k] !== (seed | 0)) {
+      CELLS.i[k] = i;
+      CELLS.j[k] = j;
+      CELLS.seed[k] = seed;
+      at[c] = chance(seed, k, i, j);
+      at[c + 1] = chance(seed, k, i + 1, j);
+      at[c + 2] = chance(seed, k, i, j + 1);
+      at[c + 3] = chance(seed, k, i + 1, j + 1);
+    }
+    const a = u - i, b = v - j, s = a * a * (3 - 2 * a), t = b * b * (3 - 2 * b);
+    sum += weight * (2 * lerp(lerp(at[c], at[c + 1], s), lerp(at[c + 2], at[c + 3], s), t) - 1);
     all += weight;
   }
   return sum / all * 1.5;
@@ -123,6 +138,10 @@ function grove(seed, salt, x, y, wide) {
   return which;
 }
 
+// The country that a tile is in, as a number from 0 to 1. Each has its own
+// fortune, and its people like, sow and know what others do not (lives.js).
+const regionAt = (seed, x, y) => grove(seed, 117, x, y, REGION);
+
 // The same seams run through the face of a mountain and the caves below it.
 function surfaceOre(seed, x, y) {
   const ores = ['iron', 'copper', 'tin', 'coal', 'lead', 'silver', 'calamine', 'salt', 'jade', 'cinnabar', 'gold'];
@@ -145,22 +164,22 @@ function makeLand(seed, put) {
 
   // A spine across the west, a low pass through it, and a gulf between two
   // capes. They move and turn together with the folding of the land.
-  const tilt = lerp(-0.48, 0.48, chance(seed, 42, 0)), spine = lerp(85, 205, chance(seed, 42, 1));
-  const pass = lerp(85, 315, chance(seed, 42, 2)), gulf = lerp(70, 290, chance(seed, 42, 3));
+  const tilt = lerp(-0.48, 0.48, chance(seed, 42, 0)), spine = lerp(0.14, 0.34, chance(seed, 42, 1)) * WIDE;
+  const pass = lerp(0.2, 0.75, chance(seed, 42, 2)) * DEEP, gulf = lerp(0.17, 0.69, chance(seed, 42, 3)) * DEEP;
   const reach = lerp(0.16, 0.44, chance(seed, 42, 4));
   each((i, x, y) => {
     const u = x / WIDE, v = y / DEEP;
     const a = x + 22 * noise(seed, 1, x / 60, y / 60, 2), b = y + 22 * noise(seed, 2, x / 60, y / 60, 2);
     const across = a - spine - (b - DEEP / 2) * tilt, along = b + (a - spine) * tilt;
-    const range = smoothstep(100, 15, Math.abs(across)), gap = smoothstep(63, 8, Math.abs(along - pass));
-    const shore = Math.abs(b - gulf - 0.22 * (a - 460));
-    const coast = smoothstep(285, 460, a) * (0.13 * smoothstep(190, 95, shore) - reach * smoothstep(85, 15, shore));
+    const range = smoothstep(100 * SPAN, 15 * SPAN, Math.abs(across)), gap = smoothstep(63 * SPAN, 8 * SPAN, Math.abs(along - pass));
+    const shore = Math.abs(b - gulf - 0.22 * (a - 0.77 * WIDE));
+    const coast = smoothstep(0.475 * WIDE, 0.77 * WIDE, a) * (0.13 * smoothstep(190 * SPAN, 95 * SPAN, shore) - reach * smoothstep(85 * SPAN, 15 * SPAN, shore));
     const slope = 0.62 - 1.05 * u ** 1.4 - 0.55 * smoothstep(0.62, 1.05, v) * smoothstep(0.1, 0.7, u);
     const base = slope + coast + range * (0.3 - 0.55 * gap) + 0.47 * noise(seed, 3, a / 90, b / 90, 4);
     const crest = Math.max(0, 1 - Math.abs(noise(seed, 4, across / 34, along / 74, 4)) * 1.7);
     height[i] = base + 0.75 * smoothstep(0.05, 0.75, base) * crest * crest + 0.04 * noise(seed, 5, x / 7, y / 7, 2);
-    warmth[i] = v + 0.18 * noise(seed, 6, x / 80, y / 80, 2);
-    rainfall[i] = 0.3 * u + 0.25 * v + 0.44 * noise(seed, 7, x / 62, y / 62, 3);
+    warmth[i] = v + 0.18 * noise(seed, 6, x / (80 * SPAN), y / (80 * SPAN), 2);
+    rainfall[i] = 0.3 * u + 0.25 * v + 0.44 * noise(seed, 7, x / (62 * SPAN), y / (62 * SPAN), 3);
   });
   // Air from the eastern sea sheds rain as it rises. A ridge shelters the
   // valleys behind it until the wind picks up moisture again.
@@ -175,7 +194,8 @@ function makeLand(seed, put) {
   }
   // Bounds are shares of the land, not heights: there is some of everything
   // in every world.
-  const shares = values => { const ranks = Float32Array.from(values).sort(); return share => ranks[Math.floor(share * (size - 1))]; };
+  // (Every seventh tile tells them well enough.)
+  const shares = values => { const ranks = new Float32Array(Math.floor(size / 7)); for (let k = 0; k < ranks.length; k++) ranks[k] = values[7 * k]; ranks.sort(); return share => ranks[Math.floor(share * (ranks.length - 1))]; };
   const at = shares(height), rain = shares(rainfall);
   const sea = at(0.2), foot = at(0.79), hill = at(0.85), top = at(0.955);
   const arid = rain(0.07), dryish = rain(0.17), damp = rain(0.72), soaked = rain(0.93);
@@ -279,7 +299,7 @@ function makeLand(seed, put) {
   const loessy = rain(0.27), wonders = [];
   each((i, x, y) => {
     const h = height[i], c = chance(seed, 9, x, y), warm = warmth[i] - 0.5 * smoothstep(foot, top, h), wet = rainfall[i];
-    const patch = noise(seed, 10, x / 26, y / 26, 3), kind = noise(seed, 11, x / 44, y / 44, 2) * 0.5 + 0.5;
+    const patch = isSea[i] ? 0 : noise(seed, 10, x / 26, y / 26, 3);
     const w = warm * 100, grows = (place, salt = 15) => flora(place, w, chance(seed, salt, x, y));
     let ground = 'grass', thing = null;
     const pick = list => list.find(([p]) => c < p)?.[1] ?? null;
@@ -356,7 +376,7 @@ function makeLand(seed, put) {
       if (ground === 'karst') thing = null;
       else if (toWater[i] < 3 && !cold && ground !== 'marsh') {
         if (dry && toWater[i] < 2 && patch < 0.1) ground = 'alkali';
-        else if (patch < -0.1 && toWater[i] < 2) ground = kind < 0.35 ? 'clay' : 'sand';
+        else if (patch < -0.1 && toWater[i] < 2) ground = noise(seed, 11, x / 44, y / 44, 2) < -0.3 ? 'clay' : 'sand';
         if (ground !== 'alkali') thing = pick([[0.2, flora('shore', w, grove(seed, 25, x, y, 9))], [0.25, grows('open')]]);
       } else if (ground === 'marsh') thing = pick([[0.42, flora('marsh', w, grove(seed, 26, x, y, 8))], [0.45, 'dead'], [0.5, grows('pond')]]);
       else if (ground === 'desert') {
@@ -401,12 +421,15 @@ function makeLand(seed, put) {
   // ---- wonders: single things that a land has one or a few of.
   const lowland = (x, y) => { const i = y * WIDE + x; return !isSea[i] && !water[i] && height[i] < foot; };
   const best = (score, away = 0) => {
-    let at = null, top_ = -Infinity;
+    let at = null, top_ = 0.5;
     for (let y = 22; y < DEEP - 22; y += 2) for (let x = 22; x < WIDE - 22; x += 2) {
-      const good = score(y * WIDE + x, x, y) + 0.12 * chance(seed, 34, x, y);
+      // (What comes to nothing much is not looked at any further.)
+      const base = score(y * WIDE + x, x, y);
+      if (base + 0.12 <= top_) continue;
+      const good = base + 0.12 * chance(seed, 34, x, y);
       if (good > top_ && wonders.every(w => Math.hypot(w.at[0] - x, w.at[1] - y) > away)) [at, top_] = [[x, y], good];
     }
-    return top_ > 0.5 ? at : null;
+    return at;
   };
   const disc = ([cx, cy], r, f) => { for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) { const i = y * WIDE + x; if (x >= 0 && y >= 0 && x < WIDE && y < DEEP) f(i, x, y, Math.hypot(x - cx, y - cy) + 1.6 * noise(seed, 35, x / 5, y / 5, 2)); } };
   // A mountain of fire, and what has run down from it.
@@ -432,7 +455,7 @@ function makeLand(seed, put) {
     }
     wonders.push({ name: 'volcano', at: fire });
   }
-  for (let n = 0; n < 4; n++) {
+  for (let n = 0; n < Math.round(4 * SPAN); n++) {
     const at = best((i, x, y) => height[i] > foot * 0.96 && height[i] < hill && toWater[i] > 4 && toSea[i] > 4 ? 0.8 + (fire ? 0.3 * smoothstep(130, 30, Math.hypot(x - fire[0], y - fire[1])) : 0) : 0, 45);
     if (!at) break;
     disc(at, 5, (i, x, y, d) => {
@@ -443,7 +466,7 @@ function makeLand(seed, put) {
     wonders.push({ name: 'hot', at });
   }
   // Water and palms in the desert.
-  for (let n = 0; n < 3; n++) {
+  for (let n = 0; n < Math.round(3 * SPAN); n++) {
     const at = best((i, x, y) => rainfall[i] < arid && lowland(x, y) && toWater[i] > 7 && toSea[i] > 7
       ? 0.7 + 0.2 * smoothstep(0.1, 0.6, warmth[i]) + 0.2 * smoothstep(0, sinks, swell[i]) : 0, 40);
     if (!at) break;

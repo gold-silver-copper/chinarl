@@ -81,25 +81,35 @@ function farmland(p, { x, y, w, h, mx, my }) {
   };
 }
 
-// Each trade goes to at most one village. For each subset of the eight
-// villages keep the best division so far. Descending masks prevent reuse.
+// Which village lives by what, so that all together are suited best: the Hungarian
+// method. Each trade goes to one village, and to a second only when there are
+// more villages than trades.
 function matchTrades(facts) {
-  const best = Array(1 << facts.length);
-  best[0] = { score: 0, names: [] };
-  for (const [name, trade] of Object.entries(TRADES)) {
-    const fit = facts.map(trade.suits);
-    for (let mask = best.length - 1; mask >= 0; mask--) {
-      if (!best[mask]) continue;
-      for (let i = 0; i < facts.length; i++) {
-        const next = mask | (1 << i), score = best[mask].score + fit[i];
-        if (next === mask || best[next]?.score >= score) continue;
-        const names = best[mask].names.slice();
-        names[i] = name;
-        best[next] = { score, names };
+  const names = Object.keys(TRADES), many = names.length * Math.ceil(facts.length / names.length);
+  const cost = facts.map(f => { const fit = names.map(n => TRADES[n].suits(f)); return Array.from({ length: many }, (_, j) => Math.floor(j / names.length) - fit[j % names.length]); });
+  // (All are counted from 1; 0 is nobody.)
+  const u = Array(facts.length + 1).fill(0), v = Array(many + 1).fill(0), who = Array(many + 1).fill(0), from = Array(many + 1).fill(0);
+  for (let i = 1; i <= facts.length; i++) {
+    const least = Array(many + 1).fill(Infinity), used = Array(many + 1).fill(false);
+    let j = 0;
+    who[0] = i;
+    do {
+      used[j] = true;
+      let step = Infinity, next = 0;
+      for (let k = 1; k <= many; k++) {
+        if (used[k]) continue;
+        const c = cost[who[j] - 1][k - 1] - u[who[j]] - v[k];
+        if (c < least[k]) [least[k], from[k]] = [c, j];
+        if (least[k] < step) [step, next] = [least[k], k];
       }
-    }
+      for (let k = 0; k <= many; k++) used[k] ? (u[who[k]] += step, v[k] -= step) : least[k] -= step;
+      j = next;
+    } while (who[j]);
+    for (; j; j = from[j]) who[j] = who[from[j]];
   }
-  return best.at(-1).names;
+  const out = [];
+  for (let k = 1; k <= many; k++) if (who[k]) out[who[k] - 1] = names[(k - 1) % names.length];
+  return out;
 }
 
 const floodedCrop = key => ['rice', '秧', '糯', '粳', '籼', '藕'].includes(key);

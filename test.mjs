@@ -458,3 +458,103 @@ test('the tour shows many different places', () => {
   for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
 });
+
+// ------------------------------------------------------------ cloth, metal and food
+
+const L = new Function(`${source}
+;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary }`)();
+const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food'];
+
+test('every word of the grammar is one that something can be, and every rule makes something', () => {
+  const made = new Set(L.TYPES.map(t => t.key)), dead = Object.keys(L.LEXICON).filter(k => !made.has(k)), idle = L.RULES.filter(r => !L.TYPES.some(t => t.ways.some(w => w.rule === r)));
+  console.log(`types: ${L.TYPES.length}, words: ${made.size}, never made: ${dead.join(' ')}`);
+  assert.deepEqual(dead, []);
+  assert.deepEqual(idle.map(r => `${r.do} ${r.at} ${r.makes.map(m => m.form)}`), []);
+});
+
+test('the rules are plain data, and all their words can be looked up', () => {
+  const { yields, steps } = L.LEDGER.rules;
+  assert.deepEqual(JSON_(L.LEDGER.rules), L.LEDGER.rules);
+  const words = new Set([...Object.keys(yields), ...Object.keys(steps), ...Object.values(steps).flatMap(s => s.makes.flatMap(m => [...m.in, m.out]))]);
+  const known = new Set(Object.values(L.THING).map(t => t.zh));
+  for (const w of words) assert.ok(known.has(w) || L.Dictionary.find(w).length, w);
+  for (const [w, from] of Object.entries(yields)) assert.ok(from.length && from.every(c => [...c].length === 1), w);
+});
+
+// What a trace claims, looked for on the map as somebody would who knows
+// nothing of how it was made.
+function verify(w, thing, trace) {
+  const { yields, steps } = L.LEDGER.rules, wrong = [], shows = ([x, y]) => { const t = w.tile(x, y); return [t.on?.zh, G.drawnAs(w.seed, t.ground, x, y), t.is.zh]; };
+  const near = ([x, y], [u, v], n) => Math.abs(x - u) <= n && Math.abs(y - v) <= n, house = ([x, y]) => w.tile(x, y).house;
+  const together = (a, b) => near(a, b, 3) || (house(a) && house(a) === house(b));
+  const have = [];
+  for (const m of trace.materials) (shows(m.at).some(c => yields[m.word]?.includes(c)) || wrong.push(`no ${m.word} at ${m.at}`), have.push({ word: m.word, at: m.at }));
+  const used = new Set(), joined = (a, b) => {
+    if (together(a, b)) return true;
+    return trace.routes.some(r => together(r.path[0], a) && together(r.path.at(-1), b));
+  };
+  for (const s of trace.steps) {
+    const rule = steps[s.do];
+    if (!rule?.makes.some(m => m.out === s.out && String(m.in) === String(s.in))) wrong.push(`no rule ${s.do} ${s.in} > ${s.out}`);
+    if (![[0, 0], ...G.WAYS].some(([a, b]) => shows([s.at[0] + a, s.at[1] + b]).some(c => rule?.at.includes(c)))) wrong.push(`nothing to ${s.do} with at ${s.at}`);
+    for (const word of s.in) {
+      const from = have.filter(h => h.word === word);
+      if (!from.length) wrong.push(`${word} from nowhere`);
+      else if (!from.some(h => joined(h.at, s.at))) wrong.push(`no way for ${word} to ${s.at}`);
+      from.forEach(h => used.add(h));
+    }
+    have.push({ word: s.out, at: s.at });
+  }
+  const last = have.at(-1);
+  if (last?.word !== thing.word) wrong.push(`${last?.word} is not ${thing.word}`);
+  else if (!joined(last.at, thing.at)) wrong.push(`no way for ${thing.word} to where it is`);
+  if (have.some(h => h !== last && !used.has(h))) wrong.push('something is left over');
+  for (const { path } of trace.routes) path.forEach(([x, y], k) => {
+    const [u, v] = path[k - 1] ?? [x, y], stair = (a, b) => w.places.links.get(a[1] * L.WIDE + a[0])?.join() === b.join();
+    if (stair([u, v], [x, y]) || stair([x, y], [u, v])) return;
+    if (u !== x && v !== y) return void wrong.push(`a road jumps at ${x},${y}`);
+    for (let [a, b] = [u, v]; ; a += Math.sign(x - a), b += Math.sign(y - b)) {
+      if (!w.open('me', a, b)) { wrong.push(`a road through ${a},${b}`); break; }
+      if (a === x && b === y) break;
+    }
+  });
+  return wrong;
+}
+
+test('what is told of a thing is there to be seen', () => {
+  for (const w of [new L.World(8), new L.World(77), new L.World(4021)]) {
+    const all = L.LEDGER.things(w).filter(t => SCORED.includes(t.domain)), made = all.filter(t => w.lives.goods.has(t.id)), by = {};
+    for (const t of made) (by[t.word] ??= []).push(t);
+    const words = Object.keys(by), wrong = {};
+    let unknown = 0, seen = 0;
+    for (const word of words) for (const t of by[word].slice(0, 2)) {
+      const trace = L.LEDGER.trace(w, t.id);
+      seen++;
+      assert.deepEqual(JSON_(trace), trace);
+      for (const what of verify(w, t, trace)) (wrong[what.replace(/[\d,]+/g, '#')] ??= []).push(`${t.word} ${t.at}`);
+    }
+    const nobody = {};
+    for (const t of all) if (!w.lives.goods.has(t.id) && L.LEDGER.trace(w, t.id).unknown) (unknown++, nobody[t.word] = (nobody[t.word] ?? 0) + 1);
+    console.log(`${w.seed}: ${made.length} made things of ${words.length} words, ${unknown} unknown ${JSON.stringify(nobody)}, ${seen} looked into`);
+    assert.deepEqual(wrong, {});
+    assert.ok(words.length > 150 && unknown < made.length * 0.03);
+    for (const t of L.LEDGER.things(w)) assert.ok(t.word.includes(t.glyph) && w.tile(...t.at).on.zh === t.glyph, t.word);
+  }
+});
+
+test('the same world is told of in the same way, whatever was made before it', () => {
+  const tell = seed => { const w = new L.World(seed), all = L.LEDGER.things(w); return JSON.stringify([all, L.LEDGER.places(w), all.filter(t => w.lives.goods.has(t.id)).filter((_, i) => i % 60 === 0).map(t => L.LEDGER.trace(w, t.id))]); };
+  const first = tell(30);
+  tell(31);
+  assert.equal(tell(30), first);
+});
+
+test('places have a gate that feet can come to, and people of their own', () => {
+  for (const kind of Object.keys(L.SITES)) assert.ok(L.LIFE[kind], kind);
+  for (const w of worlds) {
+    const all = L.LEDGER.places(w), been = w.joined(w.me.x, w.me.y);
+    assert.ok(all.length >= 20 && all.filter(p => p.chief).length === 1);
+    const lost = all.filter(({ gate: [x, y] }) => ![-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * L.WIDE + x + a])));
+    assert.ok(lost.length <= all.length * 0.02 && !lost.some(p => p.chief), `${w.seed}: ${lost.map(p => p.name)}`);
+  }
+});

@@ -12,7 +12,7 @@ const SLOPE = { crest: 1, north: 2, south: 3, west: 4, east: 5 };
 
 class Builder {
   constructor(world, land) {
-    Object.assign(this, { world, land, houses: [null], drawn: 0, paint: 0, stream: false });
+    Object.assign(this, { world, land, houses: [null], wishes: [], drawn: 0, paint: 0, stream: false });
   }
 
   random() { return chance(this.world.seed, 71, this.drawn++); }
@@ -55,7 +55,9 @@ class Builder {
     return true;
   }
   dry(x, y, w, h) { return this.all(x, y, w, h, t => !t?.is.wet); }
-  stand(x, y, thing) { this.world.put(x, y, undefined, thing); }
+  // (`?ware` is not a thing yet but a wish for one, which is granted when all is
+  // built and it is known what there is to be had: lives.js.)
+  stand(x, y, thing) { thing?.[0] === '?' ? this.wishes.push([x, y, thing]) : this.world.put(x, y, undefined, thing); }
   fill(x, y, w, h, ground, thing = null) { for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, ground, thing); }
   ring(x, y, w, h, ground, thing = null) {
     for (let u = x; u < x + w; u++) (this.put(u, y, ground, thing), this.put(u, y + h - 1, ground, thing));
@@ -77,7 +79,7 @@ class Builder {
   set(x, y, thing) {
     [x, y] = [Math.round(x), Math.round(y)];
     const t = this.world.tile(x, y);
-    if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing].blocks && !this.spare(x, y))) return false;
+    if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing]?.blocks && !this.spare(x, y))) return false;
     this.stand(x, y, thing);
     return true;
   }
@@ -106,7 +108,7 @@ class Builder {
   // so that it is hipped, round or many-sided as the plan is.
   raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
     const { world } = this, what = HOUSES[kind], within = typeof plan === 'function' ? plan : PLANS[plan];
-    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand }) - 1;
+    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand, wants: (has ?? []).filter(h => h[0] === '?'), who: who?.[0] }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
     // On a gabled hall only the front and back have eaves. Keep the true
     // distance to all four walls for the rooms and doors below.
@@ -174,11 +176,11 @@ class Builder {
       const line = lines[side];
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
-    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), own = has ?? what.has;
+    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), own = (has ?? what.has).filter(h => h[0] !== '?');
     // Its two chief things come first, the rest in any order: a small house has
     // not room for all.
     const all = [...own.slice(0, 2), ...this.shuffled([...own.slice(2), ...this.stock(kind)])];
-    let room = Math.max(Math.floor(walls.length * 0.62), 1);
+    let room = Math.max(Math.floor(walls.length * (what.wants.length ? 0.36 : 0.62)), Math.min(own.length, 2));
     for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
@@ -241,10 +243,10 @@ class Builder {
   yard(x, y, w, h, trade) {
     if (trade.pans) {
       for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, (u - x) % 4 === 3 || (v - y) % 3 === 2 ? 'soil' : 'saltpan');
-      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, 'salt');
+      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, '海盐');
     } else {
       this.fill(x, y, w, h, trade.ground ?? 'soil');
-      const lined = ['satin', 'paper', 'driedfish'];
+      const lined = ['绢', '麻布', 'paper', 'driedfish'];
       for (let v = 0; v < h; v += 2) {
         const thing = trade.yard[(v >> 1) % trade.yard.length];
         for (let u = 0; u < w; u++) if (lined.includes(thing) ? u % 6 !== 5 : u % 2 === 0) this.set(x + u, y + v, thing);
@@ -261,7 +263,7 @@ class Builder {
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
     if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough', '锄', '耙', '镰', '篮']));
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', '?tool.~farm', '?tool.~farm', '?basket', '篮']));
   }
 
   pen(x, y, w, h, who, count) {
@@ -269,6 +271,8 @@ class Builder {
     this.ring(x, y, w, h, 'soil', 'fence');
     this.put(x + (w >> 1), y + h - 1, 'soil', 'gate');
     this.stand(x + 1, y + 1, 'hay');
+    const kept = { sheep: 'fold', pig: 'pigsty', ox: 'byre', yak: 'byre' }[who];
+    if (kept) this.stand(x + 3, y + 1, kept);
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
     const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
     if (young) for (let i = 0; i < 2; i++) this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
@@ -277,7 +281,7 @@ class Builder {
   // What a house of a kind has from its stores, different in each.
   stock(kind) {
     const pools = HOUSES[kind].stock;
-    return pools.flatMap(pool => this.shuffled(STOCK[pool]).slice(0, pools.length > 1 ? 3 : 5));
+    return pools.flatMap(pool => this.shuffled(STOCK[pool] ?? []).slice(0, pools.length > 1 ? 3 : 5));
   }
 
   // Someone who is met in such a place (catalogue.js).

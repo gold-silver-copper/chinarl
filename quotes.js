@@ -69,6 +69,8 @@ const QUOTES = {
     tea: ['茶经/一之源', '野者', '者次', 'The wild is best, and that of gardens second.'],
     paper: ['天工开物/中篇/杀青', '万卷', '此起', 'Ten thousand scrolls and a hundred schools, and this is what they stand on.'],
     iron: ['论语/卫灵公篇', '工欲', '其器', 'A craftsman who would do his work well must first sharpen his tools.'],
+    cloth: ['诗经/七月', '载玄', '子裳', 'They dye it black, they dye it yellow, and our red is the brightest of all, for the skirts of the lord\'s sons.'],
+    bronze: ['天工开物/下篇/五金', '凡铜供', '赤铜', 'Of all the copper that serves the world, nothing comes from the hill and the furnace but red copper.'],
     stone: ['诗经/淇奥', '如切', '如磨', 'As if cut, as if filed, as if chiselled, as if polished.'],
     timber: ['诗经/伐檀', '坎坎', '干兮', 'Kan, kan, they fell the sandalwood, and lay it on the bank of the river.'],
     fishing: ['古文观止/王勃/滕王阁序', '渔舟', '之滨', 'The fishing boats sing in the evening, and the sound goes to the far shore of the lake.'],

@@ -24,6 +24,24 @@ jobs:
       - run: python3 -m unittest discover -s tools/lexicon
       - run: python3 tools/lexicon/collect.py --core --folder "$RUNNER_TEMP/lexicon"
       - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
+  # The worlds of this branch, to be looked at.
+  look:
+    if: github.event_name == 'pull_request' && github.head_ref == 'bakeoff-d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: node tools/walk.mjs 8 77 4021 | tee walk.txt
+      - run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node tools/shots.mjs 8 4021
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look
+          path: |
+            walk.txt
+            shots/
   atlas:
     if: github.event_name == 'pull_request' && github.head_ref == 'world-atlas'
     runs-on: ubuntu-latest

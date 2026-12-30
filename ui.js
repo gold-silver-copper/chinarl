@@ -52,7 +52,7 @@ function words(text, tone = 'plain', noun = null) {
 }
 const wordsIn = line => line.zh.flatMap(run => words(...run));
 // (童 on the map is 孩童: it is the 童 of it that was pointed at.)
-const askedOf = ({ noun, glyph }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun });
+const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, tale });
 
 // Every word that a character is in where it stands, the longest first, with
 // all that the dictionary has; the game's own meaning of one comes before.
@@ -313,7 +313,10 @@ const ui = {
   open(what, { span = null, y = 0, held = true } = {}) {
     if (!held && this.held) return;
     const at = span ? span.getBoundingClientRect().top : y, talk = $('ui').querySelector('.speech, .sky');
-    this.show(dictionaryOf(what), at < innerHeight * (talk ? 0.62 : 0.45), held);
+    const inside = dictionaryOf(what), tale = what.tale?.();
+    // (How a thing came to be there is said after what it is.)
+    if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...words(tale.zh)), small(tale.en)));
+    this.show(inside, at < innerHeight * (talk ? 0.62 : 0.45), held);
     if (!span?.isConnected) return;
     const [{ zh, from = what.at }] = Dictionary.around(what.text, what.at), all = [...span.parentNode.children], first = all.indexOf(span) - (what.at - from);
     this.lit = all.slice(first, first + [...zh].length);

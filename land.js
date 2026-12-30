@@ -125,7 +125,7 @@ function grove(seed, salt, x, y, wide) {
 
 // The same seams run through the face of a mountain and the caves below it.
 function surfaceOre(seed, x, y) {
-  const ores = ['iron', 'copper', 'coal', 'tin', 'silver', 'jade', 'salt', 'gold'];
+  const ores = ['iron', 'copper', 'tin', 'coal', 'lead', 'silver', 'calamine', 'salt', 'jade', 'cinnabar', 'gold'];
   const seam = grove(seed, 13, x + 0.45 * y, y, 24);
   return ores[Math.floor(ores.length * seam ** 1.4)];
 }

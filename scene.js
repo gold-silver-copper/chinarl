@@ -123,7 +123,7 @@ class Scene {
       const h = hash(world.seed, 21, x, y), a = !bare && world.standing(x, y);
       // On clear cold nights there is frost on the grass.
       const frost = !what && is.green !== undefined && sky.night > 0.8 && !sky.rain && world.land.warmth[i] < 0.42 && (h >>> 12) % 5 < 2;
-      const c = what ? what.zh : frost ? '霜' : drawnAs(world.seed, ground, x, y);
+      const c = what ? what.glyph : frost ? '霜' : drawnAs(world.seed, ground, x, y);
       const [gu, gv] = (a && world.sees(x, y)) || ground === 'void' ? [0xffff, 0] : glyphs.get('full', c);
       // A roof is dark to the north and light to the south, and its ridge of its
       // own colour.
@@ -137,9 +137,9 @@ class Scene {
       let canopy = what?.tree ? 1.5 : 0;
       if (!bare && open) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && world.thingAt(i + d * WIDE + e)?.tree) canopy++;
       const back = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (is.soft ? 0.08 : 0.34) : 0));
-      const front = what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length]
-        : what?.tree ? tinted(what.color, ((h >>> 8) % 5 - 2) * 0.075)
-        : what ? legible(what.color, back)
+      // (What was dyed is of the colour that it was dyed.)
+      const front = what?.tree ? tinted(what.color, ((h >>> 8) % 5 - 2) * 0.075)
+        : what ? legible(world.lives.goods.get(i)?.lot.type.color ?? what.color, back)
         : tinted(frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : ground === 'finial' ? is.colors[1] : plain, patch);
       const lit = what?.shines || ground === 'array' || is.shines || (ground === 'window' && sky.night > 0.4 && chance(world.seed, 23, x, y) < 0.72);
       const flags = (world.blood[i] && FLAG.blood) | (!is.tall && covers(x, y - 1).tall && FLAG.shade) | (open && (what ? what.tree || !what.blocks : is.sways) && FLAG.sways)

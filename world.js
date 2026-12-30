@@ -40,6 +40,7 @@ class World {
     const city = this.places.sites[0];
     this.places.doorsteps(city.gate);
     const joined = this.joined(...city.gate);
+    this.lives = new Lives(this);
     const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
@@ -62,7 +63,7 @@ class World {
   // A tile: what its ground and the thing on it are called, and what they are.
   tile(x, y) {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return undefined;
-    const i = y * WIDE + x, is = this.groundAt(i), on = this.thingAt(i);
+    const i = y * WIDE + x, is = this.groundAt(i), on = SHOWN_AS[this.thing[i]];
     return { ground: is.key, is, thing: on?.key ?? null, on, house: this.house[i] };
   }
   // Ground (or what was there), what stands on it, and the house it is in.
@@ -468,7 +469,7 @@ class World {
     const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
-    return { noun: t.on ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain' };
+    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh, tale: () => this.lives.tale(x, y) };
   }
 
   // The place that a tile is in, if it has a name.
@@ -493,7 +494,7 @@ class World {
       count[t.ground] = (count[t.ground] ?? 0) + 1;
     }
     const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0];
-    if (THING[most]) return [THING[most].zh + '林', `${upper([[THING[most].en.replace(/( blossom)? tree$/, '')]])[0][0]} Forest`];
+    if (THING[most]) return [THING[most].glyph + '林', `${upper([[THING[most].en.replace(/( blossom)?[ _]tree$/, '')]])[0][0]} Forest`];
     return GROUND[most]?.called ?? ['野外', 'Open Country'];
   }
 }

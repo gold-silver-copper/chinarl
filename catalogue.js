@@ -248,9 +248,10 @@ const TERRAIN = `
 `;
 
 // ------------------------------------------------------------ things
-// key:character, reading, name, colour, what it is like, where it is found: in
-// the wild by its climate, and in the stores that houses and tombs are filled
-// from. An `ore` glints in the rock.
+// key:character (or key:word*character), reading, name, colour, what it is
+// like, where it is found: in the wild by its climate, and in the stores that
+// houses and tombs are filled from. An `ore` glints in the rock. What is of
+// cloth, metal or food is not here but in matter.js: it is made, not found.
 const THINGS_ = `
   // Trees of the forest.
   pine:松          sōng  pine                   4cb868 tree,hides wood:7@-60..38
@@ -274,7 +275,7 @@ const THINGS_ = `
   peach:桃         táo   peach_tree             ff9ab0 tree       wood:5@30..72,open:5@30..72
   plum:梅          méi   plum_blossom_tree      ff7898 tree       wood:4@34..74,open:4@34..74
   cherry:樱        yīng  cherry_tree            ffc0dc tree       wood:5@30..60
-  mulberry:桑      sāng  mulberry_tree          78b850 tree       wood:3@34..80,open:3@34..80
+  mulberry:桑树*桑        sāngshù      mulberry_tree          78b850 tree       wood:3@34..80,open:3@34..80
   bamboo:竹        zhú   bamboo                 a7f070 tree,hides wood:9@40..120
   osmanthus:桂     guì   osmanthus              f0c848 tree       wood:5@50..90
   camphor:樟       zhāng camphor_tree           5cc050 tree,hides wood:6@54..120
@@ -334,15 +335,15 @@ const THINGS_ = `
   箬               ruò   broad-leaved_bamboo    g      -          under:3@48..110
   筱               xiǎo  dwarf_bamboo           y      -          under:3@20..90
   // On the forest floor.
-  mushroom:菇      gū    mushroom               ff8a68 -          under:5@-60..130
-  fern:蕨          jué   fern                   68b868 -          under:6@0..130
+  mushroom:蘑菇*菇        mógu         mushroom               ff8a68 -          under:5@-60..130
+  fern:蕨菜*蕨            juécài       fern                   68b868 -          under:6@0..130
   vine:藤          téng  vine                   78a850 -          under:4@34..130
   ginseng:参       shēn  ginseng                e8c890 -          under:1@-10..44
   lingzhi:芝       zhī   lingzhi_mushroom       d86848 -          under:1@20..120
-  ginger:姜        jiāng ginger                 e8c070 -          under:2@60..120,farm:2@54..120
+  ginger:生姜*姜          shēngjiāng   ginger                 e8c070 -          under:2@60..120,farm:2@54..120
   orchid:兰        lán   orchid                 c890ff -          under:4@46..120,open:4@46..120
   菌               jùn   toadstool              r      -          under:4@-40..120
-  苓               líng  poria                  n      -          under:1@20..90
+  苓:茯苓*苓               fúlíng       poria                  n      -          under:1@20..90
   薇               wēi   royal_fern             g      -          under:3@10..90
   萱               xuān  daylily                o      -          under:4@16..80,open:4@16..80
   芷               zhǐ   angelica               w      -          under:2@10..60
@@ -351,18 +352,18 @@ const THINGS_ = `
   葛               gé    kudzu                  v      -          under:3@40..120
   蔓               màn   creeper                g      -          under:3@20..120
   莓               méi   wild_strawberry        r      -          under:4@-20..60,open:4@-20..60
-  笋               sǔn   bamboo_shoots          y      -          under:2@44..120
+  笋:竹笋*笋               zhúsǔn       bamboo_shoots          y      -          under:2@44..120
   蓟               jì    thistle                v      -          open:3@0..60,steppe:3@0..60
   荨               qián  nettle                 g      -          under:2@-20..56
   藓               xiǎn  feather_moss           c      -          under:3@-60..60
   堇               jǐn   violet                 v      -          under:4@-10..70,open:4@-10..70
   菟               tù    dodder                 a      -          under:1@20..90
-  茱               zhū   dogwood                r      -          under:3@30..70
-  栀               zhī   gardenia               w      -          under:4@54..120,open:4@54..120
+  茱:茱萸*茱               zhūyú        dogwood                r      -          under:3@30..70
+  栀:栀子*栀               zhīzi        gardenia               w      -          under:4@54..120,open:4@54..120
   荆               jīng  chaste_tree            v      -          under:3@24..80,rock:3@24..80
   鹃               juān  azalea                 p      -          under:5@26..90,rock:5@26..90,alpine:5@26..90
   芨               jí    hyacinth_orchid        v      -          under:2@50..110
-  蘑               mó    field_mushroom         w      -          under:3@-30..80,steppe:3@-30..80
+  蘑:蘑菇*蘑               mógu         field_mushroom         w      -          under:3@-30..80,steppe:3@-30..80
   莽               mǎng  star_anise_bush        k      -          under:1@44..100
   莪               é     zedoary                a      -          under:1@56..120
   蘖               niè   new_shoot              y      -          under:2@-20..120
@@ -382,8 +383,8 @@ const THINGS_ = `
   rose:蔷          qiáng wild_rose              ff7898 -          open:4@20..80
   mugwort:艾       ài    mugwort                88b888 -          open:3@14..76
   wormwood:蒿      hāo   wormwood               a0b080 -          open:4@-40..60,steppe:4@-40..60,loess:4@-40..60
-  sunflower:葵     kuí   sunflower              ffd030 -          open:3@14..56,loess:3@14..56
-  cotton:棉        mián  cotton                 f0f0f0 -          open:1@40..90
+  sunflower:葵          kuí          mallow                 68b858 -          open:3@14..56,loess:3@14..56
+  cotton:草棉*棉          cǎomián      cotton                 f0f0f0 -          farm:4@40..90
   芸               yún   rue                    a      -          open:3@14..60
   茉               mò    jasmine                w      -          open:4@56..120
   芙               fú    hibiscus               p      -          open:4@52..120,shore:4@52..120
@@ -416,16 +417,16 @@ const THINGS_ = `
   cattail:蒲       pú    cattail                a8b868 -          shore:5@-20..120,marsh:5@-20..120
   lotus:莲         lián  lotus                  ffa0d8 -          pond:7@30..120,marsh:7@30..120
   duckweed:萍      píng  duckweed               80c870 -          pond:3@20..130,marsh:3@20..130
-  caltrop:菱       líng  water_chestnut         a8c880 -          pond:3@34..100
+  caltrop:菱角*菱         língjiao     water_caltrop          a8c880 -          pond:3@34..100
   芦               lú    tall_reed              y      -          marsh:4@-20..90,shore:4@-20..90
   荻               dí    plume_grass            s      -          shore:4@14..80
   蓼               liǎo  knotweed               p      -          shore:4@0..90,marsh:4@0..90
   菖               chāng sweet_flag             g      -          shore:3@20..90
   蔺               lìn   rush                   g      -          marsh:3@-10..80,shore:3@-10..80
-  菰               gū    wild_rice              a      -          marsh:4@34..110
+  菰:菰米*菰               gūmǐ         wild_rice              a      -          marsh:4@34..110
   荷               hé    water_lily             p      -          pond:5@34..130
   荇               xìng  floating_heart         a      -          pond:3@20..90
-  芡               qiàn  foxnut                 v      -          pond:3@44..110
+  芡:芡实*芡               qiànshí      foxnut                 v      -          pond:3@44..110
   莼               chún  water_shield           g      -          pond:2@44..90
   藻               zǎo   waterweed              g      -          pond:3@-20..130,reef:3@-20..130
   珊               shān  coral                  r      blocks     reef:9@50..140
@@ -439,62 +440,74 @@ const THINGS_ = `
   蕖               qú    lotus_in_flower        r      -          pond:3@34..120
   莙               jūn   river_weed             g      -          pond:2@0..80
   // Sown.
-  wheat:麦         mài   wheat                  f0c060 -          farm:6@-20..58
-  rice:稻          dào   rice                   f0e060 -          farm:7@44..130
+  wheat:小麦*麦           xiǎomài      wheat                  f0c060 -          farm:6@-20..58
+  rice:稻谷*稻            dàogǔ        rice                   f0e060 -          farm:7@44..130
   millet:粟        sù    millet                 e8c868 -          farm:4@-10..56
-  greens:菜        cài   vegetables             8ce068 -          farm:4@-20..130
-  beans:豆         dòu   beans                  98d078 -          farm:4@0..100
-  melon:瓜         guā   melon                  68d078 -          farm:3@20..100
-  hemp:麻          má    hemp                   a8c870 -          farm:2@0..70
+  greens:白菜*菜          báicài       vegetables             8ce068 -          farm:4@-20..130
+  beans:黄豆*豆           huángdòu     beans                  98d078 -          farm:4@0..100
+  melon:黄瓜*瓜           huángguā     melon                  68d078 -          farm:3@20..100
+  hemp:大麻*麻            dàmá         hemp                   a8c870 -          farm:2@0..70
   scallion:葱      cōng  scallion               a0f0a0 -          farm:2@-10..90
   garlic:蒜        suàn  garlic                 f0e8e0 -          farm:2@-10..80
-  chives:韭        jiǔ   garlic_chives          70d070 -          farm:2@-10..90
-  粱               liáng sorghum                r      -          farm:5@0..60
-  黍               shǔ   broomcorn_millet       a      -          farm:4@-10..50
-  荞               qiáo  buckwheat              p      -          farm:4@-20..44
-  薯               shǔ   sweet_potato           v      -          farm:4@24..120
-  芋               yù    taro                   g      -          farm:4@56..130
-  茄               qié   aubergine              v      -          farm:3@34..110
-  椒               jiāo  pepper                 r      -          farm:3@40..110,under:3@40..110
-  萝               luó   radish                 w      -          farm:4@-20..80
-  芹               qín   celery                 g      -          farm:3@10..90
-  芥               jiè   mustard                a      -          farm:4@0..90
-  菠               bō    spinach                g      -          farm:3@-10..80
-  莴               wō    lettuce                y      -          farm:3@10..90
-  葡               pú    grapes                 v      -          farm:4@14..56
-  蔗               zhè   sugarcane              y      -          farm:5@66..130
-  苎               zhù   ramie                  g      -          farm:2@50..110
+  chives:韭菜*韭          jiǔcài       garlic_chives          70d070 -          farm:2@-10..90
+  粱:高粱*粱               gāoliáng     sorghum                r      -          farm:5@0..60
+  黍:黍米*黍               shǔmǐ        broomcorn_millet       a      -          farm:4@-10..50
+  荞:荞麦*荞               qiáomài      buckwheat              p      -          farm:4@-20..44
+  芋:芋头*芋               yùtou        taro                   g      -          farm:4@56..130
+  茄:茄子*茄               qiézi        aubergine              v      -          farm:3@34..110
+  椒:花椒*椒               huājiāo      Sichuan_pepper         r      -          farm:3@30..80,under:3@30..80
+  萝:萝卜*萝               luóbo        radish                 w      -          farm:4@-20..80
+  芹:芹菜*芹               qíncài       celery                 g      -          farm:3@10..90
+  芥:芥菜*芥               jiècài       mustard                a      -          farm:4@0..90
+  菠:菠菜*菠               bōcài        spinach                g      -          farm:3@-10..80
+  莴:莴苣*莴               wōjù         lettuce                y      -          farm:3@10..90
+  葡:葡萄*葡               pútao        grapes                 v      -          farm:4@14..56
+  蔗:甘蔗*蔗               gānzhe       sugarcane              y      -          farm:5@66..130
+  苎:苎麻*苎               zhùmá        ramie                  g      -          farm:2@50..110
   蓝               lán   indigo                 b      -          farm:3@30..100
-  茴               huí   fennel                 y      -          farm:2@10..70
+  茴:茴香*茴               huíxiāng     fennel                 y      -          farm:2@10..70
   芫               yán   coriander              g      -          farm:2@10..90
-  苋               xiàn  amaranth               r      -          farm:3@24..120
-  稗               bài   barnyard_millet        y      -          farm:2@10..90,marsh:2@10..90
+  苋:苋菜*苋               xiàncài      amaranth               r      -          farm:3@24..120
+  稗:稗子*稗               bàizi        barnyard_millet        y      -          farm:2@10..90,marsh:2@10..90
   秧               yāng  rice_seedlings         g      -          farm:4@50..130
-  糯               nuò   sticky_rice            w      -          farm:3@54..130
-  粳               jīng  short-grained_rice     y      -          farm:3@40..90
-  籼               xiān  long-grained_rice      a      -          farm:3@64..130
+  糯:糯米*糯               nuòmǐ        sticky_rice            w      -          farm:3@54..130
+  粳:粳米*粳               jīngmǐ       short-grained_rice     y      -          farm:3@40..90
+  籼:籼米*籼               xiānmǐ       long-grained_rice      a      -          farm:3@64..130
   秬               jù    black_millet           k      -          farm:2@-10..50
   稷               jì    foxtail_millet         y      -          farm:3@-10..46
   禾               hé    standing_grain         y      -          farm:3@0..80
   蓖               bì    castor_bean            r      -          farm:2@20..90
-  苴               jū    seed_hemp              g      -          farm:1@0..70
-  瓠               hù    calabash               w      -          farm:2@20..110
+  苴:苴麻*苴               jūmá         seed_hemp              g      -          farm:1@0..70
+  瓠:瓠子*瓠               hùzi         calabash               w      -          farm:2@20..110
   匏               páo   drinking_gourd         a      -          farm:1@30..110
   瓞               dié   little_melons          g      -          farm:2@20..100
-  藕               ǒu    lotus_root             p      -          farm:2@44..120
+  藕:莲藕*藕               lián'ǒu      lotus_root             p      -          farm:2@44..120
   葫               hú    bottle_gourd           y      -          farm:3@20..110
-  // Trees, from the cold north to the hot south.
+  barley:青稞*稞              qīngkē       highland_barley        a      -          farm:3@-30..24,alpine:2@-30..34
+  mung:绿豆*绿              lǜdòu        mung_beans             g      -          farm:3@20..90
+  pea:豌豆*豌              wāndòu       peas                   g      -          farm:3@0..60
+  sesame:芝麻*芝              zhīma        sesame                 w      -          farm:3@20..90
+  // For the dyer.
+  safflower:红花*红              hónghuā      safflower              r      -          farm:3@14..70
+  madder:茜草*茜              qiàncǎo      madder                 r      -          under:3@10..70,open:3@10..70
+  gromwell:紫草*紫              zǐcǎo        gromwell               v      -          open:3@0..56,steppe:3@0..56
+  smoketree:黄栌*栌              huánglú      smoke_tree             o      tree       wood:3@20..60
+  sappan:苏木*苏              sūmù         sappan_tree            r      tree       wood:3@70..130
+  purse:荠菜*荠              jìcài        shepherd's_purse       w      -          open:3@0..80
   tea:茶       chá    tea_bush           68b060 -
   dead:枯      kū     withered_tree      a09080 tree
   // Stones and ores.
+  lead:铅矿*铅         qiānkuàng    lead_ore               98a0b8 blocks,ore
+  cinnabar:朱砂*朱     zhūshā       cinnabar               e84838 blocks,ore
+  calamine:炉甘石*甘   lúgānshí     calamine               d8d0b8 blocks,ore
   boulder:磐   pán    boulder            a8bccc blocks
-  iron:铁      tiě    iron_ore           e08060 blocks,ore
-  copper:铜    tóng   copper_ore         58d8a8 blocks,ore
-  tin:锡       xī     tin_ore            c8d0d8 blocks,ore
-  silver:银    yín    silver_ore         f0f4ff blocks,ore
-  gold:金      jīn    gold_ore           ffd840 blocks,ore
-  coal:煤      méi    coal               181820 blocks
-  salt:盐      yán    rock_salt          ffe8f0 blocks,ore
+  iron:铁矿*铁            tiěkuàng     iron_ore               e08060 blocks,ore
+  copper:铜矿*铜          tóngkuàng    copper_ore             58d8a8 blocks,ore
+  tin:锡矿*锡             xīkuàng      tin_ore                c8d0d8 blocks,ore
+  silver:银矿*银          yínkuàng     silver_ore             f0f4ff blocks,ore
+  gold:金矿*金            jīnkuàng     gold_ore               ffd840 blocks,ore
+  coal:煤炭*煤            méitàn       coal                   181820 blocks
+  salt:岩盐*盐            yányán       rock_salt              ffe8f0 blocks,ore
   jade:玉      yù     jade               70f0a0 blocks,ore
   crystal:晶   jīng   crystal            a8e8ff blocks,ore,shines=4
   // About the house.
@@ -503,16 +516,9 @@ const THINGS_ = `
   table:桌     zhuō   table              c88858 blocks
   bench:凳     dèng   stool              b07848 -
   bed:床       chuáng bed                e07070 blocks
-  stove:灶     zào    stove              ff9850 blocks,shines=4
-  jar:缸       gāng   water_jar          8898b0 blocks
   chest:箱     xiāng  chest              d89848 blocks
   shelf:架     jià    shelf              b88860 blocks
   book:书      shū    books              e8d8a8 blocks
-  wine:酒      jiǔ    wine               ffcd75 -
-  cloth:布     bù     cloth              e078a8 blocks
-  forge:炉     lú     forge              ff7838 blocks,shines=6
-  anvil:砧     zhēn   anvil              a0a8b8 blocks
-  loom:机      jī     loom               c8a070 blocks
   pillar:柱    zhù    pillar             e06050 blocks
   throne:座    zuò    throne             ffd840 blocks
   // Out of doors.
@@ -521,15 +527,10 @@ const THINGS_ = `
   fire:火      huǒ    fire               ff8840 blocks,shines=8
   fence:栏     lán    fence              b88858 blocks
   stall:摊     tān    market_stall       f0a868 blocks
-  banner:旗    qí     banner             ff5048 blocks
-  tent:帐      zhàng  tent               d8c098 blocks
   boat:船      chuán  boat               e0a868 blocks
   hay:垛       duò    haystack           f0d070 blocks
-  mill:磨      mò     millstone          b0b0b0 blocks
   // Holy things.
   buddha:佛    fó     Buddha             ffe070 blocks
-  censer:鼎    dǐng   bronze_censer      78c8a0 blocks,shines=3
-  bell:钟      zhōng  great_bell         e8b850 blocks
   pagoda:塔    tǎ     pagoda             fff0b0 blocks,hides
   scripture:经 jīng   scripture          f0e0a8 blocks
   mat:席       xí     mat                c8a868 -
@@ -539,34 +540,24 @@ const THINGS_ = `
   coffin:棺    guān   coffin             b06848 blocks
   warrior:俑   yǒng   terracotta_warrior d89870 blocks
   bones:骨     gǔ     bones              e8e8d8 -
-  chain:链     liàn   chain              8890a0 -
   bars:牢      láo    prison_bars        9098a8 blocks
   // What people make, and what they make it with; and what is left of it.
-  silkworm:蚕  cán    silkworms          f0f0e0 blocks
-  cocoon:茧    jiǎn   cocoons            fff8e8 blocks
-  silk:丝      sī     silk_thread        f8e8c0 blocks
-  satin:绸     chóu   silk_cloth         ff80a0 blocks,dyed
-  dye:染       rǎn    dye_vat            6080f0 blocks,dyed
   clayware:坯  pī     unfired_pots       b88868 blocks
   kiln:窑      yáo    kiln               ff8040 blocks,shines=6
   porcelain:瓷 cí     porcelain          e0f0ff blocks
   pottery:陶   táo    earthenware        c88058 blocks
   wheel:轮     lún    wheel              c0a080 blocks
-  yeast:曲     qū     wine_yeast         e0c898 blocks
   vat:坛       tán    wine_jar           b07850 blocks
   teapot:壶    hú     teapot             d09868 -
-  driedfish:鲞 xiǎng  dried_fish         e8c8a0 blocks
   pulp:浆      jiāng  paper_pulp         e8e8d8 blocks
-  saw:锯       jù     saw                c8d0d8 -
-  axe:斧       fǔ     axe                c8d0d8 -
   stump:桩     zhuāng stump              a08060 -
-  cheese:酪    lào    cheese             fff0c0 blocks
-  mortar:臼    jiù    mortar             b0a8a0 blocks
   scales:秤    chèng  scales             e0c070 -
-  chisel:凿    záo    chisel             c0c8d0 -
   statue:雕    diāo   carving            d0ccc8 blocks
-  granary:仓   cāng   granary            e0b868 blocks
   trough:槽    cáo    trough             a88858 blocks
+  // Where beasts are kept.
+  pigsty:猪圈*猪       zhūjuàn      pigsty                 ffb8b8 blocks
+  fold:圈              juàn         sheepfold              f0ece0 blocks
+  byre:牛栏*牛         niúlán       cattle_pen             c0c8d8 blocks
   hive:蜜      mì     beehive            ffc840 blocks
   scarecrow:偶 ǒu     scarecrow          d8b060 -
   lion:狮      shī    stone_lion         d8d4d0 blocks
@@ -575,7 +566,6 @@ const THINGS_ = `
   signpost:牌  pái    signpost           e0b880 blocks
   niche:龛     kān    roadside_shrine    f0a050 blocks,shines=2
   rockery:假   jiǎ    rockery            b8c0c8 blocks
-  rusted:锈    xiù    rusted_iron        c06838 -
   shards:碎    suì    shards             c0b8b0 -
   embers:烬    jìn    embers             ff6030 shines=2
   skull:颅     lú     skull              f0f0e0 -
@@ -585,67 +575,29 @@ const THINGS_ = `
   cave:洞      dòng   cave_mouth         c8b8ff -
   steps:阶     jiē    steps_down         d0d8e8 -
   ladder:梯    tī     ladder_up          f0d090 -
-  靴           xuē    boots              n      -
-  被           bèi    quilt              r      -
   柜           guì    cabinet            n      blocks
   椅           yǐ     chair              n      -
   炕           kàng   heated_brick_bed   o      blocks
   瓶           píng   vase               b      -
-  面           miàn   noodles            w      -
-  饺           jiǎo   dumplings          w      -
-  油           yóu    oil_jar            a      blocks
-  醋           cù     vinegar_jar        n      blocks
-  仪           yí     armillary_sphere   a      blocks
   尺           chǐ    ruler              s      -
   算           suàn   abacus             n      -
-  钱           qián   coins              a      -
   炮           pào    cannon             k      blocks
-  帆           fān    sail               w      blocks
   筏           fá     raft               n      blocks
   舟           zhōu   small_boat         o      blocks
-  碾           niǎn   stone_roller       s      blocks
   笼           lóng   cage               a      blocks
   窝           wō     coop               n      blocks
   桅           wéi    mast               n      blocks
   // In the kitchen and at table.
-  锅               guō    wok                      k      blocks     kitchen
-  bowl:碗          wǎn    bowl                     e8e0d8 -          kitchen
-  盘               pán    dish                     w      -          kitchen
   杯               bēi    cup                      w      -          kitchen
-  勺               sháo   ladle                    n      -          kitchen
   盆               pén    basin                    c      -          kitchen
   桶               tǒng   bucket                   n      -          kitchen,farm
-  knife:刀         dāo    knife                    d8e0e8 -          kitchen,weapons
-  蛋               dàn    eggs                     w      -          kitchen,market
-  肉               ròu    meat                     r      blocks     kitchen
-  饼               bǐng   flatbread                a      -          kitchen,market
-  糕               gāo    cake                     p      -          kitchen,market
   盒               hé     small_box                a      -          kitchen,ladies
   盏               zhǎn   little_cup               w      -          kitchen,temple
   盅               zhōng  handleless_cup           b      -          kitchen
   瓯               ōu     tea_bowl                 c      -          kitchen
-  瓮               wèng   great_urn                n      blocks     kitchen,cellar
-  甑               zèng   rice_steamer             n      blocks     kitchen
-  釜               fǔ     cauldron                 k      blocks     kitchen
   屉               tì     steamer_tray             y      -          kitchen
-  筛               shāi   sieve                    y      -          kitchen,farm
   箅               bì     steaming_grid            y      -          kitchen
-  笊               zhào   wicker_ladle             y      -          kitchen
   帚               zhǒu   broom                    y      -          kitchen,temple
-  箕               jī     winnowing_basket         y      -          farm,kitchen
-  米               mǐ     rice                     w      -          kitchen,market
-  饭               fàn    cooked_rice              w      -          kitchen
-  粥               zhōu   porridge                 w      -          kitchen
-  羹               gēng   thick_soup               o      -          kitchen
-  馍               mó     steamed_bun              w      -          kitchen,market
-  粽               zòng   rice_dumplings_in_leaves g      -          kitchen,market
-  粑               bā     sticky_cake              p      -          market
-  馄               hún    wonton                   w      -          kitchen
-  腊               là     cured_meat               r      -          kitchen,cellar
-  脯               fǔ     jerky                    r      -          market,hunt
-  脍               kuài   sliced_raw_fish          p      -          kitchen
-  酱               jiàng  soybean_paste            n      blocks     cellar,market
-  腌               yān    pickles                  g      blocks     cellar
   醪               láo    unstrained_wine          y      blocks     cellar
   醴               lǐ     sweet_wine               a      -          cellar,palace
   酎               zhòu   strong_wine              o      blocks     cellar
@@ -653,60 +605,23 @@ const THINGS_ = `
   升               shēng  pint_measure             n      -          market
   柴               chái   firewood                 n      blocks     kitchen,hunt
   皿               mǐn    vessel                   w      -          kitchen
-  煲               bāo    clay_pot                 n      blocks     kitchen
-  饽               bō     steamed_cake             y      -          kitchen,market
   箪               dān    rice_basket              y      -          kitchen
   埕               chéng  wine_jar                 n      blocks     cellar
-  粿               guǒ    rice_cake                w      -          market
   // For the house, and to wear.
-  枕               zhěn   pillow                   c      -          ladies
   镜               jìng   bronze_mirror            c      blocks     ladies
   梳               shū    comb                     n      -          ladies
   扇               shàn   fan                      p      -          ladies,market
-  衣               yī     clothes                  b      blocks     ladies
-  毯               tǎn    rug                      r      -          ladies,palace
-  帘               lián   door_curtain             b      -          ladies
-  幔               màn    hangings                 v      -          ladies,palace
-  帷               wéi    curtain                  r      -          palace
-  褥               rù     mattress                 r      -          ladies
   几               jī     low_table                n      blocks     study,ladies
   榻               tà     couch                    n      blocks     ladies,study
   匣               xiá    casket                   a      -          ladies,tomb
   箧               qiè    travelling_case          n      blocks     study,ladies
   篦               bì     fine_comb                y      -          ladies
-  钗               chāi   hairpin                  a      -          ladies,jewels
   簪               zān    jade_hairpin             g      -          ladies,jewels
-  镯               zhuó   bracelet                 g      -          jewels
-  环               huán   ring                     c      -          jewels,tomb
   佩               pèi    girdle_pendant           g      -          jewels,tomb
   璎               yīng   bead_necklace            r      -          jewels
-  裙               qún    skirt                    p      -          ladies,market
-  袍               páo    robe                     b      -          ladies,palace
-  袖               xiù    sleeve                   v      -          ladies
-  襦               rú     short_jacket             o      -          ladies
-  裤               kù     trousers                 k      -          market
-  袜               wà     socks                    w      -          market
-  裘               qiú    fur_coat                 n      -          hunt,market
-  履               lǚ     cloth_shoes              r      -          ladies
   屐               jī     wooden_clogs             n      -          market
   笠               lì     rain_hat                 y      -          farm,boats
-  蓑               suō    straw_raincoat           y      -          farm,boats
-  绢               juàn   thin_silk                p      -          cloths
-  绫               líng   patterned_silk           c      -          cloths
-  缎               duàn   satin                    r      -          cloths
-  绡               xiāo   raw_silk                 w      -          cloths
-  纱               shā    gauze                    w      -          cloths
-  绒               róng   velvet                   v      -          cloths
-  绣               xiù    embroidery               r      -          cloths,ladies
-  帛               bó     silk_roll                a      -          cloths,palace,tomb
-  缯               zēng   heavy_silk               o      -          cloths
-  线               xiàn   thread                   r      -          cloths
-  针               zhēn   needle                   s      -          cloths
-  杼               zhù    weaver's_shuttle         n      -          cloths
-  纺               fǎng   spun_silk                w      -          cloths
   簟               diàn   fine_bamboo_mat          y      -          ladies
-  纨               wán    fine_white_silk          w      -          cloths,ladies
-  缇               tí     orange_silk              o      -          cloths
   // For the scholar.
   writing_brush:笔 bǐ     writing_brush            e0c0a0 -          study
   ink:墨           mò     ink_stick                505868 -          study
@@ -718,7 +633,6 @@ const THINGS_ = `
   卷               juàn   scroll                   y      -          study,temple
   册               cè     bamboo_book              y      -          study,tomb
   简               jiǎn   bamboo_slips             y      -          study,tomb
-  印               yìn    seal                     r      -          study,palace
   帖               tiè    model_calligraphy        w      -          study
   笺               jiān   fine_notepaper           p      -          study
   弈               yì     game_of_go               w      blocks     study
@@ -726,13 +640,10 @@ const THINGS_ = `
   筹               chóu   tally_sticks             y      -          games
   壎               xūn    ocarina                  n      -          music
   幛               zhàng  hanging_scroll           r      -          study
-  鞠               jū     kick-ball                n      -          games,market
   // To play on.
   笛               dí     flute                    y      -          music
   琵               pí     pipa                     o      blocks     music
-  锣               luó    gong                     a      blocks     music
   drum:鼓          gǔ     drum                     e86850 blocks     music
-  铃               líng   hand_bell                a      -          music,temple
   箫               xiāo   end-blown_flute          y      -          music
   笙               shēng  mouth_organ              y      -          music
   瑟               sè     great_zither             n      blocks     music,tomb
@@ -740,61 +651,26 @@ const THINGS_ = `
   阮               ruǎn   moon_lute                o      -          music
   笳               jiā    reed_pipe                y      -          music
   唢               suǒ    shawm                    a      -          music
-  钹               bó     cymbals                  a      -          music,temple
   磬               qìng   stone_chime              c      blocks     music,temple,tomb
-  铎               duó    great_hand_bell          a      -          music,tomb
-  镛               yōng   great_bronze_bell        a      blocks     music,tomb
   // To fight with.
   弩               nǔ     crossbow                 n      -          weapons
   箭               jiàn   arrows                   s      -          weapons,hunt
-  spear:矛         máo    spear                    c0c8d0 -          weapons
-  halberd:戟       jǐ     halberd                  c0c8d0 -          weapons
   shield:盾        dùn    shield                   b08860 -          weapons
-  armour:甲        jiǎ    armour                   a8b0c0 -          weapons
-  helmet:盔        kuī    helmet                   b0b8c8 -          weapons
-  sword:剑         jiàn   sword                    d8e8f8 -          weapons
-  戈               gē     dagger-axe               s      -          weapons,tomb
-  枪               qiāng  long_spear               s      -          weapons
-  戚               qī     battle_axe               s      -          weapons,tomb
-  钺               yuè    great_axe                a      -          weapons,tomb
   棍               gùn    staff                    n      -          weapons
   棒               bàng   cudgel                   n      -          weapons
   杖               zhàng  walking_staff            n      -          temple,weapons
-  匕               bǐ     dagger                   s      -          weapons
   鞘               qiào   scabbard                 k      -          weapons
-  锏               jiǎn   iron_mace                s      -          weapons
-  铠               kǎi    iron_mail                s      blocks     weapons
-  胄               zhòu   war_helm                 s      -          weapons,tomb
   韬               tāo    bow-case                 n      -          weapons,hunt
-  弦               xián   bowstring                w      -          weapons
-  帜               zhì    pennant                  r      blocks     weapons
-  旌               jīng   feathered_banner         p      blocks     weapons,palace
-  麾               huī    commander's_flag         r      blocks     weapons
-  纛               dào    great_army_banner        r      blocks     weapons
   // For fields and beasts.
-  锄               chú    hoe                      s      -          farm
-  镰               lián   sickle                   s      -          farm
-  耙               pá     rake                     n      -          farm
   篮               lán    basket                   a      -          farm,market
-  袋               dài    sack                     a      blocks     farm,cellar
-  plough:犁        lí     plough                   c09868 blocks     farm
   耒               lěi    wooden_spade             n      -          farm
-  耜               sì     ploughshare              s      -          farm
-  锹               qiāo   shovel                   s      -          farm
-  镐               gǎo    pickaxe                  s      -          farm,mine
-  铲               chǎn   scraper                  s      -          farm,mine
   箩               luó    grain_basket             y      blocks     farm,market
   畚               běn    earth_basket             y      -          farm,mine
   扁               biǎn   carrying_pole            n      -          farm
-  绳               shéng  rope                     y      -          farm,boats,tack
-  种               zhǒng  seed_corn                a      -          farm
-  秆               gǎn    straw                    y      blocks     farm,tack
-  糠               kāng   chaff                    y      -          farm,tack
   saddle:鞍        ān     saddle                   d08850 blocks     tack
   鞭               biān   whip                     n      -          tack
   缰               jiāng  bridle_rope              n      -          tack
   辔               pèi    reins                    n      -          tack
-  镫               dèng   stirrup                  s      -          tack
   轭               è      yoke                     n      -          tack,carts
   鞯               jiān   saddle_blanket           r      -          tack
   辕               yuán   cart_shaft               n      blocks     carts
@@ -805,20 +681,14 @@ const THINGS_ = `
   轺               yáo    light_gig                n      blocks     carts
   笸               pǒ     flat_basket              y      -          farm
   戽               hù     water_scoop              n      -          farm
-  砻               lóng   rice_huller              n      blocks     farm
   // For the river and the hunt.
-  net:网           wǎng   fishing_net              a8b8b8 -          boats
   creel:篓         lǒu    fish_basket              c8b078 -          boats
   oar:桨           jiǎng  oar                      c8a070 -          boats
-  缆               lǎn    mooring_rope             a      -          boats
-  锚               máo    anchor                   k      blocks     boats
   篙               gāo    punting_pole             y      -          boats
   舵               duò    rudder                   n      -          boats
   橹               lǔ     sculling_oar             n      -          boats
   罾               zēng   lift_net                 w      blocks     boats
-  罟               gǔ     drag_net                 w      -          boats
   笱               gǒu    fish_trap                y      -          boats
-  钩               gōu    hook                     s      -          boats
   竿               gān    fishing_rod              y      -          boats
   篷               péng   boat_awning              n      blocks     boats
   hide:皮          pí     hide                     c8a078 blocks     hunt
@@ -839,26 +709,19 @@ const THINGS_ = `
   // In temples.
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
   candle:烛        zhú    candle                   ffe890 shines=4.5 temple
-  幡               fān    prayer_flag              r      blocks     temple
   符               fú     talisman                 a      -          temple,alchemy
   钵               bō     alms_bowl                k      -          temple
   杵               chǔ    pestle                   a      -          temple,alchemy
-  铙               náo    great_cymbals            a      -          temple
   偈               jì     hymn_board               n      -          temple
   舍               shè    relic_box                a      -          temple
   祭               jì     offerings                r      blocks     temple
   丹               dān    elixir                   r      -          alchemy
   medicine:药      yào    medicine                 88d888 blocks     alchemy
-  汞               gǒng   quicksilver              s      -          alchemy
   硫               liú    sulphur                  y      -          alchemy
-  砒               pī     arsenic                  w      -          alchemy
-  矾               fán    alum                     w      -          alchemy
-  铅               qiān   lead                     k      -          alchemy,mine
   硝               xiāo   saltpetre                w      -          alchemy,mine
   砭               biān   stone_needle             s      -          alchemy
   // Precious stones.
   珠               zhū    pearls                   w      -          jewels,tomb
-  冠               guān   crown                    a      -          jewels,palace,tomb
   珂               kē     white_agate              w      -          jewels
   琥               hǔ     amber                    o      -          jewels
   玛               mǎ     agate                    r      -          jewels
@@ -881,23 +744,7 @@ const THINGS_ = `
   笏               hù     court_tablet             w      -          palace
   帑               tǎng   treasure_of_state        a      blocks     palace
   贡               gòng   tribute                  r      blocks     palace
-  衮               gǔn    imperial_robe            a      -          palace
-  绶               shòu   seal_ribbon              r      -          palace
-  鼐               nài    greatest_tripod          g      blocks     palace,tomb
   // What is laid with the dead: bronzes and jades.
-  尊               zūn    wine_vase                g      blocks     tomb
-  彝               yí     sacrificial_bronze       g      blocks     tomb
-  觚               gū     trumpet_goblet           g      -          tomb
-  斝               jiǎ    three-legged_goblet      g      -          tomb
-  卣               yǒu    wine_bucket              g      blocks     tomb
-  罍               léi    great_wine_urn           g      blocks     tomb
-  簋               guǐ    food_tureen              g      -          tomb
-  簠               fǔ     square_dish              g      -          tomb
-  鬲               lì     hollow-legged_pot        n      -          tomb
-  甗               yǎn    bronze_steamer           g      blocks     tomb
-  盉               hé     wine_kettle              g      -          tomb
-  觥               gōng   beast-shaped_ewer        g      -          tomb
-  瓿               bù     squat_jar                n      -          tomb
   璧               bì     jade_disc                g      -          tomb
   琮               cóng   jade_tube                y      blocks     tomb
   圭               guī    jade_tablet              c      -          tomb
@@ -908,22 +755,13 @@ const THINGS_ = `
   琛               chēn   heirloom_treasure        a      -          tomb
   // Underground, and at the pit.
   orecart:矿       kuàng  heap_of_ore              c09078 blocks,ore mine
-  charcoal:炭      tàn    charcoal                 383840 blocks     mine
   timber:材        cái    timber                   d0a068 blocks     mine
-  hammer:锤        chuí   hammer                   b8c0c8 -          mine
-  钻               zuàn   drill                    s      -          mine
   楔               xiē    wedge                    n      -          mine
   // In the market.
   筐               kuāng  crate                    n      blocks     market,cellar
   伞               sǎn    paper_umbrella           r      blocks     market
-  鞋               xié    shoes                    r      -          market
-  帽               mào    hat                      k      -          market
-  糖               táng   sugar                    w      -          market
-  果               guǒ    fruit                    r      -          market
   茗               míng   fine_tea                 g      -          market,study
   玩               wán    toy                      r      -          market
-  饴               yí     malt_sugar               a      -          market
-  钉               dīng   nails                    s      -          market
 `;
 
 // ------------------------------------------------------------ creatures
@@ -1330,6 +1168,13 @@ const rows = text => text.trim().split('\n').map(l => l.trim()).filter(l => l &&
 const spaced = name => name.replace(/_/g, ' ');
 const like = text => Object.fromEntries(text === '-' ? [] : text.split(',').map(t => t.split('=')).map(([k, v]) => [k, v === undefined ? true : +v]));
 
+// `key:word*character`: the key is the word where there is none, and the
+// character its last.
+function headed(head) {
+  const at = head.indexOf(':'), [zh, glyph = [...zh].at(-1)] = head.slice(at + 1).split('*');
+  return { key: at < 0 ? zh : head.slice(0, at), zh, glyph };
+}
+
 // The colours that lines name by a letter, each line its own shade of it.
 const SHADES = {
   g: 0x58b050, y: 0xb0d058, o: 0xf09848, r: 0xff7868, p: 0xff98b8, w: 0xf0f0ec, v: 0xb890f0, b: 0x78b0f0, n: 0xc09060, k: 0xa0a8d0, c: 0x68d8d0, s: 0xb8c4d0, a: 0xf0cc58,
@@ -1360,9 +1205,19 @@ for (const [zh, pinyin, en, grounds, often = 1] of rows(TERRAIN)) {
   for (const g of grounds.split('/')) GROUND[g].drawn += zh.repeat(often);
 }
 for (const [head, pinyin, en, color, traits, where] of rows(THINGS_)) {
-  const [key, zh = key] = head.split(':'), is = like(traits);
-  THING[key] = { key, ...noun(zh, pinyin, spaced(en)), color: colour(color, zh), blocks: is.tree, ...is };
+  const { key, zh, glyph } = headed(head), is = like(traits);
+  THING[key] = { key, ...noun(zh, pinyin, spaced(en)), glyph, color: colour(color, glyph), blocks: is.tree, ...is };
   find(climate => climate ? FLORA : STOCK, key, where);
+}
+// What is made (matter.js): its word, the domain it is of, and what must be
+// true of a thing for it to be called so.
+const LEXICON = {}, TINTS = rows(TINTS_), tint = tags => parseInt(TINTS.find(([tag]) => tags.includes(tag))?.[1] ?? 'd0c0a0', 16);
+let domain_ = '';
+for (const [head, pinyin, en, tags, traits] of rows(WORDS_)) {
+  if (head === '==') { domain_ = pinyin; continue; }
+  const { key, zh, glyph } = headed(head);
+  LEXICON[key] = { domain: domain_, tags: tags.split('.') };
+  THING[key] = { key, ...noun(zh, pinyin, spaced(en)), glyph, color: tint(LEXICON[key].tags), ...like(traits) };
 }
 for (const place in STOCK) STOCK[place] = STOCK[place].map(e => e.key);
 const WHO = { me: { ...noun('你', 'nǐ', 'you'), glyph: '我', tone: 'plain', color: 0xffffff } };
@@ -1379,6 +1234,8 @@ const talks = one => WHO[one.who].person && !hostile(one.who);
 const GROUNDS = Object.values(GROUND), THINGS = [null, ...Object.values(THING)];
 GROUNDS.forEach((g, n) => g.n = n);
 THINGS.forEach((t, n) => t && (t.n = n));
+// A thing as a tile shows it: by its one character.
+const SHOWN_AS = THINGS.map(t => t && (t.glyph === t.zh ? t : { ...t, zh: t.glyph }));
 
 // One of a list by how common each is; `roll` from 0 to 1.
 function drawn_(list, roll) {

@@ -1,0 +1,1041 @@
+// What things are made of, what is done to them, and what they are called: all
+// of it lines that grammar.js reads. To add a subject to the world is to write
+// its lines here: where its stuff is had, the work that is done to it, and the
+// words that are true of what comes out.
+//
+// A type of thing is its form and whatever else is true of it: `cloth.hemp`.
+
+// ------------------------------------------------------------ stuff
+// Word, name, type, and the things or grounds on the map that it is had from.
+const SOURCES_ = `
+  // For cloth.
+  桑叶   mulberry_leaves      leaf.silk           mulberry
+  柞     oak_leaves           leaf.silk.tussah    柞
+  柘     thorn_leaves         leaf.silk.thorn     柘
+  大麻   hemp                 stalk.hemp          hemp,苴
+  苎麻   ramie                stalk.ramie         苎
+  葛     kudzu                stalk.kudzu         葛
+  甘蕉   banana_stems         stalk.banana        banana
+  棉铃   cotton_bolls         boll.cotton         cotton
+  羊毛   wool                 fleece.wool         fold
+  棕榈   palm_fibre           coir                palm,榈
+  灯心草 rushes               rushes              蔺
+  蓝     indigo_plants        dyeplant.blue       蓝
+  茜草   madder               dyestuff.red        madder
+  红花   safflower            dyestuff.red        safflower
+  苏木   sappanwood           dyestuff.red        sappan
+  紫草   gromwell             dyestuff.purple     gromwell
+  栀子   gardenia_pods        dyestuff.yellow     栀
+  槐花   pagoda-tree_buds     dyestuff.yellow     pagodaTree
+  黄栌   smoke-tree_wood      dyestuff.yellow     smoketree
+  橡子   acorns               dyestuff.black      oak
+  漆     lacquer              lacquer             lacquer
+  毛皮   pelts                fur                 夹
+  // For metal.
+  铁矿   iron_ore             ore.iron            iron
+  铜矿   copper_ore           ore.copper          copper
+  锡矿   tin_ore              ore.tin             tin
+  铅矿   lead_ore             ore.lead            lead
+  银矿   silver_ore           ore.silver          silver
+  金矿   gold_ore             ore.gold            gold
+  朱砂   cinnabar             ore.cinnabar        cinnabar
+  炉甘石 calamine             ore.calamine        calamine
+  // For what the work is done with.
+  陶土   clay                 clay                clay
+  石头   boulders             boulder             boulder
+  竹子   bamboo               bamboo              bamboo,篁
+  松木   pine_wood            wood                pine
+  榆木   elm_wood             wood                elm
+  樟木   camphor_wood         wood                camphor
+  楠木   nanmu_wood           wood                nanmu
+  // Grain, beans and what else is sown.
+  小麦   wheat                grain.wheat         wheat
+  荞麦   buckwheat            grain.buckwheat     荞
+  青稞   highland_barley      grain.barley        barley
+  稻谷   unhusked_rice        paddy.rice          rice,粳,籼,禾
+  糯米   sticky_rice          grain.glutinous     糯
+  粟     millet               paddy.millet        millet,稷
+  黍米   broomcorn_millet     grain.broomcorn     黍,秬
+  高粱   sorghum              grain.sorghum       粱
+  黄豆   soybeans             pulse.soy           beans
+  绿豆   mung_beans           pulse.mung          mung
+  豌豆   peas                 pulse.pea           pea
+  芝麻   sesame               seed.sesame         sesame
+  甘蔗   sugar_cane           cane                蔗
+  白菜   cabbage              veg.cabbage         greens
+  萝卜   radishes             veg.radish          萝
+  芥菜   leaf_mustard         veg.mustard         芥
+  菠菜   spinach              veg.spinach         菠
+  韭菜   chives               veg.chives          chives
+  葱     scallions            veg.scallion        scallion
+  蒜     garlic               veg.garlic          garlic
+  茄子   aubergines           veg.aubergine       茄
+  黄瓜   cucumbers            veg.cucumber        melon
+  芹菜   celery               veg.celery          芹
+  莴苣   lettuce              veg.lettuce         莴
+  苋菜   amaranth             veg.amaranth        苋
+  葵     mallow               veg.mallow          sunflower
+  瓠子   gourds               veg.gourd           瓠
+  芋头   taro                 root.taro           芋
+  莲藕   lotus_root           root.lotus          藕,lotus
+  生姜   ginger               spice.ginger        ginger
+  花椒   Sichuan_pepper       spice.pepper        椒
+  茴香   fennel               spice.fennel        茴
+  // What the wild gives.
+  箬     bamboo_leaves        wrap                箬
+  蕨菜   fern_shoots          veg.fern            fern
+  竹笋   bamboo_shoots        veg.bamboo          笋
+  荠菜   shepherd's_purse     veg.purse           purse
+  蘑菇   mushrooms            veg.mushroom        mushroom,蘑
+  茯苓   poria                veg.poria           苓
+  菱角   water_caltrops       nut.caltrop         caltrop
+  芡实   foxnuts              nut.foxnut          芡
+  莲子   lotus_seeds          nut.lotus           lotus,荷,蕖
+  栗子   chestnuts            nut.chestnut        chestnut
+  榛子   hazelnuts            nut.hazel           榛
+  松子   pine_nuts            nut.pine            pine
+  桃子   peaches              fruit.peach         peach
+  李子   plums                fruit.damson        李
+  杏子   apricots             fruit.apricot       apricot
+  梅子   sour_plums           fruit.plum          plum
+  梨子   pears                fruit.pear          pear
+  柿子   persimmons           fruit.persimmon     persimmon
+  枣子   jujubes              fruit.jujube        jujube
+  荔枝   lychees              fruit.lychee        lychee
+  橘子   tangerines           fruit.tangerine     tangerine
+  柚子   pomelos              fruit.pomelo        pomelo
+  橙子   oranges              fruit.orange        橙
+  枇杷   loquats              fruit.loquat        枇
+  石榴   pomegranates         fruit.pomegranate   榴
+  樱桃   cherries             fruit.cherry        cherry
+  山楂   haws                 fruit.haw           楂
+  桑椹   mulberries           fruit.mulberry      mulberry
+  椰子   coconuts             fruit.coconut       coconut
+  甘蕉   bananas              fruit.banana        banana
+  葡萄   grapes               fruit.grape         葡
+  // Beasts, fish, bees and the sea.
+  猪     pigs                 animal.pork         pigsty
+  羊     sheep                animal.mutton       fold
+  牛     cattle               animal.beef         byre
+  鸡     fowl                 animal.chicken      窝
+  鹿     deer                 animal.venison      夹
+  兔     hares                animal.hare         罝
+  鸡蛋   hen's_eggs           egg.chicken         窝
+  鸭蛋   duck_eggs            egg.duck            窝
+  羊奶   ewes'_milk           milk.ewe            fold
+  牛乳   cows'_milk           milk.cow            byre
+  鱼     fish                 catch               笱,罾,筌
+  虾     shrimps              shrimp              罾
+  蟹     crabs                crab                笱
+  蜂蜜   honey                honey               hive
+  黄蜡   beeswax              wax                 hive
+  卤水   brine                brine               saltpan
+  岩盐   rock_salt            salt.rock           salt
+`;
+
+// ------------------------------------------------------------ work
+// Verb, how it is said when done, the tools it is done at (`=`: it is done
+// where the thing stands), what it is done to (all that is joined by `+`; `^`
+// hands down what it is), what comes of it (`/`: any of them; `-` is true no
+// more), and how great an art it is: 0 anybody's, 3 a secret of few. A tag with
+// `~` is whom it is for, or when.
+const WORKS_ = `
+  // Silk.
+  养     raised        =          leaf.silk                                worm                                                              1
+  养     raised        silkworm   leaf.silk                                cocoon                                                            1
+  缫     reeled        缫车       cocoon                                   yarn.raw                                                          1
+  煮     boiled_open   stove      cocoon.!tussah.!thorn                    floss                                                             1
+  练     scoured       stove      yarn.silk.raw.!tussah.!thorn             yarn.cooked.-raw                                                  2
+  练     scoured       stove      cloth.silk.tabby.!dyed                   cloth.white.dyed                                                  2
+  染     dyed          dye        yarn.cooked.!dyed+^dyestuff              yarn.dyed                                                         2
+  搓     twisted       纺车       yarn.silk.raw.!tussah                    string.-raw                                                       2
+  搓     twisted       纺车       yarn.cooked.!dyed                        thread.-cooked                                                    1
+  搓     twisted       纺车       leafmetal.gold+yarn.cooked.!dyed         goldthread                                                        3
+  // Every other fibre.
+  弹     bowed         绷弓       boll                                     wadding                                                           1
+  绩     joined        纺车       stalk                                    yarn                                                              1
+  纺     spun          纺车       combed                                   yarn                                                              1
+  纺     spun          纺车       floss                                    yarn.waste                                                        1
+  搓     twisted       纺车       stalk.hemp                               thread/rope                                                       1
+  搓     twisted       纺车       coir                                     rope                                                              1
+  擀     rolled        mat        fleece                                   felt                                                              1
+  结     knotted       shuttle    thread.hemp                              net                                                               1
+  // Cloth.
+  织     woven         loom       yarn.!raw.!cooked                        cloth.tabby                                                       1
+  织     woven         loom       yarn.wool                                rug                                                               2
+  织     woven         loom       yarn.raw.!tussah                         cloth.tabby.-raw/cloth.gauze.-raw                                 1
+  织     woven         loom       yarn.raw.tussah                          cloth.pongee.-raw                                                 1
+  织     woven         loom       yarn.raw.!tussah.!thorn                  cloth.crepe.-raw                                                  2
+  织     woven         花机       yarn.raw.!tussah.!thorn                  cloth.figured.-raw                                                2
+  织     woven         花机       yarn.cooked.dyed                         cloth.satin.-cooked/cloth.brocade.-cooked                         2
+  织     woven         花机       yarn.cooked.dyed+goldthread              cloth.brocade.gilt.-cooked                                        3
+  织     woven         loom       yarn.cooked.dyed                         cloth.tapestry.-cooked                                            3
+  沤     steeped       dye        dyeplant                                 dyestuff                                                          1
+  染     dyed          dye        cloth.tabby.!dyed.!wool.!waste+^dyestuff cloth.dyed                                                        1
+  染     dyed          dye        cloth.gauze.!dyed+^dyestuff              cloth.dyed                                                        2
+  染     dyed          dye        cloth.cotton.tabby.!dyed+^dyestuff.blue  cloth.flowered.dyed                                               2
+  染     dyed          dye        cloth.cotton.tabby.!dyed+^dyestuff.blue+wax cloth.batik.dyed                                               3
+  染     dyed          dye        cloth.silk.tabby.!dyed+^dyestuff         cloth.clamped.dyed.-tabby                                         3
+  漂     bleached      盆         cloth.plant.tabby.!dyed                  cloth.white.dyed                                                  1
+  绣     embroidered   绷子       cloth.satin/cloth.gauze.!dyed            cloth.embroidered                                                 2
+  涂     oiled         桶         cloth.hemp.tabby.!dyed+oil               oilcloth                                                          1
+  涂     lacquered     桶         cloth.hemp.tabby.!dyed+lacquer           lacquercloth                                                      2
+  // Cut and sewn.
+  缝     sewn          剪刀       cloth.plant.tabby.!patterned             garment.shirt/garment.trousers/garment.skirt/curtain/quilt        1
+  缝     sewn          剪刀       cloth.plant.tabby.!dyed                  headcloth/sack/wrapper/towel/apron/sock/pillow/satchel/belt       1
+  缝     sewn          剪刀       cloth.hemp.tabby.!dyed                   garment.coarse.~poor/garment.mourning.~mourning/sail.~boat/tent.~camp  1
+  缝     sewn          剪刀       cloth.wool                               garment.coarse.~poor                                              1
+  缝     sewn          剪刀       cloth.cotton.tabby+wadding               garment.padded/quilt.padded                                       1
+  缝     sewn          剪刀       cloth.silk.tabby+floss                   garment.padded/quilt                                              2
+  缝     sewn          剪刀       cloth.patterned.plant                    garment.skirt/wrapper/curtain                                     2
+  缝     sewn          剪刀       cloth.silk.tabby.!waste                  garment.robe/garment.skirt/garment.trousers/kerchief              2
+  缝     sewn          剪刀       cloth.silk.tabby.dyed.!white             garment.bodice.~woman/garment.vest.~woman/garment.shawl.~woman    2
+  缝     sewn          剪刀       cloth.silk.waste                         garment.robe/quilt                                                1
+  缝     sewn          剪刀       cloth.pongee                             garment.robe                                                      1
+  缝     sewn          剪刀       cloth.gauze                              garment.light/garment.skirt/kerchief/sock/curtain                 2
+  缝     sewn          剪刀       cloth.gauze.black                        hat.~official                                                     2
+  缝     sewn          剪刀       cloth.tabby.black                        hat.~man/hat.~scholar                                             1
+  缝     sewn          剪刀       cloth.plant.white                        garment.robe.~scholar                                             1
+  缝     sewn          剪刀       cloth.plant.tabby.yellow                 garment.robe.~monk                                                1
+  缝     sewn          剪刀       cloth.plant.tabby.black                  garment.robe.~monk                                                1
+  缝     sewn          剪刀       cloth.plant.tabby.blue                   garment.robe.~daoist                                              1
+  缝     sewn          剪刀       cloth.plant.tabby.red                    garment.robe.~soldier                                             1
+  缝     sewn          剪刀       cloth.silk.tabby.red                     garment.robe.~official/veil.~bride                                2
+  缝     sewn          剪刀       cloth.silk.tabby.purple                  garment.robe.~official                                            2
+  缝     sewn          剪刀       cloth.figured                            garment.robe/garment.skirt                                        2
+  缝     sewn          剪刀       cloth.satin                              garment.robe                                                      2
+  缝     sewn          剪刀       cloth.brocade                            garment.robe/pouch/curtain                                        2
+  缝     sewn          剪刀       cloth.brocade.yellow                     garment.robe.~king                                                3
+  缝     sewn          剪刀       cloth.embroidered                        shoe/purse/curtain/ball/garment.stole.~bride/garment.robe.~court  2
+  缝     sewn          剪刀       cloth.tabby.dyed.!white                  banner/streamer.~temple/banner.~inn                               1
+  缝     sewn          剪刀       cloth.silk.tabby.!dyed+bamboo            fan                                                               2
+  缝     sewn          剪刀       felt                                     hat/hat.brim/boot/tent.~steppe                                    1
+  缝     sewn          剪刀       fur                                      garment.fur                                                       2
+  裁     cut           剪刀       cloth.plant.tabby.!dyed                  scrap                                                             1
+  缝     sewn          剪刀       scrap                                    garment.patched.~poor                                             1
+  缝     sewn          剪刀       scrap+thread.hemp                        shoe                                                              1
+  编     plaited       柴刀       rope.hemp                                shoe.rope                                                         1
+  编     plaited       柴刀       rushes                                   raincape                                                          1
+  写     written       writing_brush cloth.silk.tabby.!dyed.!waste         letter.~old                                                       3
+  画     painted       writing_brush cloth.silk.tabby.!dyed.!waste         picture.~old                                                      3
+  // Out of the rock.
+  炼     smelted       forge      ore.!iron.!cinnabar.!calamine            ingot                                                             1
+  炼     smelted       forge      ore.iron                                 ingot.pig                                                         1
+  炼     roasted       forge      ore.cinnabar                             quicksilver                                                       2
+  炼     smelted       =          ore.iron                                 slag                                                              1
+  炼     smelted       =          ore.copper                               slag                                                              1
+  搅     stirred       forge      ingot.pig                                ingot.wrought.-pig                                                1
+  炼     fused         forge      ingot.wrought+ingot.pig                  ingot.steel.-wrought                                              2
+  锻     forged        anvil      ingot.steel.!hundred                     ingot.hundred                                                     3
+  熔     melted_together 坩埚     ingot.copper+ingot.tin                   ingot.bronze.-copper                                              1
+  熔     melted_together 坩埚     ingot.copper+ore.calamine                ingot.brass.-copper                                               2
+  熔     melted_together 坩埚     ingot.tin+ingot.lead                     ingot.pewter.-tin                                                 1
+  铸     cast          模子       ingot.pig                                pot.-pig/cauldron.-pig/griddle.-pig/brazier.-pig/tool.plough.~farm.-pig 1
+  铸     cast          模子       ingot.pig                                ox.~river.-pig                                                    3
+  铸     cast          模子       ingot.bronze                             mirror/bell/censer/ding/handbell/coin                             1
+  铸     cast          模子       ingot.bronze                             bronzedrum/instrument                                             3
+  铸     cast          模子       ingot.brass                              kettle/candlestick/handwarmer/coin                                2
+  铸     cast          模子       ingot.copper                             kettle/statue.~temple/seal.~official                              2
+  铸     cast          模子       ingot.pewter                             ware/lampstand/candlestick                                        1
+  铸     cast          炉渣       ore.copper+ore.tin                       gui.~old/yi.~old/ewer.~old/bellset.~old/mirror.~old/coin.~old/knifemoney.~old/hookclasp.~old/weapon.dagger-axe.~old 1
+  锻     forged        anvil      ingot.wrought                            tool.hoe.~farm/tool.sickle.~farm/tool.spade.~farm/tool.rake.~farm/tool.chopper/tool.axe/tool.hammer/tool.tongs 1
+  锻     forged        anvil      ingot.wrought                            tool.anvil/tool.nail/tool.chain/tool.lock/tool.plate/tool.firetongs/tool.striker/tool.needle 1
+  锻     forged        anvil      ingot.wrought                            tool.fishhook.~boat/tool.anchor.~boat/tool.stirrup.~steppe/tool.bit.~steppe/staff.~monk 1
+  锻     forged        anvil      ingot.wrought                            weapon.lance/weapon.pike/weapon.arrowhead/weapon.caltrop/weapon.mace/weapon.whip/weapon.truncheon/armour/armour.plate/helmet 1
+  锻     forged        anvil      ingot.wrought                            armour.mail                                                       3
+  锻     forged        anvil      ingot.steel.!hundred                     tool.knife/tool.scissors/tool.razor/tool.saw/tool.chisel/tool.file 1
+  锻     forged        anvil      ingot.steel                              weapon.sword                                                      1
+  锻     forged        anvil      ingot.steel.!hundred                     weapon.sabre/weapon.glaive/weapon.dagger/weapon.halberd/weapon.greataxe 1
+  锻     hammered      anvil      ingot.bronze                             gong/cymbals                                                      2
+  打     hammered      anvil      ingot.silver                             jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/dish/leafmetal 2
+  打     hammered      anvil      ingot.gold                               jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/jewel.pendant/leafmetal 2
+  打     hammered      anvil      ingot.gold                               jewel.phoenix.~court/jewel.crown.~court                           3
+  打     hammered      anvil      ingot.tin                                leafmetal                                                         1
+  锈     rusted        =          ingot.wrought                            rust                                                              0
+  // Grain and beans, pounded and ground.
+  舂     pounded       mortar     paddy                                    grain                                                             0
+  舂     hulled        mortar     paddy.rice                               bran/straw                                                        0
+  舂     pounded       mortar     grain.glutinous                          cake.pounded                                                      1
+  磨     ground        mill       grain.wheat/grain.glutinous              flour                                                             0
+  磨     ground        mill       grain.barley                             ration                                                            0
+  磨     ground        mill       stalk.kudzu/root.lotus/pulse.mung        starch                                                            1
+  泡     soaked        盆         pulse.soy/pulse.mung                     veg.sprout                                                        0
+  泡     soaked        盆         grain.wheat                              malt                                                              1
+  点     curdled       jar        pulse.soy                                curd                                                              1
+  晒     dried         mat        curd.soy.!done                           curd.dried                                                        1
+  冻     frozen        jar        curd.soy.!done                           curd.~winter.frozen                                               1
+  // Cooked.
+  蒸     steamed       蒸笼       flour.wheat                              bread.steamed                                                     0
+  蒸     steamed       蒸笼       flour.wheat+^meat.!done                  bread.steamed/bread.steamed.pinched                               0
+  蒸     steamed       蒸笼       flour.glutinous                          cake.steamed.~winter                                              0
+  蒸     steamed       蒸笼       grain.broomcorn                          cake.steamed                                                      0
+  蒸     steamed       蒸笼       flour.wheat+fruit.jujube.!done           cake.steamed.jujube                                               1
+  煮     boiled        stove      grain.!wheat.!glutinous                  porridge                                                          0
+  煮     boiled        stove      grain.rice/grain.millet                  meal                                                              0
+  煮     boiled        stove      grain.rice+pulse                         porridge.beans/porridge.beans.~winter                             0
+  煮     boiled        stove      flour.wheat                              noodles/noodles.soup/noodles.short/noodles.~summer                0
+  煮     boiled        stove      flour.wheat+^meat.!done                  dumpling/dumpling.pinched                                         0
+  煮     boiled        stove      flour.glutinous                          ball/ball.~spring                                                 0
+  煮     boiled        stove      grain.glutinous+wrap                     zongzi.~summer                                                    0
+  煮     boiled        stove      veg.!done                                soup                                                              0
+  煮     boiled        stove      root                                     soup                                                              0
+  煮     boiled        stove      meat.!done                               soup                                                              0
+  煮     boiled        stove      meat.pork.!done                          meat.boiled                                                       0
+  烤     roasted       stove      meat.!done                               meat.roast/meat.roast.skewered                                    0
+  炒     parched       stove      grain.rice                               ration.parched                                                    0
+  炒     parched       stove      grain.wheat                              ration.parched                                                    0
+  炒     parched       stove      grain.millet                             ration                                                            0
+  晒     dried         mat        meal.rice                                ration                                                            0
+  炸     fried         stove      flour.wheat+oil                          snack/snack.twisted/snack.~spring                                 0
+  烙     baked         鏊子       flour.wheat                              bread.baked/bread.baked.~spring                                   0
+  烙     baked         鏊子       flour.wheat+seed.sesame                  bread.baked.sesame/bread.baked.sesame.big                         1
+  烙     baked         鏊子       flour.wheat+sugar                        bread.baked.sweet/cake.moon.~autumn                               1
+  // Meat, fish and milk.
+  宰     butchered     砧板       animal                                   meat                                                              1
+  宰     butchered     砧板       animal.mutton                            offal.head                                                        1
+  宰     butchered     砧板       animal.pork                              offal.foot                                                        1
+  宰     cleaned       砧板       catch                                    fish                                                              0
+  切     chopped       砧板       meat.pork.!done                          meat.minced                                                       1
+  切     sliced        砧板       fish.!done                               fish.raw                                                          1
+  腌     salted        瓮         meat.!done+salt                          meat.salted/meat.salted.~winter                                   1
+  腌     salted        瓮         meat.pork.!done+salt                     meat.salted.leg                                                   2
+  腌     salted        瓮         fish.!done+salt                          fish.salted/fish.salted.pressed                                   1
+  腌     salted        瓮         egg.duck.!done+salt                      egg.salted                                                        1
+  腌     limed         瓮         egg.duck.!done                           egg.limed                                                         2
+  腌     salted        瓮         veg.!done.!wildveg+salt                  pickle/pickle.sour                                                1
+  腌     steeped       酱缸       veg.!done.!wildveg+sauce.soy             pickle.sauced                                                     1
+  晒     dried         mat        meat.!done                               meat.dried                                                        1
+  晒     dried         mat        fish.!done                               fish.dried/fish.dried.split.~boat                                 0
+  晒     dried         mat        shrimp                                   shrimp.dried                                                      0
+  晒     dried         mat        veg.!done                                veg.dried                                                         0
+  晒     dried         mat        spice.ginger.!done                       spice.dried                                                       0
+  晒     dried         mat        noodles.!done                            noodles.dried                                                     1
+  晒     dried         mat        fruit.drying.!done                       fruit.dried                                                       0
+  熏     smoked        stove      fruit.plum.!done                         fruit.smoked                                                      1
+  渍     steeped       罐子       fruit.sweet.!done+honey                  fruit.honeyed                                                     2
+  发酵   fermented     酱缸       pulse.soy+salt                           sauce/soysauce/beans.black                                        1
+  发酵   fermented     酱缸       flour.wheat+salt                         sauce                                                             1
+  发酵   fermented     酱缸       meat.!done+salt                          sauce                                                             1
+  发酵   fermented     酱缸       shrimp+salt                              sauce.shrimp                                                      1
+  发酵   fermented     酱缸       crab+salt                                sauce.crab                                                        1
+  发酵   fermented     瓮         curd.soy.!done+salt                      curd.fermented                                                    2
+  发酵   soured        瓮         milk                                     dairy                                                             0
+  发酵   moulded       mat        grain.wheat                              starter                                                           1
+  搅     churned       瓮         dairy.!pressed.!skin                     butter                                                            1
+  熬     simmered      stove      milk                                     dairy.skin                                                        0
+  点     curdled       jar        milk                                     dairy.pressed                                                     1
+  // Salt, sweet, sour and oil.
+  熬     boiled_down   stove      brine                                    salt                                                              1
+  榨     pressed       榨         cane                                     juice                                                             1
+  熬     boiled_down   stove      juice                                    sugar.brown                                                       1
+  熬     refined       stove      sugar.brown                              sugar.white.-brown/sugar.rock.-brown                              3
+  熬     boiled_down   stove      malt+grain.glutinous                     sugar.malt                                                        1
+  榨     pressed       榨         seed.sesame/pulse.soy                    oil                                                               1
+  熬     rendered      stove      meat.pork.!done                          fat                                                               0
+  酿     brewed        瓮         brewing+starter                          wine                                                              1
+  酿     soured        瓮         brewing+starter                          vinegar                                                           1
+  酿     brewed        瓮         fruit.grape.!done                        wine                                                              1
+  // What the work is done with.
+  锯     sawn          saw        wood                                     machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.box/machine.granary/machine.ladle 1
+  锯     sawn          saw        wood                                     machine.drawloom                                                  2
+  编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense 1
+  凿     hewn          chisel     boulder                                  stone.mill/stone.mortar/stone.roller                                     1
+  烧     fired         kiln       clay                                     crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould 1
+  烧     burnt         kiln       wood                                     fuel                                                              1
+  砌     built         =          clay                                     hearth/furnace                                                    0
+`;
+
+// ------------------------------------------------------------ kinds
+// A group, and the tags that are of it.
+const KINDS_ = `
+  plant      hemp ramie kudzu banana cotton
+  patterned  flowered batik
+  combed     fleece wadding
+  flesh      pork mutton beef chicken venison hare
+  done       salted dried roast boiled minced raw smoked honeyed fermented sprout limed frozen
+  brewing    grain
+  sweet      jujube lychee plum apricot peach
+  drying     persimmon jujube grape tangerine apricot lychee
+  wildveg    fern purse mushroom poria
+  meatless   porridge meal noodles bread soup curd cake
+  cooked     porridge meal noodles bread soup dumpling cake snack ball zongzi roast boiled raw
+  fresh      porridge meal noodles soup dumpling ball roast boiled raw milk
+  kept       pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse
+  wear       garment hat headcloth shoe boot sock belt raincape
+  linen      towel kerchief apron wrapper sack satchel purse pouch
+  bedding    quilt pillow rug
+  arms       weapon armour helmet
+  crockery   crock basket pot kettle dish ware
+  ware       cloth wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake
+`;
+
+// ------------------------------------------------------------ words
+// Under each domain: key:word*character on the map, reading, name, what must
+// be true of a thing for it to be called so, and what it is like. The key is the
+// word where none is given, and the character its last. The words, readings and
+// senses are those of the evidence for this round; the few that are not are in
+// cedict.js: 粟 肉 酒 米酒 葡萄酒.
+const WORDS_ = `
+  == cloth
+  // Silk, from the worm to the thread.
+  silkworm:蚕     cán            silkworms                    worm                               blocks
+  野蚕             yěcán          wild_silkworms               worm.tussah                        blocks
+  cocoon:蚕茧      cánjiǎn        cocoons                      cocoon                             blocks
+  silk:丝         sī             silk                         yarn.silk                          blocks
+  柞蚕丝            zuòcánsī       tussah_silk                  yarn.silk.tussah                   blocks
+  柘丝*柘           zhèsī          thorn-fed_silk               yarn.silk.thorn                    blocks
+  生丝             shēngsī        raw_silk                     yarn.silk.raw                      blocks
+  熟丝             shúsī          boiled_silk                  yarn.silk.cooked                   blocks
+  丝绵             sīmián         silk_floss                   floss.silk                         -
+  // Other fibres.
+  羊毛             yángmáo        wool                         fleece                             -
+  棉絮             miánxù         cotton_wadding               wadding.cotton                     -
+  绒线*绒           róngxiàn       woollen_yarn                 yarn.wool                          -
+  棉纱             miánshā        cotton_yarn                  yarn.cotton                        -
+  缕              lǚ             yarn                         yarn                               -
+  线              xiàn           thread                       thread                             -
+  麻线             máxiàn         hemp_thread                  thread.hemp                        -
+  丝线             sīxiàn         silk_thread                  thread.silk                        -
+  金线             jīnxiàn        gold_thread                  goldthread                         -
+  琴弦             qínxián        zither_string                string.silk                        -
+  麻绳             máshéng        hemp_rope                    rope.hemp                          -
+  棕绳             zōngshéng      palm_rope                    rope.coir                          -
+  绳              shéng          rope                         rope                               -
+  // Cloth, by its fibre, weave and dye.
+  cloth:布        bù             cloth                        cloth.plant                        blocks
+  麻布             mábù           hemp_cloth                   cloth.hemp                         blocks
+  夏布*夏           xiàbù          ramie_cloth                  cloth.ramie                        blocks
+  葛布*葛           gébù           kudzu_cloth                  cloth.kudzu                        blocks
+  蕉布*蕉           jiāobù         banana-fibre_cloth           cloth.banana                       blocks
+  棉布*棉           miánbù         cotton_cloth                 cloth.cotton                       blocks
+  白布*白           báibù          plain_white_cloth            cloth.plant.white                  blocks
+  花布*花           huābù          patterned_cloth              cloth.flowered                     blocks
+  蜡染*蜡           làrǎn          batik                        cloth.batik                        blocks
+  褐              hè             coarse_woollen_cloth         cloth.wool                         blocks
+  satin:绸        chóu           light_silk                   cloth.silk                         blocks
+  绢              juàn           plain_silk                   cloth.silk.tabby                   blocks
+  练              liàn           white_silk                   cloth.silk.tabby.white             blocks
+  绵绸             miánchóu       rough_silk_of_waste_floss    cloth.silk.waste                   blocks
+  罗              luó            silk_gauze                   cloth.silk.gauze                   blocks
+  绉纱*绉           zhòushā        crepe                        cloth.silk.crepe                   blocks
+  绫              líng           damask                       cloth.silk.figured                 blocks
+  缎              duàn           satin                        cloth.silk.satin                   blocks
+  锦              jǐn            brocade                      cloth.silk.brocade                 blocks
+  织金锦*金          zhījīnjǐn      gold_brocade                 cloth.silk.brocade.gilt            blocks
+  缂丝*缂           kèsī           silk_tapestry                cloth.silk.tapestry                blocks
+  夹缬             jiáxié         clamp-dyed_silk              cloth.silk.clamped                 blocks
+  刺绣             cìxiù          embroidery                   cloth.silk.embroidered             blocks
+  毡              zhān           felt                         felt                               blocks
+  毯子*毯           tǎnzi          blanket                      rug                                -
+  油布             yóubù          oiled_cloth                  oilcloth                           blocks
+  漆布*漆           qībù           varnished_cloth              lacquercloth                       blocks
+  布头             bùtóu          scraps_of_cloth              scrap                              -
+  // Dyes.
+  蓝靛             lándiàn        indigo                       dyestuff.blue                      blocks
+  // What is worn.
+  衣裳             yīshang        clothes                      garment                            -
+  布衫             bùshān         cloth_shirt                  garment.shirt                      -
+  白衣             báiyī          white_clothes                garment.shirt.white                -
+  麻衣             máyī           hemp_shirt                   garment.shirt.hemp                 -
+  短褐             duǎnhé         short_coat_of_coarse_cloth   garment.coarse                     -
+  丧服*丧           sāngfú         mourning_clothes             garment.mourning                   -
+  棉袄             mián'ǎo        padded_cotton_jacket         garment.padded.cotton              -
+  绵衣             miányī         coat_padded_with_floss       garment.padded.silk                -
+  百衲衣*衲          bǎinàyī        garment_of_patches           garment.patched                    -
+  裙              qún            skirt                        garment.skirt                      -
+  罗裙             luóqún         gauze_skirt                  garment.skirt.gauze                -
+  石榴裙*榴          shíliúqún      pomegranate-red_skirt        garment.skirt.silk.red             -
+  裤              kù             trousers                     garment.trousers                   -
+  纨绔             wánkù          silk_trousers                garment.trousers.silk              -
+  罗衣             luóyī          gauze_dress                  garment.light                      -
+  袍              páo            gown                         garment.robe                       -
+  龙袍*龙           lóngpáo        dragon_robe                  garment.robe.~king                 -
+  蟒袍*蟒           mǎngpáo        robe_of_the_high_court       garment.robe.~court                -
+  锦袍             jǐnpáo         brocade_gown                 garment.robe.brocade               -
+  襕衫*襕           lánshān        scholar's_white_gown         garment.robe.~scholar              -
+  袈裟*袈           jiāshā         monk's_robe                  garment.robe.~monk                 -
+  直裰             zhíduō         plain_black_robe             garment.robe.~monk.black           -
+  道袍             dàopáo         Daoist_robe                  garment.robe.~daoist               -
+  战袍             zhànpáo        battle_robe                  garment.robe.~soldier              -
+  公服             gōngfú         court_robe                   garment.robe.~official             -
+  抹胸             mòxiōng        bodice                       garment.bodice                     -
+  比甲*比           bǐjiǎ          long_sleeveless_jacket       garment.vest                       -
+  披帛*披           pībó           long_silk_scarf              garment.shawl                      -
+  霞帔             xiápèi         bride's_embroidered_stole    garment.stole                      -
+  裘              qiú            fur_coat                     garment.fur                        -
+  蓑衣*蓑           suōyī          rush_raincoat                raincape                           -
+  头巾             tóujīn         head_cloth                   headcloth                          -
+  幞头*幞           fútóu          black_head_cloth             hat.~man                           -
+  幅巾             fújīn          scholar's_cap                hat.~scholar                       -
+  乌纱帽*纱          wūshāmào       official's_black_gauze_hat   hat.~official                      -
+  毡帽             zhānmào        felt_hat                     hat.wool                           -
+  毡笠             zhānlì         broad_felt_hat               hat.wool.brim                      -
+  盖头*盖           gàitou         bride's_veil                 veil                               -
+  腰带             yāodài         belt                         belt                               -
+  布袜             bùwà           cloth_socks                  sock                               -
+  罗袜             luówà          gauze_socks                  sock.gauze                         -
+  布鞋             bùxié          cloth_shoes                  shoe                               -
+  麻鞋             máxié          hemp_shoes                   shoe.rope                          -
+  绣鞋             xiùxié         embroidered_shoes            shoe.embroidered                   -
+  毡靴             zhānxuē        felt_boots                   boot                               -
+  // What is carried, and what is hung.
+  手巾             shǒujīn        hand_towel                   towel                              -
+  手帕             shǒupà         handkerchief                 kerchief                           -
+  罗帕             luópà          gauze_kerchief               kerchief.gauze                     -
+  围裙             wéiqún         apron                        apron                              -
+  布袋             bùdài          cloth_sack                   sack                               -
+  包袱             bāofu          wrapping_cloth               wrapper                            -
+  褡裢*褡           dālian         double_pouch                 satchel                            -
+  荷包*荷           hébāo          embroidered_purse            purse                              -
+  锦囊             jǐnnáng        brocade_bag                  pouch                              -
+  绣球             xiùqiú         embroidered_ball             ball                               -
+  纨扇             wánshàn        round_silk_fan               fan                                -
+  被子*被           bèizi          quilt                        quilt                              -
+  棉被             miánbèi        cotton_quilt                 quilt.padded.cotton                -
+  枕头*枕           zhěntou        pillow                       pillow                             -
+  门帘             ménlián        door_curtain                 curtain                            -
+  纱帐             shāzhàng       gauze_bed_curtain            curtain.gauze                      -
+  锦帐             jǐnzhàng       brocade_curtain              curtain.brocade                    -
+  绣帘             xiùlián        embroidered_curtain          curtain.embroidered                -
+  banner:旗       qí             flag                         banner                             blocks
+  酒旗             jiǔqí          wine_flag                    banner.~inn                        blocks
+  幡              fān            temple_banner                streamer                           blocks
+  布帆             bùfān          cloth_sail                   sail                               blocks
+  tent:帐篷        zhàngpeng      tent                         tent                               blocks
+  穹庐             qiónglú        felt_yurt                    tent.wool                          blocks
+  net:渔网         yúwǎng         fishing_net                  net                                -
+  帛书*帛           bóshū          writing_on_silk              letter                             -
+  帛画             bóhuà          painting_on_silk             picture                            -
+  // What cloth is made with.
+  缫车*缫           sāochē         silk_reel                    machine.reel                       blocks
+  纺车*纺           fǎngchē        spinning_wheel               machine.wheel                      blocks
+  loom:织机        zhījī          loom                         machine.loom                       blocks
+  花机             huājī          drawloom                     machine.drawloom                   blocks
+  绷弓             bēnggōng       cotton_bow                   machine.bow                        -
+  绷子*绷           bēngzi         embroidery_frame             machine.hoop                       -
+  shuttle:梭      suō            shuttle                      machine.shuttle                    -
+  衣架             yījià          clothes_rack                 machine.rack                       blocks
+  熏笼             xūnlóng        scenting_basket              basket.incense                     blocks
+  dye:染缸*染       rǎngāng        dye_vat                      crock.dye                          blocks
+  剪刀*剪           jiǎndāo        scissors                     tool.scissors                      -
+  针              zhēn           needle                       tool.needle                        -
+  == metal
+  // Out of the furnace.
+  生铁             shēngtiě       pig_iron                     ingot.iron.pig                     blocks
+  熟铁             shútiě         wrought_iron                 ingot.iron.wrought                 blocks
+  钢              gāng           steel                        ingot.iron.steel                   blocks
+  百炼钢*炼          bǎiliàngāng    hundredfold_steel            ingot.iron.steel.hundred           blocks
+  红铜             hóngtóng       copper                       ingot.copper                       blocks
+  青铜             qīngtóng       bronze                       ingot.bronze                       blocks
+  黄铜             huángtóng      brass                        ingot.brass                        blocks
+  锡              xī             tin                          ingot.tin                          blocks
+  铅              qiān           lead                         ingot.lead                         blocks
+  锡镴             xīlà           pewter                       ingot.pewter                       blocks
+  银锭             yíndìng        silver_ingot                 ingot.silver                       -
+  金锭             jīndìng        gold_ingot                   ingot.gold                         -
+  水银             shuǐyín        quicksilver                  quicksilver                        -
+  炉渣             lúzhā          slag                         slag                               blocks
+  铁锈             tiěxiù         rust                         rust                               -
+  charcoal:木炭    mùtàn          charcoal                     fuel                               blocks
+  金箔             jīnbó          gold_leaf                    leafmetal.gold                     -
+  银箔             yínbó          silver_leaf                  leafmetal.silver                   -
+  锡箔             xībó           tin_foil                     leafmetal.tin                      -
+  // Cast.
+  铁锅             tiěguō         iron_pot                     pot.iron                           -
+  釜              fǔ             cauldron                     cauldron                           blocks
+  鏊子*鏊           àozi           griddle                      griddle                            -
+  火盆             huǒpén         brazier                      brazier                            blocks,shines=2
+  plough:犁铧*犁    líhuá          ploughshare                  tool.plough                        -
+  铁牛             tiěniú         iron_ox                      ox                                 blocks
+  铜镜             tóngjìng       bronze_mirror                mirror                             -
+  菱花镜*菱          línghuājìng    old_flower-edged_mirror      mirror.~old                        -
+  bell:钟         zhōng          great_bell                   bell                               blocks
+  编钟             biānzhōng      set_of_bells                 bellset                            blocks
+  铜铃             tónglíng       bronze_bell                  handbell                           -
+  铜鼓             tónggǔ         bronze_drum                  bronzedrum                         blocks
+  censer:鼎       dǐng           bronze_censer                ding                               blocks,shines=3
+  簋              guǐ            bronze_food_vessel           gui                                blocks
+  彝器*彝           yíqì           sacrificial_vessel           yi                                 blocks
+  匜              yí             bronze_water_vessel          ewer                               -
+  香炉*香           xiānglú        incense_burner               censer                             shines=2
+  铜钱             tóngqián       copper_coins                 coin                               -
+  五铢钱*铢          wǔzhūqián      coins_of_the_Han             coin.~old                          -
+  刀币             dāobì          knife_money                  knifemoney                         -
+  铜像             tóngxiàng      bronze_figure                statue.copper                      blocks
+  铜印             tóngyìn        copper_seal                  seal                               -
+  仪:浑仪           húnyí          armillary_sphere             instrument                         blocks
+  铜壶             tónghú         copper_pot                   kettle                             -
+  烛台*烛           zhútái         candlestick                  candlestick                        -
+  灯台*灯           dēngtái        lampstand                    lampstand                          shines=3
+  手炉*手           shǒulú         hand_warmer                  handwarmer                         -
+  锡器*锡           xīqì           tinware                      ware.pewter                        -
+  // Forged.
+  锄头*锄           chútou         hoe                          tool.hoe                           -
+  镰刀*镰           liándāo        sickle                       tool.sickle                        -
+  铁锹             tiěqiāo        spade                        tool.spade                         -
+  耙              pá             rake                         tool.rake                          -
+  柴刀*柴           cháidāo        firewood_chopper             tool.chopper                       -
+  axe:斧头*斧       fǔtóu          axe                          tool.axe                           -
+  saw:锯          jù             saw                          tool.saw                           -
+  chisel:凿       záo            chisel                       tool.chisel                        -
+  hammer:铁锤      tiěchuí        hammer                       tool.hammer                        -
+  铁钳             tiěqián        tongs                        tool.tongs                         -
+  锉              cuò            file                         tool.file                          -
+  anvil:铁砧       tiězhēn        anvil                        tool.anvil                         blocks
+  坩埚*坩           gānguō         crucible                     crucible                           -
+  模子*模           múzi           mould                        mould                              blocks
+  铁钉             tiědīng        iron_nails                   tool.nail                          -
+  chain:铁链       tiěliàn        iron_chain                   tool.chain                         -
+  锁              suǒ            lock                         tool.lock                          -
+  鱼钩             yúgōu          fish_hook                    tool.fishhook                      -
+  铁锚             tiěmáo         iron_anchor                  tool.anchor                        blocks
+  马镫             mǎdèng         stirrup                      tool.stirrup                       -
+  马衔             mǎxián         bit                          tool.bit                           -
+  铁板             tiěbǎn         iron_plate                   tool.plate                         -
+  火箸             huǒzhù         fire_tongs                   tool.firetongs                     -
+  火镰             huǒlián        fire_striker                 tool.striker                       -
+  剃刀*剃           tìdāo          razor                        tool.razor                         -
+  knife:菜刀       càidāo         kitchen_knife                tool.knife                         -
+  锡杖             xīzhàng        ringed_staff                 staff                              -
+  sword:剑        jiàn           sword                        weapon.sword                       -
+  宝剑             bǎojiàn        precious_sword               weapon.sword.hundred               -
+  腰刀*腰           yāodāo         sabre                        weapon.sabre                       -
+  朴刀*朴           pōdāo          long-hilted_blade            weapon.glaive                      -
+  匕首*匕           bǐshǒu         dagger                       weapon.dagger                      -
+  枪              qiāng          spear                        weapon.lance                       -
+  spear:矛        máo            pike                         weapon.pike                        -
+  halberd:戟      jǐ             halberd                      weapon.halberd                     -
+  戈              gē             dagger-axe                   weapon.dagger-axe                  -
+  钺              yuè            battle-axe                   weapon.greataxe                    -
+  锏              jiǎn           iron_truncheon               weapon.truncheon                   -
+  铁鞭             tiěbiān        iron_whip                    weapon.whip                        -
+  骨朵             gǔduǒ          mace                         weapon.mace                        -
+  箭镞             jiànzú         arrowheads                   weapon.arrowhead                   -
+  铁蒺藜*蒺          tiějíli        iron_caltrops                weapon.caltrop                     -
+  armour:铠甲*铠    kǎijiǎ         armour                       armour                             blocks
+  铁甲             tiějiǎ         iron_mail                    armour.plate                       blocks
+  锁子甲            suǒzǐjiǎ       chain_mail                   armour.mail                        blocks
+  helmet:兜鍪      dōumóu         helmet                       helmet                             -
+  铜锣             tóngluó        gong                         gong                               -
+  铙钹             náobó          cymbals                      cymbals                            -
+  // Hammered of gold and silver.
+  簪子*簪           zānzi          hairpin                      jewel.hairpin                      -
+  金钗             jīnchāi        golden_hairpin               jewel.hairpin.gold                 -
+  手镯             shǒuzhuó       bracelet                     jewel.bracelet                     -
+  金钏             jīnchuàn       gold_bracelet                jewel.bracelet.gold                -
+  耳环*耳           ěrhuán         earrings                     jewel.earring                      -
+  戒指*戒           jièzhi         ring                         jewel.ring                         -
+  步摇             bùyáo          swaying_hairpin              jewel.pendant                      -
+  凤冠*凤           fèngguān       phoenix_coronet              jewel.phoenix                      -
+  金冠             jīnguān        gold_crown                   jewel.crown                        -
+  银盘             yínpán         silver_plate                 dish.silver                        -
+  带钩             dàigōu         bronze_belt_hook             hookclasp                          -
+  forge:炉        lú             furnace                      furnace                            blocks,shines=6
+  风箱             fēngxiāng      bellows                      machine.bellows                    blocks
+  == food
+  // Grain, and what is ground from it.
+  稻谷             dàogǔ          unhusked_rice                paddy.rice                         blocks
+  白米             báimǐ          white_rice                   grain.rice                         -
+  粟              sù             millet_in_the_husk           paddy.millet                       blocks
+  小米             xiǎomǐ         millet                       grain.millet                       -
+  黍米*黍           shǔmǐ          broomcorn_millet             grain.broomcorn                    -
+  糯米*糯           nuòmǐ          sticky_rice                  grain.glutinous                    -
+  小麦             xiǎomài        wheat                        grain.wheat                        blocks
+  荞麦*荞           qiáomài        buckwheat                    grain.buckwheat                    -
+  高粱             gāoliáng       sorghum                      grain.sorghum                      -
+  青稞             qīngkē         highland_barley              grain.barley                       -
+  米糠             mǐkāng         rice_bran                    bran                               -
+  面              miàn           wheat_flour                  flour.wheat                        -
+  糯米粉            nuòmǐfěn       sticky-rice_flour            flour.glutinous                    -
+  葛粉             géfěn          kudzu_starch                 starch.kudzu                       -
+  藕粉             ǒufěn          lotus-root_starch            starch.lotus                       -
+  粉皮             fěnpí          sheets_of_bean_starch        starch.mung                        -
+  麦芽             màiyá          malt                         malt                               -
+  yeast:曲        qū             wine_yeast                   starter                            blocks
+  稻草             dàocǎo         rice_straw                   straw                              blocks
+  // Beans.
+  黄豆             huángdòu       soybeans                     pulse.soy                          -
+  绿豆*绿           lǜdòu          mung_beans                   pulse.mung                         -
+  豌豆*豌           wāndòu         peas                         pulse.pea                          -
+  芝麻*芝           zhīma          sesame_seed                  seed.sesame                        -
+  豆腐             dòufu          tofu                         curd                               -
+  豆腐干            dòufugān       dried_tofu                   curd.dried                         -
+  冻豆腐*冻          dòngdòufu      frozen_tofu                  curd.~winter                       -
+  腐乳             fǔrǔ           fermented_tofu               curd.fermented                     -
+  豆芽             dòuyá          bean_sprouts                 veg.sprout                         -
+  绿豆芽            lǜdòuyá        mung_bean_sprouts            veg.sprout.mung                    -
+  豆豉             dòuchǐ         salted_black_beans           beans.black                        -
+  酱油             jiàngyóu       soy_sauce                    soysauce                           blocks
+  豆酱             dòujiàng       bean_paste                   sauce.soy                          blocks
+  甜面酱*甜          tiánmiànjiàng  sweet_wheat_paste            sauce.wheat                        blocks
+  肉酱             ròujiàng       meat_paste                   sauce.flesh                        blocks
+  虾酱             xiājiàng       shrimp_paste                 sauce.shrimp                       blocks
+  蟹酱             xièjiàng       crab_paste                   sauce.crab                         blocks
+  // Cooked.
+  粥              zhōu           porridge                     porridge                           -
+  米粥             mǐzhōu         rice_porridge                porridge.rice                      -
+  豆粥             dòuzhōu        porridge_with_beans          porridge.beans                     -
+  腊八粥*腊          làbāzhōu       Laba_porridge                porridge.beans.~winter             -
+  饭              fàn            cooked_grain                 meal                               -
+  米饭             mǐfàn          cooked_rice                  meal.rice                          -
+  粟饭             sùfàn          cooked_millet                meal.millet                        -
+  面条             miàntiáo       noodles                      noodles.wheat                      -
+  汤饼             tāngbǐng       noodle_soup                  noodles.wheat.soup                 -
+  馎饦             bótuō          short_broad_noodles          noodles.wheat.short                -
+  冷淘             lěngtáo        cold_noodles                 noodles.wheat.~summer              -
+  挂面*挂           guàmiàn        hung_noodles                 noodles.dried                      -
+  馄饨*馄           húntun         wontons                      dumpling.flesh                     -
+  饺子*饺           jiǎozi         dumplings                    dumpling.flesh.pinched             -
+  元宵             yuánxiāo       lantern-night_dumplings      ball.~spring                       -
+  汤圆             tāngyuán       sticky-rice_balls            ball                               -
+  粽子*粽           zòngzi         rice_in_leaves               zongzi                             -
+  蒸饼             zhēngbǐng      steamed_bread                bread.steamed                      -
+  馒头*馒           mántou         stuffed_bun                  bread.steamed.flesh                -
+  包子*包           bāozi          stuffed_bun                  bread.steamed.flesh.pinched        -
+  烧饼*烧           shāobing       sesame_flatbread             bread.baked.sesame                 -
+  胡饼*胡           húbǐng         western_flatbread            bread.baked.sesame.big             -
+  煎饼*煎           jiānbǐng       pancake                      bread.baked                        -
+  饼              bǐng           flatbread                    bread                              -
+  春饼             chūnbǐng       spring_pancake               bread.baked.~spring                -
+  糖饼*糖           tángbǐng       sugar_cake                   bread.baked.sweet                  -
+  月饼*月           yuèbǐng        mooncake                     cake.moon                          -
+  糕              gāo            cake                         cake                               -
+  年糕             niángāo        New_Year_cake                cake.steamed.glutinous             -
+  枣糕             zǎogāo         jujube_cake                  cake.steamed.jujube                -
+  糍粑             cíbā           pounded_rice_cake            cake.pounded                       -
+  糌粑*糌           zānba          tsampa                       ration.barley                      -
+  炒米*炒           chǎomǐ         parched_rice                 ration.parched                     -
+  炒面*炒           chǎomiàn       parched_flour                ration.parched.wheat               -
+  糒              bèi            dried_cooked_rice            ration.rice                        -
+  干粮             gānliáng       dry_rations                  ration                             -
+  馓子*馓           sǎnzi          fried_noodle_cake            snack.twisted                      -
+  寒具*寒           hánjù          twisted_dough_of_Cold_Food_day snack.~spring                      -
+  油饼             yóubǐng        fried_dough_cake             snack                              -
+  羹              gēng           thick_soup                   soup                               -
+  鸡汤             jītāng         chicken_soup                 soup.chicken                       -
+  肉羹             ròugēng        meat_stew                    soup.flesh                         -
+  // Meat and fish.
+  肉              ròu            meat                         meat                               blocks
+  猪肉             zhūròu         pork                         meat.pork                          blocks
+  羊肉             yángròu        mutton                       meat.mutton                        blocks
+  牛肉             niúròu         beef                         meat.beef                          blocks
+  鸡肉             jīròu          chicken                      meat.chicken                       blocks
+  鹿肉             lùròu          venison                      meat.venison                       blocks
+  兔肉             tùròu          hare                         meat.hare                          blocks
+  羊头             yángtóu        sheep's_head                 offal.head                         -
+  猪蹄             zhūtí          pig's_trotters               offal.foot                         -
+  臊子*臊           sàozi          minced_meat                  meat.minced                        -
+  白肉             báiròu         plain_boiled_pork            meat.pork.boiled                   -
+  烧肉             shāoròu        roast_meat                   meat.roast                         -
+  炙              zhì            meat_on_the_fire             meat.roast.skewered                -
+  烧鸡             shāojī         roast_chicken                meat.roast.chicken                 -
+  咸肉*咸           xiánròu        salted_meat                  meat.salted                        blocks
+  腊肉*腊           làròu          winter-cured_meat            meat.salted.~winter                blocks
+  火腿             huǒtuǐ         ham                          meat.salted.pork.leg               blocks
+  脯              fǔ             dried_meat                   meat.dried                         -
+  鹿脯             lùfǔ           dried_venison                meat.dried.venison                 -
+  猪油             zhūyóu         lard                         fat.pork                           blocks
+  鱼肉*鱼           yúròu          fish                         fish                               -
+  鱼脍             yúkuài         sliced_raw_fish              fish.raw                           -
+  咸鱼             xiányú         salted_fish                  fish.salted                        blocks
+  鱼鲊             yúzhǎ          pickled_fish                 fish.salted.pressed                blocks
+  鱼干             yúgān          dried_fish                   fish.dried                         blocks
+  driedfish:鲞    xiǎng          dried_sea_fish               fish.dried.split                   blocks
+  虾米*虾           xiāmǐ          dried_shrimps                shrimp.dried                       -
+  鸡蛋             jīdàn          hen's_eggs                   egg.chicken                        -
+  鸭蛋             yādàn          duck_eggs                    egg.duck                           -
+  咸鸭蛋*咸          xiányādàn      salted_duck_eggs             egg.duck.salted                    -
+  皮蛋             pídàn          preserved_eggs               egg.duck.limed                     -
+  // Milk.
+  羊奶             yángnǎi        sheep's_milk                 milk.ewe                           -
+  牛乳             niúrǔ          cow's_milk                   milk.cow                           -
+  cheese:酪       lào            curdled_milk                 dairy                              blocks
+  酥              sū             butter                       butter                             -
+  乳饼             rǔbǐng         pressed_curd                 dairy.pressed                      -
+  奶皮             nǎipí          milk_skin                    dairy.skin                         -
+  // Salt, sweet and sour.
+  海盐             hǎiyán         sea_salt                     salt.sea                           blocks
+  岩盐             yányán         rock_salt                    salt.rock                          blocks
+  卤水*卤           lǔshuǐ         brine                        brine                              blocks
+  盐              yán            salt                         salt                               blocks
+  醋              cù             vinegar                      vinegar                            blocks
+  米醋             mǐcù           rice_vinegar                 vinegar.rice                       blocks
+  麻油             máyóu          sesame_oil                   oil.sesame                         blocks
+  豆油             dòuyóu         soybean_oil                  oil.soy                            blocks
+  甘蔗             gānzhe         sugar_cane                   cane                               -
+  蔗浆             zhèjiāng       cane_juice                   juice                              blocks
+  红糖             hóngtáng       brown_sugar                  sugar.brown                        -
+  白糖             báitáng        white_sugar                  sugar.white                        -
+  冰糖*冰           bīngtáng       crystal_sugar                sugar.rock                         -
+  饴糖*饴           yítáng         malt_sugar                   sugar.malt                         -
+  蜂蜜             fēngmì         honey                        honey                              blocks
+  黄蜡             huánglà        beeswax                      wax                                -
+  // Greens, roots and what the wild gives.
+  白菜             báicài         cabbage                      veg.cabbage                        -
+  萝卜*萝           luóbo          radish                       veg.radish                         -
+  芥菜*芥           jiècài         leaf_mustard                 veg.mustard                        -
+  菠菜*菠           bōcài          spinach                      veg.spinach                        -
+  韭菜*韭           jiǔcài         garlic_chives                veg.chives                         -
+  葱              cōng           scallions                    veg.scallion                       -
+  蒜              suàn           garlic                       veg.garlic                         -
+  茄子*茄           qiézi          aubergine                    veg.aubergine                      -
+  黄瓜             huángguā       cucumber                     veg.cucumber                       -
+  芹菜*芹           qíncài         celery                       veg.celery                         -
+  莴苣*莴           wōjù           lettuce                      veg.lettuce                        -
+  苋菜*苋           xiàncài        amaranth                     veg.amaranth                       -
+  葵              kuí            mallow                       veg.mallow                         -
+  瓠子*瓠           hùzi           bottle_gourd                 veg.gourd                          -
+  芋头*芋           yùtou          taro                         root.taro                          -
+  莲藕             lián'ǒu        lotus_root                   root.lotus                         -
+  生姜             shēngjiāng     ginger                       spice.ginger                       -
+  干姜             gānjiāng       dried_ginger                 spice.ginger.dried                 -
+  花椒             huājiāo        Sichuan_pepper               spice.pepper                       -
+  茴香*茴           huíxiāng       fennel                       spice.fennel                       -
+  蕨菜*蕨           juécài         fern_shoots                  veg.fern                           -
+  竹笋             zhúsǔn         bamboo_shoots                veg.bamboo                         -
+  笋干             sǔngān         dried_bamboo_shoots          veg.bamboo.dried                   -
+  荠菜*荠           jìcài          shepherd's_purse             veg.purse                          -
+  蘑菇             mógu           mushrooms                    veg.mushroom                       -
+  茯苓             fúlíng         poria                        veg.poria                          -
+  干菜             gāncài         dried_greens                 veg.dried                          -
+  腌菜*腌           yāncài         salted_greens                pickle                             blocks
+  菹              zū             sour_pickles                 pickle.sour                        blocks
+  酱菜             jiàngcài       greens_in_sauce              pickle.sauced                      blocks
+  酱瓜             jiàngguā       pickled_cucumber             pickle.sauced.cucumber             blocks
+  // Fruit and nuts.
+  果子*果           guǒzi          fruit                        fruit                              -
+  桃子*桃           táozi          peaches                      fruit.peach                        -
+  李子*李           lǐzi           plums                        fruit.damson                       -
+  杏子*杏           xìngzi         apricots                     fruit.apricot                      -
+  梅子*梅           méizi          sour_plums                   fruit.plum                         -
+  梨子*梨           lízi           pears                        fruit.pear                         -
+  柿子*柿           shìzi          persimmons                   fruit.persimmon                    -
+  枣子*枣           zǎozi          jujubes                      fruit.jujube                       -
+  荔枝*荔           lìzhī          lychees                      fruit.lychee                       -
+  橘子*橘           júzi           tangerines                   fruit.tangerine                    -
+  柚子*柚           yòuzi          pomelo                       fruit.pomelo                       -
+  橙子*橙           chéngzi        oranges                      fruit.orange                       -
+  枇杷*枇           pípa           loquats                      fruit.loquat                       -
+  石榴             shíliu         pomegranates                 fruit.pomegranate                  -
+  樱桃*樱           yīngtáo        cherries                     fruit.cherry                       -
+  山楂             shānzhā        haws                         fruit.haw                          -
+  桑椹             sāngshèn       mulberries                   fruit.mulberry                     -
+  椰子*椰           yēzi           coconut                      fruit.coconut                      -
+  甘蕉             gānjiāo        bananas                      fruit.banana                       -
+  葡萄*葡           pútao          grapes                       fruit.grape                        -
+  栗子*栗           lìzi           chestnuts                    nut.chestnut                       -
+  榛子*榛           zhēnzi         hazelnuts                    nut.hazel                          -
+  松子*松           sōngzǐ         pine_nuts                    nut.pine                           -
+  菱角*菱           língjiao       water_caltrops               nut.caltrop                        -
+  芡实*芡           qiànshí        foxnuts                      nut.foxnut                         -
+  莲子*莲           liánzǐ         lotus_seeds                  nut.lotus                          -
+  柿饼             shìbǐng        dried_persimmons             fruit.persimmon.dried              -
+  红枣             hóngzǎo        dried_jujubes                fruit.jujube.dried                 -
+  葡萄干            pútaogān       raisins                      fruit.grape.dried                  -
+  陈皮*陈           chénpí         dried_tangerine_peel         fruit.tangerine.dried              -
+  果干             guǒgān         dried_fruit                  fruit.dried                        -
+  乌梅*乌           wūméi          smoked_plums                 fruit.plum.smoked                  -
+  蜜枣             mìzǎo          honeyed_jujubes              fruit.jujube.honeyed               -
+  蜜煎             mìjiān         fruit_in_honey               fruit.honeyed                      -
+  // The kitchen and the mill.
+  stove:灶        zào            stove                        hearth                             blocks,shines=4
+  mill:石磨        shímò          millstone                    stone.mill                         blocks
+  mortar:石臼      shíjiù         stone_mortar                 stone.mortar                       blocks
+  碾:碾子*碾         niǎnzi         stone_roller                 stone.roller                       blocks
+  榨              zhà            press                        machine.press                      blocks
+  勺              sháo           ladle                        machine.ladle                      -
+  granary:仓      cāng           granary                      machine.granary                    blocks
+  砧板             zhēnbǎn        chopping_board               machine.board                      -
+  食盒             shíhé          food_box                     machine.box                        -
+  jar:缸          gāng           vat                          crock.vat                          blocks
+  瓮              wèng           urn                          crock.urn                          blocks
+  酱缸             jiànggāng      sauce_crock                  crock.sauce                        blocks
+  罐子*罐           guànzi         jar                          crock.jar                          -
+  砂锅*砂           shāguō         clay_pot                     crock.pot                          -
+  bowl:碗         wǎn            bowl                         crock.bowl                         -
+  甑              zèng           clay_steamer                 crock.steamer                      blocks
+  蒸笼             zhēnglóng      steamer_basket               basket.steamer                     -
+  筛子*筛           shāizi         sieve                        basket.sieve                       -
+  簸箕             bòjī           winnowing_basket             basket.fan                         -
+  笊篱*笊           zhàoli         strainer                     basket.strainer                    -
+  箸              zhù            chopsticks                   basket.chopsticks                  -
+  == drink
+  wine:酒         jiǔ            wine                         wine                               -
+  米酒             mǐjiǔ          rice_wine                    wine.rice                          -
+  葡萄酒*葡          pútaojiǔ       grape_wine                   wine.grape                         -
+`;
+
+// What grows or lies on the map by itself, of each domain (catalogue.js).
+const WILD_ = `
+  cloth  mulberry 柘 hemp 苴 苎 葛 cotton 蓝 madder safflower sappan gromwell 栀 smoketree
+  metal  iron copper tin lead silver gold coal cinnabar calamine
+  food   wheat rice millet greens beans melon scallion garlic chives 粱 黍 荞 芋 茄 椒 萝 芹 芥 菠 莴 葡 蔗 茴 苋 稗 糯 粳 籼 稷 秬 瓠 藕 sunflower ginger fern mushroom 蘑 笋 苓 芡 caltrop 菰 茱 barley mung pea sesame purse salt
+`;
+
+// ------------------------------------------------------------ colours
+// The first of these that is true of a thing is its colour.
+const TINTS_ = `
+  red d84848
+  blue 5078d8
+  yellow f0c840
+  purple b070d0
+  black 6c7488
+  white f4f4f0
+  rust c06838
+  slag 88786c
+  fuel 505860
+  gold ffd840
+  silver e8eef8
+  quicksilver d8e0e8
+  brass e0b848
+  bronze a8b060
+  copper e08850
+  pewter b8c0c8
+  tin c8d0d8
+  lead 8890a0
+  steel d8e8f8
+  iron a8b0b8
+  silk f4dcb8
+  wool e8dcc0
+  cotton f0f0e8
+  hemp d0c088
+  ramie d8e0a8
+  kudzu c8c070
+  banana c8b868
+  felt e0d8c8
+  coir b08850
+  rushes c0b860
+  clay c08860
+  crock b87850
+  crucible b87850
+  mould b08868
+  stone b0b4b8
+  machine c89860
+  basket d8bc70
+  furnace ff7838
+  hearth ff9850
+  fruit ff9058
+  nut c89058
+  veg 80d068
+  root c8a880
+  spice d8a050
+  pickle 98b850
+  honey f0b030
+  wax e8c860
+  sugar f8e8d0
+  salt f4f0f4
+  brine b0d8e8
+  meat e87870
+  offal e89080
+  fish a8c8d8
+  shrimp ffb090
+  egg f4e8d0
+  milk f8f4ec
+  dairy fff0c0
+  butter ffe890
+  fat f8f0d8
+  oil e8c048
+  sauce b87048
+  soysauce 986048
+  beans b09058
+  vinegar a87058
+  curd f8f4e8
+  wine ffcd75
+  grain f0d890
+  paddy e8c860
+  bran d0b070
+  straw e8d080
+  flour f8f0e0
+  starch f0e8e0
+  soup d8b870
+  bread f0c888
+  cake f8d0c0
+  snack f0b858
+  ration d8b880
+  porridge f4ecd8
+  meal fcf8f0
+  noodles f8e8c0
+  dumpling f8f0dc
+  ball fcf4f4
+  zongzi 90b860
+  seed e0d0a0
+  pulse d0c060
+  starter d8c090
+  malt c8b070
+  worm f0f0e0
+  dyestuff 5078d8
+`;
+
+// How dear what is so is, and how warm.
+const VALUE = { gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1 };
+const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
+
+// ------------------------------------------------------------ people
+// How they live: [how rich, whom things are for there, what they have a mind
+// to, what they will not have, what lies about in the open and how many].
+const LIFE_ = `
+  capital      3 man,woman,official,scholar,inn   silk,jewel           -                                    ?ware*12,?banner*4
+  village      1 man,woman,farm,poor,inn          -                    brocade                              ?tool*3,?crock*3,?basket*2
+  town         2 man,woman,inn                    cloth,bread          -                                    ?ware*4,?crock*2
+  harbour      1 man,woman,boat,inn               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2
+  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal      ?streamer*5,?staff*2,?fruit*2,?ding
+  nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal      ?streamer*3,?veg*2
+  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal                ?streamer*3,?fruit*2
+  sect         2 daoist                           steel                offal                                ?weapon*4
+  cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron
+  academy      2 scholar,man                      white                arms,offal                           ?linen,?wine
+  fortress     1 soldier,man,inn                  arms,ration          silk                                 ?arms*8,?sack*3,?brazier*2
+  camp         1 poor,camp,man                    roast                silk                                 ?arms*4,?meat.roast,?meat*2,?brazier
+  waterfort    1 boat,camp,man                    fish                 silk                                 ?arms*2,?net*2,?rope*2
+  mine         0 poor,man                         iron,copper          silk                                 ?tool*5,?slag*2,?ration*2,?basket*2
+  mill         1 farm,man                         flour,grain          -                                    ?sack*2,?paddy
+  hermitage    0 poor,daoist                      fern,mushroom        flesh,fish,silk,arms                 ?veg*2,?crock
+  lodge        1 man,poor                         fur,venison,hare     silk                                 ?meat.dried*2,?weapon.arrowhead,?tool.chopper
+  stud         1 man,steppe                       wool,felt            -                                    ?tool.stirrup*2,?straw*3
+  orchard      1 farm,man,woman                   fruit                -                                    ?fruit*6,?basket*3
+  teahill      1 farm,woman,man                   cake                 -                                    ?basket*3,?crockery
+  vineyard     1 farm,man                         grape                -                                    ?fruit.grape*5,?crock.urn*3
+  saltworks    0 poor,boat,man                    fish                 silk                                 ?salt*5,?crockery*2
+  stilts       1 boat,man,woman                   fish                 silk                                 ?net*3,?fish*3
+  estate       3 man,woman,official               silk                 -                                    ?linen*2,?wine,?banner
+  fair         2 man,woman,child,inn              snack,sweet,ball     -                                    ?snack*4,?cooked*4,?wear*2
+  quarry       0 poor,man                         stone,iron           silk                                 ?tool.hammer*3,?tool.chisel*3,?ration*2
+  lotusfarm    1 farm,woman                       lotus                -                                    ?root.lotus*4,?nut.lotus*3,?basket*2
+  garden       3 man,woman,scholar                silk                 arms                                 ?wine*2,?fruit*2,?fan,?rug
+  observatory  2 daoist,scholar                   bronze               -                                    ?ding,?censer
+  caravanserai 2 steppe,man,woman,inn             wool,mutton          -                                    ?rug*3,?felt*2,?meat.roast
+  bath         2 man,woman,inn                    linen                -                                    ?linen*4,?wear*2
+  post         1 man,inn                          ration               -                                    ?ration,?straw
+  battlefield  1 soldier,man                      arms                 -                                    ?arms*14,?rust*5,?banner*2
+  duel         1 man,inn                          arms                 -                                    ?wine*3,?weapon*3
+  ruins        1 man                              -                    -                                    ?crock*4,?coin*2,?rust*3,?tool*2
+  tombs        3 old                              bronze               -                                    ?statue,?fruit*2,?wine*2,?~old*4
+  altar        3 temple,official                  bronze               -                                    ?ding*2,?meat.roast,?fruit*2,?curtain
+  steles       2 scholar                          -                    -                                    ?ding,?wine
+  pagodas      2 monk,temple                      -                    flesh                                ?fruit*3,?streamer*3
+  grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?fruit*3,?streamer
+  cave         0 man,poor                         -                    -                                    ?tool*2,?ration
+  // What a village lives by.
+  silk         1 -                                silk,worm,cocoon     -                                    ?basket
+  wine         1 -                                wine,grain,starter   -                                    ?wine*2
+  iron         0 -                                iron,steel           -                                    ?ingot.iron*3,?slag*2,?fuel*2
+  bronze       1 -                                bronze,copper,brass  -                                    ?ingot.copper*2,?slag*2
+  cloth        0 -                                cloth,yarn,thread    -                                    ?cloth.plant*3,?yarn
+  fishing      0 boat                             fish,net,shrimp      -                                    ?fish*4,?net*2
+  salt         0 boat                             salt,salted          -                                    ?salt*4
+  herding      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2
+  orchard      0 -                                fruit,honey,dried    -                                    ?fruit*5
+  stone        0 -                                stone                -                                    ?tool.chisel*2
+  timber       0 -                                machine,veg          -                                    ?machine*2
+  pottery      0 -                                crock                -                                    ?crock*5
+  // What has befallen a country.
+  war          0 soldier                          arms,steel,ration,black silk,fruit                           ?weapon.caltrop*3,?weapon.arrowhead*3,?arms*2
+  plenty       1 -                                flesh,wine,sugar,red,cake -                                    ?wine*2,?cake*2
+  dearth       -1 poor                             bran,fern,mallow,coarse,porridge sugar,wine,roast                     ?bran*2,?veg.fern,?straw*2
+  mourning     0 mourning                         white,mourning       red,snack                            ?garment.mourning*3,?cloth.white*2
+  // The seasons.
+  spring       0 -                                veg,worm,cocoon,tabby -                                    -
+  summer       0 -                                gauze,ramie,kudzu,fruit,fan -                                    -
+  autumn       0 -                                paddy,grain,nut,persimmon,jujube -                                    -
+  winter       0 -                                padded,floss,fur,felt,wool,salted,brazier -                                    -
+`;

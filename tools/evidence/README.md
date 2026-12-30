@@ -64,7 +64,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 ## processes.tsv
 
-`input`, `output` and `needs` hold words from `words.tsv`, split by semicolons, or one of the materials below. All inputs are used together. `source` is where `ref` was read, or `general knowledge`. A cited line supports the step. It does not always name the output by the same word, and `note` says so where it matters.
+`input`, `output` and `needs` hold words from `words.tsv`, split by semicolons, or one of the materials below. All inputs are used together. `needs` lists the usual tools and helpers, and some do the same job, such as two fuels. `source` is where `ref` was read, or `general knowledge`. A cited line supports the step. It does not always name the output by the same word, and `note` says so where it matters.
 
 - `material:bag`
 - `material:bamboo`

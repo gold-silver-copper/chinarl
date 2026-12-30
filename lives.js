@@ -459,10 +459,10 @@ class Lives {
   // What a place is proud of: of what is made there by such a work, and stands by the
   // walls of that workshop, whatever no other country makes, if there is any.
   pride(goal, homes) {
-    const home = homes.find(h => h.works.has(goal.slice(1)));
-    if (!home) return null;
-    const all = answers(goal).filter(type => ![...type.tags].some(tag => tag[0] === '~') && restOf(type).without.includes(home.kind)).map(type => ({ type, offer: this.own(type, home) }));
-    const made = all.filter(({ offer }) => offer && offer.far < Infinity && offer.way.rule.do === goal.slice(1)), own = made.filter(({ offer }) => offer.way.rule.homed), from = own.length ? own : made;
+    const verb = goal.slice(1), all = answers(goal).filter(type => ![...type.tags].some(tag => tag[0] === '~'));
+    // (Of whichever of its workshops: a small one may have had no room for the tool.)
+    const made = homes.filter(h => h.works.has(verb)).flatMap(home => all.filter(type => restOf(type).without.includes(home.kind)).map(type => ({ type, offer: this.own(type, home) })))
+      .filter(({ offer }) => offer && offer.far < Infinity && offer.way.rule.do === verb), own = made.filter(({ offer }) => offer.way.rule.homed), from = own.length ? own : made;
     return from[this.upto(from.length)] ?? null;
   }
 
@@ -478,7 +478,7 @@ class Lives {
       for (const name of restOf(one.type ?? goal).without) {
         if (!rows.has(name)) rows.set(name, rowsBy(world, site, homes, name));
         const all = rows.get(name), laid = name[0] === '^';
-        for (let tries = 0; tries < 24 && all.length && !row; tries++) {
+        for (let tries = 0; tries < (goal[0] === '=' ? 90 : 24) && all.length && !row; tries++) {
           let run = [];
           for (const at of all[this.upto(all.length)]) {
             if (this.bare(at.i)) run.push(at);

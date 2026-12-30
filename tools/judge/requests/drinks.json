@@ -1,0 +1,23 @@
+{
+ "ref": "REF",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "roll": 1,
+ "domains": [
+  "cloth,metal,food",
+  "cloth,metal,food,drinks",
+  "drinks"
+ ],
+ "extra": [],
+ "main": [
+  "main.js",
+  "../requests/drinks.js"
+ ],
+ "evidence": {
+  "ref": "bakeoff-judge-v1-drinks",
+  "path": "tools/judge/requests/words-drinks.tsv"
+ }
+}

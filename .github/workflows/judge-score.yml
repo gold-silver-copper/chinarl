@@ -8,7 +8,7 @@ permissions:
 jobs:
   score:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,7 +25,17 @@ jobs:
           git archive "$commit" | tar x -C build
           git archive 4a491fc95453ef7f157b81b1decb7228c2040b8c | tar x -C base
           echo "$ref is $commit, judged by $(git rev-parse HEAD)" | tee out/what.txt
-          if git rev-parse --verify --quiet bakeoff-judge-v1 && ! git diff --quiet bakeoff-judge-v1 -- tools/judge ':!tools/judge/requests'; then echo "The judge is not the frozen one"; exit 1; fi
+          # The judge is a frozen one, or there is no score; and the second
+          # differs from the first in what is filed under which domain alone.
+          frozen=
+          for tag in bakeoff-judge-v1 bakeoff-judge-v1-drinks; do
+            git rev-parse --verify --quiet "refs/tags/$tag" > /dev/null || { echo "There is no $tag"; exit 1; }
+            if git diff --quiet "$tag" -- tools/judge ':!tools/judge/requests'; then frozen=$tag; fi
+          done
+          [ "$frozen" ] || { echo "The judge is not a frozen one"; exit 1; }
+          git diff bakeoff-judge-v1 bakeoff-judge-v1-drinks -- tools/judge ':!tools/judge/requests' | tee out/judges.diff
+          [ "$(git diff --name-only bakeoff-judge-v1 bakeoff-judge-v1-drinks -- tools/judge ':!tools/judge/requests')" = tools/judge/scope.tsv ]
+          echo "The judge is $frozen" | tee -a out/what.txt
           if [ "$(jq -r '.evidence // empty | .path' $R)" ]; then
             from=$(jq -r .evidence.ref $R)
             from=$(git rev-parse --verify --quiet "origin/$from^{commit}" || git rev-parse --verify "$from^{commit}")
@@ -37,14 +47,26 @@ jobs:
           R=tools/judge/requests/request.json F=tools/judge/fakes
           seeds=$(jq -r '.seeds | join(",")' $R)
           extra=$(jq -r --arg f $F '.extra // [] | map($f + "/" + .) | join(",")' $R)
-          set -- --seeds "$seeds" --seed "$(jq -r '.roll // 1' $R)" --domains "$(jq -r '.domains // "cloth,metal,food"' $R)"
-          if [ -f out/evidence.tsv ]; then set -- "$@" --evidence out/evidence.tsv; fi
-          node tools/judge/judge.mjs score --root build --name build --extra "$extra" --out out/build "$@"
-          node tools/judge/judge.mjs score --root base --name main --extra $F/main.js --out out/main "$@"
-          timeout 360 node tools/judge/small.mjs --seeds "$seeds" --minutes 4 --out out/small.json main=base+$F/main.js "build=build${extra:++}${extra//,/+}" || echo "Timing stopped early" | tee -a out/what.txt
+          main=$(jq -r --arg f $F '.main // ["main.js"] | map($f + "/" + .) | join(",")' $R)
+          domains=$(jq -r '.domains // "cloth,metal,food" | if type == "array" then .[] else . end' $R)
+          export SEEDS="$seeds" ROLL="$(jq -r '.roll // 1' $R)" EVIDENCE=
+          if [ -f out/evidence.tsv ]; then EVIDENCE="--evidence out/evidence.tsv"; fi
+          status=0
+          # A report for each set of domains, of the same worlds.
+          for d in $domains; do echo "build build $d ${extra:--}"; echo "base main $d $main"; done |
+            xargs -P 4 -L 1 sh -c '
+              if [ "$3" = - ]; then x=; else x=$3; fi
+              out="out/$(echo "$2" | tr , +)/$1"
+              node tools/judge/judge.mjs score --root "$0" --name "$1" --extra "$x" --domains "$2" --seeds "$SEEDS" --seed "$ROLL" $EVIDENCE --out "$out" > /dev/null || { echo "$1 broke on $2"; exit 1; }' || status=1
+          timeout 360 node tools/judge/small.mjs --seeds "$seeds" --minutes 4 --out out/small.json "main=base+${main//,/+}" "build=build${extra:++}${extra//,/+}" || echo "Timing stopped early" | tee -a out/what.txt
           [ -f out/small.json ] || echo '{}' > out/small.json
-          for b in build main; do node tools/judge/judge.mjs mark --out out/$b --small out/small.json --main out/main; done
-          cat out/what.txt out/build/report.md out/main/report.md >> "$GITHUB_STEP_SUMMARY"
+          cat out/what.txt >> "$GITHUB_STEP_SUMMARY"
+          for d in $domains; do
+            set=out/${d//,/+}
+            for b in build main; do node tools/judge/judge.mjs mark --out "$set/$b" --small out/small.json --main "$set/main" || status=1; done
+            cat "$set"/*/report.md >> "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:

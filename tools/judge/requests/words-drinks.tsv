@@ -1,0 +1,1041 @@
+word	pinyin	gloss	domain	axes	period	source	ref	note
+桑叶	sāngyè	mulberry leaf	cloth	form=leaf	attested	kaikki	en-桑葉-zh-noun-uO92S9dM (line 86436, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡初乳蚕，将桑叶切为细条」 Silkworm feed.
+桑树	sāngshù	mulberry tree	cloth	form=plant	attested	cedict	cedict.js:57515 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「今年视桑树傍生条」
+柘	zhè	(bound form) Chinese mulberry (Maclura tricuspidata)	cloth	form=plant	attested	cedict	cedict.js:56767 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡琴弦、弓弦丝，用柘养蚕」 Its leaves also feed silkworms.
+蚕	cán	silkworm	cloth	form=animal;fibre=silk	attested	cedict	cedict.js:97321 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「用柘养蚕」
+野蚕	yěcán	wild silkworm (Bombyx mori)	cloth	form=animal;fibre=wild-silk	attested	kaikki	en-野蠶-zh-noun-ZYc7-J46 (line 107700, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「野蚕自为茧」 The dictionary gives Bombyx mori; the cited text is about worms that spin untended.
+蚕种	cánzhǒng	silkworm eggs	cloth	form=egg	attested	cedict	cedict.js:97328 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「蚕种凡蛹变蚕蛾」 蚕子 is the same thing.
+蚕蛾	cán'é	Chinese silkworm moth (Bombyx mori)	cloth	form=animal	attested	cedict	cedict.js:97338 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡蛹变蚕蛾」
+蚕蛹	cányǒng	silkworm chrysalis; silkworm pupa	cloth	form=waste	attested	cedict	cedict.js:97337 sense 1	cite: Classical-Modern@4e746ea:太平御览/服用部/卷十六「后道蚕蛹」 Left when the cocoon has been reeled (from memory).
+蚕沙	cánshā	silkworm guano (excrement)	cloth	form=waste	attested	cedict	cedict.js:97326 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/孳畜/牛水牛附「或用蚕沙、干桑叶」
+蚕茧	cánjiǎn	silkworm cocoon	cloth	form=cocoon;fibre=silk	attested	cedict	cedict.js:97332 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「取丝必用圆正独蚕茧」
+丝	sī	silk	cloth	form=fibre;fibre=silk	attested	cedict	cedict.js:85446 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡琴弦、弓弦丝」 General word. 蚕丝 only stresses the worm.
+生丝	shēngsī	raw silk	cloth	form=yarn;fibre=silk;finish=raw	attested	cedict	cedict.js:74212 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡帛织就犹是生丝」 Still holds its gum.
+熟丝	shúsī	silk raw material (prepared by boiling in soap)	cloth	form=yarn;fibre=silk;finish=degummed	attested	cedict	cedict.js:70332 sense 1	cite: Classical-Modern@4e746ea:唐六典/卷三·尚书户部「庐州贡熟丝布」 The dictionary says soap. Older texts boil with ash lye.
+柞蚕丝	zuòcánsī	tussah silk	cloth	form=fibre;fibre=wild-silk	plausible	cedict	cedict.js:56787 sense 1	Tussah moths and their silk are premodern; this compound was not found in the texts searched. 太平御览 has 柞蚕 for the worm.
+柘丝	zhèsī	silk from worms fed on 柘[zhe4] leaves	cloth	form=fibre;fibre=silk	plausible	cedict	cedict.js:56774 sense 1	天工开物 describes silk from worms fed on 柘, without this word.
+丝绵	sīmián	silk floss	cloth	form=floss;fibre=silk	attested	cedict	cedict.js:85473 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「属禽兽与昆虫者裘褐、丝绵」 Pulled from cocoons unfit for reeling.
+绵	mián	silk floss	cloth	form=floss;fibre=silk	attested	cedict	cedict.js:86057 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡取绵人工」 In Song texts 绵 is silk floss; cotton is 棉 or 木绵 (from memory). 纩 is the literary word.
+絮	xù	cotton wadding	cloth	form=floss	attested	cedict	cedict.js:85370 sense 1	cite: wikisource:齊民要術/卷第七@329094「其帛、絮、细布千钧」 Before cotton this was silk or hemp wadding, so no fibre is given.
+木棉	mùmián	cotton tree (Bombax ceiba)	cloth	form=plant	attested	cedict	cedict.js:55265 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「种有木棉、草棉两者」 Texts use 木棉 or 木绵 for true cotton as well as the kapok tree.
+草棉	cǎomián	Levant cotton	cloth	form=plant;fibre=cotton	attested	kaikki	en-草棉-zh-noun-ltOYkmFu (line 268854, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「种有木棉、草棉两者」
+棉花	miánhua	cotton	cloth	form=fibre;fibre=cotton	attested	cedict	cedict.js:57836 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「棉花既弹化」
+棉铃	miánlíng	cotton boll (fruit)	cloth	form=boll;fibre=cotton	plausible	cedict	cedict.js:57846 sense 1	The boll of any cotton plant; the word was not found in the texts searched.
+籽棉	zǐmián	unginned cotton	cloth	form=fibre;fibre=cotton;finish=raw	plausible	kaikki	en-籽棉-zh-noun-rVjibTPl (line 328112, sense 1)	Cotton before ginning, a stage 天工开物 describes without this word.
+皮棉	pímián	ginned cotton fibre, not yet worked further	cloth	form=fibre;fibre=cotton;finish=ginned	plausible	moe	/99738/heteronyms/0/definitions/0	Cotton after ginning, a stage 天工开物 describes without this word (from memory).
+棉籽	miánzǐ	cottonseed	cloth	form=waste	plausible	kaikki	en-棉籽-zh-noun-hca-sWGJ (line 44188, sense 1)	By-product of ginning. 农政全书 calls it 棉核.
+棉条	miántiáo	(textiles) sliver	cloth	form=sliver;fibre=cotton	plausible	cedict	cedict.js:57827 sense 1	天工开物 rolls fluffed cotton into strips for the wheel but does not use this word.
+棉絮	miánxù	cotton wadding	cloth	form=floss;fibre=cotton	attested	cedict	cedict.js:57834 sense 1	cite: library.js:天工开物/中篇/陶埏「器在火中其软如棉絮」
+大麻	dàmá	hemp (Cannabis sativa)	cloth	form=plant;fibre=hemp	attested	cedict	cedict.js:28475 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「大麻仁（粒如胡荽子」 The fibre plant. 火麻 is the same plant.
+苴麻	jūmá	female hemp plant (Cannabis sativa)	cloth	form=plant;fibre=hemp	attested	cedict	cedict.js:93328 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集08@14152500「苴麻，子黑，又实而重」 Seed-bearing plant.
+枲	xǐ	male nettle-hemp	cloth	form=plant;fibre=hemp	attested	cedict	cedict.js:56623 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/典训/先贤务农「类皆以麻枲头贮衣」 Male plant.
+麻	má	hemp or flax fiber for textile materials	cloth	form=fibre	attested	cedict	cedict.js:95314 sense 3	cite: wikisource:齊民要術/卷第二@1142957「麻欲得良田」 Covers several bast fibres, so no fibre is given.
+苎麻	zhùmá	(botany) ramie (Boehmeria nivea)	cloth	form=plant;fibre=ramie	attested	cedict	cedict.js:93205 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡苎麻无土不生」
+苘麻	qǐngmá	Indian mallow (Abutilon theophrasti)	cloth	form=plant	attested	cedict	cedict.js:93049 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/草之四@14228038「苘麻今之白麻也」 A coarse bast for rope and sacking (from memory).
+葛	gé	kudzu (Pueraria lobata)	cloth	form=plant;fibre=kudzu	attested	cedict	cedict.js:94721 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡葛蔓生」
+黄麻	huángmá	plant fiber used for rope or sacks	cloth	form=fibre	attested	cedict	cedict.js:123243 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「纠黄麻为长索」 Which plant is meant varies.
+羊毛	yángmáo	wool; fleece	cloth	form=fibre;fibre=wool	attested	cedict	cedict.js:87372 sense 1	cite: wikisource:齊民要術/卷第九@10040910「以所整羊毛中截」
+毳毛	cuìmáo	down; fine feathers or fur of birds or mammals	cloth	form=fibre	attested	cedict	cedict.js:61482 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「有取鹰腹、雁胁毳毛」
+麻絮	máxù	hemp wadding	cloth	form=floss;fibre=hemp	plausible	cedict	cedict.js:122926 sense 1	Hemp wadding is attested as 絮 of unnamed fibre; this word was not found.
+线	xiàn	thread	cloth	form=thread	attested	cedict	cedict.js:86159 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「用铜钱坠打成线」
+丝线	sīxiàn	silk thread (for sewing); silk yarn (for weaving)	cloth	form=thread;fibre=silk	attested	cedict	cedict.js:85474 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「结本者以丝线随画量度」
+麻线	máxiàn	thread twisted from hemp	cloth	form=thread;fibre=hemp	attested	moe	/159206/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第九@10040910「仅容粗麻线」
+棉线	miánxiàn	cotton thread	cloth	form=thread;fibre=cotton	plausible	cedict	cedict.js:57835 sense 1	Thread of an attested fibre; 天工开物 has cotton yarn spun but not this word.
+棉纱	miánshā	cotton yarn	cloth	form=yarn;fibre=cotton	plausible	cedict	cedict.js:57833 sense 1	Wheel-spun cotton is in 天工开物; the word was not found.
+绒线	róngxiàn	woolen thread	cloth	form=thread;fibre=wool	attested	cedict	cedict.js:85364 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡打褐绒线」 Elsewhere also embroidery floss.
+金线	jīnxiàn	gold thread	cloth	form=thread;fibre=gold	attested	kaikki	en-金線-zh-noun-W0lh2ZRJ (line 42314, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「捻金线衫袍」
+缕	lǚ	thread	cloth	form=thread	attested	cedict	cedict.js:86520 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「古书八十缕为一升」
+经	jīng	warp (textile)	cloth	form=yarn	attested	cedict	cedict.js:85540 sense 8	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「经质用少而纬质用多」
+纬	wěi	weft	cloth	form=yarn	attested	cedict	cedict.js:86324 sense 3	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「经质用少而纬质用多」
+络丝	luòsī	a skein of silk or yarn	cloth	form=yarn;fibre=silk	plausible	kaikki	en-絡絲-zh-noun-bG~mk-ig (line 218499, sense 1)	A reel of wound silk; the winding is in 天工开物. The hits are the verb, to reel.
+布	bù	cloth	cloth	form=cloth	attested	cedict	cedict.js:7012 sense 3	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡棉布御寒」 Not silk. Hemp or ramie before cotton spread (from memory).
+帛	bó	silk	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:37137 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡帛不论绫罗」 Any silk cloth. 缯帛 is the same.
+布帛	bùbó	cloth and silk	cloth	form=cloth	attested	cedict	cedict.js:36910 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「布帛更整齐坚泽」 Collective.
+布匹	bùpǐ	cloth (by the yard)	cloth	form=cloth	attested	cedict	cedict.js:36892 sense 1	cite: wikisource:農政全書/卷35@2626408「肃宁一邑所出布匹」 Bolts.
+麻布	mábù	linen cloth; hemp cloth	cloth	form=cloth;fibre=hemp	attested	kaikki	en-麻布-zh-noun-GYo3u0Ds (line 32253, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「以粗麻布袋捩绞」
+葛布	gébù	hemp cloth	cloth	form=cloth;fibre=kudzu	attested	cedict	cedict.js:94725 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零三回「穿一领雷州细葛布短敞衫」 The dictionary says hemp, but 葛 is kudzu.
+夏布	xiàbù	ramie cloth for summer clothes	cloth	form=cloth;fibre=ramie	attested	zhwiki	zh-夏布-zh-noun-mLq8uQ7K (line 194126, sense 1)	cite: wikisource:農政全書/卷41@2635908「用夏布袱」
+蕉布	jiāobù	cloth woven from banana fibre	cloth	form=cloth;fibre=banana	attested	moe	/123405/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷三·尚书户部「端州调蕉布」
+棉布	miánbù	cotton cloth	cloth	form=cloth;fibre=cotton	attested	cedict	cedict.js:57825 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡棉布御寒」
+土布	tǔbù	homespun cloth	cloth	form=cloth	plausible	cedict	cedict.js:24667 sense 1	Village cloth, woven in every county (from memory). The hits are for sacks of earth.
+白布	báibù	plain white cloth	cloth	form=cloth;dye=white	attested	cedict	cedict.js:76193 sense 1	cite: wikisource:夢粱錄/卷02@2315989「以三丈余高白布写」
+粗布	cūbù	coarse cloth	cloth	form=cloth	attested	kaikki	en-粗布-zh-noun-f-yDX1Hd (line 169452, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第六十一回「一领粗布短褐袍」
+细布	xìbù	fine cloth of high thread count	cloth	form=cloth	attested	moe	/110233/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第七@329094「其帛、絮、细布千钧」
+白叠	báidié	cotton cloth	cloth	form=cloth;fibre=cotton	attested	kaikki	en-白疊-zh-noun-QKwQ6K3G (line 149751, sense 2)	cite: wikisource:本草綱目 (維基文庫點校本)/木之三@14227962「名曰白叠，取以为帛」 Foreign cotton. Also written 白氎 (from memory).
+火浣布	huǒhuànbù	asbestos cloth	cloth	form=cloth;fibre=asbestos	attested	cedict	cedict.js:68683 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷三/外国门下「地产火浣布」 Foreign rarity.
+竹布	zhúbù	light cotton fabric	cloth	form=cloth;fibre=bamboo	attested	cedict	cedict.js:82360 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之五@14227966「广人以筋竹丝为竹布」 In old texts it is bamboo fibre, not the light cotton of the gloss.
+帆布	fānbù	sailcloth	cloth	form=cloth	attested	cedict	cedict.js:37022 sense 2	cite: Classical-Modern@4e746ea:隋书/列传/卷三十五「于是取帆布为牟甲」
+油布	yóubù	tarpaulin	cloth	form=cloth;finish=oiled	attested	cedict	cedict.js:63298 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷二百零七「束以油布焚市中」
+漆布	qībù	varnished cloth	cloth	form=cloth;finish=lacquered	attested	cedict	cedict.js:67505 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零五「进贤冠以漆布为之」
+花布	huābù	printed cloth	cloth	form=cloth;dye=patterned	attested	cedict	cedict.js:92785 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「腰系青花布手巾」
+印花布	yìnhuābù	cloth printed with patterns	cloth	form=cloth;dye=printed	plausible	moe	/22765/heteronyms/0/definitions/0	Pattern-dyed cloth is attested as 夹缬; this word was not found.
+夹缬	jiáxié	cloth dyed between two carved boards	cloth	form=cloth;dye=clamp-resist	attested	moe	/36951/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:册府元龟/帝王部/诞圣「进绫绢夹缬杂采」
+蜡染	làrǎn	batik (color printing on cloth using wax)	cloth	form=cloth;dye=wax-resist	plausible	cedict	cedict.js:97273 sense 1	The craft is premodern (from memory); this word was not found.
+缬	xié	patterned silk	cloth	form=cloth;dye=resist	attested	kaikki	en-纈-zh-character-e8UuPW49 (line 17462, sense 1)	cite: wikisource:西湖老人繁勝錄@11117137「着锦缬衫」
+绢	juàn	fine silk tabby; thin, tough silk fabric.	cloth	form=cloth;fibre=silk;weave=plain	attested	kaikki	en-絹-zh-character-u5DYaB4M (line 17118, sense 1)	cite: library.js:天工开物/上篇/粹精「用丝织罗地绢为之」
+纨	wán	(literary) fine white silk; delicate silk fabric	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:84409 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百三十一「延寿衣黄纨方领」 Fine plain silk. The gloss says white, but the cited one is yellow.
+素	sù	raw silk	cloth	form=cloth;fibre=silk;dye=undyed	attested	cedict	cedict.js:84696 sense 1	cite: Classical-Modern@4e746ea:都城纪胜/铺席「锦绮缣素」 Undyed plain silk.
+缟	gǎo	plain white silk	cloth	form=cloth;fibre=silk;dye=white	attested	cedict	cedict.js:86381 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「不能穿鲁缟矣」
+缣	jiān	thick waterproof silk	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:86369 sense 1	cite: Classical-Modern@4e746ea:都城纪胜/铺席「锦绮缣素」 Closely woven.
+练	liàn	(literary) white silk	cloth	form=cloth;fibre=silk;dye=white;finish=degummed	attested	cedict	cedict.js:86335 sense 6	cite: Classical-Modern@4e746ea:乐府诗集/卷七十九·近代曲辞一「应驮白练到安西」 (written 白练)
+绫	líng	a thin type of silk fabric resembling satin; damask	cloth	form=cloth;fibre=silk;weave=figured	attested	kaikki	en-綾-zh-character-0nuZ2YAi (line 17199, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡绫罗丝，一起投茧二十枚」 Figured silk, thinner than satin. A twill ground is from memory.
+罗	luó	gauze	cloth	form=cloth;fibre=silk;weave=gauze	attested	cedict	cedict.js:87183 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡单经曰罗地」
+纱	shā	muslin	cloth	form=cloth;weave=gauze	attested	cedict	cedict.js:84598 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「罗纱筘以八百齿为率」 Open light weave. The text means silk.
+縠	hú	fine silk gauze	cloth	form=cloth;fibre=silk;weave=crepe	attested	cedict	cedict.js:86385 sense 1	cite: wikisource:齊民要術/卷第三@364628「绢及纱縠之属」
+绉纱	zhòushā	crepe (fabric)	cloth	form=cloth;weave=crepe	attested	kaikki	en-縐紗-zh-noun-dhcpTfv~ (line 98125, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「交互织者，曰绉纱」
+绮	qǐ	open-work silk	cloth	form=cloth;fibre=silk;weave=figured	attested	cedict	cedict.js:86020 sense 2	cite: Classical-Modern@4e746ea:都城纪胜/铺席「锦绮缣素」
+锦	jǐn	brocade	cloth	form=cloth;fibre=silk;weave=brocade;dye=patterned	attested	cedict	cedict.js:111545 sense 1	cite: Classical-Modern@4e746ea:都城纪胜/铺席「锦绮缣素」 织锦 is the same. The cited line is a list of silks.
+织金锦	zhījīnjǐn	gold brocade	cloth	form=cloth;fibre=silk;weave=brocade;finish=gold	attested	cedict	cedict.js:86727 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷九「织金锦褥子」
+蜀锦	Shǔjǐn	brocade from Sichuan	cloth	form=cloth;fibre=silk;weave=brocade	attested	cedict	cedict.js:96727 sense 1	cite: Classical-Modern@4e746ea:水浒传/第七十七回「战袍裁蜀锦」 Only if made in Sichuan.
+云锦	yúnjǐn	a fine silk woven in bright patterns	cloth	form=cloth;fibre=silk;weave=brocade	attested	moe	/150087/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:乐府诗集/卷九十七·新乐府辞八「臂鹰小儿云锦韬」 The cited lines use it loosely for cloud-bright brocade. The Nanjing fabric of this name is a later use (from memory).
+缂丝	kèsī	kesi or k’o-ssu, Chinese silk tapestry woven in a pictorial design	cloth	form=cloth;fibre=silk;weave=tapestry;dye=patterned	attested	cedict	cedict.js:86158 sense 1	cite: wikisource:夢粱錄/卷18@2619994「克丝：花、素二种」 (written 克丝) 武林旧事 writes 刻丝.
+缎	duàn	satin	cloth	form=cloth;fibre=silk;weave=satin	attested	cedict	cedict.js:86208 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「先染丝而后织者曰缎」 The cited line defines it as silk dyed before weaving; satin is the dictionary's sense.
+彩缎	cǎiduàn	five-colored silk	cloth	form=cloth;fibre=silk;weave=satin;dye=patterned	attested	kaikki	en-綵緞-zh-noun-bU-BHI2V (line 61480, sense 1)	cite: wikisource:夢粱錄/卷03@2610522「胜赐银碗并彩缎」
+绸	chóu	(light) silk	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:85775 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「豫、蜀等绸」
+绵绸	miánchóu	rough-textured fabric of waste silk	cloth	form=cloth;fibre=waste-silk	attested	cedict	cedict.js:86067 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百三十二「简州岁贡绵绸」 Woven from spun floss (from memory).
+絁	shī	rough, indelicate silk	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:85007 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷五/财计门「湖南絁一万五千匹」
+绨	tí	coarse greenish black pongee	cloth	form=cloth;fibre=silk	attested	cedict	cedict.js:85511 sense 1	cite: library.js:千家诗/高适/咏史「尚有绨袍赠」 Thick and coarse, by the MOE entry for 绨袍.
+绡	xiāo	raw silk	cloth	form=cloth;fibre=silk;finish=raw	attested	cedict	cedict.js:85508 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集13@14152503「膜如紫绡」
+罗纹	luówén	rib (in fabric)	cloth	form=cloth	plausible	cedict	cedict.js:87302 sense 1	A rib weave, an ordinary structure (from memory). The hits are for patterns on inkstones and jade.
+斜纹	xiéwén	(textiles) twill	cloth	form=cloth;weave=twill	attested	cedict	cedict.js:51410 sense 1	cite: Classical-Modern@4e746ea:水浒传/第六十一回「斜纹缎子布衫」 Names the weave.
+𫄨	chī	linen	cloth	form=cloth;fibre=kudzu	attested	cedict	cedict.js:85488 sense 2	cite: library.js:论语/乡党篇「当暑袗𫄨绤」 Fine kudzu cloth by tradition (from memory); the gloss says linen.
+绤	xì	coarse hempen fabric	cloth	form=cloth;fibre=kudzu	attested	cedict	cedict.js:85512 sense 1	cite: library.js:论语/乡党篇「当暑袗𫄨绤」 Coarse kudzu cloth by the MOE entry; the gloss says hemp.
+褐	hè	coarse hemp cloth	cloth	form=cloth;fibre=wool	attested	cedict	cedict.js:98599 sense 3	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡打褐绒线」 The gloss says hemp, but this text means woollen homespun. Older texts use it for any coarse hair or hemp cloth.
+毛布	máobù	coarse cotton cloth; coarse calico	cloth	form=cloth	attested	kaikki	en-毛布-zh-noun-5KeYcCdM (line 35205, sense 1)	cite: Classical-Modern@4e746ea:太平御览/布帛部/卷三「褐，毛布也」 Old texts mean coarse woollen cloth; the gloss says cotton.
+毡	zhān	felt (fabric)	cloth	form=felt;fibre=wool	attested	cedict	cedict.js:61496 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「粗者为毡，细者为绒」 Pressed, not woven.
+绒	róng	woolen	cloth	form=cloth;fibre=wool	attested	cedict	cedict.js:85359 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「粗者为毡，细者为绒」 Fine wool in the cited text. Later also a pile weave (from memory).
+天鹅绒	tiān'éróng	swan's down	cloth	form=garment;fibre=down	attested	cedict	cedict.js:28850 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「名天鹅绒者」 The text means a coat of bird down. As velvet the word is later (from memory).
+漳绒	zhāngróng	silk fabric made at Zhangzhou, Fujian	cloth	form=cloth;fibre=silk	plausible	moe	/88064/heteronyms/0/definitions/0	天工开物 describes the pile silk of Zhangzhou, under the name 倭缎.
+罽	jì	rug, mat, carpet, or other woolen textile	cloth	form=cloth;fibre=wool	attested	kaikki	en-罽-zh-character-hQdmkDJT (line 17726, sense 2)	cite: Classical-Modern@4e746ea:岭外代答/卷三/外国门下「则织以丝罽」
+氆氇	pǔlu	woolen fabric made in Tibet	cloth	form=cloth;fibre=wool	attested	cedict	cedict.js:61495 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/獸之一@14227988「氍毹、氆氇等称者，因物命名也」 From Tibet.
+氍毹	qúshū	wool carpet	cloth	form=carpet;fibre=wool	attested	kaikki	en-氍毹-zh-noun-fOKonPPa (line 150336, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/獸之一@14227988「其毡毯、褐、氍毹、氆氇等称者」
+毯子	tǎnzi	blanket	cloth	form=blanket	attested	cedict	cedict.js:61480 sense 1	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷二十六「御史命设了毯子」
+地毯	dìtǎn	carpet	cloth	form=carpet	attested	cedict	cedict.js:24948 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷二百三十七·奢侈二「织成地毯」
+绒毯	róngtǎn	blanket	cloth	form=blanket	attested	kaikki	en-絨毯-zh-noun-fND8buYe (line 67173, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第八十回「两个在剪绒毯上」
+刺绣	cìxiù	embroidery	cloth	form=embroidery;finish=embroidered	attested	cedict	cedict.js:14195 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「凡引线成衣与刺绣者」
+衣料	yīliào	material for clothing	cloth	form=cloth	attested	cedict	cedict.js:97884 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十四回「人与我一套送终衣料」
+破布	pòbù	rag	cloth	form=waste	plausible	cedict	cedict.js:79132 sense 1	Any worn cloth. No clean citation found.
+布头	bùtóu	scraps of cloth	cloth	form=waste	plausible	kaikki	en-布頭-zh-noun-RE55RNIU (line 266701, sense 2)	Offcuts, which any tailor makes. The hits checked mean other things.
+袼褙	gēbei	odd bits of cloth pasted together for making cloth shoes or other items	cloth	form=sheet;finish=pasted	plausible	kaikki	en-袼褙-zh-noun-5h5EFW6s (line 250575, sense 1)	Pasted rags for shoe soles, an ordinary thrift. Not found.
+衬里	chènlǐ	lining	cloth	form=lining	attested	cedict	cedict.js:98786 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十五回「衬里是香线金兽掩心」
+补丁	bǔding	patch (for mending clothes, tires etc)	cloth	form=patch	plausible	cedict	cedict.js:98257 sense 1	Mended clothes are as old as clothes; the word was not found.
+染料	rǎnliào	dye	cloth	form=dyestuff	plausible	cedict	cedict.js:56727 sense 1	General word for the dyes 天工开物 lists. No clean citation found.
+蓝	lán	indigo plant	cloth	form=dyestuff;dye=blue	attested	cedict	cedict.js:95697 sense 2	cite: wikisource:齊民要術@2391872「种蓝第五十三」
+蓼蓝	liǎolán	Polygonum tinctorium	cloth	form=dyestuff;dye=blue	attested	cedict	cedict.js:95212 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「蓼蓝、马蓝、吴蓝等」
+菘蓝	sōnglán	Isatis tinctoria (woad, a brassica producing blue dye)	cloth	form=dyestuff;dye=blue	attested	cedict	cedict.js:93983 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「茶蓝即菘蓝」
+蓝靛	lándiàn	indigo	cloth	form=dyestuff;dye=blue	attested	cedict	cedict.js:95768 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「此黑不出蓝靛」 The paste from the vat. 靛 is the same.
+靛花	diànhuā	indigo	cloth	form=dyestuff;dye=blue	attested	cedict	cedict.js:117106 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「浮沫晒干者曰靛花」 Dried scum of the vat. As a drug and eye paint it is 青黛.
+红花	hónghuā	safflower (Carthamus tinctorius)	cloth	form=dyestuff;dye=red	attested	cedict	cedict.js:84336 sense 1	cite: library.js:天工开物/中篇/杀青「后上红花汁」
+苏木	sūmù	sappan wood (Caesalpinia sappan), used in Chinese medicine	cloth	form=dyestuff;dye=red	attested	cedict	cedict.js:96050 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「用苏木煎水」
+茜草	qiàncǎo	Indian madder; munjeet (Rubia cordifolia)	cloth	form=dyestuff;dye=red	attested	cedict	cedict.js:93428 sense 1	cite: wikisource:齊民要術/卷第七@329094「茜草、栀子，可用染也」
+紫草	zǐcǎo	flowering plant whose roots provide purple dye	cloth	form=dyestuff;dye=purple	attested	cedict	cedict.js:84834 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「则以紫草汁浸染灯心」
+栀子	zhīzi	cape jasmine (Gardenia jasminoides)	cloth	form=dyestuff;dye=yellow	attested	cedict	cedict.js:57653 sense 1	cite: wikisource:齊民要術/卷第七@329094「茜草、栀子，可用染也」
+黄栌	huánglú	Cotinus coggygria; smoketree	cloth	form=dyestuff;dye=yellow	attested	kaikki	en-黃櫨-zh-noun-btncgEPy (line 219222, sense 1)	cite: Classical-Modern@4e746ea:太平御览/文部/卷二十二「一通黄栌简染之书」
+槐花	huáihuā	flower of Styphnolobium japonicum (syn. Sophora japonica, pagoda tree or Chinese scholar tree) (An herb used in traditional Chinese medicine to arrest bleeding.)	cloth	form=dyestuff;dye=yellow	attested	kaikki	en-槐花-zh-noun-~z~Lu8Kf (line 47874, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「槐花煎水染」
+黄檗	huángbò	cork-tree bark (Chinese medicine)	cloth	form=dyestuff;dye=yellow	attested	cedict	cedict.js:123059 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「黄蘖煎水染」 (written 黄蘖)
+荩草	jìncǎo	small carpetgrass (Arthraxon hispidus)	cloth	form=dyestuff;dye=yellow	attested	kaikki	en-藎草-zh-noun-IHsIiU6H (line 277560, sense 1)	cite: Classical-Modern@4e746ea:神农本草经/下品·草部/荩草「荩草也，（」 Its stem and leaf dye yellow, says the MOE entry.
+五倍子	wǔbèizǐ	gallnut, Chinese gall (an herb used in traditional Chinese medicine)	cloth	form=dyestuff	attested	kaikki	en-五倍子-zh-noun-2pjbTm3k (line 47781, sense 1)	cite: Classical-Modern@4e746ea:太平广记/卷四百七十九·昆虫七「名为五倍子」 Its tannin gives black (from memory).
+皂矾	zàofán	green vitriol (ferrous sulfate FeSO4:7H2O)	cloth	form=mordant;dye=black	attested	cedict	cedict.js:76739 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「然后入铁砂、皂矾锅内」 绿矾 is the same mineral.
+明矾	míngfán	alum	cloth	form=mordant	attested	cedict	cedict.js:52800 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「用苏木煎水，入明矾」 白矾 is the same.
+石灰	shíhuī	lime (calcium oxide)	cloth	form=mordant	attested	cedict	cedict.js:78885 sense 1	cite: library.js:天工开物/中篇/杀青「用上好石灰化汁涂浆」 Beaten into indigo vats to make the paste.
+草木灰	cǎomùhuī	plant ash	cloth	form=mordant	attested	cedict	cedict.js:93597 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「草木灰为铺」 Lye for scouring.
+皂荚	zàojiá	Chinese honey locust (Gleditsia sinensis)	cloth	form=detergent	attested	cedict	cedict.js:76742 sense 1	cite: library.js:天工开物/下篇/五金「形如皂荚子」 Its pods wash silk (from memory). The cited line only compares a shape.
+胭脂	yānzhī	rouge	cloth	form=dyestuff;dye=red	attested	cedict	cedict.js:89975 sense 1	cite: library.js:天工开物/中篇/陶埏「用胭脂打湿」 Made from safflower or lac (from memory).
+缫车	sāochē	wheel for reeling silk	cloth	form=machine;fibre=silk	attested	moe	/112467/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「治丝（缫车具图）」
+纺车	fǎngchē	spinning wheel	cloth	form=machine	attested	cedict	cedict.js:84739 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「弹后以木板擦成长条以登纺车」
+纺轮	fǎnglún	spinning wheel	cloth	form=tool	plausible	cedict	cedict.js:84740 sense 1	A spindle whorl, the oldest spinning tool (from memory). The dictionary says wheel; the one hit is the sound of an owl.
+纺锤	fǎngchuí	spindle	cloth	form=tool	plausible	cedict	cedict.js:84741 sense 1	A hand spindle, premodern; the word was not found (from memory).
+锭子	dìngzi	spindle	cloth	form=tool	plausible	kaikki	en-錠子-zh-noun-ParsnjRn (line 83223, sense 1)	The spindle of a wheel, a part every spinning wheel has. The hits mean silver ingots.
+织机	zhījī	loom	cloth	form=machine	attested	cedict	cedict.js:86718 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「织机十室必有」
+花机	huājī	large drawloom for patterned silk	cloth	form=machine;weave=figured	attested	moe	/120123/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡花机通身度长一丈六尺」
+腰机	yāojī	loom braced by the weaver's waist	cloth	form=machine	attested	moe	/117334/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「故名腰机」
+机杼	jīzhù	a loom	cloth	form=machine	attested	cedict	cedict.js:59216 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「天孙机杼」 Literary.
+梭	suō	(textiles) shuttle	cloth	form=tool	attested	cedict	cedict.js:57731 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「绫绢一梭一提」
+筘	kòu	(a measure of width of cloth)	cloth	form=tool	attested	cedict	cedict.js:82830 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「绫绢筘以一千二百齿为率」 The reed of a loom; the dictionary gives only the measure counted by it.
+综	zèng	heddle	cloth	form=tool	attested	cedict	cedict.js:85656 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「穿综带经」
+绷弓	bēnggōng	bow-shaped tool used to fluff cotton	cloth	form=tool;fibre=cotton	plausible	kaikki	en-繃弓-zh-noun-bBrsFy3u (line 250935, sense 1)	天工开物 has the bow as 悬弓 and 弹弓; this word was not found.
+熨斗	yùndǒu	clothes iron	cloth	form=tool	attested	cedict	cedict.js:70365 sense 1	cite: wikisource:齊民要術/卷第三@364628「须以熨斗」 A pan of coals.
+金斗	jīndǒu	clothes iron	cloth	form=tool	plausible	kaikki	en-金斗-zh-noun-~Y1db9Ku (line 166966, sense 2)	A poetic name for the iron, and irons are attested as 熨斗. The hits checked mean other things.
+针	zhēn	needle	cloth	form=tool	attested	cedict	cedict.js:110814 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「凡针先锤铁为细条」
+绣针	xiùzhēn	embroidery needle	cloth	form=tool	attested	moe	/112580/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷一百七十五·幼敏「时乞绣针穿」
+剪刀	jiǎndāo	scissors	cloth	form=tool	attested	cedict	cedict.js:14595 sense 1	cite: library.js:唐诗三百首/李白/子夜吴歌·冬歌「那堪把剪刀」
+顶针	dǐngzhēn	thimble	cloth	form=tool	plausible	cedict	cedict.js:117881 sense 1	Thimbles are premodern; the one hit is a personal idiom (from memory).
+绷子	bēngzi	embroidery frame	cloth	form=tool	plausible	cedict	cedict.js:86687 sense 1	Embroidery needs a hoop, and embroidery is attested. The one hit means swaddling.
+绣架	xiùjià	embroidery frame	cloth	form=tool	plausible	moe	/112560/heteronyms/0/definitions/0	Embroiderers' stand, premodern; no citation found (from memory).
+捣衣杵	dǎoyīchǔ	mallet for beating cloth	cloth	form=tool	attested	moe	/63292/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/器物部/卷七「又捣衣杵十枚」
+染缸	rǎngāng	dye vat	cloth	form=vessel	attested	moe	/74406/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/草之五@14228028「或以染缸水饮人」
+熏笼	xūnlóng	basket over a brazier, for scenting and drying clothes	cloth	form=tool	attested	moe	/90996/heteronyms/0/definitions/0	cite: library.js:唐诗三百首/王昌龄/长信怨「熏笼玉枕无颜色」
+衣架	yījià	clothes rack	cloth	form=furniture	attested	cedict	cedict.js:97887 sense 2	cite: wikisource:夢粱錄/卷13@14227883「裙厨、衣架」
+蚕室	cánshì	silkworm-rearing room	cloth	form=workplace	attested	moe	/125875/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「蚕室宜向东南」 蚕房 is the same. Not the prison sense.
+蚕箔	cánbó	bamboo tray for raising silkworms	cloth	form=tool	attested	cedict	cedict.js:97329 sense 1	cite: wikisource:農政全書/卷10@2620000「整屋漏，织蚕箔」
+蚕蔟	cáncù	small bundle of straw etc provided for silkworms to spin cocoons on	cloth	form=tool	attested	cedict	cedict.js:97335 sense 1	cite: Classical-Modern@4e746ea:晋书/列传/第一章「修成蚕蔟」
+桑田	sāngtián	mulberry plantation	cloth	form=workplace	attested	kaikki	en-桑田-zh-noun-rdYYYRVf (line 59480, sense 1)	cite: wikisource:齊民要術/卷第五@1814183「凡耕桑田，不用近树」
+染坊	rǎnfáng	dyehouse; dyeing workshop	cloth	form=workplace	attested	cedict	cedict.js:56721 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷二百一十九·医二「遂诣一染坊」
+布店	bùdiàn	fabric shop; cloth store; draper's	cloth	form=workplace	attested	kaikki	en-布店-zh-noun-YNzpa982 (line 89697, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷二十「左间壁一个大布店」
+成衣铺	chéngyīpù	shop that makes and sells clothes	cloth	form=workplace	plausible	moe	/56083/heteronyms/0/definitions/0	A tailor's shop, ordinary in towns. No citation found. 裁缝铺 is the same.
+浆糊	jiànghu	paste	cloth	form=paste	attested	cedict	cedict.js:67804 sense 1	cite: wikisource:農政全書/卷36@2626243「就加浆糊」
+衣裳	yīshang	(coll.) clothes	cloth	form=garment	attested	cedict	cedict.js:97904 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「贵者垂衣裳」
+袍	páo	gown (lined)	cloth	form=garment	attested	cedict	cedict.js:98058 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡上供龙袍」
+锦袍	jǐnpáo	a brocade robe; a brocade gown	cloth	form=garment;fibre=silk;weave=brocade	attested	kaikki	en-錦袍-zh-noun-mXV5tiHk (line 40061, sense 1)	cite: Classical-Modern@4e746ea:梦溪笔谈/故事一「初冬独赐翠毛锦袍」
+绨袍	típáo	robe of coarse thick silk	cloth	form=garment;fibre=silk	attested	moe	/110998/heteronyms/0/definitions/0	cite: library.js:千家诗/高适/咏史「尚有绨袍赠」
+缊袍	yùnpáo	padded gown	cloth	form=garment;finish=padded	attested	kaikki	en-縕袍-zh-noun-KWvNzIja (line 99917, sense 1)	cite: library.js:论语/子罕篇「衣敝缊袍」 Padded with old floss (from memory).
+龙袍	lóngpáo	dragon robe	cloth	form=garment;fibre=silk	attested	cedict	cedict.js:124295 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡上供龙袍」
+蟒袍	mǎngpáo	official robe worn by ministers during the Ming 明 (1368-1644) and Qing 清 (1644-1911) dynasties	cloth	form=garment;finish=embroidered	attested	cedict	cedict.js:97136 sense 1	cite: Classical-Modern@4e746ea:封神演义/第三十回「身披蟒袍」
+襕衫	lánshān	scholar's gown of fine white cloth	cloth	form=garment;dye=white	attested	moe	/127820/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/志/卷一百零六「五曰襕衫」
+道袍	dàopáo	Taoist robe	cloth	form=garment	attested	cedict	cedict.js:108148 sense 1	cite: Classical-Modern@4e746ea:水浒传/第七十三回「却不见穿道袍」
+直裰	zhíduō	everyday robe worn at home in ancient times	cloth	form=garment	attested	cedict	cedict.js:77528 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十五回「穿一领烈火猩红直裰」
+深衣	shēnyī	shenyi (a type of Han Chinese clothing commonly worn from the pre-Shang dynasty periods to the Han dynasty)	cloth	form=garment	attested	kaikki	en-深衣-zh-noun-YCwFMT8l (line 42186, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百八十「敛以深衣」
+袈裟	jiāshā	kasaya (robe of a Buddhist monk or nun) (loanword from Sanskrit)	cloth	form=garment;finish=patched	attested	cedict	cedict.js:98051 sense 1	cite: Classical-Modern@4e746ea:水浒传/第九十回「合寺众僧都披袈裟坐具」
+百衲衣	bǎinàyī	heavily patched garment; patchy garment	cloth	form=garment;finish=patched	plausible	kaikki	en-百衲衣-zh-noun-vM6zBgqq (line 248677, sense 2)	The Ming texts have 百衲袄, a patched coat. This word was not found.
+公服	gōngfú	court robes; imperial uniform	cloth	form=garment	attested	kaikki	en-公服-zh-noun-KcCwdBj9 (line 216800, sense 1)	cite: wikisource:夢粱錄/卷03@2610522「赐宰执以下公服罗衫」
+朝服	cháofú	court dress in former times	cloth	form=garment	attested	cedict	cedict.js:55138 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「百官皆冠冕朝服」
+战袍	zhànpáo	(old) combat robe	cloth	form=garment	attested	cedict	cedict.js:43851 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「金丝战袍束带」
+鹤氅	hèchǎng	cloak made of crane feathers	cloth	form=garment;fibre=feather	attested	moe	/158602/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/人事部/卷八十七「尝被鹤氅裘，涉雪而行」 Later any wide scholar's cloak (from memory).
+氅衣	chǎngyī	loose outer cloak	cloth	form=garment	attested	moe	/80010/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷十「常纱帽素氅衣」
+披风	pīfēng	cape	cloth	form=garment	attested	cedict	cedict.js:45530 sense 2	cite: Classical-Modern@4e746ea:醒世恒言/卷二十八「教丫鬟寻过一领披风」
+霞帔	xiápèi	woman's stole embroidered with bright clouds	cloth	form=garment;finish=embroidered	attested	moe	/150742/heteronyms/0/definitions/2	cite: Classical-Modern@4e746ea:金史/志/卷二十四「许披霞帔」
+披帛	pībó	long silk scarf worn over the shoulders	cloth	form=garment;fibre=silk	attested	moe	/58865/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷三百三十七·鬼二十「以披帛绞李之颈」
+比甲	bǐjiǎ	long sleeveless jacket	cloth	form=garment	attested	moe	/79672/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:元史/列传/卷一「名曰比甲」 Yuan and later.
+衫	shān	garment	cloth	form=garment;finish=unlined	attested	cedict	cedict.js:98001 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「从人皆紫衫白绢」
+罗衣	luóyī	garment of silk gauze	cloth	form=garment;fibre=silk;weave=gauze	attested	moe	/113302/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「画金刺绣满罗衣」
+布衫	bùshān	single-layer cloth shirt	cloth	form=garment;finish=unlined	attested	zhwiki	zh-布衫-zh-noun-EGsEFy7v (line 30771, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷二「着白虔布衫」
+汗衫	hànshān	undershirt	cloth	form=garment	attested	cedict	cedict.js:62469 sense 2	cite: Classical-Modern@4e746ea:水浒传/第一百零二回「脱了汗衫」
+单衣	dānyī	unlined garment	cloth	form=garment;finish=unlined	attested	cedict	cedict.js:22751 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集06@14152463「蚕母须着单衣」
+夹衣	jiāyī	layered clothing	cloth	form=garment;finish=lined	attested	kaikki	en-夾衣-zh-noun-I5IjhrlX (line 201204, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷二百四十七「十一月犹衣夹衣」
+绵衣	miányī	garment padded with floss	cloth	form=garment;finish=padded	attested	moe	/111629/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「装绵衣衾内以御重寒」
+棉衣	miányī	cotton-padded clothes	cloth	form=garment;fibre=cotton;finish=padded	plausible	cedict	cedict.js:57841 sense 1	天工开物 describes cotton-padded gowns but the texts write 绵衣.
+袄	ǎo	short and lined coat or robe	cloth	form=garment;finish=lined	attested	cedict	cedict.js:98743 sense 3	cite: Classical-Modern@4e746ea:东京梦华录/卷七「半着青锦袄子」
+棉袄	mián'ǎo	cotton-padded jacket	cloth	form=garment;fibre=cotton;finish=padded	attested	cedict	cedict.js:57844 sense 1	cite: Classical-Modern@4e746ea:封神演义/第三十九回「一名一个棉袄」
+短褐	duǎnhé	short coat of coarse cloth worn by the poor	cloth	form=garment	attested	moe	/102395/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第六十一回「一领粗布短褐袍」
+布衣	bùyī	plain cotton clothing	cloth	form=garment	attested	cedict	cedict.js:36978 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「既曰布衣，太素足矣」 Plain cloth. The gloss says cotton; earlier it was hemp (from memory).
+麻衣	máyī	hemp garment	cloth	form=garment;fibre=hemp	attested	cedict	cedict.js:122936 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷三十三·相和歌辞八「楚人四时皆麻衣」
+缁衣	zīyī	black robe of an ancient minister	cloth	form=garment;dye=black	attested	moe	/111646/heteronyms/0/definitions/0	cite: library.js:论语/乡党篇「缁衣羔裘」 Also a monk's robe.
+白衣	báiyī	white clothes; white robe, dress or coat	cloth	form=garment;dye=white	attested	kaikki	en-白衣-zh-noun-ZOLNyGCh (line 93442, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「一白衣人垂钓」
+丧服	sāngfú	mourning garment	cloth	form=garment	attested	cedict	cedict.js:22559 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「最粗者以充丧服」 孝服 is the same.
+缞	cuī	mourning garments of coarse hemp	cloth	form=garment;fibre=hemp	attested	cedict	cedict.js:86372 sense 1	cite: Classical-Modern@4e746ea:新唐书/列传/卷一百一十六「仲翔为服缞绖」
+裘	qiú	fur coat	cloth	form=garment;fibre=fur	attested	cedict	cedict.js:98239 sense 2	cite: library.js:论语/乡党篇「缁衣羔裘」
+裙	qún	(bound form) skirt	cloth	form=garment	attested	cedict	cedict.js:98241 sense 1	cite: wikisource:齊民要術/自序@364607「妇女作裙」
+罗裙	luóqún	dress made of silk gauze	cloth	form=garment;fibre=silk;weave=gauze	attested	kaikki	en-羅裙-zh-noun-t6pU~eZ~ (line 301503, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷三十七·相和歌辞十「无用想罗裙」
+石榴裙	shíliúqún	pomegranate-red skirt which was especially popular during the Tang dynasty	cloth	form=garment;dye=red	attested	kaikki	en-石榴裙-zh-noun-T~fZYKCq (line 105887, sense 1)	cite: library.js:乐府诗集/卷八十·近代曲辞二「开箱验取石榴裙」
+百褶裙	bǎizhěqún	pleated skirt	cloth	form=garment;finish=pleated	plausible	cedict	cedict.js:76712 sense 1	Pleated skirts are old (齐民要术 describes one); this word was not found.
+围裙	wéiqún	apron	cloth	form=garment	attested	cedict	cedict.js:24430 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零三「兜地帕一，围裙一」
+裤	kù	trousers	cloth	form=garment	attested	cedict	cedict.js:98682 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「硝熟为袄裤」
+裈	kūn	pants (old)	cloth	form=garment	attested	cedict	cedict.js:98596 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷六十三·杂曲歌辞三「相如身自著犊鼻裈」
+纨绔	wánkù	silk trousers	cloth	form=garment;fibre=silk	attested	kaikki	en-紈絝-zh-noun-wBVsRsJo (line 75937, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「纨绔之子」 The text uses it for rich men's sons.
+抹胸	mòxiōng	old feminine garment, covering chest and abdomen	cloth	form=garment	attested	cedict	cedict.js:45636 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷三十七「就身上解下抹胸」
+里衣	lǐyī	garment worn next to the skin	cloth	form=garment	attested	moe	/127326/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷三十七「脱下里衣，肌肤莹洁」
+袜	wà	socks	cloth	form=footwear	attested	cedict	cedict.js:98770 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「岁得绒袜料三双」
+罗袜	luówà	socks made from silk	cloth	form=footwear;fibre=silk	attested	kaikki	en-羅襪-zh-noun--1RivTAf (line 148098, sense 1)	cite: library.js:乐府诗集/卷九十九·新乐府辞十「罗袜绣鞋随步没」
+布袜	bùwà	cloth socks	cloth	form=footwear	attested	zhwiki	zh-布襪-zh-noun-jKgeb9jj (line 30804, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷五十二·舞曲歌辞一「乌皮履，白布袜」
+毡靴	zhānxuē	felt boots	cloth	form=footwear;fibre=wool	attested	cedict	cedict.js:61499 sense 1	cite: Classical-Modern@4e746ea:吴船录/上卷「系重巾，蹑毡靴」
+布鞋	bùxié	cloth shoes	cloth	form=footwear	plausible	cedict	cedict.js:37005 sense 1	Ordinary shoes for ordinary people; no clean citation found.
+绣鞋	xiùxié	embroidered shoe traditionally worn by women	cloth	form=footwear;finish=embroidered	attested	kaikki	en-繡鞋-zh-noun-4FiV~wi5 (line 262535, sense 1)	cite: library.js:乐府诗集/卷九十九·新乐府辞十「罗袜绣鞋随步没」 绣花鞋 is the same.
+弓鞋	gōngxié	shoes for women with bound feet	cloth	form=footwear	attested	kaikki	en-弓鞋-zh-noun-V6PtNoxI (line 168677, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第七十三回「弓鞋窄窄剪春罗」
+麻鞋	máxié	hempen shoes	cloth	form=footwear;fibre=hemp	attested	moe	/159239/heteronyms/0/definitions/0	cite: library.js:水浒传/第一回「脚下穿上麻鞋草履」
+裹脚布	guǒjiǎobù	cloth for footbinding	cloth	form=footwear	plausible	kaikki	en-裹腳布-zh-noun-l7rsvQA- (line 209880, sense 1)	Footbinding is Song and later (from memory); this word was not found.
+腰带	yāodài	belt	cloth	form=belt	attested	cedict	cedict.js:90543 sense 1	cite: wikisource:夢粱錄/卷01@852981「镀金大玉腰带」
+丝绦	sītāo	silk waistband	cloth	form=cord;fibre=silk	attested	cedict	cedict.js:85465 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷四「绿丝绦金鱼勾子」
+绦子	tāozi	silk ribbon or braid	cloth	form=cord	attested	cedict	cedict.js:85305 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零三「银装绦子鞍勒」
+绶带	shòudài	silk ribbon attached to an official seal or a medal	cloth	form=cord;fibre=silk	attested	kaikki	en-綬帶-zh-noun-R0r31gbf (line 231843, sense 1)	cite: Classical-Modern@4e746ea:宋史/志/卷一百零二「鹅毛筒，红绶带」
+流苏	liúsū	tassels	cloth	form=cord	attested	cedict	cedict.js:64713 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷九「双垂流苏」
+手巾	shǒujīn	hand towel	cloth	form=kerchief	attested	cedict	cedict.js:44153 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷一「左手携一红罗绣手巾」
+手帕	shǒupà	handkerchief	cloth	form=kerchief	attested	cedict	cedict.js:44154 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷二「手帕一盒」
+罗帕	luópà	silk kerchief	cloth	form=kerchief;fibre=silk;weave=gauze	attested	moe	/113243/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:元史/志/卷二十「覆以黄罗帕」
+汗巾	hànjīn	kerchief for the hand	cloth	form=kerchief	attested	moe	/81202/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:醒世恒言/卷三「袖中带得有白绫汗巾一条」 The cited one is some five feet long. It is also worn as a sash.
+抹布	mābù	cleaning rag	cloth	form=kerchief	attested	cedict	cedict.js:45626 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十五回「煮着一条抹布」
+头巾	tóujīn	cloth head covering worn by men in ancient times	cloth	form=headwear	attested	cedict	cedict.js:118277 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「长顶头巾」
+幞头	fútóu	a kind of headscarf worn by men in ancient China	cloth	form=headwear	attested	cedict	cedict.js:37417 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「幞头簪赐花」
+纱帽	shāmào	gauze hat	cloth	form=headwear;weave=gauze	attested	cedict	cedict.js:84601 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/辨证二「小面而美髯，著纱帽」
+乌纱帽	wūshāmào	black gauze hat (worn by an imperial official as a sign of his position)	cloth	form=headwear;weave=gauze;dye=black	attested	cedict	cedict.js:69234 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零一「持纛者，服乌纱帽」
+幅巾	fújīn	a traditional hat made of black cloth	cloth	form=headwear	attested	kaikki	en-幅巾-zh-noun-2lDLWS8b (line 185141, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷十「或幅巾曳杖」 One width of cloth (from memory). The gloss says black.
+纶巾	guānjīn	black silk ribbon scarf	cloth	form=headwear;fibre=silk	attested	kaikki	en-綸巾-zh-noun-pjXwRwni (line 159444, sense 1)	cite: wikisource:夢粱錄/卷11@1324881「头戴白纶巾」 The gloss says black but the text has a white one.
+网巾	wǎngjīn	hairnet	cloth	form=headwear;weave=net	attested	kaikki	en-網巾-zh-noun-z95UDcZ6 (line 174754, sense 1)	cite: Classical-Modern@4e746ea:古今谭概/不韵部「守禁带帽不得露网巾」 Ming.
+毡笠	zhānlì	felt hat	cloth	form=headwear;fibre=wool	attested	kaikki	en-氈笠-zh-noun-0By6ANIe (line 116907, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「小金花毡笠」
+毡帽	zhānmào	felt hat	cloth	form=headwear;fibre=wool	attested	kaikki	en-氈帽-zh-noun-0By6ANIe (line 116906, sense 1)	cite: Classical-Modern@4e746ea:太平御览/服章部/卷十「着毡帽、小袖衣」
+风帽	fēngmào	hood; winter hat (cowl-like headwear)	cloth	form=headwear	attested	kaikki	en-風帽-zh-noun-hM0JcSal (line 98674, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷七十八·杂曲歌辞十「李白金花折风帽」
+盖头	gàitou	kerchief (used to cover the head of a bride)	cloth	form=headwear	attested	kaikki	en-蓋頭-zh-noun-JEa~5~Fr (line 213180, sense 1)	cite: wikisource:夢粱錄/卷20@2295621「销金盖头」
+抹额	mò'é	band worn round the forehead	cloth	form=headwear	attested	moe	/59153/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷七「紫绣抹额」
+荷包	hébāo	embroidered pouch for carrying loose change etc	cloth	form=bag;finish=embroidered	plausible	cedict	cedict.js:93728 sense 1	Belt pouches are premodern (from memory). The Song hits are for food wrapped in lotus leaf.
+香囊	xiāngnáng	spice bag	cloth	form=bag	attested	cedict	cedict.js:119679 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷七十七·杂曲歌辞十「流苏锦帐挂香囊」
+锦囊	jǐnnáng	silk brocade bag, used in ancient times to hold poetry manuscripts and other precious items	cloth	form=bag;fibre=silk;weave=brocade	attested	cedict	cedict.js:111547 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷一百·新乐府辞十一「锦囊斜拂双麒麟」
+布袋	bùdài	sack	cloth	form=bag	attested	cedict	cedict.js:36980 sense 2	cite: library.js:天工开物/中篇/陶埏「布袋灌水澄滤」
+包袱	bāofu	wrapping cloth	cloth	form=wrapper	attested	cedict	cedict.js:15948 sense 1	cite: library.js:水浒传/第一回「用黄罗包袱背在脊梁上」
+褡裢	dālian	cloth pouch open in the middle, forming two bags	cloth	form=bag	attested	cedict	cedict.js:98660 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十一「望见褡裢颇有些油水」
+搭膊	dābó	shoulder bag	cloth	form=bag	attested	cedict	cedict.js:48568 sense 1	cite: library.js:水浒传/第四十四回「搭膊丝绦缠裹肚」 A long purse worn round the waist.
+襁褓	qiǎngbǎo	swaddling clothes	cloth	form=garment	attested	cedict	cedict.js:98718 sense 1	cite: Classical-Modern@4e746ea:大唐西域记/卷六　四国「太子在襁褓中」
+被子	bèizi	blanket; quilt	cloth	form=bedding	attested	cedict	cedict.js:98117 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十一回「如今盖着被子睡」
+布被	bùbèi	quilt of plain cloth, a mark of thrift	cloth	form=bedding	attested	moe	/46861/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百二十六「覆以布被，手足不尽敛」
+棉被	miánbèi	comforter; quilt	cloth	form=bedding;fibre=cotton;finish=padded	plausible	cedict	cedict.js:57842 sense 1	Cotton padding is in 天工开物, and the Song word is 绵被, with silk floss.
+纸被	zhǐbèi	quilt of many layers of mulberry paper	cloth	form=bedding;fibre=paper	attested	moe	/109842/heteronyms/0/definitions/0	cite: wikisource:西湖老人繁勝錄@11117137「日间散絮台或纸被」
+褥子	rùzi	cotton-padded mattress	cloth	form=bedding;finish=padded	attested	cedict	cedict.js:98663 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷九「织金锦褥子」
+坐褥	zuòrù	padded seat cushion	cloth	form=bedding;finish=padded	attested	moe	/31722/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第八十一回「坐褥尽铺锦绣」
+枕头	zhěntou	pillow	cloth	form=bedding	attested	cedict	cedict.js:56427 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零四回「枕头边堆一朵乌云」 Pottery pillows are common too (from memory).
+帐子	zhàngzi	mosquito net	cloth	form=hanging	attested	cedict	cedict.js:37228 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零二回「扑蚊虫，下帐子」
+纱帐	shāzhàng	gauze bed curtain against mosquitoes	cloth	form=hanging;weave=gauze	attested	moe	/109779/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第二十八回「藤簟纱帐」
+锦帐	jǐnzhàng	brocade curtain	cloth	form=hanging;fibre=silk;weave=brocade	attested	moe	/144847/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:岭外代答/卷二/外国门上「至有赐锦帐金槽者」
+帷幕	wéimù	heavy curtain	cloth	form=hanging	attested	cedict	cedict.js:37293 sense 1	cite: library.js:乐府诗集/卷九十九·新乐府辞十「仍张帷幕垂阴凉」 帷幔 is the same.
+门帘	ménlián	door curtain; portière	cloth	form=hanging	attested	kaikki	en-門簾-zh-noun-SJagST5F (line 108507, sense 1)	cite: Classical-Modern@4e746ea:金史/志/卷二十四「络带、门帘并绣凤」
+绣帘	xiùlián	ornate embroidered curtain	cloth	form=hanging;finish=embroidered	attested	moe	/112566/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷06@2608972「低垂绣帘」
+幡	fān	banner	cloth	form=banner	attested	cedict	cedict.js:37420 sense 1	cite: Classical-Modern@4e746ea:太平御览/兵部/卷七十二「青幡旗帜」
+旗	qí	flag	cloth	form=banner	attested	cedict	cedict.js:52135 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「各设旗鼓」
+酒旗	jiǔqí	shop sign for a liquor-selling establishment	cloth	form=banner	attested	kaikki	en-酒旗-zh-noun-gINet78V (line 181702, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷九十四·新乐府辞五「酒旗相望大堤头」 酒帘 is the same.
+布帆	bùfān	cloth sail	cloth	form=sail	attested	zhwiki	zh-布帆-zh-noun-qlmXyhQ4 (line 30598, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「初为布帆者」
+帐篷	zhàngpeng	tent	cloth	form=tent	plausible	cedict	cedict.js:37234 sense 1	Army tents are premodern; the word was not found (from memory).
+穹庐	qiónglú	yurt (round tent)	cloth	form=tent	attested	cedict	cedict.js:81628 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/杂志一「旋卓穹庐学塞人」 Felt over a lattice (from memory).
+绣球	xiùqiú	embroidered ball (traditional ornament)	cloth	form=toy;finish=embroidered	attested	cedict	cedict.js:86768 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「谓之拖绣球」
+纨扇	wánshàn	round silk fan	cloth	form=fan;fibre=silk	attested	cedict	cedict.js:84410 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷六/服用门「以之系弓刀纨扇」
+帛书	bóshū	silk manuscript	cloth	form=writing;fibre=silk	attested	kaikki	en-帛書-zh-noun-PC0x82sC (line 96810, sense 1)	cite: wikisource:王禎農書 (維基文庫點校本)/雜錄@14152517「谓之帛书」
+帛画	bóhuà	painting on silk	cloth	form=painting;fibre=silk	plausible	cedict	cedict.js:37139 sense 1	Silk paintings are ancient; this word was not found (from memory).
+琴弦	qínxián	string (of a stringed instrument)	cloth	form=cord;fibre=silk	attested	cedict	cedict.js:73314 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡琴弦、弓弦丝」
+灯心	dēngxīn	lampwick	cloth	form=wick	attested	cedict	cedict.js:70587 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「浸染灯心而燃炷者」 Rush pith, in the text.
+绳	shéng	rope	cloth	form=rope	attested	cedict	cedict.js:86777 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集37@14152498「凡𫄨绤、绳绠」
+麻绳	máshéng	rope made of hemp, flax, jute, etc.	cloth	form=rope;fibre=hemp	attested	kaikki	en-麻繩-zh-noun-0y4I2OVu (line 157992, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「其管用麻绳缠通梢」
+棕绳	zōngshéng	rope of palm fiber	cloth	form=rope;fibre=coir	attested	cedict	cedict.js:57928 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷一百六十三·谶应「棕绳一时断」
+渔网	yúwǎng	fishing net	cloth	form=net;weave=net	attested	cedict	cedict.js:67461 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷十/虫鱼门「或为渔网所得」
+蓑衣	suōyī	woven rush raincoat	cloth	form=garment	attested	cedict	cedict.js:95131 sense 1	cite: library.js:水浒传/第一回「不脱蓑衣卧月明」 Rush or palm fibre (from memory).
+里子	lǐzi	lining	cloth	form=lining	plausible	cedict	cedict.js:98413 sense 1	Lined clothes are attested as 夹衣. The hits are a personal name.
+麻刀	mádāo	chopped hemp, used for mortar	cloth	form=waste;fibre=hemp	plausible	kaikki	en-麻刀-zh-noun-5Jx8N6Yh (line 292116, sense 1)	Hemp scraps mixed in plaster, an old practice; no citation found (from memory).
+籰	yuè	frame for winding silk or thread	cloth	form=tool	attested	moe	/108625/heteronyms/0/definitions/0	cite: wikisource:王禎農書 (維基文庫點校本)/集35@14152515「丝籰（玉缚切）」
+矿石	kuàngshí	ore	metal	form=ore	attested	cedict	cedict.js:79891 sense 1	cite: Classical-Modern@4e746ea:元史/志/卷三「矿石煽炼银货不出」 In 天工开物 the word means the waste rock round silver ore.
+铁矿	tiěkuàng	iron ore	metal	form=ore;metal=iron	attested	cedict	cedict.js:112114 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百三十三「万州以多铁矿」
+磁石	císhí	magnet	metal	form=ore;metal=iron	attested	cedict	cedict.js:79657 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/杂志一「方家以磁石磨针锋」 Lodestone.
+铜矿	tóngkuàng	copper ore	metal	form=ore;metal=copper	attested	cedict	cedict.js:111167 sense 2	cite: library.js:天工开物/下篇/五金「一出铜矿中，入烘炉炼化」
+铅矿	qiānkuàng	lead ore	metal	form=ore;metal=lead	plausible	cedict	cedict.js:111005 sense 1	天工开物 describes three kinds of lead ore, by other words.
+锡矿	xīkuàng	tin ore	metal	form=ore;metal=tin	plausible	cedict	cedict.js:111594 sense 1	天工开物 describes tin ore as 锡砂 and 锡瓜.
+银矿	yínkuàng	silver ore	metal	form=ore;metal=silver	attested	kaikki	en-銀礦-zh-noun-ES7rAIAA (line 59178, sense 2)	cite: library.js:天工开物/下篇/五金「凡云南银矿，楚雄」
+金矿	jīnkuàng	gold ore	metal	form=ore;metal=gold	attested	cedict	cedict.js:110651 sense 2	cite: Classical-Modern@4e746ea:太平御览/地部/卷四「华山有金矿」
+自然铜	zìrántóng	natural copper	metal	form=ore;metal=copper;smelting=native	attested	cedict	cedict.js:91470 sense 1	cite: library.js:天工开物/下篇/五金「为自然铜，亦曰石髓铅」 As a drug it is often pyrite (from memory).
+砂金	shājīn	placer gold; gold dust	metal	form=ore;metal=gold;smelting=native	plausible	kaikki	en-砂金-zh-noun-F6fwQOvL (line 65325, sense 1)	River gold. 天工开物 describes it without this compound. 沙金 is the same.
+麸金	fūjīn	panned gold (as opposed to gold nuggets); gold dust	metal	form=ore;metal=gold;smelting=native	attested	kaikki	en-麩金-zh-noun-yqKqcG4j (line 112289, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百六十五「州岁贡麸金」 Flakes.
+瓜子金	guāzǐjīn	placer gold in melon-seed grains	metal	form=ore;metal=gold;smelting=native	attested	moe	/95497/heteronyms/0/definitions/0	cite: library.js:天工开物/下篇/五金「小者名瓜子金」
+朱砂	zhūshā	cinnabar	metal	form=mineral;metal=mercury	attested	cedict	cedict.js:55613 sense 1	cite: library.js:天工开物/下篇/五金「以投铅、朱砂与白银等分」 丹砂 is the older name.
+辰砂	chénshā	cinnabar	metal	form=mineral;metal=mercury	attested	cedict	cedict.js:106261 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷七/金石门「今辰砂乃出沅州」 Cinnabar from Chenzhou.
+炉甘石	lúgānshí	calamine	metal	form=mineral;metal=zinc	attested	kaikki	en-爐甘石-zh-noun-G8oXn4b- (line 136274, sense 1)	cite: library.js:天工开物/下篇/五金「以炉甘石或倭铅参和」
+石绿	shílǜ	malachite	metal	form=mineral;metal=copper	attested	kaikki	en-石綠-zh-noun-zptxsy4y (line 319406, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「石绿（详《珠玉》卷」 孔雀石 is the later word.
+石青	shíqīng	azurite	metal	form=mineral;metal=copper	attested	cedict	cedict.js:78946 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/序例下@14227956「胆矾、石绿、石青」
+空青	kōngqīng	hollow blue copper mineral used as a drug	metal	form=mineral;metal=copper	attested	moe	/106310/heteronyms/0/definitions/1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「鸦鹘石、空青之类」
+胆矾	dǎnfán	chalcanthite	metal	form=mineral;metal=copper	attested	kaikki	en-膽礬-zh-noun-Sidq7ypE (line 165690, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「青矾红矾黄矾胆矾」 Dissolved, it plates copper on iron.
+砒霜	pīshuāng	white arsenic	metal	form=mineral	attested	cedict	cedict.js:79035 sense 1	cite: library.js:天工开物/下篇/五金「以砒霜等药制炼为白铜」 Whitens copper.
+硼砂	péngshā	borax	metal	form=flux	attested	cedict	cedict.js:79400 sense 1	cite: library.js:天工开物/下篇/五金「坩锅中硼砂熔化」
+木炭	mùtàn	charcoal	metal	form=fuel	attested	cedict	cedict.js:55272 sense 1	cite: library.js:天工开物/下篇/五金「用栗木炭二百斤」
+煤炭	méitàn	coal	metal	form=fuel	attested	cedict	cedict.js:70095 sense 1	cite: library.js:天工开物/下篇/五金「其礁砂形如煤炭」 石炭 is the Song name.
+焦炭	jiāotàn	coke (processed coal used in blast furnace)	metal	form=fuel	plausible	cedict	cedict.js:69897 sense 1	Song and Ming coke is known from archaeology (from memory); the word was not found.
+黄蜡	huánglà	beeswax	metal	form=wax	attested	cedict	cedict.js:123176 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「干燥之后以牛油、黄蜡附其上数」 For lost-wax casting.
+牛油	niúyóu	beef tallow	metal	form=wax	attested	cedict	cedict.js:71287 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「干燥之后以牛油、黄蜡附其上数」 Mixed with wax for models.
+松香	sōngxiāng	rosin	metal	form=resin	attested	cedict	cedict.js:56325 sense 1	cite: library.js:天工开物/中篇/陶埏「松香、蒲草」 Soldering and chasing (from memory).
+金	jīn	gold	metal	form=metal;metal=gold	attested	cedict	cedict.js:110464 sense 1	cite: library.js:天工开物/下篇/五金「凡金箔每金七分」 黄金 is the same.
+赤金	chìjīn	pure gold	metal	form=metal;metal=gold;smelting=refined	attested	cedict	cedict.js:103643 sense 1	cite: Classical-Modern@4e746ea:元史/志/卷四十六「赤金一两，入库」 In the oldest texts it means copper.
+纯金	chúnjīn	pure gold	metal	form=metal;metal=gold;smelting=refined	attested	cedict	cedict.js:84591 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷九「殿上纯金，廊下纯银」
+银	yín	silver	metal	form=metal;metal=silver	attested	cedict	cedict.js:111053 sense 1	cite: library.js:天工开物/下篇/五金「凡银为世用」 白银 is the same.
+纹银	wényín	fine silver	metal	form=metal;metal=silver;smelting=refined	attested	cedict	cedict.js:84441 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零三回「纹银二两」
+雪花银	xuěhuāyín	white silver of full purity	metal	form=metal;metal=silver;smelting=refined	attested	moe	/149961/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:醒世恒言/卷二十三「十两雪花银」
+铜	tóng	copper (chemistry)	metal	form=metal;metal=copper	attested	cedict	cedict.js:111147 sense 1	cite: library.js:天工开物/下篇/五金「凡铜供世用」
+红铜	hóngtóng	copper (chemistry)	metal	form=metal;metal=copper;smelting=refined	attested	cedict	cedict.js:84369 sense 1	cite: library.js:天工开物/下篇/五金「惟红铜与铅两物可杂入」 赤铜 and 紫铜 are the same.
+铜水	tóngshuǐ	molten copper; molten bronze	metal	form=molten;metal=copper	plausible	cedict	cedict.js:111162 sense 1	Foundry word. 天工开物 describes the pour without it.
+黄铜	huángtóng	brass (alloy of copper 铜[tong2] and zinc 锌[xin1])	metal	form=metal;alloy=brass	attested	cedict	cedict.js:123207 sense 1	cite: library.js:天工开物/下篇/五金「转色为黄铜」 Copper with zinc.
+鍮石	tōushí	brass	metal	form=metal;alloy=brass	attested	moe	/145064/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷01@852981「诸色鍮石」 The older word for brass (from memory).
+白铜	báitóng	copper-nickel alloy	metal	form=metal;alloy=white-copper	attested	cedict	cedict.js:76463 sense 1	cite: library.js:天工开物/下篇/五金「制炼为白铜」 The text whitens copper with arsenic. Nickel is the modern reading of the word.
+青铜	qīngtóng	bronze (alloy of copper 铜 and tin 锡[xi1])	metal	form=metal;alloy=bronze	attested	cedict	cedict.js:117046 sense 1	cite: Classical-Modern@4e746ea:唐六典/卷三·尚书户部「杨州贡青铜镜」 Copper with tin. 天工开物 calls the tin alloy 响铜 and uses 青铜 for a coloured copper.
+铁	tiě	iron (metal)	metal	form=metal;metal=iron	attested	cedict	cedict.js:112044 sense 1	cite: library.js:天工开物/下篇/五金「凡铁场所在」
+生铁	shēngtiě	pig iron	metal	form=metal;metal=iron;smelting=pig	attested	cedict	cedict.js:74245 sense 1	cite: library.js:天工开物/下篇/五金「凡造生铁为冶铸用者」
+熟铁	shútiě	wrought iron	metal	form=metal;metal=iron;smelting=wrought	attested	cedict	cedict.js:70351 sense 1	cite: library.js:天工开物/下篇/五金「若造熟铁，则生铁流出时」
+铸铁	zhùtiě	pig iron	metal	form=metal;metal=iron;smelting=pig;working=cast	plausible	cedict	cedict.js:112196 sense 1	Casting iron is in 天工开物. As a noun no clean hit: they read as verb and object.
+锻铁	duàntiě	wrought iron	metal	form=metal;metal=iron;smelting=wrought;working=forged	plausible	cedict	cedict.js:111706 sense 1	Forging iron is in 天工开物. As a noun no clean hit: they read as verb and object.
+钢	gāng	steel	metal	form=metal;alloy=steel	attested	cedict	cedict.js:111396 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/辨证一「炼钢亦然」 钢铁 is the same.
+百炼钢	bǎiliàngāng	high-grade well-tempered steel	metal	form=metal;alloy=steel;working=forged	attested	cedict	cedict.js:76670 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「刀剑绝美者以百炼钢包裹其外」 Folded and hammered many times.
+镔铁	bīntiě	a type of refined iron known for its hardness (often used in the making of sword blades)	metal	form=metal;metal=iron	attested	kaikki	en-鑌鐵-zh-noun-OR2Z8Lx7 (line 36242, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「得镔铁刀者，则为利器」 Imported patterned steel.
+铁水	tiěshuǐ	molten iron	metal	form=molten;metal=iron	plausible	cedict	cedict.js:112099 sense 1	Foundry word. 天工开物 describes the pour without it.
+金汁	jīnzhī	molten metal	metal	form=molten	attested	kaikki	en-金汁-zh-noun-gVCx9KHZ (line 305551, sense 1)	cite: library.js:天工开物/下篇/五金「金汁出时，倾出即还」
+铅	qiān	lead (chemistry)	metal	form=metal;metal=lead	attested	cedict	cedict.js:110996 sense 1	cite: library.js:天工开物/下篇/五金「惟红铜与铅两物可杂入」
+倭铅	wōqiān	zinc	metal	form=metal;metal=zinc	attested	kaikki	en-倭鉛-zh-noun-946nUoIr (line 250590, sense 1)	cite: library.js:天工开物/下篇/五金「以炉甘石或倭铅参和」 Late Ming word.
+锡	xī	tin (chemistry)	metal	form=metal;metal=tin	attested	cedict	cedict.js:111572 sense 1	cite: library.js:天工开物/下篇/五金「凡锡中国」
+锡镴	xīlà	pewter (alloy of tin 锡, lead 铅 and other metals)	metal	form=metal;alloy=pewter	attested	cedict	cedict.js:111603 sense 1	cite: Classical-Modern@4e746ea:隋书/志/卷十九「皆须和以锡镴」 Tin with lead. 白镴 is the same.
+水银	shuǐyín	mercury; quicksilver	metal	form=metal;metal=mercury	attested	cedict	cedict.js:62218 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「水银白而至红呈其变」
+汞齐	gǒngqí	amalgam; mercury alloy	metal	form=metal;alloy=amalgam	plausible	cedict	cedict.js:62492 sense 1	Gilders used the amalgam; the word is a later term of art (from memory).
+陨铁	yǔntiě	meteoric iron	metal	form=metal;metal=iron;smelting=native	plausible	kaikki	en-隕鐵-zh-noun--27T7di6 (line 286832, sense 1)	Iron from the sky was known (from memory); this word was not found.
+炉渣	lúzhā	furnace slag	metal	form=slag	plausible	cedict	cedict.js:70887 sense 1	Every smelter makes it; the word was not found.
+渣	zhā	slag (in mining or smelting)	metal	form=slag	plausible	cedict	cedict.js:66386 sense 1	Slag of any melt, which every furnace makes. The hits checked are for dregs.
+铁落	tiěluò	scale that falls when iron is hammered	metal	form=scale;metal=iron;working=forged	attested	moe	/145525/heteronyms/0/definitions/0	cite: library.js:天工开物/下篇/五金「初出如黑铁落」
+铁锈	tiěxiù	rust	metal	form=rust;metal=iron	attested	cedict	cedict.js:112161 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥下@14227998「锻铁精铁锈」
+铜绿	tónglǜ	verdigris	metal	form=rust;metal=copper	attested	cedict	cedict.js:111171 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「铜绿（至绿色，黄铜」 铜青 is the same.
+黄丹	huángdān	lead monoxide	metal	form=pigment;metal=lead	attested	kaikki	en-黃丹-zh-noun-MgJ87CSt (line 154355, sense 1)	cite: library.js:天工开物/下篇/五金「黄丹凡炒铅丹」 Also 铅丹. The gloss says lead monoxide; the text's recipe makes red lead.
+密陀僧	mìtuósēng	litharge; lithargyrum; lead monoxide	metal	form=pigment;metal=lead	attested	kaikki	en-密陀僧-zh-noun-bB5MCscl (line 110722, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/序例上@14227954「或密陀僧，三上三下」
+胡粉	húfěn	white lead powder (used in makeup or wall paint)	metal	form=pigment;metal=lead	attested	kaikki	en-胡粉-zh-noun-HmPjAF0X (line 165642, sense 1)	cite: library.js:天工开物/下篇/五金「凡造胡粉，每铅」 铅粉 is the same.
+废铁	fèitiě	scrap iron	metal	form=scrap;metal=iron	attested	cedict	cedict.js:38493 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「或废铸铁器为质」 (written 废铸铁)
+锭	dìng	ingot	metal	form=ingot	attested	cedict	cedict.js:111512 sense 2	cite: library.js:水浒传/第四十四回「内取一锭十两银子」
+银锭	yíndìng	silver ingot	metal	form=ingot;metal=silver	attested	cedict	cedict.js:111136 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十六回「钱垛、金银锭」
+金锭	jīndìng	gold bar; gold ingot	metal	form=ingot;metal=gold	attested	kaikki	en-金錠-zh-noun-EwivMbcr (line 327808, sense 1)	cite: Classical-Modern@4e746ea:喻世明言/卷一「将金锭放银包内」
+元宝	yuánbǎo	a silver or gold ingot	metal	form=ingot	plausible	cedict	cedict.js:10263 sense 1	The shoe-shaped ingot, Yuan and later (from memory). The Song hits are coin legends.
+铤	dìng	ingot	metal	form=ingot	attested	cedict	cedict.js:111293 sense 1	cite: wikisource:夢粱錄/卷20@2295621「官会银铤」 A bar. Later texts say 锭.
+金条	jīntiáo	gold bar	metal	form=ingot;metal=gold	attested	cedict	cedict.js:110576 sense 1	cite: wikisource:西湖老人繁勝錄@11117137「眞金条、香饼子」
+金砖	jīnzhuān	gold brick	metal	form=ingot;metal=gold	attested	cedict	cedict.js:110649 sense 1	cite: Classical-Modern@4e746ea:封神演义/第七十四回「祭起金砖」 There a magic weapon.
+马蹄金	mǎtíjīn	gold cast in the shape of horse's hoofs	metal	form=ingot;metal=gold	attested	kaikki	en-馬蹄金-zh-noun-5NkuPf8l (line 237385, sense 1)	cite: library.js:天工开物/下篇/五金「大者名马蹄金」 In the text a natural nugget; in Han a cast piece (from memory).
+碎银	suìyín	loose bits of silver used as money	metal	form=scrap;metal=silver	attested	zhwiki	zh-碎銀-zh-noun-9YSWPJSI (line 150385, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百一十回「左右取些碎银」
+铁板	tiěbǎn	iron panel	metal	form=sheet;metal=iron	attested	cedict	cedict.js:112086 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷七/金石门「隔以细眼铁板」
+铁片	tiěpiàn	thin flat piece of iron	metal	form=sheet;metal=iron	attested	moe	/145482/heteronyms/0/definitions/0	cite: library.js:天工开物/下篇/五金「以铁片束尖紧」
+金箔	jīnbó	gold leaf	metal	form=leaf;metal=gold;working=beaten	attested	cedict	cedict.js:110661 sense 1	cite: library.js:天工开物/下篇/五金「凡金箔每金七分」
+银箔	yínbó	silver foil	metal	form=leaf;metal=silver;working=beaten	attested	cedict	cedict.js:111111 sense 1	cite: library.js:天工开物/下篇/五金「杭扇以银箔为质」
+锡箔	xībó	tinfoil	metal	form=leaf;metal=tin;working=beaten	attested	cedict	cedict.js:111595 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「又有锡箔可伪」
+泥金	níjīn	gilt	metal	form=powder;metal=gold	attested	cedict	cedict.js:63952 sense 2	cite: Classical-Modern@4e746ea:水浒传/第三十五回「是一张泥金鹊画细弓」
+金粉	jīnfěn	powdered gold	metal	form=powder;metal=gold	plausible	moe	/143613/heteronyms/0/definitions/1	Leaf ground for paint; gold paint is attested as 泥金. The hits are for pollen and face powder.
+金屑	jīnxiè	gold or metal shavings	metal	form=powder;metal=gold	attested	kaikki	en-金屑-zh-noun-GTmDzKuw (line 245127, sense 1)	cite: Classical-Modern@4e746ea:太平御览/四夷部/卷十七·西戎五「以金屑和骨肉置瓶中」
+铜丝	tóngsī	copper wire	metal	form=wire;metal=copper	attested	cedict	cedict.js:111170 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/草之三@14228022「用铁铜丝悬者」
+铁丝	tiěsī	iron wire	metal	form=wire;metal=iron	attested	cedict	cedict.js:112123 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷二「系以铁丝燃之」
+铁线	tiěxiàn	iron wire	metal	form=wire;metal=iron;working=drawn	attested	kaikki	en-鐵線-zh-noun-1I4P3vu7 (line 166096, sense 1)	cite: library.js:天工开物/中篇/陶埏「用铁线弦弓」
+焊锡	hànxī	solder	metal	form=solder;metal=tin	plausible	cedict	cedict.js:69405 sense 1	本草纲目 solders tin with resin, but there the word may be verb and object.
+焊料	hànliào	solder	metal	form=solder	plausible	cedict	cedict.js:69401 sense 1	天工开物 describes solders without this word.
+镀金	dùjīn	to gold-plate; to gild	metal	form=technique;working=gilt	attested	cedict	cedict.js:111693 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「光彩微似镀金者」 Before modern times always mercury gilding or leaf (from memory).
+鎏金	liújīn	alternative form of 鎦金 /镏金 (liújīn, “to gild”)	metal	form=technique;working=gilt	plausible	kaikki	en-鎏金-zh-verb-yrTnKZ0v (line 190596, sense 1)	Mercury gilding is ancient; the word is a later name for it (from memory).
+贴金	tiējīn	to cover (a statue) with gold leaf; to gild	metal	form=technique;working=gilt	attested	cedict	cedict.js:102964 sense 1	cite: library.js:天工开物/下篇/五金「贴金其上，以便剪裁」 Leaf stuck on.
+错金	cuòjīn	to inlay with gold	metal	form=technique;working=inlaid	attested	kaikki	en-錯金-zh-verb-RGCKhWDt (line 253363, sense 1)	cite: Classical-Modern@4e746ea:太平御览/果部/卷二「握枣与错金」
+错银	cuòyín	to inlay with silver	metal	form=technique;working=inlaid	plausible	kaikki	en-錯銀-zh-verb-P~zGu8ps (line 320825, sense 1)	Inlay in silver, the companion of 错金, which is attested.
+镶嵌	xiāngqiàn	to inlay	metal	form=technique;working=inlaid	attested	cedict	cedict.js:112239 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十四回「束发冠珍珠镶嵌」
+累丝	léisī	filigree	metal	form=technique;working=filigree	plausible	kaikki	en-纍絲-zh-noun-6U4mkuAE (line 307483, sense 1)	The technique is old; the only hit is a proverb about silk (from memory).
+点翠	diǎncuì	inlaying with kingfisher feathers	metal	form=technique	plausible	kaikki	en-點翠-zh-noun-lQ5Bmtcy (line 262863, sense 1)	The craft is premodern; the hits are for painted eyebrows and flowers (from memory).
+描金	miáojīn	to outline in gold	metal	form=technique;working=gilt	attested	cedict	cedict.js:47966 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零七回「描金鞓随定丝鞭」
+炉	lú	furnace	metal	form=furnace	attested	cedict	cedict.js:70883 sense 2	cite: library.js:天工开物/下篇/五金「淘洗入炉」
+洪炉	hónglú	great furnace (metaphor for a place where character is forged)	metal	form=furnace	attested	cedict	cedict.js:64432 sense 1	cite: library.js:天工开物/下篇/五金「白银入洪炉」
+高炉	gāolú	blast furnace	metal	form=furnace	plausible	cedict	cedict.js:121140 sense 1	Tall blast furnaces for iron are described in 天工开物, whose own 高炉 refines gold and silver.
+熔炉	rónglú	smelting furnace	metal	form=furnace	plausible	cedict	cedict.js:70292 sense 1	Any melting furnace, as in 天工开物; the word was not found.
+坩埚	gānguō	crucible	metal	form=vessel	attested	cedict	cedict.js:25286 sense 1	cite: library.js:天工开物/下篇/五金「高炉火中，坩锅足炼」 (written 坩锅)
+风箱	fēngxiāng	bellows	metal	form=tool	attested	cedict	cedict.js:118795 sense 1	cite: library.js:天工开物/下篇/五金「风箱安置墙背」
+橐龠	tuóyuè	bellows for blowing up the fire in a furnace etc	metal	form=tool	attested	cedict	cedict.js:59133 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/人部@14227940「干坤之橐龠」 Literary.
+韛	bài	bellows (for blowing air into a fire)	metal	form=tool	attested	cedict	cedict.js:117670 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「鸿钧炉韛」 The old bag bellows (from memory).
+铁砧	tiězhēn	anvil	metal	form=tool;metal=iron	attested	cedict	cedict.js:112113 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十四回「铁砧、铁锤、火炉」
+铁锤	tiěchuí	hammer (with an iron head)	metal	form=tool;metal=iron	attested	cedict	cedict.js:112155 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十四回「铁砧、铁锤、火炉」
+铁钳	tiěqián	iron pliers	metal	form=tool;metal=iron	attested	moe	/145551/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「凿锲铁钳头上」
+锉	cuò	file (tool used for smoothing)	metal	form=tool	attested	cedict	cedict.js:14269 sense 4	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「后用快弦鎈」 (written 鎈) The Ming text writes 鎈.
+凿	záo	(bound form) chisel	metal	form=tool	attested	cedict	cedict.js:112293 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十四回「火炉、钳、凿家火」
+錾子	zànzi	chisel	metal	form=tool	plausible	cedict	cedict.js:111956 sense 1	Chaser's punch; premodern tool, word not found (from memory).
+錾刀	zàndāo	graver for metal and stone	metal	form=tool	plausible	moe	/145330/heteronyms/0/definitions/0	Premodern tool, word not found (from memory).
+磨刀石	módāoshí	whetstone (for honing knives)	metal	form=tool	attested	cedict	cedict.js:79738 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/金石之四@14228062「磨刀石（藏器）」 砺石 and 砥石 are literary words.
+模子	múzi	mold	metal	form=mould	attested	cedict	cedict.js:58957 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「倾入梳模子，印成修齿」 The cited one shapes a comb.
+模	mú	mold	metal	form=mould	attested	cedict	cedict.js:58944 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「其模即凿锲铁钳头上」 铸模 is the later word.
+铁匠铺	tiějiàngpù	blacksmith shop	metal	form=workplace	attested	kaikki	en-鐵匠鋪-zh-noun-EHfgVbmg (line 65789, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第四回「智深走到铁匠铺门前」
+冶坊	yěfāng	foundry	metal	form=workplace	plausible	moe	/16852/heteronyms/0/definitions/0	Foundries are in 天工开物. The one hit is a fort's name.
+作坊	zuōfang	workshop (of artisan)	metal	form=workplace	attested	cedict	cedict.js:7352 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷一「东西作坊」 Any craft. The cited pair made arms.
+矿山	kuàngshān	mine	metal	form=workplace	plausible	cedict	cedict.js:79874 sense 1	Mines are described everywhere; the hits read as 'dig ore in the hills'.
+矿井	kuàngjǐng	a mine shaft	metal	form=workplace	plausible	cedict	cedict.js:79866 sense 2	Shafts are described in 天工开物 without this word.
+炭窑	tànyáo	charcoal kiln	metal	form=workplace	plausible	kaikki	en-炭窯-zh-noun-F63xLvqJ (line 201267, sense 1)	Charcoal burning is ancient. The hits are for coal-fired brick kilns.
+铜钱	tóngqián	copper coin (round with a square hole in the middle, used in former times in China)	metal	form=coin;metal=copper;working=cast	attested	cedict	cedict.js:111179 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「用铜钱坠打成线」
+开元通宝	kāiyuántōngbǎo	Tang coin first cast in 621	metal	form=coin;metal=copper;working=cast	attested	moe	/146315/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「唐高祖所铸开元通宝」
+五铢钱	wǔzhūqián	five-zhu coin of the Han to Sui	metal	form=coin;metal=copper;working=cast	attested	moe	/7188/heteronyms/0/definitions/0	cite: library.js:唐诗三百首/刘禹锡/蜀先主庙「业复五铢钱」
+刀币	dāobì	knife money (bronze, knife-shaped commodity money used during the Zhou dynasty)	metal	form=coin;alloy=bronze	attested	kaikki	en-刀幣-zh-noun-NlwQFI6T (line 145083, sense 1)	cite: Classical-Modern@4e746ea:太平御览/资产部/卷十六「古者市朝而无刀币」 Antique by the Song (from memory).
+布币	bùbì	spade money (spade-shaped commodity money used during the Zhou dynasty)	metal	form=coin	plausible	kaikki	en-布幣-zh-noun-a0yLH6G6 (line 234570, sense 1)	Antique by the Song (from memory). The hits are for ritual silk.
+铜镜	tóngjìng	bronze mirror	metal	form=mirror;alloy=bronze;working=cast	attested	kaikki	en-銅鏡-zh-noun-dJLsHE8q (line 86447, sense 1)	cite: library.js:乐府诗集/卷六十七·杂曲歌辞七「君非青铜镜」
+菱花镜	línghuājìng	antique bronze mirror with flower petal edging, most commonly from the Tang dynasty	metal	form=mirror;alloy=bronze	attested	cedict	cedict.js:94174 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷五十九·琴曲歌辞三「匣中纵有菱花镜」
+铜器	tóngqì	copper ware	metal	form=vessel;metal=copper	attested	cedict	cedict.js:111152 sense 1	cite: wikisource:齊民要術/卷第七@329094「铜器千钧」
+铁器	tiěqì	ironware	metal	form=vessel;metal=iron	attested	cedict	cedict.js:112058 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「烧铁器淬于胆矾水中」
+银器	yínqì	article made of silver	metal	form=vessel;metal=silver	attested	cedict	cedict.js:111062 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「若焊银器，则用红铜末」
+金器	jīnqì	article made of gold	metal	form=vessel;metal=gold	attested	cedict	cedict.js:110500 sense 1	cite: wikisource:夢粱錄/卷02@2315989「赐帅将金器彩匹」
+锡器	xīqì	tin object; tinware	metal	form=vessel;metal=tin	attested	kaikki	en-錫器-zh-noun-SeGGnDsz (line 109045, sense 1)	cite: wikisource:易牙遺意@2354251「不用入锡器内」
+鼎	dǐng	ancient cooking cauldron with two looped handles and three or four legs	metal	form=vessel;alloy=bronze;working=cast	attested	cedict	cedict.js:123859 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「用襄禹鼎」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory). Iron ones exist too.
+簋	guǐ	ancient bronze food vessel with a round mouth and two or four handles	metal	form=vessel;alloy=bronze	attested	cedict	cedict.js:83209 sense 1	cite: Classical-Modern@4e746ea:周礼/地官司徒/掌葛&槁人「共簠簋、实之」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+彝器	yíqì	sacrificial vessel	metal	form=vessel;alloy=bronze	attested	cedict	cedict.js:39429 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷七/乐器门「此虽非三代彝器」 Ritual bronzes, antique by the Song: a Song smith would not ordinarily make them as daily goods (from memory).
+匜	yí	yi (a kind of bronze gourd-shaped vessel for holding water)	metal	form=vessel;alloy=bronze	attested	kaikki	en-匜-zh-character-wdzJ6zCK (line 2626, sense 1)	cite: Classical-Modern@4e746ea:唐六典/卷十四·太常寺「盥则奉匜」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+釜	fǔ	cauldron	metal	form=vessel	attested	cedict	cedict.js:110810 sense 2	cite: library.js:天工开物/上篇/作咸「入于釜中煎炼」 Often iron, sometimes pottery.
+镬	huò	cauldron (old)	metal	form=vessel	attested	cedict	cedict.js:112198 sense 2	cite: Classical-Modern@4e746ea:周礼/天官冢宰/亨人&兽医「亨人掌共鼎镬」
+铁锅	tiěguō	iron cooking pot	metal	form=vessel;metal=iron;working=cast	attested	cedict	cedict.js:112157 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷五「梁贞明大铁锅存焉」
+锅	guō	pot; pan; wok; cauldron	metal	form=vessel	attested	cedict	cedict.js:111674 sense 1	cite: library.js:天工开物/上篇/作咸「然后入锅煎炼」
+鏊子	àozi	griddle	metal	form=vessel	attested	cedict	cedict.js:111903 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十六回「热鏊子上蚂蚁」
+铛	chēng	griddle	metal	form=vessel	attested	cedict	cedict.js:112176 sense 2	cite: wikisource:齊民要術/卷第三@364628「以铜铛盛水」 A flat pan.
+铫子	diàozi	small cooking pot with a handle and spout, used for boiling water or decocting medicinal herbs	metal	form=vessel	attested	kaikki	en-銚子-zh-noun-o7rso21B (line 67412, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/人部@14227940「同于铫子内熬」
+铜壶	tónghú	copper pot (for containing water)	metal	form=vessel;metal=copper	plausible	kaikki	en-銅壺-zh-noun-kM3UkWSZ (line 155092, sense 2)	A copper kettle, and copper vessels are attested. The hits checked are for the water clock.
+火盆	huǒpén	brazier	metal	form=vessel	attested	cedict	cedict.js:68714 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十四回「只要一似火盆常热便好」
+手炉	shǒulú	handwarmer	metal	form=vessel	attested	kaikki	en-手爐-zh-noun-X9oagwds (line 293690, sense 1)	cite: library.js:水浒传/第一回「手里提着银手炉」
+香炉	xiānglú	incense burner	metal	form=vessel	attested	cedict	cedict.js:119751 sense 2	cite: library.js:天工开物/中篇/陶埏「古香炉碎器不知何代造」 The cited one is pottery; metal ones are common.
+博山炉	bóshānlú	hill censer	metal	form=vessel	attested	kaikki	en-博山爐-zh-noun-TrV6JyUe (line 262667, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷七十·杂曲歌辞十「博山炉中百和香」
+宣德炉	xuāndélú	copper-alloy censer of the Xuande reign	metal	form=vessel;metal=copper;working=cast	plausible	moe	/41342/heteronyms/0/definitions/0	Ming, 1426 to 1435. 天工开物 calls it 宣炉. Many are later copies.
+灯台	dēngtái	lampstand	metal	form=lamp	attested	cedict	cedict.js:70607 sense 1	cite: wikisource:夢粱錄/卷19@14225439「竹笼、灯台」
+烛台	zhútái	candlestick	metal	form=lamp	attested	cedict	cedict.js:70801 sense 1	cite: library.js:天工开物/中篇/陶埏「瓷屏风、烛台之类」 The cited one is porcelain.
+汤婆子	tāngpózi	hot-water bed warmer (traditionally made of metal or porcelain)	metal	form=vessel	attested	cedict	cedict.js:66745 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷二十三「冬天用汤婆子」
+唾壶	tuòhú	spittoon	metal	form=vessel	attested	kaikki	en-唾壺-zh-noun-X5rW86R~ (line 107228, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷二「有司进金唾壶」
+匙	chí	spoon	metal	form=tool	attested	cedict	cedict.js:16295 sense 1	cite: wikisource:夢粱錄/卷03@2610522「匙箸、盐碟」
+火箸	huǒzhù	fire tongs	metal	form=tool	attested	kaikki	en-火箸-zh-noun-FuRxN65s (line 161526, sense 1)	cite: wikisource:夢粱錄/卷13@14227883「火锹、火箸、火夹」
+银盘	yínpán	silver plate	metal	form=vessel;metal=silver	attested	cedict	cedict.js:111109 sense 1	cite: wikisource:夢粱錄/卷20@2295621「以金银盘盛金银钱」
+钟	zhōng	a (large) bell	metal	form=bell;working=cast	attested	cedict	cedict.js:111735 sense 3	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「凡钟为金乐之首」
+铜钟	tóngzhōng	copper bell	metal	form=bell;metal=copper;working=cast	attested	kaikki	en-銅鐘-zh-noun-VkXjqkyn (line 316366, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百零九回「铜钟般声音」
+编钟	biānzhōng	set of bells (old Chinese music instrument)	metal	form=bell;alloy=bronze;working=cast	attested	cedict	cedict.js:86281 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷十「前列编钟玉磬」
+铜锣	tóngluó	gong	metal	form=gong;alloy=bronze;working=hammered	attested	cedict	cedict.js:111182 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「旗鼓铜锣」 天工开物 says gongs are beaten from a cast lump, of copper with a fifth of tin.
+铙钹	náobó	large cymbals; bo	metal	form=cymbal	attested	kaikki	en-鐃鈸-zh-noun-RXUFqbBT (line 50738, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷三「铙钹交迎」
+铜鼓	tónggǔ	bronze drum	metal	form=drum;alloy=bronze	attested	cedict	cedict.js:111188 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷七/乐器门「铜鼓大者阔七尺」
+铎	duó	large ancient bell	metal	form=bell	attested	cedict	cedict.js:112175 sense 1	cite: Classical-Modern@4e746ea:周礼/地官司徒/乡师&比长「以木铎徇於市朝」
+铃	líng	(small) bell	metal	form=bell	attested	cedict	cedict.js:110943 sense 1	cite: Classical-Modern@4e746ea:周礼/春官宗伯/司巫&神仕「鸣铃以应鸡人」
+铜铃	tónglíng	bell made of copper or bronze	metal	form=bell;metal=copper	attested	cedict	cedict.js:111176 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十三回「马振铜铃响」
+銮铃	luánlíng	bells on the imperial carriage horses	metal	form=bell	attested	moe	/145731/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷05@2610777「銮铃犀甲控青聪」
+云板	yúnbǎn	cloud-shaped sounding plate	metal	form=gong;working=cast	attested	moe	/150022/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「巨磬、云板，法皆仿此」
+铁马	tiěmǎ	metal chimes hanging from eaves	metal	form=bell	plausible	cedict	cedict.js:112168 sense 3	Chimes under temple eaves are premodern (from memory). The hits checked are for cavalry.
+喇叭	lǎba	brass wind instrument	metal	form=horn	attested	cedict	cedict.js:22353 sense 3	cite: Classical-Modern@4e746ea:练兵实纪/杂集/储练通论（下）「每一长声喇叭」
+剑	jiàn	double-edged sword	metal	form=weapon;working=forged	attested	cedict	cedict.js:14923 sense 1	cite: library.js:天工开物/下篇/五金「以地溲淬刀剑者」
+宝剑	bǎojiàn	(double-edged) sword (esp. a valuable or famous one)	metal	form=weapon	attested	cedict	cedict.js:33565 sense 1	cite: wikisource:西湖老人繁勝錄@11117137「或执七宝剑」
+刀	dāo	knife; blade; single-edged sword; cutlass	metal	form=weapon;working=forged	attested	cedict	cedict.js:13280 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「刀剑绝美者以百炼钢包裹其外」
+钢刀	gāngdāo	steel knife	metal	form=weapon;alloy=steel	attested	cedict	cedict.js:111397 sense 1	cite: library.js:增广贤文/下集「钢刀刃自伤」
+腰刀	yāodāo	sabre worn at the waist	metal	form=weapon	attested	moe	/117312/heteronyms/0/definitions/0	cite: library.js:水浒传/第四十四回「沙鱼鞘斜插腰刀」
+朴刀	pōdāo	sword with a curved blade and a long hilt, wielded with both hands	metal	form=weapon	attested	cedict	cedict.js:55641 sense 1	cite: library.js:水浒传/第四十四回「各挺一条朴刀」 Song and Yuan accounts of its shape differ (from memory).
+陌刀	mòdāo	long blade	metal	form=weapon	attested	moe	/147718/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武经总要/前集/卷七「枪手四，一人陌刀手」 Tang (from memory).
+匕首	bǐshǒu	dagger	metal	form=weapon	attested	cedict	cedict.js:16005 sense 1	cite: library.js:乐府诗集/卷六十六·杂曲歌辞六「插腰铜匕首」
+枪	qiāng	spear	metal	form=weapon	attested	cedict	cedict.js:58580 sense 4	cite: Classical-Modern@4e746ea:武经总要/前集/卷七「枪手四，一人陌刀手」 Never a gun here.
+矛	máo	spear; lance; pike	metal	form=weapon	attested	cedict	cedict.js:78551 sense 1	cite: library.js:诗经/无衣′「修我矛戟」
+戈	gē	dagger-axe	metal	form=weapon	attested	cedict	cedict.js:43445 sense 1	cite: library.js:诗经/无衣′「修我戈矛」 Antique by the Song (from memory).
+戟	jǐ	halberd	metal	form=weapon	attested	cedict	cedict.js:43738 sense 1	cite: library.js:诗经/无衣′「修我矛戟」
+钺	yuè	battle-ax	metal	form=weapon	attested	cedict	cedict.js:111014 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零九回「黄钺白旄」
+锏	jiǎn	ancient weapon like a long solid metal truncheon	metal	form=weapon	attested	cedict	cedict.js:112019 sense 1	cite: Classical-Modern@4e746ea:封神演义/第四十五回「空丢一锏」
+铁鞭	tiěbiān	iron whip; chain whip	metal	form=weapon;metal=iron	attested	kaikki	en-鐵鞭-zh-noun-PL1qOdgT (line 41501, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百一十三回「铁鞭孙立」 A jointed bar (from memory).
+骨朵	gǔduǒ	club (ancient stick-like weapon with a melon-shaped enlargement at the tip)	metal	form=weapon	attested	cedict	cedict.js:120686 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「执骨朵子」
+箭镞	jiànzú	arrowhead	metal	form=weapon	attested	cedict	cedict.js:83007 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「盖光明、箭镞、镜面等砂」
+弩机	nǔjī	trigger mechanism of a crossbow	metal	form=weapon	attested	moe	/49644/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:梦溪笔谈/器用「穿地得一弩机」
+铁蒺藜	tiějíli	(military) caltrop	metal	form=weapon;metal=iron	attested	cedict	cedict.js:112129 sense 1	cite: Classical-Modern@4e746ea:水浒传/第八十八回「宋江教前军下了铁蒺藜」
+铠甲	kǎijiǎ	armor	metal	form=armour	attested	cedict	cedict.js:111802 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷二/外国门上「见迓卒铠甲之盛」
+铁甲	tiějiǎ	mail plating	metal	form=armour;metal=iron	attested	cedict	cedict.js:112105 sense 1	cite: wikisource:夢粱錄/卷05@2610777「金槌铁甲斗争光」
+锁子甲	suǒzǐjiǎ	coat of linked rings	metal	form=armour	attested	moe	/145122/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:乐府诗集/卷十六·鼓吹曲辞一「黄金锁子甲」
+兜鍪	dōumóu	(archaic) battle helmet	metal	form=armour	attested	cedict	cedict.js:10882 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷十「或以皮如兜鍪者」 头盔 is the later word.
+火铳	huǒchòng	old-style firearm (with the cylinder on one person, and another lights the fuse to shoot)	metal	form=weapon	attested	kaikki	en-火銃-zh-noun-4HqoeVIk (line 222897, sense 1)	cite: wikisource:農政全書/卷09@2603250「各备大小火铳药弩」 Late Yuan and Ming.
+锄头	chútou	hoe	metal	form=tool	attested	cedict	cedict.js:111322 sense 1	cite: wikisource:齊民要術/雜說@363920「锄头三寸泽」
+犁铧	líhuá	plowshare	metal	form=tool;metal=iron	attested	cedict	cedict.js:71708 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集31@14152492「石中得古铁犁铧」
+犁镜	líjìng	moldboard	metal	form=tool	plausible	kaikki	en-犁鏡-zh-noun-K~pZOV~C (line 214603, sense 1)	The curved plate of an iron plough, a part known in 王祯农书 (from memory). This word was not found.
+镰刀	liándāo	sickle	metal	form=tool	attested	cedict	cedict.js:112031 sense 1	cite: wikisource:王氏農書 (四庫全書本)/卷14@625473「风俗通曰镰刀自揆」
+斧头	fǔtóu	hatchet	metal	form=tool	attested	cedict	cedict.js:51457 sense 2	cite: wikisource:王氏農書 (四庫全書本)/卷21@2357844「斧头自有一倍叶」
+锯	jù	a saw	metal	form=tool	attested	cedict	cedict.js:111380 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「凡锯熟铁锻成薄条」
+刨子	bàozi	plane	metal	form=tool	plausible	cedict	cedict.js:13930 sense 1	天工开物 calls it 推刨.
+钻子	zuànzi	drill (tool)	metal	form=tool	attested	kaikki	en-鑽子-zh-noun-9LdTyBd~ (line 201324, sense 1)	cite: Classical-Modern@4e746ea:通典/卷一百四十八「钳子，钻子，药袋」
+锥子	zhuīzi	awl	metal	form=tool	attested	cedict	cedict.js:111483 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十一「兜鍪不如毛锥子也」 The cited phrase jokes about a brush.
+铁钉	tiědīng	iron nail; wire nail	metal	form=fitting;metal=iron	attested	kaikki	en-鐵釘-zh-noun-nO-eQtBH (line 287514, sense 1)	cite: library.js:天工开物/上篇/作咸「铁钉栓合」
+铁针	tiězhēn	iron needle	metal	form=tool;metal=iron	attested	kaikki	en-鐵針-zh-noun-rG3tK1-r (line 92306, sense 1)	cite: Classical-Modern@4e746ea:太平御览/人事部/卷十一「持铁针刺手爪中」
+菜刀	càidāo	kitchen knife	metal	form=tool	attested	cedict	cedict.js:93985 sense 2	cite: Classical-Modern@4e746ea:五灯会元/卷十八「菜刀子。僧曰」
+柴刀	cháidāo	firewood axe or machete	metal	form=tool	attested	kaikki	en-柴刀-zh-noun-lVTfda5u (line 176047, sense 1)	cite: Classical-Modern@4e746ea:警世通言/卷二十二「他把柴刀抛弃沙崖」
+剃刀	tìdāo	razor	metal	form=tool	attested	cedict	cedict.js:14253 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「檀香匣盛铜剃刀二把」
+铡刀	zhádāo	lever-style guillotine (for chopping fodder etc)	metal	form=tool	attested	cedict	cedict.js:111700 sense 1	cite: Classical-Modern@4e746ea:三朝北盟会编/卷二百七「交一铡刀伏於闇处」
+镊子	nièzi	tweezers; forceps	metal	form=tool	attested	cedict	cedict.js:112248 sense 1	cite: wikisource:齊民要術/卷第八@10040951「若有粗毛，镊子拔却」
+鱼钩	yúgōu	fishhook	metal	form=tool	attested	cedict	cedict.js:121783 sense 1	cite: Classical-Modern@4e746ea:水浒传/第六十一回「来吞水浒钓鱼钩」
+铁钩	tiěgōu	iron hook	metal	form=tool;metal=iron	attested	cedict	cedict.js:112150 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「五个铁钩五十条」
+铁锹	tiěqiāo	spade	metal	form=tool;metal=iron	attested	cedict	cedict.js:112158 sense 1	cite: library.js:水浒传/第一回「将锄头铁锹来掘开」
+火镰	huǒlián	fire striker	metal	form=tool	attested	kaikki	en-火鐮-zh-noun-ZzqQ80cc (line 201229, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「囊中悬吊火石、火镰」 火刀 is the same.
+铁链	tiěliàn	iron chain	metal	form=chain;metal=iron	attested	cedict	cedict.js:112160 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「多人立其上共持铁链」 铁索 is the same, and 铁锁 in old texts often means a chain.
+锁	suǒ	a lock	metal	form=lock	attested	cedict	cedict.js:111766 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「锁钥之类」
+钥匙	yàoshi	key	metal	form=lock	attested	cedict	cedict.js:112234 sense 1	cite: wikisource:夢粱錄/卷09@2185969「主管大内钥匙库」
+门环	ménhuán	door knocker (in the shape of a ring)	metal	form=fitting	attested	cedict	cedict.js:112657 sense 1	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷二「只听得对过门环」
+铺首	pūshǒu	holder for door knocker	metal	form=fitting	attested	cedict	cedict.js:111368 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十五·横吹曲辞五「黄金铺首画钩陈」
+铜环	tónghuán	brass ring	metal	form=ornament;metal=copper	attested	cedict	cedict.js:111166 sense 1	cite: Classical-Modern@4e746ea:水浒传/第三十五回「金不换纽丝铜环」 There a ring on a headcloth. Door rings are 门环.
+铁环	tiěhuán	an iron ring	metal	form=fitting;metal=iron	attested	cedict	cedict.js:112104 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集37@14152498「杖头铁环」
+铁箍	tiěgū	iron hoop	metal	form=fitting;metal=iron	attested	cedict	cedict.js:112121 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「铁箍裹定」
+铰链	jiǎoliàn	hinge	metal	form=fitting	plausible	cedict	cedict.js:111047 sense 1	Metal hinges are old; the word was not found (from memory).
+铁锚	tiěmáo	iron anchor	metal	form=anchor;metal=iron;working=forged	attested	moe	/145555/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「凡铁锚所以沉水系舟」
+马镫	mǎdèng	stirrup	metal	form=tack	attested	cedict	cedict.js:120110 sense 1	cite: wikisource:王氏農書 (四庫全書本)/卷13@625471「形如马镫」
+马衔	mǎxián	bit	metal	form=tack	attested	cedict	cedict.js:120108 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「马衔铁一副」
+秤锤	chèngchuí	steelyard weights	metal	form=weight	attested	cedict	cedict.js:81063 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「秤锤五个」
+天平	tiānpíng	scales (to weigh things)	metal	form=instrument	plausible	cedict	cedict.js:28606 sense 1	Balances are premodern (from memory). The hits checked are names and other senses.
+戥子	děngzi	small steelyard for weighing money and similar items	metal	form=instrument	attested	kaikki	en-戥子-zh-noun-MYvCI0w2 (line 206658, sense 1)	cite: wikisource:夢粱錄/卷20@2295621「升斗戥子」
+浑仪	húnyí	armillary sphere	metal	form=instrument	attested	kaikki	en-渾儀-zh-noun-t3x61dms (line 97276, sense 1)	cite: wikisource:夢粱錄/卷09@2185969「有浑仪基，乃太史推占」
+漏壶	lòuhú	water clock	metal	form=instrument	attested	cedict	cedict.js:67522 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷九十五·新乐府辞六「晚漏壶中水淋尽」
+铁塔	tiětǎ	iron tower	metal	form=building;metal=iron	attested	cedict	cedict.js:112059 sense 1	cite: wikisource:夢粱錄/卷15@852995「寺元有铁塔石塔者五」
+铜柱	tóngzhù	copper pillar set up to mark a border	metal	form=building;metal=copper	attested	moe	/144316/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:岭外代答/卷二/外国门上「马援铜柱」
+铜像	tóngxiàng	bronze statue	metal	form=statue;metal=copper;working=cast	attested	cedict	cedict.js:111150 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「凡铸仙佛铜像」
+铁牛	tiěniú	iron ox (thrown into rivers in ancient times as a ritual for warding off floods)	metal	form=statue;metal=iron;working=cast	attested	kaikki	en-鐵牛-zh-noun-SGqkOW-M (line 92726, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷九十二「蒲津浮桥坏，铁牛皆没水中」
+铜人	tóngrén	figure cast in bronze	metal	form=statue;metal=copper;working=cast	attested	kaikki	en-銅人-zh-noun-wWvkK~zT (line 247613, sense 1)	cite: Classical-Modern@4e746ea:宋史/志/卷一百六十「新铸铜人腧穴」
+铜印	tóngyìn	copper seal of office	metal	form=seal;metal=copper;working=cast	attested	moe	/144301/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百二十二「铸到交子务铜印」
+金印	jīnyìn	golden seal	metal	form=seal;metal=gold	attested	cedict	cedict.js:110493 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十三·横吹曲辞三「还将金印授庐儿」
+鱼符	yúfú	fish-shaped tally of copper or wood	metal	form=tally	attested	moe	/157603/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/志/卷一百零六「其始曰鱼符」
+铁券	tiěquàn	iron plate pledging a noble's immunity	metal	form=tally;metal=iron	attested	moe	/145414/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷五「得一铁券，上有字」
+铁尺	tiěchǐ	iron ruler	metal	form=tool;metal=iron	attested	moe	/145433/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「盏上压一铁尺」
+铁笼	tiělóng	iron cage	metal	form=cage;metal=iron	attested	moe	/145509/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷一百三十二·报应三「乃以铁笼罩之」
+锡杖	xīzhàng	(Buddhism) khakkhara; staff topped with metal rings, traditionally carried by Buddhist monks	metal	form=staff	attested	cedict	cedict.js:111585 sense 1	cite: library.js:大唐西域记/卷一三十四国「又覆钵竖锡杖」
+活字	huózì	movable type	metal	form=type	attested	cedict	cedict.js:64506 sense 1	cite: wikisource:王氏農書 (四庫全書本)/卷22@789047「造活字印书法」 The texts have clay, wood and tin type.
+簪子	zānzi	hairpin; hair clasp	metal	form=ornament	attested	kaikki	en-簪子-zh-noun-cYHMxGuy (line 155356, sense 1)	cite: Classical-Modern@4e746ea:喻世明言/卷一「这汗巾簪子」
+金钗	jīnchāi	golden hairpin	metal	form=ornament;metal=gold	attested	kaikki	en-金釵-zh-noun-zMo9Nr82 (line 49039, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百零四回「倒溜金钗」
+钗	chāi	hairpin	metal	form=ornament	attested	cedict	cedict.js:110893 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷六十·琴曲歌辞四「女郎脱头上金钗」
+步摇	bùyáo	dangling ornament worn by women	metal	form=ornament	attested	cedict	cedict.js:60339 sense 1	cite: library.js:乐府诗集/卷六十六·杂曲歌辞六「步摇如飞燕」
+金步摇	jīnbùyáo	a type of head ornament that was inserted just beneath a hair bun, it had gold and pearls which dangled from it as one walked	metal	form=ornament;metal=gold	attested	kaikki	en-金步搖-zh-noun-ta45gOSX (line 44518, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷三十九·相和歌辞十「头安金步摇」
+钏	chuàn	bracelet	metal	form=ornament	attested	cedict	cedict.js:110887 sense 2	cite: library.js:乐府诗集/卷九十九·新乐府辞十「皓腕肥来银钏窄」
+金钏	jīnchuàn	gold bracelet	metal	form=ornament;metal=gold	attested	moe	/143701/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷20@2295621「则金钏、金镮」
+金镯	jīnzhuó	gold bracelet	metal	form=ornament;metal=gold	attested	kaikki	en-金鐲-zh-noun-msT95a4A (line 240816, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷八「金杯金镯金钗」
+手镯	shǒuzhuó	bracelet	metal	form=ornament	attested	cedict	cedict.js:44275 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷十八「一双金手镯」
+耳环	ěrhuán	earring	metal	form=ornament	attested	cedict	cedict.js:88618 sense 1	cite: Classical-Modern@4e746ea:元史/列传/卷六十七「王遗以耳环」
+戒指	jièzhi	(finger) ring	metal	form=ornament	attested	cedict	cedict.js:43694 sense 1	cite: Classical-Modern@4e746ea:喻世明言/卷四「一个金镶宝石戒指儿」
+指环	zhǐhuán	(finger) ring	metal	form=ornament	attested	cedict	cedict.js:46680 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百二十「得一双金指环」
+金冠	jīnguān	cap which is ornamented with gold	metal	form=ornament;metal=gold	attested	kaikki	en-金冠-zh-noun-xy4vmUak (line 39154, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「大使顶金冠」
+凤冠	fèngguān	phoenix coronet worn by imperial wives and concubines	metal	form=ornament	attested	kaikki	en-鳳冠-zh-noun-G738ZBnV (line 145079, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷二「凤冠翟衣一副」
+金钿	jīndiàn	flower-shaped gold hair ornament	metal	form=ornament;metal=gold;working=inlaid	attested	moe	/143706/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:乐府诗集/卷七十四·杂曲歌辞十「罗袖拂金钿」
+带钩	dàigōu	belt hook	metal	form=fitting	attested	kaikki	en-帶鉤-zh-noun-4T02ztbP (line 155449, sense 1)	cite: Classical-Modern@4e746ea:梦溪笔谈/故事一「然带钩尚穿带本为孔」
+金带	jīndài	belt trimmed with gold	metal	form=belt;metal=gold	attested	moe	/143491/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷七「金带勒帛之类结束」
+耙	pá	a rake	metal	form=tool	attested	cedict	cedict.js:88556 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集11@14152502「以铁耙耧起」 The cited one is an iron garden rake. As a harrow it is read bà.
+稻谷	dàogǔ	unhusked rice	food	form=grain;ingredient=rice	attested	cedict	cedict.js:81408 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「凡稻谷形有长芒」
+糙米	cāomǐ	brown rice	food	form=grain;ingredient=rice	attested	cedict	cedict.js:83916 sense 1	cite: wikisource:易牙遺意@2354251「瓶内放炒糙米一撮」 Hulled, not yet whitened.
+白米	báimǐ	(polished) rice	food	form=grain;ingredient=rice	attested	cedict	cedict.js:76332 sense 1	cite: wikisource:齊民要術/卷第九@10040910「白米七八升，作粥」
+粳米	jīngmǐ	polished round-grained nonglutinous rice (Japonica rice)	food	form=grain;ingredient=rice	attested	cedict	cedict.js:83663 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷五十四「思粳米粥，不能得」
+籼米	xiānmǐ	long-grained rice (Indian rice, as opposed to round-grained rice 粳米[jing1 mi3])	food	form=grain;ingredient=rice	attested	cedict	cedict.js:83507 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷三十五「枫桥籼米到得甚多」
+糯米	nuòmǐ	glutinous rice (Oryza sativa var. glutinosa)	food	form=grain;ingredient=glutinous-rice	attested	cedict	cedict.js:83985 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/介之二@14227944「用糯米二升，煮稀粥」
+米	mǐ	uncooked rice	food	form=grain;ingredient=rice	attested	cedict	cedict.js:83434 sense 1	cite: library.js:天工开物/上篇/粹精「凡稻米既筛之后」 Any husked grain in older texts.
+占城稻	zhānchéngdào	Champa rice	food	form=plant;ingredient=rice	attested	kaikki	en-占城稻-zh-noun-DFQKGhjv (line 324876, sense 1)	cite: wikisource:王氏農書 (四庫全書本)/卷07@625431「闽中有得占城稻种」 Early and drought-proof (from memory).
+黍米	shǔmǐ	husked proso millet grain	food	form=grain;ingredient=millet	attested	kaikki	en-黍米-zh-noun-i~ijv4Ej (line 209100, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷三/米谷品「黍米味甘，平」
+小米	xiǎomǐ	millet	food	form=grain;ingredient=millet	attested	cedict	cedict.js:34522 sense 1	cite: library.js:天工开物/上篇/粹精「凡攻治小米」 Foxtail millet. 粟米 is the same; its dialect sense today is maize.
+秫米	shúmǐ	grain of glutinous sorghum	food	form=grain;ingredient=millet	attested	cedict	cedict.js:81119 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食物中毒「煮秫米汁解之」 In 齐民要术 this is sticky millet; the gloss says sorghum.
+高粱	gāoliáng	sorghum	food	form=grain;ingredient=sorghum	attested	cedict	cedict.js:121189 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「芦粟一种名曰高粱者」
+黄粱	huángliáng	yellow and large-grained variety of Setaria italica	food	form=grain;ingredient=millet	attested	kaikki	en-黃粱-zh-noun-pgF3asot (line 147007, sense 1)	cite: wikisource:齊民要術/卷第二@1142957「按今世有黄粱」
+大麦	dàmài	barley	food	form=grain;ingredient=barley	attested	cedict	cedict.js:28470 sense 1	cite: library.js:天工开物/上篇/粹精「凡大麦则就舂去膜」
+小麦	xiǎomài	wheat	food	form=grain;ingredient=wheat	attested	cedict	cedict.js:34688 sense 1	cite: library.js:天工开物/上篇/粹精「凡小麦其质为面」
+荞麦	qiáomài	buckwheat	food	form=grain;ingredient=buckwheat	attested	cedict	cedict.js:95344 sense 1	cite: library.js:天工开物/上篇/粹精「荞麦则微加舂杵去衣」
+燕麦	yànmài	oats	food	form=grain;ingredient=oat	attested	cedict	cedict.js:70712 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/穀之一@14228008「燕麦（《唐本》）」 A wild famine grain in the text.
+青稞	qīngkē	highland barley (grown in Tibet and Qinghai)	food	form=grain;ingredient=barley	attested	cedict	cedict.js:117000 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「一名青稞，即大麦」
+薏苡仁	yìyǐrén	seed of Job's tears (Coix lacryma-jobi) (believed to be able to treat afflictions such as urinary tract infections)	food	form=grain;ingredient=coix	attested	kaikki	en-薏苡仁-zh-noun-kZNBM0bR (line 47906, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「则以薏苡仁为君，入曲造」 薏米 is the same.
+菰米	gūmǐ	grain of the water plant gu	food	form=grain;ingredient=wild-rice	attested	moe	/121881/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第九@10040910「菰米饭法」
+稗子	bàizi	barnyard grass	food	form=grain;ingredient=barnyard-millet	attested	cedict	cedict.js:81275 sense 1	cite: wikisource:齊民要術/卷第六@328778「鹅唯食五谷、稗子」
+芡实	qiànshí	Gorgon fruit	food	form=grain;ingredient=euryale	attested	cedict	cedict.js:92679 sense 1	cite: wikisource:易牙遺意@2354251「芡实干一分」
+大豆	dàdòu	soybean	food	form=pulse;ingredient=soybean	attested	cedict	cedict.js:28283 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「一种大豆，有黑、黄两色」
+黄豆	huángdòu	soybean	food	form=pulse;ingredient=soybean	attested	cedict	cedict.js:123181 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「撒黄豆于田」
+黑豆	hēidòu	black soybean	food	form=pulse;ingredient=soybean	attested	kaikki	en-黑豆-zh-noun-n3NJvH3- (line 162596, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「骡马必食黑豆」
+绿豆	lǜdòu	mung bean	food	form=pulse;ingredient=mung-bean	attested	cedict	cedict.js:85764 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「南方磨绿豆粉者」
+赤小豆	chìxiǎodòu	rice bean (Vigna umbellata)	food	form=pulse;ingredient=red-bean	attested	kaikki	en-赤小豆-zh-noun-RpbCEDre (line 155477, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「赤小豆入药有奇功」 红豆 is the later word.
+豌豆	wāndòu	pea (Pisum sativum)	food	form=pulse;ingredient=pea	attested	cedict	cedict.js:102105 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「一种豌豆，此豆有黑斑点」
+蚕豆	cándòu	broad bean (Vicia faba); fava bean	food	form=pulse;ingredient=broad-bean	attested	cedict	cedict.js:97340 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「一种蚕豆，其荚似蚕形」
+扁豆	biǎndòu	hyacinth bean	food	form=pulse;ingredient=hyacinth-bean	attested	cedict	cedict.js:44088 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/序例上@14227954「木香扁豆）血」
+豇豆	jiāngdòu	cowpea (Vigna unguiculata)	food	form=pulse;ingredient=cowpea	attested	cedict	cedict.js:102090 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「其他豇豆、虎斑豆」
+刀豆	dāodòu	sword bean (Canavalia gladiata)	food	form=pulse;ingredient=sword-bean	attested	kaikki	en-刀豆-zh-noun-5OCGYwf- (line 118301, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「刀豆，与大豆中分」
+芝麻	zhīma	sesame (seed)	food	form=oilseed;ingredient=sesame	attested	cedict	cedict.js:92666 sense 1	cite: wikisource:夢粱錄/卷13@14227883「铁麻糖、芝麻糖」 胡麻 is the older name.
+菜籽	càizǐ	rapeseed	food	form=oilseed;ingredient=rapeseed	plausible	cedict	cedict.js:94010 sense 2	天工开物 presses oil from 芸苔子 and 菜子.
+面粉	miànfěn	flour	food	form=flour;ingredient=wheat	plausible	cedict	cedict.js:122874 sense 1	The same as 面, which is attested. The hits read across other words.
+面	miàn	flour	food	form=flour;ingredient=wheat	attested	cedict	cedict.js:117316 sense 7	cite: library.js:天工开物/上篇/粹精「凡小麦其质为面」
+麸皮	fūpí	bran (esp. of wheat)	food	form=byproduct;ingredient=wheat	attested	cedict	cedict.js:122837 sense 1	cite: wikisource:易牙遺意@2354251「和麸皮一斗腌成黄子」 麦麸 and 麸子 are the same.
+米粉	mǐfěn	rice flour	food	form=flour;ingredient=rice	attested	cedict	cedict.js:83470 sense 1	cite: wikisource:夢粱錄/卷05@2610777「以五色米粉塑成狮蛮」
+糯米粉	nuòmǐfěn	glutinous rice flour	food	form=flour;ingredient=glutinous-rice	attested	cedict	cedict.js:83986 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「其用糯米粉与自然蓼汁」
+藕粉	ǒufěn	lotus root starch	food	form=starch;ingredient=lotus-root	attested	kaikki	en-藕粉-zh-noun-HnumMsbc (line 249887, sense 1)	cite: Classical-Modern@4e746ea:新唐书/志/卷二十七「樱桃、藕粉」
+葛粉	géfěn	starch of pueraria root	food	form=starch;ingredient=kudzu	attested	cedict	cedict.js:94732 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食疗诸病「将葛粉作索面」
+淀粉	diànfěn	starch; amylum (C6H10O5)n	food	form=starch	plausible	cedict	cedict.js:68141 sense 1	General word; bean, kudzu and lotus starch are attested. The one hit is indigo powder.
+米糠	mǐkāng	rice bran	food	form=byproduct;ingredient=rice	attested	cedict	cedict.js:83476 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之二@14227964「米糠炒过」
+糠秕	kāngbǐ	husks and empty grains	food	form=byproduct	attested	moe	/109218/heteronyms/0/definitions/0	cite: library.js:天工开物/上篇/粹精「则风扇以去糠秕」
+稻草	dàocǎo	rice straw	food	form=byproduct;ingredient=rice	attested	cedict	cedict.js:81413 sense 1	cite: library.js:天工开物/中篇/杀青「平铺稻草灰寸许」
+麦秆	màigǎn	wheat straw	food	form=byproduct;ingredient=wheat	attested	kaikki	en-麥稈-zh-noun-JsBn8jju (line 303354, sense 1)	cite: wikisource:齊民要術/卷第五@1814183「作麦秆泥泥之」
+豆萁	dòuqí	(literary) stalk of a bean plant (when dried, used as a cooking fuel)	food	form=byproduct;ingredient=soybean	attested	cedict	cedict.js:102071 sense 1	cite: wikisource:齊民要術/卷第二@1142957「取豆萁内区中」
+麦芽	màiyá	malt	food	form=malt	attested	cedict	cedict.js:122815 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/果之一@14227972「大麦芽各一撮」
+面团	miàntuán	dough	food	form=dough;ingredient=wheat	plausible	cedict	cedict.js:122863 sense 1	Any kitchen that makes bread has it. The hits read across a list.
+面糊	miànhù	panada; cooked flour paste	food	form=batter;ingredient=wheat	attested	cedict	cedict.js:122875 sense 1	cite: wikisource:齊民要術/卷第三@364628「和豆黏及作面糊则无虫」 There a glue.
+面筋	miànjīn	gluten	food	form=gluten;ingredient=wheat	attested	cedict	cedict.js:122873 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/辨证一「濯尽柔面，则面筋乃见」
+面条	miàntiáo	noodles	food	form=noodle;ingredient=wheat	attested	cedict	cedict.js:122865 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食疗诸病「于豆豉作面条」
+汤饼	tāngbǐng	boiled dough in soup, like noodle soup	food	form=noodle;ingredient=wheat;method=boiled	attested	moe	/86796/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第七@329094「脯、汤饼。主人」 Before 面条.
+索面	suǒmiàn	thin string noodles	food	form=noodle	attested	zhwiki	zh-索麵-zh-noun-w69QEreq (line 269772, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食疗诸病「将葛粉作索面」
+挂面	guàmiàn	wheat noodles dried by hanging, typically sold in bundles	food	form=noodle;ingredient=wheat;keeping=dried	attested	cedict	cedict.js:47509 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「挂面补中益气」 Yuan.
+冷淘	lěngtáo	boiled dough food eaten cold	food	form=noodle;ingredient=wheat;method=boiled	attested	moe	/16949/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷六「倒吃冷淘」
+馎饦	bótuō	a type of short and wide noodle	food	form=noodle;ingredient=wheat;method=boiled	attested	cedict	cedict.js:119508 sense 1	cite: wikisource:齊民要術/卷第九@10040910「水引、馎饦法」 不托 is a later spelling.
+馄饨	húntun	wonton; Chinese ravioli (served in soup)	food	form=dumpling;ingredient=wheat;method=boiled	attested	cedict	cedict.js:119465 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷四「棋子、馄饨店」
+饺子	jiǎozi	dumpling	food	form=dumpling;ingredient=wheat;method=boiled	plausible	cedict	cedict.js:119268 sense 1	The dumpling is attested as Song 角子 and Ming 扁食; this word was not found.
+扁食	biǎnshi	(dialect) Chinese-style dumpling (such as wonton, jiaozi etc)	food	form=dumpling;ingredient=wheat	attested	cedict	cedict.js:44091 sense 1	cite: Classical-Modern@4e746ea:三朝北盟会编/卷七十一「皆如法并吃馄饨扁食」
+粉皮	fěnpí	thin sheets made from mung bean starch	food	form=noodle;ingredient=mung-bean	attested	moe	/108731/heteronyms/0/definitions/0	cite: wikisource:山家清供@2621257「胡椒同菉豆粉皮拌匀」
+粉丝	fěnsī	bean vermicelli; mung bean starch noodles; cellophane noodles	food	form=noodle;ingredient=mung-bean	plausible	cedict	cedict.js:83545 sense 1	Song had starch noodles under other names (from memory); this word was not found.
+凉粉	liángfěn	liangfen (Chinese dish)	food	form=jelly	attested	cedict	cedict.js:65556 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「细索凉粉」
+馒头	mántou	steamed bun (with or without filling)	food	form=bread;ingredient=wheat;method=steamed	attested	kaikki	en-饅頭-zh-noun-lOmHJpC4 (line 41549, sense 3)	cite: Classical-Modern@4e746ea:东京梦华录/卷三「万家馒头，在京第一」 In Song it usually had a filling (from memory).
+包子	bāozi	baozi; bao (steamed stuffed bun)	food	form=bread;ingredient=wheat;method=steamed	attested	cedict	cedict.js:15886 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「王楼山洞梅花包子」
+蒸饼	zhēngbǐng	mantou	food	form=bread;ingredient=wheat;method=steamed	attested	kaikki	en-蒸餅-zh-noun-QjQaiBX2 (line 272213, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷四「卖蒸饼、糖饼」
+烧饼	shāobing	baked sesame seed-coated cake	food	form=bread;ingredient=wheat;method=baked	attested	cedict	cedict.js:70681 sense 1	cite: wikisource:齊民要術/卷第九@10040910「作烧饼法」 The oldest recipe has a meat filling and no sesame.
+胡饼	húbǐng	a baked cake of wheat flour usually topped with sesame	food	form=bread;ingredient=wheat;method=baked	attested	kaikki	en-胡餅-zh-noun-fk~j6pJL (line 82900, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「便着胡饼炉中」
+煎饼	jiānbǐng	pancake	food	form=bread;method=fried	attested	cedict	cedict.js:69973 sense 2	cite: Classical-Modern@4e746ea:武林旧事/卷十「人日煎饼会」
+薄饼	báobǐng	thin flat cake	food	form=bread	plausible	cedict	cedict.js:95484 sense 1	A thin pancake; pancakes are attested as 春饼 and 煎饼. The first hits are silver ingots.
+春饼	chūnbǐng	spring pancake, a Chinese flatbread wrap	food	form=bread;ingredient=wheat	attested	cedict	cedict.js:53095 sense 1	cite: wikisource:夢粱錄/卷13@14227883「辣莱饼、春饼」
+春盘	chūnpán	plate of pancakes and raw greens for the first day of spring	food	form=dish	attested	moe	/69601/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷十「迎春春盘」
+油饼	yóubǐng	deep-fried doughcake	food	form=bread;method=fried	attested	cedict	cedict.js:63367 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷九「每分列环饼、油饼」
+馓子	sǎnzi	deep-fried noodle cake	food	form=snack;method=fried	attested	cedict	cedict.js:119527 sense 1	cite: wikisource:夢粱錄/卷13@14227883「馓子、豆子粥」
+寒具	hánjù	thin twisted dough fried in oil	food	form=snack;method=fried	attested	moe	/42220/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第九@10040910「环饼一名「寒具」」
+麻花	máhuā	fried dough twist (crisp snack food made by deep-frying plaited dough)	food	form=snack;ingredient=wheat;method=fried	plausible	cedict	cedict.js:122930 sense 1	Twisted fried dough is attested as 寒具. The first hits read across a list.
+糖饼	tángbǐng	hotteok (type of filled pancake, popular as street food in South Korea)	food	form=bread;seasoning=sweet	attested	kaikki	en-糖餅-zh-noun-TYpLYY1~ (line 294567, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷四「卖蒸饼、糖饼」 The gloss describes a Korean snack; the Song thing is a sweet cake.
+麻饼	mábǐng	flour cake sprinkled with sesame	food	form=bread;ingredient=wheat	attested	moe	/159240/heteronyms/0/definitions/0	cite: wikisource:山家清供@2621257「卷以麻饼尤佳」
+酥饼	sūbǐng	crispy cookie	food	form=bread	attested	kaikki	en-酥餅-zh-noun-E3Wu5oC0 (line 95140, sense 1)	cite: wikisource:夢粱錄/卷16@1161600「油酥饼儿」
+月饼	yuèbǐng	mooncake (esp. for the Mid-Autumn Festival)	food	form=cake	attested	cedict	cedict.js:54614 sense 1	cite: wikisource:夢粱錄/卷16@1161600「菊花饼、月饼、梅花饼」 In the Song list one cake among many, with no festival.
+粽子	zòngzi	glutinous rice and choice of filling wrapped in leaves and steamed or boiled	food	form=dumpling;ingredient=glutinous-rice;method=boiled	attested	cedict	cedict.js:83679 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「香糖果子、粽子」
+角黍	jiǎoshǔ	zongzi (sticky rice dumpling, originally made with glutinous millet instead of glutinous rice)	food	form=dumpling;ingredient=millet	attested	kaikki	en-角黍-zh-noun-MTWz5MDu (line 143019, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「一曰『角黍』」 The old name, then made with millet.
+团子	tuánzi	dango (Japanese dumpling)	food	form=dumpling	attested	cedict	cedict.js:83991 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「糍糕、团子」
+汤圆	tāngyuán	boiled or deep-fried balls of glutinous rice flour, usually eaten during Lantern Festival	food	form=dumpling;ingredient=glutinous-rice;method=boiled	plausible	cedict	cedict.js:66734 sense 1	Song has 圆子 for the same dumpling (from memory). This word was not found.
+元宵	yuánxiāo	sticky rice dumplings (tangyuan), traditionally consumed during the Lantern Festival	food	form=dumpling;ingredient=glutinous-rice;method=boiled	plausible	kaikki	en-元宵-zh-noun-T2XqqJzh (line 34239, sense 2)	The dumpling of the Lantern Festival is Song in date (from memory). The hits are the festival.
+年糕	niángāo	nian gao, New Year cake, typically a sweet, steamed cake made with glutinous rice flour	food	form=cake;ingredient=glutinous-rice;method=steamed	plausible	cedict	cedict.js:37807 sense 1	The word was not found; New Year cakes are Ming at the latest (from memory).
+糕	gāo	cake	food	form=cake	attested	cedict	cedict.js:83867 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷六「粟糕麦糕豆糕」
+花糕	huāgāo	flower cake (traditional Chinese pastry)	food	form=cake	attested	kaikki	en-花糕-zh-noun-cRDyo~To (line 327984, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷六「豆糕花糕糍糕」
+米糕	mǐgāo	rice cake; rice pudding	food	form=cake;ingredient=rice	plausible	kaikki	en-米糕-zh-noun-QvuWl~GC (line 151365, sense 1)	Rice cakes are attested under other names; the hit reads as 粳米 and 糕.
+蒸糕	zhēnggāo	steamed cake	food	form=cake;method=steamed	attested	cedict	cedict.js:94999 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「各以粉面蒸糕遗送」
+枣糕	zǎogāo	steamed wheat cake with jujubes	food	form=cake;ingredient=jujube;method=steamed	attested	moe	/75747/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷16@1161600「枣糕、乳饼」
+糍粑	cíbā	ciba, glutinous rice cake	food	form=cake;ingredient=glutinous-rice;method=pounded	attested	cedict	cedict.js:83864 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷十五「却像初出锅的糍粑」
+粔籹	jùnǜ	ring-shaped cake	food	form=snack;ingredient=glutinous-rice;method=fried	attested	kaikki	en-粔籹-zh-noun-ItY8vmaH (line 239571, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「膏环一名「粔籹」」
+蜜饵	mì'ěr	a pastry made from honey, rice, and flour	food	form=cake;seasoning=sweet	attested	kaikki	en-蜜餌-zh-noun-RTZqW3fp (line 239574, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「「粔籹、蜜饵」
+点心	diǎnxin	light refreshments	food	form=snack	attested	cedict	cedict.js:123696 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「并粥饭点心」
+糕饼	gāobǐng	cakes	food	form=cake	attested	cedict	cedict.js:83868 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷四百九十四·杂录二「会鬻糕饼者」
+绿豆糕	lǜdòugāo	mung bean cake	food	form=cake;ingredient=mung-bean	plausible	kaikki	en-綠豆糕-zh-noun-k2yvrHbe (line 269317, sense 1)	Song had 豆糕; this word was not found.
+干粮	gānliáng	rations (to take on expedition)	food	form=ration;keeping=dried	attested	cedict	cedict.js:4441 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十一回「各办了些干粮」
+糒	bèi	food for a journey	food	form=ration;keeping=dried	attested	cedict	cedict.js:83865 sense 1	cite: Classical-Modern@4e746ea:唐六典/卷十九·司农寺「有为糗糒」 Dried cooked grain.
+糗	qiǔ	dry rations (for a journey)	food	form=ration;keeping=dried	attested	cedict	cedict.js:83911 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「收炒糗以充饥」 Parched grain.
+炒米	chǎomǐ	fried rice	food	form=ration;ingredient=rice;method=parched	attested	cedict	cedict.js:68964 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「苏门炒米五十斤」 The gloss is puffed or fried rice.
+炒面	chǎomiàn	parched wheat flour	food	form=ration;ingredient=wheat;method=parched	attested	kaikki	en-炒麵-zh-noun-6H90hlrP (line 51032, sense 2)	cite: wikisource:易牙遺意@2354251「炒面四两」 Parched flour, never fried noodles here.
+糌粑	zānba	tsampa; tsamba (Tibetan staple food)	food	form=ration;ingredient=barley;method=parched	plausible	cedict	cedict.js:83862 sense 1	Tibetan staple; no citation found (from memory).
+豆腐	dòufu	tofu	food	form=curd;ingredient=soybean;method=curdled	attested	cedict	cedict.js:102057 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「结豆腐者用煤炉则焦苦」
+豆腐皮	dòufupí	tofu skin (made by drying the skin that forms on the surface of soymilk during cooking, and therefore not actually made from tofu)	food	form=curd;ingredient=soybean;keeping=dried	attested	cedict	cedict.js:102062 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「揭取晾干，名豆腐皮」
+豆腐干	dòufugān	see 豆干[dou4 gan1]	food	form=curd;ingredient=soybean;method=pressed	plausible	cedict	cedict.js:102059 sense 1	A step beyond tofu, which is attested; word not found.
+冻豆腐	dòngdòufu	tofu that has been frozen	food	form=curd;ingredient=soybean;keeping=frozen	plausible	moe	/17144/heteronyms/0/definitions/0	Tofu left out in winter; word not found.
+豆腐脑	dòufunǎo	soft bean curd	food	form=curd;ingredient=soybean;method=curdled	plausible	cedict	cedict.js:102063 sense 2	The curd before pressing in 本草纲目's recipe; word not found.
+腐乳	fǔrǔ	fermented tofu	food	form=curd;ingredient=soybean;method=fermented	plausible	cedict	cedict.js:90370 sense 1	Ming in date (from memory); word not found.
+豆渣	dòuzhā	okara (i.e. soy pulp, a by-product of making soymilk or tofu)	food	form=byproduct;ingredient=soybean	plausible	cedict	cedict.js:102044 sense 1	What 本草纲目 strains off when tofu is made; word not found.
+豆豉	dòuchǐ	black bean	food	form=condiment;ingredient=soybean;method=fermented;seasoning=salty	attested	cedict	cedict.js:102085 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食疗诸病「于豆豉作面条」
+豉汁	chǐzhī	soy sauce	food	form=sauce;ingredient=soybean;method=fermented	attested	kaikki	en-豉汁-zh-noun-2nK1-9bd (line 230862, sense 2)	cite: wikisource:齊民要術/卷第九@10040910「和盐、豉汁」
+豆芽	dòuyá	bean sprout	food	form=vegetable;method=sprouted	attested	cedict	cedict.js:102066 sense 1	cite: wikisource:農政全書/卷26@2432600「豆芽菜：拣菉豆」
+绿豆芽	lǜdòuyá	mung bean sprouts	food	form=vegetable;ingredient=mung-bean;method=sprouted	attested	kaikki	en-綠豆芽-zh-noun-TGEEbhZC (line 142011, sense 1)	cite: wikisource:易牙遺意@2354251「绿豆芽====将绿豆」
+酱	jiàng	thick paste of fermented soybean	food	form=sauce;method=fermented;seasoning=salty	attested	cedict	cedict.js:109973 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「凡为豉、为酱、为腐」
+豆酱	dòujiàng	fermented bean paste; miso	food	form=sauce;ingredient=soybean;method=fermented;seasoning=salty	attested	kaikki	en-豆醬-zh-noun-Uo3tfBF~ (line 133171, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷三/米谷品「豆酱主治胜面酱」
+面酱	miànjiàng	sweet bean sauce (Chinese condiment)	food	form=sauce;ingredient=wheat;method=fermented	attested	kaikki	en-麵醬-zh-noun-sE7L-BQ2 (line 324520, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷三/米谷品「豆酱主治胜面酱」
+甜面酱	tiánmiànjiàng	sweet bean sauce (Chinese condiment)	food	form=sauce;ingredient=wheat;method=fermented;seasoning=sweet	attested	kaikki	en-甜麵醬-zh-noun-sE7L-BQ2 (line 88280, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「甜面酱︰用小麦面」
+酱油	jiàngyóu	soy sauce	food	form=sauce;ingredient=soybean;method=fermented;seasoning=salty	attested	cedict	cedict.js:109975 sense 1	cite: wikisource:山家清供@2621257「嫩者用姜丝酱油」
+肉酱	ròujiàng	minced meat sauce	food	form=sauce;ingredient=meat;method=fermented	attested	cedict	cedict.js:89425 sense 1	cite: wikisource:齊民要術/卷第八@10040951「肉酱法===牛、羊」
+虾酱	xiājiàng	shrimp paste	food	form=sauce;ingredient=shrimp;method=fermented	attested	cedict	cedict.js:96921 sense 1	cite: wikisource:齊民要術/卷第八@10040951「作虾酱法」
+蟹酱	xièjiàng	crab paste	food	form=sauce;ingredient=crab;method=fermented	attested	cedict	cedict.js:97208 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百一十九「遗敞蟹酱」
+醢	hǎi	minced meat	food	form=sauce;ingredient=meat;method=fermented	attested	cedict	cedict.js:109915 sense 1	cite: library.js:周礼/冬官考工记/磬氏&车人「脯醢，其辞曰」
+醋	cù	vinegar	food	form=condiment;method=fermented;seasoning=sour	attested	cedict	cedict.js:109856 sense 1	cite: wikisource:夢粱錄/卷03@2610522「葱、韭、蒜、醋各一碟」
+米醋	mǐcù	rice vinegar	food	form=condiment;ingredient=rice;method=fermented;seasoning=sour	attested	cedict	cedict.js:83492 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「米醋二瓶」
+陈醋	chéncù	mature vinegar	food	form=condiment;method=fermented;seasoning=sour;keeping=aged	attested	cedict	cedict.js:114512 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/草之九@14228024「先以陈醋二碗入锅」
+盐	yán	salt	food	form=salt;seasoning=salty	attested	cedict	cedict.js:122630 sense 1	cite: library.js:天工开物/上篇/作咸「凡盐产最不一」
+海盐	hǎiyán	sea salt	food	form=salt;seasoning=salty	attested	cedict	cedict.js:65268 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/官政一「一者末盐，海盐也」
+井盐	jǐngyán	salt produced by evaporating brine drawn from wells	food	form=salt;seasoning=salty	attested	cedict	cedict.js:5105 sense 1	cite: library.js:天工开物/上篇/作咸「井盐凡滇、蜀两省」
+池盐	chíyán	salt from a salt lake	food	form=salt;seasoning=salty	attested	cedict	cedict.js:62605 sense 1	cite: library.js:天工开物/上篇/作咸「凡池盐，宇内有」
+青盐	qīngyán	lake or well salt of the west	food	form=salt;seasoning=salty	attested	moe	/151154/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷二十七「河西青盐不得过界贩鬻」
+岩盐	yányán	rock salt	food	form=salt;seasoning=salty	plausible	cedict	cedict.js:35711 sense 1	天工开物 describes 崖盐, salt from cliffs. This word was not found.
+卤水	lǔshuǐ	brine	food	form=brine;seasoning=salty	attested	cedict	cedict.js:122584 sense 1	cite: library.js:天工开物/上篇/作咸「取卤水煎炼」
+盐卤	yánlǔ	brine	food	form=brine	attested	cedict	cedict.js:122673 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「多用盐卤水」 Curdles tofu.
+石膏	shígāo	gypsum CaSO4·2(H2O)	food	form=coagulant	attested	cedict	cedict.js:78919 sense 1	cite: library.js:天工开物/上篇/作咸「犹石膏之结腐也」
+甘蔗	gānzhe	sugar cane	food	form=plant;ingredient=sugar-cane	attested	cedict	cedict.js:73887 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「凡甘蔗有二种」
+蔗浆	zhèjiāng	juice pressed from sugar cane	food	form=juice;ingredient=sugar-cane;method=pressed	attested	moe	/123247/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「分于蔗浆之老嫩」
+蔗渣	zhèzhā	bagasse (sugar cane waste)	food	form=byproduct;ingredient=sugar-cane;method=pressed	plausible	cedict	cedict.js:95240 sense 1	天工开物 calls it 滓 and burns it.
+糖	táng	sugar	food	form=sugar;seasoning=sweet	attested	cedict	cedict.js:83870 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「糖品之分」
+蔗糖	zhètáng	cane sugar	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	cedict	cedict.js:95241 sense 1	cite: wikisource:糖霜譜@2361314「尚不知蔗糖事」
+沙糖	shātáng	variant of 砂糖[sha1 tang2]	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	cedict	cedict.js:63135 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「素签沙糖」 砂糖 is the modern spelling.
+红糖	hóngtáng	brown sugar	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	cedict	cedict.js:84280 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「凡取红糖」
+白糖	báitáng	(refined) white sugar	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	cedict	cedict.js:76337 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「造白糖凡闽、广南方」 Whitened by draining through wet clay.
+糖霜	tángshuāng	white sugar	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	kaikki	en-糖霜-zh-noun-WvDIbvhF (line 114851, sense 2)	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「蓄蔗不伐以取糖霜」 Rock sugar in Song texts. The other gloss, icing, is modern.
+冰糖	bīngtáng	crystal sugar	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	cedict	cedict.js:12602 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「造冰糖者将洋糖煎化」
+石蜜	shímì	cane juice dried hard in the sun	food	form=sugar;ingredient=sugar-cane;seasoning=sweet	attested	zhwiki	zh-石蜜-zh-noun-a34tJBnU (line 141619, sense 1)	cite: wikisource:齊民要術/卷第十@328912「谓之“石蜜”者也」
+饴糖	yítáng	malt sugar	food	form=sugar;ingredient=malt;seasoning=sweet	attested	cedict	cedict.js:119211 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/服药食忌「勿食饴糖及羊肉」 麦芽糖 is the later word.
+饧	xíng	maltose syrup	food	form=sugar;ingredient=malt;seasoning=sweet	attested	cedict	cedict.js:119494 sense 1	cite: wikisource:夢粱錄/卷13@14227883「锤子糖、鼓儿饧」
+糖浆	tángjiāng	syrup	food	form=syrup;seasoning=sweet	attested	cedict	cedict.js:83884 sense 1	cite: wikisource:易牙遺意@2354251「滚糖浆候温浸」
+蜂蜜	fēngmì	honey	food	form=honey;seasoning=sweet	attested	cedict	cedict.js:96754 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「蜂蜜凡酿蜜蜂」
+糖果	tángguǒ	candy	food	form=sweet;seasoning=sweet	plausible	cedict	cedict.js:83880 sense 1	Sweets are attested in 梦粱录 under other names. The hits read as 香糖 and 果子.
+糖瓜	tángguā	malt sugar candy, a traditional offering to the kitchen god Zaoshen 灶神	food	form=sweet;ingredient=malt;seasoning=sweet	plausible	cedict	cedict.js:83886 sense 1	Malt sweets for the kitchen god are premodern (from memory). The hit is a different sweet.
+酥糖	sūtáng	crumbly sweet of flour, sesame and sugar	food	form=sweet;ingredient=sesame;seasoning=sweet	plausible	moe	/142526/heteronyms/0/definitions/0	Crumbly sesame sugar is premodern (from memory); no citation found.
+麻油	máyóu	sesame oil	food	form=oil;ingredient=sesame;method=pressed	attested	cedict	cedict.js:122909 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「北磨麻油法」 香油 is the same.
+菜油	càiyóu	rapeseed oil; canola oil	food	form=oil;ingredient=rapeseed;method=pressed	attested	cedict	cedict.js:94004 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/獸之三@14227990「菜油调涂之」
+豆油	dòuyóu	soy bean oil	food	form=oil;ingredient=soybean;method=pressed	attested	cedict	cedict.js:102043 sense 1	cite: library.js:天工开物/下篇/五金「用豆油点灯」
+茶油	cháyóu	tea oil	food	form=oil;ingredient=tea-seed;method=pressed	plausible	kaikki	en-茶油-zh-noun-W7t0VHpt (line 145673, sense 1)	天工开物 lists oil from tea seed. The one hit is unclear.
+猪油	zhūyóu	lard	food	form=fat;ingredient=pork	attested	cedict	cedict.js:102283 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「清油、猪油烟为者」
+羊脂	yángzhī	sheep fat; mutton tallow	food	form=fat;ingredient=mutton	attested	kaikki	en-羊脂-zh-noun-gs1uID1t (line 314505, sense 1)	cite: wikisource:齊民要術/卷第七@329094「牛羊脂为第一好」
+素油	sùyóu	vegetable oil	food	form=oil	attested	kaikki	en-素油-zh-noun-r4N4~SnC (line 33001, sense 1)	cite: wikisource:易牙遺意@2354251「素油饼==」
+油渣	yóuzhā	crisp residue left after rendering animal fat; (esp.) pork cracklings	food	form=byproduct	plausible	cedict	cedict.js:63320 sense 1	Left when fat is rendered; word not found.
+酥油	sūyóu	butter	food	form=fat;ingredient=milk	attested	cedict	cedict.js:109704 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「酥油水和面」
+牛乳	niúrǔ	cow's milk	food	form=milk;ingredient=milk	attested	cedict	cedict.js:71254 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「酥油牛乳中取净凝」 牛奶 is the later word.
+羊奶	yángnǎi	sheep's milk	food	form=milk;ingredient=milk	plausible	cedict	cedict.js:87365 sense 1	Sheep's milk is in 齐民要术 as 羊乳. The hit is a plant.
+马奶	mǎnǎi	mare's milk	food	form=milk;ingredient=milk	attested	kaikki	en-馬奶-zh-noun-9l2izV~m (line 51617, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食物相反「马奶子不可与鱼脍同」
+酪	lào	(bound form) semi-solid food made from milk (junket, cheese etc)	food	form=dairy;ingredient=milk;method=fermented	attested	cedict	cedict.js:109716 sense 1	cite: wikisource:齊民要術@2391872「毡及酥酪、干酪法」
+乳酪	rǔlào	cheese	food	form=dairy;ingredient=milk	attested	cedict	cedict.js:4368 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「麦糕、乳酪、乳饼」 Soured milk or curd in Song, not aged cheese (from memory).
+酥	sū	butter	food	form=fat;ingredient=milk	attested	kaikki	en-酥-zh-character-ybgrkK5X (line 23288, sense 1)	cite: wikisource:齊民要術/卷第六@328778「酥尽乃止」
+醍醐	tíhú	refined cream cheese	food	form=dairy;ingredient=milk	attested	cedict	cedict.js:109869 sense 1	cite: wikisource:夢粱錄/卷16@1161600「马院醍醐、乳酪」
+乳饼	rǔbǐng	rubing (a goat milk cheese made by the Bai people of Yunnan)	food	form=dairy;ingredient=milk;method=curdled	attested	kaikki	en-乳餅-zh-noun-5WrOkScx (line 47188, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「麦糕、乳酪、乳饼」 The gloss is a Yunnan cheese; the Song thing is any pressed curd (from memory).
+奶皮	nǎipí	skin formed on boiled milk	food	form=dairy;ingredient=milk;method=boiled	plausible	kaikki	en-奶皮-zh-noun-E0EIdN0A (line 143791, sense 1)	The skin of boiled milk, used in 齐民要术 without this word.
+糟	zāo	dregs	food	form=byproduct;method=fermented	attested	cedict	cedict.js:83943 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「乡人有撒洒糟香」 Lees, used to pickle.
+曲	qū	fermentation starter; leaven (molds, yeasts or bacteria used in fermenting soy products or brewing etc)	food	form=starter	attested	cedict	cedict.js:54073 sense 4	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡麦曲，大、小麦皆可」 Makes sauces, vinegar and more.
+红曲	hóngqū	red yeast (so called, although it's actually a mold, not a yeast), a fermentation product created by culturing rice with the mold Monascus purpureus, producing red pigments and bioactive compounds, used in food for its color, as a flavor enhancer, and for its health benefits	food	form=starter;ingredient=rice	attested	cedict	cedict.js:84400 sense 1	cite: wikisource:山家清供@2621257「白糖红曲少许」
+酵	jiào	yeast; leaven	food	form=starter	attested	cedict	cedict.js:109753 sense 1	cite: wikisource:齊民要術/卷第九@10040910「作饼酵法」 Bread leaven.
+羹	gēng	thick soup	food	form=soup	attested	cedict	cedict.js:87803 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「如煮羹沸」
+肉羹	ròugēng	stew	food	form=soup;ingredient=meat	attested	cedict	cedict.js:89413 sense 1	cite: wikisource:齊民要術/卷第十@328912「投鱼肉羹中」
+汤	tāng	soup	food	form=soup	plausible	cedict	cedict.js:66722 sense 1	In older texts mostly hot water or a decoction; for soup they say 羹.
+肉汤	ròutāng	broth	food	form=soup;ingredient=meat	attested	cedict	cedict.js:89397 sense 2	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「用好肉汤，调麻泥」
+鸡汤	jītāng	chicken soup	food	form=soup;ingredient=chicken	attested	cedict	cedict.js:115701 sense 2	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食疗诸病「乌鸡汤治虚弱」
+面汤	miàntāng	noodle broth	food	form=soup;ingredient=wheat	plausible	cedict	cedict.js:122868 sense 3	Broth from boiled noodles, which are attested. In the Song text it is face-washing water.
+粥	zhōu	congee	food	form=porridge;method=boiled	attested	cedict	cedict.js:83648 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「并粥饭点心」
+米粥	mǐzhōu	congee	food	form=porridge;ingredient=rice;method=boiled	attested	cedict	cedict.js:83474 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷五十四「思粳米粥，不能得」
+稀粥	xīzhōu	water gruel	food	form=porridge;method=boiled	attested	cedict	cedict.js:81188 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/介之二@14227944「煮稀粥一三升」
+糜	mí	rice gruel	food	form=porridge;method=boiled	attested	cedict	cedict.js:83920 sense 1	cite: wikisource:齊民要術/卷第五@1814183「煮糜一斗」 Read mí.
+豆粥	dòuzhōu	porridge boiled with beans	food	form=porridge;method=boiled	attested	moe	/132408/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷06@2608972「煮赤豆粥祀食神」
+腊八粥	làbāzhōu	Laba congee, ceremonial rice porridge dish eaten on the 8th day of the 12th month in the Chinese calendar	food	form=porridge;method=boiled	attested	cedict	cedict.js:91011 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷十「谓之腊八粥」
+米饭	mǐfàn	(cooked) rice	food	form=cooked-grain;ingredient=rice	attested	cedict	cedict.js:83495 sense 1	cite: Classical-Modern@4e746ea:元史/志/卷二十七「芝麻、兔、鹿、稻米饭」 Without a grain named, texts say 饭.
+饭	fàn	cooked rice	food	form=cooked-grain	attested	cedict	cedict.js:119150 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「并粥饭点心」 Any cooked grain.
+干饭	gānfàn	plain cooked rice (as opposed to rice porridge)	food	form=cooked-grain	attested	cedict	cedict.js:4465 sense 1	cite: wikisource:齊民要術/卷第九@10040910「大麦干饭四斗」
+炒饭	chǎofàn	fried rice	food	form=cooked-grain;method=stir-fried	plausible	cedict	cedict.js:68973 sense 1	Fried cooked rice is an ordinary dish. The hit is army rations.
+麦饭	màifàn	coarse meal of boiled cracked wheat	food	form=cooked-grain;ingredient=wheat	attested	zhwiki	zh-麥飯-zh-noun-6rcjTHQ8 (line 98353, sense 1)	cite: wikisource:齊民要術/卷第一@363902「以溲种如麦饭状」
+粟饭	sùfàn	millet; foxtail millet (Setaria italica)	food	form=cooked-grain;ingredient=millet	attested	kaikki	en-粟飯-zh-noun-oHGhx~Qr (line 57733, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「以粟饭饙，水浸」
+锅巴	guōbā	guoba (scorched rice at the bottom of the pan)	food	form=byproduct;ingredient=rice	plausible	cedict	cedict.js:111678 sense 1	Every rice pot makes it. Word not found.
+猪肉	zhūròu	pork	food	form=meat;ingredient=pork	attested	cedict	cedict.js:102298 sense 1	cite: wikisource:齊民要術/卷第九@10040910「猪肉十斤，缕切之」
+羊肉	yángròu	mutton	food	form=meat;ingredient=mutton	attested	cedict	cedict.js:87393 sense 1	cite: wikisource:齊民要術/卷第九@10040910「细锉羊肉」
+牛肉	niúròu	beef	food	form=meat;ingredient=beef	attested	cedict	cedict.js:71308 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷三/兽品「牛肉味甘，平」
+鸡肉	jīròu	chicken (as food)	food	form=meat;ingredient=chicken	attested	cedict	cedict.js:115716 sense 1	cite: wikisource:齊民要術/卷第九@10040910「牛、鸡肉不中用」
+鹅肉	éròu	goose meat	food	form=meat;ingredient=goose	attested	kaikki	en-鵝肉-zh-noun-ezXlcHpi (line 243119, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「取肥子鹅肉二斤」
+鹿肉	lùròu	venison	food	form=meat;ingredient=venison	attested	cedict	cedict.js:122687 sense 1	cite: wikisource:齊民要術/卷第九@10040910「獐、鹿肉皆得」
+兔肉	tùròu	rabbit meat	food	form=meat;ingredient=hare	attested	kaikki	en-兔肉-zh-noun-F0JgVGS9 (line 245630, sense 1)	cite: wikisource:齊民要術/卷第八@10040951「鹿、兔肉皆得作」
+狗肉	gǒuròu	dog meat	food	form=meat;ingredient=dog	attested	cedict	cedict.js:71955 sense 1	cite: Classical-Modern@4e746ea:水浒传/第二十七回「是狗肉的」
+马肉	mǎròu	horsemeat	food	form=meat;ingredient=horse	attested	kaikki	en-馬肉-zh-noun-nLOX2Wkr (line 34555, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷一/乳母食忌「鸡、马肉」
+驴肉	lǘròu	donkey meat	food	form=meat;ingredient=donkey	attested	kaikki	en-驢肉-zh-noun-vAHXc6o6 (line 112301, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷一/妊娠食忌「食驴肉，令子延月」
+鱼肉	yúròu	flesh of fish	food	form=meat;ingredient=fish	attested	cedict	cedict.js:121761 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「世间鱼肉最朽腐物」
+腊肉	làròu	meat that has been cured and air-dried in the cold (esp. during the 12th lunar month)	food	form=meat;keeping=cured	attested	cedict	cedict.js:91014 sense 1	cite: wikisource:夢粱錄/卷13@14227883「腊肉细粉」
+咸肉	xiánròu	salt-cured meat	food	form=meat;keeping=salted;seasoning=salty	plausible	cedict	cedict.js:122600 sense 2	Salted meat is in 齐民要术 under other names (from memory); word not found.
+火腿	huǒtuǐ	ham	food	form=meat;ingredient=pork;keeping=cured	attested	cedict	cedict.js:68730 sense 1	cite: Classical-Modern@4e746ea:万历野获编/补遗卷三「盗署中火腿」 Ming at the latest.
+肉脯	ròufǔ	dried meat	food	form=meat;keeping=dried	attested	cedict	cedict.js:89414 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「野狐、肉脯、鸡」
+鹿脯	lùfǔ	dried venison	food	form=meat;ingredient=venison;keeping=dried	attested	moe	/158917/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷二「獐巴、鹿脯」
+脯	fǔ	dried meat	food	form=meat;keeping=dried	attested	cedict	cedict.js:90319 sense 1	cite: wikisource:齊民要術/卷第七@329094「脯、汤饼。主人」
+胙肉	zuòròu	meat from a sacrifice	food	form=meat	attested	moe	/116506/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/志/卷五十六「胙肉、弓矢」
+灌肠	guànchang	sausage with a starchy filling	food	form=sausage	attested	cedict	cedict.js:68550 sense 1	cite: wikisource:齊民要術/卷第九@10040910「灌肠法===取羊盘」 Here a stuffed sheep's gut.
+香肠	xiāngcháng	sausage	food	form=sausage;ingredient=pork	plausible	cedict	cedict.js:119763 sense 1	齐民要术 has a stuffed gut as 灌肠. Word not found.
+血肠	xiěcháng	blood sausage	food	form=sausage;ingredient=blood	plausible	cedict	cedict.js:97494 sense 1	齐民要术 has a blood sausage by another name (from memory). Word not found.
+白肉	báiròu	plain boiled pork	food	form=meat;ingredient=pork;method=boiled	attested	cedict	cedict.js:76358 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷四「石髓羹、白肉、胡饼」
+东坡肉	Dōngpōròu	stir-fried pork, favorite of Northern Song writer Su Shi 苏轼, a.k.a. Su Dongpo 苏东坡	food	form=dish;ingredient=pork	attested	cedict	cedict.js:56051 sense 1	cite: Classical-Modern@4e746ea:万历野获编/卷二十六「胾不割者，名东坡肉」 Named by the Ming. The gloss's stir-fried is wrong; it is stewed (from memory).
+炙	zhì	roast meat	food	form=meat;method=roasted	plausible	kaikki	en-炙-zh-character-swjtMbT4 (line 13177, sense 2)	Roast meat, the MOE and Wiktionary sense. The hits checked are the verb.
+烧肉	shāoròu	barbecue meat; yakiniku	food	form=meat;method=roasted	attested	kaikki	en-燒肉-zh-noun-6WtRzefn (line 99070, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷二「烧肉干脯」 The glosses are Cantonese and Japanese dishes; the Song thing is plain roast meat.
+烧鹅	shāo'é	roast goose, a Cantonese dish	food	form=meat;ingredient=goose;method=roasted	attested	kaikki	en-燒鵝-zh-noun-ggcdZXp1 (line 225165, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/果之四@14227982「一人好烧鹅炙」
+烧鸡	shāojī	roast chicken; grilled chicken	food	form=meat;ingredient=chicken;method=roasted	plausible	kaikki	en-燒雞-zh-noun-s-6NTNw4 (line 201762, sense 1)	Roast goose and roast meat are attested. The hits checked are for something else.
+脍	kuài	chopped meat or fish	food	form=meat;cut=sliced;method=raw	attested	cedict	cedict.js:90899 sense 1	cite: library.js:论语/乡党篇「脍不厌细」 Finely cut, often raw.
+鱼脍	yúkuài	kuai (a Chinese dish consisting of finely cut strips of raw fish or meat)	food	form=meat;ingredient=fish;cut=sliced;method=raw	attested	kaikki	en-魚膾-zh-noun-4PEx4jrf (line 87108, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「旋切鱼脍」
+肉丸	ròuwán	meatball	food	form=meat;cut=minced	plausible	cedict	cedict.js:89362 sense 1	饮膳正要 rolls minced leg meat into balls, though its words may not read as one name.
+肉饼	ròubǐng	meat patty	food	form=meat;cut=minced	attested	cedict	cedict.js:89431 sense 1	cite: wikisource:齊民要術/卷第九@10040910「豚肉饼法」
+肉馅	ròuxiàn	ground meat	food	form=filling;ingredient=meat	attested	cedict	cedict.js:89432 sense 1	cite: wikisource:易牙遺意@2354251「羊肉馅用羊肉二斤薄切」
+馅	xiàn	filling; stuffing (for dumplings, pies etc)	food	form=filling	attested	cedict	cedict.js:119473 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「拌馅包馒头」
+臊子	sàozi	(dialect) minced or diced meat (as part of a dish)	food	form=meat;cut=minced	attested	cedict	cedict.js:90989 sense 1	cite: Classical-Modern@4e746ea:水浒传/第三回「十斤精肉，切做臊子」
+肉丝	ròusī	shredded meat	food	form=meat;cut=shredded	attested	cedict	cedict.js:89412 sense 1	cite: wikisource:夢粱錄/卷16@1161600「肉丝糕、水晶包儿」
+肉片	ròupiàn	meat slice	food	form=meat;cut=sliced	plausible	cedict	cedict.js:89401 sense 1	An ordinary cut; sliced fish is attested. The hit is an oath.
+骨髓	gǔsuǐ	bone marrow	food	form=offal	plausible	cedict	cedict.js:120742 sense 1	齐民要术 cooks with marrow. The hits checked are for the marrow of a living body.
+猪蹄	zhūtí	pig trotters	food	form=offal;ingredient=pork	attested	cedict	cedict.js:102307 sense 1	cite: wikisource:齊民要術/卷第九@10040910「别切猪蹄」
+熊掌	xióngzhǎng	bear paw (as food)	food	form=offal	attested	cedict	cedict.js:70238 sense 1	cite: wikisource:山家清供@2621257「驼峰、熊掌皆下风」
+羊头	yángtóu	sheep's head	food	form=offal;ingredient=mutton	attested	cedict	cedict.js:87417 sense 1	cite: wikisource:夢粱錄/卷16@1161600「羊杂熓、羊头元鱼」
+杂碎	zásui	offal	food	form=offal	plausible	cedict	cedict.js:115631 sense 1	Offal is attested in Song food stalls under other names. The hits read differently.
+肚子	dǔzi	tripe, an animal's stomach	food	form=offal	attested	moe	/116065/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷九「茧儿肚子羹」
+腰子	yāozi	kidney	food	form=offal	attested	cedict	cedict.js:90541 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「头肚、腰子、白肠」
+肥肉	féiròu	fatty meat	food	form=meat	attested	cedict	cedict.js:89598 sense 2	cite: wikisource:齊民要術/卷第九@10040910「脟炙肥肉」
+瘦肉	shòuròu	lean meat	food	form=meat	attested	cedict	cedict.js:75671 sense 1	cite: Classical-Modern@4e746ea:古今谭概/文戏部「瘦肉一方」
+鲊	zhǎ	salted fish	food	form=meat;ingredient=fish;method=fermented;keeping=salted	attested	cedict	cedict.js:121884 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「白肠、鲊脯、冻鱼头」 Fish soured with rice.
+鱼鲊	yúzhǎ	pickled fish	food	form=meat;ingredient=fish;method=fermented;keeping=salted	attested	moe	/157666/heteronyms/0/definitions/0	cite: wikisource:齊民要術@2391872「作鱼鲊第七十四」
+咸鱼	xiányú	salted fish	food	form=meat;ingredient=fish;keeping=salted;seasoning=salty	attested	cedict	cedict.js:122604 sense 1	cite: wikisource:易牙遺意@2354251「水咸鱼====腊中鲤」
+鱼干	yúgān	dried fish	food	form=meat;ingredient=fish;keeping=dried	attested	cedict	cedict.js:121711 sense 1	cite: wikisource:夢粱錄/卷16@1161600「白鱼干、金鱼干」
+鲞	xiǎng	dried fish	food	form=meat;ingredient=fish;keeping=dried	attested	cedict	cedict.js:121963 sense 1	cite: wikisource:夢粱錄/卷16@1161600「以鱼鲞言之」 Split and dried sea fish (from memory).
+醉蟹	zuìxiè	crab steeped in wine	food	form=meat;ingredient=crab;keeping=wine	plausible	moe	/142700/heteronyms/0/definitions/0	Song has 酒蟹 and 糟蟹, the same thing. This word was not found.
+虾米	xiāmǐ	small shrimp; dried, shelled shrimps	food	form=meat;ingredient=shrimp;keeping=dried	attested	cedict	cedict.js:96914 sense 1	cite: wikisource:易牙遺意@2354251「筊白虾米鸡胸」
+虾干	xiāgān	dried shrimps	food	form=meat;ingredient=shrimp;keeping=dried	plausible	cedict	cedict.js:96901 sense 1	Dried shrimp are attested as 虾米. Word not found.
+鱼子	yúzǐ	fish eggs; roe	food	form=roe;ingredient=fish	attested	cedict	cedict.js:121722 sense 1	cite: wikisource:齊民要術/卷第六@328778「土中先有大鱼子」
+海参	hǎishēn	sea cucumber	food	form=seafood	plausible	cedict	cedict.js:64988 sense 1	The hits read as titles. Eaten in the Ming (from memory).
+鱼翅	yúchì	shark fin	food	form=seafood	plausible	cedict	cedict.js:121758 sense 1	The hit is a fish's fin. Eaten in the Ming (from memory).
+燕窝	yànwō	edible bird's nest	food	form=seafood	plausible	cedict	cedict.js:70702 sense 1	The hit is a swallow's nest as a drug. Eaten in the Ming (from memory).
+干贝	gānbèi	conpoy; dried scallop (dried adductor muscle of a scallop)	food	form=seafood;keeping=dried	plausible	cedict	cedict.js:4456 sense 1	Song has it under another name (from memory). Word not found.
+紫菜	zǐcài	edible seaweed of genus Porphyra or genus Pyropia, esp. one used to make dried sheets of nori	food	form=seaweed	attested	cedict	cedict.js:84838 sense 1	cite: wikisource:齊民要術/卷第九@10040910「膏煎紫菜」
+海带	hǎidài	kelp	food	form=seaweed	attested	cedict	cedict.js:65036 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/介之二@14227944「海蛤、海带、海藻」
+鸡蛋	jīdàn	hen's egg	food	form=egg;ingredient=chicken	plausible	cedict	cedict.js:115725 sense 2	Texts say 鸡子 or 鸡卵.
+鸭蛋	yādàn	duck egg	food	form=egg;ingredient=duck	attested	kaikki	en-鴨蛋-zh-noun-CbxHm-~7 (line 115216, sense 1)	cite: wikisource:夢粱錄/卷20@2295621「彩画鸭蛋一百二十枚」
+咸鸭蛋	xiányādàn	salted duck egg	food	form=egg;ingredient=duck;keeping=salted	plausible	cedict	cedict.js:122606 sense 1	Song has 盐鸭卵. This word was not found.
+皮蛋	pídàn	century egg; preserved egg	food	form=egg;ingredient=duck;keeping=limed	plausible	cedict	cedict.js:76940 sense 1	Late Ming at the earliest (from memory). 松花蛋 is the same.
+白菜	báicài	Chinese cabbage, esp. napa cabbage (Brassica rapa subsp. pekinensis)	food	form=vegetable	attested	cedict	cedict.js:76413 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「菘菜子（一名白菜）」 菘 is the old name. A loose-leaved plant then (from memory).
+芥菜	jiècài	leaf mustard (Brassica juncea)	food	form=vegetable	attested	cedict	cedict.js:92691 sense 1	cite: wikisource:夢粱錄/卷18@2619994「芥菜、生菜」
+萝卜	luóbo	radish (Raphanus sativus), esp. daikon	food	form=vegetable	attested	cedict	cedict.js:96219 sense 1	cite: wikisource:齊民要術/卷第九@10040910「菘根萝卜」 芦菔 is the old name.
+芜菁	wújīng	turnip	food	form=vegetable	attested	cedict	cedict.js:95389 sense 1	cite: wikisource:齊民要術/卷第一@363902「芜菁、大豆为下」 蔓菁 is the same.
+胡萝卜	húluóbo	carrot	food	form=vegetable	attested	cedict	cedict.js:89940 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「胡萝卜十个」 Yuan.
+菠菜	bōcài	spinach	food	form=vegetable	attested	cedict	cedict.js:94034 sense 1	cite: wikisource:夢粱錄/卷16@1161600「菠菜果子馒头」
+韭菜	jiǔcài	garlic chives (Allium tuberosum), aka Chinese chives	food	form=vegetable	attested	cedict	cedict.js:117679 sense 1	cite: wikisource:山家清供@2621257「韭菜嫩者」
+韭黄	jiǔhuáng	yellow chives (Chinese chives grown without sunlight, resulting in white stems and yellow leaves)	food	form=vegetable	attested	cedict	cedict.js:117682 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷十「韭黄、生菜」
+葱	cōng	scallion	food	form=vegetable	attested	cedict	cedict.js:95281 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「葱、盐调和」
+蒜	suàn	garlic	food	form=vegetable	attested	cedict	cedict.js:94924 sense 1	cite: wikisource:齊民要術@2391872「种蒜第十九」 大蒜 is the same.
+生姜	shēngjiāng	fresh ginger	food	form=spice	attested	cedict	cedict.js:74224 sense 1	cite: wikisource:齊民要術/卷第三@364628「（音紫），生姜也」
+干姜	gānjiāng	dried ginger	food	form=spice;keeping=dried	attested	cedict	cedict.js:4452 sense 1	cite: wikisource:齊民要術/卷第七@329094「干姜一两，胡椒」
+茄子	qiézi	eggplant (Solanum melongena L.)	food	form=vegetable	attested	cedict	cedict.js:93375 sense 1	cite: wikisource:齊民要術@2391872「茄子附种瓠」
+黄瓜	huángguā	cucumber	food	form=vegetable	attested	cedict	cedict.js:123091 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/瓜菜/种瓜黄瓜附「黄瓜：一名胡瓜」
+冬瓜	dōngguā	wax gourd (Cucurbitaceae, Benincasa hispida)	food	form=vegetable	attested	cedict	cedict.js:12492 sense 1	cite: wikisource:齊民要術/卷第九@10040910「冬瓜、越」
+丝瓜	sīguā	luffa; loofah; sponge gourd	food	form=vegetable	attested	cedict	cedict.js:85460 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥上@14227996「老丝瓜巴豆炒过」
+苦瓜	kǔguā	bitter melon (bitter gourd, balsam pear, balsam apple, leprosy gourd, bitter cucumber)	food	form=vegetable	attested	cedict	cedict.js:93169 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/菜之三@14228042「===苦瓜===（《救荒》」 Ming.
+瓠子	hùzi	a certain variety of Lagenaria siceraria whose fruit is long and slender and cylindrical in shape, and whose flowers are white and bloom at night	food	form=vegetable	attested	kaikki	en-瓠子-zh-noun-UQsQ23Ag (line 162433, sense 1)	cite: wikisource:齊民要術/卷第二@1142957「越瓜、瓠子」
+芹菜	qíncài	celery (Apium graveolens)	food	form=vegetable	attested	cedict	cedict.js:92998 sense 1	cite: wikisource:齊民要術/卷第十@328912「芹菜音谨」
+莴苣	wōjù	lettuce (Lactuca sativa)	food	form=vegetable	attested	cedict	cedict.js:94482 sense 1	cite: wikisource:齊民要術/雜說@363920「种葵、莴苣」 莴笋 is the stem of the same plant.
+茼蒿	tónghāo	crown daisy; garland chrysanthemum (Glebionis coronaria)	food	form=vegetable	attested	cedict	cedict.js:93552 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥上@14227996「蘑菇茼蒿生食」
+苋菜	xiàncài	amaranth greens (genus Amaranthus)	food	form=vegetable	attested	cedict	cedict.js:93849 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「苋菜子次之」
+葵	kuí	name of several plants: short for 冬葵 (“Malva verticillata (syn. Malva crispa)”)	food	form=vegetable	attested	kaikki	en-葵-zh-character-mpWQGD3I (line 19333, sense 1)	cite: wikisource:齊民要術@2391872「种葵第十七」 Mallow, never sunflower.
+芋头	yùtou	taro	food	form=root	attested	cedict	cedict.js:92624 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/果实/诸果「著芋头中种之」
+山药	shānyao	Chinese yam (Dioscorea polystachya)	food	form=root	attested	cedict	cedict.js:35577 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷七「蜜煎山药枣儿」 Yam. Never the dialect sweet potato or potato.
+莲藕	lián'ǒu	lotus root	food	form=root;ingredient=lotus-root	attested	cedict	cedict.js:95196 sense 1	cite: wikisource:西湖老人繁勝錄@11117137「百花棋子、莲藕」
+莲子	liánzǐ	lotus seed	food	form=nut;ingredient=lotus-seed	attested	cedict	cedict.js:95180 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「莲子壳煎水染」
+菱角	língjiao	water caltrop (Trapa species), aquatic plant with edible seeds	food	form=nut;ingredient=water-caltrop	attested	cedict	cedict.js:94175 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/食物中毒「食菱角过多」
+荸荠	bíqí	Chinese water chestnut (Eleocharis dulcis)	food	form=root	attested	cedict	cedict.js:93759 sense 1	cite: wikisource:山家清供@2621257「即荸荠也」
+慈姑	cígu	arrowhead (Sagittaria subulata, a water plant)	food	form=root	attested	cedict	cedict.js:42765 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/果之六@14227980「慈姑生浅水中」
+茭白	jiāobái	Manchurian wild rice 菰[gu1], aka water bamboo, or its edible stem, which resembles a bamboo shoot	food	form=vegetable	attested	cedict	cedict.js:93452 sense 1	cite: wikisource:夢粱錄/卷18@2619994「茭白、蕨菜」
+竹笋	zhúsǔn	bamboo shoot	food	form=vegetable;ingredient=bamboo-shoot	attested	cedict	cedict.js:82371 sense 1	cite: wikisource:齊民要術/卷第五@1814183「食淡竹笋」
+笋干	sǔngān	dried bamboo shoots	food	form=vegetable;ingredient=bamboo-shoot;keeping=dried	attested	kaikki	en-筍乾-zh-noun-jWJvDJ33 (line 103042, sense 1)	cite: wikisource:易牙遺意@2354251「淡笋干或」
+蕨菜	juécài	edible fern fronds (fiddleheads), esp. bracken fern (Pteridium aquilinum)	food	form=vegetable	attested	cedict	cedict.js:95369 sense 1	cite: wikisource:夢粱錄/卷18@2619994「茭白、蕨菜」
+荠菜	jìcài	shepherd's purse (Capsella bursa-pastoris)	food	form=vegetable	attested	cedict	cedict.js:95669 sense 1	cite: wikisource:山家清供@2621257「如荠菜===」
+马齿苋	mǎchǐxiàn	Portulaca oleracea (common purslane)	food	form=vegetable	attested	cedict	cedict.js:120143 sense 1	cite: library.js:天工开物/下篇/五金「方书云马齿苋」
+木耳	mù'ěr	wood ear; jelly ear (edible fungus)	food	form=fungus	attested	cedict	cedict.js:55292 sense 1	cite: wikisource:齊民要術/卷第九@10040910「木耳𦵔===取枣」
+香蕈	xiāngxùn	shiitake (Lentinus edodes), an edible mushroom	food	form=fungus	attested	cedict	cedict.js:119782 sense 1	cite: wikisource:王氏農書 (四庫全書本)/卷08@789033「今山中种香蕈」 香菇 is the later word.
+蘑菇	mógu	mushroom	food	form=fungus	attested	cedict	cedict.js:96130 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷七「天花蘑菇」
+茯苓	fúlíng	Wolfiporia extensa (a wood-decay fungus); fu ling; tuckahoe	food	form=fungus	attested	cedict	cedict.js:93455 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「于松树注茯苓」
+百合	bǎihé	(botany) lily	food	form=root	attested	cedict	cedict.js:76602 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/药草/百合「二月，种百合」 The bulb.
+菹	zū	salted or pickled vegetables	food	form=pickle;method=fermented;seasoning=sour	attested	cedict	cedict.js:94219 sense 3	cite: wikisource:齊民要術/卷第三@364628「九月，作葵菹」
+齑	jī	finely chopped meat or vegetables	food	form=condiment;cut=minced	attested	cedict	cedict.js:124111 sense 1	cite: wikisource:齊民要術/卷第八@10040951「以檀木为齑杵臼」
+咸菜	xiáncài	salted vegetables	food	form=pickle;keeping=salted;seasoning=salty	attested	cedict	cedict.js:122601 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「咸菜、杏片」
+酸菜	suāncài	pickled vegetables, especially Chinese cabbage	food	form=pickle;method=fermented;seasoning=sour	plausible	cedict	cedict.js:109805 sense 1	Soured vegetables are attested as 菹.
+泡菜	pàocài	pickled cabbage	food	form=pickle;method=fermented;seasoning=sour	plausible	cedict	cedict.js:63753 sense 1	Vegetables soured in brine are attested as 菹.
+腌菜	yāncài	pickled vegetables	food	form=pickle;keeping=salted	attested	kaikki	en-醃菜-zh-noun-7PkjjjoO (line 94814, sense 1)	cite: wikisource:王氏農書 (四庫全書本)/卷08@789033「霜降后可为腌菜」
+酱菜	jiàngcài	vegetables pickled in sauces (especially soy sauce)	food	form=pickle;keeping=sauce;seasoning=salty	attested	kaikki	en-醬菜-zh-noun-aj~eAOJO (line 158331, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/穀之一@14228008「盐酪、酱菜」
+酱瓜	jiàngguā	pickled cucumber	food	form=pickle;keeping=sauce;seasoning=salty	attested	cedict	cedict.js:109977 sense 1	cite: wikisource:易牙遺意@2354251「酱瓜生姜葱白」
+干菜	gāncài	dried vegetable	food	form=vegetable;keeping=dried	attested	cedict	cedict.js:4449 sense 1	cite: wikisource:齊民要術/卷第三@364628「拟作干菜及」
+花椒	huājiāo	Sichuan pepper	food	form=spice	attested	cedict	cedict.js:92836 sense 1	cite: wikisource:易牙遺意@2354251「花椒一两煎沸」
+胡椒	hújiāo	pepper	food	form=spice	attested	cedict	cedict.js:89914 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「以易胡椒归里」 Imported, says the text.
+桂皮	guìpí	Chinese cinnamon (Cinnamonum cassia)	food	form=spice	attested	cedict	cedict.js:57382 sense 1	cite: wikisource:易牙遺意@2354251「杏仁桂皮桂枝」
+茴香	huíxiāng	fennel (Foeniculum vulgare)	food	form=spice	attested	cedict	cedict.js:93473 sense 1	cite: wikisource:山家清供@2621257「与茴香渍之」
+八角	bājiǎo	star anise	food	form=spice	plausible	cedict	cedict.js:11610 sense 2	岭外代答 has it as 八角茴香; this short form was not found.
+丁香	dīngxiāng	clove (Syzygium aromaticum)	food	form=spice	attested	cedict	cedict.js:1006 sense 2	cite: wikisource:夢粱錄/卷13@14227883「丁香馄饨」
+豆蔻	dòukòu	cardamom (Elettaria cardamomum)	food	form=spice	attested	cedict	cedict.js:102074 sense 1	cite: wikisource:齊民要術/卷第十@328912「豆蔻===《南方草」
+草果	cǎoguǒ	black cardamom	food	form=spice	attested	cedict	cedict.js:93602 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「草果（五个）」
+砂仁	shārén	Amomom (fructus Amomi), plant used in Chinese medicine	food	form=spice	attested	cedict	cedict.js:78983 sense 1	cite: wikisource:易牙遺意@2354251「官桂砂仁」
+陈皮	chénpí	dried tangerine peel (used in cuisine and traditional Chinese medicine)	food	form=spice;ingredient=citrus;keeping=dried	attested	cedict	cedict.js:114488 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「陈皮五钱」 橘皮 is the older word.
+茱萸	zhūyú	cornel (Cornus spp.)	food	form=spice	attested	cedict	cedict.js:93461 sense 1	cite: wikisource:齊民要術@2391872「种茱萸第四十四」 The hot spice is a prickly-ash tree, not the cornel of the gloss (from memory).
+芥末	jièmo	mustard	food	form=spice;cut=powder	attested	cedict	cedict.js:92688 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「次下芥末炒」
+芥子	jièzǐ	mustard seeds	food	form=spice	attested	kaikki	en-芥子-zh-noun-crXUXQQp (line 93444, sense 1)	cite: wikisource:齊民要術/卷第二@1142957「芥子酱中」
+胡荽	húsuī	coriander; cilantro	food	form=vegetable	attested	cedict	cedict.js:89938 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「粒如胡荽子」 芫荽 and 香菜 are the same.
+薄荷	bòhe	mint (plant)	food	form=vegetable	attested	cedict	cedict.js:95473 sense 1	cite: wikisource:夢粱錄/卷13@14227883「薄荷膏、」
+紫苏	zǐsū	perilla; shiso	food	form=vegetable	attested	kaikki	en-紫蘇-zh-noun-4rTkQ0Hd (line 51519, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「形似紫苏」
+葱花	cōnghuā	chopped green onions	food	form=condiment;cut=minced	plausible	cedict	cedict.js:95289 sense 1	Scallion is attested and always chopped. The hit is the flower of the onion.
+蒜泥	suànní	thoroughly mashed or minced garlic; garlic paste	food	form=condiment;cut=ground	attested	cedict	cedict.js:94926 sense 1	cite: Classical-Modern@4e746ea:水浒传/第四回「捣些蒜泥」
+姜丝	jiāngsī	shredded ginger	food	form=condiment;cut=shredded	attested	kaikki	en-薑絲-zh-noun-LRBZ7uuV (line 255458, sense 1)	cite: wikisource:山家清供@2621257「嫩者用姜丝酱油」
+桃子	táozi	peach	food	form=fruit	attested	cedict	cedict.js:57398 sense 1	cite: Classical-Modern@4e746ea:太平御览/地部/卷六「各持三五桃子」
+李子	lǐzi	plum	food	form=fruit	attested	cedict	cedict.js:55703 sense 1	cite: wikisource:齊民要術/卷第十@328912「煮如李子」
+杏子	xìngzi	apricot	food	form=fruit	attested	cedict	cedict.js:55818 sense 1	cite: wikisource:齊民要術/卷第四@10040944「其杏子熟」
+梅子	méizi	plum	food	form=fruit;seasoning=sour	attested	cedict	cedict.js:57599 sense 1	cite: wikisource:齊民要術/卷第十@328912「与梅子相似」 Ume.
+青梅	qīngméi	greengage	food	form=fruit	attested	kaikki	en-青梅-zh-noun-t~Y7M8aX (line 90138, sense 1)	cite: wikisource:夢粱錄/卷16@1161600「豆角、青梅、黄梅」 Unripe ume. The gloss says greengage.
+杨梅	yángméi	red bayberry (Myrica rubra), aka Chinese bayberry	food	form=fruit	attested	cedict	cedict.js:58195 sense 1	cite: wikisource:夢粱錄/卷13@14227883「杨梅糖、荆芥糖」
+枇杷	pípa	loquat fruit	food	form=fruit	attested	cedict	cedict.js:56386 sense 2	cite: wikisource:夢粱錄/卷16@1161600「青梅、黄梅、枇杷」
+荔枝	lìzhī	litchi or lychee fruit (Litchi chinensis Sonn.)	food	form=fruit	attested	cedict	cedict.js:93715 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「龙眼、荔枝」
+龙眼	lóngyǎn	longan fruit	food	form=fruit	attested	cedict	cedict.js:124273 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「金橘、龙眼、荔枝」 桂圆 is the later name.
+橘子	júzi	mandarin orange; tangerine; (loosely) orange	food	form=fruit;ingredient=citrus	attested	cedict	cedict.js:59137 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷三/果品「橘子味甘酸，温」
+柑子	gānzi	mandarin orange	food	form=fruit;ingredient=citrus	attested	kaikki	en-柑子-zh-noun-unrUZon5 (line 100066, sense 1)	cite: wikisource:夢粱錄/卷13@14227883「后市街柑子团」
+橙子	chéngzi	orange	food	form=fruit;ingredient=citrus	attested	cedict	cedict.js:59152 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷三/果品「橙子味甘酸」
+柚子	yòuzi	pomelo (Citrus maxima or C. grandis)	food	form=fruit;ingredient=citrus	attested	cedict	cedict.js:56778 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷八/花木门「柚子柚，南州名」
+金橘	jīnjú	kumquat	food	form=fruit;ingredient=citrus	attested	cedict	cedict.js:110581 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「金橘、龙眼」
+佛手	fóshǒu	Buddha's hand; fingered citron (Citrus medica var. sarcodactylis)	food	form=fruit;ingredient=citrus	attested	cedict	cedict.js:7295 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/果之二@14227976「俗呼为佛手柑」
+柿子	shìzi	persimmon	food	form=fruit;ingredient=persimmon	attested	cedict	cedict.js:56988 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷九「红柿子切」 Never the dialect tomato.
+柿饼	shìbǐng	dried persimmon	food	form=fruit;ingredient=persimmon;keeping=dried	attested	cedict	cedict.js:56991 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之二@14227964「以柿饼捣膏」
+柿霜	shìshuāng	white powdery sugar coating formed on dried persimmon	food	form=sugar;ingredient=persimmon;seasoning=sweet	attested	kaikki	en-柿霜-zh-noun-AN66obb5 (line 296088, sense 1)	cite: wikisource:王禎農書 (維基文庫點校本)/集13@14152503「待柿霜俱出」
+枣子	zǎozi	jujube	food	form=fruit;ingredient=jujube	attested	cedict	cedict.js:57976 sense 2	cite: wikisource:齊民要術/卷第四@10040944「即今枣子白熟」
+红枣	hóngzǎo	jujube	food	form=fruit;ingredient=jujube;keeping=dried	attested	cedict	cedict.js:84216 sense 1	cite: Classical-Modern@4e746ea:千金方/胆腑方/胆虚实第二「红枣十二枚」
+桑椹	sāngshèn	variant of 桑葚[sang1 shen4]	food	form=fruit	attested	cedict	cedict.js:57514 sense 1	cite: wikisource:齊民要術/卷第二@1142957「桑椹赤，可种大豆」
+栗子	lìzi	chestnut	food	form=nut	attested	cedict	cedict.js:57006 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「旋炒银杏、栗子」
+榛子	zhēnzi	hazelnut	food	form=nut	attested	cedict	cedict.js:58453 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「榛子、榧子」
+胡桃	hútáo	walnut	food	form=nut	attested	cedict	cedict.js:89912 sense 1	cite: wikisource:齊民要術/卷第十@328912「安石榴、胡桃」 核桃 is the later name.
+松子	sōngzǐ	pine nut	food	form=nut	attested	cedict	cedict.js:56273 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「其鼠好食松子」
+银杏	yínxìng	ginkgo	food	form=nut	attested	cedict	cedict.js:111081 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「旋炒银杏、栗子」 白果 is the same.
+杏仁	xìngrén	apricot kernel	food	form=nut	attested	cedict	cedict.js:55813 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「杏仁泥十两」
+葡萄	pútao	grape	food	form=fruit;ingredient=grape	attested	cedict	cedict.js:94746 sense 1	cite: wikisource:齊民要術/卷第三@364628「葡萄、苜蓿」
+葡萄干	pútaogān	raisin	food	form=fruit;ingredient=grape;keeping=dried	attested	cedict	cedict.js:94747 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/果之五@14227978「平阳皆作葡萄干」
+石榴	shíliu	pomegranate	food	form=fruit	attested	cedict	cedict.js:78862 sense 1	cite: wikisource:夢粱錄/卷16@1161600「石榴子儿」
+樱桃	yīngtáo	cherry	food	form=fruit	attested	cedict	cedict.js:59608 sense 1	cite: wikisource:夢粱錄/卷16@1161600「樱桃、豆角」 The small Chinese cherry (from memory).
+梨子	lízi	pear	food	form=fruit	attested	cedict	cedict.js:57722 sense 1	cite: wikisource:易牙遺意@2354251「梨子带皮入酱缸」
+林檎	línqín	Chinese pearleaf crabapple (Malus asiatica)	food	form=fruit	attested	cedict	cedict.js:56476 sense 1	cite: wikisource:齊民要術@2391872「柰、林檎第三十九」 花红 and 沙果 are the same.
+山楂	shānzhā	Chinese hawthorn (Crataegus pinnatifida)	food	form=fruit	attested	cedict	cedict.js:35517 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「山楂三两」
+橄榄	gǎnlǎn	Chinese olive	food	form=fruit	attested	cedict	cedict.js:59092 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「橄榄、龙眼、荔枝」
+甜瓜	tiánguā	muskmelon	food	form=fruit	attested	cedict	cedict.js:73933 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「义塘甜瓜」
+西瓜	xīguā	watermelon	food	form=fruit	attested	cedict	cedict.js:98973 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/播种/苎麻木绵「胡桃、西瓜」 The cited text calls it a foreign plant.
+木瓜	mùguā	Chinese flowering quince (Chaenomeles speciosa)	food	form=fruit	attested	cedict	cedict.js:55281 sense 3	cite: wikisource:齊民要術@2391872「种木瓜第四十二」 Quince. Never papaya, which is American.
+椰子	yēzi	a coconut	food	form=fruit	attested	cedict	cedict.js:58141 sense 2	cite: wikisource:齊民要術/卷第十@328912「椰子有浆」
+甘蕉	gānjiāo	a type of banana (Musa × paradisiaca)	food	form=fruit	attested	kaikki	en-甘蕉-zh-noun-4tFiDhIX (line 84297, sense 1)	cite: wikisource:齊民要術/卷第十@328912「或曰“甘蕉”」 香蕉 is the later name.
+槟榔	bīnglang	betel palm (Areca catechu); betel nut	food	form=nut	attested	cedict	cedict.js:59539 sense 1	cite: wikisource:齊民要術/卷第十@328912「大如槟榔形」
+瓜子	guāzǐ	melon seed	food	form=nut	plausible	cedict	cedict.js:73671 sense 1	Eaten melon seeds are premodern (from memory). The hit is gold. Never sunflower or pumpkin.
+果子	guǒzi	fruit	food	form=fruit	attested	cedict	cedict.js:56533 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「香糖果子之类」 Also sweetmeats.
+果仁	guǒrén	fruit kernel	food	form=nut	plausible	cedict	cedict.js:56522 sense 1	Kernels such as 榛子仁 are in the Song lists. The hits checked are names or part of another word.
+蜜煎	mìjiān	fruit steeped in honey	food	form=fruit;keeping=sugared;seasoning=sweet	attested	moe	/125201/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷二「蜜煎香药」
+蜜枣	mìzǎo	candied jujube	food	form=fruit;ingredient=jujube;keeping=sugared;seasoning=sweet	attested	cedict	cedict.js:96815 sense 1	cite: wikisource:夢粱錄/卷13@14227883「戈家蜜枣儿」
+果脯	guǒfǔ	candied fruit	food	form=fruit;keeping=sugared;seasoning=sweet	plausible	cedict	cedict.js:56569 sense 1	Fruit in honey is attested as 蜜煎. The hits read as fruit, dried meat and sauce.
+果干	guǒgān	dried fruit	food	form=fruit;keeping=dried	plausible	cedict	cedict.js:56521 sense 1	Dried grapes and jujubes are attested. The hit is a name.
+冰	bīng	ice	food	form=ice	attested	cedict	cedict.js:12516 sense 1	cite: Classical-Modern@4e746ea:周礼/天官冢宰/酒正&掌次「凌人掌冰正」 Stored for summer (from memory).
+石磨	shímò	grindstone	food	form=tool	attested	cedict	cedict.js:78908 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「用冷腻小石磨」 The cited one grinds seeds for oil.
+碾子	niǎnzi	roller (used for milling or crushing)	food	form=tool	plausible	cedict	cedict.js:79613 sense 1	Stone rollers are in 天工开物 as 石碾. No clean hit for this form.
+水碾	shuǐniǎn	water mill	food	form=machine	attested	cedict	cedict.js:62143 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集31@14152492「造水碾数十区」
+水碓	shuǐduì	tool that uses water power for husking rice with a mortar and pestle, a trip hammer	food	form=machine	attested	kaikki	en-水碓-zh-noun-S6ZZkX9J (line 198371, sense 1)	cite: library.js:天工开物/上篇/粹精「风车水碓石碾」
+碓	duì	pestle	food	form=tool	attested	kaikki	en-碓-zh-character-Nxs9u24w (line 15654, sense 1)	cite: library.js:天工开物/上篇/粹精「风车水碓石碾臼碓筛」 A foot-worked pestle.
+石臼	shíjiù	stone mortar	food	form=tool	attested	kaikki	en-石臼-zh-noun-1U8hDdvq (line 177780, sense 1)	cite: library.js:天工开物/上篇/粹精「堀地藏石臼其上」
+杵臼	chǔjiù	mortar and pestle	food	form=tool	attested	kaikki	en-杵臼-zh-noun-3Ib9-TXG (line 113654, sense 1)	cite: library.js:天工开物/上篇/粹精「杵臼之利，万民以济」
+筛子	shāizi	sieve	food	form=tool	attested	cedict	cedict.js:83168 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/蚕事预备/下蚁「用筛子筛于」
+簸箕	bòjī	wicker or bamboo winnowing basket	food	form=tool	attested	cedict	cedict.js:83309 sense 1	cite: wikisource:齊民要術/卷第九@10040910「以手向簸箕痛挼」
+扇车	shànchē	winnowing machine; winnower	food	form=machine	attested	kaikki	en-扇車-zh-noun-pFiOzNAO (line 175143, sense 1)	cite: wikisource:王氏農書 (四庫全書本)/卷16@789042「谓之扇车」 风车 in 天工开物.
+连枷	liánjiā	flail	food	form=tool	attested	cedict	cedict.js:107455 sense 1	cite: Classical-Modern@4e746ea:武经总要/前集/卷六「置连枷棒一具」 The cited one is a weapon copied from the farm flail.
+磨坊	mòfáng	mill	food	form=workplace	attested	cedict	cedict.js:79746 sense 1	cite: Classical-Modern@4e746ea:五灯会元/卷十二「磨坊里。上堂」
+油坊	yóufáng	edible oil factory	food	form=workplace	attested	kaikki	en-油坊-zh-noun-4bg9SJHG (line 327669, sense 1)	cite: Classical-Modern@4e746ea:元史/列传/卷九十二「油坊诸牙行」
+榨	zhà	device for extracting juice, oils etc	food	form=machine;method=pressed	attested	cedict	cedict.js:48636 sense 3	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「榨法而外」
+肉铺	ròupù	butcher's shop	food	form=workplace	attested	cedict	cedict.js:89426 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「熟羊肉铺」
+盐场	yánchǎng	saltpan	food	form=workplace	attested	cedict	cedict.js:122640 sense 1	cite: wikisource:夢粱錄/卷09@2185969「营田盐场」
+盐井	yánjǐng	salt well; brine well dug for salt production	food	form=workplace	attested	cedict	cedict.js:122631 sense 1	cite: library.js:天工开物/上篇/作咸「盐井周围不过数寸」
+盐池	Yánchí	a saltpan	food	form=workplace	attested	cedict	cedict.js:122649 sense 2	cite: wikisource:王氏農書 (四庫全書本)/卷17@625485「救盐池之咸」 A salt lake.
+厨房	chúfáng	kitchen	food	form=workplace	attested	cedict	cedict.js:38411 sense 1	cite: Classical-Modern@4e746ea:水浒传/第三十一回「正是厨房里」
+仓	cāng	granary	food	form=workplace	attested	cedict	cedict.js:8456 sense 2	cite: library.js:天工开物/上篇/作咸「凡收藏不必用仓廪」 粮仓 is the later word.
+廪	lǐn	government granary	food	form=workplace	attested	cedict	cedict.js:38621 sense 1	cite: Classical-Modern@4e746ea:周礼/地官司徒/掌葛&槁人「廪人掌九谷之数」
+冰窖	bīngjiào	icehouse	food	form=workplace	attested	cedict	cedict.js:12599 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「冰窖内放三日」
+酱缸	jiànggāng	large pottery container for making and storing soy sauce, thick sauces made from fermented soybeans, and vegetables pickled in sauces	food	form=vessel	attested	kaikki	en-醬缸-zh-noun-HmPWM9Wq (line 261513, sense 1)	cite: wikisource:易牙遺意@2354251「梨子带皮入酱缸」
+瓮	wèng	earthen jar	food	form=vessel	attested	cedict	cedict.js:73764 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集09@14152467「大之为瓮盎」
+罐子	guànzi	jar	food	form=vessel	attested	cedict	cedict.js:87026 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「果子罐子」
+甑	zèng	rice pot	food	form=vessel;method=steamed	attested	cedict	cedict.js:73820 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「入甑蒸饭」
+蒸笼	zhēnglóng	steamer basket (e.g. for dim sum)	food	form=vessel;method=steamed	attested	cedict	cedict.js:94997 sense 1	cite: wikisource:夢粱錄/卷13@14227883「竹笊篱、蒸笼」
+灶	zào	kitchen stove	food	form=hearth	attested	cedict	cedict.js:68881 sense 1	cite: library.js:天工开物/上篇/作咸「其下列灶燃薪」
+砂锅	shāguō	earthenware pot	food	form=vessel	attested	cedict	cedict.js:79000 sense 2	cite: wikisource:山家清供@2621257「寘砂锅内」
+案板	ànbǎn	kneading or chopping board	food	form=tool	plausible	cedict	cedict.js:57445 sense 1	Every kitchen needs one; word not found.
+砧板	zhēnbǎn	cutting board; chopping block	food	form=tool	plausible	cedict	cedict.js:79087 sense 1	Every kitchen needs one; word not found.
+擀面杖	gǎnmiànzhàng	rolling pin	food	form=tool	plausible	cedict	cedict.js:49191 sense 1	Rolled dough is attested; word not found.
+勺	sháo	ladle	food	form=tool	attested	cedict	cedict.js:15804 sense 2	cite: Classical-Modern@4e746ea:东京梦华录/卷九「立勺数枚」
+笊篱	zhàoli	strainer (made of bamboo, wicker, or wire)	food	form=tool	attested	cedict	cedict.js:82430 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/甘嗜「以笊篱捞去」
+箸	zhù	(literary) chopsticks	food	form=tool	attested	cedict	cedict.js:83025 sense 1	cite: wikisource:夢粱錄/卷03@2610522「匙箸、盐碟」 筷子 is the late Ming word.
+碗	wǎn	bowl	food	form=vessel	attested	cedict	cedict.js:79461 sense 1	cite: wikisource:夢粱錄/卷13@14227883「瓯、碗、碟」
+食盒	shíhé	wooden box for carrying food	food	form=vessel	attested	moe	/154187/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:三遂平妖传/第九回「抬著食盒」
+乌梅	wūméi	smoked ume; dark plum	food	form=fruit;keeping=smoked	attested	kaikki	en-烏梅-zh-noun-DQVevCfB (line 35394, sense 1)	cite: wikisource:齊民要術/卷第四@10040944「作乌梅法」 Also an acid for dyeing silk.
+饼	bǐng	round flat cake	food	form=bread;ingredient=wheat	attested	cedict	cedict.js:119273 sense 1	cite: wikisource:齊民要術/卷第九@10040910「作饼酵法」
+缸	gāng	vat	food	form=vessel	attested	cedict	cedict.js:86961 sense 2	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「少者入桶与缸」
+鬲	lì	ancient ceramic three-legged vessel used for cooking with cord markings on the outside and hollow legs	food	form=vessel	plausible	cedict	cedict.js:121540 sense 1	Hollow-legged cooking pot, antique by the Song (from memory).
+爵	jué	ancient bronze wine holder with 3 legs and loop handle	drinks	form=vessel;alloy=bronze	attested	cedict	cedict.js:71024 sense 1	cite: library.js:诗经/宾之初筵「酌彼康爵」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+觚	gū	tall bronze wine vessel with a slender body, wide trumpeted mouth, and round base, frequently with ridges	drinks	form=vessel;alloy=bronze	attested	kaikki	en-觚-zh-character-iONwcJ-k (line 20985, sense 1)	cite: library.js:论语/雍也篇「觚不觚」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+卣	yǒu	an ancient lidded bronze vessel used to store wine offerings during rituals	drinks	form=vessel;alloy=bronze	attested	kaikki	en-卣-zh-character-hIcQwPHn (line 2735, sense 1)	cite: Classical-Modern@4e746ea:尚书/周书/文侯之命「秬鬯一卣」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+斝	jiǎ	jia (a kind of ritual wine vessel, usually bronze with a round mouth, three legs, and two protruding pillars)	drinks	form=vessel;alloy=bronze	attested	kaikki	en-斝-zh-character-OPAPCcwJ (line 9467, sense 1)	cite: library.js:诗经/行苇「洗爵奠斝」 A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+盉	hé	bronze vessel with a lid, spout, handle, and three or four legs, used to hold and warm wine or water	drinks	form=vessel;alloy=bronze	plausible	kaikki	en-盉-zh-character-DHuM0UeL (line 15081, sense 1)	The hits are a personal name. A ritual bronze, antique by the Song: a Song smith would not ordinarily make one as daily goods (from memory).
+金杯	jīnbēi	gold cup; gold trophy	drinks	form=vessel;metal=gold	attested	kaikki	en-金杯-zh-noun-vpdM73Dm (line 322801, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「劝酒一金杯」
+银杯	yínbēi	silver cup (trophy)	drinks	form=vessel;metal=silver	attested	cedict	cedict.js:111082 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷八十一·近代曲辞三「春酒满银杯」
+金盏	jīnzhǎn	gold wine cup	drinks	form=vessel;metal=gold	attested	kaikki	en-金盞-zh-noun-QKVn998L (line 101377, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第八十二回「黄金盏满泛香醪」
+银瓶	yínpíng	silver bottle	drinks	form=vessel;metal=silver	attested	cedict	cedict.js:111105 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「银瓶酒七十二文一角」
+酒壶	jiǔhú	wine pot	drinks	form=vessel	attested	cedict	cedict.js:109587 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十一回「放在酒壶里」 Metal or pottery.
+豆浆	dòujiāng	soy milk	drinks	form=drink;ingredient=soybean;method=ground	attested	cedict	cedict.js:102047 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「用胶水参豆浆水一过」 There used in sizing cloth.
+蜜水	mìshuǐ	honey-sugar water	drinks	form=drink;ingredient=honey;seasoning=sweet	attested	kaikki	en-蜜水-zh-noun-nntshUXo (line 156650, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷六「姜蜜水木瓜汁」
+酪浆	làojiāng	buttermilk	drinks	form=drink;ingredient=milk	attested	kaikki	en-酪漿-zh-noun-HcG8DYF2 (line 98376, sense 1)	cite: wikisource:齊民要術/卷第六@328778「抨酥酪浆，中和飧粥」
+马奶酒	mǎnǎijiǔ	kumis	drinks	form=liquor;ingredient=milk;method=fermented	plausible	cedict	cedict.js:119907 sense 1	Steppe drink. Texts say 马湩 or 马酪 (from memory).
+酒	jiǔ	wine (esp. rice wine)	drinks	form=liquor;method=fermented	attested	cedict	cedict.js:109571 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡酿酒必资曲药」 Brewed from grain.
+黄酒	huángjiǔ	"yellow wine" (mulled rice wine, usually served warm)	drinks	form=liquor;method=fermented	attested	cedict	cedict.js:123190 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「燕、齐黄酒曲药」 Brewed from grain. The gloss adds mulled, which is only how it is served.
+米酒	mǐjiǔ	rice wine	drinks	form=liquor;ingredient=rice;method=fermented	plausible	cedict	cedict.js:83491 sense 1	Rice wine is in 天工开物 and 北山酒经. The first hit reads as millet wine.
+浊酒	zhuójiǔ	unfiltered rice wine	drinks	form=liquor;method=fermented	attested	cedict	cedict.js:68238 sense 1	cite: library.js:唐诗三百首/杜甫/登高「潦倒新停浊酒杯」
+清酒	qīngjiǔ	pure wine	drinks	form=liquor;method=fermented	attested	kaikki	en-清酒-zh-noun-tU2BoqsF (line 41604, sense 3)	cite: wikisource:齊民要術/卷第七@329094「朗陵何公夏封清酒法」 Strained clear. Not Japanese sake.
+白酒	báijiǔ	quickly brewed cloudy white wine	drinks	form=liquor;method=fermented	attested	moe	/99006/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第七@329094「河东颐白酒法」 In old texts a white brewed wine, never the distilled spirit.
+醪	láo	wine or liquor with sediment	drinks	form=liquor;method=fermented	attested	cedict	cedict.js:109917 sense 1	cite: Classical-Modern@4e746ea:北山酒经/卷上「抱瓮冬醪」
+醪糟	láozāo	sweet fermented rice	drinks	form=liquor;ingredient=glutinous-rice;method=fermented;seasoning=sweet	plausible	cedict	cedict.js:109918 sense 1	酒酿 is the same. Word not found.
+醴	lǐ	sweet wine	drinks	form=liquor;seasoning=sweet;method=fermented	attested	cedict	cedict.js:109988 sense 1	cite: Classical-Modern@4e746ea:周礼/天官冢宰/酒正&掌次「二曰醴齐」 甜酒 is the same.
+酎	zhòu	strong wine	drinks	form=liquor;method=fermented	attested	cedict	cedict.js:109568 sense 1	cite: wikisource:齊民要術/卷第七@329094「黍米酎法」 Brewed several times over (from memory).
+老酒	lǎojiǔ	wine, esp. Shaoxing wine	drinks	form=liquor;method=fermented;keeping=aged	attested	cedict	cedict.js:88328 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷六/食用门「诸郡富民多酿老酒」
+烧酒	shāojiǔ	same as 白酒[bai2 jiu3]	drinks	form=liquor;method=distilled	attested	cedict	cedict.js:70676 sense 2	cite: wikisource:本草綱目 (維基文庫點校本)/木之三@14227962「以汁熬烧酒」 Distilled, and from the Yuan on, says 本草纲目.
+葡萄酒	pútaojiǔ	(grape) wine	drinks	form=liquor;ingredient=grape;method=fermented	attested	cedict	cedict.js:94766 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷三/兽品「葡萄酒温调」
+药酒	yàojiǔ	medicinal liquor; tincture	drinks	form=liquor;method=infused	attested	kaikki	en-藥酒-zh-noun-bETG9eNq (line 91747, sense 1)	cite: wikisource:齊民要術/卷第七@329094「浸药酒法」
+屠苏酒	túsūjiǔ	new year wine steeped with herbs	drinks	form=liquor;method=infused	attested	moe	/44917/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥上@14227996「屠苏酒元旦饮之」
+雄黄酒	xiónghuángjiǔ	realgar wine (traditionally drunk during the Dragon Boat Festival 端午节[Duan1 wu3 jie2])	drinks	form=liquor;method=infused	attested	cedict	cedict.js:115112 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷三十八「不吃几杯雄黄酒」
+菊花酒	júhuājiǔ	wine brewed with chrysanthemums	drinks	form=liquor;ingredient=chrysanthemum;method=fermented	attested	moe	/121671/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:北山酒经/卷下「菊花酒〕九月，取菊花」
+椒酒	jiāojiǔ	wine steeped with pepper	drinks	form=liquor;method=infused	attested	moe	/75943/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第七@329094「胡椒酒法」
+蜜酒	mìjiǔ	sweet wine brewed from honey	drinks	form=liquor;ingredient=honey;method=fermented	attested	moe	/125212/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「葡萄酒、蜜酒」
+果酒	guǒjiǔ	fruit wine	drinks	form=liquor;ingredient=fruit;method=fermented	plausible	cedict	cedict.js:56578 sense 1	Wine from fruit is attested for grapes. The hits read as fruit and wine.
+酒糟	jiǔzāo	wine lees	drinks	form=byproduct;method=fermented	attested	cedict	cedict.js:109636 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「酒糟为媒合」
+酒曲	jiǔqū	brewer's yeast	drinks	form=starter	attested	cedict	cedict.js:109672 sense 1	cite: wikisource:齊民要術/卷第七@329094「焦麦曲及春酒曲」
+酒药	jiǔyào	yeast for fermenting rice wine	drinks	form=starter	attested	cedict	cedict.js:109652 sense 2	cite: wikisource:易牙遺意@2354251「红白酒药====用草果」
+酒母	jiǔmǔ	distiller's yeast; brewer's yeast; yeast for making alcoholic beverages	drinks	form=starter	attested	kaikki	en-酒母-zh-noun-5hSbogpB (line 195419, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/曲蘖「酒母凡酿酒必资曲药」
+茶叶	cháyè	tea leaves	drinks	form=tea;ingredient=tea	attested	cedict	cedict.js:93508 sense 2	cite: library.js:天工开物/中篇/陶埏「褐色则老茶叶煎水」
+芽茶	yáchá	young tea leaves	drinks	form=tea;ingredient=tea	attested	kaikki	en-芽茶-zh-noun-iwPlCjwL (line 270391, sense 1)	cite: wikisource:易牙遺意@2354251「芽茶四钱檀香一钱」
+末茶	mòchá	tea powder (matcha)	drinks	form=tea;ingredient=tea;cut=powder	attested	cedict	cedict.js:55443 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「造进末茶」 抹茶 is the modern spelling.
+团茶	tuánchá	tea pressed into round cakes	drinks	form=tea;ingredient=tea;method=pressed	plausible	moe	/30976/heteronyms/0/definitions/0	The MOE entry says Song emperors gave it to ministers. The hit reads as two other goods.
+茶饼	chábǐng	dried tea leaves pressed into the shape of a disc	drinks	form=tea;ingredient=tea;method=pressed	plausible	kaikki	en-茶餅-zh-noun-pAFLLuXU (line 137935, sense 1)	Pressed cake tea is in 茶经 as 饼茶. The hits read as tea and cakes.
+蜡茶	làchá	Fujian cake tea with a waxy froth	drinks	form=tea;ingredient=tea;method=pressed	attested	moe	/125808/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「进第一纲蜡茶」
+龙团	lóngtuán	round cakes of tribute tea stamped with a dragon	drinks	form=tea;ingredient=tea;method=pressed	attested	moe	/160620/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷18@2619994「赐茗出龙团」
+茶砖	cházhuān	tea brick	drinks	form=tea;ingredient=tea;method=pressed	plausible	cedict	cedict.js:93498 sense 1	Pressed border tea is Ming or older (from memory); word not found.
+花茶	huāchá	scented tea	drinks	form=tea;ingredient=tea	plausible	cedict	cedict.js:92905 sense 1	Flower scenting is Song in date (from memory). The hits read differently.
+擂茶	léichá	leicha; ground tea	drinks	form=drink;ingredient=tea;method=ground	attested	kaikki	en-擂茶-zh-noun-yXmkdIya (line 99982, sense 1)	cite: wikisource:夢粱錄/卷16@1161600「冬月添卖七宝擂茶」
+酥油茶	sūyóuchá	butter tea (Tibetan, Mongolian etc drink derived from milk)	drinks	form=drink;ingredient=tea	plausible	cedict	cedict.js:109706 sense 1	Tibetan (from memory); word not found.
+茶汤	chátāng	hot tea (of an average quality)	drinks	form=drink;ingredient=tea	attested	kaikki	en-茶湯-zh-noun-7RS~4XXO (line 28931, sense 2)	cite: wikisource:山家清供@2621257「必出茶汤，清白极可爱」
+米汤	mǐtāng	water in which rice has been boiled and then strained out	drinks	form=drink;ingredient=rice;method=boiled	attested	cedict	cedict.js:83463 sense 1	cite: Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「河西米汤粥」
+熟水	shúshuǐ	cool boiled water	drinks	form=drink;method=boiled	attested	kaikki	en-熟水-zh-noun-kMqPxkZ7 (line 276649, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「取汁）熟水（二斗」 In Song also a scented infusion (from memory).
+酒坊	jiǔfāng	place that sells wine or serves it	drinks	form=workplace	attested	moe	/142364/heteronyms/0/definitions/1	cite: Classical-Modern@4e746ea:东京梦华录/卷一「法酒库、内酒坊」
+酒肆	jiǔsì	wine shop	drinks	form=workplace	attested	cedict	cedict.js:109641 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「诸酒肆瓦市」 酒家 is the same.
+酒楼	jiǔlóu	restaurant	drinks	form=workplace	attested	cedict	cedict.js:109610 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷二「酒楼凡京师酒店」
+酒窖	jiǔjiào	wine cellar	drinks	form=workplace	plausible	cedict	cedict.js:109626 sense 1	A cellar for wine is an ordinary room; word not found.
+茶坊	cháfáng	teahouse	drinks	form=workplace	attested	cedict	cedict.js:93483 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「各有茶坊酒店」 茶肆 is the same.
+茶园	cháyuán	tea plantation	drinks	form=workplace	attested	kaikki	en-茶園-zh-noun-EaccMZds (line 59815, sense 1)	cite: Classical-Modern@4e746ea:宋史/志/卷一百三十七「福建茶园如盐田」
+酒瓮	jiǔwèng	wine jar	drinks	form=vessel	attested	kaikki	en-酒甕-zh-noun-MIrBD~kf (line 151934, sense 1)	cite: wikisource:齊民要術/卷第七@329094「着酒瓮中，须臾即发」
+茶壶	cháhú	teapot	drinks	form=vessel;ingredient=tea	attested	cedict	cedict.js:93485 sense 1	cite: Classical-Modern@4e746ea:万历野获编/卷一「银茶壶三、银盆四」 For steeped tea: Ming.
+茶盏	cházhǎn	tea bowl	drinks	form=vessel;ingredient=tea	attested	moe	/121025/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「碟、茶盏、」
+茶筅	cháxiǎn	a kind of tea utensil	drinks	form=tool;ingredient=tea	plausible	kaikki	en-茶筅-zh-noun-APPpoO1c (line 148885, sense 1)	The Song whisk (from memory: 大观茶论 has 筅); this compound was not found.
+汤瓶	tāngpíng	ewer for hot water	drinks	form=vessel;ingredient=tea	attested	zhwiki	zh-湯瓶-zh-noun-N92IrUiX (line 152001, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥上@14227996「汤瓶碱粟米」 Pours the water in Song tea (from memory).
+茶焙	chábèi	bamboo frame for drying tea over a fire	drinks	form=tool;ingredient=tea	attested	moe	/121022/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/志/卷四十二「北苑茶焙、龙焙」 There the tribute works; as a tool it is in 茶经.

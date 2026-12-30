@@ -36,7 +36,7 @@ button, select { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
 button:enabled:hover, select:hover { border-color: var(--blue); background: #303851; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-form { display: grid; gap: 10px; grid-template-columns: 1.6fr 1.25fr repeat(4, 1fr) auto; align-items: end; }
+form { display: grid; gap: 10px; grid-template-columns: 1.5fr 1.3fr repeat(5, 1fr) auto; align-items: end; }
 label, main, section, article { min-width: 0; min-height: 0; }
 input, select { width: 100%; display: block; margin-top: 4px; color: var(--ink); height: 42px; }
 #view { color: var(--gold); }
@@ -51,7 +51,7 @@ nav button { padding: 6px 10px; }
 .result strong { font: 24px serif; }
 .result small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
 .badge { margin-left: auto; color: var(--muted); }
-.verified { color: #a7f070; } .uncertain { color: var(--gold); } .rejected { color: #ff8993; }
+.verified { color: #a7f070; } .supported { color: var(--blue); } .replacement, .broader, .uncertain { color: var(--gold); } .revise, .rejected { color: #ff8993; }
 article { padding: 22px clamp(16px, 3vw, 44px); }
 .card { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .card strong { font-size: 19px; }
@@ -85,6 +85,7 @@ dialog header button { margin-left: auto; }
   <label>Search<input type="search" name="q" placeholder="Chinese, English or pinyin" autocomplete="off"></label>
   <label>Collection<select name="view" id="view">
     <option value="audit">Game catalogue</option>
+    <option value="alternatives">Alternatives</option>
     <option value="shortlist">Research shortlist</option>
     <option value="items">Candidate terms</option>
     <option value="all">All headwords</option>
@@ -92,8 +93,17 @@ dialog header button { margin-left: auto; }
   <label>Source<select name="source" id="source"><option value="">All sources</option></select></label>
   <label>Category<select name="category" id="category"><option value="">All categories</option></select></label>
   <label>Review<select name="status"><option value="">Any status</option>
-    <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+    <option>verified</option><option>supported</option><option>replacement</option><option>broader</option>
+    <optgroup label="Follow-up"><option>recover</option><option>partial</option><option>keep</option>
+      <option>correct</option><option>component</option><option>choice</option></optgroup>
+    <option>context</option><option>revise</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+    <option>attested</option><option>new</option>
   </select></label>
+  <label>First pass<select name="initial"><option value="">Any status</option>
+    <option>verified</option><option>uncertain</option><option>rejected</option><option>unreviewed</option>
+    <option>attested</option><option>new</option>
+  </select></label>
+  <label hidden>Batch<select name="batch" id="batch"><option value="">All batches</option></select></label>
   <label>Kind<select name="kind" id="kind"><option value="">All kinds</option></select></label>
   <button type="reset">Reset</button>
 </form>
@@ -119,7 +129,7 @@ dialog header button { margin-left: auto; }
 'use strict';
 const $ = id => document.getElementById(id);
 const filters = $('filters'), results = $('results'), details = $('details');
-const statuses = ['verified', 'uncertain', 'rejected', 'unreviewed'];
+const statuses = [...filters.elements.status.options].map(o => o.value);
 let sources = {}, offset = 0, timer, searchRequest, wordRequest;
 
 function add(parent, tag, text, style) {
@@ -143,34 +153,61 @@ function failure(parent, error, retry) {
   add(parent, 'p', error.message);
   add(parent, 'button', 'Retry').onclick = retry;
 }
-function renderWord({word, related, labels, senses, shortlist}) {
+function renderWord({word, related, labels, senses, shortlist, proposals, findings, followup}) {
   details.replaceChildren();
   add(details, 'h2', word).lang = 'zh';
-  add(details, 'small', 'All sources shown. Reviews apply to specific labels or shortlisted senses, not whole headwords.');
+  add(details, 'small', 'Supported means the sense fits. Replacement proposes a different name. Broader drops unsupported details. Only verified labels pass the item gate.');
+  for (const item of [...followup, ...findings]) {
+    add(details, 'h3', `${item.action ? 'Follow-up' : 'Review'} · ${item.id}`);
+    const line = add(details, 'div', null, 'line');
+    add(line, 'strong', join(item.original, item.current));
+    badge(line, item.action || item.outcome);
+    add(details, 'p', item.note);
+    if (!item.word) continue;
+    const evidence = add(details, 'div', null, 'line');
+    if (item.word !== word) add(evidence, 'button', item.word).onclick = () => openWord(item.word, true);
+    else add(evidence, 'strong', item.word);
+    add(evidence, 'span', item.pinyin);
+    if (item.word === word && item.original !== word) {
+      add(evidence, 'button', `← ${item.original}`).onclick = () => openWord(item.original, true);
+    }
+    add(details, 'p', item.gloss || 'Definition available in the private full import.');
+    add(details, 'small', join(item.source, item.ref));
+  }
+  for (const item of proposals.filter(p => !findings.some(f => f.id === p.id && f.word === p.word))) {
+    const original = item.glyph === word;
+    add(details, 'h3', 'Compound alternative · research only');
+    add(details, 'small', `Current: ${item.glyph} · ${item.current} (${item.status})`);
+    const line = add(details, 'div', null, 'line');
+    const link = original ? item.word : item.glyph;
+    add(line, 'button', original ? link : `← ${link}`).onclick = () => openWord(link, true);
+    add(line, 'strong', join(item.pinyin, item.gloss));
+    add(details, 'small', `Dictionary evidence for ${item.word}, not ${item.glyph}: ${item.ref}`);
+  }
   for (const item of shortlist) {
-    add(details, 'h3', 'Research shortlist · ' + item.category);
+    add(details, 'h3', join('Research shortlist', item.batch, item.category));
     const line = add(details, 'div', null, 'line');
     add(line, 'strong', join(item.pinyin, item.gloss));
     badge(line, item.status);
-    add(details, 'small', item.reason + ' · ' + item.id);
-  }
-  if (related.length) {
-    add(details, 'h3', 'Related spellings & family leads');
-    const family = add(details, 'div', null, 'line');
-    for (const term of related) add(family, 'button', term).onclick = () => openWord(term, true);
+    add(details, 'small', join(item.reason, item.source, item.id));
   }
   add(details, 'h3', `Game labels / ${labels.length}`);
   if (!labels.length) add(details, 'p', 'No game label for this spelling.', 'muted');
   for (const label of labels) {
     const card = add(details, 'div', null, 'card');
     const line = add(card, 'div', null, 'line');
-    add(line, 'strong', join(label.glyph, label.word, label.pinyin));
+    add(line, 'strong', join(label.glyph !== label.word && label.glyph, label.word, label.pinyin));
     badge(line, label.status);
     add(card, 'small', join(label.kind, label.id));
     add(card, 'p', label.gloss);
     if (label.classifier) add(card, 'p', `Classifier: ${label.classifier}`);
-    if (label.reason) add(card, 'p', `Review: ${label.reason}`);
+    if (label.reason) add(card, 'p', `First pass (${label.initial}): ${label.reason}`);
     if (label.evidence) add(card, 'p', `Evidence: ${label.evidence}`, 'muted');
+  }
+  if (related.length) {
+    add(details, 'h3', 'Related spellings & family leads');
+    const family = add(details, 'div', null, 'line');
+    for (const term of related) add(family, 'button', term).onclick = () => openWord(term, true);
   }
   add(details, 'h3', `Dictionary senses / ${senses.length}`);
   if (!senses.length) add(details, 'p', 'No indexed senses found.', 'muted');
@@ -216,7 +253,10 @@ async function search(start = 0, delay = 0) {
   }
   searchRequest = new AbortController();
   const {signal} = searchRequest;
-  filters.elements.kind.disabled = $('view').value !== 'audit';
+  filters.elements.kind.disabled = filters.elements.initial.disabled = $('view').value !== 'audit';
+  $('batch').disabled = $('batch').parentElement.hidden = $('view').value !== 'shortlist';
+  filters.elements.initial.parentElement.hidden = !$('batch').disabled;
+  filters.elements.category.disabled = $('view').value === 'alternatives';
   filters.elements.status.disabled = !['audit', 'shortlist'].includes($('view').value);
   const params = new URLSearchParams(new FormData(filters));
   params.set('offset', start);
@@ -236,8 +276,13 @@ async function search(start = 0, delay = 0) {
       const line = add(button, 'span', null, 'line');
       add(line, 'strong', row.word).lang = 'zh';
       add(line, 'span', row.pinyin, 'muted');
-      badge(line, row.status);
-      add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
+      if ($('view').value === 'alternatives') {
+        add(line, 'small', `From ${row.glyph} · ${row.status}`);
+        add(button, 'small', row.current === row.gloss ? row.gloss : `${row.current} → ${row.gloss}`);
+      } else {
+        badge(line, row.status);
+        add(button, 'small', join(row.kind, row.category, row.gloss, row.id));
+      }
       button.onclick = () => openWord(row.word, true, button);
     }
     results.scrollTop = 0;
@@ -262,6 +307,7 @@ async function init() {
       add(card, 'small', source.url);
     }
     for (const category of meta.categories) add($('category'), 'option', category);
+    for (const batch of meta.batches) add($('batch'), 'option', batch);
     for (const kind of meta.kinds) add($('kind'), 'option', kind);
     search();
   } catch (error) {

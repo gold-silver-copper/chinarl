@@ -1,4 +1,4 @@
-"""English glosses for lexical research, not approved game translations.
+"""Dictionary entries for lexical research, not approved game translations.
 
 Kaikki links Mandarin readings to entries, not individual senses. Unihan
 provides character metadata, not a Mandarin sense inventory. Keep related
@@ -23,6 +23,15 @@ SOURCES = {
             "Standard Mandarin readings are entry-level candidates, not sense evidence. "
             "See https://kaikki.org/dictionary/Chinese/ and the source page history."
         ),
+    },
+    "zhwiki": {
+        "title": "Chinese Wiktionary contributors · 漢語 via Kaikki.org",
+        "version": "zhwiktionary 2026-12-01, extracted 2026-12-18 (Wiktextract 859b685)",
+        "url": "https://kaikki.org/zhwiktionary/%E6%BC%A2%E8%AA%9E/kaikki.org-dictionary-%E6%BC%A2%E8%AA%9E.jsonl.gz",
+        "file": "zh-cn.jsonl.gz",
+        "sha256": "9d7908e086f5a1a75ae0c56b167b7ff0ea713d70e7d84767d793d4a811330ed3",
+        "license": "CC BY-SA 4.0; see https://zh.wiktionary.org/wiki/Wiktionary:版权信息",
+        "notes": "Chinese definitions. Rolling export. May share sources with English Wiktionary and MOE. Entry readings are not tied to individual senses.",
     },
     "unihan": {
         "title": "Unicode, Inc. Unicode Character Database, Unihan",
@@ -112,4 +121,4 @@ def _unihan(path):
 
 def entries(source_id, path: Path):
     """Read a verified archive. Return headword, traditional, pinyin, POS, gloss, reference."""
-    yield from {"kaikki": _kaikki, "unihan": _unihan}[source_id](path)
+    yield from {"kaikki": _kaikki, "zhwiki": _kaikki, "unihan": _unihan}[source_id](path)

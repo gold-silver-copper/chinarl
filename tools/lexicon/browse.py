@@ -16,18 +16,27 @@ def rows(db, sql, params=()):
     return [dict(row) for row in db.execute(sql, params)]
 
 
-def search(db, q='', view='audit', kind='', category='', status='', source='', offset='0'):
-    audit = view in ('audit', 'shortlist')
+def search(db, q='', view='audit', kind='', category='', status='', source='', initial='', batch='', offset='0'):
+    audit = view in ('audit', 'shortlist', 'alternatives')
     clauses, params = [], {'q': q.strip(), 'sound': plain(spell(q)), 'offset': max(0, min(10000000, int(offset)))}
     if audit:
-        if view == 'shortlist':
-            columns, table = "l.*, 'research' AS kind", 'shortlist l'
+        if view == 'alternatives':
+            columns = "l.word, l.pinyin, l.gloss, l.id, a.status, a.word AS glyph, a.gloss AS current"
+            table = 'alternative l JOIN label a USING(id)'
+        elif view == 'shortlist':
+            columns, table = 'l.*, l.batch AS kind', 'shortlist l'
+            if batch:
+                clauses.append('l.batch=:batch')
         else:
             columns, table = "l.*, '' AS category", 'label l'
         if kind and view == 'audit':
             clauses.append('l.kind=:kind')
-        if status:
-            clauses.append('l.status=:status')
+        if view == 'audit' and status in ('recover', 'partial', 'keep', 'correct', 'choice', 'component'):
+            clauses.append('EXISTS (SELECT 1 FROM followup f WHERE f.id=l.id AND f.action=:status)')
+        elif status:
+            clauses.append('a.status=:status' if view == 'alternatives' else 'l.status=:status')
+        if initial and view == 'audit':
+            clauses.append('l.initial=:initial')
         if source:
             clauses.append('EXISTS (SELECT 1 FROM sense s WHERE s.word=l.word AND s.source=:source)')
         if category and view == 'shortlist':
@@ -35,7 +44,15 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
         elif category:
             clauses.append('EXISTS (SELECT 1 FROM family f WHERE f.word=l.word AND f.category=:category)')
         if q:
-            clauses.append('(instr(l.word,:q) OR instr(lower(l.gloss),lower(:q)) OR instr(l.pinyin,:q) OR instr(fold(l.pinyin),:sound) OR instr(l.id,:q))')
+            match = 'instr(l.word,:q) OR instr(lower(l.gloss),lower(:q)) OR instr(l.pinyin,:q) OR instr(fold(l.pinyin),:sound) OR instr(l.id,:q)'
+            if view == 'audit':
+                for relation in ('finding', 'followup'):
+                    match += f' OR EXISTS (SELECT 1 FROM {relation} f WHERE f.id=l.id AND (instr(f.word,:q) OR instr(lower(f.note),lower(:q))))'
+            if view == 'shortlist':
+                match += ' OR instr(lower(l.reason),lower(:q))'
+            if view == 'alternatives':
+                match += ' OR instr(lower(a.gloss),lower(:q))'
+            clauses.append('(' + match + ')')
         group, order = '', 'l.word, l.id'
     else:
         # Only a game label has a reviewed status. Never badge all senses of
@@ -51,9 +68,9 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
         if q:
             clauses.append('(instr(s.word,:q) OR instr(s.trad,:q) OR instr(lower(s.gloss),lower(:q)) OR instr(s.pinyin,:q) OR instr(s.sound,:sound))')
         group, order = 'GROUP BY s.word', 's.word'
-    params.update(kind=kind, category=category, source=source, status=status)
+    params.update(kind=kind, category=category, source=source, status=status, initial=initial, batch=batch)
     where = ' AND '.join(clauses) or '1'
-    priority = '(word=:q) DESC, ' if q else ''
+    priority = ('(l.word=:q) DESC, ' if audit else '(s.word=:q) DESC, ') if q else ''
     sql = f'SELECT {columns} FROM {table} WHERE {where} {group} ORDER BY {priority}{order} LIMIT 51 OFFSET :offset'
     found = rows(db, sql, params)
     return {'rows': found[:50], 'more': len(found) > 50}
@@ -61,6 +78,11 @@ def search(db, q='', view='audit', kind='', category='', status='', source='', o
 
 def details(db, word):
     labels = rows(db, 'SELECT * FROM label WHERE word=?', (word,))
+    def reviews(table):
+        return rows(db, f"""SELECT f.*, l.word AS original, l.gloss AS current, l.initial, s.gloss
+                           FROM {table} f JOIN label l USING(id)
+                           LEFT JOIN sense s ON s.word=f.word AND s.source=f.source AND s.ref=f.ref
+                           WHERE l.word=? OR f.word=? ORDER BY l.word<>?,l.id""", (word, word, word))
     senses = rows(db, 'SELECT * FROM sense WHERE word=? ORDER BY source, rowid', (word,))
     # Follow explicit spelling links only. Never borrow a gloss across them.
     others = {s['trad'] for s in senses if s['trad'] and s['trad'] != word}
@@ -70,7 +92,12 @@ def details(db, word):
         SELECT DISTINCT word FROM family WHERE category IN (SELECT category FROM family WHERE word=?)
         AND word<>? AND instr(word,?) ORDER BY length(word),word LIMIT 24''', (word, word, word[-1:])))
     shortlist = rows(db, 'SELECT * FROM shortlist WHERE word=?', (word,))
-    return dict(word=word, shortlist=shortlist, labels=labels, senses=senses, related=list(dict.fromkeys(related)))
+    proposals = rows(db, """SELECT a.*, l.word AS glyph, l.gloss AS current, l.status
+                            FROM alternative a JOIN label l USING(id)
+                            WHERE a.word=? OR l.word=?""", (word, word))
+    return dict(word=word, findings=reviews('finding'), followup=reviews('followup'), proposals=proposals,
+                shortlist=shortlist, labels=labels, senses=senses,
+                related=list(dict.fromkeys(related)))
 
 
 class Browser(BaseHTTPRequestHandler):
@@ -115,6 +142,8 @@ if __name__ == '__main__':
     parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
     with closing(sqlite3.connect(args.file.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        if not db.execute("SELECT 1 FROM pragma_table_info('shortlist') WHERE name='batch'").fetchone():
+            raise SystemExit('Old research database. Repeat the import with tools/lexicon/collect.py first.')
         db.row_factory = sqlite3.Row
         db.create_function('fold', 1, lambda s: plain(spell(s)))
         with HTTPServer(('127.0.0.1', args.port), Browser) as server:

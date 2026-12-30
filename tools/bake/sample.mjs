@@ -17,6 +17,7 @@ for (const seed of seeds) {
   const began = performance.now(), world = new World(seed), took = performance.now() - began;
   const report = audit(G, world, 3), places = LEDGER.places(world);
   console.log(`\n=== world ${seed}: made in ${took.toFixed(0)} ms, of which its matter ${world.made.took.toFixed(0)} ms, ${report.things} things, ${report.glyphs} glyphs, ${places.length} places`);
+  console.log('places cut off:', places.filter(p => !world.made.joined[p.gate[1] * WIDE + p.gate[0]]).map(p => p.kind).join(), 'chief', places.filter(p => p.chief).length, 'rules', Object.keys(LEDGER.rules.yields).length, Object.values(LEDGER.rules.steps).reduce((n, s) => n + s.makes.length, 0));
   console.log('counts', JSON.stringify(report.count), 'sampled', report.sampled, 'verified', report.verified, 'of which only grew', report.grown, 'unknown', report.unknown, 'wrong', report.wrong.length);
   for (const [domain, words] of Object.entries(report.words)) console.log(`${domain} (${words.length}): ${words.join(' ')}`);
   console.log(report.wrong.slice(0, 40).join('\n'));

@@ -216,7 +216,8 @@ class Making {
   // what the land gives { word, at, cost }; cost is how far it all came.
   make(recipe, shop, old = false, deep = 0) {
     const ins = [];
-    let cost = 0;
+    // (Work is dear as well as distance: what many hands made is rarer than what one did.)
+    let cost = 25;
     for (const alts of recipe.needs) {
       const got = this.any(alts, shop, old, deep + 1);
       if (!got) return null;
@@ -257,7 +258,7 @@ class Making {
     for (const token of alts) for (const word of meant(token)) {
       const plan = this.supply(word, near, old, deep);
       if (!plan) continue;
-      const weight = (plan.cost + 40) * (0.2 + this.roll(5 + (WORD_N.get(word) ?? 0) % 97, near));
+      const weight = (plan.cost + 40) * (0.5 + this.roll(5 + (WORD_N.get(word) ?? 0) % 97, near));
       if (weight < least) [best, least] = [plan, weight];
     }
     return best;
@@ -273,7 +274,8 @@ class Making {
       for (const [verb, shop] of works ?? []) for (const recipe of WORKS.get(verb)) {
         if (recipe.named || MARKS.get(verb)[0] === '*') continue;
         const plan = this.make(recipe, shop);
-        if (plan) plans.push([(plan.cost + 20) * (0.7 + 0.6 * this.roll(6, shop + recipe.n)) * (recipe.left ? 0.5 : 1), plan]);
+        // (A house sells what few can make before what every kitchen can.)
+        if (plan) plans.push([(plan.cost + 20) * (0.7 + 0.6 * this.roll(6, shop + recipe.n)) * (recipe.left ? 0.5 : 1) * Math.log2(2 + this.shops.get(verb).length), plan]);
       }
       // (A house sells what it has near at hand, not what it must send far for.)
       const [, wants, most] = HOUSEHOLD.get(h.kind) ?? [[], [], 0], least = Math.min(...plans.map(([, plan]) => plan.cost));

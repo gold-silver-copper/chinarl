@@ -843,12 +843,12 @@ const STAND_ = `
 const HOUSEHOLD_ = `
   home        灶,锅|釜|砂锅     @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹 0
   manor       灶,锅                  袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey 0
-  inn         灶,锅,蒸笼             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥 2
+  inn         灶,锅,蒸笼,火盆             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥 2
   smithy      炉,风箱,铁砧,铁锤      木炭|煤炭,生铁|熟铁
   foundry     炉,模,坩埚             木炭|煤炭,青铜|红铜|生铁
   shop        -                      @cloth,@cloth,@kerchief|@bag,@sugar|@fruit,铜钱
   healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜 0
-  weaver      织机,纺车,梭           -
+  weaver      织机,纺车,梭,绷弓           -
   barn        石磨|碓,簸箕           稻草|米糠|麸皮,@grain
   dairy       灶,锅,瓮               牛乳|羊奶|马奶,@salt
   barracks    -                      刀|枪|矛,战袍,铁甲|铠甲,糒|饼,被子
@@ -869,7 +869,7 @@ const HOUSEHOLD_ = `
   fishhouse   簸箕,瓮                渔网,鱼钩,菜刀,@salt
   saltern     灶,釜                  木炭|煤炭
   granary     碓,石臼                @grain,@grain,@pulse
-  kitchen     灶,锅,蒸笼,案板,菜刀,擀面杖,瓮  @salt,@oil,酱油|豆酱|醋 2
+  kitchen     灶,锅,蒸笼,案板,菜刀,擀面杖,瓮,铛  @salt,@oil,酱油|豆酱|醋 2
   theatre     -                      铜锣,铙钹,袍
   study       -                      烛台|灯台,帛书
   mill        石磨,碓|水碓           @grain
@@ -877,7 +877,7 @@ const HOUSEHOLD_ = `
   post        灶                     糒|饼,被子,马镫 0
   tailor      针,剪刀,衣架           @cloth,@cloth,丝线|棉线|麻线
   butcher     菜刀,砧板              猪肉|羊肉|牛肉,猪肉|羊肉|驴肉,腊肉|火腿|咸肉,猪油
-  bakery      灶,鏊子,蒸笼,案板      面,@sugar|@honey
+  bakery      灶,鏊子,蒸笼,案板,铛      面,@sugar|@honey
   noodles     灶,锅,案板,擀面杖      醋|酱油,碗,面
   oilshop     榨                     瓮,醋
   tofu        石磨,榨,灶,锅          黄豆,盐卤
@@ -905,7 +905,7 @@ const HOUSEHOLD_ = `
   shipwright  -                      铁锚,铁钉,锯
   toolshed    -                      锄头,镰刀,耙,铁锹,犁铧,连枷
   cabin       灶                     脯|鹿脯,刀|柴刀 0
-  cookhouse   灶,锅,蒸笼,案板,菜刀   @salt,@grain 2
+  cookhouse   灶,锅,蒸笼,案板,菜刀,火盆   @salt,@grain 2
   ancestors   -                      香炉,烛台
   cellar      酱缸,瓮                @salt,黄豆|黑豆
   grocer      -                      @fruit,@fruit,@vegetable,@sugar|@honey,@spice,@pickle,@sauce,@oil,@nut

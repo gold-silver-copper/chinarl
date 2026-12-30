@@ -11,9 +11,11 @@ for (const [group, ...all] of rows(KINDS_)) for (const tag of all) (IMPLIED[tag]
 
 // What is asked of a thing: `cloth.silk.!dyed`. `^` before it says that what it
 // is made of is handed down as well (a dye gives its colour, meat its name).
+// What comes first is a form or a group: bamboo is not bamboo shoots.
+const GROUPS = new Set(Object.values(IMPLIED).flat());
 function pattern(text) {
   const tags = text.replace('^', '').split('.'), not = tags.filter(t => t[0] === '!').map(t => t.slice(1)), all = tags.filter(t => t[0] !== '!');
-  return { lends: text[0] === '^', types: [], fits: type => all.every(t => type.tags.has(t)) && !not.some(t => type.tags.has(t)) };
+  return { lends: text[0] === '^', types: [], fits: type => (type.form === all[0] || GROUPS.has(all[0]) || all[0][0] === '~') && all.every(t => type.tags.has(t)) && !not.some(t => type.tags.has(t)) };
 }
 
 const RULES = rows(WORKS_).flatMap(([verb, done, at, needs, makes, art]) => (needs.includes('+') ? [needs] : needs.split('/')).map(need => ({
@@ -31,7 +33,7 @@ RULES.forEach((rule, n) => rule.n = n);
 // than one for its stuff as well, and that less than one for what was done to it:
 // what is salted is 咸肉 before it is 猪肉.
 const SAID = new Map(), KEY_OF = new Map();
-const telling = tag => IMPLIED[tag]?.some(g => g === 'done' || g === 'patterned') ? 1.2 : Object.values(IMPLIED).some(all => all.includes(tag)) ? 0.9 : 1;
+const telling = tag => IMPLIED[tag]?.some(g => g === 'done' || g === 'patterned') ? 1.2 : GROUPS.has(tag) ? 0.9 : 1;
 Object.entries(LEXICON).forEach(([key, { tags }]) => {
   if (!SAID.has(tags[0])) SAID.set(tags[0], []);
   SAID.get(tags[0]).push({ key, tags, says: tags.reduce((n, t) => n + telling(t), 0) });

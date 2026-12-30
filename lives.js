@@ -74,8 +74,8 @@ class Lives {
 
   // ------------------------------------------------------- what there is
 
-  // Snares in the woods about the hunters, and traps in the water by those who
-  // fish: where hide, venison and fish are had from.
+  // Snares in the woods about the hunters, traps in the water by those who fish,
+  // and a sty and coops behind the houses: where flesh, hides and eggs are from.
   traps() {
     const { world, p } = this;
     const lay = (site, far, key, many, ok) => {
@@ -88,8 +88,10 @@ class Lives {
     };
     const wood = (t, x, y) => !t.is.wet && world.open('me', x, y) && !p.site_(x, y) && WAYS.some(([a, b]) => world.tile(x + 2 * a, y + 2 * b)?.on?.tree);
     const shore = (t, x, y) => t.is.wet && !['paddy', 'canal', 'saltpan', 'hotspring'].includes(t.ground) && WAYS.some(([a, b]) => { const s = world.tile(x + a, y + b); return s && !s.is.wet && !s.is.blocks; });
+    const behind = (t, x, y) => vacant(t) && p.spare(x, y) && WAYS.some(([a, b]) => world.tile(x + 2 * a, y + 2 * b)?.house);
     for (const site of p.sites) {
       if (site.under) continue;
+      if (['village', 'town', 'estate'].includes(site.kind)) (lay(site, site.w / 2, 'pigsty', 1, behind), lay(site, site.w / 2, '窝', 2, behind));
       if (['lodge', 'camp', 'hermitage'].includes(site.kind)) (lay(site, 22, '夹', 3, wood), lay(site, 22, '罝', 2, wood));
       if (site.kind === 'village' && !site.trade) continue;
       if (['village', 'harbour', 'stilts', 'waterfort', 'lotusfarm', 'town'].includes(site.kind)) for (const key of ['笱', '罾', '筌']) lay(site, site.w * 0.7 + 8, key, site.trade === 'fishing' ? 3 : 1, shore);

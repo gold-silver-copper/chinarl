@@ -147,7 +147,7 @@ const WORKS_ = `
   缫     reeled        缫车       cocoon                                   yarn.gummed                                                          1
   煮     boiled_open   stove      cocoon.!tussah.!thorn                    floss                                                             1
   练     scoured       stove      yarn.silk.gummed.!tussah.!thorn             yarn.scoured.-gummed                                                  2
-  练     scoured       stove      cloth.silk.tabby.!dyed                   cloth.white.dyed                                                  2
+  练     scoured       stove      cloth.silk.tabby.!dyed.!waste                   cloth.white.dyed                                                  2
   染     dyed          dye        yarn.scoured.!dyed+^dyestuff              yarn.dyed                                                         2
   搓     twisted       纺车       yarn.silk.gummed.!tussah                    string.-gummed                                                       2
   搓     twisted       纺车       yarn.scoured.!dyed                        thread.-scoured                                                    1
@@ -176,7 +176,7 @@ const WORKS_ = `
   染     dyed          dye        cloth.gauze.!dyed+^dyestuff              cloth.dyed                                                        2
   染     dyed          dye        cloth.cotton.tabby.!dyed+^dyestuff.blue  cloth.flowered.dyed                                               2
   染     dyed          dye        cloth.cotton.tabby.!dyed+^dyestuff.blue+wax cloth.batik.dyed                                               3
-  染     dyed          dye        cloth.silk.tabby.!dyed+^dyestuff         cloth.clamped.dyed.-tabby                                         3
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+^dyestuff         cloth.clamped.dyed.-tabby                                         3
   漂     bleached      盆         cloth.plant.tabby.!dyed                  cloth.white.dyed                                                  1
   绣     embroidered   绷子       cloth.satin/cloth.gauze.!dyed            cloth.embroidered.-satin.-gauze                                                 2
   涂     oiled         桶         cloth.hemp.tabby.!dyed+oil               oilcloth                                                          1
@@ -199,7 +199,7 @@ const WORKS_ = `
   缝     sewn          剪刀       cloth.plant.white                        garment.robe.~scholar                                             1
   缝     sewn          剪刀       cloth.plant.tabby.yellow                 garment.robe.~monk                                                1
   缝     sewn          剪刀       cloth.plant.tabby.black                  garment.robe.~monk                                                1
-  缝     sewn          剪刀       cloth.plant.tabby.blue                   garment.robe.~daoist                                              1
+  缝     sewn          剪刀       cloth.plant.tabby.blue.!patterned                   garment.robe.~daoist                                              1
   缝     sewn          剪刀       cloth.plant.tabby.red                    garment.robe.~soldier                                             1
   缝     sewn          剪刀       cloth.silk.tabby.red                     garment.robe.~official/veil.~bride                                2
   缝     sewn          剪刀       cloth.silk.tabby.purple                  garment.robe.~official                                            2
@@ -237,7 +237,7 @@ const WORKS_ = `
   铸     cast          模子       ingot.bronze                             bronzedrum/instrument                                             3
   铸     cast          模子       ingot.brass                              kettle/candlestick/handwarmer/coin                                2
   铸     cast          模子       ingot.copper                             kettle/statue.~temple/seal.~official                              2
-  铸     cast          模子       ingot.pewter                             ware/lampstand/candlestick                                        1
+  铸     cast          模子       ingot.pewter                             tinware/lampstand/candlestick                                        1
   铸     cast          炉渣       ore.copper+ore.tin                       gui.~old/yi.~old/ewer.~old/bellset.~old/mirror.~old/coin.~old/knifemoney.~old/hookclasp.~old/weapon.dagger-axe.~old 1
   锻     forged        anvil      ingot.wrought                            tool.hoe.~farm/tool.sickle.~farm/tool.spade.~farm/tool.rake.~farm/tool.chopper/tool.axe/tool.hammer/tool.tongs 1
   锻     forged        anvil      ingot.wrought                            tool.anvil/tool.nail/tool.chain/tool.lock/tool.plate/tool.firetongs/tool.striker/tool.needle 1
@@ -310,7 +310,7 @@ const WORKS_ = `
   晒     dried         mat        shrimp                                   shrimp.dried                                                      0
   晒     dried         mat        veg.!done                                veg.dried                                                         0
   晒     dried         mat        spice.ginger.!done                       spice.dried                                                       0
-  晒     dried         mat        noodles.!done                            noodles.dried                                                     1
+  晒     dried         mat        noodles.!done.!soup.!short.!~summer                            noodles.dried                                                     1
   晒     dried         mat        fruit.drying.!done                       fruit.dried                                                       0
   熏     smoked        stove      fruit.plum.!done                         fruit.smoked                                                      1
   渍     steeped       罐子       fruit.sweet.!done+honey                  fruit.honeyed                                                     2
@@ -350,7 +350,7 @@ const WORKS_ = `
 // A group, and the tags that are of it.
 const KINDS_ = `
   plant      hemp ramie kudzu banana cotton
-  patterned  flowered batik
+  patterned  flowered batik clamped
   combed     fleece wadding
   flesh      pork mutton beef chicken venison hare
   done       salted dried roast boiled minced raw smoked honeyed fermented sprout limed frozen
@@ -366,8 +366,10 @@ const KINDS_ = `
   linen      towel kerchief apron wrapper sack satchel purse pouch
   bedding    quilt pillow rug
   arms       weapon armour helmet
-  crockery   crock basket pot kettle dish ware
-  ware       cloth wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake
+  crockery   crock basket pot kettle dish tinware cauldron griddle
+  cookware   pot griddle cauldron steamer
+  comfort    lampstand candlestick handwarmer brazier censer
+  ware       cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake
 `;
 
 // ------------------------------------------------------------ words
@@ -412,9 +414,9 @@ const WORDS_ = `
   蜡染*蜡           làrǎn          batik                        cloth.batik                        blocks
   褐              hè             coarse_woollen_cloth         cloth.wool                         blocks
   satin:绸        chóu           light_silk                   cloth.silk                         blocks
+  绵绸             miánchóu       rough_silk_of_waste_floss    cloth.silk.waste                   blocks
   绢              juàn           plain_silk                   cloth.silk.tabby                   blocks
   练              liàn           white_silk                   cloth.silk.tabby.white             blocks
-  绵绸             miánchóu       rough_silk_of_waste_floss    cloth.silk.waste                   blocks
   罗              luó            silk_gauze                   cloth.silk.gauze                   blocks
   绉纱*绉           zhòushā        crepe                        cloth.silk.crepe                   blocks
   绫              líng           damask                       cloth.silk.figured                 blocks
@@ -566,7 +568,7 @@ const WORDS_ = `
   烛台*烛           zhútái         candlestick                  candlestick                        -
   灯台*灯           dēngtái        lampstand                    lampstand                          shines=3
   手炉*手           shǒulú         hand_warmer                  handwarmer                         -
-  锡器*锡           xīqì           tinware                      ware.pewter                        -
+  锡器*锡           xīqì           tinware                      tinware.pewter                        -
   // Forged.
   锄头*锄           chútou         hoe                          tool.hoe                           -
   镰刀*镰           liándāo        sickle                       tool.sickle                        -
@@ -973,18 +975,18 @@ const LIFE_ = `
   capital      3 man,woman,official,scholar,inn   silk,jewel           -                                    ?ware*12,?banner*4
   village      1 man,woman,farm,poor,inn          -                    brocade                              ?tool*3,?crock*3,?basket*2
   town         2 man,woman,inn                    cloth,bread          -                                    ?ware*4,?crock*2
-  harbour      1 man,woman,boat,inn               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2
-  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal,fur      ?streamer*4,?staff*2,?fruit*2,?ding,?curd*2,?veg*2,?garment.robe.~monk*2
+  harbour      1 man,woman,boat,inn,river               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2,?ox
+  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal,fur      ?streamer*4,?staff*2,?fruit*2,?ding,?statue,?curd*2,?veg*2,?garment.robe.~monk*2
   nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal,fur      ?streamer*3,?veg*2,?garment.robe.~monk
   shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal,fur                ?streamer*3,?fruit*2,?censer*2,?garment.robe.~daoist*2,?handbell
   sect         2 daoist                           steel                offal                                ?weapon*4
-  cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron
+  cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron,?bronzedrum
   academy      2 scholar,man                      white                arms,offal                           ?linen,?wine
   fortress     1 soldier,man,inn                  arms,ration          silk                                 ?arms*8,?sack*3,?brazier*2
   camp         1 poor,camp,man                    roast                silk                                 ?arms*4,?meat.roast,?meat*2,?brazier
   waterfort    1 boat,camp,man                    fish                 silk                                 ?arms*2,?net*2,?rope*2
   mine         0 poor,man                         iron,copper          silk                                 ?tool*5,?slag*2,?ration*2,?basket*2
-  mill         1 farm,man                         flour,grain          -                                    ?sack*2,?paddy
+  mill         1 farm,man,river                         flour,grain          -                                    ?sack*2,?paddy,?ox
   hermitage    0 poor,daoist                      fern,mushroom        flesh,fish,silk,arms                 ?veg*2,?crock
   lodge        1 man,poor                         fur,venison,hare     silk                                 ?meat.dried*2,?weapon.arrowhead,?tool.chopper
   stud         1 man,steppe                       wool,felt            -                                    ?tool.stirrup*2,?straw*3
@@ -993,7 +995,7 @@ const LIFE_ = `
   vineyard     1 farm,man                         grape                -                                    ?fruit.grape*5,?crock.urn*3
   saltworks    0 poor,boat,man                    fish                 silk                                 ?salt*5,?crockery*2
   stilts       1 boat,man,woman                   fish                 silk                                 ?net*3,?fish*3
-  estate       3 man,woman,official               silk                 -                                    ?linen*2,?wine,?banner
+  estate       3 man,woman,official,bride               silk                 -                                    ?linen*2,?wine,?banner
   fair         2 man,woman,child,inn              snack,sweet,ball     -                                    ?snack*4,?cooked*4,?wear*2
   quarry       0 poor,man                         stone,iron           silk                                 ?tool.hammer*3,?tool.chisel*3,?ration*2
   lotusfarm    1 farm,woman                       lotus                -                                    ?root.lotus*4,?nut.lotus*3,?basket*2
@@ -1009,7 +1011,7 @@ const LIFE_ = `
   altar        3 temple,official                  bronze               -                                    ?ding*2,?meat.roast,?fruit*2,?curtain
   steles       2 scholar                          -                    -                                    ?linen,?wine
   pagodas      2 monk,temple                      -                    flesh                                ?fruit*3,?streamer*3
-  grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?fruit*3,?streamer
+  grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?statue*2,?fruit*3,?streamer
   cave         0 man,poor                         -                    -                                    ?tool*2,?ration
   // What a village lives by.
   silk-village         1 -                                silk,worm,cocoon     -                                    ?basket

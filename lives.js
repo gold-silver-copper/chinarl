@@ -462,12 +462,15 @@ class Lives {
 
   // What a place is proud of: of what is made there by such a work, and stands by the
   // walls of that workshop, whatever no other country makes, if there is any.
-  pride(goal, homes) {
+  pride(goal, homes, had) {
     const verb = goal.slice(1), all = answers(goal).filter(type => ![...type.tags].some(tag => tag[0] === '~'));
     // (Of whichever of its workshops: a small one may have had no room for the tool.)
     const made = homes.filter(h => h.works.has(verb)).flatMap(home => all.filter(type => restOf(type).without.includes(home.kind)).map(type => ({ type, offer: this.own(type, home) })))
-      .filter(({ offer }) => offer && offer.far < Infinity && offer.way.rule.do === verb), own = made.filter(({ offer }) => offer.way.rule.homed), from = own.length ? own : made;
-    return from[this.upto(from.length)] ?? null;
+      .filter(({ offer }) => offer && offer.far < Infinity && offer.way.rule.do === verb), own = made.filter(({ offer }) => offer.way.rule.homed), shown = ({ offer }) => had.get(offer.way.rule) ?? 0;
+    // (Each of its arts before a second row of any.)
+    const least = Math.min(...own.map(shown)), from = own.length ? own.filter(one => shown(one) === least) : made, one = from[this.upto(from.length)] ?? null;
+    if (one) had.set(one.offer.way.rule, shown(one) + 1);
+    return one;
   }
 
   // What stands in the open at a place: rows of one thing each, that begin at
@@ -475,8 +478,10 @@ class Lives {
   // room there, there are none.
   outside(spot) {
     const { world } = this, { site } = spot, who = this.who(spot, null), had = new Map(), rows = new Map(), homes = who.about.length ? this.homes.filter(h => h?.spot === spot) : [];
-    for (const text of who.about) {
-      const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : goal[0] === '=' ? this.pride(goal, homes) : { key: goal };
+    // (An art of a country that has no village of its craft is shown where its workshops are.)
+    const lone = RULES.filter(r => r.homed && homes.some(h => h.works.has(r.do) && r.at.some(key => this.masters.has(`${r.n} ${h.tools.get(key)?.i}`))) && !this.spots.some(s => s.region === spot.region && SITES[s.site.kind].craft === r.do));
+    for (const text of [...new Set(lone.map(r => `=${r.do}*4`)), ...who.about]) {
+      const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : goal[0] === '=' ? this.pride(goal, homes, had) : { key: goal };
       if (!one) continue;
       let row = null;
       for (const name of restOf(one.type ?? goal).without) {

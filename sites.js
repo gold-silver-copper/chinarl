@@ -185,7 +185,7 @@ const SITES = {
       // Between two walls there is only a lane; and over the great streets stand
       // archways.
       p.each(site, (x, y) => {
-        if (p.world.tile(x, y).ground !== 'plaza') return;
+        if (p.world.tile(x, y).ground !== 'plaza' || p.world.tile(x, y).house) return;
         const house = (dx, dy) => [1, 2].some(k => p.world.tile(x + dx * k, y + dy * k)?.house);
         if ((house(1, 0) && house(-1, 0)) || (house(0, 1) && house(0, -1))) p.put(x, y, 'lane', p.world.tile(x, y).thing);
       });
@@ -625,7 +625,7 @@ const SITES = {
       });
       const kinds = p.shuffled(HOUSING.town), wares = suppliers(p, site);
       p.pack(site, (u, v) => form(u - mx, v - my) < 0.98 && !square(u - mx, v - my) && !lanes(u - mx, v - my) && world.tile(u, v).ground === 'soil', (u, v) => lanes(u - mx, v - my) || square(u - mx, v - my),
-        [[7, 5, 'hall'], [7, 6, 'hall'], [6, 5, 'hall'], [9, 5, 'hall'], [6, 5, 'hall'], [7, 7, 'octagon'], [9, 8, 'ell']], () => kinds.pop() ?? p.pick(['home', 'manor', 'home']), 26);
+        [[7, 5, 'hall'], [7, 6, 'hall'], [6, 5, 'hall'], [9, 5, 'hall'], [6, 5, 'hall'], [7, 7, 'octagon'], [5, 5, 'hall'], [9, 8, 'ell']], () => kinds.pop() ?? p.pick(['home', 'manor', 'home']), 26, undefined, 0);
       p.stream = false;
       p.each(site, (u, v, dx, dy) => {
         const t = world.tile(u, v), c = p.random();

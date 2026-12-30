@@ -183,7 +183,7 @@ const SITES = {
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
           // Stalls in rows, with lanes between them.
-          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['medicine', 'book', '?chinaware', 'creel', '?tea', 'painting', '?crock', '?umbrella', '?fan', '珠', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['medicine', '?book', '?chinaware', 'creel', '?tea', '?writing', '?notepaper', '?crock', '?umbrella', '?fan', '珠', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');
@@ -195,7 +195,8 @@ const SITES = {
         const house = (dx, dy) => [1, 2].some(k => p.world.tile(x + dx * k, y + dy * k)?.house);
         if ((house(1, 0) && house(-1, 0)) || (house(0, 1) && house(0, -1))) p.put(x, y, 'lane', p.world.tile(x, y).thing);
       });
-      for (const [a, b] of [[0, 1], [1, 0], [-1, 0]]) for (const k of [-1, 0, 1]) p.set(mx + a * Math.round(R * 0.68) + b * k, my + b * Math.round(R * 0.68) + a * k, 'arch');
+      // (Each is one gateway: its name in the middle, and a pillar to either side.)
+      for (const [a, b] of [[0, 1], [1, 0], [-1, 0]]) for (const k of [-1, 0, 1]) p.set(mx + a * Math.round(R * 0.68) + b * k, my + b * Math.round(R * 0.68) + a * k, k ? 'pillar' : 'arch');
       for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) for (const s of [-2, 2]) {
         const [x, y] = [mx + Math.round(a * w * 0.455) + b * s, my + Math.round(b * h * 0.455) + a * s];
         (p.set(x, y, 'banner'), p.live('soldier', x - a + (b ? -Math.sign(s) : 0), y - b + (a ? -Math.sign(s) : 0)));
@@ -831,7 +832,7 @@ const SITES = {
       // A stage in the middle, stalls in two rings, and lamps between them.
       p.fill(mx - 3, my - 3, 7, 4, 'terrace');
       p.fill(mx - 1, my + 1, 3, 1, 'stairs');
-      for (const [a, thing] of [[-3, 'drum'], [3, 'drum'], [0, 'screen']]) p.set(mx + a, my - 3, thing);
+      for (const [a, thing] of [[-3, 'drum'], [3, 'drum'], [0, 'lantern']]) p.set(mx + a, my - 3, thing);
       p.crowd(['actor', '舞', '耍', '乐'], mx - 2, my - 2, 5, 2);
       for (const [n, r] of [[14, 0.62], [20, 0.88]]) circle(n, w / 2 * r, 0.5, h / 2 * r).forEach(([dx, dy], k) => {
         if (Math.abs(Math.round(dx)) < 2) return;
@@ -839,6 +840,18 @@ const SITES = {
         else p.stall(Math.round(mx + dx), Math.round(my + dy), r > 0.8 ? wares(dx, dy) : p.pick(['?ware', '?ware', '?snack', '?bread', '?wear', '?fruit', '玩', '伞']), r > 0.8 ? 2 : 1, Math.sign(dx));
       });
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
+    },
+  },
+  // Where the wares of a country are made: potters about their kilns, on clay.
+  kilns: {
+    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[25, 17]],
+    build(p, site) {
+      const { y, mx, my } = site;
+      p.each(site, (u, v, dx, dy, a, b) => { const r = Math.hypot(a, b), out = Math.abs(dx) <= 1 && dy > 0; if (r < 0.97 || out) p.put(u, v, out ? 'track' : r > 0.8 ? 'clay' : 'soil'); });
+      for (const a of [-10, 1]) p.raise({ kind: 'pottery', x: mx + a, y: y + 2, w: 10, h: 6 });
+      for (const a of [-10, 4]) p.raise({ kind: 'home', x: mx + a, y: y + 10, w: 7, h: 5, side: 'n' });
+      for (const s of [-2, 2]) for (const [b, thing] of [[10, 'kiln'], [11, 'kiln'], [12, 'clayware'], [13, 'clayware']]) p.set(mx + s, y + b, thing);
+      gather(p, mx, my, 7, 'potter', 'potter', 'potter', 'woman', 'woodcutter', 'donkey', 'dog');
     },
   },
   quarry: {
@@ -1093,6 +1106,7 @@ const SURVEY = [
   ['stilts', 2, 6, [1, 0], by => by.lake],
   ['pagodas', 1, 7, [0.02, 0.4], by => by.wood + Math.min(by.high, 0.3) - by.snow - by.dry],
   ['fair', 1, 7, [0.03, 0.05], by => 0.5 * by.wood - by.snow - by.dry - by.high],
+  ['kilns', 4, 10, [0.1, 0.1], by => 6 * Math.min(by.share('clay'), 0.12) + 0.4 * by.wood - by.snow - by.sea],
   ['quarry', 1.4, 7, [0.02, 0.8], by => 2 * Math.min(by.high, 0.5) - by.snow],
   ['duel', 1, 7, [0.03, 0.2], by => 0.3 * by.wood - by.snow + 0.2 * Math.min(by.high, 0.3)],
   ['lotusfarm', 2, 7, [0.3, 0.02], by => 3 * Math.min(by.water, 0.12) - 2 * by.snow - by.dry - by.sea],

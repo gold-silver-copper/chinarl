@@ -5,6 +5,8 @@ word	pinyin	sense	period	source	ref
 丧服	sāngfú	mourning garment	attested	cedict	cedict.js:22559 sense 1
 乌梅	wūméi	smoked ume; dark plum	attested	kaikki	en-烏梅-zh-noun-DQVevCfB (line 35394, sense 1)
 乌纱帽	wūshāmào	black gauze hat (worn by an imperial official as a sign of his position)	attested	cedict	cedict.js:69234 sense 1
+书	shū	book	attested	cedict	cedict.js:54181 sense 1
+书信	shūxìn	letter	attested	cedict	cedict.js:54185 sense 1
 书柜	shūguì	bookcase	attested	cedict	cedict.js:54217 sense 1
 书桌	shūzhuō	desk	attested	cedict	cedict.js:54215 sense 1
 乳饼	rǔbǐng	rubing (a goat milk cheese made by the Bai people of Yunnan)	attested	kaikki	en-乳餅-zh-noun-5WrOkScx (line 47188, sense 1)
@@ -12,27 +14,34 @@ word	pinyin	sense	period	source	ref
 交椅	jiāoyǐ	old-style wooden folding armchair, typically featuring a footrest	attested	cedict	cedict.js:5368 sense 1
 仓	cāng	granary	attested	cedict	cedict.js:8456 sense 2
 伞	sǎn	umbrella	attested	cedict	cedict.js:9487 sense 1
+佛经	fójīng	Buddhist texts; Buddhist scripture	attested	cedict	cedict.js:7316 sense 1
 供桌	gòngzhuō	altar table	attested	kaikki	en-供桌-zh-noun-9Hbf0uOx (line 164075, sense 1)
 俑	yǒng	tomb figurine	attested	kaikki	en-俑-zh-character-mScWs3eT (line 1427, sense 1)
 元宵	yuánxiāo	sticky rice dumplings (tangyuan), traditionally consumed during the Lantern Festival	plausible	kaikki	en-元宵-zh-noun-T2XqqJzh (line 34239, sense 2)
 兔	tù	rabbit		cedict	cedict.js:10845 sense 1
+兔毫	tùháo	brush of hare's hair	attested	moe	/14501/heteronyms/0/definitions/1
 兔肉	tùròu	rabbit meat	attested	kaikki	en-兔肉-zh-noun-F0JgVGS9 (line 245630, sense 1)
 兜鍪	dōumóu	(archaic) battle helmet	attested	cedict	cedict.js:10882 sense 1
 八仙桌	bāxiānzhuō	old-fashioned square table to seat eight people	attested	cedict	cedict.js:11504 sense 1
+公文	gōngwén	official document	attested	cedict	cedict.js:11786 sense 1
 公服	gōngfú	court robes; imperial uniform	attested	kaikki	en-公服-zh-noun-KcCwdBj9 (line 216800, sense 1)
+写本	xiěběn	handwritten copy of a book	attested	cedict	cedict.js:33459 sense 1
 冰糖	bīngtáng	crystal sugar	attested	cedict	cedict.js:12602 sense 1
 冷淘	lěngtáo	boiled dough food eaten cold	attested	moe	/16949/heteronyms/0/definitions/0
+冷金笺	lěngjīnjiān	letter paper dusted all over with gold	attested	moe	/17017/heteronyms/0/definitions/0
 冻豆腐	dòngdòufu	tofu that has been frozen	plausible	moe	/17144/heteronyms/0/definitions/0
 净瓶	jìngpíng	water bottle a monk washes his hands with	attested	moe	/85574/heteronyms/0/definitions/0
 凤冠	fèngguān	phoenix coronet worn by imperial wives and concubines	attested	kaikki	en-鳳冠-zh-noun-G738ZBnV (line 145079, sense 1)
 凳子	dèngzi	stool	attested	cedict	cedict.js:12927 sense 1
 凿	záo	(bound form) chisel	attested	cedict	cedict.js:112293 sense 1
 刀币	dāobì	knife money (bronze, knife-shaped commodity money used during the Zhou dynasty)	attested	kaikki	en-刀幣-zh-noun-NlwQFI6T (line 145083, sense 1)
+刀鞘	dāoqiào	scabbard	attested	cedict	cedict.js:13317 sense 1
 刺绣	cìxiù	embroidery	attested	cedict	cedict.js:14195 sense 2
 剃刀	tìdāo	razor	attested	cedict	cedict.js:14253 sense 1
 剑	jiàn	double-edged sword	attested	cedict	cedict.js:14923 sense 1
 剔红	tīhóng	carved red lacquer	attested	moe	/19193/heteronyms/0/definitions/0
 剪刀	jiǎndāo	scissors	attested	cedict	cedict.js:14595 sense 1
+剪纸	jiǎnzhǐ	papercutting (Chinese folk art)	attested	cedict	cedict.js:14619 sense 1
 勺	sháo	ladle	attested	cedict	cedict.js:15804 sense 2
 包子	bāozi	baozi; bao (steamed stuffed bun)	attested	cedict	cedict.js:15886 sense 1
 包袱	bāofu	wrapping cloth	attested	cedict	cedict.js:15948 sense 1
@@ -40,7 +49,11 @@ word	pinyin	sense	period	source	ref
 匜	yí	yi (a kind of bronze gourd-shaped vessel for holding water)	attested	kaikki	en-匜-zh-character-wdzJ6zCK (line 2626, sense 1)
 卣	yǒu	an ancient lidded bronze vessel used to store wine offerings during rituals	attested	kaikki	en-卣-zh-character-hIcQwPHn (line 2735, sense 1)
 卤水	lǔshuǐ	brine	attested	cedict	cedict.js:122584 sense 1
+印版	yìnbǎn	printing plate	attested	cedict	cedict.js:17526 sense 1
+卷轴	juànzhóu	scroll (book or painting)	attested	cedict	cedict.js:17687 sense 1
+历日	lìrì	almanac	attested	kaikki	en-曆日-zh-noun-QJ4KMzvX (line 106399, sense 1)
 古琴	gǔqín	guqin or qin, a long zither with seven strings, plucked with the fingers	attested	cedict	cedict.js:18822 sense 1
+告示	gàoshi	announcement	attested	cedict	cedict.js:20754 sense 1
 咸肉	xiánròu	salt-cured meat	plausible	cedict	cedict.js:122600 sense 2
 咸鱼	xiányú	salted fish	attested	cedict	cedict.js:122604 sense 1
 咸鸭蛋	xiányādàn	salted duck egg	plausible	cedict	cedict.js:122606 sense 1
@@ -51,16 +64,19 @@ word	pinyin	sense	period	source	ref
 围裙	wéiqún	apron	attested	cedict	cedict.js:24430 sense 1
 圈	juàn	livestock enclosure; pen; fold; sty		cedict	cedict.js:24035 sense 1
 土炕	tǔkàng	heated brick common bed	attested	cedict	cedict.js:24698 sense 1
+地图	dìtú	map	attested	cedict	cedict.js:24879 sense 1
 坛	tán	earthen jar	attested	cedict	cedict.js:26593 sense 4
 坩埚	gānguō	crucible	attested	cedict	cedict.js:25286 sense 1
 坯	pī	unfired brick, tile or pottery	attested	cedict	cedict.js:25293 sense 2
 埙	xūn	xun; egg-shaped flute made of clay or ceramic	attested	kaikki	en-塤-zh-character-QOSoq4BV (line 4866, sense 1)
+墨	mò	ink stick	attested	cedict	cedict.js:26474 sense 1
 夏布	xiàbù	ramie cloth for summer clothes	attested	zhwiki	zh-夏布-zh-noun-mLq8uQ7K (line 194126, sense 1)
 夜壶	yèhú	chamber pot	attested	cedict	cedict.js:27389 sense 1
 大麻	dàmá	hemp (Cannabis sativa)	attested	cedict	cedict.js:28475 sense 1
 太师椅	tàishīyǐ	Grand Preceptor armchair (a traditional wooden armchair with a wide seat)	attested	kaikki	en-太師椅-zh-noun-Yc7nm~-c (line 200827, sense 1)
 头巾	tóujīn	cloth head covering worn by men in ancient times	attested	cedict	cedict.js:118277 sense 1
 夹缬	jiáxié	cloth dyed between two carved boards	attested	moe	/36951/heteronyms/0/definitions/0
+契约	qìyuē	contract	attested	cedict	cedict.js:29417 sense 2
 奶皮	nǎipí	skin formed on boiled milk	plausible	kaikki	en-奶皮-zh-noun-E0EIdN0A (line 143791, sense 1)
 宝剑	bǎojiàn	(double-edged) sword (esp. a valuable or famous one)	attested	cedict	cedict.js:33565 sense 1
 寒具	hánjù	thin twisted dough fried in oil	attested	moe	/42220/heteronyms/0/definitions/0
@@ -77,6 +93,7 @@ word	pinyin	sense	period	source	ref
 布袜	bùwà	cloth socks	attested	zhwiki	zh-布襪-zh-noun-jKgeb9jj (line 30804, sense 1)
 布鞋	bùxié	cloth shoes	plausible	cedict	cedict.js:37005 sense 1
 帐篷	zhàngpeng	tent	plausible	cedict	cedict.js:37234 sense 1
+帐簿	zhàngbù	variant of 账簿[zhang4 bu4]	attested	cedict	cedict.js:37236 sense 1
 帛书	bóshū	silk manuscript	attested	kaikki	en-帛書-zh-noun-PC0x82sC (line 96810, sense 1)
 帛画	bóhuà	painting on silk	plausible	cedict	cedict.js:37139 sense 1
 带钩	dàigōu	belt hook	attested	kaikki	en-帶鉤-zh-noun-4T02ztbP (line 155449, sense 1)
@@ -102,6 +119,7 @@ word	pinyin	sense	period	source	ref
 手镯	shǒuzhuó	bracelet	attested	cedict	cedict.js:44275 sense 1
 扑满	pūmǎn	clay money box with one slit	attested	moe	/64456/heteronyms/0/definitions/0
 托盘	tuōpán	tray	attested	cedict	cedict.js:44758 sense 1
+折扇	zhéshàn	folding fan	attested	cedict	cedict.js:45455 sense 1
 披帛	pībó	long silk scarf worn over the shoulders	attested	moe	/58865/heteronyms/0/definitions/0
 抹胸	mòxiōng	old feminine garment, covering chest and abdomen	attested	cedict	cedict.js:45636 sense 1
 拍板	pāibǎn	wooden clappers (percussion instrument)	attested	cedict	cedict.js:46014 sense 1
@@ -132,6 +150,7 @@ word	pinyin	sense	period	source	ref
 杏子	xìngzi	apricot	attested	cedict	cedict.js:55818 sense 1
 松子	sōngzǐ	pine nut	attested	cedict	cedict.js:56273 sense 1
 松木	sōngmù	pine wood		cedict	cedict.js:56283 sense 1
+松烟	sōngyān	pine soot	attested	kaikki	en-松煙-zh-noun-bYJ1IYrU (line 184631, sense 1)
 枇杷	pípa	loquat fruit	attested	cedict	cedict.js:56386 sense 2
 枕头	zhěntou	pillow	attested	cedict	cedict.js:56427 sense 1
 果子	guǒzi	fruit	attested	cedict	cedict.js:56533 sense 1
@@ -185,6 +204,7 @@ word	pinyin	sense	period	source	ref
 椒酒	jiāojiǔ	wine steeped with pepper	attested	moe	/75943/heteronyms/0/definitions/0
 椰子	yēzi	a coconut	attested	cedict	cedict.js:58141 sense 2
 楠木	nánmù	Phoebe zhennan		cedict	cedict.js:58271 sense 1
+楮	chǔ	Broussonetia kasinoki	attested	cedict	cedict.js:58316 sense 1
 楸	qiū	Manchurian catalpa (Catalpa bungei)	attested	kaikki	en-楸-zh-character-qC6jTq1v (line 10761, sense 1)
 楼船	lóuchuán	ship with several decks	attested	cedict	cedict.js:58826 sense 1
 榆木	yúmù	elm		cedict	cedict.js:58420 sense 1
@@ -203,6 +223,7 @@ word	pinyin	sense	period	source	ref
 步摇	bùyáo	dangling ornament worn by women	attested	cedict	cedict.js:60339 sense 1
 比甲	bǐjiǎ	long sleeveless jacket	attested	moe	/79672/heteronyms/0/definitions/0
 毛皮	máopí	fur		cedict	cedict.js:61388 sense 1
+毛笔	máobǐ	writing brush	attested	cedict	cedict.js:61392 sense 1
 毡	zhān	felt (fabric)	attested	cedict	cedict.js:61496 sense 1
 毡帽	zhānmào	felt hat	attested	kaikki	en-氈帽-zh-noun-0By6ANIe (line 116906, sense 1)
 毡笠	zhānlì	felt hat	attested	kaikki	en-氈笠-zh-noun-0By6ANIe (line 116907, sense 1)
@@ -217,7 +238,9 @@ word	pinyin	sense	period	source	ref
 汤饼	tāngbǐng	boiled dough in soup, like noodle soup	attested	moe	/86796/heteronyms/0/definitions/0
 油布	yóubù	tarpaulin	attested	cedict	cedict.js:63298 sense 1
 油桐	yóutóng	Chinese wood-oil tree (Vernicia fordii)	plausible	cedict	cedict.js:63307 sense 1
+油纸	yóuzhǐ	oilpaper	attested	cedict	cedict.js:63342 sense 1
 油饼	yóubǐng	deep-fried doughcake	attested	cedict	cedict.js:63367 sense 1
+法帖	fǎtiè	model calligraphy	attested	kaikki	en-法帖-zh-noun-Wpp6Nw2v (line 207941, sense 1)
 泡桐	pāotóng	Paulownia (genus)	attested	cedict	cedict.js:63726 sense 1
 泥人	nírén	clay figurine	attested	cedict	cedict.js:63909 sense 1
 泥菩萨	nípúsà	clay Bodhisattva	attested	cedict	cedict.js:63946 sense 1
@@ -263,7 +286,9 @@ word	pinyin	sense	period	source	ref
 牛	niú	ox		cedict	cedict.js:71250 sense 1
 牛乳	niúrǔ	cow's milk	attested	cedict	cedict.js:71254 sense 1
 牛栏	niúlán	cattle pen		cedict	cedict.js:71283 sense 1
+牛皮	niúpí	cowhide	attested	cedict	cedict.js:71299 sense 1
 牛肉	niúròu	beef	attested	cedict	cedict.js:71308 sense 1
+牛角	niújiǎo	cow horn	attested	cedict	cedict.js:71328 sense 1
 牛车	niúchē	oxcart	attested	kaikki	en-牛車-zh-noun-vpkzBAa3 (line 57725, sense 1)
 犁铧	líhuá	plowshare	attested	cedict	cedict.js:71708 sense 1
 独轮车	dúlúnchē	wheelbarrow	attested	cedict	cedict.js:72378 sense 1
@@ -292,6 +317,7 @@ word	pinyin	sense	period	source	ref
 生姜	shēngjiāng	fresh ginger	attested	cedict	cedict.js:74224 sense 1
 生铁	shēngtiě	pig iron	attested	cedict	cedict.js:74245 sense 1
 画舫	huàfǎng	decorated pleasure boat	attested	cedict	cedict.js:74959 sense 1
+画轴	huàzhóu	scroll painting	attested	cedict	cedict.js:74965 sense 2
 白土	báitǔ	white potter's clay; kaolin; china clay	attested	kaikki	en-白土-zh-noun-BOWM-Np1 (line 35867, sense 2)
 白布	báibù	plain white cloth	attested	cedict	cedict.js:76193 sense 1
 白瓷	báicí	white porcelain, best known from Dingzhou, Jingdezhen and Fujian	attested	moe	/98808/heteronyms/0/definitions/0
@@ -303,7 +329,14 @@ word	pinyin	sense	period	source	ref
 白酒	báijiǔ	quickly brewed cloudy white wine	attested	moe	/99006/heteronyms/0/definitions/0
 百炼钢	bǎiliàngāng	high-grade well-tempered steel	attested	cedict	cedict.js:76670 sense 1
 百衲衣	bǎinàyī	heavily patched garment; patchy garment	plausible	kaikki	en-百衲衣-zh-noun-vM6zBgqq (line 248677, sense 2)
+皮囊	pínáng	leather bag	attested	cedict	cedict.js:76887 sense 1
+皮带	pídài	leather belt	attested	cedict	cedict.js:76900 sense 2
+皮帽	pímào	fur cap; fur hat	attested	kaikki	en-皮帽-zh-noun-f21LVuSq (line 324418, sense 1)
+皮箱	píxiāng	leather suitcase	attested	cedict	cedict.js:76926 sense 1
+皮纸	pízhǐ	tough paper of bark fibre	attested	moe	/99767/heteronyms/0/definitions/0
 皮蛋	pídàn	century egg; preserved egg	plausible	cedict	cedict.js:76940 sense 1
+皮革	pígé	leather	attested	cedict	cedict.js:76955 sense 1
+皮靴	píxuē	leather shoe	attested	kaikki	en-皮靴-zh-noun-vECOeW7z (line 258335, sense 1)
 盉	hé	bronze vessel with a lid, spout, handle, and three or four legs, used to hold and warm wine or water	plausible	kaikki	en-盉-zh-character-DHuM0UeL (line 15081, sense 1)
 盒子	hézi	box; case	attested	cedict	cedict.js:77046 sense 1
 盖头	gàitóu	cover		cedict	cedict.js:95122 sense 1
@@ -317,6 +350,7 @@ word	pinyin	sense	period	source	ref
 石臼	shíjiù	stone mortar	attested	kaikki	en-石臼-zh-noun-1U8hDdvq (line 177780, sense 1)
 砂锅	shāguō	earthenware pot	attested	cedict	cedict.js:79000 sense 2
 砖	zhuān	brick	attested	cedict	cedict.js:79715 sense 1
+砚	yàn	ink-stone	attested	cedict	cedict.js:79381 sense 1
 砧板	zhēnbǎn	cutting board; chopping block	plausible	cedict	cedict.js:79087 sense 1
 碗	wǎn	bowl	attested	cedict	cedict.js:79461 sense 1
 碟子	diézi	small dish	attested	cedict	cedict.js:79478 sense 2
@@ -335,12 +369,16 @@ word	pinyin	sense	period	source	ref
 竹笋	zhúsǔn	bamboo shoot	attested	cedict	cedict.js:82371 sense 1
 竹筏	zhúfá	bamboo raft (flat structure that floats on water and is used for transport)	attested	kaikki	en-竹筏-zh-noun-wfwLuOD~ (line 185362, sense 1)
 竹筐	zhúkuāng	square basket woven of bamboo strips	attested	zhwiki	zh-竹筐-zh-noun-ii32PDUm (line 284370, sense 1)
+竹简	zhújiǎn	bamboo slips (used for writing on in ancient times)	attested	cedict	cedict.js:82383 sense 1
 竹篙	zhúgāo	bamboo pole (used to punt a boat)	attested	cedict	cedict.js:82380 sense 1
 竹篮	zhúlán	bamboo basket	attested	kaikki	en-竹籃-zh-noun-F9LkyUN0 (line 187003, sense 1)
+竹纸	zhúzhǐ	paper made of bamboo	attested	moe	/107230/heteronyms/0/definitions/0
 笊篱	zhàoli	strainer (made of bamboo, wicker, or wire)	attested	cedict	cedict.js:82430 sense 1
 笋干	sǔngān	dried bamboo shoots	attested	kaikki	en-筍乾-zh-noun-jWJvDJ33 (line 103042, sense 1)
 笙	shēng	sheng, a free reed wind instrument with vertical bamboo pipes	attested	cedict	cedict.js:82482 sense 1
 笛子	dízi	bamboo flute	attested	cedict	cedict.js:82491 sense 1
+符箓	fúlù	(Taoism) talisman in the form of a painting of symbols thought to have magical powers	attested	cedict	cedict.js:82520 sense 1
+笺纸	jiānzhǐ	letter paper; writing paper	attested	kaikki	en-箋紙-zh-noun-b8IH4H1M (line 288420, sense 1)
 筛子	shāizi	sieve	attested	cedict	cedict.js:83168 sense 1
 筝	zhēng	zither	attested	kaikki	en-箏-zh-character-zyPRMoky (line 16547, sense 1)
 筲箕	shāojī	bamboo basket for rice-washing	attested	cedict	cedict.js:82846 sense 1
@@ -350,6 +388,7 @@ word	pinyin	sense	period	source	ref
 箬	ruò	(bamboo)		cedict	cedict.js:82997 sense 1
 箬笠	ruòlì	Asian conical hat made from interwoven thin strips and leaves of large-leaved bamboo (Indocalamus tessellatus)	attested	kaikki	en-箬笠-zh-noun-N6yf5coX (line 116232, sense 1)
 箭杆	jiàngǎn	arrow shaft	attested	cedict	cedict.js:82999 sense 1
+箭袋	jiàndài	bag for arrows	attested	moe	/108005/heteronyms/0/definitions/0
 箭镞	jiànzú	arrowhead	attested	cedict	cedict.js:83007 sense 1
 箸	zhù	(literary) chopsticks	attested	cedict	cedict.js:83025 sense 1
 篦子	bìzi	fine-toothed bamboo comb	attested	moe	/108233/heteronyms/0/definitions/0
@@ -386,6 +425,10 @@ word	pinyin	sense	period	source	ref
 纨扇	wánshàn	round silk fan	attested	cedict	cedict.js:84410 sense 1
 纨绔	wánkù	silk trousers	attested	kaikki	en-紈絝-zh-noun-wBVsRsJo (line 75937, sense 1)
 纱帐	shāzhàng	gauze bed curtain against mosquitoes	attested	moe	/109779/heteronyms/0/definitions/0
+纸伞	zhǐsǎn	paper umbrella; oilpaper umbrella	attested	kaikki	en-紙傘-zh-noun-jJHi6T3Q (line 313672, sense 1)
+纸浆	zhǐjiāng	paper pulp	plausible	cedict	cedict.js:84636 sense 1
+纸钱	zhǐqián	ritual money made of paper burnt for the Gods or the dead	attested	cedict	cedict.js:84660 sense 1
+纸鸢	zhǐyuān	kite	attested	cedict	cedict.js:84666 sense 1
 纺车	fǎngchē	spinning wheel	attested	cedict	cedict.js:84739 sense 1
 练	liàn	(literary) white silk	attested	cedict	cedict.js:86335 sense 6
 织机	zhījī	loom	attested	cedict	cedict.js:86718 sense 1
@@ -409,6 +452,7 @@ word	pinyin	sense	period	source	ref
 缕	lǚ	thread	attested	cedict	cedict.js:86520 sense 2
 编钟	biānzhōng	set of bells (old Chinese music instrument)	attested	cedict	cedict.js:86281 sense 1
 缫车	sāochē	wheel for reeling silk	attested	moe	/112467/heteronyms/0/definitions/0
+缰绳	jiāngshéng	reins	attested	cedict	cedict.js:117581 sense 1
 缸	gāng	vat	attested	cedict	cedict.js:86961 sense 2
 罐子	guànzi	jar	attested	cedict	cedict.js:87026 sense 1
 罗	luó	gauze	attested	cedict	cedict.js:87183 sense 1
@@ -420,8 +464,11 @@ word	pinyin	sense	period	source	ref
 羊头	yángtóu	sheep's head	attested	cedict	cedict.js:87417 sense 1
 羊奶	yángnǎi	sheep's milk	plausible	cedict	cedict.js:87365 sense 1
 羊毛	yángmáo	wool; fleece	attested	cedict	cedict.js:87372 sense 1
+羊皮	yángpí	sheepskin	attested	cedict	cedict.js:87387 sense 1
 羊肉	yángròu	mutton	attested	cedict	cedict.js:87393 sense 1
 羹	gēng	thick soup	attested	cedict	cedict.js:87803 sense 1
+羽扇	yǔshàn	feather fan	attested	kaikki	en-羽扇-zh-noun-Me~EmxI5 (line 215246, sense 1)
+羽毛	yǔmáo	feather	attested	cedict	cedict.js:87817 sense 1
 老酒	lǎojiǔ	wine, esp. Shaoxing wine	attested	cedict	cedict.js:88328 sense 1
 耙	pá	a rake	attested	cedict	cedict.js:88556 sense 1
 耳环	ěrhuán	earring	attested	cedict	cedict.js:88618 sense 1
@@ -429,6 +476,7 @@ word	pinyin	sense	period	source	ref
 肉酱	ròujiàng	minced meat sauce	attested	cedict	cedict.js:89425 sense 1
 胆瓶	dǎnpíng	long-necked vase shaped like a hanging gall	attested	moe	/117763/heteronyms/0/definitions/0
 胡饼	húbǐng	a baked cake of wheat flour usually topped with sesame	attested	kaikki	en-胡餅-zh-noun-fk~j6pJL (line 82900, sense 1)
+胶	jiāo	glue; gum	attested	cedict	cedict.js:90786 sense 1
 脯	fǔ	dried meat	attested	cedict	cedict.js:90319 sense 1
 腊八粥	làbāzhōu	Laba congee, ceremonial rice porridge dish eaten on the 8th day of the 12th month in the Chinese calendar	attested	cedict	cedict.js:91011 sense 1
 腊肉	làròu	meat that has been cured and air-dried in the cold (esp. during the 12th lunar month)	attested	cedict	cedict.js:91014 sense 1
@@ -474,9 +522,11 @@ word	pinyin	sense	period	source	ref
 茶饼	chábǐng	dried tea leaves pressed into the shape of a disc	plausible	kaikki	en-茶餅-zh-noun-pAFLLuXU (line 137935, sense 1)
 草席	cǎoxí	straw mat	attested	cedict	cedict.js:93638 sense 1
 草棉	cǎomián	Levant cotton	attested	kaikki	en-草棉-zh-noun-ltOYkmFu (line 268854, sense 1)
+草纸	cǎozhǐ	rough straw paper	attested	cedict	cedict.js:93622 sense 1
 荔枝	lìzhī	litchi or lychee fruit (Litchi chinensis Sonn.)	attested	cedict	cedict.js:93715 sense 1
 荞麦	qiáomài	buckwheat	attested	cedict	cedict.js:95344 sense 1
 荠菜	jìcài	shepherd's purse (Capsella bursa-pastoris)	attested	cedict	cedict.js:95669 sense 1
+药方	yàofāng	prescription	attested	cedict	cedict.js:95919 sense 1
 药罐	yàoguàn	pot for decocting herbal medicine	attested	cedict	cedict.js:95942 sense 1
 药酒	yàojiǔ	medicinal liquor; tincture	attested	kaikki	en-藥酒-zh-noun-bETG9eNq (line 91747, sense 1)
 荷包	hébāo	embroidered pouch for carrying loose change etc	plausible	cedict	cedict.js:93728 sense 1
@@ -537,6 +587,7 @@ word	pinyin	sense	period	source	ref
 褐	hè	coarse hemp cloth	attested	cedict	cedict.js:98599 sense 3
 褡裢	dālian	cloth pouch open in the middle, forming two bags	attested	cedict	cedict.js:98660 sense 1
 襕衫	lánshān	scholar's gown of fine white cloth	attested	moe	/127820/heteronyms/0/definitions/0
+角弓	jiǎogōng	bow decorated with animal horns	attested	cedict	cedict.js:99544 sense 1
 觚	gū	tall bronze wine vessel with a slender body, wide trumpeted mouth, and round base, frequently with ridges	attested	kaikki	en-觚-zh-character-iONwcJ-k (line 20985, sense 1)
 豆油	dòuyóu	soy bean oil	attested	cedict	cedict.js:102043 sense 1
 豆浆	dòujiāng	soy milk	attested	cedict	cedict.js:102047 sense 1
@@ -547,6 +598,7 @@ word	pinyin	sense	period	source	ref
 豆豉	dòuchǐ	black bean	attested	cedict	cedict.js:102085 sense 1
 豆酱	dòujiàng	fermented bean paste; miso	attested	kaikki	en-豆醬-zh-noun-Uo3tfBF~ (line 133171, sense 1)
 豌豆	wāndòu	pea (Pisum sativum)	attested	cedict	cedict.js:102105 sense 1
+蹴鞠	cùjū	cuju, ancient Chinese football (soccer)	attested	cedict	cedict.js:104917 sense 1
 车轮	chēlún	wheel	attested	cedict	cedict.js:105214 sense 1
 轿子	jiàozi	sedan chair	attested	cedict	cedict.js:106065 sense 1
 道袍	dàopáo	Taoist robe	attested	cedict	cedict.js:108148 sense 1
@@ -645,6 +697,7 @@ word	pinyin	sense	period	source	ref
 锯	jù	a saw	attested	cedict	cedict.js:111380 sense 1
 镰刀	liándāo	sickle	attested	cedict	cedict.js:112031 sense 1
 门帘	ménlián	door curtain; portière	attested	kaikki	en-門簾-zh-noun-SJagST5F (line 108507, sense 1)
+门神	ménshén	door god	attested	cedict	cedict.js:112661 sense 1
 陈皮	chénpí	dried tangerine peel (used in cuisine and traditional Chinese medicine)	attested	cedict	cedict.js:114488 sense 1
 陶器	táoqì	pottery; earthenware	attested	kaikki	en-陶器-zh-noun-vQDU0rVU (line 28611, sense 1)
 陶土	táotǔ	potter's clay		cedict	cedict.js:114539 sense 1
@@ -658,6 +711,7 @@ word	pinyin	sense	period	source	ref
 青铜	qīngtóng	bronze (alloy of copper 铜 and tin 锡[xi1])	attested	cedict	cedict.js:117046 sense 1
 面	miàn	flour	attested	cedict	cedict.js:117316 sense 7
 面条	miàntiáo	noodles	attested	cedict	cedict.js:122865 sense 1
+鞭子	biānzi	whip	attested	cedict	cedict.js:117556 sense 1
 韭菜	jiǔcài	garlic chives (Allium tuberosum), aka Chinese chives	attested	cedict	cedict.js:117679 sense 1
 风箱	fēngxiāng	bellows	attested	cedict	cedict.js:118795 sense 1
 食盒	shíhé	wooden box for carrying food	attested	moe	/154187/heteronyms/0/definitions/0
@@ -673,6 +727,7 @@ word	pinyin	sense	period	source	ref
 马桶	mǎtǒng	chamber pot	attested	cedict	cedict.js:119984 sense 1
 马衔	mǎxián	bit	attested	cedict	cedict.js:120108 sense 1
 马镫	mǎdèng	stirrup	attested	cedict	cedict.js:120110 sense 1
+马鞍	mǎ'ān	saddle	attested	cedict	cedict.js:120122 sense 1
 骨朵	gǔduǒ	club (ancient stick-like weapon with a melon-shaped enlargement at the tip)	attested	cedict	cedict.js:120686 sense 1
 高粱	gāoliáng	sorghum	attested	cedict	cedict.js:121189 sense 1
 鱼	yú	fish		cedict	cedict.js:121709 sense 1
@@ -689,11 +744,13 @@ word	pinyin	sense	period	source	ref
 鸡蛋	jīdàn	hen's egg	plausible	cedict	cedict.js:115725 sense 2
 鸭蛋	yādàn	duck egg	attested	kaikki	en-鴨蛋-zh-noun-CbxHm-~7 (line 115216, sense 1)
 鹿	lù	deer		cedict	cedict.js:122677 sense 1
+鹿皮	lùpí	deerskin	attested	kaikki	en-鹿皮-zh-noun-qAkvZfAz (line 154706, sense 1)
 鹿肉	lùròu	venison	attested	cedict	cedict.js:122687 sense 1
 鹿脯	lùfǔ	dried venison	attested	moe	/158917/heteronyms/0/definitions/0
 麦芽	màiyá	malt	attested	cedict	cedict.js:122815 sense 1
 麻布	mábù	linen cloth; hemp cloth	attested	kaikki	en-麻布-zh-noun-GYo3u0Ds (line 32253, sense 1)
 麻油	máyóu	sesame oil	attested	cedict	cedict.js:122909 sense 1
+麻纸	mázhǐ	paper of hemp fibre	attested	moe	/159203/heteronyms/0/definitions/0
 麻线	máxiàn	thread twisted from hemp	attested	moe	/159206/heteronyms/0/definitions/0
 麻绳	máshéng	rope made of hemp, flax, jute, etc.	attested	kaikki	en-麻繩-zh-noun-0y4I2OVu (line 157992, sense 1)
 麻衣	máyī	hemp garment	attested	cedict	cedict.js:122936 sense 1
@@ -706,5 +763,6 @@ word	pinyin	sense	period	source	ref
 黄铜	huángtóng	brass (alloy of copper 铜[tong2] and zinc 锌[xin1])	attested	cedict	cedict.js:123207 sense 1
 黍米	shǔmǐ	husked proso millet grain	attested	kaikki	en-黍米-zh-noun-i~ijv4Ej (line 209100, sense 1)
 鼎	dǐng	ancient cooking cauldron with two looped handles and three or four legs	attested	cedict	cedict.js:123859 sense 1
+鼓	gǔ	drum	attested	cedict	cedict.js:123886 sense 1
 龙团	lóngtuán	round cakes of tribute tea stamped with a dragon	attested	moe	/160620/heteronyms/0/definitions/0
 龙袍	lóngpáo	dragon robe	attested	cedict	cedict.js:124295 sense 1

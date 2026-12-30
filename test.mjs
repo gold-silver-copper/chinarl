@@ -464,7 +464,7 @@ test('the tour shows many different places', () => {
 
 const L = new Function(`${source}
 ;return { LEDGER, TYPES, LEXICON, RULES, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
-const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood'];
+const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
 
@@ -577,7 +577,7 @@ test('nothing made that could be carried off stands alone in the open', () => {
   // What is planted or built where it stands is what other things stand by: flags,
   // tents, great bronzes, figures, instruments on their stands, and what a trade
   // makes where it is (the salt in its pans).
-  const planted = new Set(['banner', 'streamer', 'tent', 'ding', 'statue', 'bell', 'instrument', 'ox', 'furnace', 'hearth', 'kiln', 'figure', 'machine', 'lantern', 'signboard', 'boat', 'raft', 'stone', 'slag', 'rust']);
+  const planted = new Set(['banner', 'streamer', 'tent', 'ding', 'statue', 'bell', 'instrument', 'ox', 'furnace', 'hearth', 'kiln', 'figure', 'machine', 'lantern', 'signboard', 'boat', 'raft', 'drum', 'stone', 'slag', 'rust']);
   for (const w of worlds) {
     const alone = [];
     for (const [i, { lot }] of w.lives.goods) {

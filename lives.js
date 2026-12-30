@@ -30,7 +30,7 @@ function answers(goal) {
 class Lives {
   // (`outset` is the place that I shall begin from.)
   constructor(world, outset) {
-    Object.assign(this, { world, p: world.places, seed: world.seed, outset, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map() });
+    Object.assign(this, { world, p: world.places, seed: world.seed, outset, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), arts: new Map(), folk: new Map() });
     this.season = SEASONS[hash(this.seed, 111, 0) % 4];
     const { places } = world, city = places.sites[0];
     this.been = world.joined(...world.near(...city.gate), false);
@@ -170,10 +170,14 @@ class Lives {
   }
 
   // What is anybody's work is done wherever there are the tools. A greater art is
-  // known in some countries and not in others, and there to those whose work it is.
+  // known in some countries and not in others, and there to those whose work it is;
+  // but of every kind of work each country knows two of the greater arts.
   knows(shop, rule) {
     if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
-    return rule.art === 2 && !!shop.home?.works.has(rule.do) && chance(this.seed, 114, rule.n, Math.floor(shop.home.spot.region * 1e6)) < 0.4;
+    if (rule.art > 2 || !shop.home?.works.has(rule.do)) return false;
+    const id = `${rule.do} ${shop.home.spot.region}`, luck = r => chance(this.seed, 114, r.n, Math.floor(shop.home.spot.region * 1e6));
+    if (!this.arts.has(id)) this.arts.set(id, RULES.filter(r => r.art === 2 && r.do === rule.do).sort((a, b) => luck(a) - luck(b)).filter((r, k) => k < 2 || luck(r) < 0.4));
+    return this.arts.get(id).includes(rule);
   }
 
   // The tiles of all the roads, by number, and those next to each on a road.
@@ -325,7 +329,8 @@ class Lives {
       const word = offer.raw?.word ?? type.key;
       // (What everybody needs is liked alike in every country; the rest is not.)
       const taste = type.tags.has('everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
-      const much = taste * Math.exp(-offer.far / (60 + 50 * who.wealth)) / (1 + shy * (had.get(word) ?? 0));
+      // (What is precious is carried far; and who knows a greater art lives by it.)
+      const much = taste * (made ? 3 ** Math.max(offer.way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / ((60 + 50 * who.wealth) * (1 + 0.7 * type.dear))) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }

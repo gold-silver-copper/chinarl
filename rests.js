@@ -8,7 +8,7 @@
 // walls (the bed by the stove, for its warmth), and the furniture that makes each (`*` is all of a store of
 // catalogue.js). What is `with` belongs to whatever is named before it.
 const QUARTERS_ = `
-  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel 印版 竹帘 wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm 算 boat oar 桅 笼 窝 statue stele *boats *mine
+  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm pulp 算 boat oar 桅 笼 窝 statue stele *boats *mine
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
   bed     bed 炕 榻
   chest   chest 柜 书柜 珠 jade *ladies *jewels *palace
@@ -91,16 +91,6 @@ const RESTS_ = `
   abacus,tally                                      desk,table,shelf,chest,work        stall
   cage                                              work,store                         stall
   music                                             desk,altar,table,shelf,chest,work,rack stall
-  // Of hide.
-  hide                                              work,store                         cabin,barn,furrier,saddler,butcher
-  leather,glue,horn,soot                            work,store                         -
-  saddle,bridle,whip                                store,rack,work,chest              stables
-  bag,sheath,quiver                                 chest,rack,shelf,store,bed         stall
-  drum                                              altar,shelf,work,desk              -
-  // Of paper.
-  paper,oilpaper                                    desk,shelf,work,store              -
-  talisman,papermoney                               altar,desk,shelf,work,table        stall,censer
-  notepaper,papercut,writing,book,model,scroll,almanac,scripture,painting,slips,printblock,brush,ink,doorgod desk,shelf,table,chest,altar,work,bed stall
   wear,veil,linen,fan,toy                                chest,bed,shelf,work,rack,desk     bathhouse,stall
   bedding,felt                                      bed,chest,shelf,work,table         inn,stall
   tent                                              store,chest,shelf,work             fold,byre,fire,well
@@ -121,6 +111,7 @@ const RESTS_ = `
   // Of catalogue.js.
   柴,hay                                            -                                  home,inn,cabin,hut,stables,saltern,cookhouse
   timber                                            work                               carpenter,minehouse,shipwright,boatyard,cabin
+  hide                                              -                                  cabin,barn,furrier
   stele,statue                                      -                                  mason
   // And all that is only asked for as goods.
   staple                                            store,hearth,shelf,work,table     -

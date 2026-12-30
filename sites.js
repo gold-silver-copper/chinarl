@@ -183,7 +183,7 @@ const SITES = {
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
           // Stalls in rows, with lanes between them.
-          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['medicine', '?book', '?chinaware', 'creel', '?tea', '?writing', '?notepaper', '?crock', '?umbrella', '?fan', '珠', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['medicine', 'book', '?chinaware', 'creel', '?tea', 'painting', '?crock', '?umbrella', '?fan', '珠', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');

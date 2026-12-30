@@ -514,6 +514,7 @@ const THINGS_ = `
   // About the house.
   door:门      mén    door               f0a060 hides
   gate:门      mén    gate               f0a060 -
+  book:书      shū    books              e8d8a8 blocks
   pillar:柱    zhù    pillar             e06050 blocks
   throne:座    zuò    throne             ffd840 blocks
   // Out of doors.
@@ -525,12 +526,14 @@ const THINGS_ = `
   // Holy things.
   buddha:佛    fó     Buddha             ffe070 blocks
   pagoda:塔    tǎ     pagoda             fff0b0 blocks,hides
+  scripture:经 jīng   scripture          f0e0a8 blocks
   // And the dead.
   grave:坟     fén    grave_mound        98a088 blocks
   stele:碑     bēi    stone_tablet       b8c0c8 blocks
   bones:骨     gǔ     bones              e8e8d8 -
   bars:牢      láo    prison_bars        9098a8 blocks
   // What people make, and what they make it with; and what is left of it.
+  pulp:浆      jiāng  paper_pulp         e8e8d8 blocks
   stump:桩     zhuāng stump              a08060 -
   scales:秤    chèng  scales             e0c070 -
   statue:雕    diāo   carving            d0ccc8 blocks
@@ -566,21 +569,42 @@ const THINGS_ = `
   佩               pèi    girdle_pendant           g      -          jewels,tomb
   璎               yīng   bead_necklace            r      -          jewels
   // For the scholar.
+  writing_brush:笔 bǐ     writing_brush            e0c0a0 -          study
+  ink:墨           mò     ink_stick                505868 -          study
+  inkstone:砚      yàn    inkstone                 7880a0 -          study
+  paper:纸         zhǐ    paper                    ffffff blocks     study
+  painting:画      huà    painting                 f0e0c0 blocks     study
   chessboard:棋    qí     chessboard               e8e0d0 blocks     study
+  卷               juàn   scroll                   y      -          study,temple
+  册               cè     bamboo_book              y      -          study,tomb
+  简               jiǎn   bamboo_slips             y      -          study,tomb
+  帖               tiè    model_calligraphy        w      -          study
+  笺               jiān   fine_notepaper           p      -          study
   弈               yì     game_of_go               w      blocks     study
   骰               tóu    dice                     w      -          games
+  幛               zhàng  hanging_scroll           r      -          study
   // To play on.
+  drum:鼓          gǔ     drum                     e86850 blocks     music
   磬               qìng   stone_chime              c      blocks     music,temple,tomb
   // To fight with.
   shield:盾        dùn    shield                   b08860 -          weapons
+  鞘               qiào   scabbard                 k      -          weapons
+  韬               tāo    bow-case                 n      -          weapons,hunt
   // For fields and beasts.
+  saddle:鞍        ān     saddle                   d08850 blocks     tack
+  鞭               biān   whip                     n      -          tack
+  缰               jiāng  bridle_rope              n      -          tack
+  辔               pèi    reins                    n      -          tack
+  鞯               jiān   saddle_blanket           r      -          tack
   // For the river and the hunt.
   creel:篓         lǒu    fish_basket              c8b078 -          boats
   罾               zēng   lift_net                 w      blocks     boats
   笱               gǒu    fish_trap                y      -          boats
+  hide:皮          pí     hide                     c8a078 blocks     hunt
   夹               jiā    snare                    s      -          hunt
   罝               jū     hare_net                 w      -          hunt
   犄               jī     horns                    w      -          hunt
+  革               gé     tanned_leather           n      blocks     hunt,tack
   筌               quán   bamboo_fish_trap         y      -          boats
   碇               dìng   stone_anchor             s      -          boats
   // By the road.
@@ -591,6 +615,7 @@ const THINGS_ = `
   // In temples.
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
   candle:烛        zhú    candle                   ffe890 shines=4.5 temple
+  符               fú     talisman                 a      -          temple,alchemy
   杵               chǔ    pestle                   a      -          temple,alchemy
   偈               jì     hymn_board               n      -          temple
   舍               shè    relic_box                a      -          temple

@@ -60,7 +60,7 @@ const SOURCES_ = `
   紫檀   red_sandalwood       wood.sandalwood     sandalwood
   泡桐   paulownia_wood       wood.paulownia      paulownia
   梧桐   parasol-tree_wood    wood.wutong         梧
-  楸     catalpa_wood         wood.catalpa        楸,梓
+  楸     catalpa_wood         wood.catalpa        楸
   柳条   willow_twigs         osier               willow
   藤条   rattan               rattan              vine
   芦苇   reeds                reed                reed,芦
@@ -154,9 +154,6 @@ const SOURCES_ = `
   菊花   chrysanthemums       flower.chrysanthemum chrysanthemum
   奶     mares'_milk          maremilk            trough
   水     well_water           water               well
-  // For paper, and of beasts and birds.
-  楮     paper-mulberry_bark  bark                楮
-  羽毛   feathers             feather             窝
 `;
 
 // ------------------------------------------------------------ work
@@ -426,41 +423,9 @@ const WORKS_ = `
   编     plaited       柴刀       rattan                                   staff.wood                                                        1
   削     whittled      柴刀       bamboo                                   music.flute/music.xiao/weapon.shaft/finecomb/tally/pole.punt/raft 1
   削     whittled      柴刀       bamboo                                   music.sheng                                                       2
+  糊     pasted        柴刀       bamboo+cloth.silk.tabby.!dyed.!waste     lantern                                                           1
+  糊     pasted        柴刀       bamboo+oilcloth                          umbrella                                                          1
   糊     pasted        柴刀       bamboo                                   fan.bamboo                                                        1
-  // Hides: tanned, stitched, stretched and boiled.
-  剥     flayed        砧板       animal.beef/animal.mutton/animal.venison hide                                                              1
-  宰     butchered     砧板       animal.beef                              horn.-beef                                                        1
-  鞣     tanned        盆         hide+salt                                leather.-beef.-mutton.-venison                                    1
-  熬     boiled_down   stove      hide.beef                                glue.-beef                                                        1
-  纳     stitched      剪刀       leather                                  boot.leather/belt.leather/bag/whip/bridle/sheath/quiver/toy.ball  1
-  纳     stitched      剪刀       leather+wood.common                      saddle/furniture.trunk                                            1
-  缝     sewn          剪刀       fur                                      hat.fur                                                           1
-  蒙     covered_with_hide saw    hide.beef+wood.common                    drum.-beef                                                        1
-  造     built         saw        bamboo+horn+glue                         weapon.bow                                                        2
-  扎     bound         柴刀       feather+bamboo                           fan.feather                                                       1
-  // Paper: beaten in water, dipped on a screen of bamboo, and what is done with it.
-  抄     dipped        竹帘       bark                                     paper.bark                                                        1
-  抄     dipped        竹帘       bamboo                                   paper.bamboo                                                      1
-  抄     dipped        竹帘       straw                                    paper.straw                                                       1
-  抄     dipped        竹帘       stalk.hemp                               paper                                                             1
-  涂     oiled         桶         paper.bark+tungoil                       oilpaper.-bark                                                    1
-  染     dyed          dye        paper.bark+^dyestuff                     notepaper.-bark                                                   2
-  洒     sprinkled     桶         notepaper.red+leafmetal.gold+glue        notepaper.goldflecked                                             3
-  剪     cut           剪刀       paper.bark                               papercut.-bark                                                    1
-  剪     cut           剪刀       paper.bamboo/paper.straw                 papermoney.~temple                                                0
-  糊     pasted        柴刀       bamboo+paper                             lantern/fan.folding/toy.kite.~spring                              1
-  糊     pasted        柴刀       bamboo+oilpaper                          umbrella                                                          1
-  烧     burnt         kiln       wood.pine                                soot.-pine                                                        1
-  压     pressed       模子       soot+glue                                ink                                                               1
-  扎     bound         柴刀       fleece.wool+bamboo                       brush                                                             1
-  扎     bound         柴刀       animal.hare+bamboo                       brush                                                             1
-  凿     hewn          chisel     boulder                                  inkstone                                                          1
-  雕     carved        chisel     wood.catalpa                             printblock                                                        1
-  写     written       writing_brush paper.!straw+ink                      writing.letter/writing.contract/writing.accounts/writing.prescription/writing.notice.~official/writing.official.~official 1
-  写     written       writing_brush paper.!straw+ink                      book.hand/scripture.~temple/talisman.~daoist/model.~scholar/scroll.~scholar 1
-  写     written       writing_brush bamboo+ink                            slips.~old                                                        1
-  画     painted       writing_brush paper.bark+ink                        painting/writing.map                                              2
-  印     printed       印版       paper.!straw+ink                         book/almanac/doorgod.~spring                                      1
   // What the work is done with.
   锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
@@ -510,7 +475,7 @@ const KINDS_ = `
   meatless   porridge meal noodles bread soup curd cake
   cooked     porridge meal noodles bread soup dumpling cake snack ball zongzi roast boiled raw
   fresh      porridge meal noodles soup dumpling ball roast boiled raw milk drink
-  kept        pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse tea
+  kept       pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse tea
   wear       garment hat headcloth shoe boot sock belt raincape
   linen      towel kerchief apron wrapper sack satchel purse pouch
   bedding    quilt pillow rug
@@ -520,7 +485,7 @@ const KINDS_ = `
   staple     paddy grain flour
   everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       notepaper papercut bag book fan chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
+  ware       chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;
 
 // ------------------------------------------------------------ words
@@ -1160,7 +1125,7 @@ const WORDS_ = `
   笠:斗笠          dǒulì          conical_bamboo_hat           hat.conical                        -
   箬笠             ruòlì          hat_of_bamboo_leaves         hat.leaf                           -
   扇:竹扇          zhúshàn        bamboo_fan                   fan.bamboo                         -
-  伞:纸伞          zhǐsǎn         paper_umbrella                    umbrella                           blocks
+  伞               sǎn            umbrella                     umbrella                           blocks
   lantern:灯笼*灯  dēnglóng       lantern                      lantern                            blocks,shines=6.5
   // For the road and the water.
   wheel:车轮       chēlún         wheel                        cart.wheel                         blocks
@@ -1191,65 +1156,6 @@ const WORDS_ = `
   箭:箭杆*箭       jiàngǎn        arrow_shafts                 weapon.shaft                       -
   棍:棍子*棍       gùnzi          staff                        weapon.club                        -
   杖:拐杖          guǎizhàng      walking_stick                staff.wood                         -
-  == hides
-  // Hide and horn, and what is stitched of leather.
-  hide:牛皮        niúpí          ox_hide                      hide.beef                          blocks
-  羊皮             yángpí         sheepskin                    hide.mutton                        blocks
-  鹿皮             lùpí           deerskin                     hide.venison                       blocks
-  皮革*革          pígé           leather                      leather                            blocks
-  牛角*角          niújiǎo        ox_horn                      horn                               -
-  胶               jiāo           glue                         glue                               -
-  皮靴             píxuē          leather_boots                boot.leather                       -
-  皮带             pídài          leather_belt                 belt.leather                       -
-  皮帽             pímào          fur_hat                      hat.fur                            -
-  皮囊*囊          pínáng         leather_bag                  bag                                -
-  皮箱             píxiāng        leather_trunk                furniture.trunk                    blocks
-  saddle:马鞍*鞍   mǎ'ān          saddle                       saddle                             blocks
-  鞭:鞭子*鞭       biānzi         whip                         whip                               -
-  缰绳*缰          jiāngshéng     reins                        bridle                             -
-  刀鞘*鞘          dāoqiào        scabbard                     sheath                             -
-  箭袋             jiàndài        quiver                       quiver                             -
-  角弓             jiǎogōng       bow_of_horn_sinew_and_wood   weapon.bow                         -
-  蹴鞠*鞠          cùjū           football                     toy.ball                           -
-  drum:鼓          gǔ             drum                         drum                               blocks
-  羽扇             yǔshàn         feather_fan                  fan.feather                        -
-  == paper
-  // Paper, by what it is made of and what was done to it.
-  paper:皮纸       pízhǐ          paper_of_bark                paper.bark                         blocks
-  竹纸             zhúzhǐ         bamboo_paper                 paper.bamboo                       blocks
-  麻纸             mázhǐ          hemp_paper                   paper.hemp                         blocks
-  草纸             cǎozhǐ         rough_straw_paper            paper.straw                        blocks
-  油纸             yóuzhǐ         oiled_paper                  oilpaper                           -
-  笺:笺纸*笺       jiānzhǐ        letter_paper                 notepaper                          -
-  冷金笺           lěngjīnjiān    gold-flecked_letter_paper    notepaper.goldflecked              -
-  剪纸*剪          jiǎnzhǐ        paper_cutting                papercut                           -
-  纸钱*钱          zhǐqián        paper_money_for_the_dead     papermoney                         -
-  折扇             zhéshàn        folding_fan                  fan.folding                        -
-  纸鸢*鸢          zhǐyuān        kite                         toy.kite                           -
-  // What is written, printed and painted, and with what.
-  writing_brush:毛笔*笔 máobǐ     writing_brush                brush                              -
-  兔毫*毫          tùháo          hare's-hair_brush            brush.hare                         -
-  松烟*烟          sōngyān        pine_soot                    soot                               -
-  ink:墨           mò             ink_stick                    ink                                -
-  inkstone:砚      yàn            inkstone                     inkstone                           -
-  印版*版          yìnbǎn         printing_block               printblock                         -
-  book:书          shū            book                         book                               blocks
-  写本             xiěběn         handwritten_book             book.hand                          -
-  scripture:佛经*经 fójīng        Buddhist_scripture           scripture                          blocks
-  历日*历          lìrì           almanac                      almanac                            -
-  法帖*帖          fǎtiè          model_calligraphy            model                              -
-  卷:卷轴*卷       juànzhóu       scroll                       scroll                             -
-  painting:画轴*画 huàzhóu        painting                     painting                           blocks
-  地图*图          dìtú           map                          writing.map                        -
-  书信*信          shūxìn         letter                       writing.letter                     -
-  契约*契          qìyuē          contract                     writing.contract                   -
-  帐簿*簿          zhàngbù        account_book                 writing.accounts                   -
-  药方*方          yàofāng        prescription                 writing.prescription               -
-  告示*示          gàoshi         public_notice                writing.notice                     -
-  公文*文          gōngwén        official_document            writing.official                   -
-  符:符箓*符       fúlù           talisman                     talisman                           -
-  门神             ménshén        door_god                     doorgod                            -
-  竹简*简          zhújiǎn        bamboo_slips                 slips                              -
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
@@ -1263,37 +1169,6 @@ const WILD_ = `
 // ------------------------------------------------------------ colours
 // The first of these that is true of a thing is its colour.
 const TINTS_ = `
-  goldflecked ffd860
-  hide c8a078
-  leather a8784c
-  horn c8b898
-  glue d8a850
-  saddle c07840
-  bag b08058
-  whip b08058
-  bridle b08058
-  sheath 98785c
-  quiver a88058
-  drum e86850
-  feather f0f0e8
-  oilpaper e8c878
-  papercut f05858
-  papermoney e8c860
-  kite f08898
-  soot 686870
-  ink 787c90
-  brush e0c0a0
-  printblock b89070
-  scripture f0e0a8
-  almanac e8d0b0
-  painting f0e0c0
-  talisman ffe070
-  doorgod f06850
-  slips c8c078
-  book e8d8a8
-  scroll f0e4c0
-  model f0ece0
-  writing f8f0dc
   sandalwood b06858
   nanmu d8a848
   zelkova c88050
@@ -1410,8 +1285,6 @@ const TINTS_ = `
   paddy e8c860
   bran d0b070
   straw e8d080
-  notepaper f8d8d0
-  paper fcf8ec
   flour f8f0e0
   starch f0e8e0
   soup d8b870
@@ -1437,7 +1310,7 @@ const TINTS_ = `
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { goldflecked: 1, painting: 1, sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
+const VALUE = { sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
 // How common what is so is, where it is not as common as anything else.
 const OFTEN = { fruity: 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
@@ -1462,7 +1335,7 @@ const LIFE_ = `
   mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,?timber*4,?tool.hammer*2,?basket*2
   mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?machine.granary*2,?ox
   hermitage        0 poor,daoist                  fern,mushroom,plain                    flesh,fish,silk,arms                     柴*3,?crock*2
-  lodge            1 man,poor                     fur,venison,hare                       silk                                     柴*4,?hide*3,?meat.dried*2,?tool.chopper
+  lodge            1 man,poor                     fur,venison,hare                       silk                                     柴*4,hide*3,?meat.dried*2,?tool.chopper
   stud             1 man,steppe                   wool,felt,mare                         -                                        ?straw*4,?tool.stirrup*2
   orchard          1 farm,man,woman               fruit                                  -                                        ?fruit*3,?fruit*3,?basket*2
   teahill          1 farm,woman,man,tea           cake,tea                               -                                        ?tea*3,?basket*3

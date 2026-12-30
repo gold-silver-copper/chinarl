@@ -633,7 +633,7 @@ class Places extends Builder {
       });
       for (const { under, gate } of this.sites) {
         const [x, y] = under ? gate : world.near(...gate);
-        if (!under && Math.hypot(x - gate[0], y - gate[1]) < 3) dig([y * WIDE + x], 0, 1200);
+        if (!under && Math.hypot(x - gate[0], y - gate[1]) < 3) dig([y * WIDE + x], -1, 1200);
       }
     }
   }

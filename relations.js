@@ -362,3 +362,18 @@ estate : gold+silk copper+lamp ration+farm
 fair : sweet+toy snack+music bread+cake
 tombs : mirror+ornament rite+bell ingot+seal
 `;
+
+// A drying rack, casting yard or fair stall asks for a property, not a
+// product. Rows belong together. A specialty can fail for lack of inputs.
+const RACKS = {
+  silk: 'silk', iron: 'iron', herding: 'wool', salt: 'salt', fishing: 'fish', orchard: 'fruit',
+  wine: 'fermented', healing: 'spice', paper: 'fibre', timber: 'craft', tea: 'sweet', pottery: 'vessel', stone: 'tool',
+};
+
+// Protected orders: only a matching patron can commission one.
+const PATRONS = `
+gold : court goldsmith treasury jeweller tombs estate capital silk
+rite : monastery nunnery tombs shrine sect altar godhouse fair cult grotto pagodas ancestors worship cells capital
+state : court capital estate observatory yamen treasury
+wine : brewery inn wine gambling vineyard fair
+`;

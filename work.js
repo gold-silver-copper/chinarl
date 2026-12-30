@@ -63,7 +63,7 @@ function constraints(text) {
   for (const line of rows(text)) for (const kind of line.slice(0, line.indexOf(':'))) (all[kind] ??= []).push(...line.slice(line.indexOf(':') + 1));
   return all;
 }
-const wants = constraints(WANTS), equipment = constraints(PLANT), customs = constraints(CUSTOMS);
+const wants = constraints(WANTS), equipment = constraints(PLANT), customs = constraints(CUSTOMS), patrons = constraints(PATRONS);
 const flesh = new Set(['meat', 'offal', 'roe', 'sausage', 'fish', 'chicken', 'pig', 'pork', 'mutton', 'venison']);
 
 // Shape alone cannot tell a wool garment from silk, nor rice porridge
@@ -84,14 +84,35 @@ function formLot(r, word, at, inputs) {
   if (['gold', 'silver', 'brocade', 'silk', 'ornament', 'mirror'].some(v => tags.includes(v))) tags.push('dear');
   return { word, at, inputs, properties: p, tags, verb: r.verb };
 }
-const nearestWork = (pool, i) => {
+// The north-south difference bounds the price of a journey. In a large
+// country, stop looking as soon as even free production cannot compete.
+function nearestWork(pool, i) {
   let best, min = Infinity;
-  if (pool) for (const item of pool) {
+  if (pool.length < 64) {
+    for (const item of pool) {
+      const cost = distance(i, item.at) + (item.freight ?? 0);
+      if (cost < min) { best = item; min = cost; }
+    }
+    return best;
+  }
+  if (pool.sorted !== pool.length) {
+    pool.sort((a, b) => a.at - b.at);
+    pool.sorted = pool.length;
+  }
+  let lo = 0, hi = pool.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (pool[mid].at < i) lo = mid + 1;
+    else hi = mid;
+  }
+  for (const dir of [-1, 1]) for (let j = dir < 0 ? lo - 1 : lo; j >= 0 && j < pool.length; j += dir) {
+    const item = pool[j];
+    if (Math.abs(i - item.at) >= (min + 1) * WIDE) break;
     const cost = distance(i, item.at) + (item.freight ?? 0);
-    if (cost < min) [best, min] = [item, cost];
+    if (cost < min) { best = item; min = cost; }
   }
   return best;
-};
+}
 
 // Architectural focal points, not inventories. The empty spot of a lost
 // industry stays empty. Everything placed by the solver is walkable.
@@ -188,13 +209,30 @@ function livelihood(w) {
       else if (!thing[i] && (id || !w.groundAt(i).road && !w.groundAt(i).wet) && !w.standing(u, v)) free.push(i);
     }
     if (!free.length && !fixed.length) return;
-    const order = i => chance(seed, 106, i) + (id ? 0 : distance(i, center) * 0.08);
+    const order = i => chance(seed, 106, i) + distance(i, center) * (id ? -0.15 : 0.08);
     free.sort((a, b) => order(a) - order(b));
-    const plant = [...new Set([...(equipment[kind] ?? []), ...(!id ? equipment[s.trade] ?? [] : [])])];
+    const plant = s.kind === 'ruins' ? [] : [...new Set([...(equipment[kind] ?? []), ...(!id ? equipment[s.trade] ?? [] : [])])];
     const n = id ? Math.min(8, Math.ceil(free.length * 0.42)) : kind === 'capital' ? 26 : kind === 'cave' ? 0 : 5 + hash(seed, 108, center) % 7;
     const cells = [...free.slice(0, plant.length), ...fixed, ...free.slice(plant.length, n + plant.length)];
     for (const i of cells) seen.add(i);
     rooms.push({ s, kind, center, cells, plant, id, who: atHome[id] ?? s.zh });
+  }
+  // Stretch a rack beside a line of baskets. The tradespeople stand in
+  // the aisles. A road or a flooded bank takes precedence over a yard.
+  for (const s of sites) if (s.trade) {
+    const cells = [], tag = RACKS[s.trade];
+    for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) {
+      const i = y * WIDE + x;
+      if (thing[i] || house[i] || !access(i) || demand.has(i) || w.standing(x, y) || w.groundAt(i).road) continue;
+      const yard = w.thingAt(i - WIDE)?.key;
+      if (!TRADES[s.trade].yard.includes(yard) && w.groundAt(i).key !== 'saltpan') continue;
+      if (x % 6 !== 0 && cells.length < 18) {
+        cells.push(i);
+        demand.set(i, tag);
+        seen.add(i);
+      }
+    }
+    if (cells.length) rooms.push({ s, cells, center: cells[0], plant: [], who: WHO[TRADES[s.trade].who[0]].zh, rack: tag });
   }
   houses.forEach((h, id) => { if (h) room(w.site(h.x, h.y) ?? h, id, h); });
   for (const s of sites) room(s, 0, s);
@@ -274,7 +312,7 @@ function furnish(w, rooms, lots, demand, spot) {
   const { seed } = w, stock = Object.values(lots), districts = new Map();
   const byWard = new Map();
   const season = hash(seed, 111, 0) % 2 ? 'summer' : 'winter';
-  for (const { s, kind, id, center, cells, who } of rooms) {
+  for (const { s, kind, id, center, cells, who, rack } of rooms) {
     if (!cells.length) continue;
     const power = [s.kind, s.trade, id && kind], debt = {}, district = districts.get(s) ?? {};
     districts.set(s, district);
@@ -288,7 +326,7 @@ function furnish(w, rooms, lots, demand, spot) {
     const rich = ['palace', 'gilded', 'tiles'].includes(w.places.houses[id]?.roof) || ['capital', 'tombs', 'estate'].includes(s.kind);
     const costly = rich ? 1.5 : -3, left = ['ruins', 'battlefield', 'tombs'].includes(s.kind) || !s.zh;
     const workshop = equipment[kind] || equipment[s.trade];
-    const market = ['capital', 'town', 'fair', 'harbour'].includes(s.kind);
+    const market = !id && ['capital', 'town', 'fair', 'harbour'].includes(s.kind) || ['shop', 'pawnshop', 'warehouse', 'guild', 'grocer'].includes(kind);
     const focus = new Set(cells.map(i => demand.get(i)).filter(Boolean));
     const candidates = [];
     // Neighbours use the same suppliers unless this is a workshop.
@@ -298,7 +336,8 @@ function furnish(w, rooms, lots, demand, spot) {
     for (let j = 0; j < near.length; j++) {
       const a = id && equipment[kind] && distance(near[j].at, center) < 40 ? nearestWork(stock[j], center) : near[j];
       const { tags, word, at, properties: p } = a;
-      if (tags.some(t => debt['!' + t])) continue;
+      if (tags.some(t => debt['!' + t]) || rack && !tags.includes(rack)) continue;
+      if (tags.some(tag => patrons[tag] && !focus.has(tag) && !power.some(k => patrons[tag].includes(k)))) continue;
       if (left && tags.includes('food') && !p.keeping) continue;
       if (tags.includes(climate === 'summer' ? 'winter' : 'summer')) continue;
       const d = distance(at, center), local = d < 14, here = id && w.house[at] === id;
@@ -306,7 +345,7 @@ function furnish(w, rooms, lots, demand, spot) {
       const match = affinity.length || here || (workshop && local);
       if (!match && !market && !tags.some(t => focus.has(t))) continue;
       if (d > 65 && !p.keeping && ['noodle', 'soup', 'porridge', 'offal', 'milk', 'meat', 'cooked-grain'].includes(p.form)) continue;
-      const price = Math.min(6, d / (market || rich ? 100 : 45)) + a.freight * 0.05 - (tags.includes('dear') ? costly : 0);
+      const price = Math.min(8, d / (market || rich ? 95 : 35)) + a.freight * 0.05 - (tags.includes('dear') ? costly : 0);
       const fashion = chance(seed, 112, goods[word].n) * 6 + chance(seed, 110, s.mx ?? center, goods[word].n) * 5;
       const merit = fashion - price + (here ? 9 : local ? 4 : d < 38 ? 1 : 0) + (tags.includes(climate) ? 3 : 0) + chance(seed, 113, center, goods[word].n) * 6;
       candidates.push({ a, affinity, merit, match, used: 0 });
@@ -318,9 +357,10 @@ function furnish(w, rooms, lots, demand, spot) {
       for (const c of candidates) {
         const { a, merit, affinity, used } = c, { word, properties: p } = a;
         if (!c.match && !market && !a.tags.includes(required)) continue;
-        let value = merit - used * 8 - Math.min(5, (district[word] ?? 0) * 2);
+        let value = merit - used * (rack ? 0.7 : 8) - Math.min(5, (district[word] ?? 0) * 2);
         for (const tag of affinity) value += debt[tag];
         if (required && a.tags.includes(required)) value += 32;
+        if (rack && w.thingAt(i - 1)?.word === word) value += 4;
         if (shared.has(p.fibre ?? p.alloy ?? p.ingredient ?? p.metal)) value += 2;
         if (value > score) [score, best] = [value, c];
       }
@@ -345,7 +385,20 @@ function furnish(w, rooms, lots, demand, spot) {
 function carry(w, a, b) {
   if (distance(a, b) <= 3 || w.house[a] && w.house[a] === w.house[b]) return;
   const enter = i => aroundTile(i).find(j => !w.places.links.has(j) && (w.carriage[j] >= 0 || j === indexOfTile(w.places.sites[0].gate)));
-  const from = wayBack(w.carriage, enter(a)), to = wayBack(w.carriage, enter(b));
+  const start = enter(a), end = enter(b);
+  if (distance(start, end) < 32) {
+    // For a short errand, first try walking straight through the yard.
+    for (const turn of [start - start % WIDE + end % WIDE, end - end % WIDE + start % WIDE]) {
+      const line = [...new Set([start, turn, end])];
+      if (line.every((to, k) => {
+        if (!k) return true;
+        const from = line[k - 1], by = Math.sign(to - from) * (to % WIDE === from % WIDE ? WIDE : 1);
+        for (let j = from; j !== to; j += by) if (w.places.links.has(j) || w.groundAt(j).blocks || w.thingAt(j)?.blocks) return false;
+        return true;
+      })) return { by: 'foot', path: line.map(address) };
+    }
+  }
+  const from = wayBack(w.carriage, start), to = wayBack(w.carriage, end);
   while (from.length > 1 && to.length > 1 && from.at(-2) === to.at(-2)) { from.pop(); to.pop(); }
   const steps = from.concat(to.reverse().slice(1));
   const path = steps.filter((x, j) => !j || j === steps.length - 1 || x - steps[j - 1] !== steps[j + 1] - x).map(address);

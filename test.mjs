@@ -8,7 +8,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ LEDGER, lexicon, goods, GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ RACKS, LEDGER, lexicon, goods, GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -473,6 +473,7 @@ test('the workshop vocabulary is closed and every work has a name', () => {
 test('walk the trades', () => {
   for (const w of worlds) {
     const things = G.LEDGER.things(w), domains = {};
+    assert.equal(things.length, w.thing.reduce((n, k) => n + Number(k !== 0), 0));
     const read = ([x, y]) => w.tile(x, y);
     for (const t of things) {
       if (t.domain === 'other') continue;
@@ -519,7 +520,8 @@ test('walk the trades', () => {
     for (const s of w.places.sites.filter(s => ['silk', 'fishing', 'herding', 'iron'].includes(s.trade) || s.under && s.kind === 'tombs')) {
       const part = things.filter(t => w.history.has(t.id) && w.site(...t.at) === s);
       console.log(w.seed, s.zh, s.trade ?? s.kind, s.gate.join(','), [...new Set(part.map(t => t.word))].join(' '));
-      const sample = part.sort((a, b) => G.LEDGER.trace(w, b.id).steps.length - G.LEDGER.trace(w, a.id).steps.length)[0];
+      const score = t => G.LEDGER.trace(w, t.id).steps.length + 20 * Number(w.history.get(t.id).lot.tags.includes(G.RACKS[s.trade]));
+      const sample = part.map(t => ({ ...t, score: score(t) })).sort((a, b) => b.score - a.score)[0];
       if (sample) {
         const story = G.LEDGER.trace(w, sample.id);
         console.log('   ', sample.word, sample.at.join(','), story.condition, story.materials.map(m => `${m.word}@${m.at}`).join(' + '), story.steps.map(t => t.out).join(' > '));

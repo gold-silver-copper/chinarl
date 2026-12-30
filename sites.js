@@ -341,7 +341,7 @@ const SITES = {
         if (!['road', 'bridge'].includes(world.tile(u, v).ground)) return;
         if ((dx * 3 + dy * 5) % 17 === 0) for (const [a, b] of p.shuffled(WAYS)) if (!on(u + a, v + b) && p.set(u + a, v + b, 'lantern')) break;
       });
-      const folk = ['dog', 'cat', 'hen', 'hen', 'hen', 'duck', '雏', '雏', ...Array.from({ length: 11 }, () => p.among(facts.sea && p.random() < 0.3 ? 'coast' : 'village')), ...Array.from({ length: 5 }, () => p.among('wise'))];
+      const folk = ['dog', 'cat', 'hen', 'hen', 'hen', 'duck', '雏', '雏', ...Array.from({ length: 11 }, () => p.among(facts.sea && p.random() < 0.3 ? 'coast' : 'village'))];
       for (let i = 0; i < 400 && folk.length; i++) { const u = x + p.upto(w), v = y + p.upto(h); if (on(u, v) && !world.tile(u, v).house && p.live(folk.at(-1), u, v)) folk.pop(); }
       // Boats, where there is water by.
       let boats = 4;

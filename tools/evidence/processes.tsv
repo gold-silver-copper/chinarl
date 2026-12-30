@@ -219,25 +219,24 @@ material:clay	press into a frame and dry in the sun	土坯	material:water;materi
 陶土	slice, wrap round a drum, dry and split in four	坯	material:water;material:wood	library.js	library.js:天工开物/中篇/陶埏「周包圆桶之上」	Blanks for roof tile.
 砖坯	fire a day and a night, then quench from above with water	砖	砖窑;material:wood;煤炭;material:water	library.js	library.js:天工开物/中篇/陶埏「二百钧则倍时而足」	Wood and a water quench give dark brick, coal gives pale.
 坯	fire a day or two	瓦	瓦窑;material:wood;material:water	library.js	library.js:天工开物/中篇/陶埏「堆积窑中燃薪举火」	
-瓦	coat with colour and fire again with less wood	琉璃瓦	窑;松香;material:wood	library.js	library.js:天工开物/中篇/陶埏「再入别窑，减杀薪火」	Green and yellow have their own recipes.
+瓦;黄丹	mix red lead with ground river stone and copper filings in water, pour over the tile and fire again	琉璃瓦	窑;material:copper-filings;material:river-stone;material:wood;material:water	wikisource	wikisource:營造法式/第十五卷@853074「以黄丹洛河石和铜末用水调匀」	This gives green. 天工开物 has other colours: 无名异 and palm hair for green, red ochre, rosin and rushes for yellow.
 陶土	turn on the wheel	坯子	陶钧;material:water	library.js	library.js:天工开物/中篇/陶埏「两人扶泥旋转，一捏而就」	
-material:fern	burn, sieve, mix the ash with red mud and water	灰釉	红土;material:water	library.js	library.js:天工开物/中篇/陶埏「每灰二碗参以红土泥水一碗」	The text names a fern, 蕨蓝草, of the south.
-坯子	dip in glaze and fire in a kiln that climbs a hill	缸	灰釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡缸、瓶窑不于平地，必于斜阜山冈之上」	
-坯子	dip in glaze and fire in a kiln that climbs a hill	罐	灰釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡瓶窑烧小器」	
-坯子	fire without glaze	砂锅	窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「沙锅沙罐不釉，利于透火性以熟烹也」	
-白土	pound a day, settle in vats and keep what floats	material:porcelain-paste	杵臼;缸;material:water	library.js	library.js:天工开物/中篇/陶埏「入臼舂一日，然后入缸水澄」	
+material:fern;红土	burn the fern, sieve, mix two parts of ash with one of red mud and water	釉	material:water;material:fire	library.js	library.js:天工开物/中篇/陶埏「每灰二碗参以红土泥水一碗」	The text names a fern, 蕨蓝草, of the south.
+坯子;釉	dip in the glaze and fire in kilns linked up a hill slope	缸	窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡缸、瓶窑不于平地，必于斜阜山冈之上」	
+坯子;釉	dip in the glaze and fire in kilns linked up a hill slope	罐	窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「凡瓶窑烧小器」	
+陶土;沙子	work sand into the clay, shape and fire without glaze	砂锅	窑;material:wood;material:water	library.js	library.js:天工开物/中篇/陶埏「沙锅沙罐不釉，利于透火性以熟烹也」	The sand is in the name; the text tells only of the missing glaze.
+白土	pound a day, stir in vats of water, pour off the fine clay before it sinks and let it settle	material:porcelain-paste	杵臼;缸;material:water	library.js	library.js:天工开物/中篇/陶埏「入臼舂一日，然后入缸水澄」	The text pours off twice, for a finer paste.
 material:porcelain-paste	turn on the wheel, press on a form, dry and trim	坯子	陶钧;material:wood	library.js	library.js:天工开物/中篇/陶埏「过利刀二次」	
 material:porcelain-paste	press in a mould of yellow clay	坯子	material:clay	library.js	library.js:天工开物/中篇/陶埏「先以黄泥塑成模印」	For bottles, boxes and screens.
-material:river-mud	mix with the ash of leaves	瓷釉	material:water	library.js	library.js:天工开物/中篇/陶埏「和桃竹叶灰调成」	
-坯子	glaze, set in a clay box and fire twelve double hours	白瓷	瓷釉;瓷窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「火以十二时辰为足」	The box is the saggar, 匣钵.
-坯子	glaze green and fire	青瓷	青釉;龙窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「处郡青瓷釉未详所出」	The text does not know the glaze.
-坯子	paint in blue, glaze and fire	青花	瓷釉;瓷窑;material:cobalt-stone;material:wood	library.js	library.js:天工开物/中篇/陶埏「调研时色如皂，入火则成青碧色」	The text calls the colour 无名异.
-坯子	dry very hot, dip once in water and fire	碎瓷	瓷釉;瓷窑;material:water;material:wood	library.js	library.js:天工开物/中篇/陶埏「入清水一蘸而起，烧出自成裂纹」	
+material:glaze-mud;草木灰	thin the mud and mix with the ash of peach and bamboo leaves	瓷釉	material:water	library.js	library.js:天工开物/中篇/陶埏「和桃竹叶灰调成」	The mud is that of 小港嘴 near Jingdezhen; a ground porcelain stone (from memory).
+坯子;瓷釉	glaze, set in a clay box and fire twelve double hours	白瓷	瓷窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「火以十二时辰为足」	The box is the saggar, 匣钵.
+坯子;青釉	glaze and fire	青瓷	瓷窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「处郡青瓷釉未详所出」	The text does not know the glaze.
+坯子;material:cobalt-stone;瓷釉	paint with the ground stone, glaze and fire	青花	画笔;乳钵;瓷窑;material:wood	library.js	library.js:天工开物/中篇/陶埏「调研时色如皂，入火则成青碧色」	The text calls the colour 无名异.
+坯子;瓷釉	dry very hot in the sun, dip once in clean water, glaze and fire	碎瓷	瓷窑;material:water;material:wood	library.js	library.js:天工开物/中篇/陶埏「入清水一蘸而起，烧出自成裂纹」	As the text has it. The net comes from a glaze that shrinks more than the body as it cools (from memory).
 胶泥	wash fine, shape, fire and wax	澄泥砚	窑;material:water	general knowledge		
 瓦	cut from an old palace tile	瓦砚	凿;磨刀石	general knowledge		
-material:clay	model, dry and paint	泥人	material:water	general knowledge		
-泥胎	paint and gild	泥菩萨	金箔;胶泥	general knowledge		The clay is built on a frame of wood and straw (from memory).
-方砖	carve	砖雕	凿	general knowledge		
+material:clay;颜料	model, dry and paint	泥人	material:water;画笔	general knowledge		
+泥胎;颜料;金箔	prime with white, paint and gild	泥菩萨	material:glue;画笔	general knowledge		The clay is built on a frame of wood and straw (from memory).
 material:forest	fell in the fourth or seventh month and season	木料	斧头;锯	wikisource	wikisource:齊民要術/卷第五@1814183「凡伐木，四月、七月则不虫而坚肕」	Wood cut out of season is soaked a month or dried by fire.
 木料	saw along a snapped line	木板	锯;material:ink	general knowledge		
 木料	saw	木屑	锯	general knowledge		
@@ -245,16 +244,15 @@ material:forest	fell in the fourth or seventh month and season	木料	斧头;锯
 木料	split	劈柴	斧头	general knowledge		
 松木	split out the resinous heart	松明	斧头	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「人斫老松根，取松明燃之」	
 松树	cut the bark and gather the drip	松脂	斧头	general knowledge		
-樟木	chip, soak three days, boil and let settle	樟脑	锅;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「以井水浸三日三夜，入锅煎之」	
 material:tung-nuts	crush, steam and press	桐油	榨;釜	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/膏液「其余则皆从榨出也」	
 material:wax-insects	gather from privet twigs, melt and strain	白蜡	女贞;锅;material:water	general knowledge		
 漆树	slit the bark in summer and catch the sap	生漆	斧头;竹筒	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「以刚斧斫其皮开，以竹管承之，汁滴则成漆」	
 生漆	stir in cinnabar	朱漆	朱砂	general knowledge		
 木板;生漆	joint, prime, brush on thin coats and dry each in damp air	漆器	布;石灰	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「得阴湿，虽寒月亦易干」	The primer is cloth and lacquer paste (from memory).
-漆器	build up many coats of red and carve	剔红	朱漆;凿	general knowledge		
-漆器	cut lines and fill with gold leaf	戗金	金箔;凿	general knowledge		
-漆器	set thin shell in the ground and polish	螺钿	material:shell;磨刀石	general knowledge		
-布;生漆	lay cloth and lacquer over a clay core, then take out the core	脱胎漆器	material:clay	general knowledge		
+漆器;朱漆	build up many coats of red and carve	剔红	material:graver	general knowledge		
+漆器;金箔	scratch the picture with a needle, rub in fresh lacquer with orpiment, and lay the leaf in the lines	戗金	针;生漆;雌黄	wikisource	wikisource:輟耕錄/卷30@2574215「用黑漆为地，以针刻画」	The text writes 枪金.
+漆器;material:shell	set thin shell in the ground, lacquer over and polish	螺钿	生漆;磨刀石	general knowledge		
+布;生漆	lay cloth and lacquer over a clay core, then take out the core	漆器	material:clay	general knowledge		The hollow cloth-bodied kind, 夹纻.
 毛竹	fell and trim	竹竿	斧头	general knowledge		
 竹竿	split and pare the skin	篾	柴刀	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「将新青竹破成篾片」	
 篾	weave	竹篮		general knowledge		
@@ -266,32 +264,32 @@ material:wax-insects	gather from privet twigs, melt and strain	白蜡	女贞;锅
 material:straw	weave on a frame	草席	麻绳	general knowledge		
 material:straw	plait	草鞋	麻绳	general knowledge		
 篾;material:paper	frame and paste	灯笼	浆糊	general knowledge		
-竹竿;material:paper	split ribs, paste and oil	纸伞	桐油;浆糊	library.js	library.js:天工开物/中篇/杀青「凡糊雨伞与油扇，皆用小皮纸」	
+竹竿;material:paper;桐油	split ribs, paste the paper on and oil	纸伞	浆糊;柴刀	library.js	library.js:天工开物/中篇/杀青「凡糊雨伞与油扇，皆用小皮纸」	
 木板	joint and nail or peg	箱子	刨子;凿;material:glue	general knowledge		
 木料	joint without nails	桌子	锯;刨子;凿;曲尺	general knowledge		
 木料	joint without nails	椅子	锯;刨子;凿;曲尺	general knowledge		
-木板	joint, tar with lime and oil	棺材	生漆;铁钉	general knowledge		
+木板;生漆	joint, nail and seal the seams with lacquer	棺材	铁钉;刨子	general knowledge		
 木板	nail or peg, caulk with hemp, lime and tung oil	船	桐油;石灰;麻絮;铁钉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「凡船板合隙缝以白麻斫絮为筋」	
 杉木	trim straight and hoop with iron	桅	铁箍;斧头	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「长不足则接，其表铁箍逐寸包围」	
 木料	turn or carve hollow	木鱼	凿	general knowledge		
 木料	carve in relief on the flat of the board	木雕	凿	general knowledge		
-木料	choose long wood for the axle, short for the hub, then joint	车轮	斧头;凿	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「凡车质惟先择长者为轴，短者为毂」	Pagoda tree, jujube, sandal tree and elm are best.
+木料	joint a hub, about thirty spokes and a rim in segments	车轮	锯;斧头;凿	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「辐计三十片，其内插毂」	Pagoda tree, jujube, sandal tree and elm are best.
 material:forest	gather fallen wood	柴	柴刀	general knowledge		
 material:bamboo-hills	cut young bamboo about midsummer and soak it a hundred days	material:bamboo-fibre	material:water;柴刀	library.js	library.js:天工开物/中篇/杀青「节界芒种，则登山斫伐」	Bamboo about to put out branches is best.
-material:bamboo-fibre	coat with lime, boil eight days, steep in ash lye, then pound	纸浆	石灰;草木灰;锅;水碓	library.js	library.js:天工开物/中篇/杀青「火以八日八夜为率」	
-楮	strip the bark in late spring, soak with lime and boil	纸浆	石灰;锅;material:water	library.js	library.js:天工开物/中篇/杀青「楮皮六十斤，仍入绝嫩竹麻四十斤」	Bark papers may take a part of bamboo or straw.
-纸浆	dip a fine screen in the vat, press the pile and dry on a hot wall	竹纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「两手持帘入水，荡起竹麻入于帘内」	For bamboo pulp.
-纸浆	dip a fine screen in the vat, press the pile and dry on a hot wall	皮纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「其盛水槽甚宽，巨帘非一人手力所胜」	For bark pulp.
-纸浆	dip, press and dry in the sun	火纸	竹帘;material:water	library.js	library.js:天工开物/中篇/杀青「压水去湿，日晒成干而已」	
+material:bamboo-fibre	coat with lime, boil eight days, steep in ash lye, then pound	material:paper-pulp	石灰;草木灰;锅;水碓	library.js	library.js:天工开物/中篇/杀青「火以八日八夜为率」	
+楮	strip the bark in late spring, soak with lime, boil and pound	material:paper-pulp	石灰;锅;石臼;material:water	library.js	library.js:天工开物/中篇/杀青「楮皮六十斤，仍入绝嫩竹麻四十斤」	Bark papers may take a part of bamboo or straw.
+material:paper-pulp	dip a fine screen in the vat, press the pile and dry on a hot wall	竹纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「两手持帘入水，荡起竹麻入于帘内」	For bamboo pulp.
+material:paper-pulp	dip a fine screen in the vat, press the pile and dry on a hot wall	皮纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「其盛水槽甚宽，巨帘非一人手力所胜」	For bark pulp.
+material:paper-pulp	dip, press and dry in the sun	火纸	竹帘;material:water	library.js	library.js:天工开物/中篇/杀青「压水去湿，日晒成干而已」	
 material:hemp-rags	pound, dip and dry	麻纸	竹帘;石臼;material:water	general knowledge		
 material:old-vines	strip, boil, pound, dip and dry	藤纸	竹帘;石臼;material:water	general knowledge		
 废纸	wash off the ink, steep and dip again	还魂纸	竹帘;material:water	library.js	library.js:天工开物/中篇/杀青「其废纸洗去朱墨污秽，浸烂入槽再造」	
 皮纸	brush with alum water	material:sized-paper	明矾;material:water	library.js	library.js:天工开物/中篇/杀青「凡皮纸供用画幅，先用巩水荡过」	For painting: the hairs lie down.
-白纸	dye with cork-tree bark	硬黄	黄檗;material:water	wikisource	wikisource:洞天清錄@2607897「染以黄蘗，取其辟蠧」	
-白纸	wax	蜡纸	黄蜡	general knowledge		
-皮纸	soak in tung oil	油纸	桐油	general knowledge		
-material:sized-paper	dye and scatter gold leaf	冷金笺	金箔;material:glue	general knowledge		
-笺纸	print with a carved block	花笺	雕版	general knowledge		
+白纸;黄蜡	dye with cork-tree bark, lay on a hot iron and spread with wax till clear	硬黄	黄檗;熨斗;material:water	wikisource	wikisource:輟耕錄/卷17@2574198「置纸热熨斗上」	The text tells of the iron and the wax. The bark is from 洞天清录.
+白纸;黄蜡	melt the wax and spread it hot	蜡纸	熨斗	general knowledge		
+皮纸;桐油	soak and hang to dry	油纸		general knowledge		
+material:sized-paper;金箔	dye, lay on glue and scatter with flecks of gold leaf	冷金笺	颜料;material:glue	general knowledge		
+笺纸;颜料	print with a carved block	花笺	雕版;material:brush	general knowledge		
 火纸	cut in strings of coins	纸钱	剪刀	general knowledge		
 白纸	cut	剪纸	剪刀	general knowledge		
 白纸;篾	paste on a light frame	纸鸢	浆糊;麻绳	general knowledge		
@@ -300,21 +298,21 @@ material:sized-paper	dye and scatter gold leaf	冷金笺	金箔;material:glue	ge
 松树	drain the resin, then burn the wood in a long bamboo tunnel	松烟	篾;material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「凡烧松烟，伐松斩成尺寸，鞠篾为圆屋」	Soot from the far end is finest.
 桐油	burn in many small lamps and scrape the soot	油烟	灯盏;灯心	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「每油一斤得上烟一两余」	
 松烟	mix with glue, beat and press in a mould	松烟墨	material:glue;模子;木槌	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「其和胶之后，以捶敲多寡分脆坚」	
-油烟	mix with glue, scent, beat and press in a mould	墨	material:glue;模子;木槌	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「其增入珍料与漱金、衔麝」	
+油烟;麝香	mix with glue, scent, beat and press in a mould	墨	material:glue;模子;木槌	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「其增入珍料与漱金、衔麝」	
 墨	rub on a wet stone	墨汁	砚;material:water	general knowledge		
 material:inkstone-rock	quarry, saw, hollow and polish	砚	凿;磨刀石;material:water	wikisource	wikisource:硯譜@2343269「匠琢石成砚」	
 material:hare-skin	comb the hair, even the tips, bind round a core and set in a tube	兔毫	笔管;material:glue	wikisource	wikisource:齊民要術/卷第九@10040910「先次以铁梳梳兔毫及羊青毛」	
 羊毛	comb, bind and set in a tube	羊毫	笔管;material:glue	general knowledge		
 紫竹	cut and smooth	笔管	柴刀	general knowledge		
-material:block-wood	plane, paste the text face down and cut round the letters	雕版	凿;浆糊	general knowledge		Pear or jujube wood (from memory).
+material:block-wood	plane, paste the text face down and cut round the letters	雕版	刨子;浆糊;material:graver	general knowledge		Pear or jujube wood (from memory).
 雕版;墨汁;material:paper	ink, lay the sheet and rub with a dry brush	印本	material:brush	general knowledge		
-胶泥	cut a letter on each piece and fire	泥活字	material:fire	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「每字为一印，火烧令坚」	
-木板	cut letters, saw apart and trim	木活字	锯;凿	general knowledge		王祯 tells how he had it done.
-泥活字;墨汁;material:paper	set in an iron frame with resin and wax, press flat and print	印本	铁板;松脂	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「先设一铁版，其上以松脂腊和纸灰之类冒之」	
+胶泥	cut a letter on each piece and fire	活字	material:graver;material:fire	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「每字为一印，火烧令坚」	
+木板	cut letters, saw apart and trim	活字	锯;material:graver	general knowledge		王祯 tells how he had it done.
+活字;墨汁;material:paper	set in an iron frame with resin and wax, press flat and print	印本	铁板;松脂;material:brush	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「先设一铁版，其上以松脂腊和纸灰之类冒之」	
 material:inscribed-stone;material:paper;墨	press damp paper into the letters and dab with ink	拓本	material:water	general knowledge		
 material:silk-ground;墨汁	paint, back with paper and mount on a roller	画轴	画笔;浆糊;material:wood	general knowledge		
 竹竿	split, dry over fire and scrape	竹简	柴刀;material:fire	general knowledge		
-朱砂;material:oil	grind fine and knead with oil and floss	印色	material:mugwort	general knowledge		
+朱砂;material:oil;material:mugwort	grind the red fine and knead with oil and floss	印色	乳钵	general knowledge		
 material:mountain	dig in spring or autumn	药材	锄头	general knowledge		The herbals date most roots to the second or eighth month.
 药材	pick over, soak, slice and dry	饮片	铡刀;material:water	general knowledge		
 药材	treat by fire, water, wine or vinegar	熟药	material:fire;material:liquor	general knowledge		
@@ -325,16 +323,16 @@ material:mountain	dig in spring or autumn	药材	锄头	general knowledge		The h
 药末;麻油;黄丹	fry the drugs in oil, strain and thicken with red lead	膏药	铫子;material:fire	general knowledge		Spread on cloth or paper.
 地黄	wash in wine, steam and sun many times	熟地黄	蒸笼;material:liquor	wikisource	wikisource:本草綱目 (維基文庫點校本)/介之一@14227942「熟地黄（九蒸九晒）」	
 地黄	dig and use fresh, or dry unsteamed	生地黄	锄头	general knowledge		
-乌头	break off the side roots, steep and dry	附子	material:water	general knowledge		A Shu crop (from memory).
+乌头	break off the side roots, steep in vinegar and dry	附子	醋	general knowledge		A Shu crop, cured so in the Song (from memory).
 material:bamboo	scrape off the green skin and take the shavings below	竹茹	柴刀	general knowledge		
-material:mountain	dig the root and strip its bark	牡丹皮		general knowledge		
+material:tree-peony	dig the root and strip its bark	牡丹皮	锄头	general knowledge		
 桑树	dig the root, scrape and strip its bark	桑白皮		general knowledge		
-枸杞子	sow; years later dig the root and strip its bark	地骨皮		general knowledge		
+material:wolfberry	dig the root of an old bush and strip its bark	地骨皮	锄头	general knowledge		
 莲藕	cut at the joints	藕节	菜刀	general knowledge		
 菘蓝	skim the froth off the vat and dry it	青黛	石灰;material:water	general knowledge		
 艾叶	dry, pound soft, sift and roll into cones	艾炷	杵臼;筛子	wikisource	wikisource:太平惠民和劑局方@2187376「用木杵轻捣令熟，以细筛隔去青渣」	
-面粉;青蒿;赤小豆;杏仁	knead with cocklebur and smartweed juice, press, wrap and leave to mould	神曲	模子	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡造神曲所以入药」	
-material:camphor-wood	chip, steep, boil and stir with willow till frost gathers	樟脑	锅;material:water;material:fire	wikisource	wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「用樟木新者切片，以井水浸三日三夜，入锅煎之」	
+面粉;青蒿;material:smartweed;material:cocklebur	knead the flour with the juices of the three herbs, press, wrap in hemp or mulberry leaves and leave to mould	神曲	模子;material:leaf	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「造者专用白面，每百斤入青蒿自然汁」	Bean and apricot kernel are added in other recipes.
+樟木	chip, steep three days, boil and stir with willow till frost gathers, strain into a basin and leave overnight to set	樟脑	锅;瓦盆;material:water;material:fire	wikisource	wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「用樟木新者切片，以井水浸三日三夜，入锅煎之」	The same book then refines it: heated under a covering basin, it rises and gathers above.
 material:incense-tree	cut the bark and let the tears harden	乳香		general knowledge		
 material:incense-tree	cut the bark and let the resin set	没药		wikisource	wikisource:本草圖經/木部中品卷第十一@1750847「则有膏液流滴在地下，凝结成块」	
 material:incense-tree	fell and leave the wood to rot down to its dark heart	沉香		general knowledge		
@@ -346,7 +344,7 @@ material:toad	scrape the glands and dry on a slab	蟾酥		general knowledge
 material:deer	saw off in velvet and dry	鹿茸	锯	general knowledge		
 material:deer	gather when shed, or saw off	鹿角	锯	general knowledge		
 鹿角	steep, boil seven days and reduce	鹿角胶	material:water;木柴	wikisource	wikisource:本草綱目 (維基文庫點校本)/獸之二@14227992「以米泔浸鹿角七日令软」	
-material:donkey-hide	soak, boil in well water, strain and set in slabs	阿胶	锅;material:water;material:fire	wikisource	wikisource:本草圖經/獸禽部卷第十三@1147796「用阿井水煎乌驴皮」	
+material:donkey-hide	soak, scrape, boil in well water, strain and set in slabs	阿胶	锅;刮刀;material:water;material:fire	wikisource	wikisource:本草圖經/獸禽部卷第十三@1147796「用阿井水煎乌驴皮」	
 material:musk-deer	cut out the pod	麝香		general knowledge		
 material:ox	find in the gall when slaughtered	牛黄		general knowledge		
 material:tiger	flense and dry the bones	虎骨		general knowledge		
@@ -354,18 +352,18 @@ material:old-bones	dig from a river cliff	龙骨	锄头	general knowledge
 material:seashore	gather, clean and dry the bone	海螵蛸		general knowledge		
 material:seashore	pry off the rock and keep the shell	石决明	凿	general knowledge		
 material:cave	break off with a hammer	钟乳石	铁锤	general knowledge		
-雄黄;material:sulphur;钟乳石	grind and mix with two quartzes	五石散	乳钵	general knowledge		The recipe is argued over.
+紫石英;material:white-quartz;赤石脂;钟乳石;material:sulphur	grind fine and mix	五石散	乳钵	Classical-Modern	Classical-Modern@4e746ea:金匮要略/卷下/杂疗方二十三「紫石英白石英赤石脂钟乳」	The cited powder has these four with herbs. Sulphur makes the fifth stone (from memory); the recipe is argued over.
 朱砂;水银	heat sealed in a crucible for days	金丹	material:fire;坩埚	general knowledge		
-芒硝;石膏;磁石	boil with horn, scent and gold, and let it set	紫雪	锅;material:fire	general knowledge		
+石膏;寒水石;磁石;滑石;犀角;羚羊角;沉香;麝香;朱砂;朴硝;硝石	boil the stones with gold, boil the horns and roots in the water, add the salts, stir till it sets, then the musk and cinnabar	紫雪	锅;material:gold;material:water;material:fire	wikisource	wikisource:太平惠民和劑局方@2187376「石膏黄金（一百两）寒水石磁石滑石」	
 锅	scrape the bottom of a pot fired with straw	百草霜		wikisource	wikisource:太平惠民和劑局方@2187376「百草霜（用村庄家锅底上刮得者」	
-甘草	fill a bamboo tube and sink it in a cesspit over winter	人中黄	material:bamboo	general knowledge		
+甘草	fill a bamboo tube, stop it, sink it in a cesspit over winter, then dry in the wind	人中黄	material:bamboo;material:cesspit	wikisource	wikisource:本草綱目 (維基文庫點校本)/人部@14227940「以竹筒入甘草末于内」	
 material:mountain	split along the grain with wedges	石材	錾子;铁锤	general knowledge		
 石材	break the high places, chisel close, true the edges and rub with wet sand	条石	錾子;沙石;material:water	wikisource	wikisource:營造法式/第三卷@1314291「一曰打剥，（用錾揭剥高处）」	
 石材	saw or split thin and rub flat	石板	錾子;沙石;material:water	general knowledge		
 石材	dress, rub smooth and cut the letters	石碑	凿;沙石	general knowledge		
 石材	carve in the round	石狮子	凿	general knowledge		
 material:inkstone-rock	carry down from the pit	端石	錾子	general knowledge		
-material:limestone	stack with coal cakes and burn	白灰	石炭;煤炭	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/燔石「每煤饼一层叠石一层」	Needs a kiln near the stone.
+material:limestone;石炭	stack in layers with coal cakes and burn	白灰	material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/燔石「每煤饼一层叠石一层」	Needs a kiln near the stone.
 白灰;黄土	slake and knead with chopped hemp	灰泥	material:water;麻刀	general knowledge		
 material:river-valley	dive or wade for the rough stone at high water in autumn	璞玉		Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/珠玉「璞随湍流徙」	In Khotan.
 璞玉	saw on a turning disc fed with sand and water	白玉	解玉砂;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/珠玉「足踏圆盘使转，添沙剖玉」	
@@ -376,39 +374,39 @@ material:oyster-bed	dive on a rope and fill a basket	珠母	绳	Classical-Modern
 珠母	open and pick out	珍珠		general knowledge		
 珍珠	drill	珠子	金刚钻	wikisource	wikisource:證類本草/20@2490584「欲穿须得金刚钻」	
 珠子	string	珠帘	丝线	general knowledge		
-珠子	string and set with kingfisher feather	珠翠	丝线	general knowledge		
+珠子;翠羽	wire and string the pearls and set them with kingfisher feather	珠翠	丝线;material:glue	general knowledge		
 material:warm-sea	sink an iron net and haul it from a great ship	珊瑚树	铁链	wikisource	wikisource:證類本草/4@2490646「先作铁网沉水底」	
 material:gem-well	let a man down on a rope to fill his bag	宝石	绳	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/珠玉「凡宝石皆出井中」	The well air is bad.
-玛瑙	cut with wet sand	棋子	解玉砂;material:water	general knowledge		
+玛瑙	cut with wet sand and polish	棋子	解玉砂;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/珠玉「或为棋子」	
 水晶	cut with wet sand and drill	数珠	解玉砂;material:water	general knowledge		
 material:coal-seam	dig a pit, lead off the gas and hew	石炭	铁锹	general knowledge		
 material:coal-seam	burn the stone and lead the fume to set	硫黄	material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/燔石「凡硫黄，乃烧石承液而结就」	
 material:saltpetre	leach, boil and leave to crystallise	硝石	锅;material:water;material:fire	general knowledge		
 硝石;硫黄;木炭	grind apart and mix	火药		Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/佳兵「凡火药以硝石、硫黄为主」	
 material:oil-seep	dip up off the water with pheasant tails	石油		Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/杂志一「土人以雉尾甃之」	
-石油	thicken and pack for a pump	猛火油		general knowledge		
+石油	ladle into the copper tank of a pump	猛火油	material:copper-tank	Classical-Modern	Classical-Modern@4e746ea:武经总要/前集/卷十二「放猛火油，以熟铜为柜」	The same oil, named for its use in war.
 material:lakeshore	raise from the water with ropes and hoists	太湖石	绳	general knowledge		
 太湖石;灰泥	pile and bed	假山		general knowledge		
-material:clay;铅;硝石	melt, colour and wind or blow	琉璃珠	material:fire;坩埚	general knowledge		
+铅;硝石;石英	melt together, colour and wind on a rod	琉璃珠	颜料;坩埚;material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/珠玉「合化硝、铅写珠」	The text names saltpetre and lead. Ground quartz is the body of glass (from memory).
 material:cave	break off	钟乳	铁锤	general knowledge		
 火石;火镰	strike over tinder	material:fire	material:mugwort	general knowledge		
-material:ox	flay	生皮	菜刀	general knowledge		
-material:sheep	flay	羊皮	菜刀	general knowledge		
-material:deer	flay and scrape off the hair	麂皮	刮刀	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「麂皮去毛，硝熟为袄裤」	
-material:tiger	hunt and flay with the fur on	虎皮		general knowledge		
+material:ox	flay	生皮	屠刀	general knowledge		
+material:sheep	flay	羊皮	屠刀	general knowledge		
+material:deer	flay, scrape off the hair and dress with salts till soft	麂皮	屠刀;刮刀;皮硝	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「麂皮去毛，硝熟为袄裤」	
+material:tiger	hunt and flay with the fur on	虎皮	屠刀	general knowledge		
 material:sable-forest	watch under a pine at night and shoot the marten	貂皮		general knowledge		Liaodong and Korea, says 天工开物.
 生皮	soak in lime water and scrape off hair and flesh	革	石灰;material:water;刮刀	general knowledge		
 革	rub in salts and brains and work till soft	熟皮	皮硝;刮刀	general knowledge		
-羊皮	dress with salts, fur left on	皮裘	皮硝;剪刀	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「其老大羊皮硝熟为裘」	Old sheep make heavy coats for the poor.
+羊皮	dress with salts, fur left on, then cut and sew	皮裘	皮硝;剪刀;针;丝线	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「其老大羊皮硝熟为裘」	Old sheep make heavy coats for the poor.
 貂皮	piece sixty and more together	貂裘	针;丝线	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「积六十余貂仅成一裘」	
-牛皮	cut and stitch with waxed thread	皮靴	锥子;麻线	general knowledge		
+牛皮	cut and stitch with waxed thread	皮靴	锥子;麻线;黄蜡	general knowledge		
 牛皮	cut in strips	皮条	剪刀	general knowledge		
-牛皮	stitch and grease	皮囊	锥子;麻线	general knowledge		
+牛皮	stitch and grease	皮囊	锥子;麻线;material:oil	general knowledge		
 牛皮	stretch wet over a wooden body and nail	鼓	铁钉;material:wood	general knowledge		
-牛皮	stretch on a bent frame and grease	皮船	material:wood	general knowledge		
+牛皮	stitch, stretch on a bent frame and grease	皮船	锥子;麻线;material:oil;material:wood	general knowledge		
 牛皮;material:wood	cover a wooden tree and pad	马鞍	锥子;麻线	general knowledge		
 牛皮	plait or twist	皮鞭		general knowledge		
-羊皮	stretch thin and lay gold leaf	material:gilt-leather	金箔;皮硝	library.js	library.js:天工开物/下篇/五金「硝扩羊皮使最薄，贴金其上」	
+羊皮;金箔	dress with salts, stretch thin and lay the leaf on size	material:gilt-leather	皮硝;material:glue	library.js	library.js:天工开物/下篇/五金「硝扩羊皮使最薄，贴金其上」	
 生皮	steep, simmer, skim and set in trays	胶	锅;material:water;material:fire	wikisource	wikisource:齊民要術/卷第九@10040910「沙牛皮、水牛皮、猪皮为上」	In the cool months only. Worn shoes and saddles serve.
 生皮	boil slowly and strain clear	黄明胶	锅;material:water;material:fire	general knowledge		
 material:fish-bladder	clean, simmer and strain	鱼胶	锅;material:water;material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/佳兵「取其脬为胶，坚固过于金铁」	
@@ -419,7 +417,7 @@ material:ox	saw from the head and boil out the core	牛角	锯;material:water	ge
 material:elephant	hunt, or trade from the south	象牙		general knowledge		
 象牙	saw, shave and polish	牙笏	锯	general knowledge		
 material:bird	pluck or gather	羽毛		general knowledge		
-羽毛	bind on a handle	羽扇		general knowledge		
+羽毛	bind on a handle	羽扇	material:bamboo;丝线	general knowledge		
 material:kingfisher	net by the river and take the wing feathers	翠羽		general knowledge		
 material:pig	pluck from the neck after scalding	猪鬃	material:water	general knowledge		
 material:horse	cut from the tail	马尾	剪刀	general knowledge		
@@ -427,18 +425,18 @@ material:shell	gather empty shells by the water	蚌壳		general knowledge
 菘蓝	steep seven days, churn with lime and let it settle	靛	染缸;石灰;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「每水浆一石下石灰五升」	Stems and all go in a pit or vat.
 马蓝	steep, churn with lime and let it settle	靛	染缸;石灰;material:water	general knowledge		
 木蓝	steep, churn with lime and let it settle	靛	染缸;石灰;material:water	general knowledge		
-靛	wake in the vat with straw-ash water, stirring daily, then dip and air	天青	染缸;灰汁	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「凡靛入缸必用稻灰水先和」	A light dip, then sappan wood.
-靛	dip lightest of all	月白	染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「月白草色二色、（俱靛水微染」	
-靛	dip thin or strong	天蓝	染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「翠蓝、天蓝（二色俱靛水分深浅」	
+靛;苏木	wake the vat with straw-ash water, dip lightly, then cover with sappan wood	天青	染缸;灰汁	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「入靛缸浅染，苏木水盖」	
+靛	dip lightest of all	月白	染缸;灰汁	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「月白草色二色、（俱靛水微染」	
+靛	dip thin or strong	天蓝	染缸;灰汁	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「翠蓝、天蓝（二色俱靛水分深浅」	
 红花	pick with the dew on, pound, wash out the yellow and press into cakes	material:safflower-cake	布袋;青蒿;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「造红花饼法带露摘红花」	
 material:safflower-cake	draw the red with sour plum water and lye, and dye	大红	乌梅;碱水;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「用乌梅水煎出」	Keep it from aloeswood and musk.
 material:safflower-cake	dye in a thinner bath, on white silk	桃红	乌梅;碱水;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「浅深分两加减而成」	
-material:safflower-cake	soak up the dregs in silk floss	胭脂	丝绵	general knowledge		Lac on floss is the better kind, says 天工开物.
+material:safflower-cake	draw the red with lye, turn it with sour plum water and soak it up in silk floss	胭脂	碱水;乌梅;丝绵	general knowledge		天工开物 uses the dregs of dyeing. Lac on floss is the better kind, it says.
 苏木	boil, dye, then dip in green vitriol	紫	皂矾;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「苏木为地，青矾尚之」	
-黄檗	boil and dye, then dip in indigo	鹅黄	靛;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「黄蘖煎水染，靛水盖上」	
+黄檗	boil and dye, then cover with the faintest indigo	鹅黄	靛;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「黄蘖煎水染，靛水盖上」	The text gives 豆绿 the same two baths, so this dip must be the fainter (from memory).
 黄栌	boil, dye and rinse in hemp-ash lye	金黄	灰汁;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「芦木煎水染，复用麻稿灰淋」	
-黄檗	dye, then cover with indigo	豆绿	靛;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「黄蘖水染，靛水盖」	
-槐花	boil, dye, then cover with indigo, with alum	官绿	靛;明矾;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「槐花煎水染，蓝淀盖」	
+黄檗;靛	dye yellow, then cover with indigo	豆绿	染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「黄蘖水染，靛水盖」	
+槐花;靛	boil and dye, then cover with indigo, with alum	官绿	明矾;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「槐花煎水染，蓝淀盖」	
 槐花	dye thinly, then dip in green vitriol	油绿	皂矾;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「槐花薄染，青矾盖」	
 material:lotus-husks	boil, dye, then dip in green vitriol	茶褐色	皂矾;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「莲子壳煎水染，复用青矾水盖」	
 靛;黄栌;material:bayberry-bark	dye deep indigo, then cover with the barks	玄色	染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「芦木、杨梅皮等分煎水盖」	
@@ -452,10 +450,9 @@ material:ochre-hills	dig, pound and wash	赭石	锄头;material:water	general kn
 material:clay	choose clean, soak in thin glue and settle	material:painted-ground	material:glue;material:water	wikisource	wikisource:營造法式/第十四卷@2633367「先拣择令净，用薄胶汤」	
 material:gum-tree	cut the bark and gather the yellow gum in bamboo	藤黄		general knowledge		Beyond the southern sea.
 蚌壳	burn and grind	蛤粉	material:fire;乳钵	general knowledge		
-生漆;朱砂	grind the red into boiled lacquer	朱漆		general knowledge		
 material:green-persimmons	pound, steep and strain	柿漆	杵臼;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/果之二@14227976「捣碎浸汁谓之柿漆」	
 米粉;丁香	bury cloves in fine rice powder till it takes the scent	香粉		general knowledge		
-material:beeswax;紫草	melt with scents and colour	口脂	铫子;material:fire	general knowledge		
+material:beeswax;紫草	melt, colour with the root and scent	口脂	铫子;丁香;material:fire	general knowledge		
 灰泥;白灰	plaster and whiten	粉墙	material:brush	general knowledge		
 朱砂;石青;石绿	grind, wash into grades and lay on with glue	彩画	material:glue;画笔	wikisource	wikisource:營造法式/第十四卷@2633367「取石色之法：」	
 草木灰	pour hot water through	灰汁	material:water	general knowledge		

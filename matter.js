@@ -157,6 +157,41 @@ const SOURCES_ = `
   // For paper, and of beasts and birds.
   楮     paper-mulberry_bark  bark                楮
   羽毛   feathers             feather             窝
+  // Of stone, and what is dug.
+  璞玉   uncut_jade           jade                jade
+  水晶   rock_crystal         crystal             crystal
+  解玉砂 jade-cutting_sand    abrasive            sand
+  珠母   pearl_oysters        oyster              reef
+  珊瑚   coral                coral               珊
+  煤炭   coal                 coalstone           coal
+  桑树   mulberry_wood        wood.mulberrywood   mulberry
+  硝石   saltpetre            saltpetre           alkali
+  赭石   ochre                pigment.ochre       iron
+  // The healers' roots, seeds and barks, each from its own plant.
+  药材   medicinal_herbs      drug                薇,荏,蓟
+  人参   ginseng_root         drug.rooted.ginseng ginseng
+  黄耆   milkvetch_root       drug.rooted.milkvetch 芪
+  川芎   lovage_root          drug.rooted.lovage  芎
+  白芷   angelica_root        drug.rooted.angelica 芷
+  莪术   zedoary_root         drug.rooted.zedoary 莪
+  葛根   kudzu_root           drug.rooted.kudzuroot 葛
+  芍药   peony_root           drug.rooted.peonyroot peony
+  白及   bletilla_root        drug.rooted.bletilla 芨
+  白蔹   creeper_root         drug.rooted.creeper 蔹
+  石菖蒲 sweet_flag_root      drug.rooted.flag    菖
+  肉苁蓉 desert_broomrape     drug.rooted.broomrape 苁
+  桑白皮 mulberry_bark        drug.bark.mulberrybark mulberry
+  枸杞子 goji_berries         drug.goji           杞
+  山茱萸 cornel_berries       drug.cornel         茱
+  菟丝子 dodder_seeds         drug.dodder         菟
+  蔓荆子 chaste-tree_seeds    drug.chaste         荆
+  桃仁   peach_kernels        drug.kernel         peach
+  枇杷叶 loquat_leaves        drug.loquatleaf     枇
+  青蒿   sweet_wormwood       drug.wormwood       wormwood
+  艾叶   mugwort_leaves       drug.mugwort        mugwort
+  灵芝   lingzhi_mushroom     drug.lingzhi        lingzhi
+  龙骨   dragon_bones         drug.dragonbone     loess,gully
+  鹿茸   velvet_antler        drug.antler         夹
 `;
 
 // ------------------------------------------------------------ work
@@ -432,11 +467,14 @@ const WORKS_ = `
   宰     butchered     砧板       animal.beef                              horn.-beef/sinew.-beef                                            1
   鞣     tanned        盆         hide+salt                                leather.-beef.-mutton.-venison                                    1
   熬     boiled_down   stove      hide.beef                                glue.-beef                                                        1
-  纳     stitched      剪刀       leather                                  boot.leather/belt.leather/bag/whip/bridle/sheath/quiver/toy.ball  1
-  纳     stitched      剪刀       leather+wood.common                      saddle/furniture.trunk                                            1
+  纳      stitched      剪刀         leather                                  belt.leather/whip/bridle/sheath/quiver/toy.ball                   1
+  纳      stitched      剪刀         leather+wax                              boot.leather                                                      1
+  纳      stitched      剪刀         leather+oil                              bag                                                               1
+  纳      stitched      剪刀         leather+wood.common+felt                 saddle                                                            1
+  纳      stitched      剪刀         leather+wood.common                      furniture.trunk                                                   1
   缝     sewn          剪刀       fur                                      hat.fur                                                           1
   蒙     covered_with_hide saw    hide.beef+wood.common                    drum.-beef                                                        1
-  造     built         saw        bamboo+horn+sinew+glue                   weapon.bow                                                        2
+  造      built         saw        bamboo+horn+sinew+glue+wood.mulberrywood weapon.bow                                                        2
   扎     bound         柴刀       feather+bamboo                           fan.feather                                                       1
   // Paper: beaten in water, dipped on a screen of bamboo, and what is done with it.
   抄     dipped        竹帘       bark                                     paper.bark                                                        1
@@ -453,14 +491,41 @@ const WORKS_ = `
   烧     burnt         kiln       wood.pine                                soot.-pine                                                        1
   压     pressed       模子       soot+glue                                ink                                                               1
   扎     bound         柴刀       fleece.wool+bamboo                       brush                                                             1
-  扎     bound         柴刀       animal.hare+bamboo                       brush                                                             1
+  扎      bound         柴刀         animal.hare+bamboo+glue                  brush                                                             1
   凿     hewn          chisel     boulder                                  inkstone                                                          1
-  雕     carved        chisel     wood.catalpa                             printblock                                                        1
+  雕      carved        chisel     wood.catalpa+book.hand                   printblock                                                        1
   写     written       writing_brush paper.!straw+ink                      writing.letter/writing.contract/writing.accounts/writing.prescription/writing.notice.~official/writing.official.~official 1
   写     written       writing_brush paper.!straw+ink                      book.hand/scripture.~temple/talisman.~daoist/model.~scholar/scroll.~scholar 1
   写     written       writing_brush bamboo+ink                            slips.~old                                                        1
   画     painted       writing_brush paper.bark+ink                        painting/writing.map                                              2
   印     printed       印版       paper.!straw+ink                         book/almanac/doorgod.~spring                                      1
+  // Stone, cut and carved; jade, which only sand will cut.
+  凿     hewn          chisel     boulder                                  stone.stele/stone.lion/stone.statue/stone.seat/stone.slab         1
+  凿     hewn          chisel     boulder                                  stone.sutra.~temple/stone.chime.~temple/gamestones/needlestone    2
+  叠     piled         =          boulder                                  stone.rockery                                                     0
+  琢     ground_with_sand 碾      jade+abrasive                            jadeware.pendant/jadeware.ring/jadeware.hairpin/jadeware.sceptre  2
+  琢     ground_with_sand 碾      jade+abrasive                            jadeware.disc.~court/jadeware.tablet.~court/jadeware.royalseal.~king 3
+  琢     ground_with_sand 碾      jade+abrasive                            jadeware.disc.~old/jadeware.tube.~old/jadeware.crescent.~old/jadeware.gap.~old 1
+  琢     ground_with_sand 碾      crystal+abrasive                         rosary.~temple                                                    2
+  取     taken         砧板       oyster                                   pearl                                                             1
+  串     strung        剪刀       pearl+thread                             necklace.~court/curtain.pearl                                     2
+  削     whittled      柴刀       bamboo                                   courttablet.~official                                             1
+  炼      burnt_out_of_the_stone forge      coalstone                                sulphur                                                           1
+  // Medicine: sliced, ground, rolled, boiled and spread.
+  铡     sliced        砧板       drug.rooted/drug.bark                    slices                                                            1
+  研     ground        mortar     drug.!mugwort                            drugpowder                                                        1
+  研     pounded       mortar     drug.mugwort                             moxa.-mugwort                                                     1
+  合     rolled_with_honey mortar drugpowder+honey                         pill                                                              1
+  合     rolled_with_wax mortar   drugpowder+wax                           pill.waxed                                                        2
+  煎     boiled        药罐       slices+water                             decoction                                                         0
+  炒      roasted       stove      ingot.lead.!tin+vinegar+sulphur+saltpetre pigment.minium.-lead                                              1
+  熬      boiled_down   stove      drugpowder+oil+pigment.minium            plaster                                                           1
+  炼     fired_for_days 坩埚      quicksilver+ore.cinnabar                 elixir.~daoist                                                    3
+  // Colours for the face and for the brush.
+  炼      sublimed      罐子         quicksilver+sulphur                      pigment.vermilion                                                 2
+  蚀     whitened_over_vinegar 甑 ingot.lead+vinegar                       cosmetic.ceruse.~woman.-lead                                      2
+  浸      soaked        盆          floss+dyestuff.red+fruit.plum.smoked     cosmetic.rouge.~woman                                             2
+  熬      melted_with_wax stove      wax+oil+dyestuff.purple                  cosmetic.lipsalve.~woman                                          1
   // What the work is done with.
   锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
@@ -496,7 +561,7 @@ const KINDS_ = `
   common     pine fir cypress juniper birch elm oak
   fine       nanmu sandalwood zelkova
   tone       paulownia wutong catalpa
-  dressing   comb finecomb box fan
+  dressing   cosmetic comb finecomb box fan
   plant      hemp ramie kudzu banana cotton
   patterned  flowered batik clamped
   combed     fleece wadding
@@ -520,7 +585,7 @@ const KINDS_ = `
   staple     paddy grain flour
   everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       notepaper papercut bag book fan chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
+  ware       jadeware pearl cosmetic rosary coral notepaper papercut bag book fan chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;
 
 // ------------------------------------------------------------ words
@@ -1251,10 +1316,85 @@ const WORDS_ = `
   符:符箓*符       fúlù           talisman                     talisman                           -
   门神             ménshén        door_god                     doorgod                            -
   竹简*简          zhújiǎn        bamboo_slips                 slips                              -
+  == stone
+  // What the mason cuts.
+  stele:石碑*碑    shíbēi         stone_tablet                 stone.stele                        blocks
+  lion:石狮子*狮   shíshīzi       stone_lion                   stone.lion                         blocks
+  statue:石像*像   shíxiàng       stone_statue                 stone.statue                       blocks
+  石墩*墩          shídūn         stone_seat                   stone.seat                         blocks
+  石板             shíbǎn         stone_slab                   stone.slab                         blocks
+  石幢*幢          shíchuáng      sutra_pillar                 stone.sutra                        blocks
+  磬               qìng           stone_chime                  stone.chime                        blocks
+  rockery:假山*假  jiǎshān        rockery                      stone.rockery                      blocks
+  chessboard:围棋*棋 wéiqí        game_of_go                   gamestones                         blocks
+  // Jade and pearl.
+  玉佩*佩          yùpèi          jade_pendant                 jadeware.pendant                   -
+  玉环             yùhuán         jade_ring                    jadeware.ring                      -
+  玉簪             yùzān          jade_hairpin                 jadeware.hairpin                   -
+  如意             rúyì           jade_sceptre_of_good_fortune jadeware.sceptre                   -
+  璧               bì             jade_disc                    jadeware.disc                      -
+  圭               guī            jade_tablet                  jadeware.tablet                    -
+  玉玺*玺          yùxǐ           imperial_seal_of_jade        jadeware.royalseal                 -
+  琮               cóng           jade_tube                    jadeware.tube                      blocks
+  璜               huáng          jade_half-ring               jadeware.crescent                  -
+  玉玦*玦          yùjué          broken_ring_of_jade          jadeware.gap                       -
+  数珠             shùzhū         prayer_beads                 rosary                             -
+  珠:珍珠          zhēnzhū        pearls                       pearl                              -
+  璎珞*璎          yīngluò        necklace_of_pearls           necklace                           -
+  珠帘             zhūlián        curtain_of_pearls            curtain.pearl                      -
+  珊瑚*瑚          shānhú         coral                        coral                              -
+  笏               hù             court_tablet                 courttablet                        -
+  硫黄*硫          liúhuáng       sulphur                      sulphur                            -
+  硝石*硝          xiāoshí        saltpetre                    saltpetre                          -
+  == medicine
+  // As they are gathered.
+  药材             yàocái         medicinal_herbs              drug                               -
+  人参             rénshēn        ginseng_root                 drug.ginseng                       -
+  黄耆*耆          huángqí        milkvetch_root               drug.milkvetch                     -
+  川芎*芎          chuānxiōng     lovage_root                  drug.lovage                        -
+  白芷             báizhǐ         angelica_root                drug.angelica                      -
+  莪术*术          ézhú           zedoary_root                 drug.zedoary                       -
+  葛根             gégēn          kudzu_root                   drug.kudzuroot                     -
+  芍药*芍          sháoyào        peony_root                   drug.peonyroot                     -
+  白及*及          báijí          bletilla_root                drug.bletilla                      -
+  白蔹             báiliǎn        creeper_root                 drug.creeper                       -
+  石菖蒲           shíchāngpú     sweet_flag_root              drug.flag                          -
+  肉苁蓉*蓉        ròucōngróng    desert_broomrape             drug.broomrape                     -
+  桑白皮           sāngbáipí      mulberry_bark                drug.mulberrybark                  -
+  枸杞子*杞        gǒuqǐzǐ        goji_berries                 drug.goji                          -
+  山茱萸*萸        shānzhūyú      cornel_berries               drug.cornel                        -
+  菟丝子*菟        tùsīzǐ         dodder_seeds                 drug.dodder                        -
+  蔓荆子*荆        mànjīngzǐ      chaste-tree_seeds            drug.chaste                        -
+  桃仁             táorén         peach_kernels                drug.kernel                        -
+  枇杷叶*叶        pípáyè         loquat_leaves                drug.loquatleaf                    -
+  青蒿             qīnghāo        sweet_wormwood               drug.wormwood                      -
+  艾叶*艾          àiyè           mugwort_leaves               drug.mugwort                       -
+  灵芝             língzhī        lingzhi_mushroom             drug.lingzhi                       -
+  龙骨             lónggǔ         dragon_bones                 drug.dragonbone                    -
+  鹿茸*茸          lùróng         velvet_antler                drug.antler                        -
+  // As they are taken.
+  饮片*片          yǐnpiàn        sliced_drugs                 slices                             -
+  medicine:药末*药 yàomò          powdered_medicine            drugpowder                         -
+  药丸*丸          yàowán         pills                        pill                               -
+  蜡丸             làwán          pills_in_wax                 pill.waxed                         -
+  汤药             tāngyào        decoction                    decoction                          -
+  膏药*膏          gāoyao         plaster                      plaster                            -
+  艾炷*炷          àizhù          moxa_cones                   moxa                               -
+  砭石*砭          biānshí        stone_needle                 needlestone                        -
+  丹:金丹          jīndān         elixir_of_cinnabar           elixir                             -
+  == dyes
+  赭石*赭          zhěshí         ochre                        pigment.ochre                      -
+  铅丹*丹          qiāndān        red_lead                     pigment.minium                     -
+  银朱*朱          yínzhū         vermilion                    pigment.vermilion                  -
+  铅粉*粉          qiānfěn        white_lead_for_the_face      cosmetic.ceruse                    -
+  胭脂*脂          yānzhī         rouge                        cosmetic.rouge                     -
+  口脂             kǒuzhī         lip_salve                    cosmetic.lipsalve                  -
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
 const WILD_ = `
+  stone  jade crystal 珊
+  medicine ginseng 芪 芎 芷 莪 芨 蔹 菖 苁 杞 菟 荆 lingzhi mugwort wormwood peony
   cloth  mulberry 柘 hemp 苴 苎 葛 cotton 蓝 madder safflower sappan gromwell 栀 smoketree
   metal  iron copper tin lead silver gold coal cinnabar calamine
   drinks tea
@@ -1264,6 +1404,31 @@ const WILD_ = `
 // ------------------------------------------------------------ colours
 // The first of these that is true of a thing is its colour.
 const TINTS_ = `
+  jadeware a0f0c0
+  gamestones e8e8d8
+  pearl f8f4ff
+  necklace f8e8ff
+  coral ff8878
+  rosary c8ecff
+  courttablet d8d090
+  sulphur f0e060
+  saltpetre f0f4f4
+  slices d8c890
+  drugpowder a8d888
+  pill b87848
+  decoction a87848
+  plaster 987858
+  moxa b8c898
+  elixir ff6050
+  drug a8c078
+  needlestone b0b8c0
+  ochre c87848
+  minium ff8040
+  mulberrywood d8b050
+  vermilion ff5838
+  ceruse f8f8f4
+  rouge ff6878
+  lipsalve e85868
   goldflecked ffd860
   hide c8a078
   leather a8784c
@@ -1439,7 +1604,7 @@ const TINTS_ = `
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { goldflecked: 1, painting: 1, sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
+const VALUE = { jadeware: 2, royalseal: 2, pearl: 2, coral: 2, ginseng: 1, lingzhi: 1, goldflecked: 1, painting: 1, sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
 // How common what is so is, where it is not as common as anything else.
 const OFTEN = { fruity: 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
@@ -1474,7 +1639,7 @@ const LIFE_ = `
   estate           3 man,woman,official,bride     silk,clear,aged                        -                                        柴*3
   fair             2 man,woman,child,inn          snack,sweet,ball                       -                                        -
   kilns            1 man,woman                    crock,chinaware                        silk                                     ?crock*4,?crock*4,?brick*4,?rooftile*4,柴*4
-  quarry           0 poor,man                     stone,iron                             silk                                     stele*3,statue*2,?tool.chisel*2,?tool.hammer*2
+  quarry           0 poor,man                     stone,iron                             silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
   lotusfarm        1 farm,woman                   lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
   garden           3 man,woman,scholar            silk,clear                             arms                                     ?wine*2,?fruit*2
   observatory      2 daoist,scholar               bronze                                 -                                        -
@@ -1501,8 +1666,9 @@ const LIFE_ = `
   salt-village     0 boat                         salt,salted                            -                                        ?salt*4
   herding-village  0 steppe                       wool,mutton,milk,dairy,felt,mare,churned,buttered -                                        ?fleece*3,?milk*2,?tent.wool*2
   orchard-village  0 -                            fruit,honey,dried                      -                                        ?fruit*3,?fruit*3
-  stone-village    0 -                            stone                                  -                                        stele*3,?tool.chisel*2
+  stone-village    0 -                            stone                                  -                                        ?stone.stele*3,?tool.chisel*2
   timber-village   0 -                            machine,veg                            -                                        ?timber*4,?timber*3,?machine*2
+  healing-village  0 -                            drug,pill                              -                                        ?drug*4,?drug*4
   pottery-village  0 -                            crock,chinaware                        -                                        ?crock*4,?brick*4,?rooftile*4
   // What has befallen a country.
   war              0 soldier                      arms,steel,ration,black                silk,fruit                               ?arms*3

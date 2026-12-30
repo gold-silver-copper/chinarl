@@ -47,6 +47,8 @@ function undo(p, { x, y, w, h }, burnt) {
     const i = v * WIDE + u, t = world.tile(u, v), much = harm(u, v), c = chance(seed, 93, u, v);
     if (t.house && !fallen.has(t.house)) continue;
     if (t.house) (world.house[i] = 0, world.slope[i] = 0, world.tall[i] = 0);
+    // (What could be carried off from it has been.)
+    if (t.house && t.on && !t.on.blocks && t.thing !== 'door') world.put(u, v, undefined, null);
     const built = t.is.wall, floor = ['floor', 'plaza', 'slab', 'mosaic', 'brocade', 'terrace', 'stairs', 'array', 'street', 'gallery', 'road', 'field', 'paddy'].includes(t.ground);
     if (built && much > 0.5) p.world.put(u, v, burnt ? (c < 0.5 ? 'char' : 'rubble') : 'rubble', c < 0.1 ? 'shards' : c > 0.96 ? 'rusted' : null, world.house[i]);
     else if (floor && much > 0.4 + 0.2 * c) p.world.put(u, v, burnt ? (c < 0.55 ? 'ash' : 'char') : c < 0.7 ? 'waste' : 'moss', null, world.house[i]);
@@ -183,7 +185,7 @@ const SITES = {
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
           // Stalls in rows, with lanes between them.
-          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['medicine', '?book', '?chinaware', 'creel', '?tea', '?writing', '?notepaper', '?crock', '?umbrella', '?fan', '珠', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 4 === 3 && dy % 3 === 0) { p.stall(x, y, p.pick(['?drug', '?book', '?chinaware', 'creel', '?tea', '?writing', '?notepaper', '?crock', '?umbrella', '?fan', '?jadeware', '?lacquerware', '?music', '?basket', ...Array(14).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');
@@ -753,7 +755,7 @@ const SITES = {
         const t = p.world.tile(u, v);
         if (t.ground === 'grass') p.garden(u, v, dx, dy, 0.3, 'willow', 'peony', 'rockery', 'osmanthus');
         else if (t.ground === 'pond' && p.random() < 0.16) p.stand(u, v, 'lotus');
-        else if (t.ground === 'plaza' && !t.thing && p.random() < 0.03) p.set(u, v, p.pick(['lantern', 'plum', '礅']));
+        else if (t.ground === 'plaza' && !t.thing && p.random() < 0.03) p.set(u, v, p.pick(['lantern', 'plum', '石墩']));
       });
       gather(p, mx, y + h - 5, 4, '仆', '婢', 'dog', 'child', 'elder', '账', '婢');
     },
@@ -819,7 +821,7 @@ const SITES = {
         const row = Math.floor(dy / 3), tower = dy % 3 === 0 && Math.abs(dx) > 1 && (dx + (row & 1 ? 2 : 0)) % 4 === 0;
         p.put(u, v, Math.abs(dx) <= 1 ? 'slab' : 'moss', tower ? 'pagoda' : null);
       });
-      p.each(site, (u, v) => { if (p.world.tile(u, v).ground === 'moss' && p.random() < 0.14) p.set(u, v, p.pick(['cypress', 'pine', '碣', 'incense', 'candle'])); });
+      p.each(site, (u, v) => { if (p.world.tile(u, v).ground === 'moss' && p.random() < 0.14) p.set(u, v, p.pick(['cypress', 'pine', 'stele', 'incense', 'candle'])); });
       gather(p, mx, my, 9, 'monk', 'monk', 'disciple', 'elder', 'monkey', 'crow', 'crow');
     },
   },

@@ -527,13 +527,11 @@ const THINGS_ = `
   pagoda:塔    tǎ     pagoda             fff0b0 blocks,hides
   // And the dead.
   grave:坟     fén    grave_mound        98a088 blocks
-  stele:碑     bēi    stone_tablet       b8c0c8 blocks
   bones:骨     gǔ     bones              e8e8d8 -
   bars:牢      láo    prison_bars        9098a8 blocks
   // What people make, and what they make it with; and what is left of it.
   stump:桩     zhuāng stump              a08060 -
   scales:秤    chèng  scales             e0c070 -
-  statue:雕    diāo   carving            d0ccc8 blocks
   trough:槽    cáo    trough             a88858 blocks
   // Where beasts are kept.
   pigsty:猪圈*猪       zhūjuàn      pigsty                 ffb8b8 blocks
@@ -541,11 +539,9 @@ const THINGS_ = `
   byre:牛栏*牛         niúlán       cattle_pen             c0c8d8 blocks
   hive:蜜      mì     beehive            ffc840 blocks
   scarecrow:偶 ǒu     scarecrow          d8b060 -
-  lion:狮      shī    stone_lion         d8d4d0 blocks
   arch:坊      fāng   archway            e05848 -
   pavilion:亭  tíng   pavilion           68c0a0 blocks
   niche:龛     kān    roadside_shrine    f0a050 blocks,shines=2
-  rockery:假   jiǎ    rockery            b8c0c8 blocks
   shards:碎    suì    shards             c0b8b0 -
   embers:烬    jìn    embers             ff6030 shines=2
   skull:颅     lú     skull              f0f0e0 -
@@ -561,16 +557,9 @@ const THINGS_ = `
   // In the kitchen and at table.
   柴               chái   firewood                 n      blocks     kitchen,hunt
   // For the house, and to wear.
-  镜               jìng   bronze_mirror            c      blocks     ladies
-  簪               zān    jade_hairpin             g      -          ladies,jewels
-  佩               pèi    girdle_pendant           g      -          jewels,tomb
-  璎               yīng   bead_necklace            r      -          jewels
   // For the scholar.
-  chessboard:棋    qí     chessboard               e8e0d0 blocks     study
-  弈               yì     game_of_go               w      blocks     study
   骰               tóu    dice                     w      -          games
   // To play on.
-  磬               qìng   stone_chime              c      blocks     music,temple,tomb
   // To fight with.
   shield:盾        dùn    shield                   b08860 -          weapons
   // For fields and beasts.
@@ -584,9 +573,6 @@ const THINGS_ = `
   筌               quán   bamboo_fish_trap         y      -          boats
   碇               dìng   stone_anchor             s      -          boats
   // By the road.
-  碣               jié    round-topped_stone       s      blocks     wayside
-  礅               dūn    stone_seat               s      blocks     wayside
-  幢               chuáng sutra_pillar             w      blocks     wayside,temple
   碉               diāo   watch_blockhouse         n      blocks     wayside
   // In temples.
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
@@ -595,43 +581,9 @@ const THINGS_ = `
   偈               jì     hymn_board               n      -          temple
   舍               shè    relic_box                a      -          temple
   祭               jì     offerings                r      blocks     temple
-  丹               dān    elixir                   r      -          alchemy
-  medicine:药      yào    medicine                 88d888 blocks     alchemy
-  硫               liú    sulphur                  y      -          alchemy
-  硝               xiāo   saltpetre                w      -          alchemy,mine
-  砭               biān   stone_needle             s      -          alchemy
   // Precious stones.
-  珠               zhū    pearls                   w      -          jewels,tomb
-  珂               kē     white_agate              w      -          jewels
-  琥               hǔ     amber                    o      -          jewels
-  玛               mǎ     agate                    r      -          jewels
-  碧               bì     green_jasper             g      -          jewels
-  瑙               nǎo    banded_agate             o      -          jewels
-  琅               láng   blue_coral_stone         b      -          jewels
-  瑶               yáo    precious_jade            g      -          jewels,palace
-  璞               pú     uncut_jade               n      -          jewels,mine
-  翡               fěi    kingfisher_jade          g      -          jewels
-  瑜               yú     flawless_jade            c      -          jewels
-  玑               jī     uneven_pearl             w      -          jewels
-  璇               xuán   star_jade                c      -          jewels
-  珥               ěr     earring                  c      -          jewels
-  珰               dāng   ear_pendant              w      -          jewels
-  玖               jiǔ    black_jade               k      -          jewels,tomb
   // In palaces.
-  玺               xǐ     imperial_seal            g      -          palace
-  冕               miǎn   crown_of_beads           a      -          palace,tomb
-  笏               hù     court_tablet             w      -          palace
-  帑               tǎng   treasure_of_state        a      blocks     palace
-  贡               gòng   tribute                  r      blocks     palace
   // What is laid with the dead: bronzes and jades.
-  璧               bì     jade_disc                g      -          tomb
-  琮               cóng   jade_tube                y      blocks     tomb
-  圭               guī    jade_tablet              c      -          tomb
-  璋               zhāng  jade_blade               w      -          tomb
-  璜               huáng  jade_half-ring           g      -          tomb
-  玦               jué    broken_ring_of_jade      w      -          tomb
-  珩               héng   girdle_jade              c      -          tomb
-  琛               chēn   heirloom_treasure        a      -          tomb
   // Underground, and at the pit.
   orecart:矿       kuàng  heap_of_ore              c09078 blocks,ore mine
   // In the market.

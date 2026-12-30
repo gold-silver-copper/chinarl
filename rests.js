@@ -11,11 +11,11 @@ const QUARTERS_ = `
   work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel 印版 竹帘 wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm 算 boat oar 桅 笼 窝 statue stele *boats *mine
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
   bed     bed 炕 榻
-  chest   chest 柜 书柜 珠 jade *ladies *jewels *palace
+  chest   chest 柜 书柜 珠 jade
   table   table 八仙桌 teapot *games
   altar   供桌 几 incense candle censer 符 丹 *temple
   store   jar creel 瓮 vat 酱缸 罐子 granary 筐 hay trough *hunt
-  desk    书桌 book scripture painting zither chessboard writing_brush ink inkstone paper 仪 *study *music
+  desk    书桌 book scripture painting zither chessboard writing_brush ink inkstone paper 仪
   rack    弩 箭 炮 shield 棍 杖 *weapons
   shelf   shelf scales medicine porcelain pottery 伞 扇 *market *alchemy
   with    bench mat 椅 交椅 太师椅 screen 盆 桶 lantern banner chain 瓶
@@ -62,6 +62,15 @@ const RESTS_ = `
   tool.needle,tool.scissors,tool.razor              work,chest,shelf,bed               stall
   tool.plate,tool.nail,tool.chain,tool.lock,tool.file work,store,shelf,rack,chest,table smithy,warehouse
   basket.crate,tub                                  store,work,hearth,bed              warehouse,barn,tithe,shop,grocer,inn,boat
+  // Of stone and jade, and the healers' things.
+  stone.stele,stone.lion,stone.statue,stone.seat,stone.slab,stone.sutra,stone.rockery work mason
+  stone.chime,rosary                                altar,desk,shelf,work,table        -
+  gamestones                                        table,desk,shelf                   stall
+  jadeware,pearl,necklace,coral,courttablet         chest,altar,shelf,table,desk,work,bed stall
+  drug,slices,drugpowder,pill,plaster,moxa,needlestone,elixir,sulphur,saltpetre shelf,store,work,table,altar,hearth,chest stall,healer,apothecary
+  decoction                                         hearth,table,bed                   -
+  pigment                                           work,shelf,desk,store              -
+  cosmetic                                          chest,table,shelf,bed              stall
   tool,machine,stone,basket                         work,store,shelf,hearth,rack,chest toolshed,barn,mason,minehouse,basketry,carpenter,stables,tithe,teahouse,roastery,home
   cauldron,bronzedrum                               hearth,altar,shelf,work           fire
   // (Before the rest of the crocks, what is not for the kitchen.)
@@ -121,7 +130,6 @@ const RESTS_ = `
   // Of catalogue.js.
   柴,hay                                            -                                  home,inn,cabin,hut,stables,saltern,cookhouse
   timber                                            work                               carpenter,minehouse,shipwright,boatyard,cabin
-  stele,statue                                      -                                  mason
   // And all that is only asked for as goods.
   staple                                            store,hearth,shelf,work,table     -
   kept                                              store,hearth,shelf,table           stall,barn

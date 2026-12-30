@@ -428,10 +428,10 @@ class Places extends Builder {
     for (const [u, v] of [[-6, 33], [6, 33], [-6, 40], [6, 40]]) (this.stand(mid + u, top + v, 'pillar'), this.stand(mid + u + 1, top + v, 'candle'));
     // What he was given stands about him along the walls, no two alike, and more
     // of it in the side chambers.
-    const others = this.shuffled(STOCK.tomb), given = tiles => {
+    const given = tiles => {
       const n = 1 + this.upto(tiles.length);
       this.pile(tiles.slice(0, n), '?~old', null, true);
-      for (const at of tiles.slice(n)) this.pile([at], others.pop() ?? '?~old', null, true);
+      for (const at of tiles.slice(n)) this.pile([at], '?~old', null, true);
     };
     for (const v of [31, 42]) (given([3, 5, 7].map(u => [mid - u, top + v])), given([3, 5, 7].map(u => [mid + u, top + v])));
     for (const s of [-1, 1]) for (const v of [13, 21]) given([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]));
@@ -464,7 +464,7 @@ class Places extends Builder {
     this.stand(mid, heart, 'coffin');
     for (const [a, b] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) this.stand(mid + a, heart + b, 'candle');
     this.pile([-2, -1, 1, 2].map(u => [mid + u, heart]), '?~old', [mid, heart], true);
-    this.pile([[mid - 2, heart - 3], [mid + 2, heart - 3]], this.pick(STOCK.tomb), [mid, heart]);
+    this.pile([[mid - 2, heart - 3], [mid + 2, heart - 3]], '?~old', [mid, heart], true);
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;
       const c = this.random();
@@ -674,7 +674,7 @@ class Places extends Builder {
       else if (much > 1 && n % 12 === 5 && lone(x, y, 12) && this.sites.every(s => s.kind !== 'post' || Math.hypot(s.mx - x, s.my - y) > 70)) {
         // A post house, wherever there is room for one.
         if (this.beside('post', x, y, 11, 7)) done.push([x, y]);
-      } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(STOCK.wayside) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
+      } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(['stele', '石墩', '石幢', '碉']) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
     });
   }
   site_(x, y) { return this.sites.some(s => touches(s, [x, y, 0, 0], 2)); }

@@ -1,14 +1,9 @@
 id	status	reason
-thing:簪	rejected	The headword supports a hairpin, not specifically jade.
-thing:lion	rejected	狮 names the animal, not the stone material or statue. Check 石狮子.
-thing:镜	rejected	镜 alone does not specify bronze. Check 铜镜.
 thing:茉	rejected	Cross-reference to 茉莉, not a standalone jasmine sense.
 thing:珊	uncertain	Check standalone use against 珊瑚.
 thing:榴	uncertain	Tree in game, fruit or bound form in the dictionary. Compare 石榴.
-thing:玖	uncertain	Compare the MOE stone sense with the CEDICT jade claim; also a financial numeral.
 thing:骰	uncertain	Check regional reading and 骰子, not just the character gloss.
 thing:玩	uncertain	Register and noun reading differ. Compare 玩具.
-thing:璎	uncertain	Necklace does not necessarily establish bead material.
 actor:猕	rejected	猕猴 is macaque, not specifically snow monkey.
 actor:魦	rejected	小鲨 does not establish the dogfish species.
 actor:蛎	rejected	牡蛎 does not establish a rock oyster subtype.

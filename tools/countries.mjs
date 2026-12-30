@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f));
-const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, DEEP, regionAt, FATES, drawnAs }`)(), scored = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper'];
+const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, DEEP, regionAt, FATES, drawnAs }`)(), scored = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper', 'stone', 'medicine', 'dyes'];
 for (const seed of process.argv.slice(2).map(Number)) {
   const w = new G.World(seed), lands = new Map(), W = G.WIDE, of = r => lands.get(r) ?? lands.set(r, { tiles: 0, warm: 0, wet: 0, sites: [], words: new Map() }).get(r);
   for (let y = 0; y < G.DEEP; y += 4) for (let x = 0; x < W; x += 4) {

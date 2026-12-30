@@ -181,7 +181,8 @@ class Places extends Builder {
         for (const k of [2, -2]) if (is(k, 'dyke')) {
           for (let m = -3; m <= 3; m++) { const [u, v] = at(k); if (world.tile(u + m * across[1], v + m * across[0])?.ground === 'dyke') this.put(u + m * across[1], v + m * across[0], 'wharf'); }
           const [u, v] = at(k > 0 ? 3 : -3);
-          for (const m of [-2, 0, 2]) this.set(u + m * across[1], v + m * across[0], this.pick(['筐', '?ware', '?ware', '?rope', '桶']));
+          // (Two stacks of what has been landed.)
+          for (const m of [-2, 1]) this.pile([[u + m * across[1], v + m * across[0]], [u + (m + 1) * across[1], v + (m + 1) * across[0]]], this.pick(['筐', '?ware', '?ware', '桶']), at(k > 0 ? 2 : -2));
           for (const who of ['纤', '挑', 'merchant', 'boatman']) this.live(who, ...at(k));
           break;
         }
@@ -396,8 +397,10 @@ class Places extends Builder {
     for (let v = top + 10; v < top + 27; v += 5) for (const u of [mid - 1, mid + 1]) this.stand(u, v, 'candle');
     this.fill(mid - 1, top + 36, 3, 2, 'crypt', 'coffin');
     for (const [u, v] of [[-6, 33], [6, 33], [-6, 40], [6, 40]]) (this.stand(mid + u, top + v, 'pillar'), this.stand(mid + u + 1, top + v, 'candle'));
-    for (let u = -7; u <= 7; u += 2) for (const v of [31, 42]) if (Math.abs(u) > 1) this.stand(mid + u, top + v, this.random() < 0.6 ? '?~old' : this.pick(STOCK.tomb));
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i += 2) for (const v of [13, 21]) this.stand(mid + s * 20 - 4 + i, top + v, this.pick(['?~old', '?~old', '?~old', this.pick(STOCK.tomb), this.pick(STOCK.tomb), 'chest', 'bones']));
+    // What he was given stands in pairs to both sides of him.
+    for (const u of [3, 5, 7]) for (const v of [31, 42]) this.pile([[mid - u, top + v], [mid + u, top + v]], this.random() < 0.6 ? '?~old' : this.pick(STOCK.tomb), [mid, top + 36]);
+    // The side chambers are stores, a row of one thing along each wall.
+    for (const s of [-1, 1]) for (const v of [13, 21]) this.pile([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]), this.pick(['?~old', '?~old', this.pick(STOCK.tomb), 'chest']), [mid + s * 20, top + (v === 13 ? 12 : 22)]);
     for (const [who, u, v] of [['corpse', 0, 34], ['corpse', -4, 38], ['ghost', 20, 18], ['ghost', -20, 18], ['rat', 1, 13], ['rat', -1, 22]]) this.live(who, mid + u, top + v);
     this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, top + 18]);
   }
@@ -421,15 +424,17 @@ class Places extends Builder {
       dig(a, b);
       stack.push(next);
     }
-    // The dead lie at its heart, and what was theirs at the ends of the ways.
+    // The dead lie at its heart, and what was theirs beside them.
     const heart = top + 6 + 2 * Math.floor(down / 2);
     this.room(mid - 4, heart - 3, 9, 7);
     this.stand(mid, heart, 'coffin');
     for (const [a, b] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) this.stand(mid + a, heart + b, 'candle');
+    for (const u of [1, 2]) this.pile([[mid - u, heart], [mid + u, heart]], '?~old', [mid, heart]);
+    this.pile([[mid - 2, heart - 3], [mid + 2, heart - 3]], this.pick(STOCK.tomb), [mid, heart]);
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;
       const c = this.random();
-      if (c < 0.6) this.stand(u, v, c < 0.06 ? 'chest' : c < 0.3 ? '?~old' : c < 0.42 ? this.pick(STOCK.tomb) : c < 0.48 ? 'bones' : 'candle');
+      if (c < 0.6) this.stand(u, v, c < 0.2 ? 'bones' : 'candle');
       else if (c < 0.7) this.live(this.pick(['corpse', 'rat', 'spider', '蠹', '虱', '蚤']), u, v);
     }
     this.live('ghost', mid - 2, heart + 1);

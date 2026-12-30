@@ -24,28 +24,33 @@ jobs:
       - run: python3 -m unittest discover -s tools/lexicon
       - run: python3 tools/lexicon/collect.py --core --folder "$RUNNER_TEMP/lexicon"
       - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
-  # The worlds of this branch, to be looked at.
+  # The worlds of this branch, to be looked at beside those of the bake-off.
   look:
-    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'bakeoff-d')
+    if: github.event_name == 'pull_request' && github.head_ref == 'ten-thousand-things'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: How long a world takes, on main and here
+      - run: |
+          git fetch -q --depth 1 origin refs/tags/bakeoff-d-r2
+          mkdir ../before && git archive FETCH_HEAD | tar x -C ../before
+      - name: How long a world takes, before and now
         run: |
-          git fetch -q --depth 1 origin 4a491fc95453ef7f157b81b1decb7228c2040b8c
-          mkdir ../main && git archive FETCH_HEAD | tar x -C ../main
-          for at in ../main .; do node -e '
+          for at in ../before . ../before .; do node -e '
             const fs = require("fs"), at = process.argv[1], out = ["glyphs.js", "scene.js", "render.js", "ui.js", "main.js"];
             const all = [...fs.readFileSync(at + "/index.html", "utf8").matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !out.includes(f)).map(f => fs.readFileSync(at + "/" + f, "utf8")).join("\n");
             const World = new Function(all + ";return World")(), took = [8, 77, 4021, 5, 6].map(seed => { const t = performance.now(); new World(seed); return Math.round(performance.now() - t); });
             console.log(at, took.join(" "), "ms");' "$at"; done
-      - run: node tools/walk.mjs rules 8 77 4021 | tee walk.txt
+      - run: node tools/walk.mjs 8 77 4021 | tee walk.txt
       - run: |
           npm install --no-save --ignore-scripts playwright-core@1.56.1
-          node tools/shots.mjs 8 4021
-      - run: node tools/many.mjs 9020 30
+          node tools/shots.mjs ../before . 8 77 4021
         if: always()
+      - name: Words in a world, before and now
+        if: always()
+        run: |
+          (cd ../before && node tools/many.mjs 9020 12) || true
+          node tools/many.mjs 9020 12
       - uses: actions/upload-artifact@v4
         if: always()
         with:

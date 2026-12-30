@@ -47,6 +47,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
 | `land.js` | heights, rain, rivers and climate, and what grows |
 | `grammar.js` | the rules let loose: every type of thing that can be made, and the most telling word that is true of it |
+| `rests.js` | where each kind of thing rests, in a room and out of doors, and how a room is laid out along its walls |
 | `shapes.js` | the geometry: forms, floors, star polygons, yin and yang, house plans |
 | `styles.js` | the peoples and schools, each with its own geometry and colours |
 | `build.js` | houses on any plan with roofs to fit, and land divided among them |
@@ -68,6 +69,8 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 ## Things are made, not placed
 
 A robe on the map is `garment.robe.hemp.yellow`: hemp from a field that you can walk to, joined to yarn at a wheel, woven at a loom, dyed in a vat with gardenia pods, and sewn for a monk. No list says that monasteries have robes. A cell asks for `?garment`, its people are `~monk`, and the rules of `matter.js` are followed back from what they ask for until they end in something that stands on the land. 看 tells where a thing is from.
+
+Nor does it lie just anywhere. `rests.js` says what rests by what: robes by the chest, bread by the steamer, nets by the water, offerings before the censer. What finds no such place is not there.
 
 To add a subject, write its lines in `matter.js`: its stuff in `SOURCES_`, its work in `WORKS_`, its words in `WORDS_`. Then let houses do the work (`=织`) or want what comes of it (`?cloth`) in `trades.js`. Fired clay, sawn wood, plaited bamboo and hewn stone are there already, since looms and jars are made of them.
 

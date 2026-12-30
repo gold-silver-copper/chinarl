@@ -463,7 +463,7 @@ test('the tour shows many different places', () => {
 // ------------------------------------------------------------ cloth, metal and food
 
 const L = new Function(`${source}
-;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS }`)();
+;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, HIGH, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
 const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
@@ -522,5 +522,62 @@ test('places have a gate that feet can come to, and people of their own', () => 
     assert.ok(all.length >= 20 && all.filter(p => p.chief).length === 1);
     const lost = all.filter(({ gate: [x, y] }) => ![-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * L.WIDE + x + a])));
     assert.ok(lost.length <= all.length * 0.02 && !lost.some(p => p.chief), `${w.seed}: ${lost.map(p => p.name)}`);
+  }
+});
+
+// ------------------------------------------------------------ where things rest
+
+test('it is said of every kind of thing where it rests, in places that there are', () => {
+  for (const { kinds, within, without } of L.RESTS) {
+    for (const part of within) assert.ok(L.QUARTERS.includes(part), `${kinds}: ${part}`);
+    for (const name of without) assert.ok(L.HOUSES[name] || L.THING[name] || L.GROUND[name] || name === 'wet', `${kinds}: ${name}`);
+  }
+  // (`ware` and `kept` are for what is asked for, not for what a thing is.)
+  const lost = L.TYPES.filter(t => t.key || t.raw.some(r => L.KEY_OF.has(r.word))).filter(t => { const { kinds } = L.restOf(t); return !kinds.length || kinds.includes('ware') || kinds.includes('kept'); });
+  assert.deepEqual([...new Set(lost.map(t => t.base.join('.')))], []);
+});
+
+test('what is made rests where it is said to, and is never strewn', () => {
+  for (const w of worlds) {
+    const W = L.WIDE, wrong = {}, far = (a, b) => Math.abs(a % W - b % W) + Math.abs(Math.floor(a / W) - Math.floor(b / W)), key = i => w.thingAt(i)?.key;
+    const no = (why, i) => (wrong[why] ??= []).push(`${w.thingAt(i).zh} ${i % W},${Math.floor(i / W)}`);
+    const wall = i => [1, -1, W, -W].some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || key(i + d) === 'door');
+    let loads = 0, placed = 0;
+    for (const [i, good] of w.lives.goods) {
+      const { by, lot, wished, condition } = good;
+      if (by === undefined) continue;
+      placed++;
+      if (condition === 'lost') loads++;
+      if (!w.thing[by] && !w.groundAt(by).blocks && !w.groundAt(by).wet && !wished) no('begins at nothing', i);
+      if (far(i, by) > (w.house[i] ? 7 : 6)) no('is far from what it is by', i);
+      if (w.house[i]) {
+        if (!wall(i)) no('is in the middle of a room', i);
+        if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
+      } else if (!wished) {
+        const names = L.restOf(lot.type).without, ware = L.restOf('?ware').without, at = [w.places.houses[w.house[by]]?.kind, key(by), w.groundAt(by).key, w.groundAt(by).wet ? 'wet' : ''];
+        if (![...names, ...ware].some(n => at.includes(n))) no(`is by ${at}`, i);
+      }
+    }
+    // The way in at every door is clear.
+    for (let i = W; i < w.thing.length - W; i++) if (key(i) === 'door') for (const d of [1, -1, W, -W]) {
+      const j = i + d;
+      if (w.house[j] === w.house[i] && w.lives.goods.get(j)?.by !== undefined) no('stands in a doorway', j);
+    }
+    assert.deepEqual(wrong, {}, `${w.seed}`);
+    assert.ok(loads <= 6, `${w.seed}: ${loads} things lost`);
+    assert.ok(placed > 500, `${w.seed}: ${placed} things placed`);
+  }
+});
+
+test('nothing made stands alone in the open', () => {
+  for (const w of worlds) {
+    const W = L.WIDE, alone = [];
+    for (const [i] of w.lives.goods) {
+      if (w.house[i] || i >= W * L.DEEP) continue;
+      let near = 0;
+      for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const j = i + b * W + a; if (j !== i && (w.thing[j] || w.house[j] || w.groundAt(j).wall || w.groundAt(j).wet)) near++; }
+      if (!near) alone.push(`${w.thingAt(i).zh} ${i % W},${Math.floor(i / W)}`);
+    }
+    assert.deepEqual(alone, [], `${w.seed}`);
   }
 });

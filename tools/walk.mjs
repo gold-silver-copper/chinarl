@@ -9,7 +9,7 @@ const born = performance.now();
 const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, TYPES, WIDE, DEEP, Lives, drawnAs, THING, KEY_OF }`)();
 // How long each part takes.
 const spent = {};
-for (const [name, of] of [['Lives', G.Lives]]) for (const part of ['traps', 'equip', 'scan', 'bind', 'furnish', 'strew', 'lose', 'who', 'menu', 'cost', 'foot']) {
+for (const [name, of] of [['Lives', G.Lives]]) for (const part of ['traps', 'equip', 'scan', 'bind', 'furnish', 'outside', 'grant', 'wreck', 'who', 'menu', 'cost', 'foot']) {
   const was = of.prototype[part];
   let deep = 0;
   of.prototype[part] = function (...a) { if (deep++) { try { return was.apply(this, a); } finally { deep--; } } const t = performance.now(); try { return was.apply(this, a); } finally { deep--; spent[part] = (spent[part] ?? 0) + performance.now() - t; } };

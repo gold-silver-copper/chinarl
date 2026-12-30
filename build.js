@@ -55,9 +55,7 @@ class Builder {
     return true;
   }
   dry(x, y, w, h) { return this.all(x, y, w, h, t => !t?.is.wet); }
-  // (`?ware` is not a thing yet but a wish for one, which is granted when all is
-  // built and it is known what there is to be had: lives.js.)
-  stand(x, y, thing) { thing?.[0] === '?' ? this.wishes.push([x, y, thing]) : this.world.put(x, y, undefined, thing); }
+  stand(x, y, thing) { this.world.put(x, y, undefined, thing); }
   fill(x, y, w, h, ground, thing = null) { for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, ground, thing); }
   ring(x, y, w, h, ground, thing = null) {
     for (let u = x; u < x + w; u++) (this.put(u, y, ground, thing), this.put(u, y + h - 1, ground, thing));
@@ -82,6 +80,18 @@ class Builder {
     if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing]?.blocks && !this.spare(x, y))) return false;
     this.stand(x, y, thing);
     return true;
+  }
+
+  // Several of one thing, by what is at `by`. `?ware` is not a thing yet but a wish
+  // for one, which is granted when all is built and it is known what there is to
+  // be had (lives.js).
+  pile(tiles, what, by) {
+    if (what[0] === '?') this.wishes.push({ tiles, goal: what, by });
+    else for (const [x, y] of tiles) this.set(x, y, what);
+  }
+  // A stall, its goods beside it, all of a kind.
+  stall(x, y, what, many = 2, dx = 1) {
+    if (this.set(x, y, 'stall')) this.pile(Array.from({ length: many }, (_, k) => [x + dx * (k + 1), y]), what, [x, y]);
   }
 
   // Things about a point, or people: 'pine 4 -2, chessboard 2 2'.
@@ -171,17 +181,14 @@ class Builder {
       if (wide > 1 && wall !== 'wall') for (const k of [-s, s]) this.set(x + u + 2 * dx + k * Math.abs(dy), y + v + 2 * dy + k * Math.abs(dx), 'lion');
       if (what.sign) this.set(x + u + dx + Math.abs(dy), y + v + dy + Math.abs(dx), what.sign);
     }
-    // What is in it: the greatest thing at the back, the rest by the walls.
+    // What is in it: the greatest thing at the back.
     if (back) {
       const line = lines[side];
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
-    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), own = (has ?? what.has).filter(h => h[0] !== '?');
-    // Its two chief things come first, the rest in any order: a small house has
-    // not room for all.
-    const all = [...own.slice(0, 2), ...this.shuffled([...own.slice(2), ...this.stock(kind)])];
-    let room = Math.max(Math.floor(walls.length * (what.wants.length ? 0.36 : 0.62)), Math.min(own.length, 2));
-    for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
+    // Along the walls the furniture, and room for what belongs to it (rests.js).
+    const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], wants = [...(has ?? []).filter(h => h[0] === '?'), ...what.wants];
+    layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, back && wide > 1 && { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side]);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
     return { id, x, y, w, h };
@@ -234,7 +241,7 @@ class Builder {
     for (const [u, v] of free) this.put(u, v, 'slab');
     const [cx, cy] = [x + (w >> 1), y + (h >> 1)];
     if (enclosed && free.length > 15) for (const [u, v] of free) if (Math.abs(u - cx) <= 1 && v === cy && this.spare(u, v)) this.put(u, v, 'pond', this.random() < 0.3 ? 'lotus' : null);
-    const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'jar', 'bamboo', 'peony', 'zither']);
+    const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'bamboo', 'peony', 'rockery']);
     const edges = free.filter(([u, v]) => side === 's' || side === 'n' ? u !== cx : v !== cy);
     for (const [u, v] of this.shuffled(edges).slice(0, 4)) this.set(u, v, what.pop());
   }
@@ -263,7 +270,7 @@ class Builder {
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
     if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', '?tool.~farm', '?tool.~farm', '?basket', '篮']));
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, 'scarecrow');
   }
 
   pen(x, y, w, h, who, count) {
@@ -281,7 +288,7 @@ class Builder {
   // What a house of a kind has from its stores, different in each.
   stock(kind) {
     const pools = HOUSES[kind].stock;
-    return pools.flatMap(pool => this.shuffled(STOCK[pool] ?? []).slice(0, pools.length > 1 ? 3 : 5));
+    return pools.flatMap(pool => this.shuffled(STOCK[pool] ?? []).slice(0, pools.length > 1 ? 2 : 4));
   }
 
   // Someone who is met in such a place (catalogue.js).

@@ -17,16 +17,8 @@ for (const seed of process.argv.slice(2)) {
   await page.locator('#atlas').screenshot({ path: `shots/${seed}-map.png` });
   await page.evaluate(() => atlas.toggle());
   const spots = await page.evaluate(() => {
-    const out = {}, seen = new Set();
-    for (const { site, region } of world.lives.spots) if (site.kind === 'village' && !seen.has(region)) (seen.add(region), out[`country-${seen.size}-${site.trade}`] = [site.mx, site.my]);
-    const tents = world.lives.spots.find(({ site }) => site.plan === 'yurts')?.site;
-    if (tents) out.tents = [tents.mx, tents.my];
-    world.places.sites.filter(s => s.ends).slice(0, 2).forEach((s, n) => out[`border-${n + 1}`] = [s.mx, s.my]);
-    for (const s of world.places.sites) if (['capital', 'town', 'harbour'].includes(s.kind)) out[s.kind] ??= [s.mx, s.my];
-    for (const [name, kind] of Object.entries({ pottery: 'pottery', china: 'chinashop', carpenter: 'carpenter', study: 'study', manor: 'manor', boatyard: 'boatyard' })) {
-      const h = world.places.houses.find(h => h?.kind === kind);
-      if (h) out[name] = [h.x + (h.w >> 1), h.y + (h.h >> 1)];
-    }
+    const out = {}, seen = {};
+    for (const s of world.places.sites) if (s.kind === 'kilns') { const n = seen.k = (seen.k ?? 0) + 1; out[`kilns-${n}`] = [s.mx, s.my]; }
     return out;
   });
   for (const [name, at] of Object.entries(spots)) {

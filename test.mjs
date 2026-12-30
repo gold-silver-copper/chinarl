@@ -464,7 +464,7 @@ test('the tour shows many different places', () => {
 
 const L = new Function(`${source}
 ;return { LEDGER, TYPES, LEXICON, RULES, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
-const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood'];
+const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
 

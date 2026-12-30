@@ -1001,7 +1001,7 @@ const LIFE_ = `
   lotusfarm    1 farm,woman                       lotus                -                                    ?root.lotus*4,?nut.lotus*3,?basket*2
   garden       3 man,woman,scholar                silk                 arms                                 ?wine*2,?fruit*2,?fan,?rug
   observatory  2 daoist,scholar                   bronze               -                                    ?ding,?censer
-  caravanserai 2 steppe,man,woman,inn             wool,mutton          -                                    ?rug*3,?felt*2,?meat.roast
+  caravanserai 2 steppe,man,woman,inn             wool,mutton          -                                    ?rug*3,?felt*2,?meat.roast,?tent.wool
   bath         2 man,woman,inn                    linen                -                                    ?linen*4,?wear*2
   post         1 man,inn                          ration               -                                    ?ration,?straw
   battlefield  1 soldier,man                      arms                 -                                    ?arms*14,?rust*5,?banner*2
@@ -1021,7 +1021,7 @@ const LIFE_ = `
   cloth-village        0 -                                cloth,yarn,thread    -                                    ?cloth.plant*3,?yarn
   fishing-village      0 boat                             fish,net,shrimp      -                                    ?fish*4,?net*2
   salt-village         0 boat                             salt,salted          -                                    ?salt*4
-  herding-village      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2
+  herding-village      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2,?tent.wool*2,?butter
   orchard-village      0 -                                fruit,honey,dried    -                                    ?fruit*5
   stone-village        0 -                                stone                -                                    ?tool.chisel*2
   timber-village       0 -                                machine,veg          -                                    ?machine*2

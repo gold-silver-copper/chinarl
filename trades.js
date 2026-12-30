@@ -208,7 +208,7 @@ const HOUSES = Object.fromEntries(rows(`
   printer     tiles               paper     study          city,town                   工,scholar                         ink,paper,shelf
   musichall   tiles               drum      music          city,town                   乐,舞,actor                        screen,drum,?gong,?garment,?rug
   dicehouse   tiles,thatch        wine      games          city,village,town           贩,俗,beggar                       table,bench,?coin*2,?wine*2
-  apothecary  tiles               medicine  alchemy        city,village,town           healer,掌                          medicine,mortar,shelf
+  apothecary  tiles               medicine  alchemy        city,village,town           healer,掌                          medicine,mortar,shelf,?honey,?wax
   tacklehouse tiles,thatch        -         boats          -                           fisher                             shuttle,boat,纺车,mat,~boat,=结,=搓,=晒*2,?tool.fishhook,?tool.anchor
   bower       tiles               -         ladies         city                        妾,婢                              screen,bed,+3,~bride,?comfort,?mirror,?jewel*2,?garment*2,?curtain,?shoe,?fan,?purse
   treasury    tiles               -         palace,jewels  city                        卫,账                              chest,chest,+4,?ingot.gold*2,?ingot.silver*2,?coin*2,?cloth.brocade*2

@@ -407,7 +407,7 @@ class Places extends Builder {
     const others = this.shuffled(STOCK.tomb), given = tiles => {
       const n = 1 + this.upto(tiles.length);
       this.pile(tiles.slice(0, n), '?~old', null, true);
-      for (const at of tiles.slice(n)) this.pile([at], others.pop());
+      for (const at of tiles.slice(n)) this.pile([at], others.pop() ?? '?~old', null, true);
     };
     for (const v of [31, 42]) (given([3, 5, 7].map(u => [mid - u, top + v])), given([3, 5, 7].map(u => [mid + u, top + v])));
     for (const s of [-1, 1]) for (const v of [13, 21]) given([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]));

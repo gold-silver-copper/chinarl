@@ -75,7 +75,8 @@ class Lives {
   // ------------------------------------------------------- what there is
 
   // Snares in the woods about the hunters, traps in the water by those who fish,
-  // and a sty and coops behind the houses: where flesh, hides and eggs are from.
+  // and a sty, a fold and coops behind the houses: where flesh, milk and eggs are
+  // from.
   traps() {
     const { world, p } = this;
     const lay = (site, far, key, many, ok) => {
@@ -93,6 +94,7 @@ class Lives {
     for (const site of p.sites) {
       if (site.under) continue;
       if (['village', 'town', 'estate'].includes(site.kind)) (lay(site, site.w / 2, 'pigsty', 1, behind), lay(site, site.w / 2, '窝', 2, behind));
+      if (site.kind === 'village') for (const key of site.trade === 'herding' ? ['fold', 'byre'] : [this.random() < 0.5 ? 'fold' : 'byre']) lay(site, site.w / 2, key, 1, behind);
       if (['lodge', 'camp', 'hermitage'].includes(site.kind)) (lay(site, 22, '夹', 3, wood), lay(site, 22, '罝', 2, wood));
       if (site.kind === 'village' && !site.trade) continue;
       if (['village', 'harbour', 'stilts', 'waterfort', 'lotusfarm', 'town'].includes(site.kind)) for (const key of ['笱', '罾', '筌']) lay(site, site.w * 0.7 + 8, key, site.trade === 'fishing' ? 3 : 1, shore);

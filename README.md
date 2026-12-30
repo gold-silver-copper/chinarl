@@ -23,7 +23,8 @@ Whatever the game says that is worth saying, somebody said first. Monks have the
 
 - `library.js` is the books themselves: 唐诗三百首, 诗经, 论语, 老子, 孙子兵法, 增广贤文, 茶经, 园冶, 金刚经, 无门关 and others whole, and chapters or pages of greater ones.
 - `quotes.js` only points into them: a piece, the characters where the quote begins, the characters where it ends, and our English for it. A test fails if a pointer leads nowhere, so nothing can be misquoted.
-- To add one, point to it, then run `tools/library.py` if it is from a book that is not here yet. Read the piece first: that a word is in it does not mean that it is about that.
+- `said-*.js` is what people say when they are talked to, some 6,000 lines of 150 books: a line of Chinese and our English, under the piece that it is from. `tools/sayings.py` compares every line with the books, word for word, here and in CI; it cannot tell whether the English is right.
+- To add one to `quotes.js`, point to it, then run `tools/library.py` if it is from a book that is not here yet. Read the piece first: that a word is in it does not mean that it is about that.
 
 What only tells what happened (你来到…, 死了) stays plain, for plain Chinese is what is said every day. The English is ours; the mistakes in it are too.
 
@@ -54,6 +55,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `trades.js` | what villages live by, and what is in every kind of house: its furniture, its work, and what its people ask for |
 | `sites.js` | every kind of place, an entry each: its name, its hour, who suits it, how it is built |
 | `places.js` | who gets which site; caves and tombs; canals, roads and the Long Wall between them |
+| `said-*.js` | what each kind of people say, and the books it is from |
 | `library.js`, `quotes.js` | old books, and what the game quotes from them |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
 | `lives.js` | who has what and how they came by it: each asking answered from the grammar, down to a plant, a beast or a rock on the map |

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { Script } from 'node:vm';
 import { verify } from './tools/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
@@ -9,7 +10,10 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, BOOKS, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, SPEAKERS, BOOKS, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+
+// (Compiled, not run: a name that two of them have stops the page.)
+test('all the scripts of the page can live together', () => { new Script(scripts.map(read).join('\n')); });
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -198,7 +202,7 @@ test('nobody is shut up in their house', () => {
 
 test('every quote is in the library, whole and once', () => {
   const heard = new Set();
-  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of kind === 'talk' ? Object.values(list).flat().map((q, i) => [i, q]) : Object.entries(list)) {
+  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of kind === 'talk' ? Object.values(list).flat().filter(Array.isArray).map((q, i) => [i, q]) : Object.entries(list)) {
     const [piece, from, to, en, author, title] = quote, text = G.LIBRARY.get(piece);
     assert.ok(text, `${kind} ${key}: no piece ${piece}`);
     assert.ok(text.includes(from) && text.indexOf(to, text.indexOf(from)) > 0, `${piece}: ${from}…${to}`);
@@ -271,6 +275,20 @@ test('people can be talked to again and again, and say something else', () => {
   for (let i = 0; i < 30; i++) (w.talk(one, i), said.push(w.log.findLast(l => l.kind === 'speech' && l.by === one).zh.at(-1)[0]));
   assert.equal(new Set(said).size, 30);
   for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && G.WHO[who].person) assert.ok(G.sayings(who).length >= 30, who);
+});
+
+// (That it is in the old books is for tools/sayings.py, which has them.)
+test('there are thousands of sayings, each said once, and in words that can be looked up', () => {
+  const heard = new Set(), all = Object.values(G.QUOTES.talk).flat().map(G.quoted);
+  for (const { zh, en, from } of all) {
+    assert.match(zh, /[。！？…]$/u);
+    assert.ok(en?.length > 8 && !/undefined/.test(from), zh);
+    assert.ok(!heard.has(zh), `twice: ${zh}`);
+    heard.add(zh);
+    for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.find(c)[0]?.pinyin, `${c} in ${zh}`);
+  }
+  assert.ok(all.length > 3000, String(all.length));
+  for (const kind in G.SPEAKERS) for (const who of G.SPEAKERS[kind]) assert.ok(G.WHO[who] && G.QUOTES.talk[kind]?.length > 50, `${kind}: ${who}`);
 });
 
 test('each school has much to say of its own, and no two begin alike', () => {

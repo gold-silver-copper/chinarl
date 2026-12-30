@@ -382,12 +382,29 @@ const QUOTES = {
     start: ['楚辞/屈原/离骚', '路漫', '求索', 'Long, long is the road, and far; I will go up and down in search.'],
   },};
 
-// The words of a quote and where they are from.
-function quoted([piece, from, to, en, author, title]) {
-  const text = LIBRARY.get(piece), a = text.indexOf(from), b = text.indexOf(to, a) + to.length;
+// Where a piece is from, in Chinese and in English.
+function sourceOf(piece, author, title) {
   const [book, ...rest] = piece.split('/'), named = rest.at(-1), poet = author ?? (rest.length === 2 && POETS.has(book) ? rest[0] : null);
   const within = (POETS.has(book) && !author ? named : title ?? (book === '诗经' ? `诗经·${named}` : book)).replace(/（.*/, '');
-  return { zh: text.slice(a, b).replace(/\n/g, '') + (/[。！？]/.test(text[b]) ? text[b] : '……'), en, from: `${poet ?? ''}《${within}》 ${BOOKS[book]}` };
+  return `${poet ?? ''}《${within}》 ${BOOKS[book]}`;
+}
+const whole = zh => /[。！？]$/.test(zh) ? zh : `${zh}……`;
+// The words of a quote and where they are from. (One of a said-*.js has its words,
+// and its book may be named in another of them.)
+function quoted(quote) {
+  if (quote.zh) return { zh: quote.zh, en: quote.en, from: sourceOf(quote.piece) };
+  const [piece, from, to, en, author, title] = quote, text = LIBRARY.get(piece), a = text.indexOf(from), b = text.indexOf(to, a) + to.length;
+  return { zh: whole(text.slice(a, b + /[。！？]/.test(text[b])).replace(/\n/g, '')), en, from: sourceOf(piece, author, title) };
+}
+// What people of a kind say, from a said-*.js: `#` a book and its English name,
+// `@` the piece that what follows is in, and then the Chinese|the English.
+function heard(kind, text) {
+  let piece = null;
+  for (const line of text.split('\n')) {
+    if (line[0] === '#') { const [book, en] = line.slice(1).split('|'); BOOKS[book] = en; }
+    else if (line[0] === '@') piece = line.slice(1);
+    else if (line) { const [zh, en] = line.split('|'); (QUOTES.talk[kind] ??= []).push({ zh: whole(zh), en, piece }); }
+  }
 }
 // What each book is, for who cannot read its name.
 const BOOKS = {
@@ -459,14 +476,21 @@ function recite(quote, who) {
 }
 // Whose own sayings each of those are.
 const SPEAKERS = {
-  trade: ['merchant', '贩', '贾', '掌', '牙', '账'], learned: ['scholar', '僮', '史'], old: ['elder', '耆', 'nurse', '寡', '孀'], holy: ['monk', 'nun', '香', '弥', '禅'], way: ['daoist', 'hermit', '巫', '卜', '仙'],
-  farm: ['farmer', '佣', 'woman', 'shepherd', '父', '母'], arms: ['master', 'disciple', 'soldier', 'general', 'swordsman', '拳', '镖', '卫', '哨', '卒', '尉', '帅', '弓', '骑'], court: ['minister', 'king', '官', '吏', '捕', '尹', '使', '卿', '侯'], cure: ['healer', '采', '养'], tale: ['说', '旅', 'courier', 'boatman'],
+  trade: ['merchant', '贩', '贾', '掌', '牙', '账', '媒'], learned: ['scholar', '僮', '史'], old: ['elder', '耆', 'nurse', '寡', '孀', '瞎', '聋'], holy: ['monk', 'nun', '香', '弥', '禅', '俗'], way: ['daoist', 'hermit', '巫', '卜', '仙', '疯'],
+  farm: ['farmer', '佣', 'shepherd', '淘', '工', '木', '瓦', '裁', 'smith', 'potter', 'miner', 'dyer'], arms: ['master', 'disciple', 'soldier', 'general', 'swordsman', '拳', '镖', '卫', '哨', '卒', '尉', '帅', '弓', '骑', 'hunter'], court: ['minister', 'king', '官', '吏', '捕', '尹', '使', '卿', '侯', '帝', 'queen', '储', '宦', '爵', '驸'], cure: ['healer', '采', '养'], tale: ['说', '耍', '侏', 'beggar', '车', '挑', '轿', '更', 'prisoner'],
+  food: ['cook', 'brewer', '屠'], young: ['child', '娃', '妞', '弟', '妹', '孙', '侄', '甥', '孤', '厮', '婴'], home: ['woman', '母', '父', '妻', '夫', '娘', '郎', '妾', '嫂', '媳', '婿', '叔', '婶', '姑', '舅', '姐', '兄', '孕', 'weaver', '浣', '婢', '仆', '奴', '姬', '妃', '嫔'], road: ['旅', '客', 'courier', 'boatman', 'fisher', '钓', 'woodcutter', '胡', '纤', 'actor', '乐', '舞'],
 };
 // All that one may say, in order: his own line and those of his kind, from
-// somewhere among them, and then the folk's likewise.
+// somewhere among them and from book to book, and then the folk's likewise.
 function sayings(who, seed = 0) {
   const own = QUOTES.people[who], kind = Object.keys(SPEAKERS).find(k => SPEAKERS[k].includes(who));
-  const from = all => all.map((_, i) => all[(seed + i) % all.length]);
+  // (A stride that shares no factor with how many there are comes to each once.)
+  const shared = (a, b) => b ? shared(b, a % b) : a;
+  const from = all => {
+    let stride = Math.max(Math.round(all.length * 0.382), 1);
+    while (shared(stride, all.length) > 1) stride++;
+    return all.map((_, i) => all[(seed + i * stride) % all.length]);
+  };
   return [...from([...(own ? [own] : []), ...(QUOTES.talk[kind] ?? [])]), ...from(QUOTES.talk.folk)];
 }
 // What is said of a place: of its plan, or of all of its kind.

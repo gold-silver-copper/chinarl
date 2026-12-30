@@ -385,7 +385,7 @@ const QUOTES = {
 // Where a piece is from, in Chinese and in English.
 function sourceOf(piece, author, title) {
   const [book, ...rest] = piece.split('/'), named = rest.at(-1), poet = author ?? (rest.length === 2 && POETS.has(book) ? rest[0] : null);
-  const within = (POETS.has(book) && !author ? named : title ?? (book === '诗经' ? `诗经·${named}` : book)).replace(/（.*/, '');
+  const within = (POETS.has(book) && !author ? named : title ?? (book === '诗经' ? `诗经·${named}` : book)).replace(/（.*|′+$/, '');
   return `${poet ?? ''}《${within}》 ${BOOKS[book]}`;
 }
 const whole = zh => /[。！？]$/.test(zh) ? zh : `${zh}……`;

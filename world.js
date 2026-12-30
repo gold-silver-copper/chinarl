@@ -478,6 +478,8 @@ class World {
       step = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)];
     }
     if (!step) {
+      // (Nobody walks off in the middle of a talk.)
+      if (this.turn - a.spoke < 5) return;
       if (this.random() > (WHO[a.who].still ?? 0.2)) return;
       step = this.pick(WAYS);
       // Nobody strays far from where they belong.

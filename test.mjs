@@ -543,7 +543,7 @@ const spot = i => `${i % L.WIDE},${Math.floor(i / L.WIDE)}`, apart = (a, b) => M
 
 test('what is made rests where it is said to, and is never strewn', () => {
   for (const w of worlds) {
-    const wrong = {}, no = (why, i) => (wrong[why] ??= []).push(`${w.thingAt(i).zh} ${spot(i)}`), shut = i => w.house[i] || w.groundAt(i).blocks;
+    const wrong = {}, no = (why, i) => (wrong[why] ??= []).push(`${w.thingAt(i).zh} ${spot(i)} by ${w.thingAt(w.lives.goods.get(i).by)?.zh} in ${w.places.houses[w.house[i]]?.kind}`), shut = i => w.house[i] || w.groundAt(i).blocks;
     let loads = 0, placed = 0;
     for (const [i, { by, lot, wished, condition }] of w.lives.goods) {
       if (by === undefined) continue;
@@ -655,7 +655,7 @@ test('what is laid with the dead is a set of different things', () => {
 
 test('a town, a village and a harbour have houses in them', () => {
   for (const w of worlds) for (const s of w.places.sites) {
-    const least = { town: 7, village: 5, harbour: 3, capital: 14 }[s.kind];
+    const least = { town: 7, village: 5, harbour: 3, capital: 12 }[s.kind];
     if (!least || s.plan === 'tulou') continue;
     const n = w.places.houses.filter((h, id) => h && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length;
     assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);

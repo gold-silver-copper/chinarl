@@ -227,19 +227,23 @@ function layRoom(p, id, own, wants, heart, facing) {
     house.spare.push(...free.slice(at, at + gap).map(tile));
     at += gap;
     const lead = own.filter(o => o.leads).length;
-    let led = 0, anchor = null;
+    let led = 0, anchor = null, early = 0;
     own.forEach(({ key, leads }, n) => {
       if (leads && at + 1 < free.length && corner(free[at]) && apart(free[at], free[at + 1]) === 1) [free[at], free[at + 1]] = [free[at + 1], free[at]];
-      while (at < free.length && ((part === 'hearth' && leads && corner(free[at])) || !put(free[at], key))) at++;
+      // (Where it cannot stand, something small may.)
+      const past = [];
+      while (at < free.length && ((part === 'hearth' && leads && corner(free[at])) || !put(free[at], key))) past.push(free[at++]);
       if (at >= free.length) return;
       if (leads || anchor === null) (anchor = { c: free[at], key }, led++);
       at++;
+      for (const c of past) apart(c, anchor.c) < 4 ? (reserve(c, part, tile(anchor.c), anchor.key), early++) : house.spare.push(tile(c));
       // (What goes with a thing stands between it and what is kept there.)
       if (own[n + 1] && !own[n + 1].leads) return;
-      for (let k = Math.floor(led * want / lead) - Math.floor((led - 1) * want / lead); k > 0 && at < free.length; k--, at++) {
+      for (let k = Math.floor(led * want / lead) - Math.floor((led - 1) * want / lead) - early; k > 0 && at < free.length; k--, at++) {
         if (apart(free[at], anchor.c) > 6) break;
         reserve(free[at], part, tile(anchor.c), anchor.key);
       }
+      early = 0;
     });
   }
   house.spare.push(...free.slice(at).map(tile));

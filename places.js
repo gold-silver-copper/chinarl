@@ -230,8 +230,9 @@ class Places extends Builder {
     for (const mark of LANDMARKS) (by[mark[0]] ??= []).push({ often: mark[1], mark });
     for (let tries = 0; tries < 5200 && this.marks.length < 110; tries++) {
       const x = 6 + this.upto(WIDE - 20), y = 6 + this.upto(DEEP - 16), country = world.country(x, y);
-      // (An old foundry comes first: what is in the tombs was cast there.)
-      const all = tries < 2600 && !this.marks.some(m => m.zh === '古冶') ? by[country]?.filter(({ mark }) => mark[2] === '古冶') : by[country];
+      // (First an old foundry, where what is in the tombs was cast, and a kiln, for
+      // every jar was fired somewhere.)
+      const first = tries < 2600 && ['古冶', '炭窑'].filter(zh => !this.marks.some(m => m.zh === zh)), all = first?.length ? by[country]?.filter(({ mark }) => first.includes(mark[2])) : by[country];
       if (!all?.length) continue;
       const [, , zh, en, plan, legend] = drawn_(all, this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;

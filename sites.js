@@ -119,8 +119,8 @@ const SITES = {
         if (a <= 1 || b <= 1) return true;
         if (plan === 'chess') return grid(dx) || grid(dy);
         if (plan === 'canals') return grid(dy);
-        if (plan === 'octagon') return Math.abs(a - b) <= 1 || Math.abs(r - 0.58) < 0.03;
-        return Math.abs(r - 0.6) < 0.028 || Math.abs(a - b) <= 1;
+        // (A street round the palace; the wards lie between it and the city wall.)
+        return Math.abs(r - 0.45) < 0.05;
       };
       const canal = dx => plan === 'canals' && Math.abs(dx) > 2 && Math.abs(dx) % 12 < 2;
       p.each(site, (x, y, dx, dy, u, v) => {
@@ -167,10 +167,10 @@ const SITES = {
       // One corner of the crossing is the market.
       const market = (x, y) => x - mx > 2 && x - mx < 12 && y - my > (centred ? R * 0.44 : 1) && y - my < (centred ? R * 0.44 : 1) + 11;
       const kinds = p.shuffled(HOUSING.city);
-      // Square wards are ten tiles by ten: a great house, or rows of small ones back
-      // to back.
-      const sizes = !centred ? [[10, 10, 'court'], [10, 5, 'hall'], [10, 5, 'hall'], [5, 5, 'hall'], [5, 5, 'hall'], [5, 10, 'hall'], [7, 5, 'hall'], [7, 5, 'hall']] : [[13, 12, 'court'], [13, 8, 'fan'], [13, 7, 'links'], [11, 11, 'blossom'], [11, 9, 'zigzag'], [11, 9, 'wings'], [9, 7, 'hall'], [9, 6, 'hall'], [9, 9, 'ell'], [9, 9, 'tee'], [9, 9, 'petals'], [9, 7, 'hexagon'], [7, 7, 'octagon'], [7, 6, 'hall'], [6, 5, 'hall'], [6, 5, 'hall']];
-      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }), centred ? 1 : 0);
+      // Wall to wall: a square ward is ten tiles by ten, a great house or rows of
+      // small ones back to back.
+      const sizes = [[10, 10, 'court'], [10, 5, 'hall'], [10, 5, 'hall'], [5, 5, 'hall'], [5, 5, 'hall'], [5, 10, 'hall'], [7, 5, 'hall'], [7, 5, 'hall'], ...(centred ? [[9, 7, 'hexagon'], [9, 9, 'petals'], [7, 7, 'octagon'], [9, 6, 'hall'], [11, 9, 'zigzag'], [9, 9, 'ell']] : [])];
+      p.pack(site, (x, y) => inside(x, y) && !market(x, y), (x, y) => street(x - mx, y - my), sizes, () => kinds.pop() ?? p.pick(['home', 'home', 'manor', 'shop']), 60, () => ({ roof: 'tiles' }), 0);
       p.each(site, (x, y, dx, dy) => {
         const t = p.world.tile(x, y);
         if (t.thing || t.house) return;

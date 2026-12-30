@@ -402,12 +402,12 @@ class Lives {
           // whole or is not made.)
           if (run.length >= (laid ? 3 : Math.min(many, 2)) && Math.abs(run[0].i % WIDE - run[0].by % WIDE) < 2) row = run.slice(0, many);
         }
-        if (row) { row.laid = laid; break; }
+        if (row) { Object.assign(row, { laid, name }); break; }
       }
       for (const { i, by } of row ?? []) {
         if (one.key) { this.p.set(i % WIDE, Math.floor(i / WIDE), one.key); continue; }
         // (Offerings are each a different thing; what is stacked is all of one.)
-        const next = row.laid && i !== row[0].i ? this.choose(goal, who, spot, null, had, 40) ?? one : one;
+        const other = row.laid && i !== row[0].i && this.choose(goal, who, spot, null, had, 40), next = other && restOf(other.type).without.includes(row.name) ? other : one;
         this.lay(next, spot, i, { home: world.house[by] || undefined, by, condition: { tombs: 'old', ruins: 'broken' }[site.kind] ?? 'new' });
       }
     }

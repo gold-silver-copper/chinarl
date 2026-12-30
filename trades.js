@@ -134,9 +134,9 @@ function planting({ cold, dry, warm }, trade, random) {
 // whom things are for there.
 const HOUSES = Object.fromEntries(rows(`
   home        tiles,thatch,thatch -         -              -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?staple,?wear*2,?crock.bowl,?kept,?linen,?almanac,?dressing,?drink
-  manor       tiles               -         -              city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,太师椅,几,瓶,八仙桌,柜,zither,+3,?lacquerware,?dressing,?chinaware,?wear*3,?jadeware,?jewel,?mirror,?bedding,?curtain,?comfort,?ware,?crock.vase,?crock.bowl
+  manor       tiles               -         -              city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,太师椅,几,瓶,八仙桌,柜,zither,+3,?lacquerware,?dressing,?chinaware,?wear*3,?jadeware,?jewel,?mirror,?bedding,?curtain,?comfort,?ware,?crock.vase,?crock.teabowl,?crock.bowl
   inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?staple,?kept,?crock.bowl*2,?cookware,?comfort,?flagon
-  tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?crock.bowl*2,?flagon
+  tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?crock.bottle,?crock.bowl*2,?flagon
   smithy      tiles               -         -              city,village,town,fort      smith                              forge,anvil,hammer,=锻*4,=炼,?ingot,?fuel
   foundry     tiles               -         -              city                        工,smith                           forge,模子,坩埚,=铸*4,=熔,?ingot.copper,?fuel
   shop        tiles               -         -              city*2,village              merchant,woman                     shelf,scales,table,teapot,?ware*8
@@ -152,8 +152,8 @@ const HOUSES = Object.fromEntries(rows(`
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       silkworm,silkworm,mat,=养*4,?basket
   reelery     tiles,thatch        -         -              -                           weaver                             缫车,stove,缫车,=缫*2,=练,=煮,?cocoon*2
   dyeworks    tiles,thatch        -         -              city                        dyer                               dye,dye,盆,dye,=染*4,=浸,=漂,=沤,?cloth.tabby.!dyed
-  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze
-  chinashop   tiles               porcelain -              city                        merchant                           shelf,table,porcelain,shelf,?chinaware*5,?crock.vase*2,?crock.plate,?crock.bowl,?crock.teabowl,?clayfigure
+  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze,?chinaware*2
+  chinashop   tiles               porcelain -              city                        merchant                           shelf,table,porcelain,shelf,?chinaware*6,?crock.vase*2,?crock.plate,?crock.bowl,?crock.teabowl,?clayfigure
   brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
   teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
   roastery    tiles,thatch        -         -              -                           farmer                             茶焙,甑,stove,碾,creel,~tea,=焙*3,=蒸*3,=碾,?tea.bud
@@ -225,8 +225,8 @@ const HOUSES = Object.fromEntries(rows(`
   treasury    tiles               -         -              city                        卫,账                              chest,chest,+4,?ingot.gold*2,?ingot.silver*2,?jadeware*2,?pearl,?coin,?cloth.brocade*2
   tithe       thatch              -         -              village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
   minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?staple,?garment.coarse
-  court       tiles               -         -              -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?jadeware*3,?courttablet,?ding,?cup,?tea.cake
-  worship     tiles               -         temple         -                           monk                               ~temple,?rosary,?music.woodfish,?scripture,?streamer,?comfort,?fruit,?cake,?handbell,?tea
+  court       tiles               -         -              -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?chinaware*2,?crock.vase,?jadeware*2,?courttablet,?ding,?cup,?tea.cake
+  worship     tiles               -         temple         -                           monk                               ~temple,?rosary,?music.woodfish,?scripture,?streamer,?crock.vase,?comfort,?fruit,?cake,?handbell,?tea
   elixirs     tiles               -         temple,alchemy -                           daoist                             ?talisman*2,?ding,?garment.robe.~daoist,?handbell,?elixir,?quicksilver
   command     tiles               -         weapons        -                           general                            ?armour,?weapon*2,?banner
   hall        tiles               -         -              -                           -                                  +2,?garment

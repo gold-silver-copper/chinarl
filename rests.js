@@ -82,7 +82,7 @@ const RESTS_ = `
   crock.powderbox,crock.moneybox                    chest,shelf,table,bed              stall
   crock.almsbowl                                    altar,table,hearth                 censer
   crock.chamber                                     bed                                -
-  chinaware                                         shelf,chest,altar,desk,table       stall
+  chinaware                                         shelf,chest,altar,desk,table       stall,pottery,kiln
   clayfigure                                        altar,shelf,chest,table,bed        stall
   crock,crockery,cookware                           hearth,store,shelf,work,table,altar,bed pottery,brewery,saltern,barn,hut,home,rubble
   // Worn, slept in and hung up.

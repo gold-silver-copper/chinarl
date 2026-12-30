@@ -1638,7 +1638,7 @@ const LIFE_ = `
   stilts           1 boat,man,woman               fish                                   silk                                     ?net*3,?fish*3,?rope*2
   estate           3 man,woman,official,bride     silk,clear,aged                        -                                        柴*3
   fair             2 man,woman,child,inn          snack,sweet,ball                       -                                        -
-  kilns            1 man,woman                    crock,chinaware                        silk                                     ?crock*4,?crock*4,?brick*4,?rooftile*4,柴*4
+  kilns            1 man,woman                    crock,chinaware                        silk                                     ?chinaware*4,?chinaware*4,?crock.bowl*4,?crock.teabowl*3,?crock*4,?brick*4,柴*4
   quarry           0 poor,man                     stone,iron                             silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
   lotusfarm        1 farm,woman                   lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
   garden           3 man,woman,scholar            silk,clear                             arms                                     ?wine*2,?fruit*2

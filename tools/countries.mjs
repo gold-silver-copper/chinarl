@@ -33,11 +33,18 @@ for (const seed of process.argv.slice(2).map(Number)) {
     console.log(`   more than elsewhere: ${own.slice(0, 26).map(([z, k]) => z + k).join(' ')}`);
     console.log(`   only here: ${only.slice(0, 40).join(' ')}`);
   }
-  // Whose the great wares are: how many of each in each country, and where fired.
-  for (const word of ['青瓷', '白瓷', '青花', '建窑', '钧窑', '哥窑', '汝窑', '瓷碗', '碗']) {
-    const by = new Map(), from = new Set();
-    for (const [i, { lot }] of w.lives.goods) if (w.thingAt(i).zh === word) { const k = G.regionAt(seed, i % W, Math.floor(i / W)).toFixed(2); by.set(k, (by.get(k) ?? 0) + 1); from.add(G.regionAt(seed, lot.at % W, Math.floor(lot.at / W)).toFixed(2)); }
-    console.log(`ware ${word}: ${[...by].map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}`);
+  // Whose the great wares are: all that is of one glaze, pots and bowls too, by
+  // the country that it is in; and the countries where it was fired.
+  for (const tag of ['celadon', 'whiteware', 'bluewhite', 'jian', 'jun', 'ge', 'ru']) {
+    const by = new Map(), from = new Set(), where = {};
+    let many = 0;
+    for (const [i, { lot }] of w.lives.goods) {
+      if (!lot.type.tags.has(tag) || !['crock', 'chinaware'].includes(lot.type.form)) continue;
+      const [x, y] = [i % W, Math.floor(i / W)], k = G.regionAt(seed, x, y).toFixed(2), { kind } = w.lives.spotAt(x, y).site;
+      many++; by.set(k, (by.get(k) ?? 0) + 1); where[kind] = (where[kind] ?? 0) + 1;
+      from.add(G.regionAt(seed, lot.at % W, Math.floor(lot.at / W)).toFixed(2));
+    }
+    console.log(`ware ${tag} ${many}: ${[...by].sort((a, b) => b[1] - a[1]).map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}; ${Object.entries(where).map(e => e.join(' ')).join(', ')}`);
   }
   // The inns by the borders: what is in them, and how much of it was made or had
   // in the one country, in the other, and elsewhere.

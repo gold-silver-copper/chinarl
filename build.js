@@ -12,7 +12,7 @@ const SLOPE = { crest: 1, north: 2, south: 3, west: 4, east: 5 };
 
 class Builder {
   constructor(world, land) {
-    Object.assign(this, { world, land, houses: [null], drawn: 0, paint: 0, stream: false });
+    Object.assign(this, { world, land, houses: [null], wishes: [], callings: null, drawn: 0, paint: 0, stream: false });
   }
 
   random() { return chance(this.world.seed, 71, this.drawn++); }
@@ -24,12 +24,11 @@ class Builder {
     return out;
   }
 
-  summed(is) {
+  // How many tiles there are above and before each of what `is` says, by number,
+  // of the grounds or the things of the land.
+  summed(is, of) {
     const all = new Int32Array((WIDE + 1) * (DEEP + 1));
-    for (let y = 0; y < DEEP; y++) for (let x = 0, row = 0; x < WIDE; x++) {
-      row += is(y * WIDE + x) ? 1 : 0;
-      all[(y + 1) * (WIDE + 1) + x + 1] = all[y * (WIDE + 1) + x + 1] + row;
-    }
+    for (let y = 0, i = 0, k = WIDE + 2; y < DEEP; y++, k++) for (let x = 0, row = 0; x < WIDE; x++, i++, k++) all[k] = all[k - WIDE - 1] + (row += is[of[i]]);
     return all;
   }
   sum(name, x, y, w, h) {
@@ -77,9 +76,22 @@ class Builder {
   set(x, y, thing) {
     [x, y] = [Math.round(x), Math.round(y)];
     const t = this.world.tile(x, y);
-    if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing].blocks && !this.spare(x, y))) return false;
+    if (!t || t.thing || !this.world.open('me', x, y) || (t.is.wet && thing !== 'willow' && thing !== 'lotus') || (THING[thing]?.blocks && !this.spare(x, y))) return false;
     this.stand(x, y, thing);
     return true;
+  }
+
+  // Several of one thing, by what is at `by`. `?ware` is not a thing yet but a wish
+  // for one, which is granted when all is built and it is known what there is to
+  // be had (lives.js).
+  // (`set`: they are of one sort, but no two alike.)
+  pile(tiles, what, by = null, set = false) {
+    if (what[0] === '?') this.wishes.push({ tiles, goal: what, by, set });
+    else for (const [x, y] of tiles) this.set(x, y, what);
+  }
+  // A stall, its goods beside it, all of a kind.
+  stall(x, y, what, many = 2, dx = 1) {
+    if (this.set(x, y, 'stall')) this.pile(Array.from({ length: many }, (_, k) => [x + dx * (k + 1), y]), what, [x, y]);
   }
 
   // Things about a point, or people: 'pine 4 -2, chessboard 2 2'.
@@ -104,9 +116,9 @@ class Builder {
   // A house on any plan. `side` is where its doors look; `ways` opens it on
   // all four; `floor` lays its floor. Its roof rises from the eaves inward,
   // so that it is hipped, round or many-sided as the plan is.
-  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
+  raise({ kind = 'home', x, y, w, h, plan = 'hall', side = 's', ways = 1, wide = 1, roof, wall = 'wall', floor, back, midst, has, who, tiers = false, doors, grand = wide > 1 || ['manor', 'school', 'theatre', 'study'].includes(kind) }) {
     const { world } = this, what = HOUSES[kind], within = typeof plan === 'function' ? plan : PLANS[plan];
-    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand }) - 1;
+    const id = this.houses.push({ kind, x, y, w, h, roof: roof ?? this.pick(what.roof), grand, wants: (has ?? []).filter(h => h[0] === '?'), who: who?.[0] }) - 1;
     const is = (u, v) => u >= 0 && v >= 0 && u < w && v < h && within(u, v, w, h);
     // On a gabled hall only the front and back have eaves. Keep the true
     // distance to all four walls for the rooms and doors below.
@@ -169,17 +181,20 @@ class Builder {
       if (wide > 1 && wall !== 'wall') for (const k of [-s, s]) this.set(x + u + 2 * dx + k * Math.abs(dy), y + v + 2 * dy + k * Math.abs(dx), 'lion');
       if (what.sign) this.set(x + u + dx + Math.abs(dy), y + v + dy + Math.abs(dx), what.sign);
     }
-    // What is in it: the greatest thing at the back, the rest by the walls.
+    // What is in it: the greatest thing at the back.
     if (back) {
       const line = lines[side];
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
-    const walls = this.shuffled(rooms.filter(([u, v]) => at(u - x, v - y) < 2.5)), own = has ?? what.has;
-    // Its two chief things come first, the rest in any order: a small house has
-    // not room for all.
-    const all = [...own.slice(0, 2), ...this.shuffled([...own.slice(2), ...this.stock(kind)])];
-    let room = Math.max(Math.floor(walls.length * 0.62), 1);
-    for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
+    // Along the walls the furniture, and room for what belongs to it (rests.js).
+    // (A home is somebody's, and shows whose.)
+    const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], calling = kind === 'home' && !has ? CALLINGS[this.callings ? this.pick(this.callings) : this.pick(Object.keys(CALLINGS))] : null;
+    if (calling) (own.splice(2, 0, ...calling.has), who ??= [calling.who, this.pick(what.who)], Object.assign(this.houses[id], { who: calling.who, wants: calling.wants }));
+    const wants = [...this.houses[id].wants, ...what.wants];
+    // (In a round tent the hearth is in the middle, and food and pots are about it.)
+    const mid = [x + cu, y + cv], lit = midst && this.set(...mid, midst);
+    layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side], wide > 1);
+    if (lit) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) this.houses[id].rest.push({ i: (mid[1] + b) * WIDE + mid[0] + a, part: PART_OF[midst], by: mid[1] * WIDE + mid[0], key: midst });
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
     return { id, x, y, w, h };
@@ -187,14 +202,15 @@ class Builder {
 
   // Divides a ground among houses: wherever one of `sizes` fits on tiles that
   // are `free`, one is raised, looking toward the nearest `street`.
-  pack({ x, y, w, h }, free, street, sizes, kind, most, more = () => null) {
+  // (`gap` is how far they stand apart: in a city, wall to wall.)
+  pack({ x, y, w, h }, free, street, sizes, kind, most, more = () => null, gap = 1) {
     const taken = new Set(), key = (u, v) => v * WIDE + u;
     let built = 0;
     for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
       if (built >= most) return built;
       if (!free(u, v) || taken.has(key(u, v))) continue;
       for (const [bw, bh, plan] of this.shuffled(sizes)) {
-        if (u + bw > x + w || v + bh > y + h || !this.all(u - 1, v - 1, bw + 2, bh + 2, (t, a, b) => !taken.has(key(a, b)))
+        if (u + bw > x + w || v + bh > y + h || !this.all(u - gap, v - gap, bw + 2 * gap, bh + 2 * gap, (t, a, b) => !taken.has(key(a, b)))
           || !this.all(u, v, bw, bh, (t, a, b) => free(a, b)) || (this.stream && !this.dry(u, v, bw, bh))) continue;
         const cx = u + (bw >> 1), cy = v + (bh >> 1);
         let side = 's', best = 99;
@@ -232,7 +248,7 @@ class Builder {
     for (const [u, v] of free) this.put(u, v, 'slab');
     const [cx, cy] = [x + (w >> 1), y + (h >> 1)];
     if (enclosed && free.length > 15) for (const [u, v] of free) if (Math.abs(u - cx) <= 1 && v === cy && this.spare(u, v)) this.put(u, v, 'pond', this.random() < 0.3 ? 'lotus' : null);
-    const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'jar', 'bamboo', 'peony', 'zither']);
+    const what = this.shuffled(['rockery', 'plum', 'chessboard', 'osmanthus', 'well', 'bamboo', 'peony', 'rockery']);
     const edges = free.filter(([u, v]) => side === 's' || side === 'n' ? u !== cx : v !== cy);
     for (const [u, v] of this.shuffled(edges).slice(0, 4)) this.set(u, v, what.pop());
   }
@@ -241,10 +257,10 @@ class Builder {
   yard(x, y, w, h, trade) {
     if (trade.pans) {
       for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, (u - x) % 4 === 3 || (v - y) % 3 === 2 ? 'soil' : 'saltpan');
-      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, 'salt');
+      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, '海盐');
     } else {
       this.fill(x, y, w, h, trade.ground ?? 'soil');
-      const lined = ['satin', 'paper', 'driedfish'];
+      const lined = ['绢', '麻布', 'paper', 'driedfish'];
       for (let v = 0; v < h; v += 2) {
         const thing = trade.yard[(v >> 1) % trade.yard.length];
         for (let u = 0; u < w; u++) if (lined.includes(thing) ? u % 6 !== 5 : u % 2 === 0) this.set(x + u, y + v, thing);
@@ -261,7 +277,7 @@ class Builder {
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
     if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough', '锄', '耙', '镰', '篮']));
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, 'scarecrow');
   }
 
   pen(x, y, w, h, who, count) {
@@ -269,6 +285,8 @@ class Builder {
     this.ring(x, y, w, h, 'soil', 'fence');
     this.put(x + (w >> 1), y + h - 1, 'soil', 'gate');
     this.stand(x + 1, y + 1, 'hay');
+    const kept = { sheep: 'fold', pig: 'pigsty', ox: 'byre', yak: 'byre' }[who];
+    if (kept) this.stand(x + 3, y + 1, kept);
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
     const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
     if (young) for (let i = 0; i < 2; i++) this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
@@ -277,7 +295,7 @@ class Builder {
   // What a house of a kind has from its stores, different in each.
   stock(kind) {
     const pools = HOUSES[kind].stock;
-    return pools.flatMap(pool => this.shuffled(STOCK[pool]).slice(0, pools.length > 1 ? 3 : 5));
+    return pools.flatMap(pool => this.shuffled(STOCK[pool] ?? []).slice(0, pools.length > 1 ? 2 : 4));
   }
 
   // Someone who is met in such a place (catalogue.js).

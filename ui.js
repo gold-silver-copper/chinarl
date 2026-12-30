@@ -8,22 +8,24 @@
 // it, or a drag. (`touch.many` while there are two fingers on the map, whose
 // lifting is no tap.)
 function touch(e, { tap, hold, move, end }) {
-  e.addEventListener('pointerdown', d => {
+  input(e, 'pointerdown', d => {
     if (d.button > 0) return;
     d.stopPropagation();
     const [x0, y0] = [d.clientX, d.clientY];
+    // The map itself survives a change of world. A gesture on it does not.
+    const here = world, current = () => world === here && e.isConnected && making.hidden;
     let held = false, moved = false;
-    const timer = hold && setTimeout(() => { if (!moved && !touch.many) (held = true, hold(x0, y0)); }, 380);
-    const over = new AbortController(), on = (type, f) => addEventListener(type, e => e.pointerId === d.pointerId && f(e), over);
+    const timer = hold && setTimeout(guard(() => { if (current() && !moved && !touch.many) (held = true, hold(x0, y0)); }), 380);
+    const over = new AbortController(), on = (type, f) => addEventListener(type, guard(e => e.pointerId === d.pointerId && f(e)), over);
     const stop = () => (clearTimeout(timer), over.abort());
     on('pointermove', m => {
-      if (touch.many) return;
+      if (!current() || touch.many) return;
       if (!held && Math.hypot(m.clientX - x0, m.clientY - y0) > 9) (moved = true, clearTimeout(timer));
       if (moved || held) move?.(m.clientX, m.clientY, held);
     });
     on('pointerup', () => {
       stop();
-      if (touch.many) return;
+      if (!current() || touch.many) return;
       if (held || moved) end?.(held);
       else tap?.(x0, y0);
     });
@@ -45,14 +47,14 @@ function words(text, tone = 'plain', noun = null) {
   return [...text].map((c, at) => {
     if (!chinese(c)) return make('span', { textContent: c, lang: 'zh' });
     const span = Object.assign(hanzi('span', c), { className: `word ${tone}`, what: { text, at, noun } });
-    span.onpointerenter = e => e.pointerType === 'mouse' && !e.buttons && ui.open(span.what, { span, held: false });
-    span.onpointerleave = e => e.pointerType === 'mouse' && ui.card && !ui.held && ui.shut();
+    input(span, 'pointerenter', e => e.pointerType === 'mouse' && !e.buttons && ui.open(span.what, { span, held: false }));
+    input(span, 'pointerleave', e => e.pointerType === 'mouse' && ui.card && !ui.held && ui.shut());
     return touch(span, { tap: () => ui.open(span.what, { span }), hold: (x, y) => ui.aim(x, y), move: (x, y) => ui.aim(x, y), end: () => ui.lift() });
   });
 }
 const wordsIn = line => line.zh.flatMap(run => words(...run));
 // (童 on the map is 孩童: it is the 童 of it that was pointed at.)
-const askedOf = ({ noun, glyph }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun });
+const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, tale });
 
 // Every word that a character is in where it stands, the longest first, with
 // all that the dictionary has; the game's own meaning of one comes before.
@@ -95,7 +97,7 @@ const ui = {
   },
 
   button(zh, en, tap) { return touch(box('key', hanzi('b', zh), small(en)), { tap }); },
-  later(f, ms) { const t = setTimeout(() => (this.timers.delete(t), f()), ms); this.timers.add(t); },
+  later(f, ms) { const t = setTimeout(guard(() => (this.timers.delete(t), f())), ms); this.timers.add(t); },
   // Takes something away when it has been read; what is being looked up waits.
   fade(e, ms) {
     this.later(() => {
@@ -313,7 +315,10 @@ const ui = {
   open(what, { span = null, y = 0, held = true } = {}) {
     if (!held && this.held) return;
     const at = span ? span.getBoundingClientRect().top : y, talk = $('ui').querySelector('.speech, .sky');
-    this.show(dictionaryOf(what), at < innerHeight * (talk ? 0.62 : 0.45), held);
+    const inside = dictionaryOf(what), tale = what.tale?.();
+    // (How a thing came to be there is said after what it is.)
+    if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...words(tale.zh)), small(tale.en)));
+    this.show(inside, at < innerHeight * (talk ? 0.62 : 0.45), held);
     if (!span?.isConnected) return;
     const [{ zh, from = what.at }] = Dictionary.around(what.text, what.at), all = [...span.parentNode.children], first = all.indexOf(span) - (what.at - from);
     this.lit = all.slice(first, first + [...zh].length);

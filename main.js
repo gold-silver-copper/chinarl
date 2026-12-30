@@ -9,6 +9,11 @@ const make = (tag, props = {}, ...children) => {
   return e;
 };
 
+const making = $('making');
+const input = (element, type, f, options) => element.addEventListener(type, guard(e => {
+  if (making.hidden && !$('wrong')) f(e);
+}), options);
+
 let render, glyphs, scene, atlas;
 let seed, world, tour = null, now = 0, paused = false;
 let zoom = 0;                     // as much nearer as was asked for
@@ -17,21 +22,36 @@ let said = 0, looked = '';         // how much of the log has been shown, and wh
 
 // Begins to show the world, or to play it. (Each has it fresh: what lived
 // while it was shown did not happen.)
-function begin(play) {
+function enter(play, sight) {
   world = new World(seed);
   tour = play ? null : new Tour(world);
   [now, said, looked, route, paused] = [0, 0, '', null, false];
-  scene?.begin();
-  atlas?.begin(world);
+  scene.begin();
+  atlas.begin(world);
   ui.begin();
   location.hash = seed;
+  if (sight >= 0) {
+    while (tour.n < Math.floor(sight) % tour.list.length) tour.next(0);
+    tour.spot = { ...tour.spot, stay: true };
+    now = 1;
+  }
+  // tileAt needs scene.view, and the verbs need ui.near, from this very world.
+  frame();
+  making.hidden = true;
 }
 
-// Another world. (It takes a moment to make one, and the page says so first.)
+// (It takes a moment to make one, and the page says so first.)
+function begin(play) {
+  making.hidden = false;
+  held.clear();
+  due = 0;
+  setTimeout(guard(() => enter(play), true), 60);
+}
+
+// Another world.
 function anew() {
   seed = 1 + Math.floor(Math.random() * 99999);
-  $('making').hidden = false;
-  setTimeout(() => { begin(!tour); $('making').hidden = true; }, 40);
+  begin(!tour);
 }
 
 // ------------------------------------------------------------ every frame
@@ -73,13 +93,15 @@ class Atlas {
   constructor(canvas) {
     this.canvas = Object.assign(canvas, { width: WIDE, height: DEEP });
     this.pen = canvas.getContext('2d');
-    canvas.onclick = e => {
-      const [x, y] = [e.offsetX / canvas.clientWidth * WIDE, e.offsetY / canvas.clientHeight * DEEP].map(Math.floor);
+    input(canvas, 'click', e => {
+      if (canvas.hidden) return;
+      const x = clamp(Math.floor(e.offsetX / canvas.clientWidth * WIDE), 0, WIDE - 1);
+      const y = clamp(Math.floor(e.offsetY / canvas.clientHeight * DEEP), 0, DEEP - 1);
       if (tour) tour.next(now, { at: [x, y], when: 'noon', stay: true });
       this.toggle();
-    };
+    });
   }
-  begin(of) { this.world = of; this.turn = null; }
+  begin(of) { this.world = of; this.turn = null; this.canvas.hidden = true; }
   toggle() { this.canvas.hidden = !this.canvas.hidden; this.turn = null; }
   draw(now) {
     if (this.canvas.hidden || this.turn === (this.turn = `${this.world.turn} ${Math.floor(now * 3)}`)) return;
@@ -99,14 +121,16 @@ class Atlas {
 }
 
 let last = 0;
-function loop(time) {
+const loop = guard(time => {
   const dt = Math.min((time - last) / 1000, 0.1);
   last = time;
-  if (!paused) now += dt;
-  // (A browser hides what went wrong in a page opened from a folder.)
-  try { walk(); frame(); } catch (e) { return wrong(e); }
+  if (making.hidden && !render.gl.isContextLost()) {
+    if (!paused) now += dt;
+    walk();
+    frame();
+  }
   requestAnimationFrame(loop);
-}
+}, true);
 
 // ------------------------------------------------------------ hands
 
@@ -187,11 +211,11 @@ function handle(map) {
   const fingers = new Map();
   const apart = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
   let wide = 0;
-  map.addEventListener('pointerdown', e => {
+  input(map, 'pointerdown', e => {
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size === 2) (touch.many = true, wide = apart(), ui.point());
   });
-  addEventListener('pointermove', e => {
+  input(window, 'pointermove', e => {
     if (!fingers.has(e.pointerId)) return;
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size !== 2) return;
@@ -199,45 +223,51 @@ function handle(map) {
     if (by > 1.3 || by < 0.77) (nearer(by > 1 ? 1 : -1), wide = apart());
   });
   // (After everyone has been told that the finger is up.)
-  for (const kind of ['pointerup', 'pointercancel']) addEventListener(kind, e => setTimeout(() => { fingers.delete(e.pointerId); if (!fingers.size) touch.many = false; }));
+  for (const kind of ['pointerup', 'pointercancel']) addEventListener(kind, guard(e => setTimeout(guard(() => {
+    fingers.delete(e.pointerId);
+    if (!fingers.size) touch.many = false;
+  }))));
   touch(map, { tap: (x, y) => ui.tap(x, y), hold: (x, y) => ui.aim(x, y), move: (x, y, held) => held && ui.aim(x, y), end: held => held && ui.lift() });
-  map.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons && !ui.card) ui.aim(e.clientX, e.clientY); });
-  map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !e.buttons) ui.point(); });
-  map.addEventListener('contextmenu', e => { e.preventDefault(); if (e.button === 2 && !fingers.size) (ui.aim(e.clientX, e.clientY), ui.lift()); });
-  map.addEventListener('wheel', e => (e.preventDefault(), Math.abs(e.deltaY) > 3 && nearer(e.deltaY < 0 ? 1 : -1)), { passive: false });
+  input(map, 'pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons && !ui.card) ui.aim(e.clientX, e.clientY); });
+  input(map, 'pointerleave', e => { if (e.pointerType === 'mouse' && !e.buttons) ui.point(); });
+  input(map, 'contextmenu', e => { e.preventDefault(); if (e.button === 2 && !fingers.size) (ui.aim(e.clientX, e.clientY), ui.lift()); });
+  input(map, 'wheel', e => (e.preventDefault(), Math.abs(e.deltaY) > 3 && nearer(e.deltaY < 0 ? 1 : -1)), { passive: false });
 }
 
 // ------------------------------------------------------------ the start
 
-// What goes wrong is said on the page.
-const wrong = e => $('wrong') ?? document.body.append(make('pre', { id: 'wrong', textContent: [e.message ?? e, e.stack].join('\n') }));
-
-async function start() {
-  await Promise.all([...document.fonts].map(f => f.load()));
-  // (So that the page is seen before the world is made.)
-  await new Promise(done => setTimeout(done, 40));
+function graphics() {
   render = new Render($('map'));
   glyphs = new Glyphs(render.gl);
-  scene = new Scene(glyphs);
+  if (scene) scene.glyphs = glyphs;
+  else scene = new Scene(glyphs);
+}
+
+async function start() {
+  await Promise.all([...document.fonts].map(async f => {
+    try { await f.load(); } catch (e) { wrong(`Could not load ${f.family}: ${e}`); }
+  }));
+  // (So that the page is seen before the world is made.)
+  await new Promise(done => setTimeout(done, 40));
+  graphics();
+  $('map').addEventListener('webglcontextlost', guard(e => {
+    e.preventDefault();
+    wrong('WebGL context lost. Waiting for the browser to restore it.');
+  }));
+  $('map').addEventListener('webglcontextrestored', guard(graphics, true));
   atlas = new Atlas($('atlas'));
   // `#8` is that world; `#8@3` its third sight, still.
   const [of, sight] = location.hash.slice(1).split('@').map(Number);
   seed = of || 1 + Math.floor(Math.random() * 99999);
-  begin(false);
-  $('making').hidden = true;
-  if (sight >= 0) {
-    while (tour.n < sight % tour.list.length) tour.next(0);
-    tour.spot = { ...tour.spot, stay: true };
-    now = 1;
-  }
-  addEventListener('keydown', key);
-  addEventListener('keyup', e => held.delete(e.code));
-  addEventListener('blur', () => (held.clear(), route = null));
+  enter(false, sight);
+  input(window, 'keydown', key);
+  addEventListener('keyup', guard(e => held.delete(e.code)));
+  addEventListener('blur', guard(() => (held.clear(), route = null)));
   handle($('map'));
   requestAnimationFrame(time => { last = time; loop(time); });
   // The dictionary is long: it comes once the game is up.
+  dictionaryCame = guard(dictionaryCame);
   document.body.append(make('script', { src: 'cedict.js' }));
 }
 
-addEventListener('error', wrong);
-start().catch(e => { console.error(e); wrong(e); });
+start().catch(e => wrong(e, true));

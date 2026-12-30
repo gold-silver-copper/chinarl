@@ -20,6 +20,21 @@ const WHAT = [['云', 'Clouds'], ['鹤', 'Crane'], ['风', 'Wind'], ['泉', 'Spr
 // Whether a site comes within `gap` of a rectangle.
 const touches = (s, [x, y, w, h], gap) => x < s.x + s.w + gap && s.x < x + w + gap && y < s.y + s.h + gap && s.y < y + h + gap;
 
+// What the country about a rectangle is like, wherever that is moved to: `count`
+// is of tiles of a sort in any rectangle, the rest are shares of the ground
+// about it.
+class About {
+  constructor(p, w, h) { Object.assign(this, { p, w, h, x: 0, y: 0, wide: (w + 28) * (h + 28), count: (...r) => p.sum(...r) }); }
+  share(name) { return this.p.sum(name, this.x - 14, this.y - 14, this.w + 28, this.h + 28) / this.wide; }
+  get lake() { return this.p.sum('lake', this.x, this.y, this.w, this.h) / (this.w * this.h); }
+  get high() { return this.share('high'); }
+  get water() { return this.share('water'); }
+  get sea() { return this.share('sea'); }
+  get snow() { return this.share('snow'); }
+  get dry() { return this.share('dry'); }
+  get wood() { return this.share('wood'); }
+}
+
 class Places extends Builder {
   constructor(world, land) {
     super(world, land);
@@ -35,8 +50,8 @@ class Places extends Builder {
     const of = (...names) => names.map(n => GROUND[n].n);
     const damp = GROUNDS.filter(g => g.wet && g.key !== 'marsh').map(g => g.n), high = GROUNDS.filter(g => g.rock || g.shines).map(g => g.n);
     const kinds = { damp, high, lake: of('lake'), water: of('water', 'lake', 'shallow', 'brook', 'great', 'rapids', 'estuary'), sea: of('deep', 'bay'), brook: of('brook', 'rapids'), clay: of('clay'), snow: of('snow', 'tundra'), loess: of('loess'), alpine: of('alpine'), dry: of('desert', 'dune', 'steppe') };
-    this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(i => list.includes(world.ground[i]))]));
-    this.sums.wood = this.summed(i => world.thingAt(i)?.tree);
+    this.sums = Object.fromEntries(Object.entries(kinds).map(([name, list]) => [name, this.summed(Uint8Array.from(GROUNDS, g => list.includes(g.n) ? 1 : 0), world.ground)]));
+    this.sums.wood = this.summed(Uint8Array.from(THINGS, t => t?.tree ? 1 : 0), world.thing);
 
     // Reserve the villages first. Their trades depend on one another.
     const lastVillage = SURVEY.findLastIndex(([kind]) => kind === 'village');
@@ -47,6 +62,7 @@ class Places extends Builder {
         const facts = villages.map(s => farmland(this, s));
         const trades = matchTrades(facts);
         villages.forEach((site, j) => SITES.village.build(this, site, facts[j], trades[j]));
+        this.callings = null;
       }
     }
     for (const { name, at: [x, y] } of land.wonders) {
@@ -56,35 +72,57 @@ class Places extends Builder {
       if (this.sum('sea', ...box) || this.sum('high', ...box) > w * h * 0.75) continue;
       this.found(kind, ...box);
     }
-    this.caves(5);
+    this.caves(Math.round(5 * SPAN));
     this.canal();
     this.roads();
     this.waterworks();
     this.wayside();
     this.landmarks();
     this.wall();
+    // (They were only for the choosing.)
+    this.sums = null;
   }
 
-  // What the country about a rectangle is like.
-  about([x, y, w, h]) {
-    const count = (...r) => this.sum(...r), wide = (w + 28) * (h + 28), share = name => count(name, x - 14, y - 14, w + 28, h + 28) / wide;
-    return {
-      count, x, y, w, h, get lake() { return count('lake', x, y, w, h) / (w * h); },
-      get high() { return share('high'); }, get water() { return share('water'); }, get sea() { return share('sea'); }, get snow() { return share('snow'); }, get dry() { return share('dry'); }, get wood() { return share('wood'); },
-    };
+  // Everywhere that something so large could be built, and how well each place
+  // suits it: [x, y, how well].
+  fair(w, h, wet, steep, suits) {
+    const { damp, high, sea } = this.sums, all = [], row = WIDE + 1, down = h * row, about = new About(this, w, h);
+    // (Nobody builds on a mountain of fire, or over a spring.)
+    const shun = this.land.wonders.map(({ name, radius, at: [a, b] }) => { const far = radius ?? (name === 'volcano' ? 17 : 9); return [a - w - far, a + far, b - h - far, b + far]; });
+    for (let y = 4; y < DEEP - h - 4; y += 4) next: for (let x = 4; x < WIDE - w - 4; x += 4) {
+      const i = y * row + x, j = i + w, k = i + down, l = k + w;
+      if (sea[i] - sea[j] - sea[k] + sea[l] || damp[i] - damp[j] - damp[k] + damp[l] > wet * w * h || high[i] - high[j] - high[k] + high[l] > steep * w * h) continue;
+      for (const s of shun) if (x > s[0] && x < s[1] && y > s[2] && y < s[3]) continue next;
+      about.x = x;
+      about.y = y;
+      all.push([x, y, suits(about)]);
+    }
+    return all;
   }
 
-  // The best sites for `many` of a kind, of the first of its sizes that fits.
+  // The country that a tile is in, told once for each sixteen tiles by sixteen.
+  landOf(x, y) {
+    const u = x >> 4, v = y >> 4;
+    return (this.lands ??= new Map()).get(v * WIDE + u) ?? this.lands.set(v * WIDE + u, regionAt(this.world.seed, u * 16 + 8, v * 16 + 8)).get(v * WIDE + u);
+  }
+
+  // The best sites for `many` of a kind, of the first of its sizes that fits. (The
+  // larger the land the more there are, and one goes by preference where there is
+  // no other of its kind.)
   site(kind, many, gap, [wet, steep], suits) {
-    for (let n = 0; n < many; n++) for (const [w, h] of SITES[kind].sizes) {
+    const { sizes, craft } = SITES[kind], fair = [], lone = 0.3 * WIDE;
+    for (let n = 0; n < Math.round(many * SPAN); n++) for (const [k, [w, h]] of sizes.entries()) {
+      const kin = this.sites.filter(s => s.kind === kind), theirs = new Set(craft && kin.map(s => this.landOf(s.mx, s.my)));
       let best = null, top = -Infinity;
-      for (let y = 4; y < DEEP - h - 4; y += 3) for (let x = 4; x < WIDE - w - 4; x += 3) {
-        const at = [x, y, w, h];
-        if (this.sum('damp', ...at) > wet * w * h || this.sum('high', ...at) > steep * w * h || this.sum('sea', ...at) || this.sites.some(s => touches(s, at, gap))) continue;
-        // (Nobody builds on a mountain of fire, or over a spring.)
-        if (this.land.wonders.some(({ name, radius, at: [a, b] }) => { const far = radius ?? (name === 'volcano' ? 17 : 9); return a > x - far && a < x + w + far && b > y - far && b < y + h + far; })) continue;
-        const good = suits(this.about(at)) + 0.08 * chance(this.world.seed, 72 + n, x, y);
-        if (good > top) [best, top] = [at, good];
+      for (const [x, y, well] of fair[k] ??= this.fair(w, h, wet, steep, suits)) {
+        if (well + 0.08 <= top) continue;
+        let good = well + 0.08 * chance(this.world.seed, 72 + n, x, y);
+        for (const s of kin) good -= 0.3 * Math.max(0, 1 - Math.hypot(s.x - x, s.y - y) / lone);
+        if (good <= top) continue;
+        // (Where a whole craft lives there is one to a country, if there is room.)
+        if (theirs.size && theirs.has(this.landOf(x + (w >> 1), y + (h >> 1)))) good -= 2;
+        if (good <= top || this.sites.some(s => touches(s, [x, y, w, h], gap))) continue;
+        [best, top] = [[x, y, w, h], good];
       }
       if (!best) continue;
       this.found(kind, ...best);
@@ -99,6 +137,7 @@ class Places extends Builder {
     if (kind !== 'village') build?.(this, site);
     this.paint = 0;
     this.stream = false;
+    this.callings = null;
     return site;
   }
 
@@ -119,10 +158,9 @@ class Places extends Builder {
     if (!city) return;
     const barred = new Set(['rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2, dune: 2, scree: 3 };
     const ends = new Set(['great', 'estuary', 'bay', 'deep']);
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, t = world.thingAt(i);
-      cost[i] = world.house[i] || world.groundAt(i).rock || world.groundAt(i).shines || barred.has(g) || (t?.blocks && !t.tree && t.key !== 'boulder') ? Infinity : hard[g] ?? 1;
-    }
+    // (Told once of every kind of ground and thing, and then only looked up.)
+    const { ground, thing, house } = world, by = GROUNDS.map(g => g.rock || g.shines || barred.has(g.key) ? Infinity : hard[g.key] ?? 1), stops = THINGS.map(t => !!t?.blocks && !t.tree && t.key !== 'boulder');
+    for (let i = 0; i < size; i++) cost[i] = house[i] || stops[thing[i]] ? Infinity : by[ground[i]];
     // (Not under the city's walls, but away from them.)
     for (let y = Math.max(city.y - 16, 0); y < Math.min(city.y + city.h + 16, DEEP); y++) for (let x = Math.max(city.x - 16, 0); x < Math.min(city.x + city.w + 16, WIDE); x++) cost[y * WIDE + x] += 6;
     const shut = (x, y, w, h) => { for (let v = Math.max(y, 0); v < Math.min(y + h, DEEP); v++) for (let u = Math.max(x, 0); u < Math.min(x + w, WIDE); u++) cost[v * WIDE + u] = Infinity; };
@@ -133,29 +171,27 @@ class Places extends Builder {
     // runs straight for as long as the land lets it: where it has come to is a
     // tile and the way it runs (4 at its start, and where it meets the water).
     const REACH = 4, BEND = 14, STOP = 4;
-    const dig_ = start => {
-      const x0 = start % WIDE, y0 = (start - x0) / WIDE;
-      return cheapest(size * 5, [start * 5 + STOP], (state, to) => {
-        const i = Math.floor(state / 5), from = state % 5;
-        for (let d = 0; d < 4; d++) {
-          const step = WAYS[d][0] + WAYS[d][1] * WIDE;
-          if (from !== STOP && step === -(WAYS[from][0] + WAYS[from][1] * WIDE)) continue;
-          let sum = from !== STOP && from !== d ? BEND : 0, j = i;
-          // (The land is shut all round, so that no step leaves it.)
-          for (let k = 0; k < REACH && sum < Infinity; k++) {
-            j += step;
-            sum += cost[j];
-            if (!ends.has(world.groundAt(j).key)) continue;
-            if (Math.abs(j % WIDE - x0) + Math.abs(Math.floor(j / WIDE) - y0) >= 40) to(j * 5 + STOP, sum);
-            sum = Infinity;
-          }
-          to(j * 5 + d, sum);
+    // (It is begun from every side of the city at once, and ends well away from it.)
+    const starts = [[city.x - 4, city.my], [city.x + city.w + 3, city.my], [city.mx, city.y - 4]].map(([x, y]) => y * WIDE + x).filter(i => cost[i] < Infinity);
+    if (!starts.length) return;
+    const best = cheapest(size * 5, starts.map(i => i * 5 + STOP), (state, to) => {
+      const i = Math.floor(state / 5), from = state % 5;
+      for (let d = 0; d < 4; d++) {
+        const step = WAYS[d][0] + WAYS[d][1] * WIDE;
+        if (from !== STOP && step === -(WAYS[from][0] + WAYS[from][1] * WIDE)) continue;
+        let sum = from !== STOP && from !== d ? BEND : 0, j = i;
+        // (The land is shut all round, so that no step leaves it.)
+        for (let k = 0; k < REACH && sum < Infinity; k++) {
+          j += step;
+          sum += cost[j];
+          if (!ends.has(world.groundAt(j).key)) continue;
+          if (Math.max(Math.abs(j % WIDE - city.mx) - city.w / 2, Math.abs(Math.floor(j / WIDE) - city.my) - city.h / 2) >= 30) to(j * 5 + STOP, sum);
+          sum = Infinity;
         }
-      }, state => state % 5 === STOP && state !== start * 5 + STOP);
-    };
-    const best = [[city.x - 4, city.my], [city.x + city.w + 3, city.my], [city.mx, city.y - 4]].filter(([x, y]) => cost[y * WIDE + x] < Infinity)
-      .map(([x, y]) => dig_(y * WIDE + x)).filter(b => b.end >= 0).sort((a, b) => a.far[a.end] - b.far[b.end])[0];
-    if (!best) return;
+        to(j * 5 + d, sum);
+      }
+    }, state => state % 5 === STOP && !starts.includes((state - STOP) / 5));
+    if (best.end < 0) return;
     const way = [];
     wayBack(best.back, best.end).reverse().map(state => [Math.floor(state / 5) % WIDE, Math.floor(state / 5 / WIDE)]).forEach(([x, y], n, nodes) => {
       for (let [u, v] = nodes[n - 1] ?? [x, y]; u !== x || v !== y;) way.push([u += Math.sign(x - u), v += Math.sign(y - v)]);
@@ -181,12 +217,13 @@ class Places extends Builder {
         for (const k of [2, -2]) if (is(k, 'dyke')) {
           for (let m = -3; m <= 3; m++) { const [u, v] = at(k); if (world.tile(u + m * across[1], v + m * across[0])?.ground === 'dyke') this.put(u + m * across[1], v + m * across[0], 'wharf'); }
           const [u, v] = at(k > 0 ? 3 : -3);
-          for (const m of [-2, 0, 2]) this.set(u + m * across[1], v + m * across[0], this.pick(['筐', '袋', '缆', '桶', ...STOCK.market]));
+          // (Two stacks of what has been landed.)
+          for (const m of [-2, 1]) this.pile([[u + m * across[1], v + m * across[0]], [u + (m + 1) * across[1], v + (m + 1) * across[0]]], this.pick(['筐', '?paddy', '?crock.winejar', '?salt', '桶']), at(k > 0 ? 2 : -2));
           for (const who of ['纤', '挑', 'merchant', 'boatman']) this.live(who, ...at(k));
           break;
         }
         this.canalAt ??= [x, y];
-      } else if (n % 6 === 3) this.stand(x, y, this.pick(['艇', '舟', 'boat', '帆', '筏']));
+      } else if (n % 6 === 3) this.stand(x, y, this.pick(['画舫', '渔船', 'boat', '楼船', '筏']));
       if (n % 5 === 1) for (const k of [-3, 3]) this.set(...at(k), 'willow');
     });
     this.canalAt ??= way[way.length >> 1];
@@ -196,7 +233,7 @@ class Places extends Builder {
   waterworks() {
     const { world } = this, done = [], lone = (x, y, far) => !this.site_(x, y) && done.every(([a, b]) => Math.hypot(a - x, b - y) > far);
     const wet = (x, y) => ['water', 'brook', 'shallow', 'rapids'].includes(world.tile(x, y)?.ground), dry = (x, y) => { const t = world.tile(x, y); return t && !t.house && !t.is.wet && !t.is.blocks; };
-    for (let tries = 0; tries < 6000 && done.length < 12; tries++) {
+    for (let tries = 0; tries < 6000 * SPAN && done.length < 12 * SPAN; tries++) {
       const x = 8 + this.upto(WIDE - 16), y = 8 + this.upto(DEEP - 16);
       if (!['water', 'brook'].includes(world.tile(x, y)?.ground) || !lone(x, y, 24)) continue;
       const run = (dx, dy) => { let a = 0, b = 0; while (a < 9 && wet(x - dx * (a + 1), y - dy * (a + 1))) a++; while (b < 9 && wet(x + dx * (b + 1), y + dy * (b + 1))) b++; return { dx, dy, a, b, long: a + b + 1 }; };
@@ -223,12 +260,17 @@ class Places extends Builder {
 
   // The small scenes of the wild (sites.js), wherever their country is.
   landmarks() {
-    const { world } = this, by = {};
+    // (Only where feet have come, for somebody left it there.)
+    const { world } = this, by = {}, city = this.sites.find(s => s.kind === 'capital') ?? this.sites[0], been = world.joined(...world.near(...city.gate), false, this);
     for (const mark of LANDMARKS) (by[mark[0]] ??= []).push({ often: mark[1], mark });
-    for (let tries = 0; tries < 5200 && this.marks.length < 110; tries++) {
+    for (let tries = 0; tries < 5200 * SPAN ** 2 && this.marks.length < 110 * SPAN; tries++) {
       const x = 6 + this.upto(WIDE - 20), y = 6 + this.upto(DEEP - 16), country = world.country(x, y);
-      if (!by[country]) continue;
-      const [, , zh, en, plan, legend] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
+      if (!been[y * WIDE + x]) continue;
+      // (First an old foundry, where what is in the tombs was cast, and a kiln, for
+      // every jar was fired somewhere.)
+      const first = tries < 2600 && ['古冶', '炭窑'].filter(zh => !this.marks.some(m => m.zh === zh)), all = first?.length ? by[country]?.filter(({ mark }) => first.includes(mark[2])) : by[country];
+      if (!all?.length) continue;
+      const [, , zh, en, plan, legend] = drawn_(all, this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
       if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
       const mirror = chance(world.seed, 91, x, y) < 0.5;
@@ -247,9 +289,9 @@ class Places extends Builder {
 
   // A part of the map below the land for one place of its own, all rock.
   deep() {
-    const n = this.below++, wide = Math.floor(WIDE / 6), high = Math.floor((HIGH - DEEP) / 2);
-    const area = { x: (n % 6) * wide + 1, y: DEEP + Math.floor(n / 6) * high + 1, w: wide - 2, h: high - 2 };
-    if (n >= 12) return null;
+    const n = this.below++, [wide, high] = PLOT, across = Math.floor(WIDE / wide);
+    const area = { x: (n % across) * wide + 1, y: DEEP + Math.floor(n / across) * high + 1, w: wide - 2, h: high - 2 };
+    if (n >= across * PLOTS) return null;
     this.fill(area.x - 1, area.y - 1, wide, high, 'stone');
     return area;
   }
@@ -268,8 +310,7 @@ class Places extends Builder {
   caves(count) {
     const { world } = this, good = [];
     for (let y = 10; y < DEEP - 10; y++) for (let x = 10; x < WIDE - 10; x++) {
-      const t = world.tile(x, y), under = world.tile(x, y + 1);
-      if (t.ground !== 'mountain' || !world.open('me', x, y + 1) || under.is.wet || !world.open('me', x, y + 2)) continue;
+      if (world.ground[y * WIDE + x] !== GROUND.mountain.n || !world.open('me', x, y + 1) || world.groundAt((y + 1) * WIDE + x).wet || !world.open('me', x, y + 2)) continue;
       good.push([chance(world.seed, 73, x, y), x, y]);
     }
     good.sort(([a], [b]) => a - b);
@@ -396,8 +437,15 @@ class Places extends Builder {
     for (let v = top + 10; v < top + 27; v += 5) for (const u of [mid - 1, mid + 1]) this.stand(u, v, 'candle');
     this.fill(mid - 1, top + 36, 3, 2, 'crypt', 'coffin');
     for (const [u, v] of [[-6, 33], [6, 33], [-6, 40], [6, 40]]) (this.stand(mid + u, top + v, 'pillar'), this.stand(mid + u + 1, top + v, 'candle'));
-    for (let u = -7; u <= 7; u += 2) for (const v of [31, 42]) if (Math.abs(u) > 1) this.stand(mid + u, top + v, this.pick(STOCK.tomb));
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i += 2) for (const v of [13, 21]) this.stand(mid + s * 20 - 4 + i, top + v, this.random() < 0.8 ? this.pick(STOCK.tomb) : this.pick(['chest', 'gold', 'bones']));
+    // What he was given stands about him along the walls, no two alike, and more
+    // of it in the side chambers.
+    const given = tiles => {
+      const n = 1 + this.upto(tiles.length);
+      this.pile(tiles.slice(0, n), '?~old', null, true);
+      for (const at of tiles.slice(n)) this.pile([at], '?~old', null, true);
+    };
+    for (const v of [31, 42]) (given([3, 5, 7].map(u => [mid - u, top + v])), given([3, 5, 7].map(u => [mid + u, top + v])));
+    for (const s of [-1, 1]) for (const v of [13, 21]) given([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]));
     for (const [who, u, v] of [['corpse', 0, 34], ['corpse', -4, 38], ['ghost', 20, 18], ['ghost', -20, 18], ['rat', 1, 13], ['rat', -1, 22]]) this.live(who, mid + u, top + v);
     this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, top + 18]);
   }
@@ -421,15 +469,17 @@ class Places extends Builder {
       dig(a, b);
       stack.push(next);
     }
-    // The dead lie at its heart, and what was theirs at the ends of the ways.
+    // The dead lie at its heart, and what was theirs beside them.
     const heart = top + 6 + 2 * Math.floor(down / 2);
     this.room(mid - 4, heart - 3, 9, 7);
     this.stand(mid, heart, 'coffin');
     for (const [a, b] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) this.stand(mid + a, heart + b, 'candle');
+    this.pile([-2, -1, 1, 2].map(u => [mid + u, heart]), '?~old', [mid, heart], true);
+    this.pile([[mid - 2, heart - 3], [mid + 2, heart - 3]], '?~old', [mid, heart], true);
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;
       const c = this.random();
-      if (c < 0.6) this.stand(u, v, c < 0.06 ? 'gold' : c < 0.12 ? 'chest' : c < 0.42 ? this.pick(STOCK.tomb) : c < 0.48 ? 'bones' : 'candle');
+      if (c < 0.6) this.stand(u, v, c < 0.2 ? 'bones' : 'candle');
       else if (c < 0.7) this.live(this.pick(['corpse', 'rat', 'spider', '蠹', '虱', '蚤']), u, v);
     }
     this.live('ghost', mid - 2, heart + 1);
@@ -463,11 +513,8 @@ class Places extends Builder {
   roads() {
     const { world } = this, size = WIDE * DEEP, cost = new Float32Array(size);
     const dear = { mountain: 15, peak: 60, cliff: 24, glacier: 30, karst: 24, water: 9, great: 12, brook: 4, ravine: 7, pool: 30, pond: 40, spring: 5, lake: 14, shallow: 6, deep: 40, bay: 30, falls: 25, saltpan: 9, canal: 9, waterway: 9, reservoir: 40, rapids: 6, estuary: 14, marsh: 3, paddy: 9, field: 9, rock: 2, snow: 1.4, desert: 1.3, dune: 1.8, scree: 3 };
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, t = world.thingAt(i);
-      const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && t.key !== 'boulder');
-      cost[i] = shut ? Infinity : (dear[g] ?? 1) + (t?.ore ? 12 : t ? 0.5 : 0) + 0.7 * chance(world.seed, 74, i);
-    }
+    const { ground, thing, house } = world, by = GROUNDS.map(g => g.blocks && !(g.key in dear) ? Infinity : dear[g.key] ?? 1), more = THINGS.map(t => !t ? 0 : t.ore ? 12 : t.blocks && !t.tree && t.key !== 'boulder' ? Infinity : 0.5);
+    for (let i = 0; i < size; i++) cost[i] = house[i] ? Infinity : by[ground[i]] + more[thing[i]] + 0.7 * chance(world.seed, 74, i);
     for (const i of this.links.keys()) if (i < size) cost[i] = Infinity;
     // Nobody drives a road through a garden: it goes round, and in by the gate.
     for (const s of this.sites) if (!s.under && s.kind !== 'cave') for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) {
@@ -515,7 +562,7 @@ class Places extends Builder {
     for (const a of ways) for (const b of ways) {
       if (a[0] >= b[0]) continue;
       const distance = Math.abs(a[0] % WIDE - b[0] % WIDE) + Math.abs(Math.floor(a[0] / WIDE) - Math.floor(b[0] / WIDE));
-      if (distance > 72) continue;
+      if (distance > 110) continue;
       let common = 0;
       while (common < Math.min(a.length, b.length) && a.at(-1 - common) === b.at(-1 - common)) common++;
       const detour = a.length + b.length - 2 * common;
@@ -524,7 +571,7 @@ class Places extends Builder {
     let tries = 0;
     for (const { i, j, distance } of pairs.sort((a, b) => b.saving - a.saving)) {
       if (linked.has(i) || linked.has(j)) continue;
-      if (++tries > 8) break;
+      if (++tries > 8 * SPAN) break;
       const link = cheapest(size, [i], inland, (k, far) => k === j || far > 3 * distance);
       if (link.end !== j || link.far[j] > 3 * distance) continue;
       const way = wayBack(link.back, j);
@@ -533,6 +580,7 @@ class Places extends Builder {
       linked.add(i);
       linked.add(j);
     }
+    this.trunks = this.join(use, ways, inland);
     // What a way is depends on what it crosses, and on how many go by it.
     const span = (run, much) => {
       const over = new Set(run.map(i => world.groundAt(i).key)), any = (...list) => list.some(g => over.has(g));
@@ -576,8 +624,58 @@ class Places extends Builder {
   // What stands by the roads: an inn for the post on the great ones, a
   // pavilion to rest in every ten li, shrines, posts where ways part, and a
   // landing where a bridge begins over a great river.
+  // A great road between every two countries that lie side by side, from the two
+  // places nearest to each other, by such roads as there are: { way, ends }.
+  join(use, ways, inland) {
+    const { world } = this, region = (x, y) => regionAt(world.seed, x, y), beside = new Map(), out = [];
+    const places = this.sites.filter(s => ['capital', 'town', 'harbour', 'village'].includes(s.kind) && use[s.gate[1] * WIDE + s.gate[0]]).map(s => ({ s, land: region(...s.gate) }));
+    let above = [];
+    for (let y = 6; y < DEEP; y += 12) {
+      const row = [];
+      for (let x = 6; x < WIDE; x += 12) row.push(['deep', 'bay'].includes(world.groundAt(y * WIDE + x).key) ? null : region(x, y));
+      row.forEach((a, k) => { for (const b of [row[k - 1], above[k]]) if (a !== null && b != null && a !== b) { const id = [a, b].sort().join(); beside.set(id, (beside.get(id) ?? 0) + 1); } });
+      above = row;
+    }
+    for (const [id, long] of beside) {
+      if (long < 4) continue;
+      const [a, b] = id.split(',').map(land => places.filter(p => p.land === +land));
+      let best = null, near = 300;
+      for (const { s } of a) for (const { s: t } of b) { const far = Math.hypot(s.gate[0] - t.gate[0], s.gate[1] - t.gate[1]); if (far < near) [best, near] = [[s, t], far]; }
+      if (!best) continue;
+      const [from, to] = best.map(s => s.gate[1] * WIDE + s.gate[0]);
+      const link = cheapest(use.length, [from], (i, go) => inland(i, (j, price) => go(j, use[j] ? price * 0.4 : price)), (i, far) => i === to || far > 4 * near);
+      if (link.end !== to) continue;
+      const way = wayBack(link.back, to);
+      ways.push(way);
+      out.push({ way, ends: [best[1], best[0]] });
+    }
+    for (const { way } of out) for (const i of way) use[i] = Math.max(use[i], 6);
+    return out;
+  }
+
+  // Builds one by the road at a tile, if there is room for it.
+  beside(kind, x, y, w, h, more) {
+    for (const [a, b] of [[-(w >> 1), -h - 2], [-(w >> 1), 4], [4, -((h + 1) >> 1)], [-w - 4, -((h + 1) >> 1)], [-(w >> 1), -h - 4], [-(w >> 1), 6]]) {
+      const box = [x + a, y + b, w, h];
+      if (this.all(...box, vacant) && !this.sites.some(s => !s.under && touches(s, box, 1))) return this.found(kind, ...box, { side: b < 0 ? 's' : 'n', ...more });
+    }
+    return null;
+  }
+
+  // An inn on every such road, as near as may be to where it goes from one
+  // country into the other.
+  borders() {
+    for (const { way, ends } of this.trunks ?? []) {
+      const land = i => regionAt(this.world.seed, i % WIDE, Math.floor(i / WIDE)), first = land(way[0]), at = way.findIndex(i => land(i) !== first);
+      if (at < 0) continue;
+      let inn = null;
+      for (const [w, h] of [[15, 9], [11, 8]]) for (let d = 0; d < 80 && !inn; d++) for (const n of d ? [at + d, at - d] : [at]) if (!inn && way[n] !== undefined) inn = this.beside('post', way[n] % WIDE, Math.floor(way[n] / WIDE), w, h, { ends });
+    }
+  }
+
   wayside() {
     const { world, use } = this, done = [];
+    this.borders();
     const lone = (x, y, far) => !this.site_(x, y) && done.every(([a, b]) => Math.hypot(a - x, b - y) > far);
     for (const way of this.ways) way.forEach((i, n) => {
       const x = i % WIDE, y = Math.floor(i / WIDE), much = use[i];
@@ -586,28 +684,20 @@ class Places extends Builder {
       else if (world.groundAt(i).span && n && !world.groundAt(way[n - 1]).span && lone(x, y, 8) && [...WAYS, [2, 0], [-1, 1], [2, 1], [-1, -1], [0, 2]].some(([a, b]) => this.set(x + a, y + b, 'ferry'))) done.push([x, y]);
       else if (much > 1 && n % 12 === 5 && lone(x, y, 12) && this.sites.every(s => s.kind !== 'post' || Math.hypot(s.mx - x, s.my - y) > 70)) {
         // A post house, wherever there is room for one.
-        for (const [a, b] of [[-5, -9], [-5, 4], [4, -4], [-15, -4], [-5, -11], [-5, 6]]) {
-          const [u, v] = [x + a, y + b];
-          if (!this.all(u, v, 11, 7, vacant)) continue;
-          this.found('post', u, v, 11, 7, { side: b < 0 ? 's' : 'n' });
-          done.push([x, y]);
-          break;
-        }
-      } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(STOCK.wayside) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
+        if (this.beside('post', x, y, 11, 7)) done.push([x, y]);
+      } else if (n % 26 === 13 && lone(x, y, 18) && this.shuffled(WAYS).some(([a, b]) => this.set(x + 2 * a, y + 2 * b, this.random() < 0.5 ? this.pick(['stele', '石墩', '石幢', '碉']) : much > 1 ? 'pavilion' : 'niche'))) done.push([x, y]);
     });
   }
   site_(x, y) { return this.sites.some(s => touches(s, [x, y, 0, 0], 2)); }
 
-  // Whoever is shut in digs a way out: from every house that no road comes to,
-  // the cheapest way to where one does, through trees, rock, water and walls.
+  // Whoever is shut in digs a way out: from every house and every gate that no
+  // road comes to, the cheapest way to where one does, through trees, rock, water
+  // and walls.
   doorsteps(start) {
     const { world } = this;
     for (let round = 0; round < 2; round++) {
       const been = world.joined(...start);
-      this.houses.forEach((h, id) => {
-        if (!h || h.y + h.h >= DEEP) return;
-        const rooms = [];
-        for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (world.house[y * WIDE + x] === id && world.open('me', x, y)) rooms.push(y * WIDE + x);
+      const dig = (rooms, id, most) => {
         if (!rooms.length || rooms.some(i => been[i])) return;
         const { end, back } = cheapest(WIDE * DEEP, rooms, (i, to) => {
           for (const [dx, dy] of WAYS) {
@@ -615,7 +705,7 @@ class Places extends Builder {
             if (u < 1 || v < 1 || u >= WIDE - 1 || v >= DEEP - 1 || (world.house[j] === id && !open)) continue;
             to(j, open ? 1 : world.house[j] ? 24 : wall ? 14 : rock ? 5 : !blocks ? 2 : wet ? 4 : Infinity);
           }
-        }, (i, far) => been[i] || far > 160);
+        }, (i, far) => been[i] || far > most);
         if (!been[end]) return;
         for (const j of wayBack(back, end)) {
           const u = j % WIDE, v = (j - u) / WIDE, { wall, rock, blocks, wet } = world.groundAt(j);
@@ -626,7 +716,17 @@ class Places extends Builder {
           else if (wet && blocks) this.put(u, v, 'bridge');
           else this.stand(u, v, null);
         }
+      };
+      this.houses.forEach((h, id) => {
+        if (!h || h.y + h.h >= DEEP) return;
+        const rooms = [];
+        for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (world.house[y * WIDE + x] === id && world.open('me', x, y)) rooms.push(y * WIDE + x);
+        dig(rooms, id, 500);
       });
+      for (const { under, gate } of this.sites) {
+        const [x, y] = under ? gate : world.near(...gate);
+        if (!under && Math.hypot(x - gate[0], y - gate[1]) < 3) dig([y * WIDE + x], -1, 1200);
+      }
     }
   }
 
@@ -634,16 +734,14 @@ class Places extends Builder {
   // to the sea, a tower at every beacon's distance and a gate on every road.
   wall() {
     const { world, land } = this, size = WIDE * DEEP, cost = new Float32Array(size);
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, y = Math.floor(i / WIDE);
-      cost[i] = 1 + 9 * (1 - smoothstep(land.sea, land.top, land.height[i])) + 0.12 * Math.abs(y - DEEP * 0.3) + (GROUND[g].wet ? (g === 'deep' ? 90 : 7) : 0) + (world.house[i] ? 90 : 0) + (GROUND[g].road ? 28 : 0);
-    }
+    const { ground, house } = world, by = GROUNDS.map(g => 10 + (g.wet ? (g.key === 'deep' ? 90 : 7) : 0) + (g.road ? 28 : 0));
+    for (let y = 0, i = 0; y < DEEP; y++) for (let x = 0, off = 0.12 * Math.abs(y - DEEP * 0.3); x < WIDE; x++, i++) cost[i] = by[ground[i]] + off - 9 * smoothstep(land.sea, land.top, land.height[i]) + (house[i] ? 90 : 0);
     for (const s of this.sites) if (!s.under) for (let y = Math.max(s.y - 2, 0); y < Math.min(s.y + s.h + 2, DEEP); y++) for (let x = Math.max(s.x - 2, 0); x < Math.min(s.x + s.w + 2, WIDE); x++) cost[y * WIDE + x] = 400;
     const start = Math.floor(DEEP * 0.3) * WIDE + 3;
     let end = Math.floor(DEEP * 0.3) * WIDE + WIDE - 4;
     while (world.groundAt(end).wet && end % WIDE > WIDE / 2) end--;
     this.paint = this.world.styles.push({ colors: { rampart: [0xa8946c, 0xd0bc90], tiles: [0x7c6448, 0xa48860] } }) - 1;
-    const way = wayBack(cheapest(size, [start], over(cost)).back, end);
+    const way = wayBack(cheapest(size, [start], over(cost), i => i === end).back, end);
     const lay = (x, y) => {
       const t = world.tile(x, y);
       if (!t || t.house || t.is.wet || t.is.span) return;

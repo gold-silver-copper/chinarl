@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { verify } from './tools/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
 const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -457,4 +458,422 @@ test('the tour shows many different places', () => {
   for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
   for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
+});
+
+// ------------------------------------------------------------ cloth, metal and food
+
+const L = new Function(`${source}
+;return { LEDGER, Lives, TYPES, LEXICON, RULES, KINDS_, GROUPS, answers, is, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
+const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper', 'stone', 'medicine', 'dyes'];
+// (Two words are only ever asked for by the builders, and answered with a better.)
+const LOOSE = new Set(['cloth', '果子']);
+
+test('every word of the grammar is one that something can be, and every rule makes something', () => {
+  const made = new Set(L.TYPES.map(t => t.key)), dead = Object.keys(L.LEXICON).filter(k => !made.has(k) && !LOOSE.has(k)), idle = L.RULES.filter(r => !L.TYPES.some(t => t.ways.some(w => w.rule === r)));
+  console.log(`types: ${L.TYPES.length}, words: ${made.size}, never made: ${dead.join(' ')}`);
+  assert.deepEqual(dead, []);
+  assert.deepEqual(idle.map(r => `${r.do} ${r.at} ${r.makes.map(m => m.form)}`), []);
+});
+
+test('the rules are plain data, and all their words can be looked up', () => {
+  const { yields, steps } = L.LEDGER.rules;
+  assert.deepEqual(JSON_(L.LEDGER.rules), L.LEDGER.rules);
+  const words = new Set([...Object.keys(yields), ...Object.keys(steps), ...Object.values(steps).flatMap(s => s.makes.flatMap(m => [...m.in, m.out]))]);
+  const known = new Set(read('tools/lexicon/attested.tsv').split('\n').slice(1).map(l => l.split('\t')[0]));
+  for (const w of words) assert.ok(known.has(w) || L.Dictionary.find(w).length, w);
+  for (const [key, { domain }] of Object.entries(L.LEXICON)) assert.ok(known.has(L.THING[key].zh), `${L.THING[key].zh} (${domain}) is nowhere attested`);
+  for (const [w, from] of Object.entries(yields)) assert.ok(from.length && from.every(c => [...c].length === 1), w);
+});
+
+test('what is told of a thing is there to be seen', () => {
+  for (const w of [new L.World(8), new L.World(77), new L.World(4021)]) {
+    const all = L.LEDGER.things(w).filter(t => SCORED.includes(t.domain)), made = all.filter(t => w.lives.goods.has(t.id)), by = {};
+    for (const t of made) (by[t.word] ??= []).push(t);
+    const words = Object.keys(by), wrong = {};
+    let unknown = 0, seen = 0;
+    for (const word of words) for (const t of by[word].slice(0, 2)) {
+      const trace = L.LEDGER.trace(w, t.id);
+      seen++;
+      // (A way may be lost. That is said, and is seldom.)
+      if (trace.unknown) { unknown++; continue; }
+      assert.deepEqual(JSON_(trace), trace);
+      for (const what of verify(L, w, t, trace)) (wrong[what.replace(/[\d,]+/g, '#')] ??= []).push(`${t.word} ${t.at}`);
+    }
+    const nobody = {};
+    for (const t of all) if (!w.lives.goods.has(t.id) && L.LEDGER.trace(w, t.id).unknown) (unknown++, nobody[t.word] = (nobody[t.word] ?? 0) + 1);
+    console.log(`${w.seed}: ${made.length} made things of ${words.length} words, ${unknown} unknown ${JSON.stringify(nobody)}, ${seen} looked into`);
+    assert.deepEqual(wrong, {});
+    assert.ok(words.length > 150 && unknown < made.length * 0.03);
+    for (const t of L.LEDGER.things(w)) assert.ok(t.word.includes(t.glyph) && w.tile(...t.at).on.zh === t.glyph, t.word);
+  }
+});
+
+test('the same world is told of in the same way, whatever was made before it', () => {
+  const tell = seed => { const w = new L.World(seed), all = L.LEDGER.things(w); return JSON.stringify([all, L.LEDGER.places(w), all.filter(t => w.lives.goods.has(t.id)).filter((_, i) => i % 60 === 0).map(t => L.LEDGER.trace(w, t.id))]); };
+  const first = tell(30);
+  tell(31);
+  assert.equal(tell(30), first);
+});
+
+test('places have a gate that feet can come to, and people of their own', () => {
+  for (const kind of Object.keys(L.SITES)) assert.ok(L.LIFE[kind], kind);
+  for (const w of worlds) {
+    const all = L.LEDGER.places(w), been = w.joined(w.me.x, w.me.y);
+    assert.ok(all.length >= 20 && all.filter(p => p.chief).length === 1);
+    const lost = all.filter(({ gate: [x, y] }) => ![-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * L.WIDE + x + a])));
+    assert.ok(lost.length <= all.length * 0.02 && !lost.some(p => p.chief), `${w.seed}: ${lost.map(p => p.name)}`);
+  }
+});
+
+// ------------------------------------------------------------ where things rest
+
+test('it is said of every kind of thing where it rests, in places that there are', () => {
+  for (const { kinds, within, without } of L.RESTS) {
+    for (const part of within) assert.ok(L.QUARTERS.includes(part), `${kinds}: ${part}`);
+    for (const name of without) assert.ok(L.HOUSES[name] || L.THING[name.replace('^', '')] || L.GROUND[name] || name === 'wet', `${kinds}: ${name}`);
+  }
+  // (`ware` and `kept` are for what is asked for, not for what a thing is.)
+  const lost = L.TYPES.filter(t => t.key || t.raw.some(r => L.KEY_OF.has(r.word))).filter(t => { const { kinds } = L.restOf(t); return !kinds.length || kinds.includes('ware') || kinds.includes('kept'); });
+  assert.deepEqual([...new Set(lost.map(t => t.base.join('.')))], []);
+});
+
+// What a tile is by, as `rests.js` names it.
+const about = (w, by) => [w.places.houses[w.house[by]]?.kind, w.thingAt(by)?.key, `^${w.thingAt(by)?.key}`, w.groundAt(by).key, w.groundAt(by).wet ? 'wet' : ''];
+const spot = i => `${i % L.WIDE},${Math.floor(i / L.WIDE)}`, apart = (a, b) => Math.abs(a % L.WIDE - b % L.WIDE) + Math.abs(Math.floor(a / L.WIDE) - Math.floor(b / L.WIDE)), ways = [1, -1, L.WIDE, -L.WIDE];
+
+test('what is made rests where it is said to, and is never strewn', () => {
+  for (const w of worlds) {
+    const wrong = {}, no = (why, i) => (wrong[why] ??= []).push(`${w.thingAt(i).zh} ${spot(i)} by ${w.thingAt(w.lives.goods.get(i).by)?.zh} in ${w.places.houses[w.house[i]]?.kind}`), shut = i => w.house[i] || w.groundAt(i).blocks;
+    let loads = 0, placed = 0;
+    for (const [i, { by, lot, wished, condition }] of w.lives.goods) {
+      if (by === undefined) continue;
+      placed++;
+      if (condition === 'lost') loads++;
+      // (What is set out before a great thing goes on to both sides of it alike.)
+      const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)], [u, v] = [by % L.WIDE, Math.floor(by / L.WIDE)], twin = [y * L.WIDE + 2 * u - x, (2 * v - y) * L.WIDE + x].some(j => j !== i && w.thing[j] === w.thing[i]);
+      if (apart(i, by) > (twin ? 12 : 7)) no('is far from what it is by', i);
+      if (w.house[i]) {
+        // (Along the walls; but the things of an altar are about it, and those of a
+        // hearth in the middle of a tent.)
+        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key)) && !(apart(i, by) < 3 && w.thingAt(by)?.key === 'stove' && !ways.some(d => w.groundAt(by + d).blocks))) no('is in the middle of a room', i);
+        if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
+      } else if (wished) {
+        // (The builders set it by a stall, a cart, one of the fallen, a stack, a
+        // coffin or the wall of its chamber.)
+        if (!w.thing[by] && !w.groundAt(by).blocks && !w.groundAt(by).road) no('was wished for by nothing', i);
+      } else {
+        const at = about(w, by);
+        if (!L.restOf(lot.type).without.some(n => at.includes(n))) no(`is by ${at.filter(Boolean)}`, i);
+        if ((shut(i - 1) && shut(i + 1)) || (shut(i - L.WIDE) && shut(i + L.WIDE))) no('is between two walls', i);
+      }
+    }
+    assert.deepEqual(wrong, {}, `${w.seed}`);
+    assert.ok(loads <= 6, `${w.seed}: ${loads} things lost`);
+    assert.ok(placed > 500, `${w.seed}: ${placed} things placed`);
+  }
+});
+
+test('nothing made that could be carried off stands alone in the open', () => {
+  // What is planted or built where it stands is what other things stand by: flags,
+  // tents, great bronzes, figures, instruments on their stands, and what a trade
+  // makes where it is (the salt in its pans).
+  const planted = new Set(['banner', 'streamer', 'tent', 'ding', 'statue', 'bell', 'instrument', 'ox', 'furnace', 'hearth', 'kiln', 'figure', 'machine', 'lantern', 'signboard', 'boat', 'raft', 'drum', 'stone', 'slag', 'rust']);
+  for (const w of worlds) {
+    const alone = [];
+    for (const [i, { lot }] of w.lives.goods) {
+      if (w.house[i] || i >= L.WIDE * L.DEEP || planted.has(lot.type.form) || w.groundAt(i).key === 'saltpan') continue;
+      let near = 0;
+      for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const j = i + b * L.WIDE + a; if (j !== i && (w.thing[j] || w.house[j] || w.groundAt(j).blocks || w.groundAt(j).wet)) near++; }
+      if (!near) alone.push(`${w.thingAt(i).zh} ${spot(i)}`);
+    }
+    assert.deepEqual(alone, [], `${w.seed}`);
+  }
+});
+
+// The floor of every house: its tiles that feet can go on or that something
+// stands on, but for its doors.
+function rooms(w) {
+  const floors = new Map();
+  for (let i = 0; i < L.WIDE * L.DEEP; i++) if (w.house[i] && !w.groundAt(i).blocks && w.thingAt(i)?.key !== 'door') floors.set(w.house[i], (floors.get(w.house[i]) ?? new Set()).add(i));
+  return floors;
+}
+
+test('whoever lives or works in a house has room in it', () => {
+  for (const w of worlds) {
+    const cramped = [], sites = w.places.sites.filter(s => s.kind === 'ruins');
+    for (const [id, floor] of rooms(w)) {
+      const h = w.places.houses[id];
+      if (!L.HOUSES[h.kind].wants.length || sites.some(s => h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h)) continue;
+      // Three tiles by three, clear of its corners; or a long gallery.
+      const square = [...floor].some(i => [0, 1, 2].every(b => [0, 1, 2].every(a => floor.has(i + b * L.WIDE + a))));
+      if (!square && floor.size < 20) cramped.push(`${h.kind} ${h.x},${h.y} ${h.w}x${h.h}: ${floor.size}`);
+    }
+    assert.deepEqual(cramped, [], `${w.seed}`);
+  }
+});
+
+test('one can walk in at the door of a home, and to its hearth, over nothing', () => {
+  for (const w of worlds) {
+    const shut = [], littered = [];
+    for (const [id, floor] of rooms(w)) {
+      const h = w.places.houses[id];
+      if (h.kind !== 'home') continue;
+      const seen = new Set();
+      for (const i of floor) if (ways.some(d => w.thingAt(i + d)?.key === 'door' && w.house[i + d] === id)) { if (w.thing[i]) littered.push(`${w.thingAt(i).zh} ${spot(i)}`); else seen.add(i); }
+      for (const i of seen) for (const d of ways) if (floor.has(i + d) && !w.thing[i + d]) seen.add(i + d);
+      const stoves = [...floor].filter(i => w.thingAt(i)?.key === 'stove');
+      if (stoves.length && !stoves.some(i => ways.some(d => seen.has(i + d)))) shut.push(spot(stoves[0]));
+    }
+    assert.deepEqual({ shut, littered }, { shut: [], littered: [] }, `${w.seed}`);
+  }
+});
+
+test('a home shows its hearth, its bed, and whose it is', () => {
+  for (const w of worlds) {
+    const by = new Map();
+    for (const [i, { by: at, lot }] of w.lives.goods) if (w.house[i] && at !== undefined) by.set(w.house[i], [...(by.get(w.house[i]) ?? []), { near: w.thingAt(at)?.key, tags: lot.type.tags }]);
+    let homes = 0, whole = 0, bare = [];
+    for (const [id, floor] of rooms(w)) {
+      const h = w.places.houses[id], things = [...floor].map(i => w.thingAt(i)?.key).filter(Boolean), goods = by.get(id) ?? [];
+      if (h.kind !== 'home' || !things.includes('stove')) continue;
+      homes++;
+      const good = things.includes('bed') && ['cooked', 'kept', 'crockery', 'cookware'].some(t => goods.some(g => g.tags.has(t))) && ['bedding', 'wear', 'linen'].some(t => goods.some(g => g.tags.has(t)));
+      good ? whole++ : bare.push(`${spot(h.y * L.WIDE + h.x)}: ${things}`);
+    }
+    // (A few are poor, or far from everything.)
+    assert.ok(whole >= homes * 0.9, `${w.seed}: ${whole} of ${homes} homes; ${bare.slice(0, 8).join(' | ')}`);
+  }
+});
+
+test('what is laid with the dead is a set of different things', () => {
+  for (const w of worlds) for (const s of w.places.sites.filter(s => s.kind === 'tombs' && s.under)) {
+    const words = [];
+    for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) { const i = y * L.WIDE + x, good = w.lives.goods.get(i); if (good?.wished) words.push(w.thingAt(i).zh); }
+    const next = words.filter((z, k) => z === words[k + 1]).length;
+    assert.ok(words.length >= 3 && next <= words.length / 4, `${w.seed}: ${words}`);
+  }
+});
+
+test('a town, a village and a harbour have houses in them', () => {
+  for (const w of worlds) for (const s of w.places.sites) {
+    // (Of a village in terraces there are eight at most, and a stream may take
+    // some.)
+    const least = { town: 7, village: 4, harbour: 3, capital: 12 }[s.kind];
+    if (!least || s.plan === 'tulou') continue;
+    const n = w.places.houses.filter((h, id) => h && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length;
+    assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);
+  }
+});
+
+test('the rarest arts are known to two workshops at the most', () => {
+  for (const w of worlds) {
+    const by = new Map();
+    for (const { lot } of w.lives.goods.values()) if (lot.rule?.art > 2) by.set(lot.rule.n, (by.get(lot.rule.n) ?? new Set()).add(lot.at));
+    for (const [n, shops] of by) assert.ok(shops.size <= 2, `${w.seed}: art ${n} is known to ${shops.size}`);
+  }
+});
+
+test('every country has what everybody needs, and something that the others have less of', () => {
+  for (const w of worlds) {
+    const lands = new Map(), all = new Map();
+    let things = 0;
+    for (const { region } of w.lives.spots) lands.set(region, { places: (lands.get(region)?.places ?? 0) + 1, words: new Map(), tags: new Set(), things: 0 });
+    for (const [i, { lot }] of w.lives.goods) {
+      const land = lands.get(w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region), word = w.thingAt(i).zh;
+      for (const tag of lot.type.tags) land.tags.add(tag);
+      for (const of of [land.words, all]) of.set(word, (of.get(word) ?? 0) + 1);
+      land.things++;
+      things++;
+    }
+    for (const [region, land] of lands) {
+      if (land.places < 8) continue;
+      // (A staple is had in the husk, husked or ground.)
+      for (const any of [['tool'], ['crock'], ['basket'], ['paddy', 'grain', 'flour'], ['cooked'], ['wear']]) assert.ok(any.some(tag => land.tags.has(tag)), `${w.seed}: no ${any} in ${region}`);
+      const own = [...land.words].filter(([word, n]) => n > 2 && n / land.things > 2 * all.get(word) / things);
+      assert.ok(own.length > 4, `${w.seed}: ${region} is like the others`);
+    }
+  }
+});
+
+test('a felt tent is round, with its hearth in the middle and its bed by the wall', () => {
+  let tents = 0;
+  for (const w of worlds) for (const h of w.places.houses) {
+    if (h?.roof !== 'felt') continue;
+    tents++;
+    const keys = new Set();
+    for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) keys.add(w.tile(x, y).thing);
+    assert.equal(w.tile(h.x + (h.w >> 1), h.y + (h.h >> 1)).thing, 'stove', `${w.seed}: ${h.x},${h.y}`);
+    assert.ok(keys.has('bed'), `${w.seed}: no bed at ${h.x},${h.y}`);
+  }
+  assert.ok(tents > 0);
+});
+
+test('no grain lies loose out of doors', () => {
+  for (const w of worlds) for (const [i, { lot, by, wished, condition }] of w.lives.goods) {
+    if (by === undefined || wished || condition === 'lost' || w.house[i]) continue;
+    assert.ok(!['paddy', 'grain', 'pulse', 'flour'].some(tag => lot.type.tags.has(tag)), `${w.seed}: ${w.thingAt(i).zh} ${spot(i)}`);
+  }
+});
+
+test('great roads join the countries, with an inn near most borders', () => {
+  for (const w of worlds) {
+    const { trunks, sites } = w.places, inns = sites.filter(s => s.ends), land = ([x, y]) => L.regionAt(w.seed, x, y);
+    assert.ok(trunks.length >= 3, `${w.seed}: ${trunks.length} roads`);
+    for (const { ends: [a, b] } of trunks) assert.notEqual(land(a.gate), land(b.gate), `${w.seed}`);
+    assert.ok(inns.length * 2 >= trunks.length, `${w.seed}: ${inns.length} inns on ${trunks.length} roads`);
+    for (const s of inns) {
+      const goods = [...w.lives.goods.keys()].filter(i => { const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)]; return w.house[i] && x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h; });
+      assert.ok(goods.length >= 6, `${w.seed}: ${s.en} has ${goods.length} things`);
+    }
+  }
+});
+
+test('each of the great wares is fired in one country alone', () => {
+  for (const w of worlds) for (const tag of ['celadon', 'whiteware', 'jian', 'jun', 'bluewhite']) {
+    const lands = new Set();
+    for (const { lot } of w.lives.goods.values()) if (lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)) lands.add(w.lives.spotAt(lot.at % L.WIDE, Math.floor(lot.at / L.WIDE)).region);
+    assert.ok(lands.size <= 1, `${w.seed}: ${tag} is fired in ${lands.size}`);
+  }
+});
+
+test('whatever was made stands where feet can come to it', () => {
+  for (const w of worlds) {
+    const lost = [...w.lives.goods.keys()].filter(i => w.lives.foot(i) < 0).map(i => `${w.thingAt(i).zh} ${spot(i)}`);
+    assert.deepEqual(lost, [], `${w.seed}`);
+  }
+});
+
+test('kilns show the ware that is theirs alone, and stand whole on dry ground', () => {
+  const homed = L.RULES.filter(r => r.homed && r.at.includes('kiln'));
+  for (const w of worlds) for (const s of w.places.sites.filter(s => s.kind === 'kilns')) {
+    const inside = i => { const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)]; return x >= s.x - 2 && y >= s.y - 2 && x < s.x + s.w + 2 && y < s.y + s.h + 2; };
+    const theirs = homed.filter(r => [...w.lives.masters].some(id => { const [n, i] = id.split(' ').map(Number); return n === r.n && inside(i); })), rows = new Map();
+    for (const [i, { lot }] of w.lives.goods) if (inside(i) && !w.house[i] && theirs.some(r => r.n === lot.rule?.n)) rows.set(lot, (rows.get(lot) ?? 0) + 1);
+    if (theirs.length) assert.ok([...rows.values()].some(n => n >= 2), `${w.seed}: ${s.en} (${s.plan}) hides its ware`);
+    let kilns = 0;
+    for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) if (w.tile(x, y).thing === 'kiln' && !w.tile(x, y).house) kilns++;
+    assert.ok(kilns >= (s.plan === 'dragon' ? 12 : 3), `${w.seed}: ${s.en} (${s.plan}) has ${kilns} kilns`);
+  }
+});
+
+// ------------------------------------------------------------ what a thing is
+
+const called = (of, zh) => of.TYPES.filter(t => t.key && of.THING[t.key].zh === zh);
+// As it was once: a thing was of every group of every tag that it had, whatever
+// part the tag played.
+const once = Object.create(null);
+for (const [group, ...all] of [...L.KINDS_.trim().split('\n')].map(l => l.trim().split(/\s+/))) for (const t of all.slice(0, all.includes('on') ? all.indexOf('on') : undefined)) (once[t.replace('.', '')] ??= []).push(group);
+const formerly = type => { const all = new Set(type.base); for (const t of all) for (const g of once[t] ?? []) all.add(g); return all; };
+
+test('a thing is of the groups of what it is, not of all that it is called', () => {
+  const every = (zh, f) => { const all = called(L, zh); assert.ok(all.length, zh); for (const type of all) f(type); };
+  const none = (zh, ...groups) => every(zh, type => { for (const g of groups) assert.ok(!type.groups.has(g), `${zh} (${type.base.join('.')}) is ${g}`); });
+  const both = (zh, ...groups) => every(zh, type => { for (const g of groups) assert.ok(type.groups.has(g), `${zh} (${type.base.join('.')}) is not ${g}`); });
+  const banned = (type, kind) => L.LIFE[kind].all[2].some(what => L.is(type, what));
+  none('蹴鞠', 'cooked', 'fresh', 'kept');
+  every('蹴鞠', type => { assert.equal(type.tells.keeps, undefined); assert.ok(!L.answers('?cooked').includes(type) && !L.answers('?fruit').includes(type) && !L.answers('?cake').includes(type)); });
+  none('兔毫', 'flesh');
+  every('兔毫', type => assert.ok(!banned(type, 'monastery')));
+  none('荠菜', 'linen');
+  both('荠菜', 'kept');
+  for (const type of L.TYPES.filter(t => t.base.includes('purse') && ['veg', 'soup'].includes(t.form))) assert.ok(!type.groups.has('linen') && (type.groups.has('kept') || type.groups.has('cooked')), type.base.join('.'));
+  none('簸箕', 'dressing');
+  none('酱缸', 'kept');
+  for (const zh of ['茶饼', '蜡茶', '龙团', '茶砖']) (none(zh, 'cooked', 'meatless'), every(zh, type => assert.ok(!['cake', 'brick'].some(what => L.is(type, what)), zh)));
+  // And no farther than that.
+  both('包子', 'cooked');
+  both('元宵', 'cooked', 'fresh');
+  both('馄饨', 'cooked', 'fresh');
+  both('荷包', 'linen');
+  both('纨扇', 'dressing');
+  both('兔肉', 'flesh');
+  every('兔肉', type => assert.ok(banned(type, 'monastery')));
+  // (By the old rule these are wrong, or this would prove nothing.)
+  assert.ok(called(L, '蹴鞠').every(t => formerly(t).has('cooked') && formerly(t).has('fresh')));
+  assert.ok(called(L, '荠菜').every(t => formerly(t).has('linen')));
+  assert.ok(called(L, '簸箕').every(t => formerly(t).has('dressing')) && called(L, '酱缸').every(t => formerly(t).has('kept')));
+  assert.ok(formerly({ base: ['brush', 'hare'] }).has('flesh'));
+});
+
+test('what a thing is called makes no difference to what it is', () => {
+  const renamed = Object.entries({ '蹴鞠*鞠': '荷包*荷', '箸 ': '年糕', '簸箕 ': '纨扇', '荠菜*荠': '手帕*手' }).reduce((text, [head, to]) => {
+    const line = text.split('\n').find(l => l.trimStart().startsWith(head) && l.trim().split(/\s+/).length === 5), [was, , , ...rest] = line.trim().split(/\s+/);
+    return text.replace(line, `  ${was.split('*')[0]}:${to} mà another_name ${rest.join(' ')}`);
+  }, source);
+  const M = new Function(`${renamed}\n;return { TYPES, THING, LIFE, LEXICON, is }`)(), of = X => Object.fromEntries(X.TYPES.map(t => [t.base.join('.'), t]));
+  const [here, there] = [of(L), of(M)];
+  assert.equal(M.THING['蹴鞠'].zh, '荷包');
+  assert.deepEqual(Object.keys(here), Object.keys(there));
+  for (const id in here) {
+    const [a, b] = [here[id], there[id]];
+    assert.deepEqual([...a.groups], [...b.groups], id);
+    assert.deepEqual([a.tells, a.dear, a.color, a.key], [b.tells, b.dear, b.color, b.key], id);
+    for (const kind in L.LIFE) for (const k of [1, 2]) assert.equal(L.LIFE[kind].all[k]?.some(w => L.is(a, w)), M.LIFE[kind].all[k]?.some(w => M.is(b, w)), `${kind}: ${id}`);
+  }
+  for (const key in L.LEXICON) assert.equal(L.LEXICON[key].id, M.LEXICON[key].id, key);
+});
+
+test('a group is of one domain, or it is said why not', () => {
+  const home = { arms: 'metal', bedding: 'cloth', brewing: 'food', combed: 'cloth', comfort: 'metal', common: 'wood', fine: 'wood', tone: 'wood', cooked: 'food', cookware: 'metal', crockery: 'ceramics', done: 'food', dressing: 'wood', drying: 'food', everyday: 'metal', flesh: 'food', fresh: 'food', household: 'paper', kept: 'food', licence: 'paper', linen: 'cloth', meatless: 'food', ownwine: 'drinks', patterned: 'cloth', plant: 'cloth', shade: 'dyes', staple: 'food', sweet: 'food', unground: 'medicine', wear: 'cloth', wildveg: 'food' };
+  const also = {
+    arms: 'wood hides',                               // staves, crossbows and bows
+    cookware: 'food',                                 // steamers are among the kitchen's words
+    crockery: 'food drinks metal wood cloth',         // pots by what is kept, brewed, washed or dyed in them
+    done: 'drinks',                                   // wine is aged as meat is salted
+    dressing: 'hides paper dyes cloth',               // fans of feather, paper and silk, and paint for the face
+    everyday: 'food drinks ceramics wood cloth',      // what everybody needs is of every craft
+    fresh: 'drinks',                                  // a drink is for the day that it is made
+    kept: 'drinks',                                   // tea keeps
+    plant: 'dyes',                                    // hemp cloth by the name of its shade
+    wear: 'hides wood',                               // belts and boots of leather, hats of bamboo
+  };
+  const wrong = new Set();
+  for (const type of L.TYPES) if (type.key) for (const group of type.groups) {
+    const { domain } = L.LEXICON[type.key];
+    // (`ware` is whatever a shop sells.)
+    if (group !== 'ware' && domain !== home[group] && !also[group]?.split(' ').includes(domain)) wrong.add(`${L.THING[type.key].zh} (${domain}) is ${group}`);
+  }
+  assert.deepEqual([...wrong], []);
+  for (const group in L.GROUPS) assert.ok(group === 'ware' || home[group], group);
+});
+
+test('no rule takes in what it has made', () => {
+  const again = new Set();
+  for (const type of L.TYPES) for (const { rule } of type.ways) if (rule.needs[0].fits(type)) again.add(`${rule.do}: ${type.base.join('.')}`);
+  assert.deepEqual([...again], []);
+});
+
+test('of every great ware that people use there is enough to know its country by', () => {
+  // (What tells a traveller where he is, is how thick a ware lies about him: how many
+  // pieces to a place. The share of it that is at home would not say so, for a
+  // country may be of eleven places or of fifty, and the more people live
+  // elsewhere the more is bought there, however common it is at home.)
+  const thin = [];
+  for (const w of worlds) {
+    const at = i => w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region, places = new Map();
+    for (const { region } of w.lives.spots) places.set(region, (places.get(region) ?? 0) + 1);
+    for (const tag of ['celadon', 'whiteware', 'jian', 'jun']) {
+      const all = [...w.lives.goods].filter(([, { lot }]) => lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)), land = all.length ? at(all[0][1].lot.at) : 0;
+      const home = all.filter(([i]) => at(i) === land).length, abroad = all.length - home, near = places.get(land) ?? 0, far = w.lives.spots.length - near;
+      const line = `${w.seed} ${tag}: ${home} at home in ${near} places, ${abroad} abroad in ${far}, ${(home / near / Math.max(abroad / far, 1e-3)).toFixed(1)} times as thick`;
+      console.log(line);
+      if (all.length < 6 || home * far < 3 * abroad * near) thin.push(line);
+    }
+  }
+  assert.deepEqual(thin, []);
+});
+
+test('a ware that has no village is shown besides, and nothing else is moved for it', () => {
+  const { lone } = L.Lives.prototype, tell = ({ word, at, rule, parts = [] }) => [word, at, rule?.n, parts.map(tell)];
+  // (Every made thing by its tile: what it is, whose, in what state, and its whole history.)
+  const goods = w => new Map([...w.lives.goods].map(([i, { lot, home, condition }]) => [i, JSON.stringify([w.thingAt(i).key, home, condition, tell(lot)])]));
+  L.Lives.prototype.lone = () => [];
+  let without;
+  try { without = new L.World(1); } finally { L.Lives.prototype.lone = lone; }
+  const w = new L.World(1), was = goods(without), is = goods(w), more = [...is.keys()].filter(i => !was.has(i));
+  for (const [i, one] of was) assert.equal(is.get(i), one);
+  assert.deepEqual(w.ground, without.ground);
+  for (let i = 0; i < w.thing.length; i++) if (w.thing[i] !== without.thing[i]) assert.ok(more.includes(i) && !without.thing[i]);
+  assert.ok(more.length && more.every(i => w.lives.goods.get(i).lot.rule.homed));
+  console.log(`1: ${was.size} made things as they were, and besides ${more.map(i => `${w.thingAt(i).zh} ${i % L.WIDE},${Math.floor(i / L.WIDE)}`).join(' ')}`);
 });

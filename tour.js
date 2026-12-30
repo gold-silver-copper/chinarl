@@ -40,14 +40,16 @@ function sights(world) {
     steppe: [t => t.ground === 'steppe', 'noon'], jungle: [t => ['banyan', 'lychee', 'banana', '桫', '槟', 'palm'].includes(t.thing), 'rain'], tidal: [t => t.ground === 'tidal' ? 2 : 0, 'dusk'],
     ore: [t => t.on?.ore ? 3 : 0, 'noon'],
   };
-  for (let y = 0; y + size[1] < DEEP; y += 8) for (let x = 0; x + size[0] < WIDE; x += 8) {
-    const sum = {};
-    for (let v = 0; v < size[1]; v += 1) for (let u = 0; u < size[0]; u += 2) {
-      const t = world.tile(x + u, y + v);
-      for (const k in kinds) sum[k] = (sum[k] ?? 0) + Number(kinds[k][0](t));
-    }
-    for (const k in kinds) if (!best[k] || sum[k] > best[k].good) best[k] = { good: sum[k], at: [x + 12, y + 8], when: kinds[k][1] };
+  // (Counted once in cells of eight by eight, and then by windows of three by two.)
+  const names = Object.keys(kinds), across = Math.ceil(WIDE / 8), cells = names.map(() => new Float32Array(across * Math.ceil(DEEP / 8)));
+  for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x += 2) {
+    const i = y * WIDE + x, on = world.thingAt(i), t = { ground: world.groundAt(i).key, thing: on?.key ?? null, on }, c = (y >> 3) * across + (x >> 3);
+    names.forEach((k, n) => cells[n][c] += Number(kinds[k][0](t)));
   }
+  for (let y = 0; y + size[1] < DEEP; y += 8) for (let x = 0; x + size[0] < WIDE; x += 8) names.forEach((k, n) => {
+    const c = (y >> 3) * across + (x >> 3), good = [0, 1, 2, across, across + 1, across + 2].reduce((sum, d) => sum + cells[n][c + d], 0);
+    if (!best[k] || good > best[k].good) best[k] = { good, at: [x + 12, y + 8], when: kinds[k][1] };
+  });
   const wild = Object.values(best).filter(b => b.good > 20);
   const built = Object.entries(SITES).flatMap(([kind, { hour, vast }]) => world.places.sites
     // (Of a cave there is nothing to see but from within.)

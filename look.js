@@ -12,8 +12,6 @@ const LOOK = {
   green: [[0x5c7450, 0x7c8040, 0x98903c], [0x2c6458, 0x2a6e44, 0x1c7440]],
   // What shadow leaves of the daylight.
   shadow: [0.5, 0.56, 0.74],
-  // What cloth is dyed.
-  dyes: [0xe84848, 0x4878e8, 0xf0c038, 0x48b878, 0xc058c8, 0xf0f0f0, 0xf08038],
   rain: 0x73c8f0, snow: 0xf4f8ff, smoke: 0x94b0c2,
   outline: 0x1a1c2c,
   harm: { mine: 0xff5d6c, theirs: 0xffcd75 },

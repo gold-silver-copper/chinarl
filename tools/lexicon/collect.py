@@ -56,12 +56,14 @@ def classifiers(rows, reading):
             for group in re.findall(r'CL:([^)]*)', gloss) for c in re.findall(r'([㐀-鿿])\[', group)}
 
 
-def assessment(db, label, approved, flags):
+def assessment(db, label, approved, flags, made):
     key, word, reading, gloss = (label[k] for k in ('id', 'word', 'pinyin', 'gloss'))
     rows = list(db.execute('SELECT source,pinyin,gloss FROM sense WHERE word=?', (word,)))
     matches = [(s, g) for s, p, g in rows if s == 'cedict' and reading and spell(p) == spell(reading)]
     if key in approved:
         return ('verified', 'Reviewed item, exact shipped reading and complete sense.', approved[key])
+    if key in made:
+        return 'attested', 'Word, reading and sense cited in attested.tsv.', made[key]
     if not rows:
         reason = 'No exact indexed headword. Character matches do not establish a compound.'
     elif not reading:
@@ -132,7 +134,7 @@ def report(db):
 
 
 def collect(db, paths):
-    labels, approved, flags, shortlist = evidence.audit()
+    labels, approved, flags, shortlist, made = evidence.audit()
     db.executescript('''
         CREATE TABLE sense(word,trad,pinyin,pos,gloss,ref,source,category,sound);
         CREATE TABLE family(word,category,source,ref);
@@ -155,7 +157,7 @@ def collect(db, paths):
     db.execute('CREATE INDEX members ON family(category,word)')
     db.executemany('INSERT INTO shortlist VALUES(:word,:pinyin,:sense,:family,:status,:reason,:ref)', shortlist)
     for row in labels:
-        status, reason, citation = assessment(db, row, approved, flags)
+        status, reason, citation = assessment(db, row, approved, flags, made)
         db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence)',
                    dict(row, status=status, reason=reason, evidence=citation))
     meta = {'sources': SOURCES if paths else {'cedict': evidence.CEDICT},

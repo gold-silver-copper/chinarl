@@ -59,7 +59,7 @@ function villageStyle(p, site, facts) {
     plain: [[9, 8, 'tee'], [9, 6, 'hall'], [11, 8, 'wings']],
   }[region];
   return {
-    sizes: [...spans, [7, 6, 'hall'], [6, 5, 'hall'], [5, 5, 'octagon']],
+    sizes: [...spans, [7, 6, 'hall'], [7, 5, 'hall'], [6, 5, 'hall']],
     house: (u, v) => ({ wall, roof: roofs[hash(p.world.seed, 97, u >> 4, v >> 4) % roofs.length] }),
   };
 }

@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, physical_sense, reading
+from evidence import admit, attest, physical_sense, reading, renew
 
 
 class Gate(unittest.TestCase):
@@ -54,3 +54,19 @@ class Gate(unittest.TestCase):
         for gloss in ['used in 葡萄[pu2 tao5]', 'classifier for birds', 'to wear', 'variant of 镯']:
             self.assertFalse(physical_sense(gloss))
         self.assertTrue(physical_sense('bracelet'))
+
+    def test_made_things_need_a_citation(self):
+        shipped = {'cedict.js:3 sense 1': ('麻布', 'ma2 bu4', 'hemp cloth')}
+        row = dict(word='麻布', pinyin='mábù', sense='hemp cloth', source='cedict', ref='cedict.js:3 sense 1')
+        attested = attest([row], shipped)
+        for change in [dict(sense='cloth'), dict(pinyin='mǎbù'), dict(ref='cedict.js:4 sense 1'), dict(source='memory'), dict(ref='')]:
+            with self.assertRaises(ValueError):
+                attest([dict(row, **change)], shipped)
+        label = dict(id='thing:麻布', kind='thing', word='麻布', pinyin='mábù', gloss='hemp cloth')
+        self.assertEqual(list(renew([label], [], attested, [])[0]), ['thing:麻布'])
+        self.assertFalse(renew([dict(label, pinyin='mábú')], [], attested, [])[0])
+        gone = dict(label, id='thing:布')
+        self.assertEqual(renew([label], [gone], attested, ['thing:布'])[1], [])
+        for retired in [[], ['thing:布', 'thing:布'], ['thing:布', 'thing:丝']]:
+            with self.assertRaises(ValueError):
+                renew([label], [gone], attested, retired)

@@ -91,4 +91,6 @@ small:empty { display: none; }
 #wrong { position: fixed; z-index: 9; inset: 0; padding: 40px; background: #200; color: #fcc; font: 14px/1.5 monospace; white-space: pre-wrap; }
 #making { position: fixed; z-index: 8; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: var(--paper); color: var(--faint); }
 #making[hidden] { display: none; }
-#making b { font-size: 64px; line-height: 72px; color: var(--ink); }
+/* (Moved by the browser itself, so that it goes on while the page is busy.) */
+#making b { font-size: 64px; line-height: 72px; color: var(--ink); animation: breathe 1.8s ease-in-out infinite alternate; will-change: transform, opacity; }
+@keyframes breathe { from { opacity: .35; transform: scale(.94); } to { opacity: 1; transform: scale(1.04); } }

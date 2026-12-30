@@ -1,24 +1,9 @@
 id	status	reason
-thing:簪	rejected	The headword supports a hairpin, not specifically jade.
-thing:lion	rejected	狮 names the animal, not the stone material or statue. Check 石狮子.
-thing:镜	rejected	镜 alone does not specify bronze. Check 铜镜.
-thing:伞	rejected	伞 does not specify paper.
-thing:册	rejected	The book or volume sense does not specify bamboo.
-thing:葡	rejected	Cross-reference to 葡萄, not a standalone grape sense.
 thing:茉	rejected	Cross-reference to 茉莉, not a standalone jasmine sense.
-thing:菠	uncertain	Check 菠菜. A gloss match does not establish an independent word.
-thing:萝	uncertain	Check 萝卜 against the unrelated plant 女萝.
 thing:珊	uncertain	Check standalone use against 珊瑚.
 thing:榴	uncertain	Tree in game, fruit or bound form in the dictionary. Compare 石榴.
-thing:椒	uncertain	Which pepper? Compare 花椒 and 辣椒 before approving.
-thing:粱	uncertain	MOE and CEDICT disagree on the grain. Compare 高粱.
-thing:玖	uncertain	Compare the MOE stone sense with the CEDICT jade claim; also a financial numeral.
-thing:幛	uncertain	Review ceremonial presentation cloth versus painting scroll.
-thing:帆	uncertain	A sail stands for the entire vessel in the canal.
 thing:骰	uncertain	Check regional reading and 骰子, not just the character gloss.
-thing:匕	uncertain	Historical spoon sense competes with dagger. Compare 匕首.
 thing:玩	uncertain	Register and noun reading differ. Compare 玩具.
-thing:璎	uncertain	Necklace does not necessarily establish bead material.
 actor:猕	rejected	猕猴 is macaque, not specifically snow monkey.
 actor:魦	rejected	小鲨 does not establish the dogfish species.
 actor:蛎	rejected	牡蛎 does not establish a rock oyster subtype.
@@ -37,5 +22,3 @@ verb:问	uncertain	Ask and talk are different; evaluate as an action label.
 gear:sword	uncertain	铁剑 is plausible, but component matches are not an item entry.
 gear:hat	uncertain	MOE and Kaikki attest 竹笠. The gloss is not a literal shipped CEDICT sense; hold outside the gate.
 thing:crystal	uncertain	Check the mineral sense against 水晶 and 晶体; single-character usage needs review.
-thing:褥	uncertain	Review the difference between a bedding pad and a mattress.
-thing:timber	uncertain	Check standalone use for timber versus material. Compare 木材.

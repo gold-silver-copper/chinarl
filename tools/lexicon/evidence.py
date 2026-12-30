@@ -88,12 +88,50 @@ def admit(labels, legacy, approvals, decisions, dictionary):
     return approved, blocked
 
 
+def sound(pinyin):
+    return re.sub(r"[\s'’]", '', pinyin.lower())
+
+
+def attest(rows, shipped):
+    """The words of cloth, metal and food, each with a cited sense. Those cited
+    from the shipped dictionary must be there, at that line, word for word."""
+    attested = {}
+    for r in rows:
+        key = r['word'], sound(r['pinyin'])
+        if key in attested or not all(r[k].strip() for k in ('word', 'pinyin', 'sense', 'source', 'ref')):
+            raise ValueError(f'Invalid attestation: {r}')
+        if r['source'] == 'cedict':
+            word, pinyin, sense = shipped.get(r['ref'], ('', '', ''))
+            if (word, sound(reading(pinyin)), sense) != (*key, r['sense']):
+                raise ValueError(f'Not in the shipped dictionary: {r}')
+        elif r['source'] not in ('kaikki', 'moe', 'zhwiki'):
+            raise ValueError(f'Unknown source: {r}')
+        attested[key] = f"{r['source']} {r['ref']}"
+    return attested
+
+
+def renew(labels, legacy, attested, retired):
+    """The items that are made by rules now (matter.js), with their citations,
+    and the legacy that is left. Whatever is gone must be said to be."""
+    current, old = {r['id']: r for r in labels}, {r['id']: r for r in legacy}
+    if len(retired) != len(set(retired)) or set(retired) != old.keys() - current.keys():
+        raise ValueError(f'Retired and missing items differ: {set(retired) ^ (old.keys() - current.keys())}')
+    made = {}
+    for key, r in current.items():
+        cited = attested.get((r['word'], sound(r['pinyin'])))
+        if r['kind'] == 'thing' and old.get(key) != r and cited:
+            made[key] = cited
+    return made, [r for r in legacy if r['id'] not in made and r['id'] in current]
+
+
 def audit():
     labels = catalogue()
     shortlist = list(table('research.tsv'))
     words = {r['word'] for r in labels + shortlist}
-    dictionary = {(w, reading(p), g): ref for w, _, p, _, g, ref in entries() if w in words and p.islower()}
-    approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary)
+    shipped = {ref: (w, p, g) for w, _, p, _, g, ref in entries()}
+    dictionary = {(w, reading(p), g): ref for ref, (w, p, g) in shipped.items() if w in words and p.islower()}
+    made, legacy = renew(labels, catalogue('--legacy'), attest(table('attested.tsv'), shipped), [r['id'] for r in table('retired.tsv')])
+    approved, blocked = admit([r for r in labels if r['id'] not in made], legacy, table('approved.tsv'), table('decisions.tsv'), dictionary)
     seen = set()
     for r in shortlist:
         word = r['word']
@@ -105,9 +143,9 @@ def audit():
         if not ref or (r['status'] == 'verified' and not physical_sense(r['sense'])):
             raise ValueError(f'No admissible exact dictionary sense for {word} {r["pinyin"]}: {r["sense"]}')
         r['ref'] = ref
-    return labels, approved, blocked, shortlist
+    return labels, approved, blocked, shortlist, made
 
 
 if __name__ == '__main__':
-    labels, approved, blocked, shortlist = audit()
-    print(f'{len(labels)} labels, {len(approved)} reviewed exact approvals, {len(blocked)} review flags')
+    labels, approved, blocked, shortlist, made = audit()
+    print(f'{len(labels)} labels, {len(made)} attested, {len(approved)} reviewed exact approvals, {len(blocked)} review flags')

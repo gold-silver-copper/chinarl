@@ -844,16 +844,44 @@ const SITES = {
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
     },
   },
-  // Where the wares of a country are made: potters about their kilns, on clay.
+  // Where the wares of a country are made. The land gives the plan: by water the
+  // potters live along it, where they wash their clay; on a slope one long kiln climbs
+  // it; and on the level all is about one great kiln. The nearer a town, the more
+  // workshops there are.
   kilns: {
-    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[25, 17]],
+    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[31, 23], [27, 21]],
     build(p, site) {
-      const { y, mx, my } = site;
-      p.each(site, (u, v, dx, dy, a, b) => { const r = Math.hypot(a, b), out = Math.abs(dx) <= 1 && dy > 0; if (r < 0.97 || out) p.put(u, v, out ? 'track' : r > 0.8 ? 'clay' : 'soil'); });
-      for (const a of [-10, 1]) p.raise({ kind: 'pottery', x: mx + a, y: y + 2, w: 10, h: 6 });
-      for (const a of [-10, 4]) p.raise({ kind: 'home', x: mx + a, y: y + 10, w: 7, h: 5, side: 'n' });
-      for (const s of [-2, 2]) for (const [b, thing] of [[10, 'kiln'], [11, 'kiln'], [12, 'clayware'], [13, 'clayware']]) p.set(mx + s, y + b, thing);
-      gather(p, mx, my, 7, 'potter', 'potter', 'potter', 'woman', 'woodcutter', 'donkey', 'dog');
+      const { x, y, w, h, mx, my } = site, { world, land } = p, high = (u, v) => land.height[clamp(v, 0, DEEP - 1) * WIDE + clamp(u, 0, WIDE - 1)];
+      const east = high(mx + 11, my) - high(mx - 11, my), south = high(mx, my + 9) - high(mx, my - 9), climbs = Math.abs(east) > Math.abs(south);
+      const plan = site.plan = p.sum('water', x, y, w, h) > 8 ? 'washing' : Math.max(Math.abs(east), Math.abs(south)) > 0.12 * (land.foot - land.sea) ? 'dragon' : 'greatkiln';
+      const wet = new Set(), out = (dx, dy, from) => dx === 0 && dy > from;
+      if (plan === 'washing') p.each(site, (u, v) => { if (world.tile(u, v).is.wet) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) wet.add((v + b) * WIDE + u + a); });
+      const [burns, street] = {
+        washing: [(dx, dy) => dx === 0 && Math.abs(dy) < 2 && !wet.has((my + dy) * WIDE + mx), (dx, dy) => wet.has((my + dy) * WIDE + mx + dx) || out(dx, dy, 2)],
+        // (It is fired from its foot, and a path goes up beside it.)
+        dragon: climbs ? [(dx, dy) => dy === 0 && Math.abs(dx) < 8, (dx, dy) => (dy === 2 && Math.abs(dx) < 11) || out(dx, dy, 2)] : [(dx, dy) => dx === -2 && dy > -9 && dy < 5, (dx, dy) => dx === 0 && dy > -10],
+        greatkiln: [(dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) < 2, (dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) === 3 || out(dx, dy, 3)],
+      }[plan];
+      p.stream = true;
+      p.each(site, (u, v, dx, dy, a, b) => {
+        const r = Math.hypot(a, b);
+        if (street(dx, dy) && r < 1.1) p.put(u, v, plan === 'dragon' && dy < 5 ? 'steps' : 'track');
+        else if (r < 0.72) p.put(u, v, 'soil');
+        else if (r < 1 && noise(world.seed, 67, u / 5, v / 5, 1) > 0) p.put(u, v, 'clay');
+      });
+      const town = Math.min(...p.sites.filter(s => ['capital', 'town', 'harbour'].includes(s.kind)).map(s => Math.hypot(s.mx - mx, s.my - my))), shops = town < 130 ? 3 : town < 230 ? 2 : 1;
+      const kinds = ['pottery', ...p.shuffled([...Array(shops - 1).fill('pottery'), ...Array(1 + shops).fill('home')])], many = kinds.length;
+      const free = (u, v) => Math.hypot((u - mx) / (w / 2), (v - my) / (h / 2)) < 1.15 && !street(u - mx, v - my) && ![-1, 0, 1].some(a => [-1, 0, 1].some(b => burns(u - mx + a, v - my + b)));
+      p.pack({ x: x + 1, y: y + 1, w: w - 2, h: h - 2 }, free, (u, v) => street(u - mx, v - my), [[10, 6, 'hall'], [9, 6, 'hall'], [7, 6, 'hall'], [7, 5, 'hall']], () => kinds.shift(), many);
+      p.each(site, (u, v, dx, dy) => { if (burns(dx, dy)) (p.stand(u, v, null), p.set(u, v, 'kiln')); });
+      // What waits for the fire, in rows not far from it.
+      for (let tries = 0, rows = 0; tries < 90 && rows < 1 + shops; tries++) {
+        const u = mx - 9 + p.upto(17), v = my - 7 + p.upto(15);
+        if (![0, 1, 2].every(k => vacant(world.tile(u + k, v)) && !world.tile(u + k, v).thing && !street(u + k - mx, v - my))) continue;
+        for (const k of [0, 1, 2]) p.set(u + k, v, 'clayware');
+        rows++;
+      }
+      gather(p, mx, my, 8, ...Array(2 * shops).fill('potter'), 'woman', 'woodcutter', 'donkey', 'dog');
     },
   },
   quarry: {
@@ -1108,7 +1136,7 @@ const SURVEY = [
   ['stilts', 2, 6, [1, 0], by => by.lake],
   ['pagodas', 1, 7, [0.02, 0.4], by => by.wood + Math.min(by.high, 0.3) - by.snow - by.dry],
   ['fair', 1, 7, [0.03, 0.05], by => 0.5 * by.wood - by.snow - by.dry - by.high],
-  ['kilns', 4, 10, [0.1, 0.1], by => 6 * Math.min(by.share('clay'), 0.12) + 0.4 * by.wood - by.snow - by.sea],
+  ['kilns', 3, 10, [0.12, 0.25], by => 6 * Math.min(by.share('clay'), 0.12) + 0.4 * by.wood + 0.5 * Math.min(by.high, 0.2) - by.snow - by.sea],
   ['quarry', 1.4, 7, [0.02, 0.8], by => 2 * Math.min(by.high, 0.5) - by.snow],
   ['duel', 1, 7, [0.03, 0.2], by => 0.3 * by.wood - by.snow + 0.2 * Math.min(by.high, 0.3)],
   ['lotusfarm', 2, 7, [0.3, 0.02], by => 3 * Math.min(by.water, 0.12) - 2 * by.snow - by.dry - by.sea],

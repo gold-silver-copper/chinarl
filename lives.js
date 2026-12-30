@@ -373,6 +373,8 @@ class Lives {
       }
       const best = spot.bound.get(key);
       if (!best) continue;
+      // (What nobody can come to, nobody has brought there.)
+      if (this.foot(i) < 0) { world.put(x, y, undefined, null); continue; }
       const lot = this.make(best.type, best.offer, spot, i), right = KEY_OF.get(lot.word);
       if (right !== key) {
         if (THING[right].blocks && !THING[key].blocks && !this.p.spare(x, y)) continue;

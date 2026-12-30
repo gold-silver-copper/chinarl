@@ -251,10 +251,12 @@ class Places extends Builder {
 
   // The small scenes of the wild (sites.js), wherever their country is.
   landmarks() {
-    const { world } = this, by = {};
+    // (Only where feet have come, for somebody left it there.)
+    const { world } = this, by = {}, city = this.sites.find(s => s.kind === 'capital') ?? this.sites[0], been = world.joined(...world.near(...city.gate), false, this);
     for (const mark of LANDMARKS) (by[mark[0]] ??= []).push({ often: mark[1], mark });
     for (let tries = 0; tries < 5200 * SPAN ** 2 && this.marks.length < 110 * SPAN; tries++) {
       const x = 6 + this.upto(WIDE - 20), y = 6 + this.upto(DEEP - 16), country = world.country(x, y);
+      if (!been[y * WIDE + x]) continue;
       // (First an old foundry, where what is in the tombs was cast, and a kiln, for
       // every jar was fired somewhere.)
       const first = tries < 2600 && ['古冶', '炭窑'].filter(zh => !this.marks.some(m => m.zh === zh)), all = first?.length ? by[country]?.filter(({ mark }) => first.includes(mark[2])) : by[country];

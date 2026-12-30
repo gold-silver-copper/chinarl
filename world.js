@@ -104,8 +104,8 @@ class World {
 
   // Where feet can go from a tile, stairs and all; or, not going `over` a stair,
   // only where they come who are at its other end when they step on it.
-  joined(x, y, over = true) {
-    const { ground, thing } = this, been = new Uint8Array(WIDE * HIGH), next = new Int32Array(WIDE * HIGH), { links } = this.places;
+  joined(x, y, over = true, { links } = this.places) {
+    const { ground, thing } = this, been = new Uint8Array(WIDE * HIGH), next = new Int32Array(WIDE * HIGH);
     let many = 0;
     const visit = i => { if (!been[i] && !SHUTS.ground[ground[i]] && !SHUTS.thing[thing[i]]) (been[i] = 1, next[many++] = i); };
     been[next[many++] = y * WIDE + x] = 1;

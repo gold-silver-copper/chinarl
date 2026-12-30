@@ -46,6 +46,7 @@ for (const seed of process.argv.slice(2).map(Number)) {
     }
     console.log(`ware ${tag} ${many}: ${[...by].sort((a, b) => b[1] - a[1]).map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}; ${Object.entries(where).map(e => e.join(' ')).join(', ')}`);
   }
+  console.log(`kilns: ${w.places.sites.filter(s => s.kind === 'kilns').map(s => `${s.zh} ${s.plan} ${w.places.houses.filter(h => h?.kind === 'pottery' && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length} at ${s.mx},${s.my}`).join('; ')}`);
   // The inns by the borders: what is in them, and how much of it was made or had
   // in the one country, in the other, and elsewhere.
   const land = (x, y) => G.regionAt(seed, x, y);

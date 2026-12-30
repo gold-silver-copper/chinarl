@@ -731,7 +731,14 @@ test('great roads join the countries, with an inn near most borders', () => {
 test('each of the great wares is fired in one country alone', () => {
   for (const w of worlds) for (const tag of ['celadon', 'whiteware', 'jian', 'jun', 'bluewhite']) {
     const lands = new Set();
-    for (const { lot } of w.lives.goods.values()) if (lot.type.tags.has(tag) && lot.rule) lands.add(w.lives.spotAt(lot.at % L.WIDE, Math.floor(lot.at / L.WIDE)).region);
+    for (const { lot } of w.lives.goods.values()) if (lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)) lands.add(w.lives.spotAt(lot.at % L.WIDE, Math.floor(lot.at / L.WIDE)).region);
     assert.ok(lands.size <= 1, `${w.seed}: ${tag} is fired in ${lands.size}`);
+  }
+});
+
+test('whatever was made stands where feet can come to it', () => {
+  for (const w of worlds) {
+    const lost = [...w.lives.goods.keys()].filter(i => w.lives.foot(i) < 0).map(i => `${w.thingAt(i).zh} ${spot(i)}`);
+    assert.deepEqual(lost, [], `${w.seed}`);
   }
 });

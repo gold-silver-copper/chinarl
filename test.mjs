@@ -2,13 +2,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { audit } from './tools/bake/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
 const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd, LEDGER, LEX, STAND, HOUSEHOLD, LEAVINGS, RECIPES, YIELDS, MARKS, WAYS_OF, meant })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -307,7 +308,8 @@ test('beasts keep to their own country, and birds out of houses', () => {
 
 test('every trade and every house has what is there to have', () => {
   for (const [name, t] of Object.entries(G.TRADES)) {
-    for (const thing of [t.goods, ...t.crops, ...t.yard]) assert.ok(G.THING[thing], `${name}: ${thing}`);
+    for (const thing of [t.goods, ...t.crops, ...t.yard].filter(Boolean)) assert.ok(G.THING[thing], `${name}: ${thing}`);
+    assert.ok(t.made || t.goods, name);
     for (const who of t.who) assert.ok(G.WHO[who], `${name}: ${who}`);
     for (const house of t.works) assert.ok(G.HOUSES[house], `${name}: ${house}`);
   }
@@ -318,6 +320,25 @@ test('every trade and every house has what is there to have', () => {
     for (const store of h.stock) assert.ok(G.STOCK[store], `${name}: ${store}`);
     for (const town of h.towns) assert.match(town, /^(city|town|village|harbour|fort)(\*[2-9])?$/, name);
   }
+  // What a house works with and wants is a word that the world can make, a
+  // thing of the catalogue, or a form that something has.
+  const got = token => token[0] === ':' ? G.THING[token.slice(1)] : token[0] === '@' ? G.meant(token).length : G.LEX.has(token) && (G.WAYS_OF.has(token) || G.YIELDS.has(token));
+  for (const [kind, lists] of G.HOUSEHOLD) {
+    assert.ok(G.HOUSES[kind], kind);
+    for (const alts of lists.flat()) for (const token of alts) assert.ok(got(token), `${kind}: ${token}`);
+  }
+  for (const [kind, { left, wants }] of G.LEAVINGS) {
+    assert.ok(G.SITES[kind], kind);
+    for (const token of [...left, ...wants.flat()]) assert.ok(got(token), `${kind}: ${token}`);
+  }
+  // Every work has its mark, every need can be met, and every word is the evidence's.
+  for (const r of G.RECIPES) {
+    assert.ok(G.MARKS.has(r.verb) && G.LEX.has(r.out), `${r.verb} ${r.out}`);
+    for (const token of r.needs.flat()) assert.ok(token[0] === '@' ? G.meant(token).length : G.WAYS_OF.has(token) || G.YIELDS.has(token), `${r.out} needs ${token}`);
+  }
+  for (const [verb, tools] of G.MARKS) for (const tool of tools) assert.ok(tool === '*' || (tool[0] === ':' ? G.THING[tool.slice(1)] : G.WAYS_OF.has(tool)), `${verb}: ${tool}`);
+  for (const sources of G.YIELDS.values()) for (const s of sources) assert.ok(s[0] === '_' ? G.GROUND[s.slice(1)] : s.startsWith('pen:') ? G.WHO[s.slice(4)] : G.THING[s], s);
+  for (const [key, word] of Object.entries(G.STAND)) assert.ok(G.THING[key] && [...word].includes(G.THING[key].zh) && G.LEX.get(word).key === key, key);
 });
 
 test('the coast can leave fishing to the river rather than waste the salt flats', () => {
@@ -379,13 +400,37 @@ test('no two villages of a world live by the same trade, and a world shows most 
 
 test('a village has about it what it is said to live by', () => {
   for (const w of worlds) for (const s of w.places.sites.filter(s => s.trade)) {
-    const { yard, pans } = G.TRADES[s.trade], seen = {};
+    const trade = G.TRADES[s.trade], seen = {};
+    let made = 0;
     for (let y = s.y - 8; y < s.y + s.h + 8; y++) for (let x = s.x - 8; x < s.x + s.w + 8; x++) {
-      const thing = w.thingAt(y * G.WIDE + x)?.key;
+      const i = y * G.WIDE + x, thing = w.thingAt(i)?.key;
       if (thing) seen[thing] = (seen[thing] ?? 0) + 1;
+      // (Of cloth, metal and food: what was made here, in one of the houses of the trade.)
+      if (!thing || !trade.made || !w.made.is.get(i)?.plan?.verb) continue;
+      const [u, v] = G.LEDGER.trace(w, i).maker.at;
+      made += trade.works.includes(w.places.houses[w.house[v * G.WIDE + u]]?.kind);
     }
-    assert.ok(yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= (pans ? 2 : 5), `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(yard.map(t => seen[t]))}`);
+    if (trade.made) assert.ok(made >= 5, `${w.seed}: ${s.en} says it lives by ${s.trade}, and has made ${made}`);
+    else assert.ok(trade.yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= 5, `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(trade.yard.map(t => seen[t]))}`);
   }
+});
+
+test('whatever is of cloth, metal or food can tell how it came to be, and tells it truly', () => {
+  for (const w of worlds.slice(0, 3)) {
+    const report = audit(G, w, 2);
+    assert.deepEqual(report.wrong.slice(0, 12), [], `${w.seed}`);
+    assert.ok(report.unknown < report.sampled * 0.1, `${w.seed}: ${report.unknown} of ${report.sampled} cannot be told`);
+    assert.ok(Object.values(report.words).flat().length > 200, `${w.seed}: ${Object.values(report.words).flat().length} words`);
+    // Each thing is listed once, and asking twice gives the same answer.
+    const things = G.LEDGER.things(w);
+    assert.equal(new Set(things.map(t => t.id)).size, things.length);
+    assert.equal(JSON.stringify(G.LEDGER.things(new G.World(w.seed)).slice(0, 4000)), JSON.stringify(things.slice(0, 4000)));
+    const some = things.filter(t => t.domain !== 'other').filter((t, k) => k % 97 === 0);
+    assert.equal(JSON.stringify(some.map(t => G.LEDGER.trace(w, t.id))), JSON.stringify(some.map(t => G.LEDGER.trace(new G.World(w.seed), t.id))));
+  }
+  const places = G.LEDGER.places(worlds[0]);
+  assert.ok(places.length >= 20 && places.filter(p => p.chief).length === 1);
+  JSON.stringify(G.LEDGER.rules);
 });
 
 test('rivers run downhill to the sea', () => {

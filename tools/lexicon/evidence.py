@@ -62,14 +62,26 @@ def physical_sense(gloss):
     return not re.match(r'^(?:\([^)]*\)\s*)*(?:used in |variant of |see |abbr\. for |classifier[ :]|surname |to )', gloss, re.I)
 
 
-def admit(labels, legacy, approvals, decisions, dictionary):
+def made():
+    # The characters that what the world makes of cloth, metal and food is
+    # drawn with (matter.js). Their words are the evidence pack's, not ours.
+    text = (ROOT / 'matter.js').read_text(encoding='utf8').split('const WORDS_ = `', 1)[1].split('`', 1)[0]
+    return {line.split()[4]: line.split()[5] for line in text.splitlines() if line.strip()}
+
+
+def admit(labels, legacy, approvals, decisions, dictionary, made=None):
     current = {r['id']: r for r in labels}
     old = {r['id']: r for r in legacy}
-    if len(current) != len(labels) or old.keys() - current.keys():
+    # What the world now makes is gone from the catalogue of things, and only that.
+    gone = old.keys() - current.keys()
+    if len(current) != len(labels) or (gone if made is None else any(old[k]['kind'] != 'thing' for k in gone)):
         raise ValueError('Missing or duplicate catalogue ID')
+    approvals = [e for e in approvals if e['id'] not in gone]
     approved, blocked = {}, {}
     for entry in decisions:
         key = entry['id']
+        if key in gone:
+            continue
         if key in blocked or key not in old or old[key] != current[key] or entry['status'] not in ('uncertain', 'rejected') or not entry['reason'].strip():
             raise ValueError(f'Invalid decision: {key}')
         blocked[key] = entry
@@ -83,6 +95,8 @@ def admit(labels, legacy, approvals, decisions, dictionary):
             raise ValueError(f'Invalid exact sense approval: {entry}')
         approved[key] = dictionary[evidence]
     for key, row in current.items():
+        if key.startswith('thing:+') and made and made.get(row['word']) == row['pinyin']:
+            continue
         if row['kind'] in ('thing', 'gear') and key not in approved and old.get(key) != row:
             raise ValueError(f'Unverified new or modified item: {key}')
     return approved, blocked
@@ -93,7 +107,7 @@ def audit():
     shortlist = list(table('research.tsv'))
     words = {r['word'] for r in labels + shortlist}
     dictionary = {(w, reading(p), g): ref for w, _, p, _, g, ref in entries() if w in words and p.islower()}
-    approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary)
+    approved, blocked = admit(labels, catalogue('--legacy'), table('approved.tsv'), table('decisions.tsv'), dictionary, made())
     seen = set()
     for r in shortlist:
         word = r['word']

@@ -9,18 +9,20 @@ const GRAND = { roof: 'gilded', wall: 'palace' };
 
 // What leaves a village. At market the stalls facing a particular village
 // tend to have its wares, with nearer villages taking more of the square.
+// What a village makes of cloth, metal or food is not known yet: the stall
+// is kept for it (engine.js).
 function suppliers(p, { mx, my }) {
   const villages = p.sites.filter(s => s.trade).map(s => {
     const x = s.mx - mx, y = s.my - my, far = Math.hypot(x, y);
-    return { x: x / far, y: y / far, far, goods: TRADES[s.trade].goods };
+    return { x: x / far, y: y / far, far, site: s, goods: TRADES[s.trade].goods };
   });
-  return (dx, dy) => {
-    let best = 0, goods = 'stall';
-    for (const v of villages) {
-      const score = (dx * v.x + dy * v.y) / Math.sqrt(v.far);
-      if (score > best) [best, goods] = [score, v.goods];
+  return (u, v, dx, dy) => {
+    let best = 0, from = null;
+    for (const w of villages) {
+      const score = (dx * w.x + dy * w.y) / Math.sqrt(w.far);
+      if (score > best) [best, from] = [score, w];
     }
-    return goods;
+    return !from ? p.set(u, v, 'stall') : from.goods ? p.set(u, v, from.goods) : p.ware(u, v, from.site);
   };
 }
 
@@ -173,7 +175,7 @@ const SITES = {
         if (t.thing || t.house) return;
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
-          if (dx % 3 === 0 && dy % 3 === 0) { p.set(x, y, p.pick(['stall', 'stall', 'cloth', 'satin', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'scales', 'painting', 'pottery', '伞', '扇', '帽', '鞋', '筐', '面', '饼', '珠', '笼', '肉', '袋', '瓶', '镜', ...STOCK.market, ...STOCK.cloths])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 3 === 0 && dy % 3 === 0) { if (p.random() < 0.55) p.ware(x, y); else p.set(x, y, p.pick(['stall', 'stall', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'scales', 'painting', 'pottery', '伞', '扇', '筐', '珠', '笼', '瓶', ...STOCK.market])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');
@@ -229,6 +231,7 @@ const SITES = {
       const kind = () => kinds.pop() ?? p.pick(['home', 'home', 'home', 'manor']);
       const { crops, suited, grain } = planting(facts, trade, () => p.random());
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
+      const pens = [...(trade.pens ?? [])];
       const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
       if (plan === 'tulou') {
@@ -241,8 +244,9 @@ const SITES = {
           p.set(cx, cy, 'well');
           for (const s of [-1, 1]) p.set(cx + s, cy + s, 'lantern');
           const work = HOUSES[trade.works[i % trade.works.length]];
-          p.set(cx - 1, cy + 1, work.has[0]);
-          p.set(cx + 1, cy - 1, trade.goods);
+          if (work.has[0]) p.set(cx - 1, cy + 1, work.has[0]);
+          if (trade.goods) p.set(cx + 1, cy - 1, trade.goods);
+          else p.ware(cx + 1, cy - 1, site);
           p.live(work.who[0], cx, cy + 1);
           for (let i = 0; i < 3; i++) p.live(p.pick(['hen', 'child', 'dog', 'hen']), cx - 1 + p.upto(3), cy - 1 + p.upto(3));
         }
@@ -251,8 +255,8 @@ const SITES = {
         for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
           const u = Math.round(mx + dx) - 2, v = Math.round(my + dy) - 2;
           if (!p.dry(u, v, 5, 5)) continue;
-          const work = HOUSES[works.pop()];
-          p.raise({ kind: 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? [work.has[0], trade.goods, 'mat'] : ['mat', 'stove'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
+          const work = works.pop();
+          p.raise({ kind: work ?? 'home', x: u, y: v, w: 5, h: 5, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');
@@ -306,7 +310,8 @@ const SITES = {
       if (plan !== 'terraces') for (let v = y; v < y + h; v += 7) for (let u = x; u < x + w; u++) {
         const [wide, high] = [11, 6];
         if (u + wide > x + w || v + high > y + h || !p.all(u - 1, v - 1, wide + 2, high + 2, (t, a, b) => !on(a, b) && !mine.has(b * WIDE + a) && !t?.is.wet && Math.hypot(a - mx, b - my) >= (plan === 'yurts' ? 17 : 8))) continue;
-        if (yards < 3 && p.random() < 0.3) (p.yard(u, v, wide, high, trade), yards++);
+        if (pens.length) (p.pen(u, v, 9, high, pens.pop(), 3), p.set(u + 2, v + high - 2, 'trough'));
+        else if (yards < 3 && p.random() < 0.3) (p.yard(u, v, wide, high, trade), yards++);
         else if (p.random() < 0.3) (p.pen(u, v, 9, high, p.pick(stock), 3), p.set(u + 2, v + high - 2, 'trough'));
         else p.field(u, v, wide, high, p.pick(crops));
         u += wide;
@@ -468,7 +473,7 @@ const SITES = {
       p.ranks('soldier', mx - 8, my + 2, 3, 3);
       p.ranks('soldier', mx + 4, my + 2, 3, 3);
       for (let i = 0; i < 14; i++) p.live(p.among('fort'), mx + (p.random() - 0.5) * R * 1.5, my + 4 + p.random() * R * 0.6);
-      for (const s of [-1, 1]) for (const [thing, a, b] of [['banner', 3, 1], ['banner', 3, 8], ['fire', 9, 8], ['炮', 12, 4], ['弩', 12, 6]]) p.set(mx + s * a, my + b, thing);
+      for (const s of [-1, 1]) for (const [thing, a, b] of [['banner', 3, 1], ['banner', 3, 8], ['fire', 9, 8], ['弩', 12, 6]]) p.set(mx + s * a, my + b, thing);
     },
   },
   // A place that was: a village, a shrine or a monastery, long since.
@@ -587,7 +592,7 @@ const SITES = {
         const across = dx * cos + dy * sin, along = dy * cos - dx * sin, thick = Math.exp(-((Math.abs(across) - 5) ** 2) / 9) * (Math.abs(along) < w * 0.45 ? 1 : 0.2), c = chance(p.world.seed, 95, x, y);
         if (c < thick * 0.5) p.put(x, y, c < thick * 0.2 ? 'char' : 'waste');
         const d = chance(p.world.seed, 96, x, y);
-        if (d < thick * 0.42) p.set(x, y, ['bones', 'skull', 'halberd', 'spear', 'shield', 'armour', 'helmet', 'rusted', 'bones', 'sword', 'banner'][Math.floor(d / (thick * 0.42) * 11)]);
+        if (d < thick * 0.42) p.set(x, y, ['bones', 'skull', 'halberd', 'spear', 'shield', 'armour', 'rusted', 'rusted', 'bones', 'sword', 'banner'][Math.floor(d / (thick * 0.42) * 11)]);
       });
       p.set(mx, my, 'stele');
       for (let i = 0; i < 9; i++) p.live(p.pick(['crow', 'crow', 'crow', 'ghost', 'wolf']), mx - 9 + p.upto(19), my - 7 + p.upto(15));
@@ -614,7 +619,7 @@ const SITES = {
       p.each(site, (u, v, dx, dy) => {
         const t = world.tile(u, v), c = p.random();
         if (t.house || t.thing) return;
-        if (t.ground === 'plaza' && dx % 2 && dy % 2 && c < 0.75) (p.set(u, v, c < 0.32 ? wares(dx, dy) : p.pick(['stall', 'stall', ...STOCK.market, ...STOCK.kitchen])), c < 0.5 && p.live(p.among('market'), u, v - 1));
+        if (t.ground === 'plaza' && dx % 2 && dy % 2 && c < 0.75) (c < 0.4 ? wares(u, v, dx, dy) : p.set(u, v, p.pick(['stall', 'stall', ...STOCK.market, ...STOCK.kitchen])), c < 0.5 && p.live(p.among('market'), u, v - 1));
         else if (t.ground === 'soil' && !lanes(dx, dy) && chance(world.seed, 71, u >> 2, v >> 2) < 0.45) {
           // A household's kitchen garden, one crop to a bed.
           p.put(u, v, 'field', (u + v * 3) % 4 ? flora('farm', p.land.warmth[v * WIDE + u] * 100, chance(world.seed, 72, u >> 2, v >> 2)) : null);
@@ -653,7 +658,7 @@ const SITES = {
         p.put(u, v, path ? 'path' : 'grass', !path && !hut && dx % 2 === 0 && dy % 2 === 0 ? fruit[((dx > 0) + 2 * (dy > 0)) % Math.max(fruit.length, 1)] ?? 'peach' : null);
       });
       p.raise({ kind: 'tithe', x: mx + 2, y: my + 2, w: 7, h: 5 });
-      p.arrange(mx, my, 'hive -3 1, hive -5 1, 果 1 1, 篮 -1 1, 筐 1 -1');
+      p.arrange(mx, my, 'hive -3 1, hive -5 1, 篮 -1 1, 筐 1 -1');
       p.crowd(['farmer', '佣', '妞', 'child', '养', 'bee', 'bee'], mx - 4, my, 9);
     },
   },
@@ -682,7 +687,7 @@ const SITES = {
         p.put(u, v, way ? 'steps' : row ? 'slope' : 'balk', !way && row === 1 ? 'tea' : null);
       });
       p.raise({ kind: 'teahouse', x: mx - 4, y: my - 4, w: 9, h: 6 });
-      p.arrange(mx, my, '篮 -2 3, 箩 2 3, 筛 3 2, 茗 -3 2');
+      p.arrange(mx, my, '篮 -2 3, 箩 2 3, 茗 -3 2');
       p.crowd(['farmer', '妞', 'woman', '佣', 'child', '挑', '贩'], mx - 6, my + 3, 13, 5);
     },
   },
@@ -699,7 +704,7 @@ const SITES = {
       });
       const kinds = p.shuffled(['den', 'arsenal', 'fishhouse', 'cookhouse']);
       for (const a of [-12, 6]) for (const b of [-9, 4]) p.raise({ kind: kinds.pop(), x: mx + a, y: my + b, w: 7, h: 6, roof: 'thatch', wall: 'logs' });
-      p.set(mx, my, '纛');
+      p.set(mx, my, 'banner');
       for (const [a, b] of [[-1, 9], [1, 9], [-1, -9], [1, -9]]) p.set(mx + a, my + b, 'lantern');
       p.crowd(['bandit', 'bandit', 'bandit', 'bandit', 'fisher', 'fisher', 'boatman'], mx - 1, my - 9, 3, 19);
     },
@@ -756,7 +761,7 @@ const SITES = {
         p.put(u, v, v < y + 8 ? 'clay' : pan ? 'saltpan' : 'dyke', pan && p.random() < 0.09 ? 'salt' : null);
       });
       for (const s of [x + 2, x + w - 11]) p.raise({ kind: 'saltern', x: s, y: y + 1, w: 9, h: 6 });
-      for (const [thing, a] of [['筐', -2], ['袋', 0], ['戽', 1], ['扁', 2]]) p.set(mx + a, y + 6, thing);
+      for (const [thing, a] of [['筐', -2], ['箩', 0], ['戽', 1], ['扁', 2]]) p.set(mx + a, y + 6, thing);
       gather(p, mx, y + 11, 6, '挑', '挑', 'farmer', 'farmer', 'woman', 'egret');
     },
   },
@@ -801,7 +806,7 @@ const SITES = {
       for (const [a, thing] of [[-3, 'drum'], [3, 'drum'], [0, 'screen']]) p.set(mx + a, my - 3, thing);
       p.crowd(['actor', '舞', '耍', '乐'], mx - 2, my - 2, 5, 2);
       for (const [n, r] of [[14, 0.62], [20, 0.88]]) circle(n, w / 2 * r, 0.5, h / 2 * r).forEach(([dx, dy], k) => {
-        if (Math.abs(Math.round(dx)) > 1) p.set(mx + dx, my + dy, k % 4 === 0 ? 'lantern' : r > 0.8 ? wares(dx, dy) : p.pick(['stall', 'stall', ...STOCK.market]));
+        if (Math.abs(Math.round(dx)) > 1) if (k % 4 && r > 0.6) wares(mx + dx, my + dy, dx, dy); else p.set(mx + dx, my + dy, k % 4 === 0 ? 'lantern' : p.pick(['stall', 'stall', ...STOCK.market]));
       });
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
     },
@@ -896,10 +901,10 @@ const SITES = {
         if (t.is.wet) {
           p.put(u, v, 'pier');
           const [a, b] = [u + (e ? 1 : -1) * Math.abs(dy), v + (e ? 1 : -1) * Math.abs(dx)];
-          if (k % 5 === 2 && ['deep', 'bay', 'shallow'].includes(world.tile(a, b)?.ground)) p.stand(a, b, p.pick(['boat', '帆', '舟', '筏', '艇', '舶', '舶']));
+          if (k % 5 === 2 && ['deep', 'bay', 'shallow'].includes(world.tile(a, b)?.ground)) p.stand(a, b, p.pick(['boat', '舟', '筏', '艇', '舶', '舶']));
         } else if (t.ground !== 'plaza') p.put(u, v, 'road');
       }
-      for (let i = 0; i < 24; i++) p.set(x + p.upto(w), y + p.upto(h), p.pick(['筐', '袋', '锚', '缆', 'net', 'driedfish', '桶', 'lantern']));
+      for (let i = 0; i < 24; i++) p.set(x + p.upto(w), y + p.upto(h), p.pick(['筐', '锚', 'net', '桶', 'lantern']));
       for (let i = 0; i < 22; i++) p.live(p.pick([p.among('coast'), p.among('market'), '挑', '纤']), x + p.upto(w), y + p.upto(h));
     },
   },
@@ -941,9 +946,9 @@ const SITES = {
       const { x, y, w, h, mx, my } = site;
       site.gate = [mx, y + h];
       p.fill(x, y, w, h, 'soil');
-      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', '毯', 'table', 'teapot', 'wine', 'bed', '毯', 'stove', '袋', '筐', 'bed', '毯', '饼', 'jar', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
+      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', 'table', 'teapot', 'wine', 'bed', '筐', 'bed', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
       p.set(mx, my, 'well');
-      p.arrange(mx, my, 'trough 3 0, hay -4 1, 筐 5 -2, 袋 -5 -2, fire -2 -2');
+      p.arrange(mx, my, 'trough 3 0, hay -4 1, 筐 5 -2, 筐 -5 -2, fire -2 -2');
       for (let i = 0; i < 6; i++) p.live('camel', mx - 5 + p.upto(11), my - 2 + p.upto(5));
     },
   },
@@ -970,7 +975,7 @@ const SITES = {
       const { x, y, w, h, mx, my } = site;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.95) p.put(u, v, 'soil'); });
       for (const [a, b, wide] of [[2, 1, 7], [10, 4, 6]]) p.raise({ kind: 'cabin', x: x + a, y: y + b, w: wide, h: 5, wall: 'logs', roof: 'shingle' });
-      p.arrange(mx, my, 'fire -1 3, hide -4 3, hide -5 1, timber 3 4, stump -3 4, 肉 1 4, axe 4 5');
+      p.arrange(mx, my, 'fire -1 3, hide -4 3, hide -5 1, timber 3 4, stump -3 4, axe 4 5');
       p.crowd(['hunter', 'woodcutter', 'dog', 'dog', '采'], mx - 3, my + 2, 7, 3);
     },
   },
@@ -1064,19 +1069,15 @@ const SURVEY = [
 // Small scenes that stand by themselves in the wild: the country, how common,
 // the name in both languages, a plan, and what its letters are (a thing, or
 // a ground after \`_\`).
-// A lost cargo is drawn from the same goods that reach the markets. Split
-// the weight so a new trade does not make wrecks more common.
-function wrecks(country, weight, zh, en, plan, legend) {
-  const goods = Object.values(TRADES).map(t => t.goods);
-  return goods.map(cargo => [country, weight / goods.length, zh, en, plan, { ...legend, c: cargo }]);
-}
+// A lost cargo (`c`) is of the goods that were on their way to market:
+// which, is for the world to say (engine.js).
 
 const LANDMARKS = [
   ['bamboo', 3, '竹林琴台', 'Zither Terrace', ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
   ['trees', 2, '林间棋局', 'Unfinished Game', ['p . p', '.mcm.', '. t .'], { p: 'pine', m: 'mat', c: 'chessboard', t: 'teapot' }],
   ['rock', 3, '废矿', 'Abandoned Mine', ['.b.bo', ' c h ', '.t.t.'], { b: 'boulder', o: 'orecart', c: 'coal', h: 'hammer', t: 'timber' }],
   ['alpine', 3, '山钟', 'Mountain Bell', ['p.s.p', '..b..', '.ici.', '..m..'], { p: 'pine', s: 'statue', b: 'bell', i: 'incense', c: 'censer', m: 'mat' }],
-  ['steppe', 2, '弃营', 'Abandoned Camp', ['h..s.', '.a f.', '... b'], { h: 'helmet', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
+  ['steppe', 2, '弃营', 'Abandoned Camp', ['h..s.', '.a f.', '... b'], { h: 'rusted', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
   ['taiga', 2, '伐木场', 'Logging Camp', ['.s.sa', 't t .', 't t s'], { s: 'stump', a: 'axe', t: 'timber' }],
   ['jungle', 2, '古井', 'Overgrown Well', ['b.f.b', '.fwf.', '...f.'], { b: 'banyan', f: 'fern', w: 'well' }],
   ['grass', 2, '药圃', 'Herb Plot', ['mmm.p', ' ... ', 'ccc.b'], { m: 'mugwort', p: 'peony', c: 'chrysanthemum', b: 'creel' }],
@@ -1084,14 +1085,14 @@ const LANDMARKS = [
   ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
   ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
   ['desert', 3, '枯井', 'Dry Well', ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
-  ...wrecks('desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 . c', '辕 筐 b .', '. 袋 骨 c'], { b: 'bones', 骨: 'skull' }),
+  ['desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 . c', '辕 筐 b .', '. c 骨 c'], { b: 'bones', 骨: 'skull', c: 'lost' }],
   ['desert', 2, '烽燧', 'Beacon Tower', ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
   ['grass', 3, '古树', 'Ancient Tree', ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
   ['grass', 3, '土地庙', 'Shrine of the Earth God', [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
   ['grass', 2, '蜂场', 'Bee Yard', ['h h h', ' f f ', 'h h h'], { h: 'hive', f: 'flower' }],
   ['grass', 2, '柴堆', 'Woodpile', ['柴柴柴', ' s a'], { s: 'stump', a: 'axe' }],
   ['grass', 2, '野冢', 'Nameless Graves', ['g s g', '. . .', 'g . g'], { g: 'grave', s: 'stele' }],
-  ['trees', 3, '猎人陷阱', "Hunter's Trap", ['. 夹 .', '夹 肉 夹', '. 罝 .'], {}],
+  ['trees', 3, '猎人陷阱', "Hunter's Trap", ['. 夹 .', '夹 b 夹', '. 罝 .'], { b: 'bones' }],
   ['trees', 2, '炭窑', "Charcoal Burner's Kiln", [' 柴柴 ', ' k c ', ' a s '], { k: 'kiln', c: 'charcoal', a: 'axe', s: 'stump' }],
   ['trees', 2, '倒树', 'Fallen Giant', ['m TTTT f', ' f TTTTT'], { T: 'timber', m: 'mushroom', f: 'fern' }],
   ['trees', 2, '仙人圈', 'Fairy Ring', [' m m ', 'm   m', 'm l m', 'm   m', ' m m '], { m: 'mushroom', l: 'lingzhi' }],
@@ -1102,10 +1103,10 @@ const LANDMARKS = [
   ['alpine', 3, '经幡', 'Prayer Flags', ['幡 幡 幡', ' o o ', '幡 幡 幡'], { o: 'boulder' }],
   ['rock', 3, '石阵', 'Ring of Stones', [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
   ['loess', 3, '窑洞', 'Cave Dwelling', ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
-  ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', '箕 . w'], { h: 'hay', w: 'wheat' }],
-  ...wrecks('beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . c', ' b b .', ' 缆 锚 c'], { b: 'boat' }),
+  ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', '箩 . w'], { h: 'hay', w: 'wheat' }],
+  ['beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . c', ' b b .', ' c 锚 c'], { b: 'boat', c: 'lost' }],
   ['beach', 2, '晒鱼架', 'Drying Racks', ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
   ['beach', 1, '鲸骨', 'Whale Bones', ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
   ['tundra', 3, '鹿角堆', 'Pile of Antlers', [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],
-  ['marsh', 3, '渔梁', 'Fish Weir', ['笱 r 笱', ' r 罾 r', '笱 r 笱'], { r: 'reed' }],
+  ['marsh', 3, '渔梁', 'Fish Weir', ['笱 r 笱', ' r n r', '笱 r 笱'], { r: 'reed', n: 'net' }],
 ];

@@ -237,15 +237,25 @@ class Builder {
     for (const [u, v] of this.shuffled(edges).slice(0, 4)) this.set(u, v, what.pop());
   }
 
+  // A place kept for goods that the world has yet to make (engine.js): from
+  // a village, or lost on the way.
+  ware(x, y, from = null, lost = false) {
+    [x, y] = [Math.round(x), Math.round(y)];
+    const t = this.world.tile(x, y);
+    if (t && !t.thing && !t.is.wet && this.world.open('me', x, y)) this.wares.push([x, y, from, lost]);
+  }
+
   // Ground given to a trade: its work set out in rows, with ways between.
+  // What is made of cloth, metal or food is set out when it has been made.
   yard(x, y, w, h, trade) {
+    if (trade.made) this.yards.push({ x, y, w, h });
     if (trade.pans) {
       for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, (u - x) % 4 === 3 || (v - y) % 3 === 2 ? 'soil' : 'saltpan');
-      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, 'salt');
     } else {
       this.fill(x, y, w, h, trade.ground ?? 'soil');
       const lined = ['satin', 'paper', 'driedfish'];
-      for (let v = 0; v < h; v += 2) {
+      if (trade.made) for (let u = 0; u < w; u += 4) for (const thing of trade.yard) this.set(x + u, y, thing);
+      else for (let v = 0; v < h; v += 2) {
         const thing = trade.yard[(v >> 1) % trade.yard.length];
         for (let u = 0; u < w; u++) if (lined.includes(thing) ? u % 6 !== 5 : u % 2 === 0) this.set(x + u, y + v, thing);
       }
@@ -261,7 +271,7 @@ class Builder {
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
     if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough', '锄', '耙', '镰', '篮']));
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', '篮', '笠']));
   }
 
   pen(x, y, w, h, who, count) {
@@ -269,6 +279,8 @@ class Builder {
     this.ring(x, y, w, h, 'soil', 'fence');
     this.put(x + (w >> 1), y + h - 1, 'soil', 'gate');
     this.stand(x + 1, y + 1, 'hay');
+    this.stand(x + w - 2, y + 1, 'pen');
+    this.world.pens.set((y + 1) * WIDE + x + w - 2, who);
     for (let i = 0; i < count; i++) this.live(who, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));
     const young = { sheep: '羔', ox: '犊', yak: '犊', horse: '驹' }[who];
     if (young) for (let i = 0; i < 2; i++) this.live(young, x + 1 + this.upto(w - 2), y + 2 + this.upto(h - 3));

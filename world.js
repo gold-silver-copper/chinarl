@@ -22,6 +22,8 @@ const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wil
 
 // What can be done to those beside me: how it is said, what several of them
 // are called, and its colour.
+// Each ground as it is drawn with another of its characters.
+const DRAWN = new Map(), VARIED = GROUNDS.map(g => new Set(g.drawn).size > 1);
 const VERBS = { 打: { en: 'strike', many: 'foes', tone: 'foe' }, 问: { en: 'talk', many: 'people', tone: 'friend' }, 看: { en: 'look up', many: '', tone: 'gear' } };
 class World {
   constructor(seed) {
@@ -32,7 +34,7 @@ class World {
       style: new Uint8Array(size), slope: new Uint8Array(size), styles: [null],
       tall: new Float32Array(size), relief: new Uint8Array(size).fill(128), depth: new Uint8Array(size),
       visible: new Uint8Array(size), known: new Uint8Array(size),
-      actors: [], at: new Map(), log: [], unsaid: [], mused: -99, pops: [], met: new Set(), been: new Set(),
+      actors: [], at: new Map(), pens: new Map(), log: [], unsaid: [], mused: -99, pops: [], met: new Set(), been: new Set(),
     });
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
@@ -40,6 +42,9 @@ class World {
     const city = this.places.sites[0];
     this.places.doorsteps(city.gate);
     const joined = this.joined(...city.gate);
+    // What there is of cloth, metal and food is made now, when the land and
+    // every place of work are there to make it from (engine.js).
+    this.made = new Making(this, joined);
     const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
@@ -62,8 +67,11 @@ class World {
   // A tile: what its ground and the thing on it are called, and what they are.
   tile(x, y) {
     if (x < 0 || y < 0 || x >= WIDE || y >= HIGH) return undefined;
-    const i = y * WIDE + x, is = this.groundAt(i), on = this.thingAt(i);
-    return { ground: is.key, is, thing: on?.key ?? null, on, house: this.house[i] };
+    const i = y * WIDE + x, ground = this.groundAt(i), on = this.thingAt(i), zh = VARIED[this.ground[i]] ? drawnAs(this.seed, ground.key, x, y) : ground.zh;
+    // (`is` and `on` have the characters that are drawn there.)
+    let is = ground;
+    if (zh !== ground.zh && !(is = DRAWN.get(ground.key + zh))) DRAWN.set(ground.key + zh, is = { ...ground, zh });
+    return { ground: ground.key, is, thing: on?.key ?? null, on, house: this.house[i] };
   }
   // Ground (or what was there), what stands on it, and the house it is in.
   put(x, y, ground, thing = null, house) {
@@ -468,7 +476,7 @@ class World {
     const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
-    return { noun: t.on ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain' };
+    return { noun: (t.on && this.made.noun(y * WIDE + x)) ?? t.on ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? GROUND[t.ground], glyph: t.on?.zh, tone: 'plain' };
   }
 
   // The place that a tile is in, if it has a name.

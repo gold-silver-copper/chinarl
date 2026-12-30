@@ -76,6 +76,12 @@ const QUOTES = {
     herding: ['乐府诗集/卷八十六·杂歌谣辞四', '天苍', '牛羊', 'Blue, blue the sky; wide, wide the plain; the wind bends the grass, and there are the herds.'],
     healing: ['增广贤文/上集', '良药', '于行', 'Good medicine is bitter, and good for the illness; true words grate on the ear, and are good for the deed.'],
     orchard: ['诗经/木瓜', '投我以木桃', '琼瑶', 'She threw me a peach, and I gave her fine jade.'],
+    cotton: ['三字经/王应麟/三字经', '昔孟母', '断机杼', 'The mother of Mencius chose her neighbours; when her son would not learn, she cut the cloth from her loom.'],
+    hemp: ['诗经/东门之池', '东门之池', '沤麻', 'The pool by the east gate is good for steeping hemp.'],
+    copper: ['天工开物/下篇/五金', '大地生', '与后世', 'The earth bears the five metals for the use of the world, and of the ages to come.'],
+    grain: ['天工开物/上篇/粹精', '天生五谷', '在其中', 'Heaven bore the five grains to feed the people, and the goodness is inside them.'],
+    soy: ['诗经/七月', '七月亨葵', '及菽', 'In the seventh month we boil the mallows and the beans.'],
+    sugar: ['三字经/王应麟/三字经', '蚕吐丝', '不如物', 'The silkworm spins silk and the bee makes honey; one who will not learn is less than they.'],
   },
   land: {
     桃花溪: ['古文观止/陶渊明/桃花源记', '忽逢桃花林', '落英缤纷', 'Suddenly he came upon peach trees lining both banks for hundreds of paces, with no other trees among them. The grass was fresh and lovely; petals fell in profusion.'],

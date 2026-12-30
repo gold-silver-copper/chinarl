@@ -64,6 +64,8 @@ function dictionaryOf({ text, at, noun }) {
     if (own) all.sort((a, b) => (b.pinyin === own.pinyin) - (a.pinyin === own.pinyin));
     return make('section', {},
       box('head', ...words(zh, 'gear'), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
+      // (Of what was made: its state, what it is of and from where, the work and where, and whose it is.)
+      ...(own?.told ? [make('p', {}, ...words(own.told, 'plain'))] : []),
       ...all.map(f => make('p', {}, make('i', { textContent: `${f.pinyin} ` }), [...f.meanings, ...f.rest].join(' · '))),
       ...(own || all.length ? [] : [make('p', { textContent: Dictionary.words.size ? 'not in the dictionary' : 'the dictionary is still coming' })]));
   });

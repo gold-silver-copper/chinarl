@@ -23,7 +23,7 @@ const touches = (s, [x, y, w, h], gap) => x < s.x + s.w + gap && s.x < x + w + g
 class Places extends Builder {
   constructor(world, land) {
     super(world, land);
-    Object.assign(this, { sites: [], marks: [], links: new Map(), below: 0, mazes: this.upto(2) });
+    Object.assign(this, { sites: [], marks: [], wares: [], yards: [], links: new Map(), below: 0, mazes: this.upto(2) });
     this.names = [...this.shuffled(HOW.flatMap(([a, b]) => WHAT.map(([c, d]) => [a + c, `${b} ${d}`]))), ...this.shuffled(NAMES)];
     // The plans go round, so that no two neighbours are built alike.
     this.plans = Object.fromEntries(Object.entries({
@@ -181,12 +181,12 @@ class Places extends Builder {
         for (const k of [2, -2]) if (is(k, 'dyke')) {
           for (let m = -3; m <= 3; m++) { const [u, v] = at(k); if (world.tile(u + m * across[1], v + m * across[0])?.ground === 'dyke') this.put(u + m * across[1], v + m * across[0], 'wharf'); }
           const [u, v] = at(k > 0 ? 3 : -3);
-          for (const m of [-2, 0, 2]) this.set(u + m * across[1], v + m * across[0], this.pick(['筐', '袋', '缆', '桶', ...STOCK.market]));
+          for (const m of [-2, 0, 2]) this.set(u + m * across[1], v + m * across[0], this.pick(['筐', '桶', ...STOCK.market]));
           for (const who of ['纤', '挑', 'merchant', 'boatman']) this.live(who, ...at(k));
           break;
         }
         this.canalAt ??= [x, y];
-      } else if (n % 6 === 3) this.stand(x, y, this.pick(['艇', '舟', 'boat', '帆', '筏']));
+      } else if (n % 6 === 3) this.stand(x, y, this.pick(['艇', '舟', 'boat', '筏']));
       if (n % 5 === 1) for (const k of [-3, 3]) this.set(...at(k), 'willow');
     });
     this.canalAt ??= way[way.length >> 1];
@@ -236,7 +236,8 @@ class Places extends Builder {
         const u = mirror ? w - column - 1 : column;
         if (c === '.') return;
         const what = legend[c] ?? (THING[c] ? c : null);
-        if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
+        if (what === 'lost') this.ware(x + u, y + v, null, true);
+        else if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
         else this.stand(x + u, y + v, what);
       }));
       this.marks.push({ x, y, w, h, zh, en });
@@ -397,7 +398,7 @@ class Places extends Builder {
     this.fill(mid - 1, top + 36, 3, 2, 'crypt', 'coffin');
     for (const [u, v] of [[-6, 33], [6, 33], [-6, 40], [6, 40]]) (this.stand(mid + u, top + v, 'pillar'), this.stand(mid + u + 1, top + v, 'candle'));
     for (let u = -7; u <= 7; u += 2) for (const v of [31, 42]) if (Math.abs(u) > 1) this.stand(mid + u, top + v, this.pick(STOCK.tomb));
-    for (const s of [-1, 1]) for (let i = 0; i < 9; i += 2) for (const v of [13, 21]) this.stand(mid + s * 20 - 4 + i, top + v, this.random() < 0.8 ? this.pick(STOCK.tomb) : this.pick(['chest', 'gold', 'bones']));
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i += 2) for (const v of [13, 21]) this.stand(mid + s * 20 - 4 + i, top + v, this.random() < 0.8 ? this.pick(STOCK.tomb) : this.pick(['chest', 'bones']));
     for (const [who, u, v] of [['corpse', 0, 34], ['corpse', -4, 38], ['ghost', 20, 18], ['ghost', -20, 18], ['rat', 1, 13], ['rat', -1, 22]]) this.live(who, mid + u, top + v);
     this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, top + 18]);
   }
@@ -429,7 +430,7 @@ class Places extends Builder {
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;
       const c = this.random();
-      if (c < 0.6) this.stand(u, v, c < 0.06 ? 'gold' : c < 0.12 ? 'chest' : c < 0.42 ? this.pick(STOCK.tomb) : c < 0.48 ? 'bones' : 'candle');
+      if (c < 0.6) this.stand(u, v, c < 0.12 ? 'chest' : c < 0.42 ? this.pick(STOCK.tomb) : c < 0.48 ? 'bones' : 'candle');
       else if (c < 0.7) this.live(this.pick(['corpse', 'rat', 'spider', '蠹', '虱', '蚤']), u, v);
     }
     this.live('ghost', mid - 2, heart + 1);

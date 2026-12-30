@@ -339,8 +339,10 @@ class Lives {
       const word = offer.raw?.word ?? type.key;
       // (What everybody needs is liked alike in every country; the rest is not.)
       const taste = type.tags.has('everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
-      // (What is precious is carried far; and who knows a greater art lives by it.)
-      const much = taste * (made ? 3 ** Math.max(offer.way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / ((60 + 50 * who.wealth) * (1 + 0.35 * type.dear))) / (1 + shy * (had.get(word) ?? 0));
+      // (What is precious is carried far; who knows a greater art lives by it; and what
+      // one country alone makes is what people have there, and few have elsewhere.)
+      const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 6 : 1) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
+      const much = taste * local * (made ? 3 ** Math.max(way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / reach) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }

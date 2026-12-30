@@ -844,16 +844,18 @@ const SITES = {
       gather(p, mx, my, 10, ...Array.from({ length: 26 }, () => p.among(p.random() < 0.6 ? 'market' : 'village')), 'child', 'child', 'monkey', 'dog');
     },
   },
-  // Where the wares of a country are made. The land gives the plan: by water the
-  // potters live along it, where they wash their clay; on a slope one long kiln climbs
-  // it; and on the level all is about one great kiln. The nearer a town, the more
+  // Where the wares of a country are made. The land says which plans there can be: by
+  // water the potters live along it, where they wash their clay; on a slope one long
+  // kiln climbs it; and anywhere all may be about one great kiln. The nearer a town, the more
   // workshops there are.
   kilns: {
     name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[31, 23], [27, 21]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world, land } = p, high = (u, v) => land.height[clamp(v, 0, DEEP - 1) * WIDE + clamp(u, 0, WIDE - 1)];
       const east = high(mx + 11, my) - high(mx - 11, my), south = high(mx, my + 9) - high(mx, my - 9), climbs = Math.abs(east) > Math.abs(south);
-      const plan = site.plan = p.sum('water', x, y, w, h) > 8 ? 'washing' : Math.max(Math.abs(east), Math.abs(south)) > 0.12 * (land.foot - land.sea) ? 'dragon' : 'greatkiln';
+      const can = [Math.max(Math.abs(east), Math.abs(south)) > 0.07 * (land.foot - land.sea) && 'dragon', p.sum('water', x, y, w, h) > 8 && 'washing', 'greatkiln'].filter(Boolean);
+      // (Of those that it allows, the one that there are fewest of.)
+      const others = plan => p.sites.filter(s => s !== site && s.plan === plan).length, plan = site.plan = can.reduce((a, b) => others(b) < others(a) ? b : a);
       const wet = new Set(), out = (dx, dy, from) => dx === 0 && dy > from;
       if (plan === 'washing') p.each(site, (u, v) => { if (world.tile(u, v).is.wet) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) wet.add((v + b) * WIDE + u + a); });
       const [burns, street] = {

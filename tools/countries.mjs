@@ -40,11 +40,12 @@ for (const seed of process.argv.slice(2).map(Number)) {
     let many = 0;
     for (const [i, { lot }] of w.lives.goods) {
       if (!lot.type.tags.has(tag) || !['crock', 'chinaware'].includes(lot.type.form)) continue;
-      const [x, y] = [i % W, Math.floor(i / W)], k = G.regionAt(seed, x, y).toFixed(2), { kind } = w.lives.spotAt(x, y).site;
+      const [x, y] = [i % W, Math.floor(i / W)], { region, site: { kind } } = w.lives.spotAt(x, y), k = region.toFixed(2);
       many++; by.set(k, (by.get(k) ?? 0) + 1); where[kind] = (where[kind] ?? 0) + 1;
-      from.add(G.regionAt(seed, lot.at % W, Math.floor(lot.at / W)).toFixed(2));
+      from.add(w.lives.spotAt(lot.at % W, Math.floor(lot.at / W)).region.toFixed(2));
     }
-    console.log(`ware ${tag} ${many}: ${[...by].sort((a, b) => b[1] - a[1]).map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}; ${Object.entries(where).map(e => e.join(' ')).join(', ')}`);
+    const home = [...from][0], share = home && many ? Math.round(100 * (by.get(home) ?? 0) / many) : 0;
+    console.log(`ware ${tag} ${many}, ${share}% at home: ${[...by].sort((a, b) => b[1] - a[1]).map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}; ${Object.entries(where).map(e => e.join(' ')).join(', ')}`);
   }
   console.log(`kilns: ${w.places.sites.filter(s => s.kind === 'kilns').map(s => `${s.zh} ${s.plan} ${w.places.houses.filter(h => h?.kind === 'pottery' && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length} at ${s.mx},${s.my}`).join('; ')}`);
   // The inns by the borders: what is in them, and how much of it was made or had

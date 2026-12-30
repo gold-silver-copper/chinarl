@@ -840,12 +840,12 @@ const PEOPLE = `
   elder:翁      老翁     lǎowēng           old_man            位 5 e0e0e8 -              village:2,street:2
   nurse:婆      婆婆     pópo              old_woman          位 5 e8d8e8 -              village:2,street:2
   merchant:商   商人     shāngrén          merchant           个 5 d8a0ff -              market:9,road:5,street:3
-  scholar:儒    书生     shūshēng          scholar            个 5 b8c8ff -              street:3,road:2
+  scholar:儒    书生     shūshēng          scholar            个 5 b8c8ff -              street:3,road:2,wise:2
   beggar:丐     乞丐     qǐgài             beggar             个 5 b8a890 -              street:2,road:1
-  monk:僧       僧人     sēngrén           monk               位 5 ffcd75 still=0.05     temple:9,road:2
-  nun:尼        尼姑     nígū              nun                位 5 f0c8a0 -              temple:2
-  daoist:道     道士     dàoshì            Daoist_priest      位 5 a0e0ff -              road:2,shrine:9
-  swordsman:侠  侠客     xiákè             wandering_swordsman 位 5 ffffff -              road:2,street:1
+  monk:僧       僧人     sēngrén           monk               位 5 ffcd75 still=0.05     temple:9,road:4,street:1,village:1,wise:3
+  nun:尼        尼姑     nígū              nun                位 5 f0c8a0 -              temple:2,road:1,village:1,wise:1
+  daoist:道     道士     dàoshì            Daoist_priest      位 5 a0e0ff -              road:4,street:1,village:1,shrine:9,wise:3
+  swordsman:侠  侠客     xiákè             wandering_swordsman 位 5 ffffff -              road:2,street:1,wise:2
   soldier:兵    士兵     shìbīng           soldier            名 5 ff8878 still=0.015    fort:9,street:3
   courier:驿    驿卒     yìzú              courier            名 5 ffa880 -              road:3
   fisher:渔     渔夫     yúfū              fisherman          个 5 90d0e8 still=0.04     coast:9
@@ -917,7 +917,7 @@ const PEOPLE = `
   // Who amuse, foretell and heal.
   乐            乐师     yuèshī            musician           位 5 v      -              street:2,palace:2
   舞            舞女     wǔnǚ              dancer             名 5 p      -              street:1,palace:2
-  说            说书人   shuōshūrén        storyteller        位 5 c      -              market:2,street:1
+  说            说书人   shuōshūrén        storyteller        位 5 c      -              market:3,street:2,road:1,village:1,wise:2
   耍            耍猴人   shuǎhóurén        monkey_trainer     名 5 o      -              market:1
   巫            巫师     wūshī             shaman             位 5 v      -              steppe:2,wild:1,village:1
   卜            算命先生 suànmìngxiānsheng fortune_teller     位 5 v      -              market:2,street:1
@@ -960,15 +960,15 @@ const PEOPLE = `
   浣            浣女     huànnǚ            washerwoman        名 5 p      -              shore:4
   // Of the schools.
   弥            小沙弥   xiǎoshāmí         novice_monk        个 5 o      -              temple:5
-  禅            禅师     chánshī           Zen_master         位 5 a      -              temple:2
-  拳            拳师     quánshī           boxing_master      位 5 o      -              temple:2,road:1,street:1
+  禅            禅师     chánshī           Zen_master         位 5 a      -              temple:2,road:2,wise:1
+  拳            拳师     quánshī           boxing_master      位 5 o      -              temple:2,road:2,street:2,village:1,wise:2
   仙            仙人     xiānrén           immortal           位 5 w      -              peak:1
   // Who do harm.
   盗            强盗     qiángdào          robber             名 5 r      foe            road:1,ruin:4
   贼            小偷     xiǎotōu           thief              名 5 k      foe            ruin:3
   寇            海盗     hǎidào            pirate             名 5 r      foe            coast:1
   smith:匠      铁匠     tiějiang          blacksmith         个 5 f09060 still=0.05
-  healer:医     医生     yīshēng           healer             位 5 a8f0b0 -
+  healer:医     医生     yīshēng           healer             位 5 a8f0b0 -              road:3,street:2,village:2,wise:3
   master:师     师父     shīfu             master             位 5 f8f0ff still=0.02
   disciple:徒   弟子     dìzǐ              disciple           名 5 a8d0ff still=0.06
   cultist:魔    教徒     jiàotú            cultist            名 5 ff4878 foe,still=0.04
@@ -981,7 +981,7 @@ const PEOPLE = `
   weaver:织     织女     zhīnǚ             weaver_girl        个 5 ffb8d8 -
   potter:陶     陶工     táogōng           potter             名 5 d8a080 -
   miner:矿      矿工     kuànggōng         miner              名 5 c8a890 -
-  hermit:隐     隐士     yǐnshì            hermit             位 5 d8e8e0 -
+  hermit:隐     隐士     yǐnshì            hermit             位 5 d8e8e0 -              road:1,wild:2,wise:1
   dyer:染       染匠     rǎnjiàng          dyer               名 5 a0a8ff -
   brewer:酿     酒匠     jiǔjiàng          brewer             名 5 f0b880 -
   ghost:鬼      女鬼     nǚguǐ             ghost              个 5 a0ffe8 foe

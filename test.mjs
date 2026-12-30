@@ -269,6 +269,13 @@ test('I strike the one I choose, wherever he stands, and no other', () => {
   assert.equal(w.beside().filter(t => t.one === c).length, 0);
 });
 
+test('whoever is talked to stays, and goes on when left', () => {
+  const { w, all: [one] } = among('scholar'), { x, y } = one;
+  for (let i = 0; i < 40; i++) (w.talk(one, i), assert.deepEqual([one.x, one.y], [x, y]));
+  for (let i = 0; i < 200 && one.x === x && one.y === y; i++) w.go(0, 0, 40 + i);
+  assert.notDeepEqual([one.x, one.y], [x, y]);
+});
+
 test('people can be talked to again and again, and say something else', () => {
   const { w, all: [one] } = among('scholar');
   const said = [];
@@ -282,7 +289,7 @@ test('there are thousands of sayings, each said once, and in words that can be l
   const heard = new Set(), all = Object.values(G.QUOTES.talk).flat().map(G.quoted);
   for (const { zh, en, from } of all) {
     assert.match(zh, /[。！？…]$/u);
-    assert.ok(en?.length > 8 && !/undefined/.test(from), zh);
+    assert.ok(en?.length > 8 && !/undefined|′/.test(from), zh);
     assert.ok(!heard.has(zh), `twice: ${zh}`);
     heard.add(zh);
     for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.find(c)[0]?.pinyin, `${c} in ${zh}`);

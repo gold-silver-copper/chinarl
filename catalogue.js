@@ -837,12 +837,12 @@ const THINGS_ = `
   幢               chuáng sutra_pillar             w      blocks     wayside,temple
   碉               diāo   watch_blockhouse         n      blocks     wayside
   // The signs of those who sell drink, and make it.
-  酒坊:坊          fáng   brewery_sign             a      -
-  酒肆:肆          sì     wine-shop_sign           r      -
-  酒楼:楼          lóu    sign_of_a_great_tavern   r      -
-  酒窖:窖          jiào   wine-cellar_sign         n      -
-  茶坊:坊          fáng   teahouse_sign            g      -
-  茶园:园          yuán   tea-garden_sign          g      -
+  酒坊:坊          fáng   workshop                 a      -
+  酒肆:肆          sì     (literary)_shop          r      -
+  酒楼:楼          lóu    storied_building         r      -
+  酒窖:窖          jiào   cellar                   n      -
+  茶坊:坊          fáng   workshop                 g      -
+  茶园:园          yuán   land_used_for_growing_plants g    -
   // In temples.
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
   candle:烛        zhú    candle                   ffe890 shines=4.5 temple
@@ -856,7 +856,6 @@ const THINGS_ = `
   祭               jì     offerings                r      blocks     temple
   丹               dān    elixir                   r      -          alchemy
   medicine:药      yào    medicine                 88d888 blocks     alchemy
-  雄黄:雄          xióng  realgar                  o      -          alchemy
   汞               gǒng   quicksilver              s      -          alchemy
   硫               liú    sulphur                  y      -          alchemy
   砒               pī     arsenic                  w      -          alchemy
@@ -895,7 +894,7 @@ const THINGS_ = `
   // What is laid with the dead: bronzes and jades.
   尊               zūn    wine_vase                g      blocks     tomb
   彝               yí     sacrificial_bronze       g      blocks     tomb
-  爵               jué    three-legged_wine_cup    g      -          tomb
+  爵               jué    ancient_bronze_wine_holder_with_3_legs_and_loop_handle g      -          tomb
   觚               gū     trumpet_goblet           g      -          tomb
   斝               jiǎ    three-legged_goblet      g      -          tomb
   卣               yǒu    wine_bucket              g      blocks     tomb

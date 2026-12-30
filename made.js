@@ -151,7 +151,7 @@ const PAST = {"w":[["桑叶","sāngyè","mulberry leaf","cloth","form=leaf","N",
 ["茉莉","k","茉"],
 ["人参","k","ginseng"],
 ["竹子","k","bamboo"],
-["雄黄","k","雄黄"],
+["雄黄","k","medicine"],
 ["陶土","g","clay"]],"beast":[["sheep","羊","羊毛|羊肉|羊奶"],["ox","牛","牛肉|牛乳|牛油"],["pig","猪","猪肉|猪油"],["hen","鸡","鸡肉|鸡蛋"],["duck","鸭","鸭蛋"],["goose","鹅","鹅肉"],["fish","鱼","鱼肉"],["horse","马","马奶|马肉"]],"tok":[["water","水"],["seawater","海"],["clay","泥"],["fire","火"],["wood","木"],["bamboo","竹"],["mountain","山"],["river-sand","沙"],["leaf","叶"],["oil","油"],["paper","纸"],["ox","牛"],["beehive","蜜"],["liquor","酒"],["board","板"],["saltpetre","硝"],["sulphur","硫"],["limestone","灰"],["lake-brine","汲"],["ink","墨"],["glue","胶"],["bag","袋"],["shrimp","虾"],["bean-slurry","浆"]],"extra":[["桑叶","桑"],["牛乳",["槽"]],["马奶",["原"]]],
 "use":[
 ["teahouse","茶汤|末茶|擂茶|花茶|茶叶|茶盏|茶壶|汤瓶|茶筅"],

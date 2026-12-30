@@ -46,7 +46,7 @@ for (const seed of seeds) {
     if (!trace.unknown) (every[word] ??= [0, 0])[0]++;
     const kind = world.places.houses[world.house[id]]?.kind ?? (at[1] >= 480 ? 'below' : 'outdoors');
     tally(houses[kind] ??= {}, word);
-    if (trace.steps.length && trace.routes.length > 1 && spots.length < 4) spots.push([word, at, kind, trace.steps.map(s => s.do + s.in).join('>'), trace.routes.length]);
+    if (trace.steps?.length && trace.routes.length > 1 && spots.length < 4) spots.push([word, at, kind, trace.steps.map(s => s.do + s.in).join('>'), trace.routes.length]);
   }
   for (const of of Object.values(domains)) of.words = of.words.size;
   console.log(JSON.stringify({ seed, ms, domains, faults, note: world.past.note }));

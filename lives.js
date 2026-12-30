@@ -324,23 +324,25 @@ class Lives {
     if (!rest.length) return;
     const { spot } = home, who = this.who(spot, home), had = new Map(), room = {}, kept = [], ruined = spot.site.kind === 'ruins';
     for (const { part } of rest) room[part] = (room[part] ?? 0) + 1;
-    const twin = new Set(rest.filter(r => r.twin).map(r => r.part));
+    const twins = rest.some(r => r.twin) ? 'altar' : null;
     const keep = (one, parts, condition, tool) => {
       const part = parts.find(q => room[q] > 0);
       if (!part) return false;
       // (Before a great thing there is one to each side.)
-      for (let n = twin.has(part) ? 2 : 1; n && room[part]; n--, room[part]--) kept.push({ ...one, part, tool, condition, form: `${tool} ${one.type.form}`, word: one.offer.raw?.word ?? one.type.key });
+      for (let n = part === twins ? 2 : 1; n && room[part]; n--, room[part]--) kept.push({ ...one, part, tool, condition, form: `${tool} ${one.type.form}`, word: one.offer.raw?.word ?? one.type.key });
       return true;
     };
     const asked = ruined ? ['?crockery', '?tool'] : [...home.wants, ...HOUSES[home.kind].wants], great = rest.length > 20 ? 2 : 1;
-    const wanted = asked.filter(w => w[0] === '?'), sure = home.wants.length ? 4 : 2;
-    // (What is named first is surest: of a home its food, its bedding and what
-    // tells whose it is.)
+    const theirs = home.wants.filter(w => w[0] === '?'), common = asked.slice(ruined ? 0 : home.wants.length).filter(w => w[0] === '?');
+    // (Surest are the first two that all such houses want, of a home its food and
+    // its bedding, and then what tells whose it is.)
+    const wanted = ruined ? common : [...common.slice(0, 2), ...theirs, ...common.slice(2)], sure = 2 + theirs.length;
     const goals = [...asked.filter(w => w[0] === '='), ...wanted.slice(0, sure), ...this.shuffled(wanted.slice(sure))].map(w => w.split('*'));
     // (One of each before a second of any, for a small house has not room for all.)
     for (let round = 0; round < 16 && kept.length < rest.length; round++) for (const [goal, many = 1] of goals) {
-      if (round >= many * great || (goal[0] === '?' && !restOf(goal).within.some(q => room[q] > 0))) continue;
-      const one = this.choose(goal, who, spot, home, had);
+      if (round >= many * (twins ? 1 : great) || (goal[0] === '?' && !restOf(goal).within.some(q => room[q] > 0))) continue;
+      // (Of what they have, no two alike if it can be helped.)
+      const one = this.choose(goal, who, spot, home, had, goal[0] === '?' ? 20 : 4);
       if (!one) continue;
       const { within } = restOf(one.type), { way, shop } = one.offer;
       if (goal[0] === '?') { keep(one, goal === '?ware' ? ['shelf', ...within] : within, ruined ? 'broken' : this.worn(one.type)); continue; }
@@ -353,7 +355,7 @@ class Lives {
     }
     // Places that are still kept go to whatever else suits that part of the room.
     if (!ruined && goals.length) for (const part in room) for (let n = 0, all = this.shuffled(SUITS[part]); room[part] > 0 && n < 6; n++) {
-      const one = this.choose(all[n % all.length], who, spot, home, had);
+      const one = this.choose(all[n % all.length], who, spot, home, had, 20);
       if (one && restOf(one.type).within.concat('shelf').includes(part)) keep(one, [part], this.worn(one.type));
     }
     const first = (list, of) => { const at = new Map(); for (const k of list) if (!at.has(k[of])) at.set(k[of], at.size); return k => at.get(k[of]); };
@@ -361,8 +363,8 @@ class Lives {
     for (const one of kept.sort((a, b) => form(a) - form(b) || word(a) - word(b))) for (;;) {
       const own = one.tool ? rest.findIndex(r => r.part === one.part && r.key === one.tool) : -1, n = own < 0 ? rest.findIndex(r => r.part === one.part) : own;
       if (n < 0) break;
-      const [{ i, by }] = rest.splice(n, 1);
-      if (this.lay(one, spot, i, { home: home.id, by, condition: one.condition })) break;
+      const [{ i, by, twin }] = rest.splice(n, 1);
+      if (this.lay(one, spot, i, { home: home.id, by, condition: one.condition }) || twin) break;
     }
   }
   worn({ tags }) {

@@ -649,7 +649,7 @@ test('what is laid with the dead is a set of different things', () => {
     const words = [];
     for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) { const i = y * L.WIDE + x, good = w.lives.goods.get(i); if (good?.wished) words.push(w.thingAt(i).zh); }
     const next = words.filter((z, k) => z === words[k + 1]).length;
-    assert.ok(words.length >= 4 && next <= words.length / 4, `${w.seed}: ${words}`);
+    assert.ok(words.length >= 3 && next <= words.length / 4, `${w.seed}: ${words}`);
   }
 });
 

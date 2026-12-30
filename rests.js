@@ -125,7 +125,7 @@ for (const { do: verb, at } of RULES) for (const key of at ?? []) (TOOLS_OF[verb
 // tiles as its people will want for their things: those are left for lives.js
 // ({ i, part, by, key }), which knows what there is to be had. Where there is a
 // great thing at the `heart`, the altar is to both sides of that.
-function layRoom(p, id, own, wants, heart, facing) {
+function layRoom(p, id, own, wants, heart, facing, great) {
   const { world } = p, house = p.houses[id], { x, y, w, h } = house, floor = new Set(), doors = [];
   house.rest = [];
   house.spare = [];
@@ -174,7 +174,7 @@ function layRoom(p, id, own, wants, heart, facing) {
   let part = heart ? 'altar' : 'table', many = Math.max(2, Math.floor(all * (goods.length ? 0.5 : 0.62)));
   for (const key of own) {
     const its = PART_OF[key] ?? 'with';
-    if (facing && heart && (key === 'mat' || RANKED.has(key))) continue;
+    if (great && heart && (key === 'mat' || RANKED.has(key))) continue;
     if (!many) break;
     if (its !== 'with') part = its;
     of(part).own.push({ key, leads: its !== 'with' || !of(part).own.length });
@@ -185,7 +185,7 @@ function layRoom(p, id, own, wants, heart, facing) {
   for (const text of goods) {
     const [goal, n = 1] = text.split('*'), tool = goal[0] === '=' && own.find(key => TOOLS_OF[goal.slice(1)]?.has(key));
     const its = goal[0] === '=' ? tool && parts.has(PART_OF[tool]) && PART_OF[tool] : restOf(goal).within.find(q => parts.has(q));
-    if (its) of(its).want += +n * (all > 30 ? 2 : 1);
+    if (its) of(its).want += +n * (all > 30 && !(heart && its === 'altar') ? 2 : 1);
   }
   for (let room = Math.max(Math.min(Math.floor(all * (all < 14 ? 0.86 : 0.78)), all - 2) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
     // (The hearth and the bed are the last to go without.)
@@ -195,29 +195,29 @@ function layRoom(p, id, own, wants, heart, facing) {
 
   const before = (depth, side) => step(hc, [facing[0] * depth + facing[1] * side, facing[1] * depth + facing[0] * side]);
   const altar = heart && parts.get('altar');
-  if (heart && facing) {
+  if (heart && great) {
     // Mats in ranks before the great thing, on both sides of the way to it.
     if (own.includes('mat')) for (let depth = 3; depth < 9; depth += 2) for (const side of [-2, 2, -4, 4]) { const n = before(depth, side); if (floor.has(n) && !edge(n)) put(n, 'mat'); }
     // Down both sides of the hall stand carved figures, or pillars.
     const rank = own.find(key => RANKED.has(key)), out = c => Math.abs((c % w - hc % w) * facing[1]) + Math.abs((Math.floor(c / w) - Math.floor(hc / w)) * facing[0]), deep = c => (c % w - hc % w) * facing[0] + (Math.floor(c / w) - Math.floor(hc / w)) * facing[1];
     if (rank) for (const c of round) if (out(c) > 4 && deep(c) > 1 && deep(c) % 2 === 0 && [1, -1].some(k => !floor.has(step(c, [facing[1] * k, facing[0] * k])))) put(c, rank);
   }
-  // The altar, from the middle outward to both sides alike.
+  // The altar, from the middle outward to both sides alike: how far a tile is from
+  // the great thing, and the tile that answers it on the other side.
+  const off = c => [c % w - hc % w, Math.floor(c / w) - Math.floor(hc / w)], across = c => { const [a, b] = off(c); return step(hc, facing[0] ? [a, -b] : [-a, b]); };
   const reserve = (c, part, by, key) => house.rest.push({ i: tile(c), part, by, key, twin: !!heart && part === 'altar' });
   if (altar) {
     parts.delete('altar');
     // (One in the midst of a hall has its things about it, and the ways to it
     // from all four sides are clear.)
-    const midst = facing && [-1, -2].every(d => floor.has(before(d, 0)));
-    const order = midst ? [[1, 1], [-1, 1], [1, 2], [-1, 2], [2, 1], [-2, 1], [2, 2], [-2, 2], [1, 3], [-1, 3]].map(([d, side]) => [before(d, side), before(d, -side)]).filter(two => two.every(c => floor.has(c) && !edge(c))).flat() : [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
+    const midst = great && [-1, -2].every(d => floor.has(before(d, 0)));
+    const all = midst ? [[1, 1], [-1, 1], [1, 2], [-1, 2], [2, 1], [-2, 1], [2, 2], [-2, 2], [1, 3], [-1, 3]].map(([d, side]) => [before(d, side), before(d, -side)]).filter(two => two.every(c => floor.has(c) && !edge(c)))
+      : round.map(c => [c, across(c)]).filter(([c, d]) => c > d && round.includes(d)).sort(([a], [b]) => Math.hypot(...off(a)) - Math.hypot(...off(b)));
     // (Alike on both sides: the first before it, the rest beside it.)
-    const kinds = [...new Set(altar.own.map(o => o.key))], fore = facing && !midst ? [before(1, -1), before(1, 1)] : [];
-    for (const key of kinds) for (let k = 0; k < 2; k++) {
-      if (fore.length && floor.has(fore[0]) && !world.thing[tile(fore[0])] && put(fore.shift(), key)) continue;
-      while (order.length && !put(order.shift(), key));
-    }
-    const kept = order.filter(c => !world.thing[tile(c)] && apart(c, hc) < 12);
-    for (const c of kept.slice(0, 2 * Math.max(altar.want, 1))) reserve(c, 'altar', tile(hc), world.thingAt(tile(hc))?.key);
+    const bare = c => floor.has(c) && !world.thing[tile(c)], pairs = all.filter(two => two.every(bare) && apart(two[0], hc) < 12);
+    if (great && !midst && [before(1, 1), before(1, -1)].every(bare)) pairs.unshift([before(1, 1), before(1, -1)]);
+    for (const key of new Set(altar.own.map(o => o.key))) while (pairs.length && !pairs.shift().map(c => put(c, key)).some(Boolean));
+    for (const two of pairs.slice(0, Math.max(altar.want, 1))) for (const c of two) reserve(c, 'altar', tile(hc), world.thingAt(tile(hc))?.key);
   }
   const held = new Set(house.rest.map(r => r.i)), free = round.filter(c => !world.thing[tile(c)] && !held.has(tile(c)));
   const list = QUARTERS.filter(q => parts.has(q)).map(q => ({ part: q, ...parts.get(q) }));

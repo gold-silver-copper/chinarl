@@ -192,7 +192,7 @@ class Builder {
     const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], calling = kind === 'home' && !has ? CALLINGS[this.callings ? this.pick(this.callings) : this.pick(Object.keys(CALLINGS))] : null;
     if (calling) (own.splice(2, 0, ...calling.has), who ??= [calling.who, this.pick(what.who)], Object.assign(this.houses[id], { who: calling.who, wants: calling.wants }));
     const wants = [...this.houses[id].wants, ...what.wants];
-    layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, back && wide > 1 && { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side]);
+    layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side], wide > 1);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;
     return { id, x, y, w, h };

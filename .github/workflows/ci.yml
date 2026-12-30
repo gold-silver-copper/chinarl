@@ -24,38 +24,27 @@ jobs:
       - run: python3 -m unittest discover -s tools/lexicon
       - run: python3 tools/lexicon/collect.py --core --folder "$RUNNER_TEMP/lexicon"
       - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
-  # The worlds of this branch, to be looked at beside those of the bake-off.
+  # The worlds of this branch, measured beside main and as they were before.
   look:
-    if: github.event_name == 'pull_request' && github.head_ref == 'ten-thousand-things'
+    if: github.event_name == 'pull_request' && github.head_ref == 'twice-the-world'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: |
-          git fetch -q --depth 1 origin refs/tags/bakeoff-d-r2
-          mkdir ../before && git archive FETCH_HEAD | tar x -C ../before
-      - name: How long a world takes, before and now
-        run: |
-          for at in ../before . ../before .; do node -e '
-            const fs = require("fs"), at = process.argv[1], out = ["glyphs.js", "scene.js", "render.js", "ui.js", "main.js"];
-            const all = [...fs.readFileSync(at + "/index.html", "utf8").matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !out.includes(f)).map(f => fs.readFileSync(at + "/" + f, "utf8")).join("\n");
-            const World = new Function(all + ";return World")(), took = [8, 77, 4021, 5, 6].map(seed => { const t = performance.now(); new World(seed); return Math.round(performance.now() - t); });
-            console.log(at, took.join(" "), "ms");' "$at"; done
-      - run: node tools/walk.mjs 8 77 4021 | tee walk.txt
-      - run: |
+          for one in "main 4a491fc95453ef7f157b81b1decb7228c2040b8c" "before 020f63cbdbb80a8362d0256fbf885dac85d8ec5e"; do set -- $one
+          git fetch -q --depth 1 origin $2
+          mkdir ../$1 && git archive FETCH_HEAD | tar x -C ../$1; done
           npm install --no-save --ignore-scripts playwright-core@1.56.1
-          node tools/shots.mjs ../before . 8 77 4021
-        if: always()
-      - name: Words in a world, before and now
-        if: always()
-        run: |
-          (cd ../before && node tools/many.mjs 9020 12) || true
-          node tools/many.mjs 9020 12
+      - run: node tools/profile.mjs 8 77 4021 5 6 | tee measured.txt
+      - run: node tools/phone.mjs ../main ../before . 8 77 4021 | tee -a measured.txt
+      - run: for at in ../before .; do node tools/journey.mjs $at 9020 9021 9022 9023 9024 9025; done | tee -a measured.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: look
           path: |
+            measured.txt
             walk.txt
             shots/
   atlas:

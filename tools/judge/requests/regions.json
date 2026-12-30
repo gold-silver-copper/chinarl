@@ -1,20 +1,35 @@
 {
- "ref": "main",
+ "ref": "bakeoff-b-r2",
  "seeds": [
-  287009,
-  904390,
-  28293,
-  325264
+  453740,
+  552344,
+  119482,
+  529202,
+  992551,
+  131236,
+  232172,
+  180561,
+  790090,
+  557025,
+  251359,
+  275169,
+  285764,
+  205225,
+  374158,
+  713526,
+  172916,
+  208359,
+  771847,
+  859972,
+  225000,
+  229610,
+  962620,
+  78762
  ],
- "roll": 3,
- "domains": "cloth,metal,food",
- "extra": [
-  "judge/fakes/main.js",
-  "regions/strew.js",
-  "regions/lands.js"
- ],
+ "roll": 399838,
+ "domains": "cloth,metal,food,drinks",
  "evidence": {
-  "ref": "bakeoff-evidence-v2",
-  "path": "tools/evidence/words.tsv"
+  "ref": "bakeoff-judge-v1-drinks",
+  "path": "tools/judge/requests/words-drinks.tsv"
  }
 }

@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'every-craft-*']
   pull_request:
 permissions:
   contents: read
@@ -26,13 +26,13 @@ jobs:
       - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
   # The worlds of this branch, measured beside main and as they were before.
   look:
-    if: github.event_name == 'pull_request' && github.head_ref == 'twice-the-world'
+    if: startsWith(github.head_ref || github.ref_name, 'every-craft')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: |
-          for one in "main 4a491fc95453ef7f157b81b1decb7228c2040b8c" "before 020f63cbdbb80a8362d0256fbf885dac85d8ec5e"; do set -- $one
+          for one in "main 4a491fc95453ef7f157b81b1decb7228c2040b8c" "before 3643c7857a91379f1984061bca3bf6b62a78cf9b"; do set -- $one
           git fetch -q --depth 1 origin $2
           mkdir ../$1 && git archive FETCH_HEAD | tar x -C ../$1; done
           npm install --no-save --ignore-scripts playwright-core@1.56.1

@@ -7,14 +7,15 @@ const read = file => readFileSync(`${folder}/${file}`, 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"']+)"/g)].map(m => m[1]);
 const skip = ['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'];
 const G = new Function(`${[...scripts.filter(file => !skip.includes(file)), 'cedict.js'].map(read).join('\n')}
-;return ({ World, LEDGER, WIDE, drawnAs, THINGS, HIST })`)();
+;return ({ World, LEDGER, WIDE, DEEP, drawnAs, THINGS, HIST })`)();
 const { yields, steps } = G.LEDGER.rules, near = ([a, b], [c, d]) => Math.abs(a - c) + Math.abs(b - d) <= 3;
 const every = {}, tally = (all, key, by = 1) => all[key] = (all[key] ?? 0) + by;
 
 // What of a trace is not to be seen on the map.
 function wrong(world, trace) {
   const shows = ([x, y]) => { const t = world.tile(x, y); return t && (t.on?.zh ?? G.drawnAs(world.seed, t.ground, x, y)); };
-  if (!trace.materials.every(m => yields[m.word]?.includes(shows(m.at)))) return 'material';
+  const gone = trace.materials.find(m => !yields[m.word]?.includes(shows(m.at)));
+  if (gone) return `${gone.word} is ${shows(gone.at)}`;
   for (const step of trace.steps) {
     let seen = false;
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) seen ||= steps[step.do].at.includes(shows([step.at[0] + dx, step.at[1] + dy]));
@@ -44,7 +45,7 @@ for (const seed of seeds) {
     }
     if (domain !== 'drinks') continue;
     if (!trace.unknown) (every[word] ??= [0, 0])[0]++;
-    const kind = world.places.houses[world.house[id]]?.kind ?? (at[1] >= 480 ? 'below' : 'outdoors');
+    const kind = world.places.houses[world.house[id]]?.kind ?? (at[1] >= G.DEEP ? 'below' : 'outdoors');
     tally(houses[kind] ??= {}, word);
     if (trace.steps?.length && trace.routes.length > 1 && spots.length < 4) spots.push([word, at, kind, trace.steps.map(s => s.do + s.in).join('>'), trace.routes.length]);
   }

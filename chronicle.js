@@ -145,9 +145,9 @@ const HIST = (() => {
   }
   // Which kinds of house use which goods. What no row names is used anywhere.
   const use = new Map(PAST.use.flatMap(([kinds, words]) => kinds.split('|').map(kind => [kind, words.split('|')])));
-  const used = new Set([...use.values()].flat());
+  const used = new Set([...use.values()].flat()), buys = new Set(PAST.use.filter(row => row[2]).flatMap(([kinds]) => kinds.split('|')));
   return {
-    word, made, solver, use, used, yields, yieldedBy, raw, srcOf, byGlyph, domainGlyph, groundCh, keyOf, ensure,
+    word, made, solver, use, used, buys, yields, yieldedBy, raw, srcOf, byGlyph, domainGlyph, groundCh, keyOf, ensure,
     need: needList, tok: PAST.tok, rules: { yields: ruleYields, steps: ruleSteps },
   };
 })();
@@ -271,7 +271,7 @@ function tellPast(world) {
     const i = y * W + x;
     if (world.thing[i] || gates.has(i) || world.places.links.has(i) || world.standing(x, y)) return false;
     if (world.me && world.me.x === x && world.me.y === y) return false;
-    if (!world.open('me', x, y) || HIST.groundCh.has(shows(x, y))) return false;
+    if (!world.open('me', x, y) || HIST.yieldedBy.has(shows(x, y))) return false;
     return true;
   }
   function canSet(x, y, key) {
@@ -594,6 +594,15 @@ function tellPast(world) {
     }
     return best && best.info;
   }
+  // What stands in a house for use was made somewhere about, if it could be.
+  for (const site of sites) for (const name of site.make) {
+    if (!HIST.used.has(name) || [...site.shops.keys()].some(other => HIST.word.get(other).glyph === HIST.word.get(name).glyph && HIST.used.has(other))) continue;
+    const stands = tilesOf(site, HIST.word.get(name).glyph).some(([x, y]) => {
+      const i = y * W + x, thing = world.thingAt(i);
+      return world.house[i] && thing && PAST.k[thing.key] !== '' && !draft.has(i) && !held.has(i) && fits(name, x, y);
+    });
+    if (stands) buildShop(site, name);
+  }
   const explained = [];
   for (const site of sites) for (const name of site.shops.keys()) explained.push({ site, name, n: site.shops.get(name).chain.length });
   explained.sort((a, b) => a.n - b.n || (a.name < b.name ? -1 : a.name > b.name ? 1 : a.site.n - b.site.n));
@@ -743,9 +752,10 @@ function tellPast(world) {
     }
   }
   // Every kind of house in turn is given what its people use: what is made
-  // about them, or else what a road brings from the nearest that makes it.
+  // about them, and to those who buy, what a road brings from the nearest that
+  // makes it. What they have least of comes first.
   budget = Math.max(budget, 0) + HIST.used.size * 3;
-  const turns = new Map(), users = [];
+  const turns = new Map(), users = [], given = new Map();
   world.places.houses.forEach((h, id) => {
     const site = h && HIST.use.has(h.kind) && sites.find(s => !s.under && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h);
     if (!site) return;
@@ -755,16 +765,19 @@ function tellPast(world) {
   });
   const makerNear = (name, to) => sites.filter(s => !s.under && s.make.includes(name)).sort((a, b) => manh(a.gate, to.gate) - manh(b.gate, to.gate) || a.n - b.n)[0];
   for (const { h, id, site } of users.sort((a, b) => a.turn - b.turn || a.id - b.id)) {
-    const own = [], far = [];
-    for (const name of HIST.use.get(h.kind)) (site.make.includes(name) ? own : far).push([hash(seed, 17, id, HIST.word.get(name).i), name]);
+    const had = name => given.get(h.kind + name) ?? 0, roll = name => hash(seed, 17, id, HIST.word.get(name).i);
+    const all = HIST.use.get(h.kind).slice().sort((a, b) => had(a) - had(b) || roll(a) - roll(b));
+    const own = all.filter(name => site.make.includes(name)), far = HIST.buys.has(h.kind) ? all.filter(name => !own.includes(name)).slice(0, 3) : [];
     let left = 2;
-    for (const [, name] of [...own.sort((a, b) => a[0] - b[0]), ...far.sort((a, b) => a[0] - b[0]).slice(0, 3)]) {
+    for (const name of [...own.slice(0, 1), ...far, ...own.slice(1)]) {
       if (!left || budget <= 0) break;
       const from = makerNear(name, site), key = HIST.keyOf(HIST.word.get(name).glyph);
       let dest = null;
       for (let y = h.y; y < h.y + h.h && !dest; y++) for (let x = h.x; x < h.x + h.w && !dest; x++) if (world.house[y * W + x] === id && canSet(x, y, key)) dest = [x, y];
       if (!from || !dest) continue;
-      if (own.some(o => o[1] === name) ? placeProduct(site, name, condOf(site, name), dest, null, false, false) : placeFar(from, name, condOf(from, name), site, null, false, dest)) left--;
+      if (!(own.includes(name) ? placeProduct(site, name, condOf(site, name), dest, null, false, false) : placeFar(from, name, condOf(from, name), site, null, false, dest))) continue;
+      given.set(h.kind + name, had(name) + 1);
+      left--;
     }
   }
   const homes = [];

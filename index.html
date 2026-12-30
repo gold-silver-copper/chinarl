@@ -12,6 +12,32 @@
   <div id="ui"></div>
   <canvas id="atlas" hidden></canvas>
   <div id="making"><b lang="zh">开天辟地</b>A world is being made</div>
+  <script>
+    // An error from a local script may reach the window without its message.
+    // Catch it at the callback instead, while its stack is still there.
+    function wrong(error, restart = false) {
+      const text = [error?.message ?? String(error), error?.stack].filter(Boolean).join('\n');
+      console.error(text);
+      let note = document.getElementById('wrong');
+      if (!note) {
+        note = document.createElement('pre');
+        note.id = 'wrong';
+        note.style.overflow = 'auto';
+        note.onclick = () => note.remove();
+        document.body.append(note);
+      }
+      if (restart) note.onclick = () => { location.hash = ''; location.reload(); };
+      note.append(`${text}\n\nTap to ${restart ? 'start anew' : 'dismiss'}.\n`);
+    }
+    function guard(f, restart = false) {
+      return (...args) => { try { return f(...args); } catch (e) { wrong(e, restart); } };
+    }
+    addEventListener('error', e => {
+      if (e.target === window) wrong(e.error ?? e.message);
+      else wrong(`Could not load ${e.target.src || e.target.href || e.target.tagName}`);
+    }, true);
+    addEventListener('unhandledrejection', e => wrong(e.reason));
+  </script>
   <!-- Plain scripts, so that the page opens from a folder with no server. -->
   <script src="matter.js"></script>
   <script src="catalogue.js"></script>

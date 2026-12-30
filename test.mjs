@@ -463,7 +463,7 @@ test('the tour shows many different places', () => {
 // ------------------------------------------------------------ cloth, metal and food
 
 const L = new Function(`${source}
-;return { LEDGER, TYPES, LEXICON, RULES, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
+;return { LEDGER, TYPES, LEXICON, RULES, KINDS_, GROUPS, answers, is, regionAt, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS, RESTS, QUARTERS, HOUSES, GROUND, KEY_OF, restOf }`)();
 const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood', 'hides', 'paper', 'stone', 'medicine', 'dyes'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
@@ -754,4 +754,91 @@ test('kilns show the ware that is theirs alone, and stand whole on dry ground', 
     for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) if (w.tile(x, y).thing === 'kiln' && !w.tile(x, y).house) kilns++;
     assert.ok(kilns >= (s.plan === 'dragon' ? 12 : 3), `${w.seed}: ${s.en} (${s.plan}) has ${kilns} kilns`);
   }
+});
+
+// ------------------------------------------------------------ what a thing is
+
+const called = (of, zh) => of.TYPES.filter(t => t.key && of.THING[t.key].zh === zh);
+// As it was once: a thing was of every group of every tag that it had, whatever
+// part the tag played.
+const once = Object.create(null);
+for (const [group, ...all] of [...L.KINDS_.trim().split('\n')].map(l => l.trim().split(/\s+/))) for (const t of all.slice(0, all.includes('on') ? all.indexOf('on') : undefined)) (once[t.replace('.', '')] ??= []).push(group);
+const formerly = type => { const all = new Set(type.base); for (const t of all) for (const g of once[t] ?? []) all.add(g); return all; };
+
+test('a thing is of the groups of what it is, not of all that it is called', () => {
+  const every = (zh, f) => { const all = called(L, zh); assert.ok(all.length, zh); for (const type of all) f(type); };
+  const none = (zh, ...groups) => every(zh, type => { for (const g of groups) assert.ok(!type.groups.has(g), `${zh} (${type.base.join('.')}) is ${g}`); });
+  const both = (zh, ...groups) => every(zh, type => { for (const g of groups) assert.ok(type.groups.has(g), `${zh} (${type.base.join('.')}) is not ${g}`); });
+  const banned = (type, kind) => L.LIFE[kind].all[2].some(what => L.is(type, what));
+  none('蹴鞠', 'cooked', 'fresh', 'kept');
+  every('蹴鞠', type => { assert.equal(type.tells.keeps, undefined); assert.ok(!L.answers('?cooked').includes(type) && !L.answers('?fruit').includes(type) && !L.answers('?cake').includes(type)); });
+  none('兔毫', 'flesh');
+  every('兔毫', type => assert.ok(!banned(type, 'monastery')));
+  none('荠菜', 'linen');
+  both('荠菜', 'kept');
+  for (const type of L.TYPES.filter(t => t.base.includes('purse') && ['veg', 'soup'].includes(t.form))) assert.ok(!type.groups.has('linen') && (type.groups.has('kept') || type.groups.has('cooked')), type.base.join('.'));
+  none('簸箕', 'dressing');
+  none('酱缸', 'kept');
+  for (const zh of ['茶饼', '蜡茶', '龙团', '茶砖']) (none(zh, 'cooked', 'meatless'), every(zh, type => assert.ok(!['cake', 'brick'].some(what => L.is(type, what)), zh)));
+  // And no farther than that.
+  both('包子', 'cooked');
+  both('元宵', 'cooked', 'fresh');
+  both('馄饨', 'cooked', 'fresh');
+  both('荷包', 'linen');
+  both('纨扇', 'dressing');
+  both('兔肉', 'flesh');
+  every('兔肉', type => assert.ok(banned(type, 'monastery')));
+  // (By the old rule these are wrong, or this would prove nothing.)
+  assert.ok(called(L, '蹴鞠').every(t => formerly(t).has('cooked') && formerly(t).has('fresh')));
+  assert.ok(called(L, '荠菜').every(t => formerly(t).has('linen')));
+  assert.ok(called(L, '簸箕').every(t => formerly(t).has('dressing')) && called(L, '酱缸').every(t => formerly(t).has('kept')));
+  assert.ok(formerly({ base: ['brush', 'hare'] }).has('flesh'));
+});
+
+test('what a thing is called makes no difference to what it is', () => {
+  const renamed = Object.entries({ '蹴鞠*鞠': '荷包*荷', '箸 ': '年糕', '簸箕 ': '纨扇', '荠菜*荠': '手帕*手' }).reduce((text, [head, to]) => {
+    const line = text.split('\n').find(l => l.trimStart().startsWith(head) && l.trim().split(/\s+/).length === 5), [was, , , ...rest] = line.trim().split(/\s+/);
+    return text.replace(line, `  ${was.split('*')[0]}:${to} mà another_name ${rest.join(' ')}`);
+  }, source);
+  const M = new Function(`${renamed}\n;return { TYPES, THING, LIFE, LEXICON, is }`)(), of = X => Object.fromEntries(X.TYPES.map(t => [t.base.join('.'), t]));
+  const [here, there] = [of(L), of(M)];
+  assert.equal(M.THING['蹴鞠'].zh, '荷包');
+  assert.deepEqual(Object.keys(here), Object.keys(there));
+  for (const id in here) {
+    const [a, b] = [here[id], there[id]];
+    assert.deepEqual([...a.groups], [...b.groups], id);
+    assert.deepEqual([a.tells, a.dear, a.color, a.key], [b.tells, b.dear, b.color, b.key], id);
+    for (const kind in L.LIFE) for (const k of [1, 2]) assert.equal(L.LIFE[kind].all[k]?.some(w => L.is(a, w)), M.LIFE[kind].all[k]?.some(w => M.is(b, w)), `${kind}: ${id}`);
+  }
+  for (const key in L.LEXICON) assert.equal(L.LEXICON[key].id, M.LEXICON[key].id, key);
+});
+
+test('a group is of one domain, or it is said why not', () => {
+  const home = { arms: 'metal', bedding: 'cloth', brewing: 'food', combed: 'cloth', comfort: 'metal', common: 'wood', fine: 'wood', tone: 'wood', cooked: 'food', cookware: 'metal', crockery: 'ceramics', done: 'food', dressing: 'wood', drying: 'food', everyday: 'metal', flesh: 'food', fresh: 'food', household: 'paper', kept: 'food', licence: 'paper', linen: 'cloth', meatless: 'food', ownwine: 'drinks', patterned: 'cloth', plant: 'cloth', shade: 'dyes', staple: 'food', sweet: 'food', unground: 'medicine', wear: 'cloth', wildveg: 'food' };
+  const also = {
+    arms: 'wood hides',                               // staves, crossbows and bows
+    cookware: 'food',                                 // steamers are among the kitchen's words
+    crockery: 'food drinks metal wood cloth',         // pots by what is kept, brewed, washed or dyed in them
+    done: 'drinks',                                   // wine is aged as meat is salted
+    dressing: 'hides paper dyes cloth',               // fans of feather, paper and silk, and paint for the face
+    everyday: 'food drinks ceramics wood cloth',      // what everybody needs is of every craft
+    fresh: 'drinks',                                  // a drink is for the day that it is made
+    kept: 'drinks',                                   // tea keeps
+    plant: 'dyes',                                    // hemp cloth by the name of its shade
+    wear: 'hides wood',                               // belts and boots of leather, hats of bamboo
+  };
+  const wrong = new Set();
+  for (const type of L.TYPES) if (type.key) for (const group of type.groups) {
+    const { domain } = L.LEXICON[type.key];
+    // (`ware` is whatever a shop sells.)
+    if (group !== 'ware' && domain !== home[group] && !also[group]?.split(' ').includes(domain)) wrong.add(`${L.THING[type.key].zh} (${domain}) is ${group}`);
+  }
+  assert.deepEqual([...wrong], []);
+  for (const group in L.GROUPS) assert.ok(group === 'ware' || home[group], group);
+});
+
+test('no rule takes in what it has made', () => {
+  const again = new Set();
+  for (const type of L.TYPES) for (const { rule } of type.ways) if (rule.needs[0].fits(type)) again.add(`${rule.do}: ${type.base.join('.')}`);
+  assert.deepEqual([...again], []);
 });

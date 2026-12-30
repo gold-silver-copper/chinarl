@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 const [folder, ...seeds] = process.argv.slice(2), read = f => readFileSync(resolve(folder, f), 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f));
 const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, DEEP, WAYS }`)(), W = G.WIDE, shares = [0.25, 0.5, 0.75, 0.9], steps = [100, 250, 500, 1000, 2000, 4000];
-const sum = { at: shares.map(() => []), after: steps.map(() => []), words: [], things: [], places: [], full: [], homes: [] };
+const sum = { at: shares.map(() => []), after: steps.map(() => []), words: [], things: [], places: [], full: [], homes: [] }, kinds = { altar: [], bath: [], monastery: [], nunnery: [], shrine: [] }, held_ = {};
 for (const seed of seeds.map(Number)) {
   const w = new G.World(seed), words = new Map(), places = w.places.sites.filter(s => !s.under), size = w.thing.length;
   for (const [i] of w.lives.goods) if (i < W * G.DEEP) words.set(i, w.thingAt(i).zh);
@@ -26,6 +26,12 @@ for (const seed of seeds.map(Number)) {
   sum.full.push(100 * held[0] / floor[0]);
   sum.homes.push(100 * held[1] / floor[1]);
   const open = Uint8Array.from({ length: size }, (_, i) => i < W * G.DEEP && w.open('me', i % W, Math.floor(i / W)) ? 1 : 0);
+  // What there is at an altar, a bath, a monastery.
+  for (const kind in kinds) {
+    let many = 0;
+    for (const [i, { lot }] of w.lives.goods) if (w.lives.spotAt(i % W, Math.floor(i / W)).site.kind === kind) (many++, (held_[kind] ??= {})[w.thingAt(i).zh] = (held_[kind][w.thingAt(i).zh] ?? 0) + 1);
+    kinds[kind].push(many);
+  }
   const starts = [w.me.y * W + w.me.x, ...[7, 19, 31].map(k => { const s = places[k % places.length], [x, y] = w.near(s.mx, s.my); return y * W + x; })];
   for (const start of starts) {
     const left = new Set(places), met = new Set(), curve = [];
@@ -59,3 +65,4 @@ const mid = list => list.sort((a, b) => a - b)[list.length >> 1], mean = list =>
 console.log(`${folder}: places ${mean(sum.places)}, words ${mean(sum.words)}, things ${mean(sum.things)}; things to 100 tiles of floor ${mean(sum.full)}, in homes ${mean(sum.homes)}`);
 console.log(`steps to meet ${shares.map((p, k) => `${p * 100}%: ${mid(sum.at[k])}`).join(', ')}`);
 console.log(`met after ${steps.map((n, k) => `${n}: ${Math.round(100 * mid(sum.after[k]))}%`).join(', ')}`);
+for (const kind in kinds) console.log(`goods at ${kind}: ${mean(kinds[kind])} a world: ${Object.entries(held_[kind] ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 30).map(e => e.join('')).join(' ')}`);

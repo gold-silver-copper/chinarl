@@ -152,10 +152,10 @@ const HOUSES = Object.fromEntries(rows(`
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       silkworm,silkworm,mat,=养*4,?basket
   reelery     tiles,thatch        -         -              -                           weaver                             缫车,stove,缫车,=缫*2,=练,=煮,?cocoon*2
   dyeworks    tiles,thatch        -         -              city                        dyer                               dye,dye,盆,dye,=染*4,=浸,=漂,=沤,?shade*2
-  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze
+  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,writing_brush,clayware,jar,=拉,=烧*7,=捏,?glaze
   chinashop   tiles               porcelain -              city                        merchant                           shelf,table,porcelain,shelf,?chinaware*6,?crock.vase*2,?crock.plate,?crock.bowl,?crock.teabowl,?clayfigure
   brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
-  teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
+  teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?teawhisk,?cake,?snack,?bread,?nut,?fruit
   roastery    tiles,thatch        -         -              -                           farmer                             茶焙,甑,stove,碾,creel,~tea,=焙*3,=蒸*3,=碾,?tea.bud
   papermill   tiles,thatch        -         -              city,village                farmer                             mortar,竹帘,桶,竹帘,=抄*7,?oilpaper
   inkshop     tiles               ink       -              city                        scholar                            模子,ink,shelf,writing_brush,table,=压*2,?brush*2,?inkstone*2,?notepaper*2,?paperweight,?sealpaste,?rubbing,?painting
@@ -164,7 +164,7 @@ const HOUSES = Object.fromEntries(rows(`
   basketry    thatch              -         -              city,town,village           elder,nurse                        柴刀,mat,bench,=编*5,=削*2,=糊*2,?rope
   carpenter   tiles,thatch        -         -              city,town,village           木,woodcutter                      saw,timber,axe,chisel,桶,=锯*7,=雕*2,=造,=涂*2
   boatyard    tiles,thatch        -         boats          harbour                     boatman                            boat,saw,timber,?boatgear*3,?pole.punt,~boat,?sail,?rope
-  fishhouse   tiles,thatch        -         boats          harbour                     fisher                             砧板,mat,瓮,creel,~boat,=晒*2,=腌*2,?basket.hand,?catch,?net,?fish,?tool.fishhook
+  fishhouse   tiles,thatch        -         boats          harbour                     fisher                             砧板,mat,瓮,creel,~boat,=晒*2,=腌*2,?basket.hand,?net,?fish,?tool.fishhook
   saltern     tiles,thatch        -         -              -                           farmer                             stove,stove,~boat,?salt.sea*3,?brine,?fuel,?porridge
   granary     tiles,thatch        -         -              city,village                cat,farmer                         granary,granary,scales,granary,?grain*2,?paddy*2,?pulse,?sack
   kitchen     tiles               -         kitchen        city                        cook                               stove,砧板,stove,蒸笼,鏊子,?cooked*5,?kept*2,?crockery*2,?cookware*2
@@ -180,7 +180,7 @@ const HOUSES = Object.fromEntries(rows(`
   oilshop     tiles,thatch        -         -              city,town                   merchant                           榨,scales,碾,shelf,=榨*3,?soysauce,?vinegar,?seed
   hatter      tiles               -         -              city,town                   裁                                 剪刀,柜,shelf,=缝*2,?hat*2,?hat.conical,?clogs,?shoe*2,?boot.leather,?belt.leather
   umbrellas   tiles               伞        -              city,town                   woman                              shelf,柜,shelf,?umbrella*4,?fan*2,?fanleaf,?toy.kite
-  jeweller    tiles               珠        -              city                        merchant                           碾,柜,shelf,珠,=琢*4,?jadeware*2,?pearl,?coral,+3,?jewel*3,?mirror
+  jeweller    tiles               珠        -              city                        merchant                           解玉砂,柜,shelf,珠,=琢*4,?jadeware*2,?pearl,?coral,+3,?jewel*3,?mirror
   bank        tiles               -         -              city                        账                                 柜,算,scales,table,+3,?writing.accounts,?papernote,?coin,?ingot.silver*2,?ingot.gold
   pawnshop    tiles               -         -              city,town                   账,beggar                          柜,shelf,瓶,+2,?writing.pawn,?coin,?wear*2,?jadeware,?mirror,?weapon
   instruments tiles               琵        -              city                        乐                                 shelf,zither,琵,drum,?music*5,?ocarina,?drum,?gong,?cymbals,?string,?handbell

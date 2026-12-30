@@ -5,17 +5,34 @@
 // rule loose on whatever it fits until nothing new comes; a type that no
 // attested word is true of is never made.
 
-// The groups that a tag is one of, and they of others.
-const IMPLIED = {};
-for (const [group, ...all] of rows(KINDS_)) for (const tag of all) (IMPLIED[tag] ??= []).push(group);
+// The groups that a thing is of follow from what it is (KINDS_): from its form, or
+// from a quality of it if its form is one of those that the quality counts on.
+const GROUPS = Object.fromEntries(rows(KINDS_).map(([name, ...all]) => {
+  const at = all.indexOf('on'), of = at < 0 ? all : all.slice(0, at);
+  return [name, { forms: of.filter(t => t[0] !== '.'), qualities: new Set(of.filter(t => t[0] === '.').map(t => t.slice(1))), on: at < 0 ? null : all.slice(at + 1) }];
+}));
+function groupsOf(form, qualities) {
+  const out = new Set(), among = names => names.some(n => n === form || out.has(n));
+  // (A group may be of other groups, so until there are no more.)
+  for (let many = -1; many < out.size;) {
+    many = out.size;
+    for (const name in GROUPS) {
+      const { forms, qualities: some, on } = GROUPS[name];
+      if (!out.has(name) && (among(forms) || (qualities.some(q => some.has(q)) && (!on || among(on))))) out.add(name);
+    }
+  }
+  return out;
+}
+// Whether a thing is what a word says: a form or a group by its name, a quality
+// with a dot before it.
+const is = ({ form, base, groups }, what) => what[0] === '.' ? base.indexOf(what.slice(1)) > 0 : form === what || groups.has(what);
 
 // What is asked of a thing: `cloth.silk.!dyed`. `^` before it says that what it
 // is made of is handed down as well (a dye gives its colour, meat its name).
 // What comes first is a form or a group: bamboo is not bamboo shoots.
-const GROUPS = new Set(Object.values(IMPLIED).flat());
 function pattern(text) {
   const tags = text.replace('^', '').split('.'), not = tags.filter(t => t[0] === '!').map(t => t.slice(1)), all = tags.filter(t => t[0] !== '!');
-  return { lends: text[0] === '^', types: [], fits: type => (type.form === all[0] || GROUPS.has(all[0]) || all[0][0] === '~') && all.every(t => type.tags.has(t)) && !not.some(t => type.tags.has(t)) };
+  return { lends: text[0] === '^', types: [], fits: type => (type.form === all[0] || type.groups.has(all[0]) || all[0][0] === '~') && all.every(t => type.tags.has(t)) && !not.some(t => type.tags.has(t)) };
 }
 
 const RULES = rows(WORKS_).flatMap(([verb, done, at, needs, makes, art]) => (needs.includes('+') ? [needs] : needs.split('/')).map(need => ({
@@ -33,8 +50,11 @@ RULES.forEach((rule, n) => rule.n = n);
 // than one for its stuff as well, and that less than one for what was done to it:
 // what is salted is 咸肉 before it is 猪肉.
 const SAID = new Map(), KEY_OF = new Map();
-const telling = tag => IMPLIED[tag]?.some(g => g === 'done' || g === 'patterned') ? 1.2 : GROUPS.has(tag) ? 0.9 : 1;
-Object.entries(LEXICON).forEach(([key, { tags }]) => {
+const telling = tag => GROUPS.done.qualities.has(tag) || GROUPS.patterned.qualities.has(tag) ? 1.2 : GROUPS[tag] ? 0.9 : 1;
+Object.entries(LEXICON).forEach(([key, of]) => {
+  const { tags } = of;
+  // (A number of its own, whatever it is called: what a country likes hangs on it.)
+  of.id = [...tags.join('.')].reduce((n, c) => Math.imul(n, 31) + c.charCodeAt(0) | 0, 7);
   if (!SAID.has(tags[0])) SAID.set(tags[0], []);
   SAID.get(tags[0]).push({ key, tags, says: tags.reduce((n, t) => n + telling(t), 0) });
   KEY_OF.set(THING[key].zh, key);
@@ -49,9 +69,8 @@ const TYPES = [], TYPE_OF = new Map(), sum = (list, of) => list.reduce((n, e) =>
 function type_(form, tags) {
   const base = [form, ...[...new Set(tags)].filter(t => t !== form).sort()], id = base.join('.');
   if (!TYPE_OF.has(id)) {
-    const all = new Set(base);
-    for (const tag of all) for (const group of IMPLIED[tag] ?? []) all.add(group);
-    TYPE_OF.set(id, { form, base, tags: all, key: wordFor(form, all), ways: [], raw: [], dear: 0 });
+    const groups = groupsOf(form, base.slice(1)), all = new Set([...base, ...groups]);
+    TYPE_OF.set(id, { form, base, groups, tags: all, key: wordFor(form, all), ways: [], raw: [], dear: 0 });
   }
   return TYPE_OF.get(id);
 }
@@ -93,16 +112,16 @@ for (const type of TYPES) {
   const { tags, ways, key } = type;
   if (key) BY_KEY.set(key, [...(BY_KEY.get(key) ?? []), type]);
   const art = ways.length ? Math.min(...ways.map(w => w.rule.art)) : 0;
-  type.dear = clamp(sum(Object.keys(VALUE), t => tags.has(t) ? VALUE[t] : 0) + Math.max(0, art - 1), 0, 5);
-  type.color = tint([...tags]);
+  type.dear = clamp(sum(Object.keys(VALUE), t => is(type, t) ? VALUE[t] : 0) + Math.max(0, art - 1), 0, 5);
+  type.color = tint(type.base);
   type.tells = { dear: type.dear };
-  const warm = Math.max(0, ...Object.keys(WARM).map(t => tags.has(t) ? WARM[t] : 0));
-  if (warm && (tags.has('wear') || tags.has('bedding') || tags.has('cloth') || tags.has('felt'))) type.tells.warm = warm;
-  if (tags.has('fresh')) type.tells.keeps = 'a day';
-  else if (tags.has('dried') || tags.has('salted') || tags.has('pickle') || tags.has('smoked') || tags.has('honeyed')) type.tells.keeps = 'months';
-  if (tags.has('steel')) type.tells.edge = tags.has('hundred') ? 3 : 2;
+  const warm = Math.max(0, ...Object.keys(WARM).map(t => is(type, t) ? WARM[t] : 0));
+  if (warm && ['wear', 'bedding', 'cloth', 'felt'].some(t => is(type, t))) type.tells.warm = warm;
+  if (is(type, 'fresh')) type.tells.keeps = 'a day';
+  else if (['.dried', '.salted', 'pickle', '.smoked', '.honeyed'].some(t => is(type, t))) type.tells.keeps = 'months';
+  if (is(type, '.steel')) type.tells.edge = is(type, '.hundred') ? 3 : 2;
 }
-for (const all of BY_KEY.values()) for (const type of all) type.share = all.length ** -0.8 * Object.keys(OFTEN).reduce((n, t) => type.tags.has(t) ? n * OFTEN[t] : n, 1);
+for (const all of BY_KEY.values()) for (const type of all) type.share = all.length ** -0.8 * Object.keys(OFTEN).reduce((n, t) => is(type, t) ? n * OFTEN[t] : n, 1);
 
 // The domain of a thing on the map: that of its word, or of what grows.
 const WILDS = new Map(rows(WILD_).flatMap(([domain, ...keys]) => keys.map(k => [k, domain])));

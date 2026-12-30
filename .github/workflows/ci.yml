@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          for one in "main 4a491fc95453ef7f157b81b1decb7228c2040b8c" "before 3643c7857a91379f1984061bca3bf6b62a78cf9b"; do set -- $one
+          for one in "main 4a491fc95453ef7f157b81b1decb7228c2040b8c" "before a885783207b9498242a59cfa23036b6ced79cbbb"; do set -- $one
           git fetch -q --depth 1 origin $2
           mkdir ../$1 && git archive FETCH_HEAD | tar x -C ../$1; done
           npm install --no-save --ignore-scripts playwright-core@1.56.1

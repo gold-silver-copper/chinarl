@@ -43,7 +43,7 @@ const SOURCES_ = `
   // For what the work is done with.
   陶土   clay                 clay                clay
   细沙   fine_sand            sand                sand,beach,desert,dune
-  白土   white_clay           clay.porcelain      karst,scree
+  白土   white_clay           clay.porcelain      scree,hill
   回青   imported_blue        pigment.cobalt      desert,dune
   石头   boulders             boulder             boulder
   竹子   bamboo               bamboo              bamboo,篁
@@ -92,7 +92,7 @@ const SOURCES_ = `
   芹菜   celery               veg.celery          芹
   莴苣   lettuce              veg.lettuce         莴
   苋菜   amaranth             veg.amaranth        苋
-  葵     mallow               veg.mallow          sunflower
+  葵     mallow               veg.mallow          mallow
   瓠子   gourds               veg.gourd           瓠
   芋头   taro                 root.taro           芋
   莲藕   lotus_root           root.lotus          藕,lotus
@@ -164,6 +164,9 @@ const SOURCES_ = `
   珠母   pearl_oysters        oyster              reef
   珊瑚   coral                coral               珊
   煤炭   coal                 coalstone           coal
+  石头   sulphur-bearing_stone sulphurstone       coal
+  杨梅   bayberry_bark        bayberrybark        bayberry
+  杨梅   bayberries           fruit.bayberry      bayberry
   桑树   mulberry_wood        wood.mulberrywood   mulberry
   硝石   saltpetre            saltpetre           alkali
   赭石   ochre                pigment.ochre       iron
@@ -207,7 +210,6 @@ const SOURCES_ = `
   苦楝子 chinaberry_seeds     drug.chinaberry     楝
   枳实   unripe_citron        drug.citron         橼
   紫菀   aster_root           drug.rooted.aster   菀
-  檀香   sandalwood           drug.sandal         sandalwood
   大腹皮 betel_husk           drug.bark.betelhusk 槟
   朴硝   mirabilite           drug.mirabilite     alkali
 `;
@@ -258,7 +260,7 @@ const WORKS_ = `
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+^dyestuff         cloth.clamped.dyed.-tabby                                         3
   漂     bleached      盆         cloth.plant.tabby.!dyed                  cloth.white.dyed                                                  1
   绣     embroidered   绷子       cloth.satin/cloth.gauze.!dyed            cloth.embroidered.-satin.-gauze                                                 2
-  涂     oiled         桶         cloth.hemp.tabby.!dyed+oil               oilcloth                                                          1
+  涂      oiled         桶          cloth.hemp.tabby.!dyed+tungoil           oilcloth                                                          1
   涂     lacquered     桶         cloth.hemp.tabby.!dyed+lacquer           lacquercloth                                                      2
   // Cut and sewn.
   缝     sewn          剪刀       cloth.plant.tabby.!patterned             garment.shirt/garment.trousers/garment.skirt/curtain/quilt        1
@@ -288,7 +290,7 @@ const WORKS_ = `
   缝     sewn          剪刀       cloth.brocade.yellow                     garment.robe.~king                                                3
   缝     sewn          剪刀       cloth.embroidered                        shoe/purse/curtain/toy/garment.stole.~bride/garment.robe.~court  2
   缝     sewn          剪刀       cloth.tabby.dyed.!white                  banner/streamer.~temple/banner.~inn                               1
-  缝     sewn          剪刀       cloth.silk.tabby.!dyed+bamboo            fan                                                               2
+  缝      sewn          剪刀         cloth.silk.tabby.!dyed.!waste+bamboo     fan                                                               2
   缝     sewn          剪刀       felt                                     hat/hat.brim/boot/tent.~steppe                                    1
   缝     sewn          剪刀       fur                                      garment.fur                                                       2
   裁     cut           剪刀       cloth.plant.tabby.!dyed                  scrap                                                             1
@@ -470,29 +472,36 @@ const WORKS_ = `
   雕     carved        chisel     wood.sandalwood                          music.clapper                                                     1
   涂     lacquered     桶         wood.common+lacquer                      lacquerware/lacquerware.box/lacquerware.tray                      2
   涂     lacquered     桶         wood.common+lacquer+ore.cinnabar         lacquerware.red                                                   2
-  雕     carved        chisel     lacquerware.red                          lacquerware.carved                                                3
+  雕      carved        chisel     lacquerware.red.!carved                  lacquerware.carved                                                3
   // Of bamboo, reed and twigs.
   编     plaited       柴刀       bamboo                                   basket.crate/basket.hand/basket.rice/mat.bamboo/blind/bolster.~summer/hat.conical/cage 1
   编     plaited       柴刀       bamboo+wrap                              hat.leaf                                                          1
   编     plaited       柴刀       osier                                    basket.wicker                                                     1
   编     plaited       柴刀       reed                                     mat.reed                                                          0
   编     plaited       柴刀       straw                                    mat                                                               0
-  编     plaited       柴刀       rattan                                   staff.wood                                                        1
-  削     whittled      柴刀       bamboo                                   music.flute/music.xiao/weapon.shaft/finecomb/tally/pole.punt/raft 1
-  削     whittled      柴刀       bamboo                                   music.sheng                                                       2
-  糊     pasted        柴刀       bamboo                                   fan.bamboo                                                        1
+  削      whittled      柴刀         rattan                                   staff.wood                                                        1
+  削      whittled      柴刀         bamboo                                   music.flute/music.xiao/weapon.shaft/finecomb/tally/pole.punt/chopsticks/teawhisk.~tea 1
+  扎      bound         柴刀         bamboo+rope                              raft                                                              1
+  造      built         saw        bamboo+veg.gourd.!done                   music.sheng                                                       2
+  编      plaited       柴刀         bamboo                                   fan.bamboo                                                        1
   // Hides: tanned, stitched, stretched and boiled.
-  剥     flayed        砧板       animal.beef/animal.mutton/animal.venison hide                                                              1
+  剥      flayed        砧板         animal.beef                              hide.ox.-beef                                                     1
+  剥      flayed        砧板         animal.mutton                            hide.sheep.-mutton                                                1
+  剥      flayed        砧板         animal.venison                           hide.deer.-venison                                                1
+  剥      flayed        砧板         animal.hare                              hide.harehair.-hare                                               1
   宰     butchered     砧板       animal.beef                              horn.-beef/sinew.-beef                                            1
-  鞣     tanned        盆         hide+salt                                leather.-beef.-mutton.-venison                                    1
-  熬     boiled_down   stove      hide.beef                                glue.-beef                                                        1
-  纳      stitched      剪刀         leather                                  belt.leather/whip/bridle/sheath/quiver/toy.ball                   1
+  烧      burnt         kiln       boulder                                  lime                                                              1
+  浸      limed_and_scraped 盆          hide.!harehair+lime                      dehaired.-ox.-sheep.-deer                                         1
+  鞣      tanned        盆          dehaired+drug.mirabilite                 leather                                                           1
+  熬      boiled_down   stove      hide.ox                                  glue.-ox                                                          1
+  纳      stitched      剪刀         leather                                  belt.leather/bridle/sheath/quiver/toy.ball                        1
+  编      plaited       剪刀         leather                                  whip                                                              1
   纳      stitched      剪刀         leather+wax                              boot.leather                                                      1
   纳      stitched      剪刀         leather+oil                              bag                                                               1
   纳      stitched      剪刀         leather+wood.common+felt                 saddle                                                            1
   纳      stitched      剪刀         leather+wood.common                      furniture.trunk                                                   1
   缝     sewn          剪刀       fur                                      hat.fur                                                           1
-  蒙     covered_with_hide saw    hide.beef+wood.common                    drum.-beef                                                        1
+  蒙      covered_with_hide saw        hide.ox+wood.common                      drum.-ox                                                          1
   造      built         saw        bamboo+horn+sinew+glue+wood.mulberrywood weapon.bow                                                        2
   扎     bound         柴刀       feather+bamboo                           fan.feather                                                       1
   // Paper: beaten in water, dipped on a screen of bamboo, and what is done with it.
@@ -502,15 +511,15 @@ const WORKS_ = `
   抄     dipped        竹帘       stalk.hemp                               paper                                                             1
   涂     oiled         桶         paper.bark+tungoil                       oilpaper.-bark                                                    1
   染     dyed          dye        paper.bark+^dyestuff                     notepaper.-bark                                                   2
-  洒     sprinkled     桶         notepaper.red+leafmetal.gold+glue        notepaper.goldflecked                                             3
+  洒      sprinkled     writing_brush notepaper.red.!goldflecked.!printed+leafmetal.gold+glue notepaper.goldflecked                                             3
   剪     cut           剪刀       paper.bark                               papercut.-bark                                                    1
   剪     cut           剪刀       paper.bamboo/paper.straw                 papermoney.~temple                                                0
-  糊     pasted        柴刀       bamboo+paper                             lantern/fan.folding/toy.kite.~spring                              1
+  糊      pasted        柴刀         bamboo+paper.!straw                      lantern/fan.folding/toy.kite.~spring                              1
   糊     pasted        柴刀       bamboo+oilpaper                          umbrella                                                          1
   烧     burnt         kiln       wood.pine                                soot.-pine                                                        1
   压     pressed       模子       soot+glue                                ink                                                               1
-  扎     bound         柴刀       fleece.wool+bamboo                       brush                                                             1
-  扎      bound         柴刀         animal.hare+bamboo+glue                  brush                                                             1
+  扎      bound         柴刀         fleece.wool+bamboo+glue                  brush                                                             1
+  扎      bound         柴刀         hide.harehair+bamboo+glue                brush                                                             1
   凿     hewn          chisel     boulder                                  inkstone                                                          1
   雕      carved        chisel     wood.catalpa+book.hand                   printblock                                                        1
   写     written       writing_brush paper.!straw+ink                      writing.letter/writing.contract/writing.accounts/writing.prescription/writing.notice.~official/writing.official.~official 1
@@ -522,17 +531,17 @@ const WORKS_ = `
   凿     hewn          chisel     boulder                                  stone.stele/stone.lion/stone.statue/stone.seat/stone.slab         1
   凿     hewn          chisel     boulder                                  stone.sutra.~temple/stone.chime.~temple/gamestones/needlestone    2
   叠     piled         =          boulder                                  stone.rockery                                                     0
-  琢     ground_with_sand 碾      jade+abrasive                            jadeware.pendant/jadeware.ring/jadeware.hairpin/jadeware.sceptre  2
-  琢     ground_with_sand 碾      jade+abrasive                            jadeware.disc.~court/jadeware.tablet.~court/jadeware.royalseal.~king 3
-  琢     ground_with_sand 碾      jade+abrasive                            jadeware.disc.~old/jadeware.tube.~old/jadeware.crescent.~old/jadeware.gap.~old 1
-  琢     ground_with_sand 碾      crystal+abrasive                         rosary.~temple                                                    2
+  琢      cut_with_wet_sand 解玉砂        jade                                     jadeware.pendant/jadeware.ring/jadeware.hairpin/jadeware.sceptre  2
+  琢      cut_with_wet_sand 解玉砂        jade                                     jadeware.disc.~court/jadeware.tablet.~court/jadeware.royalseal.~king 3
+  琢      cut_with_wet_sand 解玉砂        jade                                     jadeware.disc.~old/jadeware.tube.~old/jadeware.crescent.~old/jadeware.gap.~old 1
+  琢      cut_with_wet_sand 解玉砂        crystal                                  rosary.~temple                                                    2
   取     taken         砧板       oyster                                   pearl                                                             1
-  串     strung        剪刀       pearl+thread                             necklace.~court/curtain.pearl                                     2
+  串      strung        剪刀         pearl+thread.silk                        necklace.~court/curtain.pearl                                     2
   削     whittled      柴刀       bamboo                                   courttablet.~official                                             1
-  炼      burnt_out_of_the_stone forge      coalstone                                sulphur                                                           1
+  炼      burnt_out_of_the_stone forge      sulphurstone+coalstone                   sulphur                                                           1
   // Medicine: sliced, ground, rolled, boiled and spread.
   铡     sliced        砧板       drug.rooted/drug.bark                    slices                                                            1
-  研     ground        mortar     drug.!mugwort                            drugpowder                                                        1
+  研      ground        mortar     drug.!unground                           drugpowder                                                        1
   研     pounded       mortar     drug.mugwort                             moxa.-mugwort                                                     1
   合     rolled_with_honey mortar drugpowder+honey                         pill                                                              1
   合     rolled_with_wax mortar   drugpowder+wax                           pill.waxed                                                        2
@@ -543,7 +552,7 @@ const WORKS_ = `
   // Colours for the face and for the brush.
   炼      sublimed      罐子         quicksilver+sulphur                      pigment.vermilion                                                 2
   蚀     whitened_over_vinegar 甑 ingot.lead+vinegar                       cosmetic.ceruse.~woman.-lead                                      2
-  浸      soaked        盆          floss+dyestuff.red+fruit.plum.smoked     cosmetic.rouge.~woman                                             2
+  浸      soaked        盆          floss+safflowers+fruit.plum.smoked       cosmetic.rouge.~woman                                             2
   熬      melted_with_wax stove      wax+oil+dyestuff.purple                  cosmetic.lipsalve.~woman                                          1
   // Papers of every kind, books, and what is on a desk.
   写     written       writing_brush paper.!straw+ink                      book.medical/book.herbal/book.war.~soldier/book.chess/book.genealogy/book.register.~official 1
@@ -551,50 +560,53 @@ const WORKS_ = `
   写     written       writing_brush paper.!straw+ink                      writing.edict.~court/writing.memorial.~official/writing.patent.~official/writing.memo.~official/writing.ordination.~monk/writing.exam.~scholar 1
   写     written       writing_brush paper.!straw+ink                      card.name/card.greeting/card.betrothal/scroll.hanging                1
   写     written       writing_brush notepaper.red+ink                     couplet.~spring                                                   1
-  印     printed       印版       paper.!straw+ink                         writing.saltpermit/writing.teapermit/writing.proclamation.~official/writing.gazette.~official/papernote/playingcards 1
+  印      printed       印版         paper.!straw+ink                         writing.saltpermit/writing.teapermit/writing.proclamation.~official/writing.gazette.~official/playingcards 1
+  印      printed       印版         paper.bark+ink                           papernote.-bark                                                   1
   印     printed       印版       paper.!straw+ink                         book.academy.~scholar                                             2
-  印     printed       印版       notepaper.!goldflecked+ink               notepaper.printed                                                 2
+  印      printed       印版         notepaper.!goldflecked.!printed+ink      notepaper.printed                                                 2
   拓     rubbed        stele      paper.bark+ink                           rubbing.-bark                                                     1
   涂     waxed         stove      paper.bark+wax                           waxpaper.-bark                                                    1
   裁     cut           剪刀       paper.bark                               fanleaf.-bark                                                     1
   缝     sewn          剪刀       cloth.plant.tabby.blue.!patterned        bookwrap                                                          1
   锯     sawn          saw        wood.sandalwood/wood.birch               penrack/straightedge                                              1
   凿     hewn          chisel     boulder                                  paperweight                                                       1
-  调     stirred       罐子       pigment.vermilion+oil                    sealpaste.-vermilion                                              1
+  调      stirred       罐子         pigment.vermilion+oil+drug.mugwort       sealpaste.-vermilion                                              1
   // Silk by the name of its shade.
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+safflowers+fruit.plum.smoked cloth.crimson.dyed.-tabby/cloth.pink.dyed.-tabby 2
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+smokewood  cloth.golden.dyed.-tabby                                          2
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+pagodabuds+dyestuff.blue cloth.officialgreen.dyed.-tabby                      2
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue cloth.moonwhite.dyed.-tabby/cloth.skyblue.dyed.-tabby            2
   染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue+sappanwood cloth.darkblue.dyed.-tabby                          2
-  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue+smokewood cloth.deepblack.dyed.-tabby                          2
-  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+thornwood  cloth.thornyellow.dyed.-tabby                                     2
-  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.black cloth.inkblack.dyed.-tabby                                        2
+  染      dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue+smokewood+bayberrybark cloth.deepblack.dyed.-tabby                                       2
+  染      dyed          dye        cloth.silk.tabby.!dyed.!waste+thornwood  cloth.thornyellow.dyed.~court.-tabby                              2
+  染      dyed          dye        cloth.hemp.tabby.!dyed+dyestuff.black    cloth.inkblack.dyed.-tabby                                        1
   // More for the healer.
   宰     taken         砧板       animal.pork                              drug.gall.-pork                                                   1
   切     cut           砧板       root.lotus                               drug.lotusnode.-lotus                                             1
   削     scraped       柴刀       bamboo                                   drug.bambooscrape                                                 1
   熬     boiled_down   stove      wood.camphor                             drug.camphorcake.-camphor                                         1
-  合     mixed         mortar     drug.dragonbone+drugpowder               woundpowder.-dragonbone                                           2
+  合      mixed         mortar     drug.dragonbone+drug.bletilla            woundpowder.-dragonbone                                           2
   烧     spoiled_in_the_fire kiln blank.!porcelain                         shardheap                                                         0
   // What the work is done with.
-  锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
-  锯     sawn          saw        wood                                     machine.drawloom                                                  2
-  编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense/basket.drier.~tea/basket.whisk.~tea 1
+  锯      sawn          saw        wood.common                              machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
+  锯      sawn          saw        wood.common                              machine.drawloom                                                  2
+  编      plaited       柴刀         bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.incense/basket.drier.~tea 1
   凿     hewn          chisel     boulder                                  stone.mill/stone.mortar/stone.roller                                     1
   // Of clay: thrown, glazed and fired. Each of the great wares is an art of its own,
   // known in some countries and not in others.
   拉     thrown        potwheel   clay                                     blank                                                             1
-  烧     fired         kiln       blank.!porcelain                         crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
+  烧      glazed_and_fired kiln       blank.!porcelain+glaze.ash               crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.tan/crock.winejar/crock.teapot/crock.teabowl/crock.pourer/flagon 1
+  烧      fired         kiln       blank.!porcelain                         crock.bowl/crock.steamer                                          1
+  烧      moulded_and_fired kiln       clay.!porcelain                          crucible/mould                                                    1
   烧     fired         kiln       clay.!porcelain+sand                     crock.pot                                                         1
-  烧     fired         kiln       blank.!porcelain                         crock.tan/crock.basin/crock.plate/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
-  烧     fired         kiln       blank.!porcelain                         brick/rooftile/figure.~old                                         1
-  烧     fired         kiln       blank.!porcelain                         ocarina/inkstone.fired.~scholar                                   2
-  捏     modelled      potwheel   clay.!porcelain                          clayfigure.~child/clayfigure.~autumn                              1
-  塑     modelled      potwheel   clay.!porcelain+leafmetal.gold           clayfigure.gilded.~temple                                         2
+  烧      fired         kiln       blank.!porcelain                         crock.basin/crock.plate/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
+  烧      moulded_and_fired kiln       clay.!porcelain                          brick/rooftile/figure.~old                                        1
+  烧      shaped_and_fired kiln       clay.!porcelain                          ocarina/inkstone.fired.~scholar                                   2
+  捏      modelled_and_painted writing_brush clay.!porcelain+pigment                  clayfigure.~child/clayfigure.~autumn                              1
+  塑      modelled      =          clay.!porcelain+leafmetal.gold+glue      clayfigure.gilded.~temple                                         2
   调     stirred       jar        clay.!porcelain+veg.fern.!done           glaze.ash                                                         1
   调     stirred       jar        clay.porcelain+wrap                      glaze.white                                                       1
-  调     stirred       jar        clay.porcelain+veg.fern.!done            glaze.celadon                                                     1
+  调      stirred       jar        clay.porcelain+veg.fern.!done+ore.iron   glaze.celadon                                                     1
   烧     fired         kiln       blank.porcelain+glaze.celadon            chinaware.celadon/crock.bowl.celadon/crock.plate.celadon/crock.vase.celadon/crock.bottle.celadon/crock.teabowl.celadon/crock.phial.~monk 2*
   烧     fired         kiln       blank.porcelain+glaze.white              chinaware.whiteware/crock.bowl.whiteware/crock.plate.whiteware/crock.vase.whiteware/crock.bottle.whiteware/crock.teabowl.whiteware/crock.powderbox.~woman/crock.waterpot.~scholar 2*
   烧     fired         kiln       blank.porcelain+glaze.white+pigment.cobalt      chinaware.bluewhite/crock.bowl.bluewhite/crock.plate.bluewhite/crock.vase.bluewhite/crock.bottle.bluewhite/crock.teabowl.bluewhite 4
@@ -602,44 +614,48 @@ const WORKS_ = `
   烧     fired         kiln       blank.!porcelain+glaze.ash+ore.copper    chinaware.jun/crock.bowl.jun/crock.vase.jun/crock.flowerpot.jun   2*
   烧     crackled_in_the_fire kiln blank.porcelain+glaze.celadon+glaze.ash chinaware.ge/crock.vase.ge/crock.plate.ge                         3
   烧     fired         kiln       blank.porcelain+glaze.celadon chinaware.ru.~court/crock.vase.ru.~court                      3
-  烧     burnt         kiln       wood                                     fuel                                                              1
+  烧      burnt         kiln       wood.common                              fuel                                                              1
   砌     built         =          clay.!porcelain                          hearth/furnace/kiln/kang                                                    0
 `;
 
 // ------------------------------------------------------------ kinds
-// A group, and the tags that are of it.
+// A group, and what is of it: forms by their name (or whole groups), and
+// qualities with a dot before them, which count only `on` the forms that follow. So
+// a dumpling is cooked and so is meat that is `.roast`; but a football, whose
+// quality is `ball`, is neither cooked nor fresh.
 const KINDS_ = `
-  common     pine fir cypress juniper birch elm oak
-  fine       nanmu sandalwood zelkova
-  tone       paulownia wutong catalpa
-  licence    saltpermit teapermit
-  household  almanac fielddeed housedeed marriage genealogy couplet greeting
-  shade      crimson pink golden officialgreen moonwhite skyblue darkblue deepblack thornyellow inkblack
+  common     .pine .fir .cypress .juniper .birch .elm .oak on wood
+  fine       .nanmu .sandalwood .zelkova on wood
+  tone       .paulownia .wutong .catalpa on wood
+  licence    .saltpermit .teapermit on writing
+  household  almanac couplet .fielddeed .housedeed .marriage .genealogy .greeting on writing book card
+  shade      .crimson .pink .golden .officialgreen .moonwhite .skyblue .darkblue .deepblack .thornyellow .inkblack on cloth
   dressing   cosmetic comb finecomb box fan
-  plant      hemp ramie kudzu banana cotton
-  patterned  flowered batik clamped
+  plant      .hemp .ramie .kudzu .banana .cotton on cloth
+  patterned  .flowered .batik .clamped on cloth
   combed     fleece wadding
-  flesh      pork mutton beef chicken venison hare
-  done       salted dried roast boiled minced raw smoked honeyed fermented sprout limed frozen mash cloudy quick malted strong clear aged distilled steeped
-  ownwine    grape mare mead fruity
+  flesh      .pork .mutton .beef .chicken .venison .hare on meat offal soup dumpling bread sauce fat
+  done       .salted .dried .roast .boiled .minced .raw .smoked .honeyed .fermented .sprout .limed .frozen .mash .cloudy .quick .malted .strong .clear .aged .distilled .steeped
+  ownwine    .grape .mare .mead .fruity .chrysanthemum on wine
   brewing    grain
-  sweet      jujube lychee plum apricot peach
-  drying     persimmon jujube grape tangerine apricot lychee
-  wildveg    fern purse mushroom poria
+  sweet      .jujube .lychee .plum .apricot .peach on fruit
+  drying     .persimmon .jujube .grape .tangerine .apricot .lychee on fruit
+  wildveg    .fern .purse .mushroom .poria on veg
+  unground   .gall .castor .pollen .bambooscrape .camphorcake .mirabilite .mugwort on drug
   meatless   porridge meal noodles bread soup curd cake
-  cooked     porridge meal noodles bread soup dumpling cake snack ball zongzi roast boiled raw
-  fresh      porridge meal noodles soup dumpling ball roast boiled raw milk drink
-  kept        pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse tea
+  cooked     porridge meal noodles bread soup dumpling cake snack ball zongzi .roast .boiled .raw on meat fish
+  fresh      porridge meal noodles soup dumpling ball milk drink .roast .boiled .raw on meat fish
+  kept       pickle sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar honey dairy butter veg fruit nut root spice egg pulse tea .salted .dried .smoked .honeyed .limed on meat fish shrimp noodles
   wear       garment hat headcloth shoe boot sock belt raincape
   linen      towel kerchief apron wrapper sack satchel purse pouch
   bedding    quilt pillow rug
   arms       weapon armour helmet
-  crockery   chinaware crock basket pot kettle dish tinware cauldron griddle flagon
-  cookware   pot griddle cauldron steamer
+  crockery   chinaware crock basket pot kettle dish tinware cauldron griddle flagon chopsticks teawhisk
+  cookware   pot griddle cauldron .steamer on basket crock
   staple     paddy grain flour
-  everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
+  everyday   tool crock basket pot griddle kettle rope net sack fuel grain salt bedding chopsticks
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       jadeware pearl cosmetic rosary coral notepaper papercut bag book fan chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
+  ware       jadeware pearl cosmetic rosary coral notepaper papercut bag book fan chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon chopsticks teawhisk
 `;
 
 // ------------------------------------------------------------ words
@@ -746,7 +762,7 @@ const WORDS_ = `
   布鞋             bùxié          cloth_shoes                  shoe                               -
   麻鞋             máxié          hemp_shoes                   shoe.rope                          -
   绣鞋             xiùxié         embroidered_shoes            shoe.embroidered                   -
-  毡靴             zhānxuē        felt_boots                   boot                               -
+  毡靴               zhānxuē        felt_boots                   boot.wool                          -
   // What is carried, and what is hung.
   手巾             shǒujīn        hand_towel                   towel                              -
   手帕             shǒupà         handkerchief                 kerchief                           -
@@ -757,8 +773,8 @@ const WORDS_ = `
   褡裢*褡           dālian         double_pouch                 satchel                            -
   荷包*荷           hébāo          embroidered_purse            purse                              -
   锦囊             jǐnnáng        brocade_bag                  pouch                              -
-  绣球             xiùqiú         embroidered_ball             toy                                -
-  纨扇             wánshàn        round_silk_fan               fan                                -
+  绣球               xiùqiú         embroidered_ball             toy.embroidered                    -
+  纨扇               wánshàn        round_silk_fan               fan.silk                           -
   被子*被           bèizi          quilt                        quilt                              -
   棉被             miánbèi        cotton_quilt                 quilt.padded.cotton                -
   枕头*枕           zhěntou        pillow                       pillow                             -
@@ -1122,7 +1138,7 @@ const WORDS_ = `
   筛子*筛           shāizi         sieve                        basket.sieve                       -
   簸箕             bòjī           winnowing_basket             basket.fan                         -
   笊篱*笊           zhàoli         strainer                     basket.strainer                    -
-  箸              zhù            chopsticks                   basket.chopsticks                  -
+  箸                zhù            chopsticks                   chopsticks                         -
   == drinks
   // Wine, from the mash to the still. The more telling word comes first.
   醪糟*糟             láozāo         sweet_fermented_rice         wine.mash.glutinous                -
@@ -1172,7 +1188,7 @@ const WORDS_ = `
   酒瓮*瓮             jiǔwèng        wine_jar                     crock.winejar                      blocks
   酒壶*壶             jiǔhú          wine_pot                     flagon                             -
   茶焙*焙             chábèi         tea-drying_frame             basket.drier                       blocks
-  茶筅*筅             cháxiǎn        tea_whisk                    basket.whisk                       -
+  茶筅*筅             cháxiǎn        tea_whisk                    teawhisk                           -
   金盏*盏             jīnzhǎn        gold_wine_cup                cup.gold.~court                    -
   金杯*杯             jīnbēi         gold_cup                     cup.gold                           -
   银杯*杯             yínbēi         silver_cup                   cup.silver                         -
@@ -1205,7 +1221,7 @@ const WORDS_ = `
   瓯               ōu             drinking_bowl                crock.ou                           -
   碟子*碟          diézi          small_dish                   crock.plate                        -
   瓷盘             cípán          porcelain_plate              crock.plate.porcelain              -
-  瓷瓶             cípíng         porcelain_bottle             crock.bottle                       -
+  瓷瓶               cípíng         porcelain_bottle             crock.bottle.porcelain             -
   瓶:花瓶          huāpíng        flower_vase                  crock.vase                         -
   胆瓶             dǎnpíng        long-necked_vase             crock.vase.celadon                 -
   盆:瓦盆          wǎpén          earthen_basin                crock.basin                        -
@@ -1312,9 +1328,9 @@ const WORDS_ = `
   杖:拐杖          guǎizhàng      walking_stick                staff.wood                         -
   == hides
   // Hide and horn, and what is stitched of leather.
-  hide:牛皮        niúpí          ox_hide                      hide.beef                          blocks
-  羊皮             yángpí         sheepskin                    hide.mutton                        blocks
-  鹿皮             lùpí           deerskin                     hide.venison                       blocks
+  hide:牛皮          niúpí          ox_hide                      hide.ox                            blocks
+  羊皮               yángpí         sheepskin                    hide.sheep                         blocks
+  鹿皮               lùpí           deerskin                     hide.deer                          blocks
   皮革*革          pígé           leather                      leather                            blocks
   牛角*角          niújiǎo        ox_horn                      horn                               -
   牛筋*筋          niújīn         ox_sinew                     sinew                              -
@@ -1348,7 +1364,7 @@ const WORDS_ = `
   纸鸢*鸢          zhǐyuān        kite                         toy.kite                           -
   // What is written, printed and painted, and with what.
   writing_brush:毛笔*笔 máobǐ     writing_brush                brush                              -
-  兔毫*毫          tùháo          hare's-hair_brush            brush.hare                         -
+  兔毫*毫             tùháo          hare's-hair_brush            brush.harehair                     -
   松烟*烟          sōngyān        pine_soot                    soot                               -
   ink:墨           mò             ink_stick                    ink                                -
   inkstone:砚      yàn            inkstone                     inkstone                           -
@@ -1496,7 +1512,6 @@ const WORDS_ = `
   苦楝子*楝        kǔliànzǐ       chinaberry_seeds             drug.chinaberry                    -
   枳实*枳          zhǐshí         unripe_citron                drug.citron                        -
   紫菀*菀          zǐwǎn          aster_root                   drug.aster                         -
-  檀香*檀          tánxiāng       sandalwood                   drug.sandal                        -
   大腹皮*腹        dàfùpí         betel_husk                   drug.betelhusk                     -
   朴硝             pòxiāo         mirabilite                   drug.mirabilite                    -
   猪胆*胆          zhūdǎn         pig's_gall                   drug.gall                          -
@@ -1505,16 +1520,25 @@ const WORDS_ = `
   樟脑*脑          zhāngnǎo       camphor                      drug.camphorcake                   -
   金疮药*疮        jīnchuāngyào   powder_for_wounds            woundpowder                        -
   == dyes
-  大红*红          dàhóng         crimson_silk                 cloth.silk.crimson                 blocks
-  桃红             táohóng        pink_silk                    cloth.silk.pink                    blocks
-  金黄*黄          jīnhuáng       golden_silk                  cloth.silk.golden                  blocks
-  官绿*绿          guānlǜ         green_silk                   cloth.silk.officialgreen           blocks
-  月白*白          yuèbái         pale_blue_silk               cloth.silk.moonwhite               blocks
-  天蓝*蓝          tiānlán        sky-blue_silk                cloth.silk.skyblue                 blocks
-  天青*青          tiānqīng       dark_blue_silk               cloth.silk.darkblue                blocks
-  玄色*玄          xuánsè         deep_black_silk              cloth.silk.deepblack               blocks
-  柘黄             zhèhuáng       red-yellow_silk              cloth.silk.thornyellow             blocks
-  皂               zào            black_silk                   cloth.silk.inkblack                    blocks
+  大红*红             dàhóng         crimson-dyed_silk            cloth.silk.crimson                 blocks
+  桃红               táohóng        pink-dyed_silk               cloth.silk.pink                    blocks
+  金黄*黄             jīnhuáng       golden-yellow-dyed_silk      cloth.silk.golden                  blocks
+  官绿*绿             guānlǜ         official-green-dyed_silk     cloth.silk.officialgreen           blocks
+  月白*白             yuèbái         pale-blue-dyed_silk          cloth.silk.moonwhite               blocks
+  天蓝*蓝             tiānlán        sky-blue-dyed_silk           cloth.silk.skyblue                 blocks
+  天青*青             tiānqīng       dark-blue-dyed_silk          cloth.silk.darkblue                blocks
+  玄色*玄             xuánsè         deep-black-dyed_silk         cloth.silk.deepblack               blocks
+  柘黄               zhèhuáng       imperial-yellow-dyed_silk    cloth.silk.thornyellow             blocks
+  皂                zào            black-dyed_hemp_cloth        cloth.hemp.inkblack                blocks
+  == hides
+  兽皮             shòupí         hare_skin                    hide                               -
+  革               gé             dehaired_hide                dehaired                           blocks
+  == cloth
+  石灰*灰          shíhuī         lime                         lime                               -
+  == stone
+  解玉砂*砂        jiěyùshā       jade-cutting_sand            abrasive                           -
+  == food
+  杨梅*梅          yángméi        bayberries                   fruit.bayberry                     -
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
@@ -1524,22 +1548,26 @@ const WILD_ = `
   cloth  mulberry 柘 hemp 苴 苎 葛 cotton 蓝 madder safflower sappan gromwell 栀 smoketree
   metal  iron copper tin lead silver gold coal cinnabar calamine
   drinks tea
-  food   wheat rice millet greens beans melon scallion garlic chives 粱 黍 荞 芋 茄 椒 萝 芹 芥 菠 莴 葡 蔗 茴 苋 稗 糯 粳 籼 稷 秬 瓠 藕 sunflower ginger fern mushroom 蘑 笋 苓 芡 caltrop 菰 茱 barley mung pea sesame purse salt
+  food   wheat rice millet greens beans melon scallion garlic chives 粱 黍 荞 芋 茄 椒 萝 芹 芥 菠 莴 葡 蔗 茴 苋 稗 糯 粳 籼 稷 秬 瓠 藕 mallow ginger fern mushroom 蘑 笋 苓 芡 caltrop 菰 茱 barley mung pea sesame purse salt
 `;
 
 // ------------------------------------------------------------ colours
-// The first of these that is true of a thing is its colour.
+// The first of these that is true of a thing is its colour: a form by its name, a
+// quality with a dot before it.
 const TINTS_ = `
-  crimson f03848
-  pink ff98b0
-  golden ffc838
-  officialgreen 58b868
-  moonwhite c8dcf0
-  skyblue 78b8f0
-  darkblue 5068a8
-  deepblack 70687c
-  thornyellow e89840
-  inkblack 706c70
+  dehaired e8dcc8
+  lime f4f4f0
+  abrasive d8c8a0
+  .crimson f03848
+  .pink ff98b0
+  .golden ffc838
+  .officialgreen 58b868
+  .moonwhite c8dcf0
+  .skyblue 78b8f0
+  .darkblue 5068a8
+  .deepblack 70687c
+  .thornyellow e89840
+  .inkblack 706c70
   couplet f05048
   papernote d8d8a8
   playingcards f0d8b8
@@ -1557,6 +1585,7 @@ const TINTS_ = `
   jadeware a0f0c0
   gamestones e8e8d8
   pearl f8f4ff
+  .pearl f8f4ff
   necklace f8e8ff
   coral ff8878
   rosary c8ecff
@@ -1572,14 +1601,14 @@ const TINTS_ = `
   elixir ff6050
   drug a8c078
   needlestone b0b8c0
-  ochre c87848
-  minium ff8040
-  mulberrywood d8b050
-  vermilion ff5838
-  ceruse f8f8f4
-  rouge ff6878
-  lipsalve e85868
-  goldflecked ffd860
+  .ochre c87848
+  .minium ff8040
+  .mulberrywood d8b050
+  .vermilion ff5838
+  .ceruse f8f8f4
+  .rouge ff6878
+  .lipsalve e85868
+  .goldflecked ffd860
   hide c8a078
   leather a8784c
   horn c8b898
@@ -1596,7 +1625,7 @@ const TINTS_ = `
   oilpaper e8c878
   papercut f05858
   papermoney e8c860
-  kite f08898
+  .kite f08898
   soot 686870
   ink 787c90
   brush e0c0a0
@@ -1611,21 +1640,21 @@ const TINTS_ = `
   scroll f0e4c0
   model f0ece0
   writing f8f0dc
-  sandalwood b06858
-  nanmu d8a848
-  zelkova c88050
-  camphor b0b870
-  pine e8c890
-  fir d8b888
-  cypress d0b068
-  juniper c89080
-  birch f0e4c8
-  elm c89c70
-  oak b89058
-  paulownia e8d4b0
-  wutong d8dc9c
-  catalpa b8a890
-  carved e85848
+  .sandalwood b06858
+  .nanmu d8a848
+  .zelkova c88050
+  .camphor b0b870
+  .pine e8c890
+  .fir d8b888
+  .cypress d0b068
+  .juniper c89080
+  .birch f0e4c8
+  .elm c89c70
+  .oak b89058
+  .paulownia e8d4b0
+  .wutong d8dc9c
+  .catalpa b8a890
+  .carved e85848
   lacquerware d05040
   lantern ffe070
   mat c8a868
@@ -1638,13 +1667,13 @@ const TINTS_ = `
   tally c8c878
   pole b8c070
   music a8c868
-  celadon 88cca4
-  whiteware f8f8f4
-  bluewhite 88a8ff
-  jian 8c7468
-  jun b498e0
-  ge c0d0b8
-  ru a8dce0
+  .celadon 88cca4
+  .whiteware f8f8f4
+  .bluewhite 88a8ff
+  .jian 8c7468
+  .jun b498e0
+  .ge c0d0b8
+  .ru a8dce0
   blank c0987c
   brick 98a0ac
   rooftile 7c8c9c
@@ -1652,38 +1681,38 @@ const TINTS_ = `
   kang e8a060
   figure d89870
   clayfigure e0a880
-  gilded ffd860
+  .gilded ffd860
   glaze d0dcb0
   ocarina b88060
   inkstone 98886c
   chinaware e0f0ff
-  red d84848
-  blue 5078d8
-  yellow f0c840
-  purple b070d0
-  black 6c7488
-  white f4f4f0
+  .red d84848
+  .blue 5078d8
+  .yellow f0c840
+  .purple b070d0
+  .black 6c7488
+  .white f4f4f0
   rust c06838
   slag 88786c
   fuel 505860
-  gold ffd840
-  silver e8eef8
+  .gold ffd840
+  .silver e8eef8
   quicksilver d8e0e8
-  brass e0b848
-  bronze a8b060
-  copper e08850
-  pewter b8c0c8
-  tin c8d0d8
-  lead 8890a0
-  steel d8e8f8
-  iron a8b0b8
-  silk f4dcb8
-  wool e8dcc0
-  cotton f0f0e8
-  hemp d0c088
-  ramie d8e0a8
-  kudzu c8c070
-  banana c8b868
+  .brass e0b848
+  .bronze a8b060
+  .copper e08850
+  .pewter b8c0c8
+  .tin c8d0d8
+  .lead 8890a0
+  .steel d8e8f8
+  .iron a8b0b8
+  .silk f4dcb8
+  .wool e8dcc0
+  .cotton f0f0e8
+  .hemp d0c088
+  .ramie d8e0a8
+  .kudzu c8c070
+  .banana c8b868
   felt e0d8c8
   coir b08850
   rushes c0b860
@@ -1727,6 +1756,7 @@ const TINTS_ = `
   paddy e8c860
   bran d0b070
   straw e8d080
+  .straw e8d080
   notepaper f8d8d0
   paper fcf8ec
   flour f8f0e0
@@ -1754,80 +1784,80 @@ const TINTS_ = `
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { jadeware: 2, royalseal: 2, pearl: 2, coral: 2, ginseng: 1, lingzhi: 1, goldflecked: 1, painting: 1, sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
+const VALUE = { jadeware: 2, '.royalseal': 2, pearl: 2, coral: 2, '.ginseng': 1, '.lingzhi': 1, '.goldflecked': 1, painting: 1, '.sandalwood': 2, '.nanmu': 1, '.zelkova': 1, lacquerware: 1, '.carved': 2, '.porcelain': 1, '.ge': 2, '.ru': 3, '.gold': 4, '.silver': 2, '.silk': 2, fur: 2, '.fur': 2, '.brocade': 1, '.gilt': 1, '.bronze': 1, '.copper': 1, '.brass': 1, '.steel': 1, sugar: 1, '.honeyed': 1, honey: 1, flesh: 1, '.purple': 1, '.hundred': 1, armour: 1, wine: 1, '.mash': -1, '.cloudy': -1, '.quick': -1, '.clear': 1, '.aged': 1, '.strong': 1, '.distilled': 1, '.mead': 1, '.sweetened': 1, '.waxed': 1, '.dragon': 2 };
 // How common what is so is, where it is not as common as anything else.
-const OFTEN = { fruity: 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
-const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
+const OFTEN = { '.fruity': 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
+const WARM = { '.padded': 3, fur: 3, '.fur': 3, '.wool': 2, felt: 2, quilt: 2, '.silk': 1, '.hemp': 1, '.cotton': 1 };
 
 // ------------------------------------------------------------ people
 // How they live: [how rich, whom things are for there, what they have a mind
 // to, what they will not have, what stands in the open, a row of so many to each].
 const LIFE_ = `
-  capital          3 man,woman,official,scholar,inn silk,jewel,tea                         -                                        柴*3,柴*3,?basket.crate*3,?crock*3
-  village          1 man,woman,farm,poor,inn      -                                      brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
+  capital          3 man,woman,official,scholar,inn .silk,jewel,tea                         -                                        柴*3,柴*3,?basket.crate*3,?crock*3
+  village          1 man,woman,farm,poor,inn      -                                      .brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
   town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,?basket.crate*3
-  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,?basket.crate*4,?boatgear*3,?tub*3,?ox
-  monastery        2 monk,temple                  bronze,curd,tea                        flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
-  nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?fruit*3
-  shrine           2 daoist,temple                bronze,steeped                         flesh,fish,arms,offal,fur                ?streamer*2,?fruit*3,?wine.steeped*3
-  sect             2 daoist                       steel                                  offal                                    ?weapon*4,?weapon*4
-  cult             1 poor,temple                  black                                  -                                        ?streamer*2,?cauldron
-  academy          2 scholar,man                  white,tea                              arms,offal                               -
-  fortress         1 soldier,man,inn              arms,ration                            silk                                     ?arms*4,?arms*4,?arms*3,?arms*3
-  camp             1 poor,camp,man                roast                                  silk                                     ?arms*4,?arms*3,?meat.roast*2,柴*2
-  waterfort        1 boat,camp,man                fish                                   silk                                     ?arms*3,?net*3,?rope*3
-  mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,?timber*4,?tool.hammer*2,?basket*2
+  harbour          1 man,woman,boat,inn,river     fish,.salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,?basket.crate*4,?boatgear*3,?tub*3,?ox
+  monastery        2 monk,temple                  .bronze,curd,tea                        flesh,fish,.silk,arms,wine,offal,fur,.fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
+  nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,.silk,arms,wine,offal,fur,.fur      ?streamer*2,?fruit*3
+  shrine           2 daoist,temple                .bronze,.steeped                         flesh,fish,arms,offal,fur,.fur                ?streamer*2,?fruit*3,?wine.steeped*3
+  sect             2 daoist                       .steel                                  offal                                    ?weapon*4,?weapon*4
+  cult             1 poor,temple                  .black                                  -                                        ?streamer*2,?cauldron
+  academy          2 scholar,man                  .white,tea                              arms,offal                               -
+  fortress         1 soldier,man,inn              arms,ration                            .silk                                     ?arms*4,?arms*4,?arms*3,?arms*3
+  camp             1 poor,camp,man                .roast                                  .silk                                     ?arms*4,?arms*3,?meat.roast*2,柴*2
+  waterfort        1 boat,camp,man                fish                                   .silk                                     ?arms*3,?net*3,?rope*3
+  mine             0 poor,man                     .iron,.copper                            .silk                                     ?slag*4,?fuel*4,?ingot*3,?timber*4,?tool.hammer*2,?basket*2
   mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?machine.granary*2,?ox
-  hermitage        0 poor,daoist                  fern,mushroom,plain                    flesh,fish,silk,arms                     柴*3,?crock*2
-  lodge            1 man,poor                     fur,venison,hare                       silk                                     柴*4,?hide*3,?meat.dried*2,?tool.chopper
-  stud             1 man,steppe                   wool,felt,mare                         -                                        ?straw*4,?tool.stirrup*2
+  hermitage        0 poor,daoist                  .fern,.mushroom,.plain                    flesh,fish,.silk,arms                     柴*3,?crock*2
+  lodge            1 man,poor                     fur,.fur,.venison,.hare                       .silk                                     柴*4,?hide*3,?meat.dried*2,?tool.chopper
+  stud             1 man,steppe                   .wool,felt,.mare                         -                                        ?straw*4,?tool.stirrup*2
   orchard          1 farm,man,woman               fruit                                  -                                        ?fruit*3,?fruit*3,?basket*2
   teahill          1 farm,woman,man,tea           cake,tea                               -                                        ?tea*3,?basket*3
-  vineyard         1 farm,man                     grape                                  -                                        ?fruit.grape*4,?crock.urn*3
-  saltworks        0 poor,boat,man                fish                                   silk                                     ?salt*4,?salt*4,柴*4,?crock*2
-  stilts           1 boat,man,woman               fish                                   silk                                     ?net*3,?fish*3,?rope*2
-  estate           3 man,woman,official,bride     silk,clear,aged                        -                                        柴*3
+  vineyard         1 farm,man                     .grape                                  -                                        ?fruit.grape*4,?crock.urn*3
+  saltworks        0 poor,boat,man                fish                                   .silk                                     ?salt*4,?salt*4,柴*4,?crock*2
+  stilts           1 boat,man,woman               fish                                   .silk                                     ?net*3,?fish*3,?rope*2
+  estate           3 man,woman,official,bride     .silk,.clear,.aged                        -                                        柴*3
   fair             2 man,woman,child,inn          snack,sweet,ball                       -                                        -
-  kilns            1 man,woman                    crock,chinaware                        silk                                     =烧*4,=烧*4,?shardheap*3,?crock*4,?brick*4,柴*4
-  quarry           0 poor,man                     stone,iron                             silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
-  lotusfarm        1 farm,woman                   lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
-  garden           3 man,woman,scholar            silk,clear                             arms                                     ?wine*2,?fruit*2
-  observatory      2 daoist,scholar               bronze                                 -                                        -
-  caravanserai     2 steppe,man,woman,inn         wool,mutton,mare,buttered,brick        -                                        ?rug*3,?meat.roast*2,?drink.buttered
+  kilns            1 man,woman                    crock,chinaware                        .silk                                     =烧*4,=烧*4,?shardheap*3,?crock*4,?brick*4,柴*4
+  quarry           0 poor,man                     stone,.iron                             .silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
+  lotusfarm        1 farm,woman                   .lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
+  garden           3 man,woman,scholar            .silk,.clear                             arms                                     ?wine*2,?fruit*2
+  observatory      2 daoist,scholar               .bronze                                 -                                        -
+  caravanserai     2 steppe,man,woman,inn         .wool,.mutton,.mare,.buttered,.brick        -                                        ?rug*3,?meat.roast*2,?drink.buttered
   bath             2 man,woman,inn                linen                                  -                                        ?linen*3,?wear*2
   post             1 man,inn                      ration                                 -                                        ?straw*3
   battlefield      1 soldier,man                  arms                                   -                                        -
   duel             1 man,inn                      arms                                   -                                        -
   ruins            1 man                          -                                      -                                        ?crock*2,?crock*2
-  tombs            3 old                          bronze                                 -                                        ?fruit*3,?wine*3,?cake*2
-  altar            3 temple,official              bronze,malted                          -                                        ?fruit*3,?cooked*3
+  tombs            3 old                          .bronze                                 -                                        ?fruit*3,?wine*3,?cake*2
+  altar            3 temple,official              .bronze,.malted                          -                                        ?fruit*3,?cooked*3
   steles           2 scholar                      -                                      -                                        -
   pagodas          2 monk,temple                  -                                      flesh                                    ?fruit*3,?fruit*3,?streamer*2
-  grotto           2 monk,temple                  bronze                                 flesh                                    ?fruit*3,?fruit*3,?streamer*2
+  grotto           2 monk,temple                  .bronze                                 flesh                                    ?fruit*3,?fruit*3,?streamer*2
   cave             0 man,poor                     -                                      -                                        -
   // What a village lives by.
-  silk-village     1 -                            silk,worm,cocoon                       -                                        ?basket*3
+  silk-village     1 -                            .silk,worm,cocoon                       -                                        ?basket*3
   wine-village     1 -                            wine,grain,starter                     -                                        ?crock.winejar*4,?lees*2
   tea-village      1 tea                          tea,cake                               -                                        ?tea*3,?basket*3
-  iron-village     0 -                            iron,steel                             -                                        ?ingot.iron*4,?slag*4,?fuel*4
-  bronze-village   1 -                            bronze,copper,brass                    -                                        ?ingot.copper*4,?slag*4,?fuel*3
+  iron-village     0 -                            .iron,.steel                             -                                        ?ingot.iron*4,?slag*4,?fuel*4
+  bronze-village   1 -                            .bronze,.copper,.brass                    -                                        ?ingot.copper*4,?slag*4,?fuel*3
   cloth-village    0 -                            cloth,yarn,thread                      -                                        ?cloth.plant*3,?cloth.plant*3
   fishing-village  0 boat                         fish,net,shrimp                        -                                        ?net*3,?fish*3
-  salt-village     0 boat                         salt,salted                            -                                        ?salt*4
-  herding-village  0 steppe                       wool,mutton,milk,dairy,felt,mare,churned,buttered -                                        ?fleece*3,?milk*2,?tent.wool*2
-  orchard-village  0 -                            fruit,honey,dried                      -                                        ?fruit*3,?fruit*3
+  salt-village     0 boat                         salt,.salted                            -                                        ?salt*4
+  herding-village  0 steppe                       .wool,.mutton,milk,dairy,felt,.mare,.churned,.buttered -                                        ?fleece*3,?milk*2,?tent.wool*2
+  orchard-village  0 -                            fruit,honey,.dried                      -                                        ?fruit*3,?fruit*3
   stone-village    0 -                            stone                                  -                                        ?stone.stele*3,?tool.chisel*2
   timber-village   0 -                            machine,veg                            -                                        ?timber*4,?timber*3,?machine*2
   healing-village  0 -                            drug,pill                              -                                        ?drug*4,?drug*4
   pottery-village  0 -                            crock,chinaware                        -                                        ?crock*4,?brick*4,?rooftile*4
   // What has befallen a country.
-  war              0 soldier                      arms,steel,ration,black                silk,fruit                               ?arms*3
-  plenty           1 -                            flesh,wine,sugar,red,cake              -                                        ?crock.winejar*3
-  dearth          -1 poor                         bran,fern,mallow,coarse,porridge,plain sugar,wine,roast                         ?straw*2
-  mourning         0 mourning                     white,mourning                         red,snack                                -
+  war              0 soldier                      arms,.steel,ration,.black                .silk,fruit                               ?arms*3
+  plenty           1 -                            flesh,wine,sugar,.red,cake              -                                        ?crock.winejar*3
+  dearth          -1 poor                         bran,.fern,.mallow,.coarse,porridge,.plain sugar,wine,.roast                         ?straw*2
+  mourning         0 mourning                     .white,.mourning                         .red,snack                                -
   // The seasons.
-  spring           0 -                            veg,worm,cocoon,tabby                  -                                        -
-  summer           0 -                            gauze,ramie,kudzu,fruit,fan,quick,plain -                                        -
-  autumn           0 -                            paddy,grain,nut,persimmon,jujube,chrysanthemum -                                        -
-  winter           0 -                            padded,floss,fur,felt,wool,salted,brazier,strong,pounded -                                        -
+  spring           0 -                            veg,worm,cocoon,.tabby                  -                                        -
+  summer           0 -                            .gauze,.ramie,.kudzu,fruit,fan,.quick,.plain -                                        -
+  autumn           0 -                            paddy,grain,nut,.persimmon,.jujube,.chrysanthemum -                                        -
+  winter           0 -                            .padded,floss,fur,.fur,felt,.wool,.salted,brazier,.strong,.pounded -                                        -
 `;

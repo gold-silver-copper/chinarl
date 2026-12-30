@@ -8,7 +8,7 @@
 // walls (the bed by the stove, for its warmth), and the furniture that makes each (`*` is all of a store of
 // catalogue.js). What is `with` belongs to whatever is named before it.
 const QUARTERS_ = `
-  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel 印版 竹帘 wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm 算 boat oar 桅 笼 窝 statue stele *boats *mine
+  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel 印版 竹帘 解玉砂 wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm 算 boat oar 桅 笼 窝 statue stele *boats *mine
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
   bed     bed 炕 榻
   chest   chest 柜 书柜 珠 jade
@@ -38,7 +38,7 @@ const RESTS_ = `
   // Eaten and drunk.
   wine.mash,starter,lees,malt                       store,hearth,work                  brewery,cellar
   crock.winejar                                     store,table,shelf                 brewery,inn,cellar,warehouse,boat
-  drink,cup,bottle,flagon,crock.teabowl,crock.teapot,crock.pourer,crock.bowl,basket.whisk,basket.chopsticks,dish table,hearth,shelf,chest,altar,store stall,pavilion,fire
+  drink,cup,bottle,flagon,crock.teabowl,crock.teapot,crock.pourer,crock.bowl,teawhisk,chopsticks,dish table,hearth,shelf,chest,altar,store stall,pavilion,fire
   wine                                              table,store,altar,shelf,hearth    stall,pavilion,^grave,^stele,^censer,fire,brewery,inn
   tea                                               table,shelf,work,altar,store,hearth stall,roastery,teahouse
   fruit,nut,cake                                    table,altar,shelf,hearth,store,work stall,^censer,^buddha,^pagoda,^grave,^stele,pavilion,筐,tithe,barn,home,brewery
@@ -102,6 +102,7 @@ const RESTS_ = `
   music                                             desk,altar,table,shelf,chest,work,rack stall
   // Of hide.
   hide                                              work,store                         cabin,barn,furrier,saddler,butcher
+  dehaired,lime,abrasive                            work,store,shelf                   -
   leather,glue,horn,sinew,soot                            work,store                         -
   saddle,bridle,whip                                store,rack,work,chest              stables
   bag,sheath,quiver                                 chest,rack,shelf,store,bed         stall
@@ -134,6 +135,10 @@ const RESTS_ = `
   柴,hay                                            -                                  home,inn,cabin,hut,stables,saltern,cookhouse
   timber                                            work                               carpenter,minehouse,shipwright,boatyard,cabin
   // And all that is only asked for as goods.
+  dressing                                          chest,table,shelf,bed              -
+  household                                         chest,desk,table,shelf             -
+  licence                                           desk,chest,table,shelf,work        -
+  shade                                             shelf,chest,work                   stall
   staple                                            store,hearth,shelf,work,table     -
   kept                                              store,hearth,shelf,table           stall,barn
   ware                                              shelf,store,chest,table           stall
@@ -152,9 +157,8 @@ function restOf(what) {
   if (!rested.has(what)) {
     let type = what;
     if (typeof what === 'string') {
-      const base = LEXICON[what]?.tags ?? (what[0] === '?' ? what.slice(1).split('.').filter(t => t[0] !== '!') : [what]), tags = new Set(base);
-      for (const tag of tags) for (const group of IMPLIED[tag] ?? []) tags.add(group);
-      type = { form: base[0], tags };
+      const base = LEXICON[what]?.tags ?? (what[0] === '?' ? what.slice(1).split('.').filter(t => t[0] !== '!') : [what]), groups = groupsOf(base[0], base.slice(1));
+      type = { form: base[0], base, groups, tags: new Set([...base, ...groups]) };
     }
     rested.set(what, (typeof what === 'string' && RESTS.find(r => r.kinds.includes(what))) || RESTS.find(r => r.fits.some(fits => fits(type))) || NOWHERE);
   }

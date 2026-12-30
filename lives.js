@@ -228,7 +228,7 @@ class Lives {
     }
     return spot.shops.get(id);
   }
-  haul(type, far) { return far * (type.tags.has('fresh') ? 6 : 1); }
+  haul(type, far) { return far * (is(type, 'fresh') ? 6 : 1); }
 
   // The easiest way to have a type of thing at a place: { far, and either raw
   // and i, or way and shop }.
@@ -315,11 +315,9 @@ class Lives {
     let all = 0;
     for (const type of answers(goal)) {
       let much = type.share ?? 1;
-      for (const tag of type.tags) {
-        if (tag[0] === '~') much *= who.roles.has(tag) ? 4 : made && !KEPT.has(tag) ? 0.5 : 0;
-        if (who.bans.has(tag)) much = 0;
-        if (who.likes.has(tag)) much *= 2.5;
-      }
+      for (const tag of type.tags) if (tag[0] === '~') much *= who.roles.has(tag) ? 4 : made && !KEPT.has(tag) ? 0.5 : 0;
+      for (const what of who.likes) if (is(type, what)) much *= 2.5;
+      for (const what of who.bans) if (is(type, what)) much = 0;
       if (!made) much *= Math.exp(type.dear > who.wealth ? 1.1 * (who.wealth - type.dear) : 0.4 * (type.dear - who.wealth));
       if (much > 0) (types.push(type), upto.push(all += much));
     }
@@ -342,7 +340,7 @@ class Lives {
       if (offer.raw && !KEY_OF.has(offer.raw.word)) continue;
       const word = offer.raw?.word ?? type.key;
       // (What everybody needs is liked alike in every country; the rest is not.)
-      const taste = type.tags.has('everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
+      const taste = is(type, 'everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, LEXICON[offer.raw ? KEY_OF.get(word) : type.key].id, Math.floor(spot.region * 1e6)) - 1);
       // (What is precious is carried far; who knows a greater art lives by it; and what
       // one country alone makes is what people have there, and few have elsewhere.)
       const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 6 : 1) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
@@ -379,7 +377,7 @@ class Lives {
           return best;
         };
         // (Whatever else it might be called is looked for only where nothing is called so.)
-        spot.bound.set(key, least(BY_KEY.get(key) ?? []) ?? least(TYPES.filter(t => t.key && LEXICON[key].tags.every(tag => t.tags.has(tag)) && [...t.tags].every(tag => tag[0] !== '~' || who.roles.has(tag)))));
+        spot.bound.set(key, least(BY_KEY.get(key) ?? []) ?? least(TYPES.filter(t => t.key && t.form === LEXICON[key].tags[0] && LEXICON[key].tags.every(tag => t.tags.has(tag)) && [...t.tags].every(tag => tag[0] !== '~' || who.roles.has(tag)))));
       }
       const best = spot.bound.get(key);
       if (!best) continue;
@@ -448,10 +446,10 @@ class Lives {
       if (this.lay(one, spot, i, { home: home.id, by, condition: one.condition }) || twin) break;
     }
   }
-  worn({ tags }) {
-    const c = this.random();
-    if (tags.has('wear') || tags.has('bedding') || tags.has('linen')) return c < 0.4 ? 'new' : c < 0.8 ? 'worn' : 'mended';
-    return tags.has('tool') || tags.has('arms') || tags.has('crockery') ? (c < 0.5 ? 'new' : 'worn') : 'new';
+  worn(type) {
+    const c = this.random(), any = (...all) => all.some(what => is(type, what));
+    if (any('wear', 'bedding', 'linen')) return c < 0.4 ? 'new' : c < 0.8 ? 'worn' : 'mended';
+    return any('tool', 'arms', 'crockery') ? (c < 0.5 ? 'new' : 'worn') : 'new';
   }
 
   // Whether something could stand at a tile and be in nobody's way: no road, no

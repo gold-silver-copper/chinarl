@@ -310,6 +310,7 @@ const THINGS_ = `
   杜               dù    birchleaf_pear         w      tree       wood:2@22..54
   楂               zhā   hawthorn               r      tree       wood:3@18..52,open:3@18..52
   榴               liú   pomegranate            r      tree       wood:3@44..80,open:3@44..80
+  bayberry:杨梅*杨  yángméi bayberry             d84868 tree       wood:3@62..110
   枇               pí    loquat                 o      tree       wood:3@54..92
   柑               gān   mandarin_orange        o      tree       wood:3@58..100,open:3@58..100
   橙               chéng orange                 o      tree       wood:3@62..110
@@ -384,7 +385,7 @@ const THINGS_ = `
   rose:蔷          qiáng wild_rose              ff7898 -          open:4@20..80
   mugwort:艾       ài    mugwort                88b888 -          open:3@14..76
   wormwood:蒿      hāo   wormwood               a0b080 -          open:4@-40..60,steppe:4@-40..60,loess:4@-40..60
-  sunflower:葵          kuí          mallow                 68b858 -          open:3@14..56,loess:3@14..56
+  mallow:葵             kuí          mallow                 68b858 -          open:3@14..56,loess:3@14..56
   cotton:草棉*棉          cǎomián      cotton                 f0f0f0 -          farm:4@40..90
   芸               yún   rue                    a      -          open:3@14..60
   茉               mò    jasmine                w      -          open:4@56..120
@@ -1036,7 +1037,7 @@ for (const [head, pinyin, en, color, traits, where] of rows(THINGS_)) {
 }
 // What is made (matter.js): its word, the domain it is of, and what must be
 // true of a thing for it to be called so.
-const LEXICON = {}, TINTS = rows(TINTS_), tint = tags => parseInt(TINTS.find(([tag]) => tags.includes(tag))?.[1] ?? 'd0c0a0', 16);
+const LEXICON = {}, TINTS = rows(TINTS_), tint = tags => parseInt(TINTS.find(([tag]) => tag[0] === '.' ? tags.indexOf(tag.slice(1)) > 0 : tags[0] === tag)?.[1] ?? 'd0c0a0', 16);
 let domain_ = '';
 for (const [head, pinyin, en, tags, traits] of rows(WORDS_)) {
   if (head === '==') { domain_ = pinyin; continue; }

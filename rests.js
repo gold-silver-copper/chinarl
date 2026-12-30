@@ -14,7 +14,7 @@ const QUARTERS_ = `
   chest   chest 柜 书柜 珠 jade *ladies *jewels *palace
   table   table 八仙桌 teapot *games
   altar   供桌 几 incense candle censer 符 丹 *temple
-  store   jar creel 瓮 vat 酱缸 罐子 granary 筐 hay trough *tack *hunt
+  store   jar creel 瓮 vat 酱缸 罐子 granary 筐 hay trough *hunt
   desk    书桌 book scripture painting zither chessboard writing_brush ink inkstone paper 仪 *study *music
   rack    弩 箭 炮 shield 棍 杖 *weapons
   shelf   shelf scales medicine porcelain pottery 伞 扇 *market *alchemy
@@ -93,7 +93,7 @@ const RESTS_ = `
   music                                             desk,altar,table,shelf,chest,work,rack stall
   // Of hide.
   hide                                              work,store                         cabin,barn,furrier,saddler,butcher
-  leather,glue,horn,soot                            work,store                         -
+  leather,glue,horn,sinew,soot                            work,store                         -
   saddle,bridle,whip                                store,rack,work,chest              stables
   bag,sheath,quiver                                 chest,rack,shelf,store,bed         stall
   drum                                              altar,shelf,work,desk              -

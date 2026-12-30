@@ -429,14 +429,14 @@ const WORKS_ = `
   糊     pasted        柴刀       bamboo                                   fan.bamboo                                                        1
   // Hides: tanned, stitched, stretched and boiled.
   剥     flayed        砧板       animal.beef/animal.mutton/animal.venison hide                                                              1
-  宰     butchered     砧板       animal.beef                              horn.-beef                                                        1
+  宰     butchered     砧板       animal.beef                              horn.-beef/sinew.-beef                                            1
   鞣     tanned        盆         hide+salt                                leather.-beef.-mutton.-venison                                    1
   熬     boiled_down   stove      hide.beef                                glue.-beef                                                        1
   纳     stitched      剪刀       leather                                  boot.leather/belt.leather/bag/whip/bridle/sheath/quiver/toy.ball  1
   纳     stitched      剪刀       leather+wood.common                      saddle/furniture.trunk                                            1
   缝     sewn          剪刀       fur                                      hat.fur                                                           1
   蒙     covered_with_hide saw    hide.beef+wood.common                    drum.-beef                                                        1
-  造     built         saw        bamboo+horn+glue                         weapon.bow                                                        2
+  造     built         saw        bamboo+horn+sinew+glue                   weapon.bow                                                        2
   扎     bound         柴刀       feather+bamboo                           fan.feather                                                       1
   // Paper: beaten in water, dipped on a screen of bamboo, and what is done with it.
   抄     dipped        竹帘       bark                                     paper.bark                                                        1
@@ -1198,6 +1198,7 @@ const WORDS_ = `
   鹿皮             lùpí           deerskin                     hide.venison                       blocks
   皮革*革          pígé           leather                      leather                            blocks
   牛角*角          niújiǎo        ox_horn                      horn                               -
+  牛筋*筋          niújīn         ox_sinew                     sinew                              -
   胶               jiāo           glue                         glue                               -
   皮靴             píxuē          leather_boots                boot.leather                       -
   皮带             pídài          leather_belt                 belt.leather                       -
@@ -1268,6 +1269,7 @@ const TINTS_ = `
   leather a8784c
   horn c8b898
   glue d8a850
+  sinew e8d8c0
   saddle c07840
   bag b08058
   whip b08058

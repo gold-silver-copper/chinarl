@@ -172,7 +172,7 @@ const HOUSES = Object.fromEntries(rows(`
   study       tiles               -         study          city,village                scholar                            书桌,book,书柜,painting,zither,chessboard,writing_brush,inkstone,~scholar,?scroll,?notepaper,?brush,?crock.waterpot,?crock.vase,?garment.robe.~scholar,?hat,?comfort
   mill        thatch              -         -              -                           farmer                             mill,mortar,盆,granary,=磨*3,=舂*2,?grain.wheat
   hut         thatch              -         study          -                           hermit                             stove,mat,book,teapot,?soup,?porridge,?garment,?veg*2,?crockery,?drink
-  post        tiles               lantern   tack           -                           courier,merchant                   stove,bed,table,bed,bench,teapot,saddle,?ration*2,?cooked,?staple,?wine
+  post        tiles               lantern   -              -                           courier,merchant                   stove,bed,table,bed,bench,teapot,saddle,?ration*2,?cooked,?bridle,?staple,?wine
   tailor      tiles               -         -              city,town                   裁                                 剪刀,尺,table,shelf,=缝*6,=裁,?cloth*2
   butcher     tiles,thatch        -         -              city,village,town           屠                                 砧板,瓮,桶,=宰*3,=剥*2,=腌*2,=切,?tool.knife
   bakery      tiles,thatch        -         -              city,village,town           cook                               stove,蒸笼,鏊子,table,=蒸*3,=烙*2,=炸
@@ -194,7 +194,7 @@ const HOUSES = Object.fromEntries(rows(`
   godhouse    tiles               censer    temple         city,village,town,harbour   香                                 incense,candle,mat,~temple,?clayfigure.gilded,?papermoney,?streamer,?handbell,?cake
   fortune     tiles,thatch        -         -              city,village                卜                                 table,算,incense,?talisman*2,?almanac,?streamer,?handbell
   alchemist   tiles               瓶        alchemy        city                        daoist                             forge,丹,丹,medicine,瓶,符,~daoist,=炼*2,?ding
-  stables     thatch              -         tack           city,town,fort              仆,horse,horse                     trough,hay,saddle,鞭,hay,~steppe,?cart,?bridle,?whip,?tool.stirrup,?tool.bit
+  stables     thatch              -         -              city,town,fort              仆,horse,horse                     trough,hay,saddle,鞭,hay,~steppe,?cart,?bridle,?whip,?tool.stirrup,?tool.bit
   arsenal     tiles               -         weapons        fort*2                      弓,哨                              shelf,炮,chest,弩,箭,shield,~soldier,?weapon.bow,?quiver,?weapon,?armour
   warehouse   tiles,thatch        -         -              harbour*3                   挑                                 筐,筐,shelf,筐,?ware*7,?tub,?sack
   sailmaker   tiles,thatch        -         -              harbour                     weaver                             剪刀,loom,纺车,shuttle,桶,~boat,=涂*2,=搓*2,=结,?sail*2
@@ -210,7 +210,7 @@ const HOUSES = Object.fromEntries(rows(`
   sweetshop   tiles               -         -              city,town                   贾,child                           stove,盆,罐子,table,=熬*3,=渍*2,=泡,?honey,?fruit.dried,=调
   grocer      tiles               -         kitchen        city,village,town           贾,厮                              shelf,scales,罐子,=渍*2,?basket.wicker,?veg,?fruit*2,?kept*4
   armourer    tiles               shield    -              city                        smith,卫                           forge,anvil,shelf,~soldier,=锻*2,?armour*2,?helmet,?weapon
-  saddler     tiles,thatch        saddle    tack           city,village,town           工,horse                           剪刀,盆,saddle,~steppe,=纳*4,=鞣,?hide,?tool.stirrup,?tool.bit
+  saddler     tiles,thatch        saddle    -              city,village,town           工,horse                           剪刀,盆,saddle,~steppe,=纳*4,=鞣,?hide,?tool.stirrup,?tool.bit
   cartwright  tiles,thatch        wheel     -              city,village,town           木,车                              wheel,timber,saw,=锯*2,?cart*4,?tool.nail
   drapers     tiles               -         -              city,town                   贾,woman                           shelf,尺,+2,?cloth*7,?thread
   embroidery  tiles               -         -              city                        weaver,妞                          绷子,剪刀,bench,+3,~bride,=绣*2,=缝*3,?thread,?cloth.satin

@@ -618,7 +618,7 @@ const SITES = {
       // (Round, but as a coin worn square: houses must fit in it.)
       const form = (dx, dy) => round ? Math.cbrt(Math.abs(dx / (w / 2)) ** 3 + Math.abs(dy / (h / 2)) ** 3) : Math.max(Math.abs(dx) / (w / 2), Math.abs(dy) / (h / 2));
       const square = (dx, dy) => round ? Math.hypot(dx, dy) < 5.6 : Math.abs(dx) < 6 && Math.abs(dy) < 4;
-      const lanes = (dx, dy) => Math.abs(dx) < 1 || Math.abs(dy) < 1 || (!round && Math.abs(form(dx, dy) - 0.66) < 0.05);
+      const lanes = (dx, dy) => Math.abs(dx) < 1 || Math.abs(dy) < 1 || (!round && w > 36 && Math.abs(form(dx, dy) - 0.66) < 0.05);
       p.each(site, (u, v, dx, dy) => {
         if (form(dx, dy) > 1) return;
         p.put(u, v, square(dx, dy) ? 'plaza' : lanes(dx, dy) ? 'street' : 'soil');

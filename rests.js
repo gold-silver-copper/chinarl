@@ -5,16 +5,16 @@
 // something. What finds no such place is not there.
 
 // The parts of a room, in the order that they follow one another round its
-// walls, and the furniture that makes each (`*` is all of a store of
+// walls (the bed by the stove, for its warmth), and the furniture that makes each (`*` is all of a store of
 // catalogue.js). What is `with` belongs to whatever is named before it.
 const QUARTERS_ = `
   work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm pulp 算 boat oar 舟 桅 笼 窝 statue stele *carts *boats *mine
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
+  bed     bed 炕
+  chest   chest 柜 珠 jade *ladies *jewels *palace
   table   table teapot *games
   altar   incense candle censer 符 丹 *temple
   store   jar creel 瓮 vat 酱缸 罐子 granary 筐 hay trough *cellar *farm *tack *hunt
-  chest   chest 柜 珠 jade *ladies *jewels *palace
-  bed     bed 炕
   desk    book scripture painting zither chessboard writing_brush ink inkstone paper 仪 *study *music
   rack    弩 箭 炮 shield 棍 杖 *weapons
   shelf   shelf scales medicine porcelain pottery 伞 扇 *market *alchemy
@@ -230,10 +230,13 @@ function layRoom(p, id, own, wants, heart, facing) {
     let led = 0, anchor = null, early = 0;
     own.forEach(({ key, leads }, n) => {
       if (leads && at + 1 < free.length && corner(free[at]) && apart(free[at], free[at + 1]) === 1) [free[at], free[at + 1]] = [free[at + 1], free[at]];
-      // (Where it cannot stand, something small may.)
-      const past = [];
-      while (at < free.length && ((part === 'hearth' && leads && corner(free[at])) || !put(free[at], key))) past.push(free[at++]);
-      if (at >= free.length) return;
+      // (Where it cannot stand, something small may. If it can stand nowhere near,
+      // they have none.)
+      let k = at;
+      while (k < free.length && k < at + 7 && ((part === 'hearth' && leads && corner(free[k])) || !put(free[k], key))) k++;
+      if (k === free.length || k === at + 7) return;
+      const past = free.slice(at, k);
+      at = k;
       if (leads || anchor === null) (anchor = { c: free[at], key }, led++);
       at++;
       for (const c of past) apart(c, anchor.c) < 4 ? (reserve(c, part, tile(anchor.c), anchor.key), early++) : house.spare.push(tile(c));

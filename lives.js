@@ -320,7 +320,7 @@ class Lives {
   // Fills a house: what is made in it and of what, then what is wanted there. It
   // is put in the part of the room where it belongs (rests.js), like by like.
   furnish(home) {
-    const { world } = this, rest = (home.rest ?? []).filter(({ i }) => world.house[i] === home.id && !world.thing[i] && this.been[i]);
+    const { world } = this, rest = (home.rest ?? []).filter(({ i, by }) => world.house[i] === home.id && !world.thing[i] && world.thing[by] && this.been[i]);
     if (!rest.length) return;
     const { spot } = home, who = this.who(spot, home), had = new Map(), room = {}, kept = [], ruined = spot.site.kind === 'ruins';
     for (const { part } of rest) room[part] = (room[part] ?? 0) + 1;

@@ -636,6 +636,7 @@ function tellPast(world) {
     const ways = world.places.ways || [], g = site.gate[1] * W + site.gate[0];
     const exact = ways.find(w => w[0] === g);
     if (exact) return exact;
+    if (ways.some(w => w.at(-1) === g)) return [g];
     let best = null, d = 4;
     for (const w of ways) {
       const x = w[0] % W, y = (w[0] / W) | 0, dd = Math.abs(x - site.gate[0]) + Math.abs(y - site.gate[1]);
@@ -643,7 +644,9 @@ function tellPast(world) {
     }
     return best;
   }
-  function roadBetween(a, b) {
+  // The road from one place to another, but for what of it is out of the way
+  // of a carrier who goes from one tile to another.
+  function roadBetween(a, b, from, to) {
     const wa = wayOf(a), wb = wayOf(b);
     if (!wa || !wb) return null;
     const at = new Map();
@@ -653,7 +656,9 @@ function tellPast(world) {
     if (ia < 0) return null;
     const idx = wa.slice(0, ia + 1);
     for (let i = ib - 1; i >= 0; i--) idx.push(wb[i]);
-    const pts = compress(idx.map(t => [t % W, (t / W) | 0]));
+    const tiles = idx.map(t => [t % W, (t / W) | 0]);
+    const nearest = at => tiles.reduce((best, t, n) => manh(t, at) < manh(tiles[best], at) ? n : best, 0);
+    const pts = compress(tiles.slice(nearest(from), nearest(to) + 1));
     return pathOk(pts) ? pts : null;
   }
   function attachRoad(i, dest, path) {
@@ -680,8 +685,7 @@ function tellPast(world) {
     if (!dest) return false;
     const i = placeProduct(from, name, cond, dest, spot, true, outside);
     if (!i) return false;
-    const path = roadBetween(from, destSite);
-    const d = draft.get(i);
+    const d = draft.get(i), path = roadBetween(from, destSite, d.trace.maker.at, dest);
     if (path && attachRoad(i, dest, path)) return true;
     if (d && together(d.trace.maker.at, dest)) return true;
     const hop = d && carry(d.trace.maker.at, dest, 48);
@@ -756,6 +760,7 @@ function tellPast(world) {
   // makes it. What they have least of comes first.
   budget = Math.max(budget, 0) + HIST.used.size * 3;
   const turns = new Map(), users = [], given = new Map();
+  let brought = 0;
   world.places.houses.forEach((h, id) => {
     const site = h && HIST.use.has(h.kind) && sites.find(s => !s.under && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h);
     if (!site) return;
@@ -766,18 +771,27 @@ function tellPast(world) {
   const makerNear = (name, to) => sites.filter(s => !s.under && s.make.includes(name)).sort((a, b) => manh(a.gate, to.gate) - manh(b.gate, to.gate) || a.n - b.n)[0];
   for (const { h, id, site } of users.sort((a, b) => a.turn - b.turn || a.id - b.id)) {
     const had = name => given.get(h.kind + name) ?? 0, roll = name => hash(seed, 17, id, HIST.word.get(name).i);
-    const all = HIST.use.get(h.kind).slice().sort((a, b) => had(a) - had(b) || roll(a) - roll(b));
-    const own = all.filter(name => site.make.includes(name)), far = HIST.buys.has(h.kind) ? all.filter(name => !own.includes(name)).slice(0, 3) : [];
-    let left = 2;
-    for (const name of [...own.slice(0, 1), ...far, ...own.slice(1)]) {
+    const wants = HIST.use.get(h.kind).filter(name => HIST.buys.has(h.kind) || site.make.includes(name)).sort((a, b) => had(a) - had(b) || roll(a) - roll(b));
+    let left = 3;
+    for (const name of wants) {
       if (!left || budget <= 0) break;
-      const from = makerNear(name, site), key = HIST.keyOf(HIST.word.get(name).glyph);
-      let dest = null;
-      for (let y = h.y; y < h.y + h.h && !dest; y++) for (let x = h.x; x < h.x + h.w && !dest; x++) if (world.house[y * W + x] === id && canSet(x, y, key)) dest = [x, y];
+      const from = site.make.includes(name) ? site : makerNear(name, site), { glyph } = HIST.word.get(name), key = HIST.keyOf(glyph);
+      // What stands there already will do, if nobody has told whence it is.
+      let dest = null, stood = 0;
+      for (let y = h.y; y < h.y + h.h && !stood; y++) for (let x = h.x; x < h.x + h.w && !stood; x++) {
+        const i = y * W + x, thing = world.thingAt(i);
+        if (world.house[i] !== id) continue;
+        if (thing?.zh === glyph && PAST.k[thing.key] !== '' && !draft.has(i) && !held.has(i)) [dest, stood] = [[x, y], thing.n];
+        else if (!dest && canSet(x, y, key)) dest = [x, y];
+      }
       if (!from || !dest) continue;
-      if (!(own.includes(name) ? placeProduct(site, name, condOf(site, name), dest, null, false, false) : placeFar(from, name, condOf(from, name), site, null, false, dest))) continue;
-      given.set(h.kind + name, had(name) + 1);
-      left--;
+      const i = dest[1] * W + dest[0];
+      world.thing[i] = 0;
+      if (from === site ? placeProduct(site, name, condOf(site, name), dest, null, false, false) : placeFar(from, name, condOf(from, name), site, null, false, dest)) {
+        given.set(h.kind + name, had(name) + 1);
+        if (from !== site) brought++;
+        left--;
+      } else world.thing[i] = stood;
     }
   }
   const homes = [];
@@ -875,7 +889,7 @@ function tellPast(world) {
   world.past = {
     list, byId, places: placeList, spots, card,
     note: {
-      budget, placed: [...draft.values()].filter(d => d.placed).length,
+      budget, brought, placed: [...draft.values()].filter(d => d.placed).length,
       shops: sites.reduce((n, s) => n + s.shops.size, 0),
       can: sites.filter(s => s.make.length).length,
     },

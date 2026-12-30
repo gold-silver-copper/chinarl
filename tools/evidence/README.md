@@ -1,0 +1,122 @@
+# Words of cloth, metal and food
+
+One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design.
+
+- `words.tsv`: the words
+- `processes.tsv`: how one thing becomes another
+- `held.tsv`: words kept out, with the reason
+- `check.py`: checks the files. `.github/workflows/evidence.yml` runs it on each push to `bakeoff-evidence`.
+
+## Counts
+
+| domain | attested | plausible | all |
+|---|---|---|---|
+| cloth | 256 | 41 | 297 |
+| metal | 235 | 37 | 272 |
+| food | 399 | 73 | 472 |
+| all | 890 | 151 | 1041 |
+
+Senses come from 732 cedict, 199 kaikki, 101 moe, 9 zhwiki. There are 222 processes: 129 cite a text and 93 are general knowledge. 135 words are held.
+
+## words.tsv
+
+- `word` is in simplified characters. `gloss` is the cited sense, word for word, without its classifier note. For `moe` and `zhwiki` it is our own English.
+- `pinyin` is the reading of that sense, written as one word. Where the source gives several readings, the first is kept.
+- `source` and `ref` point at the sense:
+  - `cedict`: line and sense in `cedict.js`, checked here.
+  - `kaikki`: English Wiktionary by Kaikki, extracted 2026-10-30.
+  - `zhwiki`: Chinese Wiktionary by Kaikki, extracted 2026-12-18.
+  - `moe`: Taiwan's 重編國語辭典修訂本, version 2015_20260625, by JSON pointer. Its text is private and none of it is here.
+- `period`:
+  - `attested`: `note` opens with `cite:`, a text from before 1644 and the words quoted from it. Each quote was found in the text by program and read in its place.
+  - `plausible`: no clean quote was found. `note` gives the reason. A reason that names no text is general knowledge.
+- `(written X)` means the text uses another spelling, X, of the same word.
+- Any other remark in `note` is the curator's. It is not evidence, and `from memory` means unchecked.
+
+Quoted texts:
+
+- `library.js`: the game's own excerpts, checked here.
+- `Classical-Modern@4e746ea`: github.com/NiuTrans/Classical-Modern at that commit, under `古文原文/`.
+- `wikisource:TITLE@REVISION`: zh.wikisource.org. Characters were simplified by table for the search.
+
+Two books in Classical-Modern were not used as witnesses. Its 本草纲目 is a modern paraphrase, and its 齐民要术 has modern notes mixed in. The Wikisource copies were read instead. 徐霞客游记 and 洗冤集录 were dropped for the same doubt.
+
+## Axes
+
+An axis is given only if the definition, the cited text or the word itself says so. A missing axis means unknown, not no. `form` is what kind of thing it is. `alloy` names a mixed metal and `metal` a single one.
+
+- cloth `form`: animal bag banner bedding belt blanket boll carpet cloth cocoon cord detergent dyestuff egg embroidery fan felt fibre floss footwear furniture garment hanging headwear kerchief leaf lining machine mordant net painting paste patch plant rope sail sheet sliver tent thread tool toy vessel waste wick workplace wrapper writing yarn
+- cloth `fibre`: asbestos bamboo banana coir cotton down feather fur gold hemp kudzu paper ramie silk waste-silk wild-silk wool
+- cloth `weave`: brocade crepe figured gauze net pile plain satin tapestry twill
+- cloth `dye`: black blue clamp-resist patterned printed purple red resist undyed wax-resist white yellow
+- cloth `finish`: degummed embroidered ginned gold lacquered lined oiled padded pasted patched pleated raw unlined
+- metal `form`: anchor armour bell belt building cage chain coin cymbal drum fitting flux fuel furnace gong horn ingot instrument lamp leaf lock metal mineral mirror molten mould ore ornament pigment powder resin rust scale scrap seal sheet slag solder staff statue tack tally technique tool type vessel wax weapon weight wire workplace
+- metal `metal`: copper gold iron lead mercury silver tin zinc
+- metal `alloy`: amalgam brass bronze pewter steel white-copper
+- metal `smelting`: native pig refined wrought
+- metal `working`: beaten cast drawn filigree forged gilt hammered inlaid
+- food `form`: batter bread brine byproduct cake coagulant condiment cooked-grain curd dairy dish dough drink dumpling egg fat filling flour fruit fungus gluten grain hearth honey ice jelly juice liquor machine malt meat noodle nut offal oil oilseed pickle plant porridge pulse ration roe root salt sauce sausage seafood seaweed snack soup spice starch starter sugar sweet syrup tea tool vegetable vessel workplace
+- food `ingredient`: bamboo-shoot barley barnyard-millet beef blood broad-bean buckwheat chicken chrysanthemum citrus coix cowpea crab dog donkey duck euryale fish fruit glutinous-rice goose grape hare honey horse hyacinth-bean jujube kudzu lotus-root lotus-seed malt meat milk millet mung-bean mutton oat pea persimmon pork rapeseed red-bean rice sesame shrimp sorghum soybean sugar-cane sword-bean tea tea-seed venison water-caltrop wheat wild-rice
+- food `cut`: ground minced powder shredded sliced
+- food `method`: baked boiled curdled distilled fermented fried ground infused parched pounded pressed raw roasted sprouted steamed stir-fried
+- food `seasoning`: salty sour sweet
+- food `keeping`: aged cured dried frozen limed salted sauce smoked sugared wine
+
+## processes.tsv
+
+`input`, `output` and `needs` hold words from `words.tsv`, split by semicolons, or one of the materials below. All inputs are used together. `source` is where `ref` was read, or `general knowledge`. A cited line supports the step. It does not always name the output by the same word, and `note` says so where it matters.
+
+- `material:bag`
+- `material:bamboo`
+- `material:beehive`
+- `material:board`
+- `material:clay`
+- `material:fire`
+- `material:glue`
+- `material:ink`
+- `material:lake-brine`
+- `material:leaf`
+- `material:limestone`
+- `material:mountain`
+- `material:oil`
+- `material:ox`
+- `material:paper`
+- `material:river-sand`
+- `material:saltpetre`
+- `material:seawater`
+- `material:shrimp`
+- `material:sulphur`
+- `material:tea-shoots`
+- `material:water`
+- `material:wood`
+
+## held.tsv
+
+- `no dictionary sense`: often well attested, but no dictionary here defines it, so no reading or sense can be cited.
+- `wrong sense`: the dictionaries have the letters but not this meaning, or the texts do not bear the meaning out.
+- `late`, `late or doubtful`, `American`, `foreign`: as they say.
+
+## How good it is
+
+Samples of 60, 20 from each domain, were judged against the full definitions and the passages. No word was drawn twice.
+
+| sample | errors | kind |
+|---|---|---|
+| 1, first draft | 8 (13.3%) | 7 citations or axes that did not bear out the sense, 1 unmarked memory |
+| 2, after rereading every citation | 6 (10.0%) | 3 axes or domains with no source, 2 bad citations, 1 unmarked memory |
+| 3, after an audit of the axes | 6 (10.0%) | all `plausible` rows with no real reason |
+| 4, after rewriting those reasons | 1 (1.7%) | a citation that named a clay, not a grain |
+
+With 60 rows, 1 error means a true rate of up to about 9%. The same curator judged all four, so shared blind spots remain.
+
+## What is missing
+
+- Metal: co-fused steel (灌钢, 团钢), gong bronze (响铜), vitriol copper (胆铜) and many tools are in the texts but in no dictionary here. The words for heat treatment and for solder are thin.
+- Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades were not collected.
+- Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Chilled drinks, cooked vegetable dishes and river fish are thin.
+- 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
+- No hit in these texts does not prove a word modern.
+
+## Licences
+
+CC-CEDICT and Wiktionary glosses are CC BY-SA 4.0. See `tools/lexicon/SOURCES.md`. The quoted texts are out of copyright.

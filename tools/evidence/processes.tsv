@@ -1,0 +1,223 @@
+input	process	output	needs	source	ref	note
+桑叶	feed to silkworms and let them spin	蚕茧	蚕;蚕箔;蚕蔟;蚕室	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡初乳蚕，将桑叶切为细条」	
+蚕种	hatch in a warm room	蚕	蚕室	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「不偎衣衾暖气，自然生出」	
+蚕茧	reel in boiling water	生丝	缫车;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡茧滚沸时，以竹签拨动水面」	
+蚕茧	reel in boiling water	蚕蛹	缫车;material:water	general knowledge		Left in the pan.
+蚕茧	boil, open and stretch	丝绵	草木灰;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡取绵人工」	From cocoons unfit for reeling. The ash is from memory.
+丝绵	draw and twist by hand	绵绸		Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「用此绵坠打线织湖绸者」	Spun, then woven.
+生丝	wind and twist	丝线	籰;纺车	general knowledge		
+生丝	boil in ash lye and scour	熟丝	草木灰;乌梅;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「练用稻稿灰入水煮」	The text scours woven cloth; yarn is treated the same way.
+生丝	weave plain	绢	织机;梭;筘;综	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「双经曰绢地」	
+生丝	weave as gauze	罗	织机;综	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡单经曰罗地」	
+生丝	weave as open gauze	纱	织机;综	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「罗纱筘以八百齿为率」	
+生丝	weave as crepe	绉纱	织机	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「交互织者，曰绉纱」	
+生丝	weave as figured twill	绫	花机;综	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「五经曰绫地」	
+熟丝	dye the yarn, then weave	缎	花机;染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「先染丝而后织者曰缎」	
+熟丝	dye the yarn, then weave in patterns	锦	花机;染缸	general knowledge		
+熟丝	weave each colour with its own small shuttle	缂丝	织机;梭	general knowledge		
+绢	boil in ash lye and beat	练	草木灰;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「练用稻稿灰入水煮」	
+绢	clamp between carved boards and dye	夹缬	染缸	general knowledge		
+罗	embroider	刺绣	绣针;绷子;丝线	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「凡引线成衣与刺绣者」	
+棉铃	pick when open	籽棉		general knowledge		
+籽棉	gin	皮棉		wikisource	wikisource:王禎農書 (維基文庫點校本)/集36@14152516「今用搅车，尤便」	With the roller gin 搅车.
+籽棉	gin	棉籽		Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「去子取花」	
+皮棉	fluff with a bow	棉絮	绷弓	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「悬弓弹化」	
+棉絮	roll into strips	棉条	material:board	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「弹后以木板擦成长条以登纺车」	
+棉条	spin	棉纱	纺车;锭子	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「引绪纠成纱缕」	
+棉纱	weave plain	棉布	腰机;梭;筘	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「普天织葛、苎、棉布者，用此机法」	
+棉絮	stuff between two cloths and sew	棉袄	棉布;针;棉线	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「相衣衾格式而入装」	
+苎麻	strip, split and join the fibre	线	material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡苎皮剥取后，喜日燥干」	
+苎麻	spin and weave	夏布	纺车;腰机	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「织苎机具与织棉者同」	
+葛	split fine and weave	葛布	腰机	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「破析至细者，成布贵重」	
+大麻	ret, strip and weave	麻布	腰机;material:water	general knowledge		
+麻	twist	麻绳		general knowledge		
+麻布	cut and sew	丧服	针	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「最粗者以充丧服」	
+羊毛	scour in boiling water, press and roll	毡	material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「运轴赶成」	
+羊毛	spin with a hanging weight	绒线	铅	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡打褐绒线，冶铅为锤」	
+绒线	weave	褐	织机	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃服「凡织绒褐机大于布机」	
+毡	shape	毡笠		general knowledge		
+菘蓝	soak seven days, add lime and beat	蓝靛	石灰;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「每水浆一石下石灰五升」	
+蓝靛	skim and dry the scum	靛花	染缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/彰施「掠出浮沫晒干者曰靛花」	
+棉布	dye in the vat	花布	蓝靛;染缸	general knowledge		With the pattern kept white by a resist.
+红花	press and draw out with smoked-plum acid	胭脂	乌梅;草木灰	general knowledge		
+纱	dye black and make up	乌纱帽	皂矾;五倍子	general knowledge		
+绢	brush with oil	油布	material:oil	general knowledge		Usually on hemp or cotton.
+布	cut and sew	布衫	剪刀;针;线	general knowledge		
+锦	cut and sew	锦袍	剪刀;针;丝线	general knowledge		
+罗	cut and sew	罗衣	剪刀;针;丝线	general knowledge		
+布	cut and sew	布袋	剪刀;针;线	general knowledge		
+破布	paste in layers	袼褙	浆糊	general knowledge		
+袼褙	sew into soles	布鞋	针;麻线;布	general knowledge		
+破布	sew together	百衲衣	针;线	general knowledge		
+衣裳	wear out	破布		general knowledge		
+绢	write on	帛书	material:ink	wikisource	wikisource:王禎農書 (維基文庫點校本)/雜錄@14152517「谓之帛书」	
+绢	stretch on a round frame	纨扇	material:bamboo	general knowledge		
+material:mountain	dig or pan	铁矿		general knowledge		
+铁矿	smelt with fuel and blast	生铁	木炭;煤炭;风箱;炉	library.js	library.js:天工开物/下篇/五金「土化成铁之后，从炉腰孔流出」	
+铁矿	smelt with fuel and blast	炉渣	木炭;炉	general knowledge		
+生铁	stir molten in a pond with mud powder	熟铁	material:clay	library.js	library.js:天工开物/下篇/五金「众人柳棍疾搅，即时炒成熟铁」	
+熟铁;生铁	melt pig iron over wrought iron, then hammer	钢	洪炉;铁锤;木炭	library.js	library.js:天工开物/下篇/五金「生钢先化，渗淋熟铁之中」	The product is called 团钢 or 灌钢.
+熟铁	heat and hammer a hundred times	百炼钢	铁锤;铁砧;木炭	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/辨证一「锻之百余火，每锻称之」	The text begins from refined iron.
+生铁	melt and cast	铁锅	炉;模	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「铸用生铁或废铸铁器为质」	
+生铁	melt and cast	铁牛	炉;模	general knowledge		
+生铁	melt and cast	犁铧	炉;模	general knowledge		
+废铁	melt again	生铁	炉;风箱	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「铸用生铁或废铸铁器为质」	
+熟铁	forge	铁钉	铁锤;铁砧	general knowledge		
+熟铁	forge and draw through a drilled plate	铁线	铁尺;铁锤	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「锥成线眼，抽过条铁成线」	
+铁线	cut, point, pierce, carburise and quench	针	锉;铁锤;釜;豆豉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「逐寸剪断为针」	
+熟铁	forge thin, cold hammer, file the teeth	锯	铁锤;锉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「凡锯熟铁锻成薄条」	
+熟铁	forge welded in sections	铁锚	铁锤;铁砧	general knowledge		
+熟铁	hammer hot	铁落	铁锤	general knowledge		
+熟铁	link	铁链	铁锤;铁砧	general knowledge		
+钢	forge and quench	刀	铁锤;铁砧;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「刀剑绝美者以百炼钢包裹其外」	
+钢	forge and quench	剪刀	铁锤;铁砧;material:water	general knowledge		
+铁器	leave damp	铁锈	material:water	general knowledge		
+铁器	dip in blue vitriol	铜器	胆矾;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/燔石「烧铁器淬于胆矾水中，即成铜色也」	A copper skin only. Works made copper this way in the Song.
+铁器	wear out	废铁		general knowledge		
+铁片	sew or rivet together	铁甲		general knowledge		
+铜矿	wash and smelt	红铜	炉;木炭;风箱	library.js	library.js:天工开物/下篇/五金「淘洗去土滓，然后入炉煎炼」	
+铜矿	smelt	铅	炉	library.js	library.js:天工开物/下篇/五金「铅先出，铜后随」	From mixed ore.
+红铜;炉甘石	melt together in a closed pot	黄铜	坩埚;煤炭	library.js	library.js:天工开物/下篇/五金「以炉甘石或倭铅参和，转色为黄铜」	
+红铜;倭铅	melt together	黄铜	坩埚	library.js	library.js:天工开物/下篇/五金「每红铜六斤，入倭铅四斤」	
+红铜;砒霜	melt together	白铜	坩埚	library.js	library.js:天工开物/下篇/五金「以砒霜等药制炼为白铜」	
+红铜;锡	melt together	青铜	坩埚	library.js	library.js:天工开物/下篇/五金「广锡参和为响铜」	The text calls the tin alloy 响铜.
+炉甘石	roast sealed in pots with coal	倭铅	坩埚;煤炭	library.js	library.js:天工开物/下篇/五金「罐中炉甘石熔化成团」	
+青铜	cast in a mould and polish	铜镜	炉;模;水银	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「凡铸镜，模用灰沙，铜用锡和」	Mercury gives the bright face.
+青铜	cast round a core from a wax model	钟	黄蜡;牛油;material:clay;炉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「火力炙化其中油蜡」	
+青铜	hammer hot	铜锣	铁锤	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/锤锻「不事先铸，熔团即锤」	
+青铜	cast in a clay mould	鼎	material:clay;炉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「中既空净，则议熔铜」	
+黄铜	cast in sand	铜钱	坩埚;模	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「红铜居六七，倭铅」	Ming coin. Song coin is bronze (from memory).
+红铜	cast with wax	铜像	黄蜡;炉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/冶铸「凡铸仙佛铜像」	
+铜器	leave damp or treat with vinegar	铜绿	醋	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「黄铜打成板片」	
+铜钱	melt down	黄铜	炉	general knowledge		
+银矿	smelt with lead	铅	炉;木炭	library.js	library.js:天工开物/下篇/五金「礁砂溶化成团」	Crude lead carrying silver.
+银矿	smelt, then blow off the lead	银	炉;铅;木炭;风箱	library.js	library.js:天工开物/下篇/五金「火热功到，铅沉下为底子」	
+银	cast	银锭	坩埚;模	general knowledge		
+银锭	cut	碎银	剪刀	general knowledge		
+碎银	melt together	纹银	坩埚;硼砂	library.js	library.js:天工开物/下篇/五金「坩锅中硼砂熔化」	
+material:river-sand	pan	砂金		library.js	library.js:天工开物/下篇/五金「皆待先淘洗后冶炼」	
+砂金	melt and refine	金	坩埚;硼砂	library.js	library.js:天工开物/下篇/五金「先淘洗后冶炼而成颗块」	
+金	cast	金锭	坩埚;模	general knowledge		
+金	beat between blackened papers	金箔	铁锤;material:paper	library.js	library.js:天工开物/下篇/五金「包入乌金纸内，竭力挥椎打成」	
+银	beat between papers	银箔	铁锤;material:paper	general knowledge		
+金箔	grind with glue	泥金	material:glue	general knowledge		
+金箔	wrap on silk thread	金线	丝线	general knowledge		
+金箔	stick on	贴金	material:glue	library.js	library.js:天工开物/下篇/五金「粘铺物面，可盖纵横三尺」	
+金;水银	dissolve, brush on and heat	镀金	material:fire	general knowledge		
+金	hammer and solder	金钗	硼砂;铁锤	general knowledge		
+银	hammer up from sheet	银杯	铁锤;铁砧	general knowledge		
+铅矿	wash and smelt	铅	炉;木炭	library.js	library.js:天工开物/下篇/五金「取出淘洗煎炼」	
+铅	melt with sulphur, saltpetre and vinegar	黄丹	醋;material:sulphur;material:saltpetre	library.js	library.js:天工开物/下篇/五金「熔铅成汁，下醋点之」	
+铅	corrode over vinegar	胡粉	醋;甑	library.js	library.js:天工开物/下篇/五金「铅片皆生霜粉」	
+锡矿	pan and smelt	锡	炉;木炭	library.js	library.js:天工开物/下篇/五金「淘取煎炼不过一斤」	
+锡;铅	melt together	锡镴	坩埚	Classical-Modern	Classical-Modern@4e746ea:隋书/志/卷十九「皆须和以锡镴」	
+锡	cast or hammer	锡器	模;铁锤	general knowledge		
+锡	beat	锡箔	铁锤	general knowledge		
+朱砂	roast and condense the vapour	水银	釜;木炭	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「粗次朱砂方以升炼水银」	
+material:wood	char in a covered kiln	木炭	炭窑	general knowledge		
+material:wood	burn	草木灰	material:fire	general knowledge		
+material:limestone	burn in a kiln	石灰	煤炭	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/燔石「凡石灰经火焚炼为用」	
+稻谷	hull	糙米		library.js	library.js:天工开物/上篇/粹精「凡稻去壳用砻」	The tool is the hulling mill 砻.
+糙米	pound	白米	碓;石臼;水碓	library.js	library.js:天工开物/上篇/粹精「去膜用舂、用碾」	
+糙米	pound and sift	米糠	碓;筛子	library.js	library.js:天工开物/上篇/粹精「皮膜成粉，名曰细糠」	
+稻谷	thresh and dry	稻草	连枷	general knowledge		
+白米	boil or steam	米饭	甑;锅;material:water	general knowledge		
+白米	boil long in water	粥	锅;material:water	general knowledge		
+米饭	scorch on the pot	锅巴	锅	general knowledge		
+米饭	dry in the sun	糒		general knowledge		
+小麦	wash, dry, grind and sift	面	石磨;水碾;筛子	library.js	library.js:天工开物/上篇/粹精「凡小麦其质为面」	
+小麦	grind and sift	麸皮	石磨;筛子	general knowledge		
+糯米	soak and grind	糯米粉	石磨;material:water	general knowledge		
+绿豆	grind wet and settle	粉皮	石磨;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃粒「南方磨绿豆粉者」	Starch first, then sheets.
+面	knead with water	面团	material:water	general knowledge		
+面团	wash out the starch	面筋	material:water	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/辨证一「濯尽柔面，则面筋乃见」	
+面团	cut or pull, then boil	面条	锅;擀面杖	general knowledge		
+面团	hang in strips to dry	挂面		general knowledge		
+面团	press thin in water and boil	馎饦	锅;material:water	wikisource	wikisource:齊民要術/卷第九@10040910「皆急火逐沸熟煮」	
+面团;酵	let rise and steam	蒸饼	蒸笼	general knowledge		
+面团;肉馅	fill and steam	馒头	蒸笼;酵	Classical-Modern	Classical-Modern@4e746ea:饮膳正要/卷一/聚珍异馔「拌馅包馒头」	
+面团;肉馅	fill and boil	馄饨	锅	wikisource	wikisource:易牙遺意@2354251「任意馒头馄饨俱可」	
+面团;羊肉	fill and bake	烧饼	鏊子;葱;豉汁	wikisource	wikisource:齊民要術/卷第九@10040910「羊肉二斤，葱白一合」	
+面团	fry on a griddle	煎饼	鏊子;麻油	general knowledge		
+面团	twist and fry in fat	寒具	锅;羊脂	wikisource	wikisource:齊民要術/卷第九@10040910「环饼一名「寒具」」	
+糯米;material:leaf	wrap and boil	粽子	锅	general knowledge		
+糯米	steam and pound	糍粑	甑;石臼	general knowledge		
+青稞	parch and grind	糌粑	石磨	general knowledge		
+小麦	grind, wet, press into bricks and let mould	曲	石磨;material:water;模子	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「用稻秸罨黄，经四十九日取用」	
+白米	steam and let red mould grow	红曲	甑	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡丹曲一种，法出近代」	
+糯米;曲	steam, mix and ferment	黄酒	甑;瓮;material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/曲蘖「凡酿酒必资曲药」	
+黄酒	press	酒糟	material:bag	general knowledge		
+酒糟;黄酒	heat in a still and condense	烧酒	甑	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「用浓酒和糟入甑，蒸令气上」	
+葡萄	crush and ferment	葡萄酒	瓮	general knowledge		
+黄酒	let turn sour	醋	瓮	general knowledge		
+白米	ferment past wine	米醋	曲;瓮	general knowledge		
+马奶	churn and ferment	马奶酒	material:bag	general knowledge		
+大麦	soak and sprout	麦芽	material:water	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「用稻麦之类浸湿，生芽暴干」	
+麦芽;糯米	mash, strain and boil down	饴糖	锅	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「生芽暴干，然后煎炼调化而成」	
+黄豆	soak and grind with water	豆浆	石磨;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「水浸碎，滤去滓」	
+黄豆	soak, grind and strain	豆渣	石磨;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「水浸碎，滤去滓」	
+豆浆	boil and curdle	豆腐脑	盐卤;石膏;锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「以盐卤汁或山矾叶或酸浆、醋淀就釜收之」	
+豆腐脑	press in cloth	豆腐	麻布;material:board	general knowledge		
+豆浆	lift the skin and dry	豆腐皮	锅	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「其面上凝结者，揭取晾干，名豆腐皮」	
+豆腐	press hard and dry	豆腐干	麻布	general knowledge		
+豆腐	freeze	冻豆腐	冰	general knowledge		
+豆腐	mould and salt	腐乳	盐;黄酒	general knowledge		
+黄豆	sprout in water	豆芽	material:water	general knowledge		
+绿豆	soak and keep damp	绿豆芽	material:water	wikisource	wikisource:易牙遺意@2354251「将绿豆冷水浸两宿」	
+黑豆	boil, let mould, salt and dry	豆豉	盐	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃粒「凡为豉、为酱、为腐」	
+大豆;面	boil, let mould and sun in brine	豆酱	盐;酱缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/乃粒「凡为豉、为酱、为腐」	
+面	steam, let mould and sun in brine	甜面酱	盐;酱缸	wikisource	wikisource:本草綱目 (維基文庫點校本)/穀之四@14228014「用小麦面和剂，切片蒸熟」	
+豆酱	draw off the liquor	酱油	酱缸	general knowledge		
+芝麻	grind, or parch and press	麻油	石磨;榨	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/膏液「北磨麻油法，以粗麻布袋捩绞」	
+菜籽	parch, crush, steam and press	菜油	榨;釜	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/膏液「其余则皆从榨出也」	
+大豆	crush, steam and press	豆油	榨	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/膏液「其余则皆从榨出也」	
+猪肉	render the fat	猪油	锅	general knowledge		
+猪肉	render the fat	油渣	锅	general knowledge		
+甘蔗	crush between rollers	蔗浆	material:ox	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「一轧而过，与棉花赶车同义」	
+甘蔗	crush between rollers	蔗渣	material:ox	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「其汁尽矣，其滓为薪」	
+蔗浆	boil down with lime	红糖	锅;石灰	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「凡取红糖，穷十日之力」	
+红糖	drain in a cone through wet clay	白糖	material:clay;缸	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「用黄泥水淋下」	
+白糖	melt, clear with egg white and crystallise on bamboo	冰糖	锅;鸡蛋;material:bamboo	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「造冰糖者将洋糖煎化」	
+柿子	peel, dry and store	柿饼	瓮	wikisource	wikisource:王禎農書 (維基文庫點校本)/集13@14152503「待柿霜俱出，可食」	
+柿饼	brush off the bloom	柿霜		wikisource	wikisource:王禎農書 (維基文庫點校本)/集13@14152503「其霜收之，甘凉如蜜」	
+material:beehive	cut the comb	蜂蜜		Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「人家招蜂造酿而割取者」	
+material:beehive	melt the comb	黄蜡	锅	general knowledge		
+material:seawater	leach the salty earth or sand	卤水	草木灰	library.js	library.js:天工开物/上篇/作咸「灰、盐一并扫起淋煎」	
+卤水	boil down	海盐	锅;灶	library.js	library.js:天工开物/上篇/作咸「火燃釜底，滚沸延及成盐」	
+卤水	boil down	盐卤	锅	general knowledge		The bitter liquor that will not crystallise.
+卤水	boil down brine from a well	井盐	盐井;锅;灶	library.js	library.js:天工开物/上篇/作咸「取卤水煎炼」	
+material:lake-brine	let the sun and south wind dry it	池盐	盐池	library.js	library.js:天工开物/上篇/作咸「一宵结成，名曰颗盐」	
+牛乳	boil and skim	奶皮	锅	wikisource	wikisource:齊民要術/卷第六@328778「掠取乳皮，着别器中」	
+牛乳	warm and sour with old curd	酪	锅	wikisource	wikisource:齊民要術/卷第六@328778「用此为酵也」	
+酪	churn, add hot then cold water	酥	瓮	wikisource	wikisource:齊民要術/卷第六@328778「以手接酥，沈手盆水中」	
+酪	churn	酪浆	瓮	wikisource	wikisource:齊民要術/卷第六@328778「抨酥酪浆，中和飧粥」	
+酥油	simmer and strain	醍醐	锅	Classical-Modern	Classical-Modern@4e746ea:饮膳正要/卷二/诸般汤煎「醍醐油取上等酥油」	
+牛乳	curdle and press	乳饼	醋;麻布	general knowledge		
+羊肉	cut, spice with bean liquor and dry in shade	脯	豉汁;葱;盐	wikisource	wikisource:齊民要術/卷第八@10040951「于屋北檐下阴干」	
+鹿肉	cut, spice and dry in shade	鹿脯	豉汁;盐	wikisource	wikisource:齊民要術/卷第八@10040951「用牛、羊、獐、鹿、野猪、家猪肉」	
+猪肉	salt and hang through winter	腊肉	盐	general knowledge		
+猪肉	salt a leg, press and hang	火腿	盐	general knowledge		
+羊肉	chop and stuff into gut	灌肠	葱;盐;豉汁	wikisource	wikisource:齊民要術/卷第九@10040910「以灌肠。两条夹而炙之」	Then roast.
+羊肉	chop with yeast and salt, seal and sun	肉酱	曲;盐;瓮	wikisource	wikisource:齊民要術/卷第八@10040951「曲末五升，白盐两升半」	
+鱼肉	slice thin	鱼脍	菜刀	Classical-Modern	Classical-Modern@4e746ea:东京梦华录/卷七「旋切鱼脍」	
+鱼肉;米饭	salt, press and layer with rice	鱼鲊	盐;瓮	wikisource	wikisource:齊民要術/卷第八@10040951「以白盐散之。盛着笼中，平板石上迮去水」	
+鱼肉	salt	咸鱼	盐	general knowledge		
+鱼肉	split and dry	鱼干		general knowledge		
+material:shrimp	mix with rice and salt, sun	虾酱	米饭;盐	wikisource	wikisource:齊民要術/卷第八@10040951「虾一斗，饭三升为糁，盐二升」	
+material:shrimp	boil, dry and shell	虾米	盐	general knowledge		
+猪肉	chop	臊子	菜刀	Classical-Modern	Classical-Modern@4e746ea:水浒传/第三回「十斤精肉，切做臊子」	
+白菜	salt in a jar	腌菜	盐;瓮	wikisource	wikisource:王氏農書 (四庫全書本)/卷08@789033「霜降后可为腌菜」	
+葵	salt and sour in a jar	菹	盐;瓮	wikisource	wikisource:齊民要術/卷第三@364628「九月，作葵菹」	
+黄瓜	steep in sauce	酱瓜	酱;酱缸	general knowledge		
+竹笋	boil and dry	笋干	锅	general knowledge		
+生姜	dry	干姜		general knowledge		
+梅子	smoke over the stove	乌梅	灶	wikisource	wikisource:齊民要術/卷第四@10040944「于突上熏之，令干，即成矣」	
+枣子	dry in the sun	红枣		wikisource	wikisource:齊民要術/卷第四@10040944「作干枣法」	
+葡萄	dry	葡萄干		wikisource	wikisource:本草綱目 (維基文庫點校本)/果之五@14227978「平阳皆作葡萄干」	
+枣子	steep in honey	蜜枣	蜂蜜	general knowledge		
+荔枝	steep in honey	蜜煎	蜂蜜	general knowledge		
+橘子	dry the peel	陈皮		general knowledge		
+茶叶	steam, pound, press, dry	茶饼	甑;杵臼;茶焙	Classical-Modern	Classical-Modern@4e746ea:茶经/三之造「采之、蒸之、捣之、焙之」	
+茶饼	grind and sift	末茶	碾子;筛子	general knowledge		
+末茶	pour on boiling water	茶汤	茶盏;汤瓶;material:water	general knowledge		
+material:tea-shoots	pick, wilt and dry	茶叶		general knowledge		

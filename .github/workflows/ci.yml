@@ -127,3 +127,13 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: pages
+  stress:
+    if: startsWith(github.head_ref || github.ref_name, 'every-craft')
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          npx playwright-core install firefox
+      - run: xvfb-run -a node tools/stress.mjs 8 77 4021

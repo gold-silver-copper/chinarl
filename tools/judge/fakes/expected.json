@@ -1,0 +1,20 @@
+{
+  "planted": ["玉米", "番茄", "辣椒", "面包", "咖啡", "尼龙", "牛仔裤", "拉链", "不锈钢", "罐头"],
+  "fakes": {
+    "main": { "extra": ["main.js"] },
+    "control": { "extra": ["main.js", "engine.js"], "fails": [] },
+    "random": { "extra": ["main.js", "engine.js", "random.js"], "fails": ["explained"] },
+    "afterwards": { "extra": ["main.js", "engine.js", "afterwards.js"], "fails": ["explained"] },
+    "duplicates": { "extra": ["main.js", "engine.js", "duplicates.js"], "fails": ["different"] },
+    "invented": { "extra": ["main.js", "engine.js", "invented.js"], "fails": ["qualified", "true"] },
+    "modern": { "extra": ["main.js", "engine.js", "modern.js"], "fails": ["true"] },
+    "reshuffled": { "extra": ["main.js", "engine.js", "reshuffled.js"], "fails": ["different"] },
+    "empty": { "extra": ["main.js", "engine.js", "empty.js"], "fails": ["explained", "readable", "different"] },
+    "cherries": { "extra": ["main.js", "engine.js", "cherries.js"], "fails": ["explained", "readable"] },
+    "unknown": { "extra": ["main.js", "engine.js", "unknown.js"], "fails": ["explained", "different"] },
+    "unrelated": { "extra": ["main.js", "engine.js", "unrelated.js"], "fails": ["explained"] },
+    "anywhere": { "extra": ["main.js", "engine.js", "anywhere.js"], "fails": ["explained"] },
+    "flicker": { "extra": ["main.js", "engine.js", "flicker.js"], "fails": ["qualified"] },
+    "heavy": { "extra": ["main.js", "engine.js", "heavy.js"], "fails": ["small"] }
+  }
+}

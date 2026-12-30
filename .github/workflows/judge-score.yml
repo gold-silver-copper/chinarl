@@ -1,0 +1,51 @@
+name: Judge a build
+on:
+  push:
+    branches: [bakeoff-judge, judge-request/**]
+    paths: [tools/judge/requests/request.json]
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch what is asked for
+        run: |
+          R=tools/judge/requests/request.json
+          ref=$(jq -r .ref $R)
+          commit=$(git rev-parse --verify --quiet "origin/$ref^{commit}" || git rev-parse --verify "$ref^{commit}")
+          mkdir -p out build base
+          git archive "$commit" | tar x -C build
+          git archive 4a491fc95453ef7f157b81b1decb7228c2040b8c | tar x -C base
+          echo "$ref is $commit, judged by $(git rev-parse HEAD)" | tee out/what.txt
+          if git rev-parse --verify --quiet bakeoff-judge-v1 && ! git diff --quiet bakeoff-judge-v1 -- tools/judge ':!tools/judge/requests'; then echo "The judge is not the frozen one"; exit 1; fi
+          if [ "$(jq -r '.evidence // empty | .path' $R)" ]; then
+            from=$(jq -r .evidence.ref $R)
+            from=$(git rev-parse --verify --quiet "origin/$from^{commit}" || git rev-parse --verify "$from^{commit}")
+            git show "$from:$(jq -r .evidence.path $R)" > out/evidence.tsv
+          fi
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - name: Score it
+        run: |
+          R=tools/judge/requests/request.json F=tools/judge/fakes
+          seeds=$(jq -r '.seeds | join(",")' $R)
+          extra=$(jq -r --arg f $F '.extra // [] | map($f + "/" + .) | join(",")' $R)
+          node tools/judge/small.mjs --seeds "$seeds" --out out/small.json main=base+$F/main.js "build=build${extra:++}${extra//,/+}" || echo "Not timed" | tee -a out/what.txt
+          [ -f out/small.json ] || echo '{}' > out/small.json
+          set -- --seeds "$seeds" --seed "$(jq -r '.roll // 1' $R)" --domains "$(jq -r '.domains // "cloth,metal,food"' $R)" --small out/small.json
+          if [ -f out/evidence.tsv ]; then set -- "$@" --evidence out/evidence.tsv; fi
+          node tools/judge/judge.mjs score --root build --name build --extra "$extra" --out out/build "$@"
+          node tools/judge/judge.mjs score --root base --name main --extra $F/main.js --out out/main "$@"
+          cat out/what.txt out/build/report.md out/main/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores
+          path: out

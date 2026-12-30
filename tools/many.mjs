@@ -21,7 +21,7 @@ for (let seed = from; seed < from + many; seed++) {
   const places = G.LEDGER.places(w), been = w.joined(w.me.x, w.me.y);
   const lost = places.filter(({ gate: [x, y] }) => ![-1, 0, 1].some(a => [-1, 0, 1].some(b => been[(y + b) * G.WIDE + x + a])));
   const tight = places.filter(({ box: [x, y, a, b] }) => { let n = 0; for (let v = y; v < y + b; v++) for (let u = x; u < x + a; u++) n += been[v * G.WIDE + u]; return n <= 20; });
-  if (places.length < 20 || !places.some(p => p.chief) || lost.length > places.length / 50 || tight.length > places.length / 5 || [...lost, ...tight].some(p => p.chief)) faults.push(`places: ${places.length}, lost ${lost.map(p => p.name)}, tight ${tight.map(p => p.name)}`);
+  if (places.length < 20 || !places.some(p => p.chief) || lost.length > places.length / 50 || tight.length > places.length / 5 || [...lost, ...tight].some(p => p.chief)) faults.push(`places (${unknown}): ${places.length}, lost ${lost.map(p => p.name)}, tight ${tight.map(p => p.name)}`);
   for (const word of words.keys()) met.set(word, (met.get(word) ?? 0) + 1);
   console.log(`${seed}: ${made} things of ${words.size} words, ${unknown} words unknown, ${places.length} places, ${faults.length} faults ${faults.slice(0, 6).join(' | ')}`);
   bad += faults.length;

@@ -65,7 +65,7 @@ class Lives {
     let any = -1;
     for (const [dx, dy] of NEAR) {
       const u = x + dx, v = y + dy, j = v * WIDE + u;
-      if (u < 0 || v < 0 || u >= WIDE || v >= HIGH || !this.been[j] || (y < DEEP) !== (v < DEEP) || !this.world.open('me', u, v)) continue;
+      if (u < 0 || v < 0 || u >= WIDE || v >= HIGH || !this.been[j] || (y < DEEP) !== (v < DEEP) || !this.world.open('me', u, v) || this.p.links.has(j)) continue;
       if (this.world.house[j] === house) return j;
       if (any < 0) any = j;
     }

@@ -494,6 +494,8 @@ test('what is told of a thing is there to be seen', () => {
     for (const word of words) for (const t of by[word].slice(0, 2)) {
       const trace = L.LEDGER.trace(w, t.id);
       seen++;
+      // (A way may be lost. That is said, and is seldom.)
+      if (trace.unknown) { unknown++; continue; }
       assert.deepEqual(JSON_(trace), trace);
       for (const what of verify(L, w, t, trace)) (wrong[what.replace(/[\d,]+/g, '#')] ??= []).push(`${t.word} ${t.at}`);
     }

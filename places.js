@@ -598,16 +598,14 @@ class Places extends Builder {
   }
   site_(x, y) { return this.sites.some(s => touches(s, [x, y, 0, 0], 2)); }
 
-  // Whoever is shut in digs a way out: from every house that no road comes to,
-  // the cheapest way to where one does, through trees, rock, water and walls.
+  // Whoever is shut in digs a way out: from every house and every gate that no
+  // road comes to, the cheapest way to where one does, through trees, rock, water
+  // and walls.
   doorsteps(start) {
     const { world } = this;
     for (let round = 0; round < 2; round++) {
       const been = world.joined(...start);
-      this.houses.forEach((h, id) => {
-        if (!h || h.y + h.h >= DEEP) return;
-        const rooms = [];
-        for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (world.house[y * WIDE + x] === id && world.open('me', x, y)) rooms.push(y * WIDE + x);
+      const dig = (rooms, id, most) => {
         if (!rooms.length || rooms.some(i => been[i])) return;
         const { end, back } = cheapest(WIDE * DEEP, rooms, (i, to) => {
           for (const [dx, dy] of WAYS) {
@@ -615,7 +613,7 @@ class Places extends Builder {
             if (u < 1 || v < 1 || u >= WIDE - 1 || v >= DEEP - 1 || (world.house[j] === id && !open)) continue;
             to(j, open ? 1 : world.house[j] ? 24 : wall ? 14 : rock ? 5 : !blocks ? 2 : wet ? 4 : Infinity);
           }
-        }, (i, far) => been[i] || far > 160);
+        }, (i, far) => been[i] || far > most);
         if (!been[end]) return;
         for (const j of wayBack(back, end)) {
           const u = j % WIDE, v = (j - u) / WIDE, { wall, rock, blocks, wet } = world.groundAt(j);
@@ -626,7 +624,17 @@ class Places extends Builder {
           else if (wet && blocks) this.put(u, v, 'bridge');
           else this.stand(u, v, null);
         }
+      };
+      this.houses.forEach((h, id) => {
+        if (!h || h.y + h.h >= DEEP) return;
+        const rooms = [];
+        for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (world.house[y * WIDE + x] === id && world.open('me', x, y)) rooms.push(y * WIDE + x);
+        dig(rooms, id, 160);
       });
+      for (const { under, gate } of this.sites) {
+        const [x, y] = under ? gate : world.near(...gate);
+        if (!under && Math.hypot(x - gate[0], y - gate[1]) < 3) dig([y * WIDE + x], 0, 1200);
+      }
     }
   }
 

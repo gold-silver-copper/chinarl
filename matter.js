@@ -1,11 +1,11 @@
 // Matter: what the land gives, how one thing becomes another, and the words
-// for what comes of it. This is all that the world knows of cloth, metal and
-// food, and all of it is data: engine.js reads it and knows no trade by name.
+// for what comes of it. This is all that the world knows of cloth, metal,
+// food and drinks, and all of it is data: engine.js reads it and knows no trade by name.
 // The words and what is true of them are from the evidence of the bake-off
 // (words.tsv, processes.tsv); the steps marked there as general knowledge, and
 // those added here for tools of wood, stone and clay, are no more than that.
 
-// The words of cloth, metal and food that the world can make, from the
+// The words of cloth, metal, food and drinks that the world can make, from the
 // evidence: word, reading, domain, what is true of it, the character it is
 // drawn with and its reading, its colour, and what it means.
 const WORDS_ = `
@@ -500,6 +500,72 @@ const WORDS_ = `
   麦饭 màifàn food form=cooked-grain;ingredient=wheat 饭 fàn o coarse_meal_of_boiled_cracked_wheat
   米粥 mǐzhōu food form=porridge;ingredient=rice;method=boiled 粥 zhōu o congee
   陈醋 chéncù food form=condiment;method=fermented;seasoning=sour;keeping=aged 醋 cù o mature_vinegar
+  酥油 sūyóu food form=fat;ingredient=milk 酥 sū o butter
+  杵臼 chǔjiù food form=tool 杵 chǔ n mortar_and_pestle
+  爵 jué drinks form=vessel;alloy=bronze 爵 jué c ancient_three-legged_bronze_wine_cup
+  觚 gū drinks form=vessel;alloy=bronze 觚 gū c tall_bronze_wine_vessel_with_a_flared_mouth
+  卣 yǒu drinks form=vessel;alloy=bronze 卣 yǒu c lidded_bronze_jar_for_ritual_wine_offerings
+  斝 jiǎ drinks form=vessel;alloy=bronze 斝 jiǎ c three-legged_bronze_ritual_wine_vessel
+  盉 hé drinks form=vessel;alloy=bronze 盉 hé c lidded_bronze_vessel_for_warming_wine_or_water
+  金杯 jīnbēi drinks form=vessel;metal=gold 金 jīn a gold_cup
+  银杯 yínbēi drinks form=vessel;metal=silver 杯 bēi w silver_cup
+  金盏 jīnzhǎn drinks form=vessel;metal=gold 盏 zhǎn a gold_wine_cup
+  银瓶 yínpíng drinks form=vessel;metal=silver 瓶 píng w silver_bottle
+  酒壶 jiǔhú drinks form=vessel 壶 hú o wine_pot
+  豆浆 dòujiāng drinks form=drink;ingredient=soybean;method=ground 浆 jiāng o soy_milk
+  蜜水 mìshuǐ drinks form=drink;ingredient=honey;seasoning=sweet 蜜 mì o honey-sugar_water
+  酪浆 làojiāng drinks form=drink;ingredient=milk 酪 lào o buttermilk
+  马奶酒 mǎnǎijiǔ drinks form=liquor;ingredient=milk;method=fermented 奶 nǎi a kumis
+  酒 jiǔ drinks form=liquor;method=fermented 酒 jiǔ a wine_(esp._rice_wine)
+  黄酒 huángjiǔ drinks form=liquor;method=fermented 黄 huáng a yellow_rice_wine,_often_served_warm
+  米酒 mǐjiǔ drinks form=liquor;ingredient=rice;method=fermented 米 mǐ a rice_wine
+  浊酒 zhuójiǔ drinks form=liquor;method=fermented 浊 zhuó a unfiltered_rice_wine
+  清酒 qīngjiǔ drinks form=liquor;method=fermented 清 qīng a wine_strained_clear
+  白酒 báijiǔ drinks form=liquor;method=fermented 白 bái a quickly_brewed_cloudy_white_wine
+  醪 láo drinks form=liquor;method=fermented 醪 láo a wine_or_liquor_with_sediment
+  醪糟 láozāo drinks form=liquor;ingredient=glutinous-rice;method=fermented;seasoning=sweet 糟 zāo a sweet_fermented_rice
+  醴 lǐ drinks form=liquor;seasoning=sweet;method=fermented 醴 lǐ a sweet_wine
+  酎 zhòu drinks form=liquor;method=fermented 酎 zhòu a strong_wine
+  老酒 lǎojiǔ drinks form=liquor;method=fermented;keeping=aged 老 lǎo a aged_wine
+  烧酒 shāojiǔ drinks form=liquor;method=distilled 烧 shāo a distilled_grain_spirit_(Yuan_or_later)
+  葡萄酒 pútaojiǔ drinks form=liquor;ingredient=grape;method=fermented 葡 pú a (grape)_wine
+  药酒 yàojiǔ drinks form=liquor;method=infused 药 yào a medicinal_liquor;_tincture
+  屠苏酒 túsūjiǔ drinks form=liquor;method=infused 苏 sū a new_year_wine_steeped_with_herbs
+  雄黄酒 xiónghuángjiǔ drinks form=liquor;method=infused 雄 xióng a realgar_wine_for_the_Dragon_Boat_Festival_(toxic)
+  菊花酒 júhuājiǔ drinks form=liquor;ingredient=chrysanthemum;method=fermented 菊 jú a wine_brewed_with_chrysanthemums
+  椒酒 jiāojiǔ drinks form=liquor;method=infused 椒 jiāo a wine_steeped_with_pepper
+  蜜酒 mìjiǔ drinks form=liquor;ingredient=honey;method=fermented 蜜 mì a sweet_wine_brewed_from_honey
+  果酒 guǒjiǔ drinks form=liquor;ingredient=fruit;method=fermented 果 guǒ a fruit_wine
+  酒糟 jiǔzāo drinks form=byproduct;method=fermented 糟 zāo o wine_lees
+  酒曲 jiǔqū drinks form=starter 曲 qū o brewing_starter
+  酒药 jiǔyào drinks form=starter 药 yào o yeast_for_fermenting_rice_wine
+  酒母 jiǔmǔ drinks form=starter 母 mǔ o starter_culture_for_brewing
+  茶叶 cháyè drinks form=tea;ingredient=tea 叶 yè g tea_leaves
+  芽茶 yáchá drinks form=tea;ingredient=tea 芽 yá g young_tea_leaves
+  末茶 mòchá drinks form=tea;ingredient=tea;cut=powder 末 mò g powdered_tea
+  团茶 tuánchá drinks form=tea;ingredient=tea;method=pressed 团 tuán g tea_pressed_into_round_cakes
+  茶饼 chábǐng drinks form=tea;ingredient=tea;method=pressed 饼 bǐng g dried_tea_leaves_pressed_into_the_shape_of_a_disc
+  蜡茶 làchá drinks form=tea;ingredient=tea;method=pressed 蜡 là g Fujian_cake_tea_with_a_waxy_froth
+  龙团 lóngtuán drinks form=tea;ingredient=tea;method=pressed 龙 lóng g round_cakes_of_tribute_tea_stamped_with_a_dragon
+  茶砖 cházhuān drinks form=tea;ingredient=tea;method=pressed 砖 zhuān g tea_brick
+  花茶 huāchá drinks form=tea;ingredient=tea 花 huā g scented_tea
+  擂茶 léichá drinks form=drink;ingredient=tea;method=ground 擂 léi g ground_tea
+  酥油茶 sūyóuchá drinks form=drink;ingredient=tea 酥 sū g butter_tea
+  茶汤 chátāng drinks form=drink;ingredient=tea 汤 tāng g hot_tea_(of_an_average_quality)
+  米汤 mǐtāng drinks form=drink;ingredient=rice;method=boiled 米 mǐ o water_in_which_rice_has_been_boiled_and_then_strained_out
+  熟水 shúshuǐ drinks form=drink;method=boiled 熟 shú o cool_boiled_water
+  酒坊 jiǔfāng drinks form=workplace 坊 fāng o house_serving_wine
+  酒肆 jiǔsì drinks form=workplace 肆 sì o wine_shop
+  酒楼 jiǔlóu drinks form=workplace 楼 lóu o wine_restaurant
+  酒窖 jiǔjiào drinks form=workplace 窖 jiào o wine_cellar
+  茶坊 cháfáng drinks form=workplace 茶 chá g teahouse
+  茶园 cháyuán drinks form=workplace 园 yuán g tea_plantation
+  酒瓮 jiǔwèng drinks form=vessel 瓮 wèng o wine_jar
+  茶壶 cháhú drinks form=vessel;ingredient=tea 壶 hú g teapot_for_steeping_leaves_(Ming)
+  茶盏 cházhǎn drinks form=vessel;ingredient=tea 盏 zhǎn g tea_bowl
+  茶筅 cháxiǎn drinks form=tool;ingredient=tea 筅 xiǎn g bamboo_whisk_for_tea
+  汤瓶 tāngpíng drinks form=vessel;ingredient=tea 瓶 píng g ewer_for_hot_water
+  茶焙 chábèi drinks form=tool;ingredient=tea 焙 bèi g bamboo_frame_for_drying_tea_over_a_fire
 `;
 
 // What marks each kind of work: the tools that stand where it is done, and

@@ -149,31 +149,24 @@ export function pull(map, good, checks, { shuffled }) {
   }
   const things = good.filter(t => far.has(t.word) && t.at[1] < deep && Number.isFinite(far.get(t.word)[map.at(t.at)]));
   if (things.length < 30) return null;
-  const some = shuffled(things).slice(0, 1500), most = new Map();
-  for (const t of things) most.set(t.word, Math.max(most.get(t.word) ?? 0, far.get(t.word)[map.at(t.at)]));
-  const trial = (about, capped) => {
-    const leads = some.map(t => {
-      const way = far.get(t.word), mine = way[map.at(t.at)];
-      let lead = 0, n = 0;
-      for (const o of things) {
-        const its = way[map.at(o.at)];
-        if (o !== t && Math.abs(o.at[0] - t.at[0]) <= about && Math.abs(o.at[1] - t.at[1]) <= about && !(capped && its > most.get(t.word))) (n++, lead += Math.sign(its - mine));
-      }
-      return n ? lead / n : null;
-    }).filter(l => l !== null);
-    return leads.length < 30 ? null : mean(leads);
-  };
-  const all = Object.fromEntries([40, 80, 150, 999].flatMap(r => [[r, trial(r, false)], [`${r}c`, trial(r, true)]]));
-  console.error('PULL', JSON.stringify(all));
-  return all['150c'];
+  const leads = shuffled(things).slice(0, 1500).map(t => {
+    const way = far.get(t.word), mine = way[map.at(t.at)];
+    let lead = 0, n = 0;
+    for (const o of things) if (o !== t && Math.abs(o.at[0] - t.at[0]) <= ABOUT && Math.abs(o.at[1] - t.at[1]) <= ABOUT) (n++, lead += Math.sign(way[map.at(o.at)] - mine));
+    return n ? lead / n : null;
+  }).filter(l => l !== null);
+  return leads.length < 30 ? null : mean(leads);
 }
+
+// Whether it is more than what grew, truly, where it stands.
+export const isWrought = c => c.made || c.carried || c.status !== 'verified';
 
 export function shares(checks, coverage) {
   const by = Map.groupBy(checks, ([t]) => t.word);
   for (const [word, list] of by) by.set(word, list.map(([, c]) => c));
   const over = (lists, is) => lists.length ? coverage * mean(lists.map(list => mean(list.map(c => +is(c))))) : 0, share = is => over([...by.values()], is);
   // (What truly grew where it stands is the land's doing. The rest is the test.)
-  const wrought = [...by.values()].map(list => list.filter(c => c.made || c.carried || c.status !== 'verified')).filter(list => list.length);
+  const wrought = [...by.values()].map(list => list.filter(isWrought)).filter(list => list.length);
   return {
     ...Object.fromEntries(['verified', 'partly', 'contradicted', 'unknown'].map(s => [s, share(c => c.status === s)])),
     wrought: over(wrought, c => c.status === 'verified'), carried: share(c => c.status === 'verified' && c.carried),

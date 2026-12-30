@@ -52,7 +52,7 @@ function score() {
     lap('trace');
     const mark = digest(map, things, places, traces);
     lap('digest');
-    return { map, things, places, told, picks, traces, mark, spent };
+    return { world, map, things, places, told, picks, traces, mark, spent };
   };
   let rules = {}, game;
   try { game = load(root, extra); rules = JSON.parse(JSON.stringify(game.LEDGER.rules)); } catch (e) { disqualified.push(`does not load: ${e.message}`); }
@@ -66,16 +66,17 @@ function score() {
     }
   }
   if (game) for (const seed of seeds) try {
-    const begun = performance.now(), { map, things, places, told, picks, traces, mark, spent } = build(game, seed), random = dice(roll, seed, 'pull');
+    const begun = performance.now(), { map, things, places, told, picks, traces, mark, spent, world } = build(game, seed), random = dice(roll, seed, 'pull');
     if (mark !== again.get(seed)) disqualified.push(`${seed}: not the same world twice`);
     disqualified.push(...unreachable(map, places).map(f => `${seed}: ${f}`));
     const checks = picks.map((t, i) => [t, explained.check(t, traces[i], { map, rules, places })]), faults = {};
     for (const [, c] of checks) for (const f of [...c.faults, ...c.gaps]) { const k = f.split(/:| is /)[0]; faults[k] = (faults[k] ?? 0) + 1; }
+    const even = random.shuffled(told.good).slice(0, 4000).map(t => { let trace; try { trace = game.LEDGER.trace(world, t.id); } catch { trace = { materials: 'threw' }; } return [t, explained.check(t, trace, { map, rules, places })]; });
     const all = new Map(things.map(t => [[t.word, t.pinyin, t.en, t.domain].join('\t'), t]));
     for (const t of all.values()) { const fault = truth.attest(t.word, t.pinyin ?? '', words, proof); if (fault) unattested.set(`${t.word} ${t.pinyin}`, fault); }
     worlds.push({
       seed, scored: told.good.length, coverage: told.coverage, told: told.told, misfiled: told.misfiled, doubtful: told.doubtful, phantom: told.phantom, faults, shares: explained.shares(checks, told.coverage), pull: explained.pull(map, told.good, checks, random),
-      facts: facts(told.good, checks, places), speaking: readable.contents(told.good, places), words: [...all.values()].filter(t => domains.includes(t.domain)),
+      facts: facts(even, places), speaking: readable.contents(told.good, places), words: [...all.values()].filter(t => domains.includes(t.domain)),
       examples: checks.filter(([, c]) => c.status !== 'unknown').slice(0, 6).map(([t, c]) => ({ thing: t, trace: traces[checks.findIndex(([u]) => u === t)], status: c.status, faults: c.faults, gaps: c.gaps })),
     });
     console.error(flags.name, seed, `${((performance.now() - begun) / 1000).toFixed(1)} s in all`, JSON.stringify(spent));
@@ -98,6 +99,7 @@ function score() {
     writeFileSync(join(out, 'sealed', 'places.json'), JSON.stringify(readable.key(asked), null, 1));
     writeFileSync(join(out, 'sealed', 'sheet.json'), JSON.stringify(rows));
   }
+  writeFileSync(join(out, 'facts.json'), JSON.stringify(worlds.map(w => w.facts)));
   report.small = size(root, extra);
   report.worlds = worlds.map(({ facts, speaking, words, ...w }) => w);
   report.passes = passes(report);

@@ -1,5 +1,5 @@
-// What anybody says, and the old, and those who buy and sell (quotes.js, `said`).
-said('folk', `
+// What anybody says, and the old, and those who buy and sell (quotes.js, `heard`).
+heard('folk', `
 #名贤集|Sayings of Famous Worthies, old proverbs
 #朱子家训|Master Zhu's Rules for the Household
 #菜根谭|Roots of Wisdom, Ming sayings
@@ -457,7 +457,7 @@ said('folk', `
 @二刻拍案惊奇/卷二
 眼盼捷旌旗，耳听好消息。|My eyes watch for the flag of victory; my ears listen for good news.
 `);
-said('old', `
+heard('old', `
 @增广贤文/上集
 相逢好似初相识，到老终无怨恨心。|If every time you met it were like the first time, you would grow old together and never bear a grudge.
 儿孙自有儿孙福，莫为儿孙做马牛。|Children and grandchildren have luck of their own; do not work like a horse or an ox for them.
@@ -617,7 +617,7 @@ said('old', `
 @宋词三百首/韩/高阳台
 朱颜那有年年好|How could a rosy face be fair year after year?
 `);
-said('trade', `
+heard('trade', `
 @增广贤文/上集
 运去金成铁，时来铁似金。|When your luck goes, gold turns to iron; when your hour comes, iron is like gold.
 闹里挣钱，静处安身。|Make your money where it is noisy; make your home where it is quiet.

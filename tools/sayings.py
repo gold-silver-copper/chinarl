@@ -35,7 +35,7 @@ def read(name):
     for n, line in enumerate((here / name).read_text().splitlines(), 1):
         if line.startswith("@"):
             piece = line[1:].strip()
-        elif line and not line.startswith(("#", "said(", "`)", "//")):
+        elif line and not line.startswith(("#", "heard(", "`)", "//")):
             zh, bar, en = line.partition("|")
             out.append((n, piece, zh, en if bar else None))
     return out

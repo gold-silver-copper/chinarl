@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { Script } from 'node:vm';
 import { verify } from './tools/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
@@ -10,6 +11,9 @@ const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
 ;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, SPEAKERS, BOOKS, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+
+// (Compiled, not run: a name that two of them have stops the page.)
+test('all the scripts of the page can live together', () => { new Script(scripts.map(read).join('\n')); });
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));

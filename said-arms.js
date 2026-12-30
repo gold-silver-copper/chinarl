@@ -1,5 +1,5 @@
-// What boxers, swordsmen, guards and soldiers say (quotes.js, `said`).
-said('arms', `
+// What boxers, swordsmen, guards and soldiers say (quotes.js, `heard`).
+heard('arms', `
 @纪效新书/拳经捷要篇
 然活动手足，惯勤肢体，此为初学入艺之门也|But it moves the hands and feet and makes the limbs used to work: this is the gate by which a beginner enters the art.
 而其妙也，颠起倒插。而其猛也，披劈横拳。|Its cunning: the leap up and the backward thrust. Its fierceness: the chop, and the fist across.

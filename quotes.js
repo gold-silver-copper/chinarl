@@ -398,7 +398,7 @@ function quoted(quote) {
 }
 // What people of a kind say, from a said-*.js: `#` a book and its English name,
 // `@` the piece that what follows is in, and then the Chinese|the English.
-function said(kind, text) {
+function heard(kind, text) {
   let piece = null;
   for (const line of text.split('\n')) {
     if (line[0] === '#') { const [book, en] = line.slice(1).split('|'); BOOKS[book] = en; }

@@ -1,5 +1,5 @@
-// What monks and nuns say (quotes.js, `said`).
-said('holy', `
+// What monks and nuns say (quotes.js, `heard`).
+heard('holy', `
 @五灯会元/卷三
 如牛驾车。车若不行，打车即是，打牛即是？|It is like an ox and a cart. If the cart does not go, do you beat the cart, or do you beat the ox?
 @无门关/无门关

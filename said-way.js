@@ -1,5 +1,5 @@
-// What Daoist priests, hermits, fortune-tellers and immortals say (quotes.js, `said`).
-said('way', `
+// What Daoist priests, hermits, fortune-tellers and immortals say (quotes.js, `heard`).
+heard('way', `
 @老子/德经/第七十一章
 知不知，尚矣；不知知，病也。|To know that you do not know is best. Not to know, and think you know, is an illness.
 @老子/德经/第七十七章

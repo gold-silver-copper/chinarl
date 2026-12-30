@@ -1,5 +1,5 @@
 // What healers and herb gatherers say: the body, the seasons, food, sleep, old age, the pulse, and the herbs.
-said('cure', `
+heard('cure', `
 #老老恒言|Everyday Words on Growing Old
 #医学源流论|Xu Dachun, on the healer's art
 #濒湖脉学|Li Shizhen, on the pulse

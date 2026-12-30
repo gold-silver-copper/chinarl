@@ -1,5 +1,5 @@
-// What storytellers, carters, beggars and watchmen say (quotes.js, `said`): fables, jokes and strange tales.
-said('tale', `
+// What storytellers, carters, beggars and watchmen say (quotes.js, `heard`): fables, jokes and strange tales.
+heard('tale', `
 #笑林广记|Forest of Laughs, jokes
 #聊斋志异|Pu Songling, strange tales
 #郁离子|Liu Ji, fables
@@ -552,7 +552,7 @@ said('tale', `
 佳人不同体，美人不同面，而皆说于目。梨、橘、枣、栗不同味，而皆调于口。|No two beauties are made alike, no two fair faces are the same, and all are a joy to the eye; pears, oranges, dates and chestnuts taste different, and all please the mouth.
 `);
 // What officials, constables, ministers and kings say.
-said('court', `
+heard('court', `
 #慎子|Shen Dao, on law
 #素书|Book of the Yellow Stone, Daoist strategy
 #洗冤集录|Song Ci, on judging the dead

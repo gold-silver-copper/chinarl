@@ -1,5 +1,5 @@
-// What scholars, pages and historians say (quotes.js, `said`).
-said('learned', `
+// What scholars, pages and historians say (quotes.js, `heard`).
+heard('learned', `
 @论语/学而篇
 人不知而不愠，不亦君子乎？|To go unnoticed and not be sour about it: is that not a gentleman?
 君子务本，本立而道生。|A gentleman works at the root. When the root is firm, the Way grows from it.

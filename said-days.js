@@ -1,6 +1,6 @@
 // What people say of their days: at the plough and the bench, at the stove, at
-// school, at home and on the road (quotes.js, `said`).
-said('farm', `
+// school, at home and on the road (quotes.js, `heard`).
+heard('farm', `
 #农桑辑要|Farming and Silk, a handbook
 @农桑辑要/典训/经史法言
 人生在勤，勤则不匮。|A man's life is in hard work; and where there is hard work, there is no want.
@@ -188,7 +188,7 @@ said('farm', `
 @梦溪笔谈/技艺
 但逐层布板讫，便实钉之，则不动矣。|Just lay the boards storey by storey, and then nail them down fast, and it will not sway any more.
 `);
-said('food', `
+heard('food', `
 #随园食单|Yuan Mei's cookbook
 @随园食单/戒单
 不知豆腐得味，远胜燕窝；海菜不佳，不如蔬笋。|They do not know that bean curd with the right flavour is far better than bird's nest, and that poor seafood is not worth greens and bamboo shoots.
@@ -403,7 +403,7 @@ said('food', `
 @陶庵梦忆/卷八/露兄
 七家常事，不管柴米油盐酱醋。|The seven daily cares of a house: never mind them, firewood, rice, oil, salt, sauce and vinegar.
 `);
-said('young', `
+heard('young', `
 @三字经/全文
 玉不琢，不成器。人不学，不知义。|Jade that is not carved does not make a cup. A man who does not learn does not know what is right.
 融四岁，能让梨|Rong was four years old, and already he could give up the bigger pear.
@@ -603,7 +603,7 @@ said('young', `
 @千家诗/司马光/客中初夏
 更无柳絮因风起，惟有葵花向日倾。|No more willow down rises on the wind; there are only the mallow flowers, leaning to the sun.
 `);
-said('home', `
+heard('home', `
 @诗经/关雎
 求之不得，寤寐思服。|He seeks her and cannot have her; waking and sleeping he thinks of her.
 悠哉悠哉，辗转反侧。|Longing, longing, he turns over and over in his bed.
@@ -958,7 +958,7 @@ said('home', `
 @花间集/韦庄/应天长·别来半岁音书绝
 难相见，易相别|Hard to meet, easy to part.
 `);
-said('road', `
+heard('road', `
 @唐诗三百首/王之涣/登鹳雀楼
 白日依山尽，黄河入海流。|The white sun goes down along the mountains; the Yellow River flows into the sea.
 欲穷千里目，更上一层楼。|If you would see a thousand li, go up one more floor.

@@ -1,20 +1,35 @@
 {
- "ref": "main",
+ "ref": "every-craft",
  "seeds": [
-  287009,
-  904390,
-  28293,
-  325264
+  431355,
+  4939,
+  599454,
+  903249,
+  816750,
+  188747,
+  995066,
+  851724,
+  118884,
+  194519,
+  576292,
+  834124,
+  617022,
+  246574,
+  728707,
+  82637,
+  633191,
+  324439,
+  434386,
+  501011,
+  849723,
+  931976,
+  844830,
+  665981
  ],
- "roll": 3,
- "domains": "cloth,metal,food",
- "extra": [
-  "judge/fakes/main.js",
-  "regions/strew.js",
-  "regions/lands.js"
- ],
+ "roll": 11,
+ "domains": "cloth,metal,food,drinks,ceramics,wood,paper,medicine,stone,hides,dyes",
  "evidence": {
-  "ref": "bakeoff-evidence-v2",
+  "ref": "bakeoff-evidence-v5",
   "path": "tools/evidence/words.tsv"
  }
 }

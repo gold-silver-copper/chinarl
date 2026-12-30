@@ -173,12 +173,72 @@ Princeton University and LICENSEE agrees to preserve same.
 
 ```
 
+## Portable review evidence
+
+`kaikki.tsv` and the Wiktionary-derived readings, headwords and definitions
+in `findings.tsv`, `followup.tsv`, `batches.tsv` and `research.tsv` are selections from English Wiktionary
+contributors via [Kaikki](https://kaikki.org/dictionary/Chinese/), under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source:
+English Wiktionary 2026-10-01, extracted 2026-10-30 (Wiktextract 19f9a30).
+`modern.py` pins the upstream archive and extracts the fields. The TSV
+retains entry-level readings and sense tags, joins gloss chains with colons,
+and separates explicitly listed Simplified forms. Each row cites its source
+sense ID, line and sense number. Find the page and contributor history via
+`https://en.wiktionary.org/wiki/WORD?action=history` using the original
+headword (the traditional column if present, otherwise word). These are not
+independent of CC-CEDICT by assumption. A full private import compares the
+entire selected slice against the pinned archive. Keep the original download.
+
+The MOE references in the review are pointers only. The review notes
+are editorial judgements, not copied definitions. No MOE definitions are
+included with the code. Only a private full import resolves those pointers.
+
+## Supplementary Chinese-language lookup
+
+The full local import includes [Chinese Wiktionary contributors via Kaikki](https://kaikki.org/zhwiktionary/%E6%BC%A2%E8%AA%9E/),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), dated
+2026-12-01, extracted 2026-12-18 (Wiktextract 859b685). The original page
+history is at `https://zh.wiktionary.org/wiki/WORD?action=history` using
+the original headword. As for English Wiktionary, the index selects Mandarin
+records, joins gloss chains and indexes explicitly listed Simplified forms.
+`zhwiki.tsv` is a selection under the same CC BY-SA terms, with the same field transformations and exact source references as `kaikki.tsv`. Use these definitions for comparison, not as independent confirmations of
+English Wiktionary. This supplement postdates the 42,091-spelling discovery
+pool and does not count as evidence for item admission.
+
+## Two unresolved fish names
+
+These are checks of possible referents, not approvals or new actors.
+The links below identify records rather than redistributing external data.
+
+* **鱾鱼, jǐyú, rudderfish** (`catalogue.js`, reef). `cedict.js:121811`
+  supports a bound genus name only. FishBase lists the romanization
+  [Jĭ yú](https://www.fishbase.se/ComNames/CommonNameSummary.php?autoctr=169019)
+  for *Girella punctata*, but that alone cannot establish the written form.
+  If a specific reef species is intended, [斑鱾](https://www.fishbase.se/ComNames/CommonNameSummary.php?autoctr=271492)
+  (bānjǐ, `cedict.js:51325`) and [largescale blackfish](https://www.fishbase.se/ComNames/CommonNameSummary.php?autoctr=367405)
+  identify the same [reef-associated fish](https://www.fishbase.se/summary/Girella-punctata.html).
+  This would be a deliberate species selection, not a synonym inference.
+  [Rudderfish](https://www.fishbase.se/ComNames/CommonNameSearchList.php?CommonName=rudderfish)
+  is shared across taxa. In particular, Kaikki’s 刺鲳 (Pacific rudderfish,
+  *Psenopsis anomala*) is not the proposed *Girella* species.
+* **鲋, fù, pond carp** (`catalogue.js`, lake). [MOE 鮒](https://dict.revised.moe.edu.tw/dictView.jsp?ID=1873)
+  and [鮒魚](https://dict.revised.moe.edu.tw/dictView.jsp?ID=38922) relate
+  this word to 鯽. Unihan U+9C8B and Kaikki 鮒 point to *Carassius auratus*.
+  FishBase [鲫](https://www.fishbase.se/ComNames/CommonNameSummary.php?autoctr=350166)
+  is [*C. auratus*](https://www.fishbase.se/summary/Carassius-auratus.html),
+  distinct from [黑鲫](https://www.fishbase.se/ComNames/CommonNameSummary.php?autoctr=350167),
+  [*C. carassius*](https://www.fishbase.se/summary/Carassius-carassius.html).
+  The game's 鲫鱼 already bears the English name crucian carp. The competing
+  silver carp gloss (`cedict.js:121883`) would instead overlap the existing
+  鲢鱼 (`cedict.js:122045`). Do not infer an ornamental fish from the English
+  name goldfish, assign another species or merge actors on these data alone.
+
 ## Other sources
 
 - CC-CEDICT contributors, https://cc-cedict.org/, CC BY-SA 4.0
   (https://creativecommons.org/licenses/by-sa/4.0/). The shipped dictionary
   uses `tools/build.py` to remove classifier notes and collapse scripts.
-  `approved.tsv` and `research.tsv` use its sense texts under the same terms. The MDBG snapshot
+  `approved.tsv`, `research.tsv`, `findings.tsv`, `batches.tsv` and `alternatives.tsv` use its sense texts under the same terms. The MDBG snapshot
   is another edition, not corroboration. Keep both originals and pins.
 - English Wiktionary contributors via Kaikki.org, CC BY-SA 4.0. The index
   selects entries tagged with Mandarin and displays gloss chains joined by

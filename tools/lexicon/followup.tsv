@@ -1,0 +1,125 @@
+id	action	word	pinyin	source	ref	note
+actor:cultist	correct	教徒	jiàotú	cedict	cedict.js:50560 sense 2	Use follower of a religion for 教徒. Faction hostility is not part of the word; replace the demon glyph with a neutral marker if adopted.
+actor:ghost	correct	女鬼	nǚguǐ	cedict	cedict.js:29796 sense 1	Keep 女鬼 and say female ghost.
+actor:倭	correct	倭寇	wōkòu	kaikki	en-倭寇-zh-noun-dVV64gpB (line 61636, sense 1)	Use historical wokou raider rather than implying uniform nationality or island origin. Exclude the derogatory personal sense.
+actor:兕	correct	兕	sì	cedict	cedict.js:10860 sense 1	Keep 兕 as a buffalo-like animal of ancient texts. Do not impose a modern taxon or a coat color.
+actor:孀	correct	孀妇	shuāngfù	cedict	cedict.js:31039 sense 1	Use widow for 孀妇; the formal register fits 位, but does not indicate age.
+actor:尉	correct	校尉	xiàowèi	cedict	cedict.js:57055 sense 1	Keep the recorded xiàowèi reading with military officer; do not claim a specific modern rank.
+actor:犬	correct	猎犬	lièquǎn	cedict	cedict.js:72456 sense 1	Use 猎犬 for the intended hound. Retain 条; the 犬 glyph still belongs to this name.
+actor:猕	correct	猕猴	míhóu	cedict	cedict.js:72508 sense 1	Keep 猕猴 and say macaque without claiming Japanese macaque.
+actor:猹	correct	猹	chá	cedict	cedict.js:72203 sense 1	Keep 猹 and describe a badger-like wild animal; no definite species assignment.
+actor:疯	correct	村民	cūnmín	cedict	cedict.js:55848 sense 1	Prefer the neutral role villager for this village resident. This deliberately retires the pejorative label, not a translation of it.
+actor:瞎	correct	盲人	mángrén	cedict	cedict.js:77408 sense 1	Use 盲人, blind person, rather than a gendered and potentially disparaging expression. Keep 位.
+actor:聋	correct	聋人	lóngrén	cedict	cedict.js:89299 sense 1	Use 聋人, deaf person. Keep the polite classifier 位 and remove the gender assumption.
+actor:莺	correct	黄莺	huángyīng	cedict	cedict.js:123239 sense 1	Keep 黄莺; say black-naped oriole. The broader warbler association of 莺 does not transfer to this compound.
+actor:虺	correct	虺	huǐ	kaikki	en-虺-zh-character-oXFqettC (line 19941, sense 1)	Keep the venomous snake sense of 虺; do not infer youth or a particular viper species.
+actor:蚵	correct	蚵仔	ézi	cedict	cedict.js:96559 sense 1	Retain the regional oyster term and reading, omit size. Do not count a new species on this basis.
+actor:蛎	correct	牡蛎	mǔlì	cedict	cedict.js:71389 sense 1	Keep 牡蛎 and say oyster without making a species or substrate claim.
+actor:蛑	correct	梭子蟹	suōzixiè	kaikki	en-梭子蟹-zh-noun-r7~jGZXZ (line 171717, sense 1)	Use the swimming crab name rather than identifying the Atlantic blue crab; retain 只.
+actor:骠	correct	马	mǎ	cedict	cedict.js:119811 sense 1	Use horse without a coat claim; reuse the 马 name and keep coloration separate. Not another species.
+actor:魦	correct	鲨鱼	shāyú	cedict	cedict.js:121954 sense 1	Use shark without asserting dogfish or age; the existing 鲨鱼 entry already covers this.
+actor:鱾	choice	斑鱾	bānjǐ	cedict	cedict.js:51325 sense 1	If a new reef species is intended, 斑鱾 is an attested candidate. It does not prove the intended identity of 鱾鱼. See SOURCES.md.
+actor:鲂	correct	鲂	fáng	cedict	cedict.js:121849 sense 1	Use 鲂 fáng for bream, dropping the unsubstantiated shape. Do not borrow the John Dory reading.
+actor:鲋	choice	鲫鱼	jìyú	cedict	cedict.js:122003 sense 1	Keep unidentified. If the intended fish is the crucian carp already in the game, reference 鲫鱼 rather than adding another species. Check the taxonomic caveat in SOURCES.md.
+actor:鴳	correct	鹌鹑	ānchún	cedict	cedict.js:122402 sense 1	Use quail, not buttonquail. Reconcile with the existing 鹑 actor rather than counting another species.
+actor:鸫	correct	鸫	dōng	cedict	cedict.js:122430 sense 1	Keep the 鸫 map glyph and the thrush meaning; remove the mismatched hwamei compound.
+actor:鹢	correct	鹢	yì	cedict	cedict.js:122487 sense 1	Keep 鹢 as a waterbird; coastal placement alone establishes neither heron nor saltwater specialization.
+actor:鹯	correct	红隼	hóngsǔn	cedict	cedict.js:84370 sense 1	For a kestrel choose 红隼, common kestrel. This would require a different bird glyph.
+actor:麃	correct	马鹿	mǎlù	cedict	cedict.js:120138 sense 1	Use the zoological red deer sense of 马鹿. Do not promote the unrelated insult.
+called:alkali	correct	盐碱地	yánjiǎndì	cedict	cedict.js:122675 sense 1	Keep 盐碱地; say saline soil. Reserve salt flats for an actual expanse of evaporites.
+called:ridgeway	correct	山脊	shānjǐ	cedict	cedict.js:35564 sense 1	Name the mountain ridge 山脊, not a hillock.
+gear:sword	keep					A sword is attested, but none of the indexed sources establishes 铁剑 as an exact headword. Do not infer material.
+ground:crater	correct	火山口	huǒshānkǒu	cedict	cedict.js:68637 sense 1	Use the whole word 火山口 for volcanic crater. 焰 describes a flame, not the opening.
+ground:finial	correct	脊饰	jǐshì	kaikki	en-脊飾-zh-noun-HM9bx9BG (line 257708, sense 1)	Use ridge ornament rather than attributing a particular creature. The graphic marks a roof end.
+ground:ridgeway	correct	冈	gāng	cedict	cedict.js:35664 sense 1	Use 冈 gāng for ridge, not the post reading gǎng. This glyph already occurs on ridges.
+ground:shingle	correct	木瓦	mùwǎ	cedict	cedict.js:55282 sense 1	Label the visible material shingle. Preserve 椽 for a structural rafter.
+landmark:野冢	component	冢	zhǒng	cedict	cedict.js:12419 sense 2	Render as Burial Mounds in the Wild. 冢 supplies burial mound; the compound does not mean unnamed. For 野 yě see cedict.js:110328.
+landmark:雪屋	correct	木屋	mùwū	kaikki	en-木屋-zh-noun-SSlRi6jn (line 219387, sense 1)	Use 木屋, wooden hut, to fit the log walls. A hide alone does not establish the owner.
+name:听雨	component	听	tīng	cedict	cedict.js:89225 sense 1	Render the name as Listening to Rain. This is evidence for the verb 听, not a dictionary entry for the place name. For 雨 yǔ see cedict.js:115882.
+sky:酉时	correct	黄昏	huánghūn	cedict	cedict.js:123042 sense 1	Use 黄昏 for the darkening phase, not for dawn. Distinguish direction in the existing day cycle; see also 黎明.
+sky:酉时	dawn	黎明	límíng	cedict	cedict.js:123270 sense 1	Use 黎明 for the brightening phase. A brightness value alone cannot distinguish the two.
+terrain:圬	correct	灰泥	huīní	cedict	cedict.js:68810 sense 1	Use the material noun plaster, not a plastering implement or verb.
+terrain:坷	correct	崎岖	qíqū	cedict	cedict.js:35876 sense 1	Describe rugged terrain with the adjective 崎岖. Do not present an isolated syllable of 坎坷 as a noun.
+terrain:垠	correct	原野	yuányě	cedict	cedict.js:17903 sense 1	Use plain without asserting an unbounded extent; 垠 actually marks a limit.
+terrain:岫	correct	岫	xiù	cedict	cedict.js:35712 sense 2	Keep 岫 and read mountain peak on this karst tile; no cave is guaranteed.
+terrain:甓	correct	砖	zhuān	cedict	cedict.js:79715 sense 1	Use plain brick for plaza paving. Do not assert a glaze or a roof tile.
+terrain:陂	correct	陂	bēi	cedict	cedict.js:114088 sense 2	Keep 陂 bēi as pond. The separate slope reading cannot supply a hill modifier.
+thing:bars	keep					The jail supplies location. Bars alone are not evidence of imprisonment.
+thing:censer	keep					Material is unknown. A burner can also be pottery, so do not assert bronze.
+thing:clayware	keep					Keep the unfired state, not the final vessel shape. Avoid the adobe senses of 土坯.
+thing:ladder	keep					A ladder can be climbed in both directions.
+thing:niche	keep					Use a shrine or niche; let the road establish the setting.
+thing:orecart	keep					Keep ore as material without asserting a heap or a cart.
+thing:palm	recover	棕榈	zōnglǘ / zōnglǚ	zhwiki	zh-棕櫚-zh-noun-Fw6FIPTC (line 203878, sense 1)	The first listed reading is also MOE 棕櫚. This sense identifies Trachycarpus fortunei, the windmill palm.
+thing:rose	partial	蔷薇	qiángwēi / qiángwéi	zhwiki	zh-薔薇-zh-noun-mHovar5g (line 127581, sense 1)	The botanic rose name is closer. It still does not prove a wild origin, and the entry lists more than one reading.
+thing:rusted	keep					The metal is iron. 铁锈 would name the corrosion product, not the iron object.
+thing:steps	keep					Descending depends on the traveller's viewpoint.
+thing:warrior	partial	兵马俑	bīngmǎyǒng	cedict	cedict.js:12140 sense 1	The compound includes warriors and horses and describes a group. Do not use this collective sense for every single figure.
+thing:偈	keep					Board or plaque names the physical support; a verse does not specify a board. No inscription proposed.
+thing:冕	recover	冕旒	miǎnliú	moe	/16521/heteronyms/0/definitions/0	The ceremonial crown has strings of jade ornaments. Prefer this description to implying the entire crown consists of beads.
+thing:升	keep					Retain a capacity measure. Neither a historical sheng nor a modern litre establishes a pint vessel.
+thing:几	recover	平面子	píngmiànzi	moe	/47865/heteronyms/0/definitions/0	An attested low table rather than merely a small one. Uncommon vocabulary; retain that register caveat.
+thing:匏	partial	瓢	piáo	kaikki	en-瓢-zh-character-V56n8Z7z (line 14486, sense 1)	The dried-gourd utensil is closer than the fruit alone. The cited ladle does not by itself prove drinking use.
+thing:卣	keep					A lidded wine vessel does not specify a bucket shape.
+thing:尊	keep					The ritual wine vessel need not have the profile of a vase.
+thing:帑	recover	国宝	guóbǎo	zhwiki	zh-國寶-zh-noun-VGfCa2-U (line 57528, sense 1)	A tangible national treasure rather than treasury funds. Use for a precious object of the state.
+thing:帛	keep					Silk cloth is supported, but not the roll as a unit or form.
+thing:弈	partial	围棋	wéiqí	cedict	cedict.js:24416 sense 1	The Go name is correct for the game, not for a physical set. Keep game and equipment distinct.
+thing:彝	recover	彝器	yíqì	zhwiki	zh-彝器-zh-noun-DgnCsnNG (line 194493, sense 1)	This sense specifies both ceremonial use and bronze construction.
+thing:枝	keep					Falling is a state of the branch, not part of the tree-branch noun.
+thing:枥	keep					Stable and oak are different senses. Preserve the tree and discard the invented variety.
+thing:柞	partial	槲	hú	moe	/76527/heteronyms/0/definitions/0	The leaves can feed tussah silkworms. This is already the 槲 tree; do not introduce it as a second species.
+thing:根	keep					Exposed roots are a visible condition; a bare-root transplant is not the same thing.
+thing:槭	keep					Keep maple until the specific painted maple taxon can be established.
+thing:油	keep					The contained liquid is not established. 油罐 can mean an industrial tank.
+thing:玖	recover	黑玉	hēiyù	moe	/159690/heteronyms/0/definitions/0	Use the explicit name black jade without conflating 玖 with the financial numeral or jade-like stone.
+thing:玦	keep					The gap is intentional, not evidence the pendant broke.
+thing:琅	keep					The coral sense does not support a blue mineral. Keep coral only if marine material was intended.
+thing:瑙	keep					Agate need not show visible bands on a particular object.
+thing:瑜	keep					Fine jade does not guarantee absence of flaws.
+thing:瑟	partial	瑟	sè	moe	/95204/heteronyms/0/definitions/0	The described dimensions support a large instrument but not an evaluative claim of greatness.
+thing:璇	keep					A star name and jade are distinct senses, not a gem variety.
+thing:璋	keep					Retain its ceremonial tablet role. A blade-like outline does not establish a cutting edge.
+thing:璎	partial	璎珞	yīngluò	cedict	cedict.js:73661 sense 1	Jade or pearl ornamentation is attested for this necklace, not a guarantee of generic beads or a single material.
+thing:瓿	recover	甏	bèng	cedict	cedict.js:73819 sense 1	The storage jar is explicitly squat. Wine or sauce are possible contents, not guaranteed.
+thing:甗	partial	甗	yǎn	moe	/95702/heteronyms/0/definitions/0	The ancient two-part steamer is more specific than a modern steamer pot. This does not establish bronze.
+thing:碉	keep					A fortified blockhouse need not be used for watch duty.
+thing:碣	recover	石碣	shíjié	moe	/102602/heteronyms/0/definitions/0	The compound specifies a stone monument with a rounded top.
+thing:碧	keep					Select the jasper sense, not a jade reading. No green colour is guaranteed.
+thing:禾	partial	穆	mù	kaikki	en-穆-zh-character-Dk2A4ouM (line 16169, sense 1)	Standing grain is attested under 穆, but this rare reading in context is much less transparent than a cereal crop. Do not replace automatically.
+thing:种	keep					Keep planting seed without asserting maize or another particular cereal.
+thing:稂	keep					Do not equate a weed growing among cereals with a particular wild millet.
+thing:笺	keep					Notepaper is supported; quality is not specified.
+thing:簋	keep					Food use is supported. A modern tureen is not a safe typological identification.
+thing:簟	keep					A bamboo mat is supported. The fine woven grass mat sense cannot also prove bamboo.
+thing:簠	keep					Rectangular ritual vessel is more defensible than square dish. Do not require equal sides.
+thing:纛	recover	纛	dào	moe	/112883/heteronyms/0/definitions/2	The military sense specifies both the size and the army connection.
+thing:纺	keep					Retain silk thread without specifying a spinning technique.
+thing:缇	keep					Avoid combining an orange colour with silk without the matching shade and material sense.
+thing:缯	partial	綈	tí	moe	/110997/heteronyms/0/definitions/0	绨 is attested for historical thick silk, but the Simplified dictionary entry specifies a particular pongee. Confirm the intended weave before adopting it.
+thing:罝	keep					A hunting net does not establish hare rather than rabbit.
+thing:翡	keep					Do not combine the name of a bird with the jadeite sense.
+thing:耒	partial	耜	sì	moe	/115050/heteronyms/0/definitions/0	The older spade was commonly wooden, not invariably so. The glyph also already labels another tool.
+thing:胄	recover	兜鍪	dōumóu	cedict	cedict.js:10882 sense 1	The archaic helmet name explicitly identifies military use.
+thing:舆	keep					Body and undercarriage differ. Keep the general vehicle-body sense.
+thing:舍	keep					The box is physical. Its use for relics is not entailed by the container name.
+thing:芎	recover	欧当归	Ōudāngguī	cedict	cedict.js:59991 sense 1	Preserve lovage with the European plant name, not Sichuan lovage. The initial capital belongs to the geographical element.
+thing:芦	keep					A reed does not attest its own height. Avoid imposing a tall species.
+thing:苴	recover	苴	jū	moe	/120777/heteronyms/0/definitions/0	MOE distinguishes seed-bearing hemp at jū from the unrelated insole reading. Keep the plant sense, not its seeds.
+thing:荻	partial	荻	dí	kaikki	en-荻-zh-character-c~oSMsR2 (line 19019, sense 1)	Amur silvergrass is a documented identification. Plume grass is ambiguous; changing to a particular species needs a content decision.
+thing:莓	keep					Show wild provenance through placement, not through the strawberry headword.
+thing:莙	keep					River location comes from the map, not the plant name.
+thing:萑	keep					Keep generic reeds unless the intended silvergrass species is established.
+thing:葩	keep					Blossom size cannot be inferred. 大花 also has an unrelated money sense.
+thing:蒯	partial	蒯	kuǎi	moe	/122818/heteronyms/0/definitions/0	The MOE description supports mat-making sedge. Do not interpret rush as a precise botanical identification.
+thing:蒹	keep					The sources do not establish a single ear-development stage across readings.
+thing:藓	keep					Keep moss until a particular feather moss is identified.
+thing:藻	keep					Aquatic plant preserves habitat, not a judgement that the plant is unwanted.
+thing:觥	keep					An animal shape does not guarantee a pouring spout.
+thing:轺	keep					A light carriage need not have the particular construction of a gig.
+thing:钺	recover	鉞	yuè	moe	/144122/heteronyms/0/definitions/0	钺 is larger than an ordinary axe. Keep the weapon or ceremonial context rather than a woodcutting axe.
+thing:铎	partial	鐸	duó	moe	/145591/heteronyms/0/definitions/0	铎 usually has a handle, but the source does not require one. Keep the generic bell gloss unless that shape is visible.
+thing:锏	partial	骨朵	gǔduǒ	moe	/156221/heteronyms/0/definitions/0	An iron mace is possible, but the same name also permits hardwood. Do not restore iron based on the headword alone.
+thing:鞠	keep					Retain the historical leather ball. Do not import a modern balloon sense to recover the sport.
+thing:麾	recover	令字旗	lìngzìqí	moe	/8656/heteronyms/0/definitions/0	The command flag is specifically used by the commander to give orders.
+thing:鼐	keep					Keep the large ritual cauldron without claiming a superlative.

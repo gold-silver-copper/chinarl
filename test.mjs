@@ -555,7 +555,7 @@ test('what is made rests where it is said to, and is never strewn', () => {
       if (w.house[i]) {
         // (Along the walls; but the things of an altar are about it, and those of a
         // hearth in the middle of a tent.)
-        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key))) && !(apart(i, by) < 3 && w.thingAt(by)?.key === 'stove' && !ways.some(d => w.groundAt(by + d).blocks)) no('is in the middle of a room', i);
+        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(apart(i, by) < 6 && ['buddha', 'throne', 'censer', 'bell', 'scripture', 'painting', '仪'].includes(w.thingAt(by)?.key)) && !(apart(i, by) < 3 && w.thingAt(by)?.key === 'stove' && !ways.some(d => w.groundAt(by + d).blocks))) no('is in the middle of a room', i);
         if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
       } else if (wished) {
         // (The builders set it by a stall, a cart, one of the fallen, a stack, a

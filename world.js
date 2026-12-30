@@ -47,6 +47,7 @@ class World {
     const starts = begin.map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
     this.wild();
+    this.wise();
     // Whoever a wall or a tree was built upon is not there after all.
     this.leave(a => !this.open(a.who, a.x, a.y) || (a.x === x && a.y === y));
     this.me = this.arrive('me', x, y);
@@ -168,6 +169,22 @@ class World {
       if (home !== 'paddy' && towns.some(s => x > s.x - 3 && x < s.x + s.w + 3 && y > s.y - 3 && y < s.y + s.h + 3)) continue;
       if (c < (TEEMING[home] ?? 0) && FAUNA[home]) this.settle(drawn_(FAUNA[home], chance(this.seed, 57, x, y)), x, y);
       else if (d < often) this.settle(drawn_(FOLK[folk], chance(this.seed, 58, x, y)), x, y);
+    }
+  }
+
+  // Whoever has something to teach is met in every village and on the roads. (By
+  // dice of their own, after all the rest: nothing else is moved for them.)
+  wise() {
+    const { seed, places } = this, who = (x, y) => drawn_(FOLK.wise, chance(seed, 64, x, y)).key;
+    for (const s of places.sites) if (s.kind === 'village') {
+      for (let n = 0, left = 5; n < 400 && left; n++) {
+        const x = s.x + Math.floor(chance(seed, 65, s.x + n, s.y) * s.w), y = s.y + Math.floor(chance(seed, 66, s.x + n, s.y) * s.h), t = this.tile(x, y);
+        if (['road', 'bridge'].includes(t.ground) && !t.house && this.arrive(who(x, y), x, y)) left--;
+      }
+    }
+    for (const i of new Set(places.ways.flat())) {
+      const x = i % WIDE, y = Math.floor(i / WIDE);
+      if (chance(seed, 67, x, y) < 0.035 / Math.sqrt(places.use[i]) && !places.site_(x, y)) this.arrive(who(x, y), x, y);
     }
   }
 

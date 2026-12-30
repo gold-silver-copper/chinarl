@@ -6,7 +6,7 @@ import { verify } from './verify.mjs';
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f));
 const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, WAYS, drawnAs }`)();
-const [from, many] = process.argv.slice(2).map(Number), scored = ['cloth', 'metal', 'food', 'drinks'], met = new Map();
+const [from, many] = process.argv.slice(2).map(Number), scored = ['cloth', 'metal', 'food', 'drinks', 'ceramics'], met = new Map();
 let bad = 0;
 const reach = new WeakMap(), been = (w, i) => { if (!reach.has(w)) reach.set(w, w.joined(...w.near(...w.places.sites[0].gate), false)); return reach.get(w)[i]; };
 for (let seed = from; seed < from + many; seed++) {

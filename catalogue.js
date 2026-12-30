@@ -538,16 +538,10 @@ const THINGS_ = `
   grave:坟     fén    grave_mound        98a088 blocks
   stele:碑     bēi    stone_tablet       b8c0c8 blocks
   coffin:棺    guān   coffin             b06848 blocks
-  warrior:俑   yǒng   terracotta_warrior d89870 blocks
   bones:骨     gǔ     bones              e8e8d8 -
   bars:牢      láo    prison_bars        9098a8 blocks
   // What people make, and what they make it with; and what is left of it.
-  clayware:坯  pī     unfired_pots       b88868 blocks
-  kiln:窑      yáo    kiln               ff8040 blocks,shines=6
-  porcelain:瓷 cí     porcelain          e0f0ff blocks
-  pottery:陶   táo    earthenware        c88058 blocks
   wheel:轮     lún    wheel              c0a080 blocks
-  vat:坛       tán    wine_jar           b07850 blocks
   pulp:浆      jiāng  paper_pulp         e8e8d8 blocks
   stump:桩     zhuāng stump              a08060 -
   scales:秤    chèng  scales             e0c070 -
@@ -576,8 +570,6 @@ const THINGS_ = `
   ladder:梯    tī     ladder_up          f0d090 -
   柜           guì    cabinet            n      blocks
   椅           yǐ     chair              n      -
-  炕           kàng   heated_brick_bed   o      blocks
-  瓶           píng   vase               b      -
   尺           chǐ    ruler              s      -
   算           suàn   abacus             n      -
   炮           pào    cannon             k      blocks
@@ -587,22 +579,15 @@ const THINGS_ = `
   窝           wō     coop               n      blocks
   桅           wéi    mast               n      blocks
   // In the kitchen and at table.
-  杯               bēi    cup                      w      -          kitchen
-  盆               pén    basin                    c      -          kitchen
   桶               tǒng   bucket                   n      -          kitchen,farm
   盒               hé     small_box                a      -          kitchen,ladies
-  盏               zhǎn   little_cup               w      -          kitchen,temple
-  盅               zhōng  handleless_cup           b      -          kitchen
-  瓯               ōu     tea_bowl                 c      -          kitchen
   屉               tì     steamer_tray             y      -          kitchen
   箅               bì     steaming_grid            y      -          kitchen
   帚               zhǒu   broom                    y      -          kitchen,temple
   斛               hú     grain_measure            n      blocks     farm,market
   升               shēng  pint_measure             n      -          market
   柴               chái   firewood                 n      blocks     kitchen,hunt
-  皿               mǐn    vessel                   w      -          kitchen
   箪               dān    rice_basket              y      -          kitchen
-  埕               chéng  wine_jar                 n      blocks     cellar
   // For the house, and to wear.
   镜               jìng   bronze_mirror            c      blocks     ladies
   梳               shū    comb                     n      -          ladies
@@ -634,7 +619,6 @@ const THINGS_ = `
   弈               yì     game_of_go               w      blocks     study
   骰               tóu    dice                     w      -          games
   筹               chóu   tally_sticks             y      -          games
-  壎               xūn    ocarina                  n      -          music
   幛               zhàng  hanging_scroll           r      -          study
   // To play on.
   笛               dí     flute                    y      -          music
@@ -706,7 +690,6 @@ const THINGS_ = `
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
   candle:烛        zhú    candle                   ffe890 shines=4.5 temple
   符               fú     talisman                 a      -          temple,alchemy
-  钵               bō     alms_bowl                k      -          temple
   杵               chǔ    pestle                   a      -          temple,alchemy
   偈               jì     hymn_board               n      -          temple
   舍               shè    relic_box                a      -          temple

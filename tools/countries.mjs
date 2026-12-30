@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f));
-const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, DEEP, regionAt, FATES, drawnAs }`)(), scored = ['cloth', 'metal', 'food', 'drinks'];
+const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, WIDE, DEEP, regionAt, FATES, drawnAs }`)(), scored = ['cloth', 'metal', 'food', 'drinks', 'ceramics'];
 for (const seed of process.argv.slice(2).map(Number)) {
   const w = new G.World(seed), lands = new Map(), W = G.WIDE, of = r => lands.get(r) ?? lands.set(r, { tiles: 0, warm: 0, wet: 0, sites: [], words: new Map() }).get(r);
   for (let y = 0; y < G.DEEP; y += 4) for (let x = 0; x < W; x += 4) {
@@ -32,6 +32,12 @@ for (const seed of process.argv.slice(2).map(Number)) {
     console.log(`-- ${Math.round(100 * l.tiles / sum)}% of the land, warm ${(l.warm / l.tiles).toFixed(2)}, wet ${(l.wet / l.tiles).toFixed(2)}, ${G.FATES[Math.floor(r * G.FATES.length)]}; ${l.sites.length} places, ${l.words.size} words; ${villages.map(s => `${s.zh}(${s.trade})`).join(' ')}`);
     console.log(`   more than elsewhere: ${own.slice(0, 26).map(([z, k]) => z + k).join(' ')}`);
     console.log(`   only here: ${only.slice(0, 40).join(' ')}`);
+  }
+  // Whose the great wares are: how many of each in each country, and where fired.
+  for (const word of ['青瓷', '白瓷', '青花', '建窑', '钧窑', '哥窑', '汝窑', '瓷碗', '碗']) {
+    const by = new Map(), from = new Set();
+    for (const [i, { lot }] of w.lives.goods) if (w.thingAt(i).zh === word) { const k = G.regionAt(seed, i % W, Math.floor(i / W)).toFixed(2); by.set(k, (by.get(k) ?? 0) + 1); from.add(G.regionAt(seed, lot.at % W, Math.floor(lot.at / W)).toFixed(2)); }
+    console.log(`ware ${word}: ${[...by].map(e => e.join('x')).join(' ')}; fired in ${[...from].join(' ')}`);
   }
   // The inns by the borders: what is in them, and how much of it was made or had
   // in the one country, in the other, and elsewhere.

@@ -8,7 +8,7 @@
 // walls (the bed by the stove, for its warmth), and the furniture that makes each (`*` is all of a store of
 // catalogue.js). What is `with` belongs to whatever is named before it.
 const QUARTERS_ = `
-  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm pulp 算 boat oar 舟 桅 笼 窝 statue stele *carts *boats *mine
+  work    loom 花机 纺车 缫车 绷弓 绷子 剪刀 尺 shuttle forge anvil hammer 模子 坩埚 风箱 kiln potwheel wheel clayware saw axe chisel timber 柴刀 砧板 mill 碾 mortar 榨 甑 茶焙 dye silkworm pulp 算 boat oar 舟 桅 笼 窝 statue stele *carts *boats *mine
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
   bed     bed 炕
   chest   chest 柜 珠 jade *ladies *jewels *palace
@@ -63,6 +63,17 @@ const RESTS_ = `
   tool.plate,tool.nail,tool.chain,tool.lock,tool.file work,store,shelf,rack,chest,table smithy,warehouse
   tool,machine,stone,basket                         work,store,shelf,hearth,rack,chest toolshed,barn,mason,minehouse,basketry,carpenter,stables,tithe,teahouse,roastery,home
   cauldron,bronzedrum                               hearth,altar,shelf,work           fire
+  // (Before the rest of the crocks, what is not for the kitchen.)
+  blank                                             work                               pottery,kiln
+  glaze                                             work,store,shelf                   -
+  brick,rooftile                                    -                                  pottery,kiln
+  inkstone,crock.waterpot,ocarina                   desk,shelf,table,chest             stall
+  crock.vase,crock.phial                            altar,desk,table,chest,shelf,bed   stall
+  crock.powderbox,crock.moneybox                    chest,shelf,table,bed              stall
+  crock.almsbowl                                    altar,table,hearth                 censer
+  crock.chamber                                     bed                                -
+  chinaware                                         shelf,chest,altar,desk,table       stall
+  clayfigure                                        altar,shelf,chest,table,bed        stall
   crock,crockery,cookware                           hearth,store,shelf,work,table,altar,bed pottery,brewery,saltern,barn,hut,home,rubble
   // Worn, slept in and hung up.
   staff                                             altar,rack,bed,work                censer
@@ -82,6 +93,7 @@ const RESTS_ = `
   comfort,ding,statue.copper                           altar,bed,table,desk,chest,shelf,work censer,buddha
   gong,cymbals,handbell,bell,instrument             desk,altar,shelf,table,work        censer
   hearth,furnace                                    -                                  -
+  kiln,kang,figure                                  -                                  -
   // Of catalogue.js.
   柴,hay                                            -                                  home,inn,cabin,hut,stables,saltern,cookhouse
   timber                                            -                                  carpenter,minehouse,shipwright,boatyard,cabin

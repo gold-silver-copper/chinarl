@@ -42,6 +42,8 @@ const SOURCES_ = `
   炉甘石 calamine             ore.calamine        calamine
   // For what the work is done with.
   陶土   clay                 clay                clay
+  白土   white_clay           clay.porcelain      karst,scree
+  回青   imported_blue        pigment.cobalt      desert,dune
   石头   boulders             boulder             boulder
   竹子   bamboo               bamboo              bamboo,篁
   松木   pine_wood            wood                pine
@@ -373,13 +375,31 @@ const WORKS_ = `
   调     stirred       罐子       honey                                    drink.sweetened                                                   0
   酿     brewed        瓮         fruit.grape.!done                        wine                                                              1
   // What the work is done with.
-  锯     sawn          saw        wood                                     machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.box/machine.granary/machine.ladle 1
+  锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.box/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
   编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense/basket.drier.~tea/basket.whisk.~tea 1
   凿     hewn          chisel     boulder                                  stone.mill/stone.mortar/stone.roller                                     1
-  烧     fired         kiln       clay                                     crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
+  // Of clay: thrown, glazed and fired. Each of the great wares is an art of its own,
+  // known in some countries and not in others.
+  拉     thrown        potwheel   clay                                     blank                                                             1
+  烧     fired         kiln       blank.!porcelain                         crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
+  烧     fired         kiln       blank.!porcelain                         crock.tan/crock.basin/crock.medicine/crock.lamp/crock.moneybox/crock.ou/crock.chamber/crock.flowerpot/crock.heap/crock.almsbowl.~monk 1
+  烧     fired         kiln       blank.!porcelain                         brick/rooftile/figure.~old                                         1
+  烧     fired         kiln       blank.!porcelain                         ocarina/inkstone.fired.~scholar                                   2
+  捏     modelled      potwheel   clay.!porcelain                          clayfigure.~child/clayfigure.~autumn                              1
+  塑     modelled      potwheel   clay.!porcelain+leafmetal.gold           clayfigure.gilded.~temple                                         2
+  调     stirred       jar        clay.!porcelain+veg.fern.!done           glaze.ash                                                         1
+  调     stirred       jar        clay.porcelain+wrap                      glaze.white                                                       1
+  调     stirred       jar        clay.porcelain+veg.fern.!done            glaze.celadon                                                     1
+  烧     fired         kiln       blank.porcelain+glaze.celadon            chinaware.celadon/crock.bowl.celadon/crock.plate.celadon/crock.vase.celadon/crock.bottle.celadon/crock.teabowl.celadon/crock.phial.~monk 2
+  烧     fired         kiln       blank.porcelain+glaze.white              chinaware.whiteware/crock.bowl.whiteware/crock.plate.whiteware/crock.vase.whiteware/crock.bottle.whiteware/crock.teabowl.whiteware/crock.powderbox.~woman/crock.waterpot.~scholar 2
+  烧     fired         kiln       blank.porcelain+glaze.white+pigment      chinaware.bluewhite/crock.bowl.bluewhite/crock.plate.bluewhite/crock.vase.bluewhite/crock.bottle.bluewhite/crock.teabowl.bluewhite 2
+  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.iron      chinaware.jian/crock.bowl.jian/crock.teabowl.jian/crock.vase.jian 2
+  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.copper    chinaware.jun/crock.bowl.jun/crock.vase.jun/crock.flowerpot.jun   2
+  烧     crackled_in_the_fire kiln blank.porcelain+glaze.celadon+glaze.ash chinaware.ge/crock.vase.ge/crock.plate.ge                         3
+  烧     fired         kiln       blank.porcelain+glaze.celadon+leafmetal.gold chinaware.ru.~court/crock.vase.ru.~court                      3
   烧     burnt         kiln       wood                                     fuel                                                              1
-  砌     built         =          clay                                     hearth/furnace                                                    0
+  砌     built         =          clay.!porcelain                          hearth/furnace/kiln/kang                                                    0
 `;
 
 // ------------------------------------------------------------ kinds
@@ -403,12 +423,12 @@ const KINDS_ = `
   linen      towel kerchief apron wrapper sack satchel purse pouch
   bedding    quilt pillow rug
   arms       weapon armour helmet
-  crockery   crock basket pot kettle dish tinware cauldron griddle flagon
+  crockery   chinaware crock basket pot kettle dish tinware cauldron griddle flagon
   cookware   pot griddle cauldron steamer
   staple     paddy grain flour
   everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
+  ware       chinaware clayfigure cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;
 
 // ------------------------------------------------------------ words
@@ -953,6 +973,53 @@ const WORDS_ = `
   卣                yǒu            ancient_lidded_bronze_wine_vessel you                                blocks
   斝                jiǎ            ancient_three-legged_bronze_wine_vessel jia                                blocks
   盉                hé             ancient_spouted_bronze_vessel_for_warming_wine he                                 -
+  == ceramics
+  // The clay, the kiln and what comes of it; the blue and white, and the wares of the
+  // great kilns.
+  clayware:坯     pī             unfired_pots                 blank                              blocks
+  potwheel:陶钧*钧 táojūn         potter's_wheel               machine.potwheel                   blocks
+  kiln:窑         yáo            kiln                         kiln                               blocks,shines=6
+  灰釉*釉          huīyòu         ash_glaze                    glaze                              -
+  瓷釉*釉          cíyòu          porcelain_glaze              glaze.white                        -
+  青釉*釉          qīngyòu        celadon_glaze                glaze.celadon                      -
+  pottery:陶器*陶  táoqì          earthenware                  crock.heap                         blocks
+  porcelain:瓷器*瓷 cíqì          porcelain                    chinaware                          blocks
+  白瓷             báicí          white_porcelain              chinaware.whiteware                blocks
+  青瓷             qīngcí         celadon                      chinaware.celadon                  blocks
+  青花             qīnghuā        blue-and-white_porcelain     chinaware.bluewhite                blocks
+  建窑*建          jiànyáo        black_Jian_ware              chinaware.jian                     blocks
+  钧窑*钧          jūnyáo         Jun_ware_of_changing_colours chinaware.jun                      blocks
+  哥窑*哥          gēyáo          crackled_Ge_ware             chinaware.ge                       blocks
+  汝窑*汝          rǔyáo          pale_Ru_ware                 chinaware.ru                       blocks
+  // For the table, the kitchen and the house.
+  瓷碗             cíwǎn          porcelain_bowl               crock.bowl.porcelain               -
+  瓯               ōu             drinking_bowl                crock.ou                           -
+  碟子*碟          diézi          small_dish                   crock.plate                        -
+  瓷盘             cípán          porcelain_plate              crock.plate.porcelain              -
+  瓷瓶             cípíng         porcelain_bottle             crock.bottle                       -
+  瓶:花瓶          huāpíng        flower_vase                  crock.vase                         -
+  胆瓶             dǎnpíng        long-necked_vase             crock.vase.celadon                 -
+  盆:瓦盆          wǎpén          earthen_basin                crock.basin                        -
+  vat:坛           tán            earthen_jar                  crock.tan                          blocks
+  药罐*罐          yàoguàn        medicine_pot                 crock.medicine                     -
+  灯盏*盏          dēngzhǎn       oil_lamp                     crock.lamp                         -
+  扑满*扑          pūmǎn          clay_money_box               crock.moneybox                     -
+  夜壶*壶          yèhú           chamber_pot                  crock.chamber                      -
+  花盆             huāpén         flower_pot                   crock.flowerpot                    -
+  粉盒*盒          fěnhé          powder_box                   crock.powderbox                    -
+  水盂*盂          shuǐyú         water_pot_for_the_desk       crock.waterpot                     -
+  澄泥砚*砚        chéngníyàn     inkstone_of_fired_mud        inkstone.fired                     -
+  钵               bō             alms_bowl                    crock.almsbowl                     -
+  净瓶*净          jìngpíng       monk's_water_bottle          crock.phial                        -
+  埙               xūn            clay_ocarina                 ocarina                            -
+  // To build with, to play with, to pray to, and for the dead.
+  砖               zhuān          brick                        brick                              blocks
+  瓦               wǎ             roof_tile                    rooftile                           blocks
+  炕:土炕          tǔkàng         heated_brick_bed             kang                               blocks
+  泥人             nírén          clay_figurine                clayfigure                         -
+  磨喝乐*磨        móhēlè         doll_for_the_Seventh_Night   clayfigure.~autumn                 -
+  泥菩萨*泥        nípúsà         clay_Bodhisattva             clayfigure.gilded                  blocks
+  warrior:俑       yǒng           tomb_figurine                figure                             blocks
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
@@ -966,6 +1033,25 @@ const WILD_ = `
 // ------------------------------------------------------------ colours
 // The first of these that is true of a thing is its colour.
 const TINTS_ = `
+  celadon 88cca4
+  whiteware f8f8f4
+  bluewhite 88a8ff
+  jian 8c7468
+  jun b498e0
+  ge c0d0b8
+  ru a8dce0
+  blank c0987c
+  brick 98a0ac
+  rooftile 7c8c9c
+  kiln ff8040
+  kang e8a060
+  figure d89870
+  clayfigure e0a880
+  gilded ffd860
+  glaze d0dcb0
+  ocarina b88060
+  inkstone 98886c
+  chinaware e0f0ff
   red d84848
   blue 5078d8
   yellow f0c840
@@ -1061,7 +1147,7 @@ const TINTS_ = `
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
+const VALUE = { porcelain: 1, celadon: 1, bluewhite: 1, jun: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
 // How common what is so is, where it is not as common as anything else.
 const OFTEN = { fruity: 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
@@ -1124,7 +1210,7 @@ const LIFE_ = `
   orchard-village  0 -                            fruit,honey,dried                      -                                        ?fruit*3,?fruit*3
   stone-village    0 -                            stone                                  -                                        stele*3,?tool.chisel*2
   timber-village   0 -                            machine,veg                            -                                        timber*4,?machine*2
-  pottery-village  0 -                            crock                                  -                                        ?crock*4,?crock*4
+  pottery-village  0 -                            crock,chinaware                        -                                        ?crock*4,?brick*4,?rooftile*4
   // What has befallen a country.
   war              0 soldier                      arms,steel,ration,black                silk,fruit                               ?arms*3
   plenty           1 -                            flesh,wine,sugar,red,cake              -                                        ?crock.winejar*3

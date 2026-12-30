@@ -23,6 +23,10 @@ for (const seed of process.argv.slice(2)) {
     if (tents) out.tents = [tents.mx, tents.my];
     world.places.sites.filter(s => s.ends).slice(0, 2).forEach((s, n) => out[`border-${n + 1}`] = [s.mx, s.my]);
     for (const s of world.places.sites) if (['capital', 'town', 'harbour'].includes(s.kind)) out[s.kind] ??= [s.mx, s.my];
+    for (const [name, kind] of Object.entries({ pottery: 'pottery', china: 'chinashop', carpenter: 'carpenter', study: 'study', manor: 'manor', boatyard: 'boatyard' })) {
+      const h = world.places.houses.find(h => h?.kind === kind);
+      if (h) out[name] = [h.x + (h.w >> 1), h.y + (h.h >> 1)];
+    }
     return out;
   });
   for (const [name, at] of Object.entries(spots)) {

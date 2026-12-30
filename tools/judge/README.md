@@ -15,10 +15,10 @@ It scores a build that keeps `CONTRACT.md`. Node 22, no dependencies; only `smal
 Push `tools/judge/requests/request.json` to `bakeoff-judge`, or to a branch `judge-request/...` that starts from it:
 
 ```json
-{ "ref": "any branch, tag or commit", "seeds": [1, 2, 3], "roll": 1, "domains": "cloth,metal,food", "extra": [], "evidence": { "ref": "bakeoff-evidence", "path": "evidence.tsv" } }
+{ "ref": "any branch, tag or commit", "seeds": [1, 2, 3], "roll": 1, "domains": "cloth,metal,food", "extra": [], "evidence": { "ref": "bakeoff-evidence-v2", "path": "tools/evidence/words.tsv" } }
 ```
 
-`extra` names files of `fakes/` to load after the build's own: `["main.js"]` for a build with no `LEDGER`. `evidence` may be `null`. The run uploads `report.md`, `report.json`, `places.md`, `sheet.tsv`, and `sealed/`, which is not for reviewers. Use twelve seeds or more.
+`extra` names files of `fakes/` to load after the build's own: `["main.js"]` for a build with no `LEDGER`. `evidence` may be `null`. The run uploads `report.md`, `report.json`, `places.md`, `sheet.tsv`, and `sealed/`, which is not for reviewers. Use twelve seeds or more. A world takes seconds in the slowed browser, so only as many seeds are timed as fit in four minutes, and the report says how many.
 
 A reader answers `places.md` in a file of `id<TAB>answer`. A reviewer fills the last five columns of `sheet.tsv` with `y`, `n` or `?`. Then:
 
@@ -32,7 +32,7 @@ They were set before the proof was run. A bar is met by the near end of a 95% in
 |---|---|
 | Explained | verified at least 0.5; contradicted at most 0.05; pull at least 0.05; 100 scored things in every world |
 | Readable | 0.5 of answers right, where chance is 0.25; 8 places with five scored things or more in every world |
-| Different | what, where and why each at least 0.05 beyond chance; 0.25 ways of coming to be for each word |
+| Different | what, where and why each at least 0.05 beyond chance; 0.25 origins for each word, an origin being the land's tile and the last workshop |
 | True | nothing unattested; when the sheet is read, 0.9 of rows right, each domain counting the same, and 0.9 of the rules. Until then it says `to be reviewed` |
 | Small | at most three times main's time, and its memory |
 
@@ -48,4 +48,6 @@ Code and data: a line is data when it is the inside of a long text, or holds a l
 - Whether the owner, the condition or the claimed properties are true. An owner's house must exist, and that is all.
 - A quotation that does not go through `QUOTES`.
 - A code between things and kinds of place that no person would read: the proxy learns it. Only readers settle Readable.
+- Goods that war, gift or inheritance took far from their makers. They are explained all the same, but they lower pull, so a history is held to that bar more hardly than a market.
+- A mulberry tree filed as `other`: the evidence calls it cloth. Such things are counted as `perhaps` and cost nothing.
 - The most memory used while a world is made. What it keeps is measured.

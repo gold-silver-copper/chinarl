@@ -31,6 +31,8 @@ All are plain data that JSON can hold. Asking changes nothing.
 
 **The rules**: `yields` says of each material which displayed characters, of a ground or of a thing, it is had from. `steps` says of each kind of work which displayed characters mark a place where it can be done, and what it makes of what.
 
+The rules are a description of what is true of your worlds. They are not a design, and nothing needs to be made by them. A solver can write them from its constraints, a history from what its people were seen to do, a grammar from what its productions put side by side, and any of them after the world is made. They may hold more than one world shows. Tell as many or as few steps as you know: one, from the land's material to the finished thing, is as good as five, and no score counts steps or rules.
+
 **A trace**: `{ materials, steps, routes, maker, owner, condition }`, or `{ unknown: true, why }` when nobody could know. An honest unknown is never a fault, but it is not an explanation.
 
 - `materials`: `[{ word, at }]`. The tile `at` still displays a character that yields it. If the harvest takes that away, leave something that shows it: a stump, a stubble, a pit.
@@ -73,7 +75,7 @@ Each score is reported by itself, over worlds whose seeds are drawn after your c
 
 1. **Explained.** Things are drawn at random, each word as often as the next, and every claim of their traces is looked for on the map. The shares that are verified, partly told, contradicted and unknown are told apart, and all are shares of what is on the map, not of what you list. A rule so wide that it would be true almost anywhere counts as not told. It is also measured whether goods lie nearer to their makers and their land than the same goods would if they were dealt out by chance.
 2. **Readable.** A reader is given the scored things of one place, without its name, its ground or its people, and four kinds of place to choose from. An automatic proxy stands in until readers have answered.
-3. **Different.** Between each two worlds: which things there are and how many, in which kinds of place, and from which causes, beyond what dealing the same things out again by chance would give. Also how many different ways of coming to be there are for each hundred words.
+3. **Different.** Between each two worlds: which things there are and how many, in which kinds of place, and from which causes, beyond what dealing the same things out again by chance would give. Also how many different origins, meaning what a thing is of and what kind of workshop finished it, there are for each word.
 4. **True.** Every word and reading, also of materials, products and steps, must be in `cedict.js` or in the evidence file. A person reads a random sample for meaning, properties, rules and period.
 5. **Small.** Lines and bytes of code, and of data, apart; the time to make a world and the memory it keeps, in a slowed Chrome of 375 by 812, beside main in the same run.
 

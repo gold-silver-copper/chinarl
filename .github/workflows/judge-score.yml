@@ -37,12 +37,12 @@ jobs:
           R=tools/judge/requests/request.json F=tools/judge/fakes
           seeds=$(jq -r '.seeds | join(",")' $R)
           extra=$(jq -r --arg f $F '.extra // [] | map($f + "/" + .) | join(",")' $R)
-          node tools/judge/small.mjs --seeds "$seeds" --out out/small.json main=base+$F/main.js "build=build${extra:++}${extra//,/+}" || echo "Not timed" | tee -a out/what.txt
-          [ -f out/small.json ] || echo '{}' > out/small.json
-          set -- --seeds "$seeds" --seed "$(jq -r '.roll // 1' $R)" --domains "$(jq -r '.domains // "cloth,metal,food"' $R)" --small out/small.json
+          set -- --seeds "$seeds" --seed "$(jq -r '.roll // 1' $R)" --domains "$(jq -r '.domains // "cloth,metal,food"' $R)"
           if [ -f out/evidence.tsv ]; then set -- "$@" --evidence out/evidence.tsv; fi
           node tools/judge/judge.mjs score --root build --name build --extra "$extra" --out out/build "$@"
           node tools/judge/judge.mjs score --root base --name main --extra $F/main.js --out out/main "$@"
+          timeout 360 node tools/judge/small.mjs --seeds "$seeds" --minutes 4 --out out/small.json main=base+$F/main.js "build=build${extra:++}${extra//,/+}" || echo "Timing stopped early" | tee -a out/what.txt
+          if [ -f out/small.json ]; then for b in build main; do node tools/judge/judge.mjs mark --out out/$b --small out/small.json; done; fi
           cat out/what.txt out/build/report.md out/main/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

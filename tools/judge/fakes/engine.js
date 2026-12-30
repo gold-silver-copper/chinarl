@@ -52,7 +52,7 @@ const CONTROL = {
     for (const i of order) {
       if (found(i)) return { end: i, order, back };
       if (order.length > this.reach) break;
-      const [x, y] = this.xy(i);
+      const x = i % WIDE, y = (i - x) / WIDE;
       for (const [dx, dy] of WAYS) { const j = i + dy * WIDE + dx; if (x + dx >= 0 && x + dx < WIDE && y + dy >= 0 && y + dy < DEEP && back[j] === -2 && this.feet[j]) (back[j] = i, order.push(j)); }
     }
     return { end: -1, order, back };
@@ -98,7 +98,9 @@ const CONTROL = {
       if (t && domainOf(t.zh) !== 'other' && !GROWN[t.zh]?.includes(world.groundAt(i).zh)) world.thing[i] = 0;
     }
     // (Goods stop nobody, so that this stays true.)
-    this.feet = world.thing.map((_, i) => +world.open('me', ...this.xy(i)));
+    this.feet = world.thing.map((_, i) => +world.open('me', i % WIDE, Math.floor(i / WIDE)));
+    this.sites = Array(WIDE * DEEP);
+    for (const s of world.places.sites) if (!s.under) for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) this.sites[y * WIDE + x] ??= s;
   },
   settle(world) {
     this.kept.set(world, new Map());
@@ -117,12 +119,12 @@ const CONTROL = {
   },
   // A third stays by the workshop, and the rest goes to the two nearest places.
   carry(world, r, shop, chain, n) {
-    const { order, back } = this.walk(world, shop), near = [], home = world.site(...this.xy(shop));
+    const { order, back } = this.walk(world, shop), near = [], home = this.sites[shop];
     const by = new Map();
     for (const i of order) {
       if (!this.free(world, i)) continue;
       if (near.length < 12) near.push(i);
-      const s = world.site(...this.xy(i));
+      const s = this.sites[i];
       if (!s || s === home) continue;
       if (!by.has(s)) { if (by.size === 2) continue; by.set(s, []); }
       by.get(s).push(i);

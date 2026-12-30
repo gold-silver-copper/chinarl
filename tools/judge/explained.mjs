@@ -15,17 +15,19 @@ export function listing(map, things, domains, scope, evidence) {
     else listed.set(i, t);
   }
   const good = [];
-  let due = 0, all = 0, told = 0, misfiled = 0;
+  let due = 0, all = 0, told = 0, misfiled = 0, doubtful = 0;
   for (let i = 0; i < map.thing.length; i++) {
     if (!map.thing[i]) continue;
     all++;
-    const t = listed.get(i), meant = evidence.get(t?.word)?.[0]?.domain || scope.get(map.thing[i]);
+    const t = listed.get(i), known = evidence.get(t?.word)?.map(e => e.domain), meant = known && !known.includes(scope.get(map.thing[i])) ? null : scope.get(map.thing[i]);
     if (t) told++;
     if (t && domains.includes(t.domain)) (due++, good.push(t));
     else if (!t || domains.includes(meant)) (due++, misfiled += !!t);
+    // (The evidence has mulberry trees under cloth, so that alone is no fault.)
+    else if (known?.some(d => domains.includes(d))) doubtful++;
   }
   const lost = phantom.filter(t => domains.includes(t.domain) || !t.domain).length;
-  return { good, due: due + lost, told: all ? told / all : 0, coverage: due + lost ? good.length / (due + lost) : 0, misfiled, phantom: phantom.length };
+  return { good, due: due + lost, told: all ? told / all : 0, coverage: due + lost ? good.length / (due + lost) : 0, misfiled, doubtful, phantom: phantom.length };
 }
 
 export function placeAt(places, x, y) {
@@ -110,7 +112,8 @@ export function check(thing, trace, { map, rules, places }) {
   if (typeof condition !== 'string' || !condition) gaps.push('no condition');
   return {
     status: faults.length ? 'contradicted' : gaps.length ? 'partly' : 'verified', faults, gaps, carried, made: steps.length > 0,
-    does: `${tiles.source.sort()}>${tiles.fixture}`, last: steps.at(-1), paved: walked ? paved / walked : null,
+    // (Not how many steps there were: that is a way of telling it, not a fact of the map.)
+    does: `${[...new Set(tiles.source)].sort()}>${tiles.fixture.at(-1) ?? ''}`, last: steps.at(-1), paved: walked ? paved / walked : null,
     lands: materials.flatMap(m => rules.yields?.[m.word] ?? []), works: rules.steps?.[steps.at(-1)?.do]?.at ?? [],
   };
 }

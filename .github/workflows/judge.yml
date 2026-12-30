@@ -5,36 +5,71 @@ on:
     paths-ignore: [tools/judge/requests/**]
 permissions:
   contents: read
+env:
+  SEEDS: 101,202,303,404,505,606,707,808
 jobs:
-  proof:
+  small:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      SEEDS: 101,202,303,404,505,606,707,808
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: for f in tools/judge/*.mjs tools/judge/fakes/*.js; do node --check "$f"; done
       - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
       - name: Time main, the control and the heavy fake in a slowed browser
+        timeout-minutes: 6
         run: |
           mkdir out
           F=tools/judge/fakes
-          node tools/judge/small.mjs --seeds "$SEEDS" --out out/small.json main=.+$F/main.js control=.+$F/main.js+$F/engine.js heavy=.+$F/main.js+$F/engine.js+$F/heavy.js
+          node tools/judge/small.mjs --seeds "$SEEDS" --minutes 4 --out out/small.json main=.+$F/main.js control=.+$F/main.js+$F/engine.js heavy=.+$F/main.js+$F/engine.js+$F/heavy.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small
+          path: out
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: for f in tools/judge/*.mjs tools/judge/fakes/*.js; do node --check "$f"; done
       - name: Score everything
         run: |
+          mkdir out
+          git show bakeoff-evidence-v2:tools/evidence/words.tsv > "$RUNNER_TEMP/words.tsv"
           jq -r '.fakes | to_entries[] | "\(.key) \(.value.extra | map("tools/judge/fakes/" + .) | join(","))"' tools/judge/fakes/expected.json |
-            xargs -P 4 -L 1 sh -c 'node tools/judge/judge.mjs score --root . --name "$0" --extra "$1" --seeds "$SEEDS" --seed 1 --small out/small.json --out "out/$0" > "out/$0.log" 2>&1 || { echo "$0 broke"; cat "out/$0.log"; }'
-      - name: Prove it
-        run: |
+            xargs -P 4 -L 1 sh -c 'timeout 600 node tools/judge/judge.mjs score --root . --name "$0" --extra "$1" --seeds "$SEEDS" --seed 1 --evidence "$RUNNER_TEMP/words.tsv" --out "out/$0" > /dev/null || echo "$0 broke"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scores
+          path: out
+  proof:
+    needs: [small, scores]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: got
+      - run: |
           status=0
-          node tools/judge/judge.mjs proof --out out > out/proof.log || status=$?
-          cat out/*/report.md out/proof.md | tee -a "$GITHUB_STEP_SUMMARY"
+          node tools/judge/judge.mjs proof --out got/scores --small got/small/small.json > /dev/null || status=$?
+          cat got/scores/*/report.md got/scores/proof.md | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: proof
-          path: out
+          path: got

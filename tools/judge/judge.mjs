@@ -1,6 +1,6 @@
-//   node tools/judge/judge.mjs score --root DIR --extra a.js,b.js --seeds 1,2,3 --seed 1 --domains cloth,metal,food --evidence e.tsv --small small.json --name NAME --out DIR
-//   node tools/judge/judge.mjs mark --out DIR --answers answers.tsv --sheet sheet.tsv
-//   node tools/judge/judge.mjs proof --out DIR
+//   node tools/judge/judge.mjs score --root DIR --extra a.js,b.js --seeds 1,2,3 --seed 1 --domains cloth,metal,food --evidence e.tsv --name NAME --out DIR
+//   node tools/judge/judge.mjs mark --out DIR --answers answers.tsv --sheet sheet.tsv --small small.json
+//   node tools/judge/judge.mjs proof --out DIR --small small.json
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { averaged, dice, digest, load, survey } from './load.mjs';
@@ -55,15 +55,16 @@ function score() {
     }
   }
   if (game) for (const seed of seeds) try {
-    const { map, things, places, told, picks, traces, mark } = build(game, seed), random = dice(roll, seed, 'pull');
+    const begun = performance.now(), { map, things, places, told, picks, traces, mark } = build(game, seed), random = dice(roll, seed, 'pull');
     if (mark !== again.get(seed)) disqualified.push(`${seed}: not the same world twice`);
     disqualified.push(...unreachable(map, places).map(f => `${seed}: ${f}`));
     const checks = picks.map((t, i) => [t, explained.check(t, traces[i], { map, rules, places })]), faults = {};
     for (const [, c] of checks) for (const f of [...c.faults, ...c.gaps]) { const k = f.split(/:| is /)[0]; faults[k] = (faults[k] ?? 0) + 1; }
     const all = new Map(things.map(t => [[t.word, t.pinyin, t.en, t.domain].join('\t'), t]));
     for (const t of all.values()) { const fault = truth.attest(t.word, t.pinyin ?? '', words, proof); if (fault) unattested.set(`${t.word} ${t.pinyin}`, fault); }
+    console.error(`${flags.name} ${seed} scored in ${((performance.now() - begun) / 1000).toFixed(1)} s`);
     worlds.push({
-      seed, scored: told.good.length, coverage: told.coverage, told: told.told, misfiled: told.misfiled, phantom: told.phantom, faults, shares: explained.shares(checks, told.coverage), pull: explained.pull(map, told.good, checks, random),
+      seed, scored: told.good.length, coverage: told.coverage, told: told.told, misfiled: told.misfiled, doubtful: told.doubtful, phantom: told.phantom, faults, shares: explained.shares(checks, told.coverage), pull: explained.pull(map, told.good, checks, random),
       facts: facts(told.good, checks, places), speaking: readable.contents(told.good, places), words: [...all.values()].filter(t => domains.includes(t.domain)),
       examples: checks.filter(([, c]) => c.status !== 'unknown').slice(0, 6).map(([t, c]) => ({ thing: t, trace: traces[checks.findIndex(([u]) => u === t)], status: c.status, faults: c.faults, gaps: c.gaps })),
     });
@@ -75,7 +76,7 @@ function score() {
   const few = worlds.length < 3, over = f => averaged(worlds.map(f));
   if (!few) {
     const share = Object.fromEntries(Object.keys(worlds[0].shares).map(k => [k, over(w => w.shares[k])]));
-    report.explained = { ...share, coverage: over(w => w.coverage), told: over(w => w.told), pull: worlds.some(w => w.pull === null) ? { mid: 0, lo: -Infinity, hi: Infinity } : over(w => w.pull), scored: worlds.map(w => w.scored), misfiled: over(w => w.misfiled), phantom: over(w => w.phantom) };
+    report.explained = { ...share, coverage: over(w => w.coverage), told: over(w => w.told), pull: worlds.some(w => w.pull === null) ? { mid: 0, lo: -Infinity, hi: Infinity } : over(w => w.pull), scored: worlds.map(w => w.scored), misfiled: over(w => w.misfiled), doubtful: over(w => w.doubtful), phantom: over(w => w.phantom) };
     const asked = readable.questions(worlds, 12, dice(roll, 'questions'));
     report.readable = { proxy: readable.proxy(worlds, asked), chance: 0.25, speaking: worlds.map(w => w.speaking.length), asked: asked.length };
     report.different = different(worlds, dice(roll, 'different'));
@@ -86,7 +87,7 @@ function score() {
     writeFileSync(join(out, 'sealed', 'places.json'), JSON.stringify(readable.key(asked), null, 1));
     writeFileSync(join(out, 'sealed', 'sheet.json'), JSON.stringify(rows));
   }
-  report.small = { ...size(root, extra), ...(flags.small ? json(flags.small)[report.name] : {}) };
+  report.small = size(root, extra);
   report.worlds = worlds.map(({ facts, speaking, words, ...w }) => w);
   report.passes = passes(report);
   write(out, report);
@@ -101,7 +102,7 @@ function passes({ disqualified, explained: e, readable: r, different: d, true: t
     different: !!d && Math.min(d.what.lo, d.where.lo, d.why.lo) >= BARS.apart && d.behaviours.lo >= BARS.behaviours,
     // (Only a person can say that a word is right for the period.)
     true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && reviewed.true.rules.mid >= BARS.right : 'to be reviewed',
-    small: s.slower ? s.slower.hi <= BARS.slower && s.heavier.hi <= BARS.heavier : 'not measured',
+    small: s.fault ? false : s.slower ? s.slower.hi <= BARS.slower && s.heavier.hi <= BARS.heavier : 'not measured',
   };
 }
 
@@ -109,11 +110,11 @@ const n = v => Number.isFinite(v) ? v.toFixed(2) : '?', span = i => i ? `${n(i.m
 function write(out, report) {
   const { explained: e, readable: r, different: d, true: t, small: s, passes: p, reviewed } = report, rows = [
     ['Disqualified', said(p.qualified), report.disqualified.length ? `${report.disqualified.length}: ${report.disqualified.slice(0, 8).join('; ')}` : 'no'],
-    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified and made ${n(e.made.mid)}, and carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, phantom ${n(e.phantom.mid)}`],
+    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified and made ${n(e.made.mid)}, and carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
     ['Readable', said(p.readable), r && `${reviewed?.readable ? `reader ${span(reviewed.readable)}; ` : ''}PROXY ${span(r.proxy)}, chance 0.25; ${Math.min(...r.speaking)} places or more with things`],
     ['Different', said(p.different), d && `what ${span(d.what)}, where ${span(d.where)}, why ${span(d.why)}; behaviours a word ${span(d.behaviours)}`],
     ['True', said(p.true), t && `${t.words} words scored, unattested ${t.unattested.length}; ${t.evidenced} of ${t.sampled} rows have evidence${reviewed?.true ? `; right ${span(reviewed.true.right)}, rules right ${span(reviewed.true.rules)}, of the period ${span(reviewed.true.period)}, read ${reviewed.true.read} of ${reviewed.true.rows}, not of the period: ${reviewed.true.notPeriod.join(' ')}` : ''}`],
-    ['Small', said(p.small), `code ${s.codeLines} lines ${s.codeBytes} bytes, data ${s.dataLines} lines ${s.dataBytes} bytes${s.ms ? `; world ${s.ms.median.toFixed(0)} ms (p95 ${s.ms.p95.toFixed(0)}), ${span(s.slower)} of main; heap ${s.mb.median.toFixed(1)} MB (p95 ${s.mb.p95.toFixed(1)}), ${span(s.heavier)} of main` : ''}`],
+    ['Small', said(p.small), `code ${s.codeLines} lines ${s.codeBytes} bytes, data ${s.dataLines} lines ${s.dataBytes} bytes${s.fault ? `; ${s.fault}` : ''}${s.ms ? `; ${s.timed} worlds timed, each ${s.ms.median.toFixed(0)} ms (p95 ${s.ms.p95.toFixed(0)}), ${span(s.slower)} of main; heap ${s.mb.median.toFixed(1)} MB (p95 ${s.mb.p95.toFixed(1)}), ${span(s.heavier)} of main` : ''}`],
   ];
   writeFileSync(join(out, 'report.json'), JSON.stringify(report, (k, v) => v === Infinity || v === -Infinity ? null : v, 1));
   const text = `## ${report.name}\n\nSeeds ${report.seeds.join(', ')}; dice ${report.roll}; ${report.domains.join(', ')}. Intervals are 95% over worlds.\n\n| Score | | |\n|---|---|---|\n${rows.map(r => `| ${r.map(c => String(c ?? 'no worlds').replaceAll('|', '/')).join(' | ')} |`).join('\n')}\n`;
@@ -123,8 +124,10 @@ function write(out, report) {
 // (JSON has no infinity.)
 const revive = report => { for (const part of [report.explained, report.readable, report.different, report.small]) for (const i of Object.values(part ?? {})) if (i && 'lo' in Object(i)) (i.lo ??= -Infinity, i.hi ??= Infinity); return report; };
 
-function mark(out, answers, verdicts) {
-  const report = revive(json(join(out, 'report.json')));
+function mark(out, answers, verdicts, small) {
+  const report = json(join(out, 'report.json'));
+  Object.assign(report.small, small);
+  revive(report);
   report.reviewed = { ...report.reviewed };
   if (answers) report.reviewed.readable = readable.mark(json(join(out, 'sealed', 'places.json')), answers);
   if (verdicts) {
@@ -142,14 +145,15 @@ function mark(out, answers, verdicts) {
 // marking, not that a person would know them.
 function proof() {
   const { fakes, planted } = json(here('fakes/expected.json')), bad = [], names = ['qualified', 'explained', 'readable', 'different', 'true', 'small'];
+  const small = flags.small && existsSync(flags.small) ? json(flags.small) : {};
   const rows = Object.entries(fakes).map(([name, { fails }]) => {
     const out = join(flags.out, name), alone = existsSync(join(out, 'report.json')) && json(join(out, 'report.json')).passes;
     if (!alone) { bad.push(`${name}: no report`); return `| ${name} | no report |`; }
     const rows = existsSync(join(out, 'sealed', 'sheet.json')) ? json(join(out, 'sealed', 'sheet.json')) : [];
-    const { passes } = name === 'main' || !rows.length ? { passes: alone } : mark(out, null, new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])));
+    const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name]);
     for (const k of fails ?? []) if (passes[k] !== false) bad.push(`${name} should fail ${k}: ${passes[k]}`);
     if (name === 'control') for (const k of names) if (passes[k] !== true) bad.push(`the control should pass ${k}: ${passes[k]}`);
-    return `| ${name} | ${fails ? fails.join(', ') || 'nothing' : 'not said'} | ${names.map(k => said(passes[k]) + (alone[k] !== passes[k] ? ' (by the sheet)' : '')).join(' | ')} |`;
+    return `| ${name} | ${fails ? fails.join(', ') || 'nothing' : 'not said'} | ${names.map(k => said(passes[k]) + (k === 'true' && alone[k] !== passes[k] ? ' (by the sheet)' : '')).join(' | ')} |`;
   });
   const text = `# Proof\n\n| Build | Must fail | Qualified | Explained | Readable | Different | True | Small |\n|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n\n${bad.length ? `NOT PROVED\n\n${bad.map(b => `- ${b}`).join('\n')}` : 'Every fake was caught where it was said it would be, and the control passed.'}\n`;
   writeFileSync(join(flags.out, 'proof.md'), text);
@@ -158,6 +162,6 @@ function proof() {
 }
 
 if (command === 'score') score();
-else if (command === 'mark') mark(flags.out, flags.answers && new Map(read(flags.answers).trim().split('\n').map(l => l.split('\t').map(c => c.trim()))), flags.sheet && new Map(table(flags.sheet).map(r => [r.id, r])));
+else if (command === 'mark') mark(flags.out, flags.answers && new Map(read(flags.answers).trim().split('\n').map(l => l.split('\t').map(c => c.trim()))), flags.sheet && new Map(table(flags.sheet).map(r => [r.id, r])), flags.small && json(flags.small)[json(join(flags.out, 'report.json')).name]);
 else if (command === 'proof') proof();
 else throw Error('score, mark or proof');

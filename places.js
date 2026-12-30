@@ -215,7 +215,7 @@ class Places extends Builder {
           break;
         }
         this.canalAt ??= [x, y];
-      } else if (n % 6 === 3) this.stand(x, y, this.pick(['艇', '舟', 'boat', '舶', '筏']));
+      } else if (n % 6 === 3) this.stand(x, y, this.pick(['画舫', '渔船', 'boat', '楼船', '筏']));
       if (n % 5 === 1) for (const k of [-3, 3]) this.set(...at(k), 'willow');
     });
     this.canalAt ??= way[way.length >> 1];

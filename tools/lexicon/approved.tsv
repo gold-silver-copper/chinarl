@@ -7,29 +7,20 @@ thing:millet	粟	sù	millet
 thing:scallion	葱	cōng	scallion
 thing:garlic	蒜	suàn	garlic
 thing:jade	玉	yù	jade
-thing:table	桌	zhuō	table
-thing:bench	凳	dèng	stool
-thing:chest	箱	xiāng	chest
 thing:cloth	布	bù	cloth
 thing:pillar	柱	zhù	pillar
-thing:lantern	灯	dēng	lantern
 thing:boat	船	chuán	boat
-thing:coffin	棺	guān	coffin
 thing:kiln	窑	yáo	kiln
 thing:trough	槽	cáo	trough
-thing:柜	柜	guì	cabinet
-thing:椅	椅	yǐ	chair
 thing:炮	炮	pào	cannon
 thing:桅	桅	wéi	mast
 thing:bowl	碗	wǎn	bowl
 thing:勺	勺	sháo	ladle
 thing:糕	糕	gāo	cake
-thing:盒	盒	hé	small box
 thing:釜	釜	fǔ	cauldron
 thing:粥	粥	zhōu	porridge
 thing:羹	羹	gēng	thick soup
 thing:柴	柴	chái	firewood
-thing:扇	扇	shàn	fan
 thing:榻	榻	tà	couch
 thing:裤	裤	kù	trousers
 thing:裘	裘	qiú	fur coat
@@ -37,19 +28,15 @@ thing:缎	缎	duàn	satin
 thing:针	针	zhēn	needle
 thing:ink	墨	mò	ink stick
 thing:paper	纸	zhǐ	paper
-thing:笛	笛	dí	flute
 thing:drum	鼓	gǔ	drum
 thing:弩	弩	nǔ	crossbow
 thing:halberd	戟	jǐ	halberd
 thing:shield	盾	dùn	shield
 thing:戈	戈	gē	dagger-axe
-thing:棒	棒	bàng	cudgel
-thing:轭	轭	è	yoke
 thing:舵	舵	duò	rudder
 thing:筌	筌	quán	bamboo fish trap
 thing:candle	烛	zhú	candle
 thing:符	符	fú	talisman
 thing:杵	杵	chǔ	pestle
 thing:medicine	药	yào	medicine
-thing:楔	楔	xiē	wedge
 gear:wine	米酒	mǐjiǔ	rice wine

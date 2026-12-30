@@ -268,6 +268,7 @@ const THINGS_ = `
   lacquer:漆       qī    lacquer_tree           d04838 tree       wood:3@34..66
   paulownia:桐     tóng  paulownia              c0a8e0 tree       wood:4@34..72
   toon:椿          chūn  toon_tree              d88868 tree       wood:3@34..68
+  tung:油桐*桐     yóutóng tung_tree            d8b8d0 tree       wood:4@44..90
   persimmon:柿     shì   persimmon_tree         f09048 tree       wood:3@30..66,open:3@30..66
   jujube:枣        zǎo   jujube_tree            d07050 tree       wood:3@20..54,open:3@20..54
   pear:梨          lí    pear_tree              f0f0d8 tree       wood:3@26..58,open:3@26..58
@@ -513,35 +514,25 @@ const THINGS_ = `
   // About the house.
   door:门      mén    door               f0a060 hides
   gate:门      mén    gate               f0a060 -
-  table:桌     zhuō   table              c88858 blocks
-  bench:凳     dèng   stool              b07848 -
-  bed:床       chuáng bed                e07070 blocks
-  chest:箱     xiāng  chest              d89848 blocks
-  shelf:架     jià    shelf              b88860 blocks
   book:书      shū    books              e8d8a8 blocks
   pillar:柱    zhù    pillar             e06050 blocks
   throne:座    zuò    throne             ffd840 blocks
   // Out of doors.
   well:井      jǐng   well               94b0c2 blocks
-  lantern:灯   dēng   lantern            ffe070 blocks,shines=6.5
   fire:火      huǒ    fire               ff8840 blocks,shines=8
   fence:栏     lán    fence              b88858 blocks
   stall:摊     tān    market_stall       f0a868 blocks
-  boat:船      chuán  boat               e0a868 blocks
   hay:垛       duò    haystack           f0d070 blocks
   // Holy things.
   buddha:佛    fó     Buddha             ffe070 blocks
   pagoda:塔    tǎ     pagoda             fff0b0 blocks,hides
   scripture:经 jīng   scripture          f0e0a8 blocks
-  mat:席       xí     mat                c8a868 -
   // And the dead.
   grave:坟     fén    grave_mound        98a088 blocks
   stele:碑     bēi    stone_tablet       b8c0c8 blocks
-  coffin:棺    guān   coffin             b06848 blocks
   bones:骨     gǔ     bones              e8e8d8 -
   bars:牢      láo    prison_bars        9098a8 blocks
   // What people make, and what they make it with; and what is left of it.
-  wheel:轮     lún    wheel              c0a080 blocks
   pulp:浆      jiāng  paper_pulp         e8e8d8 blocks
   stump:桩     zhuāng stump              a08060 -
   scales:秤    chèng  scales             e0c070 -
@@ -556,7 +547,6 @@ const THINGS_ = `
   lion:狮      shī    stone_lion         d8d4d0 blocks
   arch:坊      fāng   archway            e05848 -
   pavilion:亭  tíng   pavilion           68c0a0 blocks
-  signpost:牌  pái    signpost           e0b880 blocks
   niche:龛     kān    roadside_shrine    f0a050 blocks,shines=2
   rockery:假   jiǎ    rockery            b8c0c8 blocks
   shards:碎    suì    shards             c0b8b0 -
@@ -568,41 +558,16 @@ const THINGS_ = `
   cave:洞      dòng   cave_mouth         c8b8ff -
   steps:阶     jiē    steps_down         d0d8e8 -
   ladder:梯    tī     ladder_up          f0d090 -
-  柜           guì    cabinet            n      blocks
-  椅           yǐ     chair              n      -
   尺           chǐ    ruler              s      -
-  算           suàn   abacus             n      -
   炮           pào    cannon             k      blocks
-  筏           fá     raft               n      blocks
-  舟           zhōu   small_boat         o      blocks
-  笼           lóng   cage               a      blocks
   窝           wō     coop               n      blocks
-  桅           wéi    mast               n      blocks
   // In the kitchen and at table.
-  桶               tǒng   bucket                   n      -          kitchen,farm
-  盒               hé     small_box                a      -          kitchen,ladies
-  屉               tì     steamer_tray             y      -          kitchen
-  箅               bì     steaming_grid            y      -          kitchen
-  帚               zhǒu   broom                    y      -          kitchen,temple
-  斛               hú     grain_measure            n      blocks     farm,market
-  升               shēng  pint_measure             n      -          market
   柴               chái   firewood                 n      blocks     kitchen,hunt
-  箪               dān    rice_basket              y      -          kitchen
   // For the house, and to wear.
   镜               jìng   bronze_mirror            c      blocks     ladies
-  梳               shū    comb                     n      -          ladies
-  扇               shàn   fan                      p      -          ladies,market
-  几               jī     low_table                n      blocks     study,ladies
-  榻               tà     couch                    n      blocks     ladies,study
-  匣               xiá    casket                   a      -          ladies,tomb
-  箧               qiè    travelling_case          n      blocks     study,ladies
-  篦               bì     fine_comb                y      -          ladies
   簪               zān    jade_hairpin             g      -          ladies,jewels
   佩               pèi    girdle_pendant           g      -          jewels,tomb
   璎               yīng   bead_necklace            r      -          jewels
-  屐               jī     wooden_clogs             n      -          market
-  笠               lì     rain_hat                 y      -          farm,boats
-  簟               diàn   fine_bamboo_mat          y      -          ladies
   // For the scholar.
   writing_brush:笔 bǐ     writing_brush            e0c0a0 -          study
   ink:墨           mò     ink_stick                505868 -          study
@@ -610,7 +575,6 @@ const THINGS_ = `
   paper:纸         zhǐ    paper                    ffffff blocks     study
   painting:画      huà    painting                 f0e0c0 blocks     study
   chessboard:棋    qí     chessboard               e8e0d0 blocks     study
-  zither:琴        qín    zither                   d08050 blocks     study,music
   卷               juàn   scroll                   y      -          study,temple
   册               cè     bamboo_book              y      -          study,tomb
   简               jiǎn   bamboo_slips             y      -          study,tomb
@@ -618,67 +582,29 @@ const THINGS_ = `
   笺               jiān   fine_notepaper           p      -          study
   弈               yì     game_of_go               w      blocks     study
   骰               tóu    dice                     w      -          games
-  筹               chóu   tally_sticks             y      -          games
   幛               zhàng  hanging_scroll           r      -          study
   // To play on.
-  笛               dí     flute                    y      -          music
-  琵               pí     pipa                     o      blocks     music
   drum:鼓          gǔ     drum                     e86850 blocks     music
-  箫               xiāo   end-blown_flute          y      -          music
-  笙               shēng  mouth_organ              y      -          music
-  瑟               sè     great_zither             n      blocks     music,tomb
-  筝               zhēng  plucked_zither           o      blocks     music
-  阮               ruǎn   moon_lute                o      -          music
-  笳               jiā    reed_pipe                y      -          music
-  唢               suǒ    shawm                    a      -          music
   磬               qìng   stone_chime              c      blocks     music,temple,tomb
   // To fight with.
-  弩               nǔ     crossbow                 n      -          weapons
-  箭               jiàn   arrows                   s      -          weapons,hunt
   shield:盾        dùn    shield                   b08860 -          weapons
-  棍               gùn    staff                    n      -          weapons
-  棒               bàng   cudgel                   n      -          weapons
-  杖               zhàng  walking_staff            n      -          temple,weapons
   鞘               qiào   scabbard                 k      -          weapons
   韬               tāo    bow-case                 n      -          weapons,hunt
   // For fields and beasts.
-  篮               lán    basket                   a      -          farm,market
-  耒               lěi    wooden_spade             n      -          farm
-  箩               luó    grain_basket             y      blocks     farm,market
-  畚               běn    earth_basket             y      -          farm,mine
-  扁               biǎn   carrying_pole            n      -          farm
   saddle:鞍        ān     saddle                   d08850 blocks     tack
   鞭               biān   whip                     n      -          tack
   缰               jiāng  bridle_rope              n      -          tack
   辔               pèi    reins                    n      -          tack
-  轭               è      yoke                     n      -          tack,carts
   鞯               jiān   saddle_blanket           r      -          tack
-  辕               yuán   cart_shaft               n      blocks     carts
-  辐               fú     spokes                   n      -          carts
-  毂               gǔ     hub                      k      -          carts
-  舆               yú     carriage_body            r      blocks     carts,palace
-  辇               niǎn   hand-drawn_carriage      a      blocks     palace,carts
-  轺               yáo    light_gig                n      blocks     carts
-  笸               pǒ     flat_basket              y      -          farm
-  戽               hù     water_scoop              n      -          farm
   // For the river and the hunt.
   creel:篓         lǒu    fish_basket              c8b078 -          boats
-  oar:桨           jiǎng  oar                      c8a070 -          boats
-  篙               gāo    punting_pole             y      -          boats
-  舵               duò    rudder                   n      -          boats
-  橹               lǔ     sculling_oar             n      -          boats
   罾               zēng   lift_net                 w      blocks     boats
   笱               gǒu    fish_trap                y      -          boats
-  竿               gān    fishing_rod              y      -          boats
-  篷               péng   boat_awning              n      blocks     boats
   hide:皮          pí     hide                     c8a078 blocks     hunt
   夹               jiā    snare                    s      -          hunt
   罝               jū     hare_net                 w      -          hunt
   犄               jī     horns                    w      -          hunt
   革               gé     tanned_leather           n      blocks     hunt,tack
-  艇               tǐng   light_boat               o      blocks     boats
-  舶               bó     sea-going_ship           r      blocks
-  楫               jí     paddle                   n      -          boats
   筌               quán   bamboo_fish_trap         y      -          boats
   碇               dìng   stone_anchor             s      -          boats
   // By the road.
@@ -718,7 +644,6 @@ const THINGS_ = `
   玖               jiǔ    black_jade               k      -          jewels,tomb
   // In palaces.
   玺               xǐ     imperial_seal            g      -          palace
-  screen:屏        píng   folding_screen           e8c890 blocks     palace
   冕               miǎn   crown_of_beads           a      -          palace,tomb
   笏               hù     court_tablet             w      -          palace
   帑               tǎng   treasure_of_state        a      blocks     palace
@@ -734,11 +659,7 @@ const THINGS_ = `
   琛               chēn   heirloom_treasure        a      -          tomb
   // Underground, and at the pit.
   orecart:矿       kuàng  heap_of_ore              c09078 blocks,ore mine
-  timber:材        cái    timber                   d0a068 blocks     mine
-  楔               xiē    wedge                    n      -          mine
   // In the market.
-  筐               kuāng  crate                    n      blocks     market,cellar
-  伞               sǎn    paper_umbrella           r      blocks     market
   玩               wán    toy                      r      -          market
 `;
 

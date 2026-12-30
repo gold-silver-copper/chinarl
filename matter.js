@@ -46,10 +46,24 @@ const SOURCES_ = `
   回青   imported_blue        pigment.cobalt      desert,dune
   石头   boulders             boulder             boulder
   竹子   bamboo               bamboo              bamboo,篁
-  松木   pine_wood            wood                pine
-  榆木   elm_wood             wood                elm
-  樟木   camphor_wood         wood                camphor
-  楠木   nanmu_wood           wood                nanmu
+  松木   pine_wood            wood.pine           pine
+  杉木   fir_wood             wood.fir            fir,枞
+  柏木   cypress_wood         wood.cypress        cypress
+  桧木   juniper_wood         wood.juniper        桧
+  桦木   birch_wood           wood.birch          birch
+  榆木   elm_wood             wood.elm            elm,榔
+  柞木   oak_wood             wood.oak            oak,栎,槲
+  榉木   zelkova_wood         wood.zelkova        zelkova
+  樟木   camphor_wood         wood.camphor        camphor
+  楠木   nanmu_wood           wood.nanmu          nanmu
+  紫檀   red_sandalwood       wood.sandalwood     sandalwood
+  泡桐   paulownia_wood       wood.paulownia      paulownia
+  梧桐   parasol-tree_wood    wood.wutong         梧
+  楸     catalpa_wood         wood.catalpa        楸
+  柳条   willow_twigs         osier               willow
+  藤条   rattan               rattan              vine
+  芦苇   reeds                reed                reed,芦
+  桐油   tung_oil             tungoil             tung
   // Grain, beans and what else is sown.
   小麦   wheat                grain.wheat         wheat
   荞麦   buckwheat            grain.buckwheat     荞
@@ -374,8 +388,44 @@ const WORKS_ = `
   煮     boiled        stove      water                                    drink.plain                                                       0
   调     stirred       罐子       honey                                    drink.sweetened                                                   0
   酿     brewed        瓮         fruit.grape.!done                        wine                                                              1
+  // Of wood: what each is good for. The fine woods are for those who know them.
+  锯     sawn          saw        wood                                     timber                                                            1
+  锯     joined        saw        wood.common                              furniture.table/furniture.stool/furniture.chair/furniture.bed/furniture.shelf/furniture.cabinet/furniture.chest 1
+  锯     joined        saw        wood.camphor                             furniture.chest/furniture.cabinet/box                             1
+  锯     joined        saw        wood.fine                                furniture.table/furniture.chair/furniture.cabinet/furniture.square/furniture.desk.~scholar/furniture.armchair/furniture.couch/furniture.stand/furniture.screen/furniture.bookcase.~scholar 2
+  锯     joined        saw        wood.cypress/wood.juniper                furniture.offering.~temple/tablet.~temple/coffin                  1
+  锯     joined        saw        wood.elm                                 furniture.folding/furniture.square/furniture.couch/furniture.screen 1
+  锯     hooped        saw        wood.fir/wood.pine                       tub/tub.chamber                                                   1
+  锯     sawn          saw        wood.birch/wood.zelkova                  comb/box/tray/clogs/abacus/spoon                                  1
+  锯     joined        saw        wood.elm/wood.oak                        cart.wheel/cart.ox/cart.barrow                                    1
+  锯     joined        saw        wood.fir/wood.nanmu                      cart.sedan                                                        2
+  锯     sawn          saw        wood.fir/wood.oak                        boatgear.oar/boatgear.scull/boatgear.rudder/boatgear.mast         1
+  锯     sawn          saw        wood.oak                                 weapon.club/pole                                                  1
+  锯     sawn          saw        wood.pine/wood.cypress                   signboard                                                         0
+  造     built         saw        wood.fir+tungoil                         boat/boat.fishing                                                 1
+  造     built         saw        wood.camphor+tungoil                     boat/boat.tower                                                   2
+  造     built         saw        wood.nanmu+tungoil                       boat.painted                                                      2
+  造     built         saw        wood.oak+string                          weapon.crossbow                                                   2
+  造     built         saw        wood.tone+string                         music.qin/music.zheng/music.pipa                                  2
+  雕     carved        chisel     wood.camphor                             toy.puppet/music.woodfish.~temple                                 1
+  雕     carved        chisel     wood.sandalwood                          music.clapper                                                     1
+  涂     lacquered     桶         wood.common+lacquer                      lacquerware/lacquerware.box/lacquerware.tray                      2
+  涂     lacquered     桶         wood.common+lacquer+ore.cinnabar         lacquerware.red                                                   2
+  雕     carved        chisel     lacquerware.red                          lacquerware.carved                                                3
+  // Of bamboo, reed and twigs.
+  编     plaited       柴刀       bamboo                                   basket.crate/basket.hand/basket.rice/mat.bamboo/blind/bolster.~summer/hat.conical/cage 1
+  编     plaited       柴刀       bamboo+wrap                              hat.leaf                                                          1
+  编     plaited       柴刀       osier                                    basket.wicker                                                     1
+  编     plaited       柴刀       reed                                     mat.reed                                                          0
+  编     plaited       柴刀       straw                                    mat                                                               0
+  编     plaited       柴刀       rattan                                   staff.wood                                                        1
+  削     whittled      柴刀       bamboo                                   music.flute/music.xiao/weapon.shaft/finecomb/tally/pole.punt/raft 1
+  削     whittled      柴刀       bamboo                                   music.sheng                                                       2
+  糊     pasted        柴刀       bamboo+cloth.silk.tabby.!dyed.!waste     lantern                                                           1
+  糊     pasted        柴刀       bamboo+oilcloth                          umbrella                                                          1
+  糊     pasted        柴刀       bamboo                                   fan.bamboo                                                        1
   // What the work is done with.
-  锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.box/machine.granary/machine.ladle 1
+  锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
   编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense/basket.drier.~tea/basket.whisk.~tea 1
   凿     hewn          chisel     boulder                                  stone.mill/stone.mortar/stone.roller                                     1
@@ -405,6 +455,10 @@ const WORKS_ = `
 // ------------------------------------------------------------ kinds
 // A group, and the tags that are of it.
 const KINDS_ = `
+  common     pine fir cypress juniper birch elm oak
+  fine       nanmu sandalwood zelkova
+  tone       paulownia wutong catalpa
+  dressing   comb finecomb box fan
   plant      hemp ramie kudzu banana cotton
   patterned  flowered batik clamped
   combed     fleece wadding
@@ -428,7 +482,7 @@ const KINDS_ = `
   staple     paddy grain flour
   everyday   tool crock basket pot griddle steamer kettle rope net sack fuel grain salt bedding
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       chinaware clayfigure cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
+  ware       chinaware clayfigure box tray comb clogs lacquerware umbrella cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;
 
 // ------------------------------------------------------------ words
@@ -900,7 +954,6 @@ const WORDS_ = `
   勺              sháo           ladle                        machine.ladle                      -
   granary:仓      cāng           granary                      machine.granary                    blocks
   砧板             zhēnbǎn        chopping_board               machine.board                      -
-  食盒             shíhé          food_box                     machine.box                        -
   jar:缸          gāng           vat                          crock.vat                          blocks
   瓮              wèng           urn                          crock.urn                          blocks
   酱缸             jiànggāng      sauce_crock                  crock.sauce                        blocks
@@ -1019,6 +1072,87 @@ const WORDS_ = `
   磨喝乐*磨        móhēlè         doll_for_the_Seventh_Night   clayfigure.~autumn                 -
   泥菩萨*泥        nípúsà         clay_Bodhisattva             clayfigure.gilded                  blocks
   warrior:俑       yǒng           tomb_figurine                figure                             blocks
+  == wood
+  // Timber, and what is joined of it.
+  timber:木料*料   mùliào         timber                       timber                             blocks
+  table:桌子*桌    zhuōzi         table                        furniture.table                    blocks
+  八仙桌*仙        bāxiānzhuō     square_table_for_eight       furniture.square                   blocks
+  书桌             shūzhuō        desk                         furniture.desk                     blocks
+  供桌*供          gòngzhuō       altar_table                  furniture.offering                 blocks
+  几:香几          xiāngjī        incense_stand                furniture.stand                    blocks
+  bench:凳子*凳    dèngzi         stool                        furniture.stool                    -
+  椅:椅子*椅       yǐzi           chair                        furniture.chair                    -
+  交椅             jiāoyǐ         folding_armchair             furniture.folding                  -
+  太师椅           tàishīyǐ       Grand_Preceptor's_armchair   furniture.armchair                 -
+  bed:床榻*床      chuángtà       bed                          furniture.bed                      blocks
+  榻               tà             couch                        furniture.couch                    blocks
+  screen:围屏      wéipíng        folding_screen               furniture.screen                   blocks
+  柜:柜子*柜       guìzi          cabinet                      furniture.cabinet                  blocks
+  书柜             shūguì         bookcase                     furniture.bookcase                 blocks
+  chest:木箱       mùxiāng        wooden_chest                 furniture.chest                    blocks
+  shelf:架子*架    jiàzi          shelf                        furniture.shelf                    blocks
+  coffin:棺材*棺   guāncai        coffin                       coffin                             blocks
+  牌位*位          páiwèi         memorial_tablet              tablet                             -
+  signpost:木牌    mùpái          wooden_sign                  signboard                          blocks
+  // Small things of wood.
+  桶:水桶          shuǐtǒng       bucket                       tub                                -
+  马桶             mǎtǒng         chamber_pot_of_wood          tub.chamber                        -
+  盒:盒子*盒       hézi           box                          box                                -
+  托盘             tuōpán         tray                         tray                               -
+  梳:木梳          mùshū          wooden_comb                  comb                               -
+  篦:篦子*篦       bìzi           fine-toothed_bamboo_comb     finecomb                           -
+  屐:木屐          mùjī           wooden_clogs                 clogs                              -
+  木勺             mùsháo         wooden_spoon                 spoon                              -
+  算:算盘*算       suànpán        abacus                       abacus                             -
+  筹:算筹          suànchóu       counting_rods                tally                              -
+  漆器*漆          qīqì           lacquerware                  lacquerware                        -
+  剔红*剔          tīhóng         carved_red_lacquer           lacquerware.carved                 -
+  木偶             mù'ǒu          puppet                       toy.puppet                         -
+  // Of bamboo, straw and reed.
+  篮:竹篮          zhúlán         bamboo_basket                basket.hand                        -
+  筐:竹筐          zhúkuāng       bamboo_crate                 basket.crate                       blocks
+  筲箕             shāojī         basket_for_washing_rice      basket.rice                        -
+  栲栳             kǎolǎo         round_wicker_basket          basket.wicker                      -
+  笼:鸟笼          niǎolóng       birdcage                     cage                               blocks
+  mat:草席         cǎoxí          straw_mat                    mat                                -
+  芦席             lúxí           reed_mat                     mat.reed                           -
+  簟:竹席          zhúxí          bamboo_mat                   mat.bamboo                         -
+  竹帘             zhúlián        bamboo_blind                 blind                              -
+  竹夫人*竹        zhúfūrén       bamboo_bolster               bolster                            -
+  笠:斗笠          dǒulì          conical_bamboo_hat           hat.conical                        -
+  箬笠             ruòlì          hat_of_bamboo_leaves         hat.leaf                           -
+  扇:竹扇          zhúshàn        bamboo_fan                   fan.bamboo                         -
+  伞               sǎn            umbrella                     umbrella                           blocks
+  lantern:灯笼*灯  dēnglóng       lantern                      lantern                            blocks,shines=6.5
+  // For the road and the water.
+  wheel:车轮       chēlún         wheel                        cart.wheel                         blocks
+  牛车             niúchē         oxcart                       cart.ox                            blocks
+  独轮车           dúlúnchē       wheelbarrow                  cart.barrow                        blocks
+  轿子*轿          jiàozi         sedan_chair                  cart.sedan                         blocks
+  扁:扁担*扁       biǎndan        carrying_pole                pole                               -
+  boat:船          chuán          boat                         boat                               blocks
+  渔船             yúchuán        fishing_boat                 boat.fishing                       blocks
+  楼船*楼          lóuchuán       ship_with_several_decks      boat.tower                         blocks
+  画舫             huàfǎng        painted_pleasure_boat        boat.painted                       blocks
+  筏:竹筏          zhúfá          bamboo_raft                  raft                               blocks
+  oar:桨           jiǎng          oar                          boatgear.oar                       -
+  橹               lǔ             scull                        boatgear.scull                     -
+  舵               duò            rudder                       boatgear.rudder                    -
+  桅               wéi            mast                         boatgear.mast                      blocks
+  篙:竹篙          zhúgāo         punting_pole                 pole.punt                          -
+  // To play on, and to fight with.
+  zither:古琴*琴   gǔqín          seven-stringed_zither        music.qin                          blocks
+  筝               zhēng          plucked_zither               music.zheng                        blocks
+  琵:琵琶*琵       pípa           lute                         music.pipa                         blocks
+  笛:笛子*笛       dízi           bamboo_flute                 music.flute                        -
+  箫               xiāo           end-blown_flute              music.xiao                         -
+  笙               shēng          mouth_organ                  music.sheng                        -
+  拍板             pāibǎn         wooden_clappers              music.clapper                      -
+  木鱼             mùyú           wooden_fish_to_beat_time_on  music.woodfish                     -
+  弩               nǔ             crossbow                     weapon.crossbow                    -
+  箭:箭杆*箭       jiàngǎn        arrow_shafts                 weapon.shaft                       -
+  棍:棍子*棍       gùnzi          staff                        weapon.club                        -
+  杖:拐杖          guǎizhàng      walking_stick                staff.wood                         -
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
@@ -1032,6 +1166,33 @@ const WILD_ = `
 // ------------------------------------------------------------ colours
 // The first of these that is true of a thing is its colour.
 const TINTS_ = `
+  sandalwood b06858
+  nanmu d8a848
+  zelkova c88050
+  camphor b0b870
+  pine e8c890
+  fir d8b888
+  cypress d0b068
+  juniper c89080
+  birch f0e4c8
+  elm c89c70
+  oak b89058
+  paulownia e8d4b0
+  wutong d8dc9c
+  catalpa b8a890
+  carved e85848
+  lacquerware d05040
+  lantern ffe070
+  mat c8a868
+  cage a8c060
+  blind a8c060
+  bolster b0c878
+  umbrella e89860
+  raft a8c060
+  finecomb c0c870
+  tally c8c878
+  pole b8c070
+  music a8c868
   celadon 88cca4
   whiteware f8f8f4
   bluewhite 88a8ff
@@ -1146,7 +1307,7 @@ const TINTS_ = `
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { porcelain: 1, celadon: 1, bluewhite: 1, jun: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
+const VALUE = { sandalwood: 2, nanmu: 1, zelkova: 1, lacquerware: 1, carved: 2, porcelain: 1, celadon: 1, bluewhite: 1, jun: 1, ge: 2, ru: 3, gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
 // How common what is so is, where it is not as common as anything else.
 const OFTEN = { fruity: 0.4, wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
@@ -1155,10 +1316,10 @@ const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, 
 // How they live: [how rich, whom things are for there, what they have a mind
 // to, what they will not have, what stands in the open, a row of so many to each].
 const LIFE_ = `
-  capital          3 man,woman,official,scholar,inn silk,jewel,tea                         -                                        柴*3,柴*3,筐*3,?crock*3
+  capital          3 man,woman,official,scholar,inn silk,jewel,tea                         -                                        柴*3,柴*3,?basket.crate*3,?crock*3
   village          1 man,woman,farm,poor,inn      -                                      brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
-  town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,筐*3
-  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,筐*4,筐*3,桶*3,?ox
+  town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,?basket.crate*3
+  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,?basket.crate*4,?boatgear*3,?tub*3,?ox
   monastery        2 monk,temple                  bronze,curd,tea                        flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
   nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?fruit*3
   shrine           2 daoist,temple                bronze,steeped                         flesh,fish,arms,offal,fur                ?streamer*2,?fruit*3,?wine.steeped*3
@@ -1168,7 +1329,7 @@ const LIFE_ = `
   fortress         1 soldier,man,inn              arms,ration                            silk                                     ?arms*4,?arms*4,?arms*3,?arms*3
   camp             1 poor,camp,man                roast                                  silk                                     ?arms*4,?arms*3,?meat.roast*2,柴*2
   waterfort        1 boat,camp,man                fish                                   silk                                     ?arms*3,?net*3,?rope*3
-  mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,timber*4,?tool.hammer*2,?basket*2
+  mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,?timber*4,?tool.hammer*2,?basket*2
   mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?machine.granary*2,?ox
   hermitage        0 poor,daoist                  fern,mushroom,plain                    flesh,fish,silk,arms                     柴*3,?crock*2
   lodge            1 man,poor                     fur,venison,hare                       silk                                     柴*4,hide*3,?meat.dried*2,?tool.chopper
@@ -1208,7 +1369,7 @@ const LIFE_ = `
   herding-village  0 steppe                       wool,mutton,milk,dairy,felt,mare,churned,buttered -                                        ?fleece*3,?milk*2,?tent.wool*2
   orchard-village  0 -                            fruit,honey,dried                      -                                        ?fruit*3,?fruit*3
   stone-village    0 -                            stone                                  -                                        stele*3,?tool.chisel*2
-  timber-village   0 -                            machine,veg                            -                                        timber*4,?machine*2
+  timber-village   0 -                            machine,veg                            -                                        ?timber*4,?timber*3,?machine*2
   pottery-village  0 -                            crock,chinaware                        -                                        ?crock*4,?brick*4,?rooftile*4
   // What has befallen a country.
   war              0 soldier                      arms,steel,ration,black                silk,fruit                               ?arms*3

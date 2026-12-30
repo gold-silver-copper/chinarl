@@ -62,10 +62,12 @@ class Heap {
     for (; i > 0;) {
       const up = (i - 1) >> 1;
       if (keys[up] <= key) break;
-      [keys[i], values[i]] = [keys[up], values[up]];
+      keys[i] = keys[up];
+      values[i] = values[up];
       i = up;
     }
-    [keys[i], values[i]] = [key, value];
+    keys[i] = key;
+    values[i] = value;
   }
   pop() {
     const { keys, values } = this, top = values[0], key = keys.pop(), value = values.pop();
@@ -73,10 +75,12 @@ class Heap {
       let down = 2 * i + 1;
       if (down < keys.length - 1 && keys[down + 1] < keys[down]) down++;
       if (down >= keys.length || keys[down] >= key) {
-        [keys[i], values[i]] = [key, value];
+        keys[i] = key;
+        values[i] = value;
         break;
       }
-      [keys[i], values[i]] = [keys[down], values[down]];
+      keys[i] = keys[down];
+      values[i] = values[down];
       i = down;
     }
     return top;
@@ -89,16 +93,27 @@ const WAYS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 // `steps(i, to)` calls to(j, cost) for each that can be gone to from i. Ends
 // at the first, in order of cost, for which `done` is true, or when all are
 // reached: { end, far, back }, where back[i] is the step before i, or -1.
+// (They wait in rows, by halves of a cost, and not in one great queue: of two that
+// come to nearly the same either may be first.)
 function cheapest(size, starts, steps, done = () => false) {
-  const far = new Float32Array(size).fill(Infinity), back = new Int32Array(size).fill(-1), next = new Heap();
-  for (const i of starts) (far[i] = 0, next.push(0, i));
-  while (next.size) {
-    const i = next.pop();
-    if (done(i, far[i])) return { end: i, far, back };
-    steps(i, (j, cost) => {
-      const d = far[i] + cost;
-      if (d < far[j]) (far[j] = d, back[j] = i, next.push(d, j));
-    });
+  const far = new Float32Array(size).fill(Infinity), back = new Int32Array(size).fill(-1), rows = [[]];
+  for (const i of starts) (far[i] = 0, rows[0].push(i));
+  let from = 0;
+  const to = (j, cost) => {
+    const d = far[from] + cost;
+    if (d < far[j]) (far[j] = d, back[j] = from, (rows[Math.floor(2 * d)] ??= []).push(j));
+  };
+  for (let n = 0; n < rows.length; n++) {
+    const row = rows[n];
+    if (!row) continue;
+    for (let k = 0; k < row.length; k++) {
+      from = row[k];
+      // (It was come to more cheaply since.)
+      if (2 * far[from] < n) continue;
+      if (done(from, far[from])) return { end: from, far, back };
+      steps(from, to);
+    }
+    rows[n] = null;
   }
   return { end: -1, far, back };
 }
@@ -122,8 +137,11 @@ function flood(start, done, can) {
 }
 // Steps over the land, at the cost of the tile stepped on.
 const over = cost => (i, to) => {
-  const x = i % WIDE, y = (i - x) / WIDE;
-  for (const [dx, dy] of WAYS) if (x + dx >= 0 && x + dx < WIDE && y + dy >= 0 && y + dy < DEEP) to(i + dy * WIDE + dx, cost[i + dy * WIDE + dx]);
+  const x = i % WIDE;
+  if (x < WIDE - 1) to(i + 1, cost[i + 1]);
+  if (x > 0) to(i - 1, cost[i - 1]);
+  if (i < WIDE * (DEEP - 1)) to(i + WIDE, cost[i + WIDE]);
+  if (i >= WIDE) to(i - WIDE, cost[i - WIDE]);
 };
 
 // The grove or the drift of flowers a place is in: which of a scatter of
@@ -285,10 +303,13 @@ function makeLand(seed, put) {
   // The lie of the land, small bumps smoothed away: how steep it is, and
   // whether it swells (more than 0) or sinks.
   const smooth = new Float32Array(size), steep = new Float32Array(size), swell = new Float32Array(size);
+  // (Along the rows first, and then those sums down the columns.)
+  const along = new Float32Array(size);
+  each((i, x) => { for (let a = Math.max(-2, -x); a <= 2 && x + a < WIDE; a++) along[i] += height[i + a]; });
   each((i, x, y) => {
-    let sum = 0, n = 0;
-    for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (x + a >= 0 && x + a < WIDE && y + b >= 0 && y + b < DEEP) (sum += height[i + b * WIDE + a], n++);
-    smooth[i] = sum / n;
+    let sum = 0;
+    for (let b = Math.max(-2, -y); b <= 2 && y + b < DEEP; b++) sum += along[i + b * WIDE];
+    smooth[i] = sum / ((Math.min(x, 2) + Math.min(WIDE - 1 - x, 2) + 1) * (Math.min(y, 2) + Math.min(DEEP - 1 - y, 2) + 1));
   });
   each((i, x, y) => {
     if (x < 3 || y < 3 || x > WIDE - 4 || y > DEEP - 4) return;
@@ -313,6 +334,7 @@ function makeLand(seed, put) {
     const patch = isSea[i] ? 0 : noise(seed, 10, x / 26, y / 26, 3);
     const w = warm * 100, grows = (place, salt = 15) => flora(place, w, chance(seed, salt, x, y));
     let ground = 'grass', thing = null;
+    // (What would grow is asked only where something does: `c` is below the last.)
     const pick = list => list.find(([p]) => c < p)?.[1] ?? null;
     if (isSea[i]) {
       ground = toLand[i] < 3 ? 'shallow' : 'deep';
@@ -355,7 +377,7 @@ function makeLand(seed, put) {
       ground = warm < 0.12 ? 'snow' : patch > 0.12 ? 'alpine' : 'rock';
       // Bare fans of broken stone below the steepest faces.
       if (steep[i] > sloping && swell[i] < 0 && patch < 0.24) ground = 'scree';
-      thing = ground === 'alpine' ? pick([[0.04, 'boulder'], [0.26, flora('alpine', w, grove(seed, 22, x, y, 9))]])
+      thing = c >= 0.33 ? null : ground === 'alpine' ? c < 0.26 && pick([[0.04, 'boulder'], [0.26, flora('alpine', w, grove(seed, 22, x, y, 9))]]) || null
         : pick([[0.12, 'boulder'], [0.27, warm < 0.45 ? 'pine' : 'cypress'], [0.31, grows('rock')], [0.33, 'dead']]);
     } else {
       // Damp bottomland follows a stream even through a dry country.
@@ -376,8 +398,7 @@ function makeLand(seed, put) {
       if (!dry && soil < loessy && !cold && warm < 0.56) ground = steep[i] > sloping ? 'gully' : 'loess';
       if (cold && !dry && warm < 0.07 && patch < 0.05) ground = 'tundra';
       // Green peaks that stand alone out of the plain, where it is warm and wet.
-      const stone = noise(seed, 23, x / 50, y / 50, 2);
-      if (warm > 0.5 && wet > loessy && stone > 0.3) {
+      if (warm > 0.5 && wet > loessy && noise(seed, 23, x / 50, y / 50, 2) > 0.3) {
         const gx = Math.floor(x / 8), gy = Math.floor(y / 8);
         for (let v = gy - 1; v <= gy + 1; v++) for (let u = gx - 1; u <= gx + 1; u++) {
           const n = hash(seed, 24, u, v);
@@ -388,28 +409,28 @@ function makeLand(seed, put) {
       else if (toWater[i] < 3 && !cold && ground !== 'marsh') {
         if (dry && toWater[i] < 2 && patch < 0.1) ground = 'alkali';
         else if (patch < -0.1 && toWater[i] < 2) ground = noise(seed, 11, x / 44, y / 44, 2) < -0.3 ? 'clay' : 'sand';
-        if (ground !== 'alkali') thing = pick([[0.2, flora('shore', w, grove(seed, 25, x, y, 9))], [0.25, grows('open')]]);
-      } else if (ground === 'marsh') thing = pick([[0.42, flora('marsh', w, grove(seed, 26, x, y, 8))], [0.45, 'dead'], [0.5, grows('pond')]]);
+        if (ground !== 'alkali' && c < 0.25) thing = pick([[0.2, flora('shore', w, grove(seed, 25, x, y, 9))], [0.25, grows('open')]]);
+      } else if (ground === 'marsh') thing = c >= 0.5 ? null : pick([[0.42, flora('marsh', w, grove(seed, 26, x, y, 8))], [0.45, 'dead'], [0.5, grows('pond')]]);
       else if (ground === 'desert') {
         // The wind builds parallel crests across the sand. Plants shelter in the troughs.
         const ridge = Math.cos((x + tilt * y) * 0.58 + 3 * noise(seed, 50, x / 30, y / 18, 2));
         if (ridge > 0.55 && steep[i] < sloping) ground = 'dune';
         else thing = pick([[0.045, grows('desert')], [0.053, 'boulder'], [0.056, 'bones']]);
       }
-      else if (ground === 'tundra') thing = pick([[0.16, flora('tundra', w, grove(seed, 27, x, y, 9))], [0.18, 'boulder']]);
-      else if (ground === 'steppe') thing = pick([[0.04 + 0.08 * Math.max(patch, 0), flora('steppe', w, grove(seed, 28, x, y, 10))]]);
-      else if (ground === 'loess' || ground === 'gully') thing = pick([[0.08, flora('loess', w, grove(seed, 29, x, y, 9))], [0.09, grows('wood')]]);
+      else if (ground === 'tundra') thing = c >= 0.18 ? null : pick([[0.16, flora('tundra', w, grove(seed, 27, x, y, 9))], [0.18, 'boulder']]);
+      else if (ground === 'steppe') thing = c >= 0.04 + 0.08 * Math.max(patch, 0) ? null : pick([[0.04 + 0.08 * Math.max(patch, 0), flora('steppe', w, grove(seed, 28, x, y, 10))]]);
+      else if (ground === 'loess' || ground === 'gully') thing = c >= 0.09 ? null : pick([[0.08, flora('loess', w, grove(seed, 29, x, y, 9))], [0.09, grows('wood')]]);
       else if (forest) {
         // A grove has a tree that leads it, one or two that follow, and what
         // grows in their shade.
         if (ground === 'grass' && canopy > 0.46 && soil < damp) ground = 'litter';
-        const id = grove(seed, 30, x, y, 21), thick = 0.16 + 0.27 * smoothstep(0.15, 0.85, canopy), other = k => (id * k) % 1;
-        thing = pick([[thick * 0.7, flora('wood', w, id)], [thick * 0.88, flora('wood', w, other(7.3))], [thick, flora('wood', w, other(13.7))],
+        const thick = 0.16 + 0.27 * smoothstep(0.15, 0.85, canopy), id = c < thick ? grove(seed, 30, x, y, 21) : 0, other = k => (id * k) % 1;
+        if (c < thick + 0.06) thing = pick([[thick * 0.7, flora('wood', w, id)], [thick * 0.88, flora('wood', w, other(7.3))], [thick, flora('wood', w, other(13.7))],
           [thick + 0.06, flora('under', w, (grove(seed, 31, x, y, 7) + 0.3 * chance(seed, 32, x, y)) % 1)]]);
       } else {
         // Out of the woods lone trees stand, and flowers grow in drifts.
-        const drift = grove(seed, 33, x, y, 12);
-        thing = pick([[0.012, cold ? 'pine' : grows('wood')], [0.02, 'boulder'], [cold ? 0.03 : 0.05 + 0.3 * smoothstep(0.55, 1, drift), flora('open', w, (drift * 5.7) % 1)]]);
+        const drift = c < 0.35 ? grove(seed, 33, x, y, 12) : 0;
+        if (c < 0.35) thing = pick([[0.012, cold ? 'pine' : grows('wood')], [0.02, 'boulder'], [cold ? 0.03 : 0.05 + 0.3 * smoothstep(0.55, 1, drift), flora('open', w, (drift * 5.7) % 1)]]);
       }
     }
     put(x, y, ground, thing);

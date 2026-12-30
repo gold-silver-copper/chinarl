@@ -133,20 +133,20 @@ function planting({ cold, dry, warm }, trade, random) {
 // it, `?` a kind of thing that they have, `+` how rich they are at least, and `~`
 // whom things are for there.
 const HOUSES = Object.fromEntries(rows(`
-  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?staple,?wear*2,?kept,?cooked,?linen,?drink
-  manor       tiles               -         study          city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,椅,瓶,book,柜,zither,扇,+3,?chinaware,?wear*3,?jewel,?mirror,?bedding,?curtain,?comfort,?ware,?crock.vase,?cup
-  inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?staple,?kept,?crockery,?cookware,?comfort,?flagon
-  tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?cup,?flagon
+  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?staple,?wear*2,?crock.bowl,?kept,?linen,?dressing,?drink
+  manor       tiles               -         study          city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,太师椅,几,瓶,八仙桌,柜,zither,+3,?lacquerware,?dressing,?chinaware,?wear*3,?jewel,?mirror,?bedding,?curtain,?comfort,?ware,?crock.vase,?crock.bowl
+  inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?staple,?kept,?crock.bowl*2,?cookware,?comfort,?flagon
+  tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?crock.bowl*2,?flagon
   smithy      tiles               -         -              city,village,town,fort      smith                              forge,anvil,hammer,=锻*4,=炼,?ingot,?fuel
   foundry     tiles               -         -              city                        工,smith                           forge,模子,坩埚,=铸*4,=熔,?ingot.copper,?fuel
   shop        tiles               -         -              city*2,village              merchant,woman                     shelf,scales,table,teapot,?ware*8
   healer      tiles               medicine  -              city,village,fort           healer                             medicine,mortar,shelf,scales,bed,ginseng,?crock.medicine
   school      tiles               -         study          city,village,town           scholar,child,child                book,book,table,bench,mat,mat,+2,~scholar,?garment.robe.~scholar,?hat
   weaver      thatch              -         -              city                        weaver,woman                       loom,纺车,bench,=织*4,=绩,=纺,?yarn
-  barn        thatch              -         farm           village                     farmer,cat                         mill,mortar,hay,hay,mat,?tool.~farm*3,?kept*2,?straw,?grain,?paddy
+  barn        thatch              -         -              village                     farmer,cat                         mill,mortar,hay,hay,mat,?basket.rice,?pole,?tool.~farm*2,?kept*2,?straw,?grain,?paddy
   barracks    tiles               -         weapons        city*2                      soldier,soldier                    bed,bed,bed,bed,chest,~soldier,?weapon*2,?armour,?garment.robe.~soldier,?hat,?ration,?helmet
   armory      gilded              -         weapons        -                           disciple                           chest,shelf,?weapon*5,?armour
-  cells       gilded              -         temple         -                           monk                               stove,bed,mat,bed,mat,book,?garment.robe.~monk,?cooked*2,?crockery,?linen,?staple,?tea
+  cells       gilded              -         temple         -                           monk                               stove,bed,mat,bed,mat,book,?garment.robe.~monk,?cooked*2,?crock.bowl,?linen,?staple,?tea
   library     gilded              -         study          -                           monk                               scripture,scripture,scripture,book,table
   den         thatch              -         weapons        -                           bandit,bandit                      bed,chest,table,?wine*2,?weapon*2,?meat.roast,?ware*2,?jewel,?flagon
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       silkworm,silkworm,mat,=养*4,?basket
@@ -154,22 +154,22 @@ const HOUSES = Object.fromEntries(rows(`
   dyeworks    tiles,thatch        -         -              city                        dyer                               dye,dye,盆,dye,=染*4,=漂,=沤,?cloth.tabby.!dyed
   pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze
   chinashop   tiles               porcelain -              city                        merchant                           shelf,table,porcelain,shelf,?chinaware*5,?crock.vase*2,?crock.plate,?crock.bowl,?crock.teabowl,?clayfigure
-  brewery     tiles,thatch        wine      cellar         city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
-  teahouse    tiles               tea       music          city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?crock.teabowl*2,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
+  brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
+  teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
   roastery    tiles,thatch        -         -              -                           farmer                             茶焙,甑,stove,碾,creel,~tea,=焙*3,=蒸*3,=碾,?tea.bud
   papermill   tiles,thatch        -         -              -                           farmer                             pulp,pulp,paper,paper,stove
   inkshop     tiles               ink       -              city                        scholar                            ink,inkstone,writing_brush,paper,painting,table
   armoury     tiles               -         weapons        city                        smith                              shelf,chest,?arms*7
   mason       tiles,thatch        -         -              -                           smith                              chisel,statue,stele,hammer,=凿*3
-  basketry    thatch              -         -              city,town,village           elder,nurse                        柴刀,mat,bench,=编*5,?rope
-  carpenter   tiles,thatch        -         -              city,town,village           木,woodcutter                      saw,timber,axe,timber,bench,=锯*5
-  boatyard    tiles,thatch        -         boats          harbour                     boatman                            boat,oar,saw,timber,oar,~boat,?sail,?rope
-  fishhouse   tiles,thatch        -         boats          harbour                     fisher                             砧板,mat,瓮,creel,~boat,=晒*2,=腌*2,?catch,?net,?fish,?tool.fishhook
+  basketry    thatch              -         -              city,town,village           elder,nurse                        柴刀,mat,bench,=编*5,=削*2,=糊*2,?rope
+  carpenter   tiles,thatch        -         -              city,town,village           木,woodcutter                      saw,timber,axe,chisel,桶,=锯*7,=雕*2,=造,=涂*2
+  boatyard    tiles,thatch        -         boats          harbour                     boatman                            boat,saw,timber,?boatgear*3,?pole.punt,~boat,?sail,?rope
+  fishhouse   tiles,thatch        -         boats          harbour                     fisher                             砧板,mat,瓮,creel,~boat,=晒*2,=腌*2,?basket.hand,?catch,?net,?fish,?tool.fishhook
   saltern     tiles,thatch        -         -              -                           farmer                             stove,stove,~boat,?salt.sea*3,?brine,?fuel,?porridge
   granary     tiles,thatch        -         -              city,village                cat,farmer                         granary,granary,scales,granary,?grain*2,?paddy*2,?pulse,?sack
   kitchen     tiles               -         kitchen        city                        cook                               stove,砧板,stove,蒸笼,鏊子,?cooked*5,?kept*2,?crockery*2,?cookware*2
   theatre     tiles               -         music          city*2                      actor,actor,actor                  painting,zither,mat,mat,mat,drum,?gong,?curtain,?garment
-  study       tiles               -         study          city,village                scholar                            book,painting,zither,chessboard,writing_brush,inkstone,~scholar,?crock.waterpot,?crock.vase,?garment.robe.~scholar,?hat,?comfort
+  study       tiles               -         study          city,village                scholar                            书桌,book,书柜,painting,zither,chessboard,writing_brush,inkstone,~scholar,?crock.waterpot,?crock.vase,?garment.robe.~scholar,?hat,?comfort
   mill        thatch              -         -              -                           farmer                             mill,mortar,盆,granary,=磨*3,=舂*2,?grain.wheat
   hut         thatch              -         study          -                           hermit                             stove,mat,book,teapot,?soup,?porridge,?garment,?veg*2,?crockery,?drink
   post        tiles               lantern   tack           -                           courier,merchant                   stove,bed,table,bed,bench,teapot,saddle,?ration*2,?cooked,?staple,?wine
@@ -178,55 +178,55 @@ const HOUSES = Object.fromEntries(rows(`
   bakery      tiles,thatch        -         -              city,village,town           cook                               stove,蒸笼,鏊子,table,=蒸*3,=烙*2,=炸
   noodles     tiles,thatch        -         -              city,village,town,harbour   cook,child                         stove,mat,table,bench,bench,=煮*3,=晒,?vinegar
   oilshop     tiles,thatch        -         -              city,town                   merchant                           榨,scales,碾,shelf,=榨*3,?soysauce,?vinegar,?seed
-  hatter      tiles               -         -              city,town                   裁                                 剪刀,柜,shelf,=缝*2,?hat*3,?shoe*2,?boot
-  umbrellas   tiles               伞        -              city,town                   woman                              伞,扇,伞,扇,柜,?fan
+  hatter      tiles               -         -              city,town                   裁                                 剪刀,柜,shelf,=缝*2,?hat*2,?hat.conical,?clogs,?shoe*2,?boot
+  umbrellas   tiles               伞        -              city,town                   woman                              shelf,柜,shelf,?umbrella*4,?fan*3
   jeweller    tiles               珠        jewels         city                        merchant                           珠,jade,柜,珠,+3,?jewel*3,?mirror
   bank        tiles               -         -              city                        账                                 柜,算,scales,table,+3,?coin*3,?ingot.silver*2,?ingot.gold
   pawnshop    tiles               -         jewels         city,town                   账,beggar                          柜,shelf,瓶,+2,?coin,?wear*2,?jewel,?mirror,?weapon
-  instruments tiles               琵        music          city                        乐                                 琵,笛,zither,drum,?ocarina,?gong,?cymbals,?string,?handbell
-  brothel     tiles               lantern   -              city                        舞,乐,scholar                      bed,screen,琵,+3,?rug,?wine,?mirror,?curtain,?garment*2,?jewel,?cup
-  gambling    tiles               lantern   -              city,harbour                swordsman,贩,beggar                table,bench,table,?coin*2,?wine
+  instruments tiles               琵        music          city                        乐                                 shelf,zither,琵,drum,?music*5,?ocarina,?gong,?cymbals,?string,?handbell
+  brothel     tiles               lantern   -              city                        舞,乐,scholar                      榻,screen,琵,+3,?rug,?wine,?mirror,?curtain,?garment*2,?jewel,?cup
+  gambling    tiles               lantern   -              city,harbour                swordsman,贩,beggar                table,bench,table,?tally,?coin*2,?wine
   bathhouse   tiles               桶        -              city                        elder,仆                           盆,桶,盆,bench,?linen*3,?crock.vat
-  boxing      tiles               -         -              city,village                拳,disciple,disciple               drum,棍,杖,?weapon*3,?rug*2
-  yamen       tiles               drum      -              city,town                   官,吏,捕                           table,鞭,drum,screen,book,~official,+2,?seal,?hat.~official,?garment.robe.~official,?chain
+  boxing      tiles               -         -              city,village                拳,disciple,disciple               drum,棍,?weapon*3,?rug*2
+  yamen       tiles               drum      -              city,town                   官,吏,捕                           书桌,鞭,drum,screen,book,~official,+2,?seal,?hat.~official,?garment.robe.~official,?chain
   gaol        tiles               -         -              city,fort                   prisoner,捕                        mat,chain,mat,chain,桶
   guild       tiles               banner    -              city,harbour                merchant,牙,胡                     算,table,椅,椅,scales,?coin,?ware*4
   godhouse    tiles               censer    temple         city,village,town,harbour   香                                 incense,candle,mat,~temple,?clayfigure.gilded,?streamer,?handbell,?cake
   fortune     tiles,thatch        -         -              city,village                卜                                 符,table,算,incense,?streamer,?handbell
   alchemist   tiles               瓶        alchemy        city                        daoist                             forge,丹,丹,medicine,瓶,符,~daoist,=炼*2,?ding
-  stables     thatch              -         tack           city,town,fort              仆,horse,horse                     trough,hay,saddle,鞭,hay,~steppe,?tool.stirrup,?tool.bit
-  arsenal     tiles               -         weapons        fort*2                      弓,哨                              弩,箭,炮,箭,弩,shield,~soldier,?weapon*3,?armour
-  warehouse   tiles,thatch        -         -              harbour*3                   挑                                 筐,筐,筐,筐,?ware*7,?sack
+  stables     thatch              -         tack           city,town,fort              仆,horse,horse                     trough,hay,saddle,鞭,hay,~steppe,?cart,?tool.stirrup,?tool.bit
+  arsenal     tiles               -         weapons        fort*2                      弓,哨                              shelf,炮,chest,弩,箭,shield,~soldier,?weapon*3,?armour
+  warehouse   tiles,thatch        -         -              harbour*3                   挑                                 筐,筐,shelf,筐,?ware*7,?tub,?sack
   sailmaker   tiles,thatch        -         -              harbour                     weaver                             剪刀,loom,纺车,shuttle,桶,~boat,=涂*2,=搓*2,=结,?sail*2
-  shipwright  tiles,thatch        -         -              harbour                     木                                 舟,timber,saw,桅,~boat,?tool.anchor,?rope,?tool.nail
-  toolshed    thatch              -         farm           village                     佣                                 chest,篮,?tool.~farm*5,?sack,?rope,?basket
+  shipwright  tiles,thatch        -         -              harbour                     木                                 boat,timber,saw,桅,?boatgear*2,~boat,?tool.anchor,?rope,?tool.nail
+  toolshed    thatch              -         -              village                     佣                                 chest,篮,?tool.~farm*5,?sack,?rope,?basket
   henhouse    thatch              -         -              village                     hen,雏,hen                         窝,窝,窝,?egg*2
-  birdshop    tiles               笼        -              city                        elder,child                        笼,笼,笼,笼
+  birdshop    tiles               笼        -              city                        elder,child                        笼,笼,shelf,笼
   cabin       shingle             -         hunt           -                           hunter                             stove,hide,bed,箭,mat,瓮,?meat.venison,?staple,=晒,=腌,?garment,?tool.chopper
   cookhouse   tiles               -         kitchen        city,fort                   cook                               stove,mill,蒸笼,bowl,?meal,?cooked*3,?cookware*2,?kept*2,?drink
   starroom    tiles               -         -              -                           scholar,daoist                     仪,尺,book,painting
-  ancestors   tiles               -         temple         city,village,town           耆,elder                           candle,incense,screen,+3,?ding,?fruit,?cake,?curtain,?wine.malted
-  cellar      tiles,thatch        -         cellar         city,village                brewer                             瓮,酱缸,vat,=腌*2,=发酵*3,=酿,=藏
+  ancestors   tiles               -         temple         city,village,town           耆,elder                           供桌,candle,incense,~temple,?tablet*3,+3,?ding,?fruit,?cake,?curtain,?wine.malted
+  cellar      tiles,thatch        -         -              city,village                brewer                             瓮,酱缸,vat,=腌*2,=发酵*3,=酿,=藏
   sweetshop   tiles               -         -              city,town                   贾,child                           stove,盆,罐子,table,=熬*3,=渍*2,=泡,?honey,?fruit.dried,=调
-  grocer      tiles               -         kitchen        city,village,town           贾,厮                              shelf,scales,罐子,=渍*2,?veg*2,?fruit*2,?kept*4
+  grocer      tiles               -         kitchen        city,village,town           贾,厮                              shelf,scales,罐子,=渍*2,?basket.wicker,?veg,?fruit*2,?kept*4
   armourer    tiles               shield    -              city                        smith,卫                           forge,anvil,shelf,~soldier,=锻*2,?armour*2,?helmet,?weapon
   saddler     tiles,thatch        saddle    tack           city,village,town           工,horse                           hide,saddle,~steppe,?tool.stirrup,?tool.bit
-  cartwright  tiles,thatch        wheel     carts          city,village,town           木,车                              wheel,timber,saw,?tool.nail
+  cartwright  tiles,thatch        wheel     -              city,village,town           木,车                              wheel,timber,saw,=锯*2,?cart*4,?tool.nail
   drapers     tiles               -         -              city,town                   贾,woman                           shelf,尺,+2,?cloth*7,?thread
   embroidery  tiles               -         -              city                        weaver,妞                          绷子,剪刀,bench,+3,~bride,=绣*2,=缝*3,?thread,?cloth.satin
   goldsmith   tiles               -         jewels         city,town                   工,贾                              forge,anvil,柜,坩埚,=打*5,?ingot.silver
   furrier     tiles,thatch        -         hunt           city,town                   hunter,贾                          剪刀,hide,hide,=缝,?garment.fur*2,?felt,?boot
   printer     tiles               paper     study          city,town                   工,scholar                         ink,paper,shelf
-  musichall   tiles               drum      music          city,town                   乐,舞,actor                        screen,drum,?gong,?garment,?rug
+  musichall   tiles               drum      music          city,town                   乐,舞,actor                        screen,drum,?music*2,?gong,?garment,?rug
   dicehouse   tiles,thatch        wine      games          city,village,town           贩,俗,beggar                       table,bench,?coin*2,?wine*2
   apothecary  tiles               medicine  alchemy        city,village,town           healer,掌                          medicine,mortar,shelf,?crock.medicine,?honey,?wax
   tacklehouse tiles,thatch        -         boats          -                           fisher                             shuttle,boat,纺车,mat,~boat,=结,=搓,=晒*2,?tool.fishhook,?tool.anchor
-  bower       tiles               -         ladies         city                        妾,婢                              screen,bed,+3,~bride,?crock.powderbox,?comfort,?mirror,?jewel*2,?garment*2,?curtain,?shoe,?fan,?purse
+  bower       tiles               -         ladies         city                        妾,婢                              screen,榻,+3,~bride,?crock.powderbox,?dressing,?comfort,?mirror,?jewel*2,?garment*2,?curtain,?shoe,?fan,?purse
   treasury    tiles               -         palace,jewels  city                        卫,账                              chest,chest,+4,?ingot.gold*2,?ingot.silver*2,?coin*2,?cloth.brocade*2
-  tithe       thatch              -         farm           village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
+  tithe       thatch              -         -              village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
   minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?staple,?garment.coarse
   court       tiles               -         palace         -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?ding*2,?cup,?tea.cake
-  worship     tiles               -         temple         -                           monk                               ?streamer,?comfort,?fruit,?cake,?handbell,?tea
+  worship     tiles               -         temple         -                           monk                               ~temple,?music.woodfish,?streamer,?comfort,?fruit,?cake,?handbell,?tea
   elixirs     tiles               -         temple,alchemy -                           daoist                             ?ding,?garment.robe.~daoist,?handbell,?quicksilver
   command     tiles               -         weapons        -                           general                            ?armour,?weapon*2,?banner
   hall        tiles               -         -              -                           -                                  +2,?garment

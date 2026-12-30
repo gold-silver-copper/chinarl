@@ -2,7 +2,6 @@ id	status	reason
 thing:簪	rejected	The headword supports a hairpin, not specifically jade.
 thing:lion	rejected	狮 names the animal, not the stone material or statue. Check 石狮子.
 thing:镜	rejected	镜 alone does not specify bronze. Check 铜镜.
-thing:伞	rejected	伞 does not specify paper.
 thing:册	rejected	The book or volume sense does not specify bamboo.
 thing:茉	rejected	Cross-reference to 茉莉, not a standalone jasmine sense.
 thing:珊	uncertain	Check standalone use against 珊瑚.
@@ -30,4 +29,3 @@ verb:问	uncertain	Ask and talk are different; evaluate as an action label.
 gear:sword	uncertain	铁剑 is plausible, but component matches are not an item entry.
 gear:hat	uncertain	MOE and Kaikki attest 竹笠. The gloss is not a literal shipped CEDICT sense; hold outside the gate.
 thing:crystal	uncertain	Check the mineral sense against 水晶 and 晶体; single-character usage needs review.
-thing:timber	uncertain	Check standalone use for timber versus material. Compare 木材.

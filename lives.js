@@ -17,6 +17,16 @@ const KEPT = new Set(['~old', '~king', '~court', '~mourning', ...SEASONS.map(s =
 const TRAPS = new Set(['夹', '罝', '笱', '罾', '筌']);
 const NEAR = Array.from({ length: 49 }, (_, i) => [i % 7 - 3, Math.floor(i / 7) - 3]).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 
+// All types that answer an asking, whoever asks.
+const ANSWERS = new Map();
+function answers(goal) {
+  if (!ANSWERS.has(goal)) {
+    const made = goal[0] === '=' && goal.slice(1), { fits } = pattern(goal.slice(1));
+    ANSWERS.set(goal, TYPES.filter(type => (type.key || type.raw.some(r => KEY_OF.has(r.word))) && (made ? type.ways.some(w => w.rule.do === made) : fits(type))));
+  }
+  return ANSWERS.get(goal);
+}
+
 class Lives {
   // (`outset` is the place that I shall begin from.)
   constructor(world, outset) {
@@ -283,11 +293,9 @@ class Lives {
   menu(goal, who) {
     const id = `${goal} ${who.id}`;
     if (this.menus.has(id)) return this.menus.get(id);
-    const made = goal[0] === '=' && goal.slice(1), { fits } = pattern(goal.slice(1)), types = [], upto = [];
+    const made = goal[0] === '=', types = [], upto = [];
     let all = 0;
-    for (const type of TYPES) {
-      if (!type.key && !type.raw.some(r => KEY_OF.has(r.word))) continue;
-      if (made ? !type.ways.some(w => w.rule.do === made) : !fits(type)) continue;
+    for (const type of answers(goal)) {
       let much = type.share ?? 1;
       for (const tag of type.tags) {
         if (tag[0] === '~') much *= who.roles.has(tag) ? 4 : made && !KEPT.has(tag) ? 0.5 : 0;
@@ -486,8 +494,8 @@ class Lives {
       const row = [1, -1].map(side => [0, 1, 2, 3, 4].map(k => i + side * WIDE + k)).find(row => row.every(j => this.bare(j)));
       const spot = this.spotAt(way[0] % WIDE, Math.floor(way[0] / WIDE)), one = row && this.choose('?ware', this.who(spot, null), spot, null);
       if (!one) continue;
-      if (!p.set(row[0] % WIDE, Math.floor(row[0] / WIDE), '辕')) continue;
-      p.set(row[1] % WIDE, Math.floor(row[1] / WIDE), 'wheel');
+      const cart = ['?cart.ox', '?cart.wheel'].map(goal => this.choose(goal, this.who(spot, null), spot, null));
+      if (cart.some(c => !c) || !cart.every((c, k) => this.lay(c, spot, row[k], { by: row[0], wished: true, condition: 'broken' }))) continue;
       for (const j of row.slice(2)) this.lay(one, spot, j, { by: row[0], wished: true, condition: 'lost' });
       many--;
     }

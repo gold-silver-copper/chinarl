@@ -23,7 +23,7 @@ if (process.argv.includes('rules')) for (const [verb, { at, makes }] of Object.e
   console.log(`${verb} @${at.join('')}: ${Object.entries(by).map(([out, list]) => `${out} < ${list.join(' / ')}`).join('; ')}`);
 }
 const everywhere = new Set();
-const scored = new Set(['cloth', 'metal', 'food', 'drinks', 'ceramics']), tally = list => { const n = {}; for (const w of list) n[w] = (n[w] ?? 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([w, k]) => k > 1 ? `${w}${k}` : w).join(' '); };
+const scored = new Set(['cloth', 'metal', 'food', 'drinks', 'ceramics', 'wood']), tally = list => { const n = {}; for (const w of list) n[w] = (n[w] ?? 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([w, k]) => k > 1 ? `${w}${k}` : w).join(' '); };
 for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
   const began = performance.now(), w = new G.World(seed), took = Math.round(performance.now() - began), all = G.LEDGER.things(w).filter(t => scored.has(t.domain)), made = all.filter(t => w.lives.goods.has(t.id));
   console.log(`\n==== world ${seed}, ${w.lives.season}: ${took} ms, ${made.length} made things of ${new Set(made.map(t => t.word)).size} words, ${all.length - made.length} wild or unknown`);

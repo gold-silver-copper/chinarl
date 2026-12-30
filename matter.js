@@ -522,7 +522,7 @@ const WORKS_ = `
   扎      bound         柴刀         hide.harehair+bamboo+glue                brush                                                             1
   凿     hewn          chisel     boulder                                  inkstone                                                          1
   雕      carved        chisel     wood.catalpa+book.hand                   printblock                                                        1
-  写     written       writing_brush paper.!straw+ink                      writing.letter/writing.contract/writing.accounts/writing.prescription/writing.notice.~official/writing.official.~official 1
+  写     written       writing_brush paper.!straw+ink                      writing.letter/writing.contract/writing.accounts/writing.prescription/writing.notice/writing.official.~official 1
   写     written       writing_brush paper.!straw+ink                      book.hand/scripture.~temple/talisman.~daoist/model.~scholar/scroll.~scholar 1
   写     written       writing_brush bamboo+ink                            slips.~old                                                        1
   画     painted       writing_brush paper.bark+ink                        painting/writing.map                                              2
@@ -560,7 +560,7 @@ const WORKS_ = `
   写     written       writing_brush paper.!straw+ink                      writing.edict.~court/writing.memorial.~official/writing.patent.~official/writing.memo.~official/writing.ordination.~monk/writing.exam.~scholar 1
   写     written       writing_brush paper.!straw+ink                      card.name/card.greeting/card.betrothal/scroll.hanging                1
   写     written       writing_brush notepaper.red+ink                     couplet.~spring                                                   1
-  印      printed       印版         paper.!straw+ink                         writing.saltpermit/writing.teapermit/writing.proclamation.~official/writing.gazette.~official/playingcards 1
+  印      printed       印版         paper.!straw+ink                         writing.saltpermit/writing.teapermit/writing.proclamation/writing.gazette.~official/playingcards 1
   印      printed       印版         paper.bark+ink                           papernote.-bark                                                   1
   印     printed       印版       paper.!straw+ink                         book.academy.~scholar                                             2
   印      printed       印版         notepaper.!goldflecked.!printed+ink      notepaper.printed                                                 2
@@ -585,6 +585,7 @@ const WORKS_ = `
   切     cut           砧板       root.lotus                               drug.lotusnode.-lotus                                             1
   削     scraped       柴刀       bamboo                                   drug.bambooscrape                                                 1
   熬     boiled_down   stove      wood.camphor                             drug.camphorcake.-camphor                                         1
+  // (No book in the evidence tells what is in it: this recipe is a judgement of ours.)
   合      mixed         mortar     drug.dragonbone+drug.bletilla            woundpowder.-dragonbone                                           2
   烧     spoiled_in_the_fire kiln blank.!porcelain                         shardheap                                                         0
   // What the work is done with.
@@ -606,6 +607,7 @@ const WORKS_ = `
   塑      modelled      =          clay.!porcelain+leafmetal.gold+glue      clayfigure.gilded.~temple                                         2
   调     stirred       jar        clay.!porcelain+veg.fern.!done           glaze.ash                                                         1
   调     stirred       jar        clay.porcelain+wrap                      glaze.white                                                       1
+  // (That iron makes it green is general knowledge: the evidence does not know the glaze.)
   调      stirred       jar        clay.porcelain+veg.fern.!done+ore.iron   glaze.celadon                                                     1
   烧     fired         kiln       blank.porcelain+glaze.celadon            chinaware.celadon/crock.bowl.celadon/crock.plate.celadon/crock.vase.celadon/crock.bottle.celadon/crock.teabowl.celadon/crock.phial.~monk 2*
   烧     fired         kiln       blank.porcelain+glaze.white              chinaware.whiteware/crock.bowl.whiteware/crock.plate.whiteware/crock.vase.whiteware/crock.bottle.whiteware/crock.teabowl.whiteware/crock.powderbox.~woman/crock.waterpot.~scholar 2*
@@ -1793,9 +1795,9 @@ const WARM = { '.padded': 3, fur: 3, '.fur': 3, '.wool': 2, felt: 2, quilt: 2, '
 // How they live: [how rich, whom things are for there, what they have a mind
 // to, what they will not have, what stands in the open, a row of so many to each].
 const LIFE_ = `
-  capital          3 man,woman,official,scholar,inn .silk,jewel,tea                         -                                        柴*3,柴*3,?basket.crate*3,?crock*3
-  village          1 man,woman,farm,poor,inn      -                                      .brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
-  town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,?basket.crate*3
+  capital          3 man,woman,official,scholar,inn .silk,jewel,tea                         -                                        柴*3,?writing.notice*2,?writing.proclamation*1,?basket.crate*3,?crock*3
+  village          1 man,woman,farm,poor,inn      -                                      .brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?doorgod*1,?couplet*1,?crock*2,?basket*2
+  town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?writing.notice*2,?doorgod*1,?couplet*1,?basket.crate*3
   harbour          1 man,woman,boat,inn,river     fish,.salted,rope                       -                                        ?crock.winejar*4,?machine.granary*2,?sack*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,?basket.crate*4,?boatgear*3,?tub*3,?ox
   monastery        2 monk,temple                  .bronze,curd,tea                        flesh,fish,.silk,arms,wine,offal,fur,.fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
   nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,.silk,arms,wine,offal,fur,.fur      ?streamer*2,?fruit*3

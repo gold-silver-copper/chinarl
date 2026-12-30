@@ -111,9 +111,12 @@ const RESTS_ = `
   paper,oilpaper                                    desk,shelf,work,store              -
   shardheap                                         -                                  kiln,pottery
   woundpowder                                       shelf,chest,table,work             stall
-  card,couplet,papernote,playingcards,rubbing,waxpaper,fanleaf,bookwrap,penrack,paperweight,straightedge,sealpaste desk,table,shelf,chest,work,altar,bed stall
+  card,papernote,playingcards,rubbing,waxpaper,fanleaf,bookwrap,penrack,paperweight,straightedge,sealpaste desk,table,shelf,chest,work,altar,bed stall
   talisman,papermoney                               altar,desk,shelf,work,table        stall,censer
-  notepaper,papercut,writing,book,model,scroll,almanac,scripture,painting,slips,printblock,brush,ink,doorgod desk,shelf,table,chest,altar,work,bed stall
+  // (On the walls of homes at the new year, and wherever people come together.)
+  doorgod,couplet                                   chest,altar,table,shelf            home
+  writing.notice,writing.proclamation               desk,table,shelf,work              yamen,shop,inn,teahouse,stall
+  notepaper,papercut,writing,book,model,scroll,almanac,scripture,painting,slips,printblock,brush,ink desk,shelf,table,chest,altar,work,bed stall
   wear,veil,linen,fan,toy                                chest,bed,shelf,work,rack,desk     bathhouse,stall
   bedding,felt                                      bed,chest,shelf,work,table         inn,stall
   tent                                              store,chest,shelf,work             fold,byre,fire,well

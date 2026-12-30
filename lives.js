@@ -170,7 +170,7 @@ class Lives {
         const load = r => given.get(`${rule.do} ${r}`) ?? 0, luck = r => chance(this.seed, 115, rule.n, Math.floor(r * 1e6));
         // (Before all in a country where there are whole villages that do such work.)
         const many = r => able.filter(shop => shop.home.spot.region === r && SITES[shop.home.spot.site.kind].craft === rule.do).length;
-        const [land] = [...new Set(able.map(shop => shop.home.spot.region))].sort((a, b) => load(a) - load(b) || many(b) - many(a) || luck(a) - luck(b));
+        const [land] = [...new Set(able.map(shop => shop.home.spot.region))].sort((a, b) => load(a) + (many(a) ? 0 : 1.5) - load(b) - (many(b) ? 0 : 1.5) || many(b) - many(a) || luck(a) - luck(b));
         given.set(`${rule.do} ${land}`, load(land) + 1);
         for (const shop of able) if (shop.home.spot.region === land) this.masters.add(`${rule.n} ${shop.i}`);
         continue;
@@ -343,7 +343,7 @@ class Lives {
       const taste = is(type, 'everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, LEXICON[offer.raw ? KEY_OF.get(word) : type.key].id, Math.floor(spot.region * 1e6)) - 1);
       // (What is precious is carried far; who knows a greater art lives by it; and what
       // one country alone makes is what people have there, and few have elsewhere.)
-      const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 6 : 1) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
+      const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 9 : 1) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
       const much = taste * local * (made ? 3 ** Math.max(way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / reach) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };

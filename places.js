@@ -104,14 +104,17 @@ class Places extends Builder {
   // larger the land the more there are, and one goes by preference where there is
   // no other of its kind.)
   site(kind, many, gap, [wet, steep], suits) {
-    const { sizes } = SITES[kind], fair = [], lone = 0.3 * WIDE;
+    const { sizes, craft } = SITES[kind], fair = [], lone = 0.3 * WIDE;
     for (let n = 0; n < Math.round(many * SPAN); n++) for (const [k, [w, h]] of sizes.entries()) {
-      const kin = this.sites.filter(s => s.kind === kind);
+      const kin = this.sites.filter(s => s.kind === kind), theirs = new Set(craft && kin.map(s => regionAt(this.world.seed, s.mx, s.my)));
       let best = null, top = -Infinity;
       for (const [x, y, well] of fair[k] ??= this.fair(w, h, wet, steep, suits)) {
         if (well + 0.08 <= top) continue;
         let good = well + 0.08 * chance(this.world.seed, 72 + n, x, y);
         for (const s of kin) good -= 0.3 * Math.max(0, 1 - Math.hypot(s.x - x, s.y - y) / lone);
+        if (good <= top) continue;
+        // (Where a whole craft lives there is one to a country, if there is room.)
+        if (theirs.size && theirs.has(regionAt(this.world.seed, x + (w >> 1), y + (h >> 1)))) good -= 2;
         if (good <= top || this.sites.some(s => touches(s, [x, y, w, h], gap))) continue;
         [best, top] = [[x, y, w, h], good];
       }

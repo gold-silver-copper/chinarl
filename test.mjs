@@ -842,3 +842,11 @@ test('no rule takes in what it has made', () => {
   for (const type of L.TYPES) for (const { rule } of type.ways) if (rule.needs[0].fits(type)) again.add(`${rule.do}: ${type.base.join('.')}`);
   assert.deepEqual([...again], []);
 });
+
+test('of every great ware that people use there is enough to know its country by', () => {
+  for (const w of worlds) for (const tag of ['celadon', 'whiteware', 'jian', 'jun']) {
+    const all = [...w.lives.goods].filter(([, { lot }]) => lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)), at = i => w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region;
+    const home = all.filter(([i, { lot }]) => at(i) === at(lot.at)).length;
+    assert.ok(all.length >= 6 && home * 3 >= all.length, `${w.seed}: ${all.length} of ${tag}, ${home} at home`);
+  }
+});

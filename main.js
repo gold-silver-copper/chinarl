@@ -151,7 +151,8 @@ let route = null;                 // where I was sent, and what I knew of when I
 
 // A step a press, and more while it is held.
 function walk() {
-  if (tour || now < due) return;
+  // (Nobody walks with his eyes on the map.)
+  if (tour || !$('atlas').hidden || now < due) return;
   if (held.size) world.go(...[...held.values()].at(-1), now);
   else if (route) follow();
   else return;
@@ -202,10 +203,9 @@ function key(e) {
   e.preventDefault();
   if (act) return act();
   if (tour) begin(true);
-  // (Nobody walks with his eyes on the map.)
+  route = null;
   if (!$('atlas').hidden) return atlas.toggle();
   // (What was under the pointer has moved on.)
-  route = null;
   ui.clear();
   if (!e.repeat) (held.set(e.code, KEYS[e.code]), due = 0);
 }

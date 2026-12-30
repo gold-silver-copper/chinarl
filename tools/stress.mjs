@@ -154,6 +154,19 @@ async function exercise(page, seed, phone) {
   await page.waitForFunction(() => world.turn > 0);
   await page.keyboard.up(direction);
   await press('m');
+  act('no walk under the map');
+  const strayed = await page.evaluate(code => {
+    const { turn } = world, [dx, dy] = KEYS[code] ?? [0, 0];
+    const still = what => { due = 0; walk(); return world.turn === turn ? [] : [what]; };
+    route = { steps: [[world.me.x - dx, world.me.y - dy]], to: null, left: 60, life: world.me.life, foes: new Set(world.foes()) };
+    const out = still('sent');
+    route = null;
+    held.set(code, [-dx, -dy]);
+    out.push(...still('held'));
+    held.clear();
+    return out;
+  }, direction);
+  if (strayed.length) throw Error(`walked under the map: ${strayed}`);
   await page.locator('#atlas').click();
   act('rotate');
   const { width, height } = page.viewportSize();

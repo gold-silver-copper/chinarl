@@ -173,7 +173,7 @@ const SITES = {
         if (t.thing || t.house) return;
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
-          if (dx % 3 === 0 && dy % 3 === 0) { p.set(x, y, p.pick(['stall', 'stall', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'painting', 'pottery', '伞', '扇', '珠', '笼', '瓶', ...Array(16).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 3 === 0 && dy % 3 === 0) { p.set(x, y, p.pick(['stall', 'stall', 'medicine', 'book', 'porcelain', 'creel', '?tea', 'painting', 'pottery', '伞', '扇', '珠', '笼', '瓶', ...Array(16).fill('?ware')])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');
@@ -673,7 +673,7 @@ const SITES = {
   },
   // Tea in rows that follow the hill round, and the house where it is dried.
   teahill: {
-    name: ['茶山', 'Tea Hill'], hour: 'noon', sizes: [[27, 23]],
+    name: ['茶园', 'Tea Garden'], hour: 'noon', sizes: [[27, 23]],
     build(p, site) {
       const { mx, my } = site, { world } = p;
       p.each(site, (u, v, dx, dy) => {
@@ -683,7 +683,7 @@ const SITES = {
         p.put(u, v, way ? 'steps' : row ? 'slope' : 'balk', !way && row === 1 ? 'tea' : null);
       });
       p.raise({ kind: 'teahouse', x: mx - 4, y: my - 4, w: 9, h: 6 });
-      p.arrange(mx, my, '篮 -2 3, 箩 2 3, ?basket 3 2, 茗 -3 2');
+      p.arrange(mx, my, '篮 -2 3, 箩 2 3, ?basket 3 2, ?tea -3 2');
       p.crowd(['farmer', '妞', 'woman', '佣', 'child', '挑', '贩'], mx - 6, my + 3, 13, 5);
     },
   },

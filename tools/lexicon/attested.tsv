@@ -232,7 +232,6 @@ word	pinyin	sense	period	source	ref
 簸箕	bòjī	wicker or bamboo winnowing basket	attested	cedict	cedict.js:83309 sense 1
 米粥	mǐzhōu	congee	attested	cedict	cedict.js:83474 sense 1
 米糠	mǐkāng	rice bran	attested	cedict	cedict.js:83476 sense 1
-米酒	mǐjiǔ	rice wine		cedict	cedict.js:83491 sense 1
 米醋	mǐcù	rice vinegar	attested	cedict	cedict.js:83492 sense 1
 米饭	mǐfàn	(cooked) rice	attested	cedict	cedict.js:83495 sense 1
 籼米	xiānmǐ	long-grained rice (Indian rice, as opposed to round-grained rice 粳米[jing1 mi3])	attested	cedict	cedict.js:83507 sense 1
@@ -343,7 +342,6 @@ word	pinyin	sense	period	source	ref
 葛粉	géfěn	starch of pueraria root	attested	cedict	cedict.js:94732 sense 1
 葡萄	pútao	grape	attested	cedict	cedict.js:94746 sense 1
 葡萄干	pútaogān	raisin	attested	cedict	cedict.js:94747 sense 1
-葡萄酒	pútaojiǔ	(grape) wine		cedict	cedict.js:94766 sense 1
 葱	cōng	scallion	attested	cedict	cedict.js:95281 sense 1
 葵	kuí	name of several plants: short for 冬葵 (“Malva verticillata (syn. Malva crispa)”)	attested	kaikki	en-葵-zh-character-mpWQGD3I (line 19333, sense 1)
 蒜	suàn	garlic	attested	cedict	cedict.js:94924 sense 1
@@ -511,3 +509,67 @@ word	pinyin	sense	period	source	ref
 黍米	shǔmǐ	husked proso millet grain	attested	kaikki	en-黍米-zh-noun-i~ijv4Ej (line 209100, sense 1)
 鼎	dǐng	ancient cooking cauldron with two looped handles and three or four legs	attested	cedict	cedict.js:123859 sense 1
 龙袍	lóngpáo	dragon robe	attested	cedict	cedict.js:124295 sense 1
+爵	jué	ancient bronze wine holder with 3 legs and loop handle	attested	cedict	cedict.js:71024 sense 1
+觚	gū	tall bronze wine vessel with a slender body, wide trumpeted mouth, and round base, frequently with ridges	attested	kaikki	en-觚-zh-character-iONwcJ-k (line 20985, sense 1)
+卣	yǒu	an ancient lidded bronze vessel used to store wine offerings during rituals	attested	kaikki	en-卣-zh-character-hIcQwPHn (line 2735, sense 1)
+斝	jiǎ	jia (a kind of ritual wine vessel, usually bronze with a round mouth, three legs, and two protruding pillars)	attested	kaikki	en-斝-zh-character-OPAPCcwJ (line 9467, sense 1)
+盉	hé	bronze vessel with a lid, spout, handle, and three or four legs, used to hold and warm wine or water	plausible	kaikki	en-盉-zh-character-DHuM0UeL (line 15081, sense 1)
+金杯	jīnbēi	gold cup; gold trophy	attested	kaikki	en-金杯-zh-noun-vpdM73Dm (line 322801, sense 1)
+银杯	yínbēi	silver cup (trophy)	attested	cedict	cedict.js:111082 sense 1
+金盏	jīnzhǎn	gold wine cup	attested	kaikki	en-金盞-zh-noun-QKVn998L (line 101377, sense 1)
+银瓶	yínpíng	silver bottle	attested	cedict	cedict.js:111105 sense 1
+酒壶	jiǔhú	wine pot	attested	cedict	cedict.js:109587 sense 1
+豆浆	dòujiāng	soy milk	attested	cedict	cedict.js:102047 sense 1
+蜜水	mìshuǐ	honey-sugar water	attested	kaikki	en-蜜水-zh-noun-nntshUXo (line 156650, sense 1)
+酪浆	làojiāng	buttermilk	attested	kaikki	en-酪漿-zh-noun-HcG8DYF2 (line 98376, sense 1)
+马奶酒	mǎnǎijiǔ	kumis	plausible	cedict	cedict.js:119907 sense 1
+酒	jiǔ	wine (esp. rice wine)	attested	cedict	cedict.js:109571 sense 1
+黄酒	huángjiǔ	"yellow wine" (mulled rice wine, usually served warm)	attested	cedict	cedict.js:123190 sense 1
+米酒	mǐjiǔ	rice wine	plausible	cedict	cedict.js:83491 sense 1
+浊酒	zhuójiǔ	unfiltered rice wine	attested	cedict	cedict.js:68238 sense 1
+清酒	qīngjiǔ	pure wine	attested	kaikki	en-清酒-zh-noun-tU2BoqsF (line 41604, sense 3)
+白酒	báijiǔ	quickly brewed cloudy white wine	attested	moe	/99006/heteronyms/0/definitions/0
+醪	láo	wine or liquor with sediment	attested	cedict	cedict.js:109917 sense 1
+醪糟	láozāo	sweet fermented rice	plausible	cedict	cedict.js:109918 sense 1
+醴	lǐ	sweet wine	attested	cedict	cedict.js:109988 sense 1
+酎	zhòu	strong wine	attested	cedict	cedict.js:109568 sense 1
+老酒	lǎojiǔ	wine, esp. Shaoxing wine	attested	cedict	cedict.js:88328 sense 1
+烧酒	shāojiǔ	same as 白酒[bai2 jiu3]	attested	cedict	cedict.js:70676 sense 2
+葡萄酒	pútaojiǔ	(grape) wine	attested	cedict	cedict.js:94766 sense 1
+药酒	yàojiǔ	medicinal liquor; tincture	attested	kaikki	en-藥酒-zh-noun-bETG9eNq (line 91747, sense 1)
+屠苏酒	túsūjiǔ	new year wine steeped with herbs	attested	moe	/44917/heteronyms/0/definitions/0
+雄黄酒	xiónghuángjiǔ	realgar wine (traditionally drunk during the Dragon Boat Festival 端午节[Duan1 wu3 jie2])	attested	cedict	cedict.js:115112 sense 1
+菊花酒	júhuājiǔ	wine brewed with chrysanthemums	attested	moe	/121671/heteronyms/0/definitions/0
+椒酒	jiāojiǔ	wine steeped with pepper	attested	moe	/75943/heteronyms/0/definitions/0
+蜜酒	mìjiǔ	sweet wine brewed from honey	attested	moe	/125212/heteronyms/0/definitions/0
+果酒	guǒjiǔ	fruit wine	plausible	cedict	cedict.js:56578 sense 1
+酒糟	jiǔzāo	wine lees	attested	cedict	cedict.js:109636 sense 2
+酒曲	jiǔqū	brewer's yeast	attested	cedict	cedict.js:109672 sense 1
+酒药	jiǔyào	yeast for fermenting rice wine	attested	cedict	cedict.js:109652 sense 2
+酒母	jiǔmǔ	distiller's yeast; brewer's yeast; yeast for making alcoholic beverages	attested	kaikki	en-酒母-zh-noun-5hSbogpB (line 195419, sense 1)
+茶叶	cháyè	tea leaves	attested	cedict	cedict.js:93508 sense 2
+芽茶	yáchá	young tea leaves	attested	kaikki	en-芽茶-zh-noun-iwPlCjwL (line 270391, sense 1)
+末茶	mòchá	tea powder (matcha)	attested	cedict	cedict.js:55443 sense 1
+团茶	tuánchá	tea pressed into round cakes	plausible	moe	/30976/heteronyms/0/definitions/0
+茶饼	chábǐng	dried tea leaves pressed into the shape of a disc	plausible	kaikki	en-茶餅-zh-noun-pAFLLuXU (line 137935, sense 1)
+蜡茶	làchá	Fujian cake tea with a waxy froth	attested	moe	/125808/heteronyms/0/definitions/0
+龙团	lóngtuán	round cakes of tribute tea stamped with a dragon	attested	moe	/160620/heteronyms/0/definitions/0
+茶砖	cházhuān	tea brick	plausible	cedict	cedict.js:93498 sense 1
+花茶	huāchá	scented tea	plausible	cedict	cedict.js:92905 sense 1
+擂茶	léichá	leicha; ground tea	attested	kaikki	en-擂茶-zh-noun-yXmkdIya (line 99982, sense 1)
+酥油茶	sūyóuchá	butter tea (Tibetan, Mongolian etc drink derived from milk)	plausible	cedict	cedict.js:109706 sense 1
+茶汤	chátāng	hot tea (of an average quality)	attested	kaikki	en-茶湯-zh-noun-7RS~4XXO (line 28931, sense 2)
+米汤	mǐtāng	water in which rice has been boiled and then strained out	attested	cedict	cedict.js:83463 sense 1
+熟水	shúshuǐ	cool boiled water	attested	kaikki	en-熟水-zh-noun-kMqPxkZ7 (line 276649, sense 1)
+酒坊	jiǔfāng	place that sells wine or serves it	attested	moe	/142364/heteronyms/0/definitions/1
+酒肆	jiǔsì	wine shop	attested	cedict	cedict.js:109641 sense 1
+酒楼	jiǔlóu	restaurant	attested	cedict	cedict.js:109610 sense 1
+酒窖	jiǔjiào	wine cellar	plausible	cedict	cedict.js:109626 sense 1
+茶坊	cháfáng	teahouse	attested	cedict	cedict.js:93483 sense 1
+茶园	cháyuán	tea plantation	attested	kaikki	en-茶園-zh-noun-EaccMZds (line 59815, sense 1)
+酒瓮	jiǔwèng	wine jar	attested	kaikki	en-酒甕-zh-noun-MIrBD~kf (line 151934, sense 1)
+茶壶	cháhú	teapot	attested	cedict	cedict.js:93485 sense 1
+茶盏	cházhǎn	tea bowl	attested	moe	/121025/heteronyms/0/definitions/0
+茶筅	cháxiǎn	a kind of tea utensil	plausible	kaikki	en-茶筅-zh-noun-APPpoO1c (line 148885, sense 1)
+汤瓶	tāngpíng	ewer for hot water	attested	zhwiki	zh-湯瓶-zh-noun-N92IrUiX (line 152001, sense 1)
+茶焙	chábèi	bamboo frame for drying tea over a fire	attested	moe	/121022/heteronyms/0/definitions/0

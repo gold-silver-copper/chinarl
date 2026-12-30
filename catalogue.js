@@ -548,7 +548,6 @@ const THINGS_ = `
   pottery:陶   táo    earthenware        c88058 blocks
   wheel:轮     lún    wheel              c0a080 blocks
   vat:坛       tán    wine_jar           b07850 blocks
-  teapot:壶    hú     teapot             d09868 -
   pulp:浆      jiāng  paper_pulp         e8e8d8 blocks
   stump:桩     zhuāng stump              a08060 -
   scales:秤    chèng  scales             e0c070 -
@@ -598,9 +597,6 @@ const THINGS_ = `
   屉               tì     steamer_tray             y      -          kitchen
   箅               bì     steaming_grid            y      -          kitchen
   帚               zhǒu   broom                    y      -          kitchen,temple
-  醪               láo    unstrained_wine          y      blocks     cellar
-  醴               lǐ     sweet_wine               a      -          cellar,palace
-  酎               zhòu   strong_wine              o      blocks     cellar
   斛               hú     grain_measure            n      blocks     farm,market
   升               shēng  pint_measure             n      -          market
   柴               chái   firewood                 n      blocks     kitchen,hunt
@@ -760,7 +756,6 @@ const THINGS_ = `
   // In the market.
   筐               kuāng  crate                    n      blocks     market,cellar
   伞               sǎn    paper_umbrella           r      blocks     market
-  茗               míng   fine_tea                 g      -          market,study
   玩               wán    toy                      r      -          market
 `;
 

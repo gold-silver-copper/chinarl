@@ -63,7 +63,7 @@ CI verifies the ledger and negative cases and imports the bundled edition.
 It cannot judge semantic appropriateness or prevent deliberate edits to its
 own evidence rules. Review the ledger and its context like code.
 
-`attested.tsv` cites a sense for every word of cloth, metal and food
+`attested.tsv` cites a sense for every word of cloth, metal, food and drinks
 (`matter.js`), most of them from the evidence for bake-off round one. An item
 of those domains is admitted by its word and reading there; its English is ours.
 What is cited from the shipped dictionary must be at that line, word for word.

@@ -464,7 +464,7 @@ test('the tour shows many different places', () => {
 
 const L = new Function(`${source}
 ;return { LEDGER, TYPES, LEXICON, RULES, World, LIFE, SITES, WIDE, DEEP, THING, Dictionary, drawnAs, WAYS }`)();
-const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food'];
+const JSON_ = value => JSON.parse(JSON.stringify(value)), SCORED = ['cloth', 'metal', 'food', 'drinks'];
 // (Two words are only ever asked for by the builders, and answered with a better.)
 const LOOSE = new Set(['cloth', '果子']);
 
@@ -481,7 +481,7 @@ test('the rules are plain data, and all their words can be looked up', () => {
   const words = new Set([...Object.keys(yields), ...Object.keys(steps), ...Object.values(steps).flatMap(s => s.makes.flatMap(m => [...m.in, m.out]))]);
   const known = new Set(read('tools/lexicon/attested.tsv').split('\n').slice(1).map(l => l.split('\t')[0]));
   for (const w of words) assert.ok(known.has(w) || L.Dictionary.find(w).length, w);
-  for (const [key, { domain }] of Object.entries(L.LEXICON)) assert.ok(domain === 'drink' || known.has(L.THING[key].zh), `${L.THING[key].zh} (${domain}) is nowhere attested`);
+  for (const [key, { domain }] of Object.entries(L.LEXICON)) assert.ok(known.has(L.THING[key].zh), `${L.THING[key].zh} (${domain}) is nowhere attested`);
   for (const [w, from] of Object.entries(yields)) assert.ok(from.length && from.every(c => [...c].length === 1), w);
 });
 

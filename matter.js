@@ -132,6 +132,11 @@ const SOURCES_ = `
   黄蜡   beeswax              wax                 hive
   卤水   brine                brine.sea           saltpan
   岩盐   rock_salt            salt.rock           salt
+  // For drinks.
+  芽茶   young_tea_leaves     tea.bud             tea
+  菊花   chrysanthemums       flower.chrysanthemum chrysanthemum
+  奶     mares'_milk          maremilk            trough
+  水     well_water           water               well
 `;
 
 // ------------------------------------------------------------ work
@@ -237,8 +242,9 @@ const WORKS_ = `
   铸     cast          模子       ingot.bronze                             bronzedrum/instrument                                             3
   铸     cast          模子       ingot.brass                              kettle/candlestick/handwarmer/coin                                2
   铸     cast          模子       ingot.copper                             kettle/statue.~temple/seal.~official                              2
-  铸     cast          模子       ingot.pewter                             tinware/lampstand/candlestick                                        1
+  铸     cast          模子       ingot.pewter                             tinware/lampstand/candlestick/flagon                                      1
   铸     cast          炉渣       ore.copper+ore.tin                       gui.~old/yi.~old/ewer.~old/bellset.~old/mirror.~old/coin.~old/knifemoney.~old/hookclasp.~old/weapon.dagger-axe.~old 1
+  铸     cast          炉渣       ore.copper+ore.tin                       jue.~old/gu.~old/you.~old/jia.~old/he.~old                        1
   锻     forged        anvil      ingot.wrought                            tool.hoe.~farm/tool.sickle.~farm/tool.spade.~farm/tool.rake.~farm/tool.chopper/tool.axe/tool.hammer/tool.tongs 1
   锻     forged        anvil      ingot.wrought                            tool.anvil/tool.nail/tool.chain/tool.lock/tool.plate/tool.firetongs/tool.striker/tool.needle 1
   锻     forged        anvil      ingot.wrought                            tool.fishhook.~boat/tool.anchor.~boat/tool.stirrup.~steppe/tool.bit.~steppe/staff.~monk 1
@@ -248,9 +254,9 @@ const WORKS_ = `
   锻     forged        anvil      ingot.steel                              weapon.sword                                                      1
   锻     forged        anvil      ingot.steel.!hundred                     weapon.sabre/weapon.glaive/weapon.dagger/weapon.halberd/weapon.greataxe 1
   锻     hammered      anvil      ingot.bronze                             gong/cymbals                                                      2
-  打     hammered      anvil      ingot.silver                             jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/dish/leafmetal 2
-  打     hammered      anvil      ingot.gold                               jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/jewel.pendant/leafmetal 2
-  打     hammered      anvil      ingot.gold                               jewel.phoenix.~court/jewel.crown.~court                           3
+  打     hammered      anvil      ingot.silver                             jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/dish/leafmetal/cup/bottle 2
+  打     hammered      anvil      ingot.gold                               jewel.hairpin/jewel.bracelet/jewel.earring/jewel.ring/jewel.pendant/leafmetal/cup 2
+  打     hammered      anvil      ingot.gold                               jewel.phoenix.~court/jewel.crown.~court/cup.~court                         3
   打     hammered      anvil      ingot.tin                                leafmetal                                                         1
   锈     rusted        =          ingot.wrought                            rust                                                              0
   // Grain and beans, pounded and ground.
@@ -322,7 +328,7 @@ const WORKS_ = `
   发酵   fermented     瓮         curd.soy.!done+salt                      curd.fermented                                                    2
   发酵   soured        瓮         milk                                     dairy                                                             0
   发酵   moulded       mat        grain.wheat                              starter                                                           1
-  搅     churned       瓮         dairy.!pressed.!skin                     butter                                                            1
+  搅     churned       瓮         dairy.!pressed.!skin                     butter/drink.churned                                                    1
   熬     simmered      stove      milk                                     dairy.skin                                                        0
   点     curdled       jar        milk                                     dairy.pressed                                                     1
   // Salt, sweet, sour and oil.
@@ -333,15 +339,45 @@ const WORKS_ = `
   熬     boiled_down   stove      malt+grain.glutinous                     sugar.malt                                                        1
   榨     pressed       榨         seed.sesame/pulse.soy                    oil                                                               1
   熬     rendered      stove      meat.pork.!done                          fat                                                               0
-  酿     brewed        瓮         brewing+starter                          wine                                                              1
-  酿     soured        瓮         brewing+starter                          vinegar                                                           1
+  酿     soured        瓮         wine.mash                                vinegar.-mash                                                     1
+  // Wine: the mash, what is drawn or pressed from it, and what is made of that.
+  酿     brewed        瓮         brewing+starter                          wine.mash/wine.cloudy                                             1
+  酿     brewed_in_days 瓮        brewing+starter                          wine.quick.~summer                                                1
+  酿     brewed        瓮         brewing+malt                             wine.malted                                                       1
+  酿     brewed        瓮         brewing+starter+^flower                  wine.~autumn                                                      1
+  酿     brewed        瓮         honey+starter                            wine.mead                                                         2
+  酿     brewed        瓮         fruit.sweet.!done                        wine.fruity                                                       1
+  酿     fermented     瓮         maremilk                                 wine.mare.~steppe                                                 1
+  酿     brewed_again  瓮         wine.!done.!ownwine+brewing              wine.strong                                                       2
+  酿     raised        瓮         starter.!mother+brewing                  starter.mother                                                    2
+  发酵   moulded       mat        grain.rice                               starter                                                           1
+  压     pressed       榨         wine.mash                                wine.-mash/lees.-mash                                             1
+  澄     settled       瓮         wine.!done.!ownwine                      wine.clear                                                        1
+  藏     laid_down     vat        wine.!done.!ownwine                      wine.aged                                                         2
+  馏     distilled     甑         lees+wine.!done.!ownwine                 wine.distilled                                                    3
+  浸     steeped       瓮         wine.!done.!ownwine+^veg.poria.!done     wine.steeped                                                      2
+  浸     steeped       瓮         wine.!done.!ownwine+^spice.pepper.!done  wine.steeped/wine.steeped.~spring                                 1
+  // Tea, and what else is drunk.
+  焙     dried         茶焙       tea.bud                                  tea.leaf.-bud                                                     1
+  蒸     steamed_and_pressed 甑   tea.leaf                                 tea.cake.-leaf/tea.brick.~steppe.-leaf                            1
+  蒸     steamed_and_pressed 甑   tea.leaf                                 tea.cake.waxed.-leaf                                              2
+  蒸     steamed_and_pressed 甑   tea.leaf                                 tea.cake.dragon.~court.-leaf                                      3
+  碾     ground        碾         tea.cake.!waxed.!dragon                  tea.powder.-cake                                                  1
+  点     whisked       汤瓶       tea.powder                               drink.whisked.-powder                                             1
+  擂     pounded       mortar     tea.leaf+seed.sesame                     drink.pounded.~winter.-leaf                                       1
+  煮     boiled        stove      tea.brick+butter                         drink.buttered.-brick                                             1
+  磨     ground        mill       pulse.soy                                drink                                                             0
+  点     curdled       jar        drink.soy                                curd                                                              1
+  煮     boiled        stove      grain.rice                               drink                                                             0
+  煮     boiled        stove      water                                    drink.plain                                                       0
+  调     stirred       罐子       honey                                    drink.sweetened                                                   0
   酿     brewed        瓮         fruit.grape.!done                        wine                                                              1
   // What the work is done with.
   锯     sawn          saw        wood                                     machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.box/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
-  编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense 1
+  编     plaited       柴刀       bamboo                                   basket.steamer/basket.sieve/basket.fan/basket.strainer/basket.chopsticks/basket.incense/basket.drier.~tea/basket.whisk.~tea 1
   凿     hewn          chisel     boulder                                  stone.mill/stone.mortar/stone.roller                                     1
-  烧     fired         kiln       clay                                     crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould 1
+  烧     fired         kiln       clay                                     crock.vat/crock.urn/crock.sauce/crock.dye/crock.jar/crock.pot/crock.bowl/crock.steamer/crucible/mould/crock.teapot/crock.teabowl/crock.pourer/crock.winejar/flagon 1
   烧     burnt         kiln       wood                                     fuel                                                              1
   砌     built         =          clay                                     hearth/furnace                                                    0
 `;
@@ -353,31 +389,31 @@ const KINDS_ = `
   patterned  flowered batik clamped
   combed     fleece wadding
   flesh      pork mutton beef chicken venison hare
-  done       salted dried roast boiled minced raw smoked honeyed fermented sprout limed frozen
+  done       salted dried roast boiled minced raw smoked honeyed fermented sprout limed frozen mash cloudy quick malted strong clear aged distilled steeped
+  ownwine    grape mare mead fruity
   brewing    grain
   sweet      jujube lychee plum apricot peach
   drying     persimmon jujube grape tangerine apricot lychee
   wildveg    fern purse mushroom poria
   meatless   porridge meal noodles bread soup curd cake
   cooked     porridge meal noodles bread soup dumpling cake snack ball zongzi roast boiled raw
-  fresh      porridge meal noodles soup dumpling ball roast boiled raw milk
-  kept       pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse
+  fresh      porridge meal noodles soup dumpling ball roast boiled raw milk drink
+  kept       pickle salted dried sauce soysauce beans flour starch grain oil sugar fat curd salt vinegar smoked honeyed honey dairy butter limed veg fruit nut root spice egg pulse tea
   wear       garment hat headcloth shoe boot sock belt raincape
   linen      towel kerchief apron wrapper sack satchel purse pouch
   bedding    quilt pillow rug
   arms       weapon armour helmet
-  crockery   crock basket pot kettle dish tinware cauldron griddle
+  crockery   crock basket pot kettle dish tinware cauldron griddle flagon
   cookware   pot griddle cauldron steamer
   comfort    lampstand candlestick handwarmer brazier censer
-  ware       cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake
+  ware       cloth oilcloth lacquercloth tinware comfort wear linen felt floss rug jewel mirror tool crock basket pot kettle kept snack bread cake cup bottle flagon
 `;
 
 // ------------------------------------------------------------ words
 // Under each domain: key:word*character on the map, reading, name, what must
 // be true of a thing for it to be called so, and what it is like. The key is the
 // word where none is given, and the character its last. The words, readings and
-// senses are those of the evidence for this round; the few that are not are in
-// cedict.js: 粟 酒 米酒 葡萄酒.
+// senses are those of the evidence; the one that is not is in cedict.js: 粟.
 const WORDS_ = `
   == cloth
   // Silk, from the worm to the thread.
@@ -855,16 +891,73 @@ const WORDS_ = `
   簸箕             bòjī           winnowing_basket             basket.fan                         -
   笊篱*笊           zhàoli         strainer                     basket.strainer                    -
   箸              zhù            chopsticks                   basket.chopsticks                  -
-  == drink
-  wine:酒         jiǔ            wine                         wine                               -
-  米酒             mǐjiǔ          rice_wine                    wine.rice                          -
-  葡萄酒*葡          pútaojiǔ       grape_wine                   wine.grape                         -
+  == drinks
+  // Wine, from the mash to the still. The more telling word comes first.
+  醪糟*糟             láozāo         sweet_fermented_rice         wine.mash.glutinous                -
+  醪                láo            wine_with_its_lees           wine.mash                          blocks
+  浊酒*浊             zhuójiǔ        unfiltered_wine              wine.cloudy                        -
+  白酒*白             báijiǔ         quickly_brewed_cloudy_wine   wine.quick                         -
+  醴                lǐ             sweet_wine                   wine.malted                        -
+  酎                zhòu           strong_wine                  wine.strong                        blocks
+  清酒*清             qīngjiǔ        wine_strained_clear          wine.clear                         -
+  老酒*老             lǎojiǔ         old_wine                     wine.aged                          blocks
+  烧酒*烧             shāojiǔ        distilled_spirit             wine.distilled                     -
+  屠苏酒*屠            túsūjiǔ        new_year_wine_steeped_with_herbs wine.steeped.pepper.~spring        -
+  椒酒*椒             jiāojiǔ        wine_steeped_with_pepper     wine.steeped.pepper                -
+  药酒*药             yàojiǔ         medicinal_wine               wine.steeped                       -
+  菊花酒*菊            júhuājiǔ       wine_brewed_with_chrysanthemums wine.chrysanthemum                 -
+  蜜酒*蜜             mìjiǔ          wine_brewed_from_honey       wine.mead                          -
+  果酒*果             guǒjiǔ         fruit_wine                   wine.fruity                        -
+  马奶酒*奶            mǎnǎijiǔ       kumis                        wine.mare                          -
+  wine:酒           jiǔ            wine                         wine                               -
+  黄酒*黄             huángjiǔ       yellow_wine                  wine.glutinous                     -
+  米酒               mǐjiǔ          rice_wine                    wine.rice                          -
+  葡萄酒*葡            pútaojiǔ       grape_wine                   wine.grape                         -
+  酒糟*糟             jiǔzāo         wine_lees                    lees                               blocks
+  酒母*母             jiǔmǔ          brewer's_yeast_mash          starter.mother                     blocks
+  酒药*药             jiǔyào         yeast_for_rice_wine          starter.rice                       -
+  // Tea.
+  芽茶*芽             yáchá          young_tea_leaves             tea.bud                            -
+  茶叶*叶             cháyè          tea_leaves                   tea                                -
+  龙团*龙             lóngtuán       dragon_cakes_of_tribute_tea  tea.cake.dragon                    -
+  蜡茶*蜡             làchá          waxy_cake_tea                tea.cake.waxed                     -
+  茶饼*饼             chábǐng        cake_of_pressed_tea          tea.cake                           -
+  茶砖*砖             cházhuān       tea_brick                    tea.brick                          -
+  末茶*末             mòchá          powdered_tea                 tea.powder                         -
+  // What else is drunk.
+  茶汤*汤             chátāng        hot_whisked_tea              drink.whisked                      -
+  擂茶*擂             léichá         pounded_tea                  drink.pounded                      -
+  酥油茶*油            sūyóuchá       butter_tea                   drink.buttered                     -
+  豆浆*豆             dòujiāng       soy_milk                     drink.soy                          -
+  米汤*米             mǐtāng         rice_water                   drink.rice                         -
+  熟水*熟             shúshuǐ        boiled_water                 drink.plain                        -
+  蜜水*水             mìshuǐ         honey_water                  drink.sweetened                    -
+  酪浆*浆             làojiāng       buttermilk                   drink.churned                      -
+  // What it is made with, kept in and drunk from.
+  teapot:茶壶*壶      cháhú          teapot                       crock.teapot                       -
+  茶盏*盏             cházhǎn        tea_bowl                     crock.teabowl                      -
+  汤瓶*瓶             tāngpíng       ewer_for_hot_water           crock.pourer                       -
+  酒瓮*瓮             jiǔwèng        wine_jar                     crock.winejar                      blocks
+  酒壶*壶             jiǔhú          wine_pot                     flagon                             -
+  茶焙*焙             chábèi         tea-drying_frame             basket.drier                       blocks
+  茶筅*筅             cháxiǎn        tea_whisk                    basket.whisk                       -
+  金盏*盏             jīnzhǎn        gold_wine_cup                cup.gold.~court                    -
+  金杯*杯             jīnbēi         gold_cup                     cup.gold                           -
+  银杯*杯             yínbēi         silver_cup                   cup.silver                         -
+  银瓶*瓶             yínpíng        silver_bottle                bottle.silver                      -
+  // Bronzes of the ancients: nobody casts them now.
+  爵                jué            ancient_bronze_wine_cup_on_three_legs jue                                -
+  觚                gū             tall_ancient_bronze_wine_beaker gu                                 -
+  卣                yǒu            ancient_lidded_bronze_wine_vessel you                                blocks
+  斝                jiǎ            ancient_three-legged_bronze_wine_vessel jia                                blocks
+  盉                hé             ancient_spouted_bronze_vessel_for_warming_wine he                                 -
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
 const WILD_ = `
   cloth  mulberry 柘 hemp 苴 苎 葛 cotton 蓝 madder safflower sappan gromwell 栀 smoketree
   metal  iron copper tin lead silver gold coal cinnabar calamine
+  drinks tea
   food   wheat rice millet greens beans melon scallion garlic chives 粱 黍 荞 芋 茄 椒 萝 芹 芥 菠 莴 葡 蔗 茴 苋 稗 糯 粳 籼 稷 秬 瓠 藕 sunflower ginger fern mushroom 蘑 笋 苓 芡 caltrop 菰 茱 barley mung pea sesame purse salt
 `;
 
@@ -959,11 +1052,14 @@ const TINTS_ = `
   starter d8c090
   malt c8b070
   worm f0f0e0
+  tea 78a850
+  drink ece4cc
+  lees c8a878
   dyestuff 5078d8
 `;
 
 // How dear what is so is, and how warm.
-const VALUE = { gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1 };
+const VALUE = { gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1, mash: -1, cloudy: -1, quick: -1, clear: 1, aged: 1, strong: 1, distilled: 1, mead: 1, sweetened: 1, waxed: 1, dragon: 2 };
 // How common what is so is, where it is not as common as anything else.
 const OFTEN = { wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5, letter: 0.4, picture: 0.4, statue: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
@@ -972,56 +1068,57 @@ const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, 
 // How they live: [how rich, whom things are for there, what they have a mind
 // to, what they will not have, what lies about in the open and how many].
 const LIFE_ = `
-  capital      3 man,woman,official,scholar,inn   silk,jewel           -                                    ?ware*12,?banner*4
+  capital      3 man,woman,official,scholar,inn silk,jewel,tea - ?ware*12,?banner*4
   village      1 man,woman,farm,poor,inn          -                    brocade                              ?tool*3,?crock*3,?basket*2
   town         2 man,woman,inn                    cloth,bread          -                                    ?ware*4,?crock*2
   harbour      1 man,woman,boat,inn,river               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2,?ox
-  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal,fur      ?streamer*4,?staff*2,?fruit*2,?ding,?statue,?curd*2,?veg*2,?garment.robe.~monk*2
-  nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal,fur      ?streamer*3,?veg*2,?garment.robe.~monk
-  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal,fur                ?streamer*3,?fruit*2,?censer*2,?garment.robe.~daoist*2,?handbell
+  monastery    2 monk,temple bronze,curd,tea flesh,fish,silk,arms,wine,offal,fur ?streamer*4,?staff*2,?fruit*2,?ding,?statue,?curd*2,?veg*2,?garment.robe.~monk*2,?tea,?drink.whisked
+  nunnery      1 monk,temple curd,veg,tea flesh,fish,silk,arms,wine,offal,fur ?streamer*3,?veg*2,?garment.robe.~monk,?tea
+  shrine       2 daoist,temple bronze,steeped flesh,fish,arms,offal,fur ?streamer*3,?fruit*2,?censer*2,?garment.robe.~daoist*2,?handbell,?wine.steeped
   sect         2 daoist                           steel                offal                                ?weapon*4
   cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron,?bronzedrum
-  academy      2 scholar,man                      white                arms,offal                           ?linen,?wine
+  academy      2 scholar,man white,tea arms,offal ?linen,?wine,?tea
   fortress     1 soldier,man,inn                  arms,ration          silk                                 ?arms*8,?sack*3,?brazier*2
   camp         1 poor,camp,man                    roast                silk                                 ?arms*4,?meat.roast,?meat*2,?brazier
   waterfort    1 boat,camp,man                    fish                 silk                                 ?arms*2,?net*2,?rope*2
   mine         0 poor,man                         iron,copper          silk                                 ?tool*5,?slag*2,?ration*2,?basket*2
   mill         1 farm,man,river                         flour,grain          -                                    ?sack*2,?paddy,?ox
-  hermitage    0 poor,daoist                      fern,mushroom        flesh,fish,silk,arms                 ?veg*2,?crock
+  hermitage    0 poor,daoist fern,mushroom,plain flesh,fish,silk,arms ?veg*2,?crock,?drink
   lodge        1 man,poor                         fur,venison,hare     silk                                 ?meat.dried*2,?weapon.arrowhead,?tool.chopper
-  stud         1 man,steppe                       wool,felt            -                                    ?tool.stirrup*2,?straw*3
+  stud         1 man,steppe wool,felt,mare - ?tool.stirrup*2,?straw*3,?wine.mare*2
   orchard      1 farm,man,woman                   fruit                -                                    ?fruit*6,?basket*3
-  teahill      1 farm,woman,man                   cake                 -                                    ?basket*3,?crockery
+  teahill      1 farm,woman,man,tea cake,tea - ?basket*3,?crockery,?tea*4
   vineyard     1 farm,man                         grape                -                                    ?fruit.grape*5,?crock.urn*3
   saltworks    0 poor,boat,man                    fish                 silk                                 ?salt*5,?crockery*2
   stilts       1 boat,man,woman                   fish                 silk                                 ?net*3,?fish*3
-  estate       3 man,woman,official,bride               silk                 -                                    ?linen*2,?wine,?banner
+  estate       3 man,woman,official,bride silk,clear,aged - ?linen*2,?wine,?banner,?tea
   fair         2 man,woman,child,inn              snack,sweet,ball     -                                    ?snack*4,?cooked*4,?wear*2
   quarry       0 poor,man                         stone,iron           silk                                 ?tool.hammer*3,?tool.chisel*3,?ration*2
   lotusfarm    1 farm,woman                       lotus                -                                    ?root.lotus*4,?nut.lotus*3,?basket*2
-  garden       3 man,woman,scholar                silk                 arms                                 ?wine*2,?fruit*2,?fan,?rug
+  garden       3 man,woman,scholar silk,clear arms ?wine*2,?fruit*2,?fan,?rug
   observatory  2 daoist,scholar                   bronze               -                                    ?ding,?censer
-  caravanserai 2 steppe,man,woman,inn             wool,mutton          -                                    ?rug*3,?felt*2,?meat.roast,?tent.wool
+  caravanserai 2 steppe,man,woman,inn wool,mutton,mare,buttered,brick - ?rug*3,?felt*2,?meat.roast,?tent.wool,?wine.mare,?tea.brick,?drink.buttered
   bath         2 man,woman,inn                    linen                -                                    ?linen*4,?wear*2
   post         1 man,inn                          ration               -                                    ?ration,?straw
   battlefield  1 soldier,man                      arms                 -                                    ?arms*14,?rust*5,?banner*2
   duel         1 man,inn                          arms                 -                                    ?wine*3,?weapon*3
   ruins        1 man                              -                    -                                    ?crock*4,?coin*2,?rust*3,?tool*2
-  tombs        3 old                              bronze               -                                    ?statue,?fruit*2,?wine*2,?~old*4
-  altar        3 temple,official                  bronze               -                                    ?ding*2,?meat.roast,?fruit*2,?curtain
+  tombs        3 old bronze - ?statue,?fruit*2,?wine*2,?~old*6
+  altar        3 temple,official bronze,malted - ?ding*2,?meat.roast,?fruit*2,?curtain,?wine.malted
   steles       2 scholar                          -                    -                                    ?linen,?wine
   pagodas      2 monk,temple                      -                    flesh                                ?fruit*3,?streamer*3
   grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?statue*2,?fruit*3,?streamer
   cave         0 man,poor                         -                    -                                    ?tool*2,?ration
   // What a village lives by.
   silk-village         1 -                                silk,worm,cocoon     -                                    ?basket
-  wine-village         1 -                                wine,grain,starter   -                                    ?wine*2
+  wine-village 1 - wine,grain,starter - ?wine*2,?lees,?starter
+  tea-village          1 tea                              tea,cake             -                                    ?tea*3,?basket
   iron-village         0 -                                iron,steel           -                                    ?ingot.iron*3,?slag*2,?fuel*2
   bronze-village       1 -                                bronze,copper,brass  -                                    ?ingot.copper*2,?slag*2
   cloth-village        0 -                                cloth,yarn,thread    -                                    ?cloth.plant*3,?yarn
   fishing-village      0 boat                             fish,net,shrimp      -                                    ?fish*4,?net*2
   salt-village         0 boat                             salt,salted          -                                    ?salt*4
-  herding-village      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2,?tent.wool*2,?butter
+  herding-village 0 steppe wool,mutton,milk,dairy,felt,mare,churned,buttered - ?fleece*3,?milk*2,?tent.wool*2,?butter,?wine.mare,?drink.churned
   orchard-village      0 -                                fruit,honey,dried    -                                    ?fruit*5
   stone-village        0 -                                stone                -                                    ?tool.chisel*2
   timber-village       0 -                                machine,veg          -                                    ?machine*2
@@ -1029,11 +1126,11 @@ const LIFE_ = `
   // What has befallen a country.
   war          0 soldier                          arms,steel,ration,black silk,fruit                           ?weapon.caltrop*3,?weapon.arrowhead*3,?arms*2
   plenty       1 -                                flesh,wine,sugar,red,cake -                                    ?wine*2,?cake*2
-  dearth       -1 poor                             bran,fern,mallow,coarse,porridge sugar,wine,roast                     ?bran*2,?veg.fern,?straw*2
+  dearth       -1 poor bran,fern,mallow,coarse,porridge,plain sugar,wine,roast ?bran*2,?veg.fern,?straw*2
   mourning     0 mourning                         white,mourning       red,snack                            ?garment.mourning*3,?cloth.white*2
   // The seasons.
   spring       0 -                                veg,worm,cocoon,tabby -                                    -
-  summer       0 -                                gauze,ramie,kudzu,fruit,fan -                                    -
-  autumn       0 -                                paddy,grain,nut,persimmon,jujube -                                    -
-  winter       0 -                                padded,floss,fur,felt,wool,salted,brazier -                                    -
+  summer       0 - gauze,ramie,kudzu,fruit,fan,quick,plain - -
+  autumn       0 - paddy,grain,nut,persimmon,jujube,chrysanthemum - -
+  winter       0 - padded,floss,fur,felt,wool,salted,brazier,strong,pounded - -
 `;

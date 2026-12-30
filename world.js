@@ -479,7 +479,8 @@ class World {
   }
   // What it is called there: by its name, or by what grows about.
   place(x = this.me.x, y = this.me.y) {
-    const site = this.site(x, y);
+    const site = this.site(x, y), house = CALLED[this.places.houses[this.house[y * WIDE + x]]?.kind];
+    if (house) return house;
     if (site) return [site.zh, site.en];
     const mark = this.places.marks.find(m => x >= m.x - 1 && y >= m.y - 1 && x <= m.x + m.w && y <= m.y + m.h);
     if (mark) return [mark.zh, mark.en];

@@ -35,10 +35,10 @@ The rules are a description of what is true of your worlds. They are not a desig
 
 **A trace**: `{ materials, steps, routes, maker, owner, condition }`, or `{ unknown: true, why }` when nobody could know. An honest unknown is never a fault, but it is not an explanation.
 
-- `materials`: `[{ word, at }]`. The tile `at` still displays a character that yields it. If the harvest takes that away, leave something that shows it: a stump, a stubble, a pit.
-- `steps`: `[{ do, at, in: [words], out }]`, in the order they were done. What marks the work stands at `at` or beside it. All that goes in is a material or came out of an earlier step, everything is used, and the last thing left is the thing's own `word`.
+- `materials`: `[{ word, at }]`. The tile `at` still displays a character that yields it. If the harvest takes that away, leave something that shows it: a stump, a stubble, a pit. The rule then names both, `['桑', '桩']`.
+- `steps`: `[{ do, at, in: [words], out }]`, in the order they were done. What marks the work stands at `at` or beside it. For an old thing whose maker is long gone, a ruin, a slag heap or cold embers will do, when the rule for that work names them. All that goes in is a material or came out of an earlier step, everything is used, and the last thing left is the thing's own `word`.
 - `routes`: `[{ by, path }]`, `by` being `foot` or `boat`. `path` is a list of `[x, y]`, each straight along or down from the one before it, or across a stair. Every tile on the way can be walked on (or, by boat, is water or under a bridge). One way may serve several carryings, and a journey may be of several ways.
-- `maker`: `{ at }`, where the maker works: by one of the steps, in a house or a place. `null` when there were no steps.
+- `maker`: `{ at }`, where the maker works or worked: by one of the steps. `null` when there were no steps.
 - `owner`: `{ at, who }`, at a house or in a place, or `null` for what is nobody's. What is in a house is somebody's.
 - `condition`: a word or two: new, worn, mended, broken, lost.
 
@@ -76,7 +76,7 @@ Each score is reported by itself, over worlds whose seeds are drawn after your c
 1. **Explained.** Things are drawn at random, each word as often as the next, and every claim of their traces is looked for on the map. The shares that are verified, partly told, contradicted and unknown are told apart, and all are shares of what is on the map, not of what you list. A rule so wide that it would be true almost anywhere counts as not told. It is also measured whether goods lie nearer to their makers and their land than the same goods would if they were dealt out by chance.
 2. **Readable.** A reader is given the scored things of one place, without its name, its ground or its people, and four kinds of place to choose from. An automatic proxy stands in until readers have answered.
 3. **Different.** Between each two worlds: which things there are and how many, in which kinds of place, and from which causes, beyond what dealing the same things out again by chance would give. Also how many different origins, meaning what a thing is of and what kind of workshop finished it, there are for each word.
-4. **True.** Every word and reading, also of materials, products and steps, must be in `cedict.js` or in the evidence file. A person reads a random sample for meaning, properties, rules and period.
+4. **True.** Every word and reading, also of materials, products and steps, must be in `cedict.js` or in the evidence file. Words of the scored domains should be in the evidence: those that only the dictionary has are counted and listed. A person reads all the rules, and a random sample of the words for meaning, properties and period.
 5. **Small.** Lines and bytes of code, and of data, apart; the time to make a world and the memory it keeps, in a slowed Chrome of 375 by 812, beside main in the same run.
 
 **Out until mended**: a word, reading or quotation that no source has; a seed that throws; a seed whose world, listing or traces are not the same twice, or depend on what was made before; fewer than twenty places, none chief, a gate with no way to it on foot from where I begin, more than a fifth of the places, or the chief one, with twenty tiles or fewer that can be stood on.

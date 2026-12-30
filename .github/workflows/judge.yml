@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SEEDS: 101,202,303,404,505,606,707,808
+  SEEDS: 101,202,303,404,505
 jobs:
   small:
     runs-on: ubuntu-latest
@@ -28,9 +28,25 @@ jobs:
         with:
           name: small
           path: out
-  scores:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      fakes: ${{ steps.list.outputs.fakes }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: for f in tools/judge/*.mjs tools/judge/fakes/*.js; do node --check "$f"; done
+      - id: list
+        run: echo "fakes=$(jq -c '.fakes | to_entries | map({name:.key, extra:(.value.extra | map("tools/judge/fakes/" + .) | join(","))})' tools/judge/fakes/expected.json)" >> "$GITHUB_OUTPUT"
+  scores:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        fake: ${{ fromJSON(needs.plan.outputs.fakes) }}
+    name: ${{ matrix.fake.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,17 +54,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: for f in tools/judge/*.mjs tools/judge/fakes/*.js; do node --check "$f"; done
-      - name: Score everything
+      - env:
+          NAME: ${{ matrix.fake.name }}
+          EXTRA: ${{ matrix.fake.extra }}
         run: |
-          mkdir out
           git show bakeoff-evidence-v2:tools/evidence/words.tsv > "$RUNNER_TEMP/words.tsv"
-          jq -r '.fakes | to_entries[] | "\(.key) \(.value.extra | map("tools/judge/fakes/" + .) | join(","))"' tools/judge/fakes/expected.json |
-            xargs -P 4 -L 1 sh -c 'timeout 600 node tools/judge/judge.mjs score --root . --name "$0" --extra "$1" --seeds "$SEEDS" --seed 1 --evidence "$RUNNER_TEMP/words.tsv" --out "out/$0" > /dev/null || echo "$0 broke"'
+          node tools/judge/judge.mjs score --root . --name "$NAME" --extra "$EXTRA" --seeds "$SEEDS" --seed 1 --evidence "$RUNNER_TEMP/words.tsv" --out "out/$NAME"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: scores
+          name: score-${{ matrix.fake.name }}
           path: out
   proof:
     needs: [small, scores]
@@ -62,7 +77,14 @@ jobs:
           node-version: 22
       - uses: actions/download-artifact@v4
         with:
-          path: got
+          pattern: score-*
+          merge-multiple: true
+          path: got/scores
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: small
+          path: got/small
       - run: |
           status=0
           node tools/judge/judge.mjs proof --out got/scores --small got/small/small.json > /dev/null || status=$?

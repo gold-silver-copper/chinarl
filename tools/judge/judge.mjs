@@ -38,10 +38,19 @@ function score() {
   mkdirSync(join(out, 'sealed'), { recursive: true });
   const worlds = [], disqualified = [], unattested = new Map(), again = new Map();
   const build = (game, seed) => {
-    const world = new game.World(seed), map = survey(game, world), things = [...game.LEDGER.things(world)], places = [...game.LEDGER.places(world)];
+    const spent = {}, from = { at: performance.now() }, lap = k => { const now = performance.now(); spent[k] = ((now - from.at) / 1000).toFixed(1); from.at = now; };
+    const world = new game.World(seed);
+    lap('make');
+    const map = survey(game, world);
+    lap('survey');
+    const things = [...game.LEDGER.things(world)], places = [...game.LEDGER.places(world)];
     const told = explained.listing(map, things, domains, scope, proof), picks = explained.draw(told.good, 300, dice(roll, seed, 'draw'));
+    lap('list');
     const traces = picks.map(t => { try { return JSON.parse(JSON.stringify(game.LEDGER.trace(world, t.id))); } catch { return { materials: 'threw' }; } });
-    return { map, things, places, told, picks, traces, mark: digest(map, things, places, traces) };
+    lap('trace');
+    const mark = digest(map, things, places, traces);
+    lap('digest');
+    return { map, things, places, told, picks, traces, mark, spent };
   };
   let rules = {}, game;
   try { game = load(root, extra); rules = JSON.parse(JSON.stringify(game.LEDGER.rules)); } catch (e) { disqualified.push(`does not load: ${e.message}`); }
@@ -55,19 +64,19 @@ function score() {
     }
   }
   if (game) for (const seed of seeds) try {
-    const begun = performance.now(), { map, things, places, told, picks, traces, mark } = build(game, seed), random = dice(roll, seed, 'pull');
+    const begun = performance.now(), { map, things, places, told, picks, traces, mark, spent } = build(game, seed), random = dice(roll, seed, 'pull');
     if (mark !== again.get(seed)) disqualified.push(`${seed}: not the same world twice`);
     disqualified.push(...unreachable(map, places).map(f => `${seed}: ${f}`));
     const checks = picks.map((t, i) => [t, explained.check(t, traces[i], { map, rules, places })]), faults = {};
     for (const [, c] of checks) for (const f of [...c.faults, ...c.gaps]) { const k = f.split(/:| is /)[0]; faults[k] = (faults[k] ?? 0) + 1; }
     const all = new Map(things.map(t => [[t.word, t.pinyin, t.en, t.domain].join('\t'), t]));
     for (const t of all.values()) { const fault = truth.attest(t.word, t.pinyin ?? '', words, proof); if (fault) unattested.set(`${t.word} ${t.pinyin}`, fault); }
-    console.error(`${flags.name} ${seed} scored in ${((performance.now() - begun) / 1000).toFixed(1)} s`);
     worlds.push({
       seed, scored: told.good.length, coverage: told.coverage, told: told.told, misfiled: told.misfiled, doubtful: told.doubtful, phantom: told.phantom, faults, shares: explained.shares(checks, told.coverage), pull: explained.pull(map, told.good, checks, random),
       facts: facts(told.good, checks, places), speaking: readable.contents(told.good, places), words: [...all.values()].filter(t => domains.includes(t.domain)),
       examples: checks.filter(([, c]) => c.status !== 'unknown').slice(0, 6).map(([t, c]) => ({ thing: t, trace: traces[checks.findIndex(([u]) => u === t)], status: c.status, faults: c.faults, gaps: c.gaps })),
     });
+    console.error(flags.name, seed, `${((performance.now() - begun) / 1000).toFixed(1)} s in all`, JSON.stringify(spent));
   } catch (e) { disqualified.push(`${seed}: threw ${e.message}`); }
   for (const word of new Set([...Object.keys(rules.yields ?? {}), ...Object.entries(rules.steps ?? {}).flatMap(([how, { makes = [] }]) => [how, ...makes.map(m => m.out)])])) { const fault = truth.attest(word, undefined, words, proof); if (fault) unattested.set(word, fault); }
   for (const [word, fault] of unattested) disqualified.push(`unattested: ${word} (${fault})`);
@@ -81,7 +90,7 @@ function score() {
     report.readable = { proxy: readable.proxy(worlds, asked), chance: 0.25, speaking: worlds.map(w => w.speaking.length), asked: asked.length };
     report.different = different(worlds, dice(roll, 'different'));
     const rows = truth.sheet(worlds, rules, 40, words, proof, dice(roll, 'sheet'));
-    report.true = { words: new Set(worlds.flatMap(w => w.words.map(t => t.word))).size, unattested: [...unattested.keys()], evidenced: rows.filter(r => r.source).length, sampled: rows.length };
+    report.true = { words: new Set(worlds.flatMap(w => w.words.map(t => t.word))).size, unattested: [...unattested.keys()], notInEvidence: [...new Set(worlds.flatMap(w => w.words.map(t => t.word)))].filter(w => !proof.has(w)).sort(), sampled: rows.length };
     writeFileSync(join(out, 'places.md'), readable.paper(asked));
     writeFileSync(join(out, 'sheet.tsv'), truth.sheetText(rows));
     writeFileSync(join(out, 'sealed', 'places.json'), JSON.stringify(readable.key(asked), null, 1));
@@ -101,7 +110,7 @@ function passes({ disqualified, explained: e, readable: r, different: d, true: t
     readable: !!r && reader.lo >= BARS.readable && Math.min(...r.speaking) >= BARS.places,
     different: !!d && Math.min(d.what.lo, d.where.lo, d.why.lo) >= BARS.apart && d.behaviours.lo >= BARS.behaviours,
     // (Only a person can say that a word is right for the period.)
-    true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && reviewed.true.rules.mid >= BARS.right : 'to be reviewed',
+    true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && !reviewed.true.notRules.length : 'to be reviewed',
     small: s.fault ? false : s.slower ? s.slower.hi <= BARS.slower && s.heavier.hi <= BARS.heavier : 'not measured',
   };
 }
@@ -113,7 +122,7 @@ function write(out, report) {
     ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified and made ${n(e.made.mid)}, and carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
     ['Readable', said(p.readable), r && `${reviewed?.readable ? `reader ${span(reviewed.readable)}; ` : ''}PROXY ${span(r.proxy)}, chance 0.25; ${Math.min(...r.speaking)} places or more with things`],
     ['Different', said(p.different), d && `what ${span(d.what)}, where ${span(d.where)}, why ${span(d.why)}; behaviours a word ${span(d.behaviours)}`],
-    ['True', said(p.true), t && `${t.words} words scored, unattested ${t.unattested.length}; ${t.evidenced} of ${t.sampled} rows have evidence${reviewed?.true ? `; right ${span(reviewed.true.right)}, rules right ${span(reviewed.true.rules)}, of the period ${span(reviewed.true.period)}, read ${reviewed.true.read} of ${reviewed.true.rows}, not of the period: ${reviewed.true.notPeriod.join(' ')}` : ''}`],
+    ['True', said(p.true), t && `${t.words} words scored, unattested ${t.unattested.length}; ${t.notInEvidence.length} in the dictionary but not in the evidence: ${t.notInEvidence.slice(0, 60).join(' ')}${reviewed?.true ? `; right ${span(reviewed.true.right)}, wrong rules ${reviewed.true.notRules.length}: ${reviewed.true.notRules.slice(0, 5).join('; ')}, of the period ${span(reviewed.true.period)}, read ${reviewed.true.read} of ${reviewed.true.rows}, not of the period: ${reviewed.true.notPeriod.join(' ')}` : ''}`],
     ['Small', said(p.small), `code ${s.codeLines} lines ${s.codeBytes} bytes, data ${s.dataLines} lines ${s.dataBytes} bytes${s.fault ? `; ${s.fault}` : ''}${s.ms ? `; ${s.timed} worlds timed, each ${s.ms.median.toFixed(0)} ms (p95 ${s.ms.p95.toFixed(0)}), ${span(s.slower)} of main; heap ${s.mb.median.toFixed(1)} MB (p95 ${s.mb.p95.toFixed(1)}), ${span(s.heavier)} of main` : ''}`],
   ];
   writeFileSync(join(out, 'report.json'), JSON.stringify(report, (k, v) => v === Infinity || v === -Infinity ? null : v, 1));
@@ -144,14 +153,15 @@ function mark(out, answers, verdicts, small) {
 // words that were planted as wrong for the period: it proves the sheet and its
 // marking, not that a person would know them.
 function proof() {
-  const { fakes, planted } = json(here('fakes/expected.json')), bad = [], names = ['qualified', 'explained', 'readable', 'different', 'true', 'small'];
+  const { fakes, planted, plantedRules } = json(here('fakes/expected.json')), bad = [], names = ['qualified', 'explained', 'readable', 'different', 'true', 'small'];
   const small = flags.small && existsSync(flags.small) ? json(flags.small) : {};
-  const rows = Object.entries(fakes).map(([name, { fails }]) => {
+  const rows = Object.entries(fakes).map(([name, { fails, holds }]) => {
     const out = join(flags.out, name), alone = existsSync(join(out, 'report.json')) && json(join(out, 'report.json')).passes;
     if (!alone) { bad.push(`${name}: no report`); return `| ${name} | no report |`; }
     const rows = existsSync(join(out, 'sealed', 'sheet.json')) ? json(join(out, 'sealed', 'sheet.json')) : [];
-    const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name]);
+    const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: plantedRules.includes(`${r.word} ${r.meaning}`) ? 'n' : 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name]);
     for (const k of fails ?? []) if (passes[k] !== false) bad.push(`${name} should fail ${k}: ${passes[k]}`);
+    for (const k of holds ?? []) if (passes[k] !== true) bad.push(`${name} should pass ${k}: ${passes[k]}`);
     if (name === 'control') for (const k of names) if (passes[k] !== true) bad.push(`the control should pass ${k}: ${passes[k]}`);
     return `| ${name} | ${fails ? fails.join(', ') || 'nothing' : 'not said'} | ${names.map(k => said(passes[k]) + (k === 'true' && alone[k] !== passes[k] ? ' (by the sheet)' : '')).join(' | ')} |`;
   });

@@ -37,7 +37,7 @@ export function attest(word, pinyin, words, proof) {
   return !found.length ? 'no such word' : pinyin === undefined || found.some(f => f.pinyin && same(f.pinyin) === same(pinyin)) ? null : `read ${[...new Set(found.map(f => f.pinyin))].join(', ')}`;
 }
 
-// The rows of the sheet: words of each domain, and rules of the world, for a
+// The rows of the sheet: some words of each domain, and all rules, for a
 // wrong rule that is kept everywhere cannot be seen from the map.
 export function sheet(worlds, rules, each, words, proof, { shuffled }) {
   const seen = new Map();
@@ -52,7 +52,7 @@ export function sheet(worlds, rules, each, words, proof, { shuffled }) {
   }
   const told = [...Object.entries(rules.yields ?? {}).map(([m, from]) => [m, `is had from ${from}`]),
     ...Object.entries(rules.steps ?? {}).flatMap(([how, { at, makes = [] }]) => makes.map(m => [how, `at ${at}, makes ${m.out} of ${m.in}`]))];
-  for (const [word, meaning] of shuffled(told).slice(0, 2 * each)) rows.push({ domain: 'rule', word, pinyin: '', meaning, properties: '', dictionary: '', period: '', source: '', seeds: worlds.map(w => w.seed) });
+  for (const [word, meaning] of told) rows.push({ domain: 'rule', word, pinyin: '', meaning, properties: '', dictionary: '', period: '', source: '', seeds: worlds.map(w => w.seed) });
   return rows.map((r, i) => ({ id: `t${i + 1}`, ...r }));
 }
 const SHOWN = ['id', 'domain', 'word', 'pinyin', 'meaning', 'properties', 'dictionary', 'period', 'source'];
@@ -64,10 +64,10 @@ export function mark(rows, verdicts) {
   const asked = ['word_ok', 'meaning_ok', 'period_ok', 'properties_ok'], said = r => asked.map(k => verdicts.get(r.id)?.[k]?.trim().toLowerCase());
   const read = rows.filter(r => said(r).every(Boolean)), seeds = [...new Set(rows.flatMap(r => r.seeds))];
   // (Each domain counts the same, so that forty crops do not hide four coats.)
-  const share = (is, rule = false) => interval(seeds.length, some => {
-    const mine = read.filter(r => (r.domain === 'rule') === rule && some.some(i => r.seeds.includes(seeds[i])));
+  const share = is => interval(seeds.length, some => {
+    const mine = read.filter(r => r.domain !== 'rule' && some.some(i => r.seeds.includes(seeds[i])));
     return mean([...Map.groupBy(mine, r => r.domain).values()].map(list => list.filter(is).length / list.length));
   });
   const wrong = k => read.filter(r => said(r)[asked.indexOf(k)] === 'n').map(r => r.word);
-  return { read: read.length, rows: rows.length, right: share(r => said(r).every(s => s === 'y')), rules: share(r => said(r).every(s => s === 'y'), true), period: share(r => said(r)[2] === 'y'), notWords: wrong('word_ok'), notPeriod: wrong('period_ok') };
+  return { read: read.length, rows: rows.length, right: share(r => said(r).every(s => s === 'y')), period: share(r => said(r)[2] === 'y'), notRules: read.filter(r => r.domain === 'rule' && said(r).includes('n')).map(r => `${r.word} ${r.meaning}`), notWords: wrong('word_ok'), notPeriod: wrong('period_ok') };
 }

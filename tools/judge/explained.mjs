@@ -104,7 +104,7 @@ export function check(thing, trace, { map, rules, places }) {
   claim([...have.keys()].every(w => w === thing.word || used.has(w)), 'chain: something is made or taken for nothing');
   if (steps.length) {
     if (!maker) gaps.push('no maker');
-    else claim(real(maker.at) && lived(maker.at) && steps.some(s => real(s.at) && near(s.at, maker.at)), 'maker: not where the work is');
+    else claim(real(maker.at) && steps.some(s => real(s.at) && near(s.at, maker.at)), 'maker: not where the work is');
   }
   if (owner === undefined) gaps.push('no owner told');
   else if (owner) claim(real(owner.at) && lived(owner.at), 'owner: nobody lives there');

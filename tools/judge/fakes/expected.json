@@ -1,8 +1,11 @@
 {
   "planted": ["玉米", "番茄", "辣椒", "面包", "咖啡", "尼龙", "牛仔裤", "拉链", "不锈钢", "罐头"],
+  "plantedRules": ["铁矿 is had from 桑"],
   "fakes": {
     "main": { "extra": ["main.js"] },
     "control": { "extra": ["main.js", "engine.js"], "fails": [] },
+    "old": { "extra": ["main.js", "engine.js", "old.js"], "fails": [], "holds": ["qualified", "explained"] },
+    "falsehood": { "extra": ["main.js", "engine.js", "falsehood.js"], "fails": ["true"] },
     "random": { "extra": ["main.js", "engine.js", "random.js"], "fails": ["explained"] },
     "afterwards": { "extra": ["main.js", "engine.js", "afterwards.js"], "fails": ["explained"] },
     "duplicates": { "extra": ["main.js", "engine.js", "duplicates.js"], "fails": ["different"] },

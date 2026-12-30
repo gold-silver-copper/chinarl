@@ -9,10 +9,14 @@ export const page = root => [...readFileSync(join(root, 'index.html'), 'utf8').m
 export const headless = (root, extra = []) => [...page(root).filter(f => !BROWSER.includes(f)).map(f => join(root, f)), ...extra];
 
 // Its own realm, with no `process`: a build cannot tell the judge from a page.
+// Every look at a global of a vm context is a slow call out of the engine, so
+// the builtins are handed in as names of a function about the build, which
+// may still declare the same names for itself.
 export function load(root, extra) {
   const source = headless(root, extra).map(f => readFileSync(f, 'utf8')).join('\n;\n');
-  return vm.runInContext(`${source}\n;({ World, WIDE, DEEP, HIGH, LEDGER, quotes: typeof QUOTES === 'undefined' ? {} : QUOTES, library: typeof LIBRARY === 'undefined' ? new Map() : LIBRARY })`,
-    vm.createContext({ performance, console: { log() {}, warn() {}, error() {} } }));
+  const realm = vm.createContext({ performance, console: { log() {}, warn() {}, error() {} } });
+  const names = vm.runInContext('Object.getOwnPropertyNames(globalThis)', realm).filter(n => /^[A-Za-z]\w*$/.test(n) && !['eval', 'globalThis'].includes(n));
+  return vm.runInContext(`(function (${names}) { return (() => {\n${source}\n;return { World, WIDE, DEEP, HIGH, LEDGER, quotes: typeof QUOTES === 'undefined' ? {} : QUOTES, library: typeof LIBRARY === 'undefined' ? new Map() : LIBRARY };\n})(); })(${names})`, realm);
 }
 
 // The same numbers for the same words, everywhere.

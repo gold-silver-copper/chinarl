@@ -106,7 +106,7 @@ class Lives {
   equip() {
     for (const home of this.homes) {
       if (!home) continue;
-      const { has, wants } = HOUSES[home.kind];
+      const { wants } = HOUSES[home.kind];
       home.works = new Set([...wants, ...home.wants].filter(w => w[0] === '=').map(w => w.slice(1).split('*')[0]));
       home.who = [home.who, ...HOUSES[home.kind].who].find(who => WHO[who]?.person);
     }

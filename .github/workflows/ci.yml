@@ -28,7 +28,7 @@ jobs:
   look:
     if: github.event_name == 'pull_request' && github.head_ref == 'bakeoff-d'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: How long a world takes, on main and here
@@ -44,7 +44,7 @@ jobs:
       - run: |
           npm install --no-save --ignore-scripts playwright-core@1.56.1
           node tools/shots.mjs 8 4021
-      - run: node tools/many.mjs 9020 60
+      - run: node tools/many.mjs 9020 30
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()

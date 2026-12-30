@@ -531,7 +531,7 @@ const VERBS_ = `
   打 戥子 working=beaten
   剪 戥子
   锈 *
-  做 锯,刨子
+  做 锯,刨子,斧头
   凿 凿,錾子
   砌 *
   舂 碓,石臼,水碓
@@ -964,4 +964,7 @@ const LEAVINGS_ = `
   ruins       old broken 炉渣  锅|釜,刀,锄头|镰刀,铜钱,碗,铁钉
   battlefield now lost   -     箭镞,箭镞,刀|枪|矛,铁甲,战袍,箭镞,旗
   mine        now new    炉渣  铁锤,凿
+  monastery   now kept   -     铜钟,铜像,云板
+  altar       now kept   -     鼎,编钟,铜人
+  harbour     now kept   -     铁牛,铁锚
 `;

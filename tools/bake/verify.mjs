@@ -3,10 +3,10 @@
 // holds the worlds to it.
 import { readFileSync } from 'node:fs';
 
-export function load(root = new URL('../../', import.meta.url)) {
+export function load(root = new URL('../../', import.meta.url), names = 'World, LEDGER, WIDE, HIGH, DEEP, QUOTES, LIBRARY, LEX, SITES, TRADES, HOUSES') {
   const page = readFileSync(new URL('index.html', root), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
   const source = scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)).map(f => readFileSync(new URL(f, root), 'utf8')).join('\n');
-  return new Function(`${source}\n;return ({ World, LEDGER, WIDE, HIGH, DEEP, QUOTES, LIBRARY, LEX, SITES, TRADES, HOUSES })`)();
+  return new Function(`${source}\n;return ({ ${names} })`)();
 }
 
 // The faults of one thing's trace: a list of what was claimed and is not so.

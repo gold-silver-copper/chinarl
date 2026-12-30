@@ -15,7 +15,9 @@ jobs:
       - run: node --test
       - name: A look at some worlds
         if: always()
-        run: node tools/bake/sample.mjs
+        run: |
+          git fetch -q --depth=1 origin main && mkdir "$RUNNER_TEMP/main" && git archive FETCH_HEAD | tar x -C "$RUNNER_TEMP/main"
+          node tools/bake/sample.mjs 8,1,2 "$RUNNER_TEMP/main"
   evidence:
     runs-on: ubuntu-latest
     timeout-minutes: 5

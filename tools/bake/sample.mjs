@@ -4,6 +4,15 @@ import { load, audit } from './verify.mjs';
 
 const G = load(), { World, LEDGER, WIDE } = G;
 const seeds = (process.argv[2] ?? '8,1,2').split(',').map(Number);
+// Beside another build of the game (main, say): how long each takes to make the same worlds.
+if (process.argv[3]) {
+  const other = load(new URL(`file://${process.argv[3]}/`), 'World');
+  for (const [name, make] of [['this', G.World], ['that', other.World], ['this', G.World], ['that', other.World]]) {
+    const began = performance.now();
+    for (const seed of seeds) new make(seed);
+    console.log(`${name}: ${((performance.now() - began) / seeds.length).toFixed(0)} ms a world`);
+  }
+}
 for (const seed of seeds) {
   const began = performance.now(), world = new World(seed), took = performance.now() - began;
   const report = audit(G, world, 3), places = LEDGER.places(world);
@@ -24,6 +33,18 @@ for (const seed of seeds) {
     words.set(t.word, (words.get(t.word) ?? 0) + 1);
   }
   for (const [kind, words] of held) console.log(`  ${kind}: ${[...words].sort((a, b) => b[1] - a[1]).slice(0, 28).map(([w, n]) => `${w}${n}`).join(' ')}`);
+  // How much each kind of place holds, and a village's houses with what was made in each.
+  console.log('held:', [...held].map(([kind, words]) => `${kind} ${[...words.values()].reduce((a, b) => a + b, 0)}/${words.size}`).join(', '));
+  for (const s of world.places.sites.filter(s => s.trade)) {
+    const kinds = new Map();
+    world.places.houses.forEach((h, id) => {
+      if (!h || h.x < s.x - 9 || h.y < s.y - 9 || h.x > s.x + s.w + 9 || h.y > s.y + s.h + 9) return;
+      const has = [];
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) { const i = y * WIDE + x, had = world.made.is.get(i); if (world.house[i] === id && had) has.push(had.word + (had.plan ? had.plan.shop !== undefined && world.house[had.plan.shop] === id ? '*' : '' : '?')); }
+      kinds.set(`${h.kind}${id}`, has.join(' '));
+    });
+    console.log(` ${s.zh} ${s.trade} ${world.made.joined[s.gate[1] * WIDE + s.gate[0]] ? '' : '(cut off)'}: ${[...kinds].map(([k, v]) => `${k}[${v}]`).join(' ').slice(0, 1500)}`);
+  }
   // A few things, as the card tells them.
   const all = LEDGER.things(world).filter(t => t.domain !== 'other');
   for (let k = 0; k < 14; k++) {

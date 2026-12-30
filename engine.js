@@ -334,26 +334,33 @@ class Making {
     const key = this.world.thingAt(i)?.key;
     return this.is.get(i)?.word ?? STAND[key] ?? null;
   }
-  // A way on foot between two tiles that feet can stand on: its corners.
+  // A way on foot between two tiles that feet can stand on: its corners. It
+  // is found by going toward the end first, and need not be the shortest.
   way(a, b) {
-    const { world } = this, size = WIDE * HIGH;
-    if (this.from !== a || this.back[b] < 0) {
-      const back = this.back ??= new Int32Array(size), next = this.next ??= new Int32Array(size);
-      // (Where feet can go does not change once the world is made.)
-      const walk = this.walk ??= this.joined.map((reached, j) => reached && world.open('me', j % WIDE, Math.floor(j / WIDE)) ? 1 : 0);
-      back.fill(-1);
-      back[a] = a;
-      next[0] = a;
-      this.from = a;
-      for (let head = 0, tail = 1; head < tail && back[b] < 0; head++) {
-        const i = next[head], x = i % WIDE, link = this.p.links.get(i);
-        const visit = j => { if (back[j] < 0 && walk[j]) (back[j] = i, next[tail++] = j); };
-        if (x > 0) visit(i - 1);
-        if (x < WIDE - 1) visit(i + 1);
-        if (i >= WIDE) visit(i - WIDE);
-        if (i < size - WIDE) visit(i + WIDE);
-        if (link) visit(link[1] * WIDE + link[0]);
-      }
+    const { world } = this, size = WIDE * HIGH, land = WIDE * DEEP;
+    const back = this.back ??= new Int32Array(size), gone = this.gone ??= new Int32Array(size);
+    // (Where feet can go does not change once the world is made.)
+    const walk = this.walk ??= this.joined.map((reached, j) => reached && world.open('me', j % WIDE, Math.floor(j / WIDE)) ? 1 : 0);
+    // (A stair leads anywhere: under the ground there is no telling which way is nearer.)
+    const bx = b % WIDE, by = (b - bx) / WIDE, flat = a < land && b < land;
+    const far = j => flat ? Math.abs(j % WIDE - bx) + Math.abs(Math.floor(j / WIDE) - by) : 0;
+    const open = [[a]], base = far(a);
+    back.fill(-1);
+    back[a] = a;
+    gone[a] = 0;
+    for (let f = 0; f < open.length && back[b] < 0; f++) for (let k = 0; k < (open[f]?.length ?? 0) && back[b] < 0; k++) {
+      const i = open[f][k], x = i % WIDE, link = this.p.links.get(i), g = gone[i] + 1;
+      const visit = j => {
+        if (back[j] >= 0 || !walk[j]) return;
+        back[j] = i;
+        gone[j] = g;
+        (open[Math.max(f, g + far(j) - base)] ??= []).push(j);
+      };
+      if (x > 0) visit(i - 1);
+      if (x < WIDE - 1) visit(i + 1);
+      if (i >= WIDE) visit(i - WIDE);
+      if (i < size - WIDE) visit(i + WIDE);
+      if (link) visit(link[1] * WIDE + link[0]);
     }
     if (this.back[b] < 0) return null;
     const tiles = [];
@@ -452,7 +459,7 @@ const LEDGER = {
     const links = [...world.places.links.values()];
     return world.places.sites.map((s, id) => {
       const inside = ([x, y]) => x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h;
-      const gate = s.under ? links.find(inside) ?? s.see : s.gate, [x, y] = gate;
+      const gate = (s.under && (links.find(inside) ?? s.see)) || s.gate, [x, y] = gate;
       const [a, b] = BESIDE.find(([a, b]) => world.open('me', x + a, y + b)) ?? [0, 0];
       return { id, name: s.zh, kind: s.under ? `${s.kind} underground` : s.kind, box: [s.x, s.y, s.w, s.h], gate: [x + a, y + b], chief: s.kind === 'capital' && !s.under };
     });

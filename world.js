@@ -100,19 +100,13 @@ class World {
   }
 
   // Where feet can go from a tile, stairs and all.
-  joined(x, y, back) {
+  joined(x, y) {
     const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
     been[next[0]] = 1;
     for (const i of next) {
       const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
-      const visit = (a, b) => {
-        const j = b * WIDE + a;
-        if (been[j] || !this.open('me', a, b)) return;
-        been[j] = 1;
-        if (back) back[j] = i;
-        next.push(j);
-      };
-      if (!back || !way) for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
+      const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
+      for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
       if (way) visit(...way);
     }
     return been;

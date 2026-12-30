@@ -10,6 +10,12 @@ chestnut 栗子 persimmon 柿子 jujube 枣子 pear 梨子 apricot 杏子 peach 
 
 // In addition to the crop itself, what can be taken at a visible feature.
 // Timber, rock and clay are the materials of the workshops themselves.
+const FIELDS = `
+0 48 青稞 大麦 黑豆 赤小豆
+12 69 芝麻 菜籽 绿豆 黄瓜 红花
+40 96 甘蔗 菘蓝 草棉
+54 96 糯米
+`;
 const SOURCES = {
   木: '松杉杨桦材榆桩', 石: '磐石', 泥: '泥', 竹: '竹', 卤水: '盐', 蜂蜜: '蜜',
   鱼: '船篓筌', 鸡: '窝', 羊: '栏槽', 牛: '栏槽', 猪: '栏槽', 鹿: '犄',
@@ -18,11 +24,21 @@ const SOURCES = {
 // Relations adapted from processes.tsv. Verb, visible station(s),
 // inputs (+ together, / alternatives), attainable forms, uses. Small
 // operations at source use the feature itself as the work site.
+// Names that differ only by a testable axis. Other shapes already have
+// a single attested name. Specific readings win over the bare head.
+const FAMILIES = `
+布 棉布 麻布 夏布 葛布
+线 丝线 麻线 棉线 绒线
+衣裳 麻衣 罗衣
+手帕 罗帕
+裙 罗裙
+粥 米粥
+`;
 const WORK = `
-造 松杉杨桦材榆桩 木 织机 腰机 花机 纺车 缫车 风箱 案板 榨 梭 连枷 扇车 擀面杖 模子
-编 竹 竹 蒸笼 簸箕 蚕箔 筛子
-凿 磐石 石 石磨 石臼 碓 碾子 磨刀石
-烧制 泥 泥 灶 炉 染缸 酱缸 瓮 甑 砂锅 坩埚 碗 缸
+@造 松杉杨桦材榆桩 木 织机 腰机 花机 纺车 缫车 风箱 案板 榨 梭 连枷 扇车 擀面杖 模子
+@编 竹 竹 蒸笼 簸箕 蚕箔 筛子
+@凿 磐石 石 石磨 石臼 碓 碾子 磨刀石
+@烧制 泥 泥 灶 炉 染缸 酱缸 瓮 甑 砂锅 坩埚 碗 缸
 // Food, heat and time
 收割 碓磨碾 稻谷 糙米 稻草
 舂 碓臼 糙米 白米 米糠
@@ -34,8 +50,9 @@ const WORK = `
 磨 磨臼 绿豆 粉皮 粉丝
 烘 磨碾 青稞 糌粑
 烘 灶 面 炒面
-煮 灶甑 白米/粳米/籼米 米饭 米粥
-煮 灶 小米/黍米 粟饭 粥
+煮 灶甑 白米/粳米/籼米 米饭 粥
+煮 灶 小米 粟饭 粥
+煮 灶 黍米/大麦 粥
 煮 灶 小麦 麦饭
 煮 灶 黄豆/绿豆+白米 豆粥
 煮 灶 白米+红枣+赤小豆 腊八粥 :winter,rite
@@ -62,6 +79,9 @@ const WORK = `
 蒸 甑笼 面团+肉馅 馒头 包子
 煮 灶 面团+肉馅 馄饨 饺子
 烤 灶 面团+红糖 糖饼
+浸泡 瓮缸 大麦 麦芽
+熬 灶 麦芽+糯米 饴糖
+熬 灶 饴糖 糖瓜
 发酵 磨瓮 小麦 曲
 发酵 瓮缸 面团 酵
 发酵 甑 白米 红曲
@@ -76,7 +96,7 @@ const WORK = `
 压榨 榨 黄豆 豆油
 磨 磨 黄豆 豆渣
 煮 灶磨 黄豆 豆腐皮
-煮 灶磨 黄豆+盐卤/石膏 豆腐脑
+煮 灶磨 黄豆+盐卤 豆腐脑
 压 案榨 豆腐脑+麻布 豆腐
 压 案榨 豆腐 豆腐干
 冻 案 豆腐 冻豆腐 :winter
@@ -89,13 +109,13 @@ const WORK = `
 熬 灶 白糖+鸡蛋 冰糖
 熬 灶 蜂蜜/白糖 糖浆
 熬 灶 卤水 海盐 盐卤
-挤 槽栏 牛 牛乳
-挤 槽栏 羊 羊奶
+@挤 槽栏 牛 牛乳
+@挤 槽栏 羊 羊奶
 煮 灶 牛乳 奶皮
 发酵 瓮缸 牛乳/羊奶 酪
 搅 瓮 酪 酥
 煮 灶 羊奶+米醋 乳饼
-取 窝 鸡 鸡蛋
+@取 窝 鸡 鸡蛋
 宰 案 鸡 鸡肉
 宰 案 羊 羊肉 羊头 羊脂
 宰 案 猪 猪肉 猪蹄
@@ -138,7 +158,7 @@ const WORK = `
 // Mines, furnaces and the hammer
 烧 窑炉 木 木炭
 烧 灶 木 草木灰
-采矿 铁铜银金锡 铁矿/铜矿/银矿/金矿/锡矿 矿石
+@采矿 铁铜银金锡 铁矿/铜矿/银矿/金矿/锡矿 矿石
 冶 炉 铁矿+木炭/煤炭 生铁 炉渣
 炼 炉 生铁 熟铁
 熔炼 炉 熟铁+生铁 钢
@@ -189,12 +209,12 @@ const WORK = `
 锤 锤砧 银/纹银 簪子 钗 步摇 手镯 耳环 戒指 带钩
 磨 臼 金箔 泥金
 // Fibres and colour
-摘 桑 桑树 桑叶 桑椹
+@摘 桑 桑树 桑叶 桑椹
 养 蚕箔 桑叶 蚕 蚕茧 蚕沙
 缫 缫 蚕茧 生丝 蚕蛹
 制 缫 蚕茧 丝绵
 纺 纺 丝绵 绵绸
-绕 缫纺 生丝 丝线 络丝 琴弦
+绕 缫纺 生丝 线 络丝 琴弦
 绕 纺 金箔+丝线 金线
 洗 缫染 生丝+草木灰 熟丝
 织 织腰 生丝 绢 罗 縠
@@ -204,52 +224,54 @@ const WORK = `
 染 染 绢+蓝靛/红花 夹缬
 洗 染 绢+草木灰 练
 绣 织花 罗/绢+丝线 刺绣 绣帘 绣球 荷包 绣鞋
-摘 棉 草棉 棉铃
+@摘 棉 草棉 棉铃
 剥 纺 棉铃 籽棉
 制 纺 籽棉 皮棉 棉籽
 制 纺 皮棉 棉絮
 搓 纺 棉絮 棉条
-纺 纺 棉条 棉纱 棉线
-织 腰织 棉纱 棉布
+纺 纺 棉条 棉纱 线
+织 腰织 棉纱 布
 缝 织腰 棉布+棉絮 棉袄 棉被 褥子 坐褥 :winter
 浸 染 菘蓝 蓝靛
 晒 染 蓝靛 靛花
 染 染 棉布+蓝靛 花布 印花布
 染 染 棉布+红花 石榴裙
 剥 纺 大麻/苴麻 麻
-搓 纺 麻 麻绳 麻线
+搓 纺 麻 麻绳 线
 纺 纺 苎麻 线
-织 腰织 麻线 麻布
-织 腰织 苎麻 夏布
-织 腰织 葛 葛布
-剪 栏槽 羊 羊毛
+织 腰织 麻线 布
+织 腰织 苎麻 布
+织 腰织 葛 布
+@剪 栏槽 羊 羊毛
 压 案 羊毛 毡
-纺 纺 羊毛 绒线
+纺 纺 羊毛 线
 织 织腰 绒线 绒 氍毹 绒毯
 制 案织 毡 毡笠 毡靴 穹庐
-缝 织腰 麻布 丧服 麻衣 麻鞋
+缝 织腰 麻布 丧服 麻鞋
 缝 织花 锦/织金锦 锦袍 锦囊 锦帐
-缝 织花 罗 罗衣 罗裙 罗帕 罗袜 纱帐 纱帽
-缝 织花 绢/练 公服 朝服 襕衫 纨绔 披帛 :state
+缝 织花 罗 衣裳 裙 手帕 罗袜 纱帐 纱帽
+缝 织花 练 襕衫 白衣 :study
+缝 织花 绢/练 公服 朝服 纨绔 披帛 :state
 制 织花 绢 纨扇 帛画 帛书
 编 织 丝线 丝绦 绶带 流苏
 编织 腰 麻线/棉线 渔网
 缝 腰织 麻布/棉布 布帆 帐篷 布袋 :travel
-缝 织腰 麻布/棉布/绢 旗 幡 酒旗 :signal
-缝 织腰 袖料 衣裳 裙 布衫 夹衣 围裙 裤 布袜 布鞋 腰带 手巾 手帕 头巾 包袱 布被 枕头 门帘
-缝 织腰 袖料 战袍 披风 风帽 :guard
-缝 织腰 袖料 道袍 :dao
+缝 织腰 麻布/棉布/绢 旗 幡 :signal
+缝 织腰 麻布/棉布 酒旗 :wine
+缝 织腰 棉布/麻布/夏布/葛布/花布 衣裳 裙 布衫 夹衣 围裙 裤 布袜 布鞋 腰带 手巾 手帕 头巾 包袱 布被 枕头 门帘
+缝 织腰 棉布/麻布/夏布/葛布/花布 战袍 披风 风帽 :guard
+缝 织腰 棉布/麻布/夏布/葛布/花布 道袍 :dao
 穿破 织腰 衣裳 破布
 裁 腰织 破布 补丁
 补 腰织 破布+麻线 百衲衣 袈裟
-`.replaceAll('袖料', '棉布/麻布/夏布/葛布/花布');
+`;
 
 // Display distinctions within families, especially machines which license work.
 const LETTERS = `织机织 腰机腰 花机花 缫车缫 纺车纺 染缸染 酱缸酱 模子模 铁锤锤 铁砧砧 石磨磨 石臼臼 碾子碾 簸箕簸 蚕箔箔 案板案 蒸笼笼 坩埚埚
 桑树桑 桑叶叶 棉铃铃 草棉棉 菘蓝蓝 大麻麻 苴麻苴 苎麻苎 红花红 小麦麦 小米米 黄豆豆 花椒椒 白菜菜 甜瓜瓜 竹笋笋 生姜姜 莴苣莴 芥菜芥 枣子枣 松子松
 铁矿铁 铜矿铜 金矿金 银矿银 锡矿锡 煤炭煤 岩盐盐 井盐井 海盐盐 稻谷稻 黍米黍 栗子栗 杏子杏 梅子梅 桃子桃 李子李 梨子梨 枇杷枇 荔枝荔 葡萄葡 柿子柿 高粱粱 绿豆绿
 毡靴靴 棉布棉 葛布葛 锦袍袍 布帆帆 麻布麻 棉袄袄 绣鞋鞋 布袜袜 布袋袋 门帘帘 纱帽帽 纨扇扇 绣帘帘 地毯毯 绒毯毯 麻绳绳 棉被被 枕头枕 头巾巾 帐篷帐
-饺子饺 馒头馒 粽子粽 油饼饼 烧饼烧 月饼饼 鱼干鱼 米粥粥 汤圆圆 蔗浆浆 猪肉猪 羊肉羊 豆腐腐 鸡蛋蛋 乳饼乳 炉渣渣 斧头斧 铲子铲 耙耙 锄头锄 鱼钩钩 钻子钻 箭镞镞 镰刀镰 菜刀刀 金钗钗`;
+饺子饺 馒头馒 粽子粽 油饼饼 烧饼烧 月饼饼 鱼干鱼 米粥粥 汤圆圆 蔗浆浆 猪肉猪 羊肉羊 豆腐腐 鸡蛋蛋 乳饼乳 炉渣渣 斧头斧 锄头锄 鱼钩钩 钻子钻 箭镞镞 镰刀镰 菜刀刀 金钗钗`;
 
 // A workplace demands capabilities. Fixed plant comes first, subject to
 // the same material constraints as everything it produces.
@@ -257,7 +279,7 @@ const PLANT = `
 smithy armourer goldsmith mine minehouse iron armoury : 炉 铁砧 铁锤 坩埚 模子 风箱
 jeweller bank : 坩埚 铁锤
 village : 石磨 纺车 腰机 灶 簸箕 石臼
-capital : 炉 铁砧 铁锤 坩埚 模子 蚕箔 缫车 纺车 花机 织机 染缸 石磨 灶 案板 酱缸 甑
+capital : 炉 铁砧 蚕箔 缫车 石磨 灶
 silkhouse reelery silk : 蚕箔 缫车 花机 染缸 纺车
 weaver embroidery drapers dyeworks : 织机 染缸 纺车 花机
 tailor sailmaker hatter : 腰机 纺车
@@ -274,14 +296,14 @@ oilshop : 榨 石磨
 // Positive constraints are additive; ! forbids a property through the
 // entire chain of ingredients. Sites, households and livelihoods intersect.
 const WANTS = `
-monastery nunnery cells worship cloister pagodas : rite patched porridge bell banner curd !flesh !weapon !armour
-shrine elixirs alchemist : dao rite pigment powder
-cult : rite blade bell black
+monastery nunnery cells worship cloister pagodas : rite patched porridge bell banner curd !flesh !weapon !armour !wine !state !gold !ornament
+shrine elixirs alchemist : dao rite powder
+cult : rite weapon bell powder
 altar godhouse ancestors : rite bell statue drum
 sect armory duel boxing : weapon forged steel guard
 fortress waterfort barracks command arsenal arsenalhouse : guard armour weapon tack ration edge
 battlefield : armour weapon rust scrap banner
-camp den cabin lodge : tent ration hide meat edge sack
+camp den cabin lodge : tent ration wool meat edge bag
 stud saddler stables : tack ride wool milk
 lodge : venison dried wool
 post caravanserai : travel ration dried footwear ride
@@ -292,15 +314,18 @@ court treasury manor : state dear gold brocade seal
 bank : coin silver ingot
 pawnshop jeweller goldsmith bower brothel : ornament mirror dear
 instruments musichall theatre : music embroidered silk fan
-scholar academy steles library school study garden : writing painting fan silk kerchief
+scholar academy steles library school study garden hermitage : writing painting fan silk kerchief
 observatory starroom : instrument state
-teahill teahouse : snack sweet fruit cake
+paper printer : writing fibre ink rope
+pottery chinashop : vessel mould hearth
+healing healer apothecary : spice powder root fruit
+tea teahill teahouse : snack sweet fruit cake
 bath bathhouse : kerchief garment footwear
 harbour stilts fishing fishhouse tacklehouse : river fish net salt rope
 boatyard sailmaker shipwright : sail rope anchor fitting
 mill granary tithe barn : flour grain byproduct malt
 mine minehouse : ore fuel slag metal scale
-iron smithy armourer armoury : forged metal cast tool weapon armour
+iron smithy armourer armoury : forged metal cast steel weapon armour
 quarry mason carpenter timber : craft tool edge
 silk silkhouse reelery : silk cocoon thread floss
 weaver drapers dyeworks : cloth dyestuff yarn thread
@@ -320,4 +345,20 @@ oilshop : oil pressed fat
 grocer : pickle fruit condiment sauce
 fair : music sweet snack toy bread
 town shop warehouse guild : travel coin cloth oil dried
+`;
+
+// A custom is a pair of needs. Neighbouring households share one.
+const CUSTOMS = `
+monastery nunnery : patched+porridge bell+rite writing+banner
+shrine cult : dao+powder rite+bell banner+statue
+village : farm+grain fermented+curd wool+bedding cloth+garment
+camp battlefield fortress : armour+weapon tack+guard edge+ration
+sect : steel+weapon forged+guard armour+banner
+harbour stilts : fish+net anchor+sail salt+rope
+mine : copper+cast iron+steel fuel+slag
+academy steles garden : silk+fan painting+kerchief writing+banner
+capital town : brocade+ornament silver+state music+silk
+estate : gold+silk copper+lamp ration+farm
+fair : sweet+toy snack+music bread+cake
+tombs : mirror+ornament rite+bell ingot+seal
 `;

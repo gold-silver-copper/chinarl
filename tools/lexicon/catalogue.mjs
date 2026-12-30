@@ -31,7 +31,7 @@ function pair(kind, [zh, en], key = zh) {
 
 for (const [kind, table] of [['ground', game.GROUND], ['terrain', game.KIND_OF], ['thing', game.THING]]) {
   for (const [key, noun] of Object.entries(table)) {
-    add(kind, key, { ...noun, glyph: noun.zh });
+    add(kind, key, { ...noun, glyph: noun.glyph ?? noun.zh });
     if (noun.called) pair('called', noun.called, key);
   }
 }

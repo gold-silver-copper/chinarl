@@ -41,18 +41,22 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 
 | File | |
 |---|---|
-| `catalogue.js` | everything there is, a line each: what it is called, how it looks, what it is like, where it is found |
+| `matter.js` | cloth, metal and food, a line each: where stuff is had, what work makes of it, what it is called, and how people live |
+| `catalogue.js` | everything else there is, a line each: what it is called, how it looks, what it is like, where it is found |
 | `words.js` | the sentences, in both languages from one meaning |
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
 | `land.js` | heights, rain, rivers and climate, and what grows |
+| `grammar.js` | the rules let loose: every type of thing that can be made, and the most telling word that is true of it |
 | `shapes.js` | the geometry: forms, floors, star polygons, yin and yang, house plans |
 | `styles.js` | the peoples and schools, each with its own geometry and colours |
 | `build.js` | houses on any plan with roofs to fit, and land divided among them |
-| `trades.js` | what villages live by, from the field to the shop, and what is in every kind of house |
+| `trades.js` | what villages live by, and what is in every kind of house: its furniture, its work, and what its people ask for |
 | `sites.js` | every kind of place, an entry each: its name, its hour, who suits it, how it is built |
 | `places.js` | who gets which site; caves and tombs; canals, roads and the Long Wall between them |
 | `library.js`, `quotes.js` | old books, and what the game quotes from them |
 | `world.js`, `sight.js` | who lives there and their turns; what can be seen from where |
+| `lives.js` | who has what and how they came by it: each asking answered from the grammar, down to a plant, a beast or a rock on the map |
+| `ledger.js` | the world's account of itself: its things, their histories with the roads between, and the rules |
 | `tour.js` | the hour and the weather, and the sights it shows by itself |
 | `look.js`, `glyphs.js`, `scene.js`, `render.js` | colours; characters as pixels; a moment as tiles and figures; WebGL 2 |
 | `ui.js`, `style.css` | what lies over the map: speech, the three verbs, the dictionary |
@@ -60,6 +64,14 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `tools/build.py`, `tools/library.py` | make `cedict.js` and the typefaces, and `library.js`, from what others publish |
 
 `node --test` checks the rules. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
+
+## Things are made, not placed
+
+A robe on the map is `garment.robe.hemp.yellow`: hemp from a field that you can walk to, joined to yarn at a wheel, woven at a loom, dyed in a vat with gardenia pods, and sewn for a monk. No list says that monasteries have robes. A cell asks for `?garment`, its people are `~monk`, and the rules of `matter.js` are followed back from what they ask for until they end in something that stands on the land. 看 tells where a thing is from.
+
+To add a subject, write its lines in `matter.js`: its stuff in `SOURCES_`, its work in `WORKS_`, its words in `WORDS_`. Then let houses do the work (`=织`) or want what comes of it (`?cloth`) in `trades.js`. Fired clay, sawn wood, plaited bamboo and hewn stone are there already, since looms and jars are made of them.
+
+`node tools/walk.mjs 8` tells in text what is in world 8 and how it came there.
 
 ## Licences
 

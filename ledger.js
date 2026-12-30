@@ -81,7 +81,7 @@ const LEDGER = (() => {
       const way = route(world, a, b);
       if (way) routes.push(way);
     };
-    const { lot, home, seller, condition } = good, site = world.lives.spotAt(...xy(id)).site;
+    const { lot, home, seller, condition } = good, { site } = world.lives.spotAt(...xy(id));
     tell(lot);
     carry(lot.at, id);
     const who = home ? WHO[world.lives.homes[home].who]?.zh ?? '主人' : seller ? '小贩' : null;

@@ -27,18 +27,19 @@ const RULES = rows(WORKS_).flatMap(([verb, done, at, needs, makes, art]) => (nee
 })));
 RULES.forEach((rule, n) => rule.n = n);
 
-// The most telling word that is true of a type: the one that says the most.
+// The most telling word that is true of a type. A word for its form says less
+// than one for its stuff as well, and that less than one for what was done to it:
+// what is salted is 咸肉 before it is 猪肉.
 const SAID = new Map(), KEY_OF = new Map();
-Object.entries(LEXICON).forEach(([key, { tags }], n) => {
+const telling = tag => IMPLIED[tag]?.some(g => g === 'done' || g === 'patterned') ? 1.2 : Object.values(IMPLIED).some(all => all.includes(tag)) ? 0.9 : 1;
+Object.entries(LEXICON).forEach(([key, { tags }]) => {
   if (!SAID.has(tags[0])) SAID.set(tags[0], []);
-  SAID.get(tags[0]).push({ key, tags, n });
+  SAID.get(tags[0]).push({ key, tags, says: tags.reduce((n, t) => n + telling(t), 0) });
   KEY_OF.set(THING[key].zh, key);
 });
-function wordFor(tags) {
+function wordFor(form, tags) {
   let best = null;
-  for (const tag of tags) for (const word of SAID.get(tag) ?? []) {
-    if ((!best || word.tags.length > best.tags.length || (word.tags.length === best.tags.length && word.n < best.n)) && word.tags.every(t => tags.has(t))) best = word;
-  }
+  for (const word of SAID.get(form) ?? []) if (word.says > (best?.says ?? 0) && word.tags.every(t => tags.has(t))) best = word;
   return best?.key ?? null;
 }
 
@@ -48,7 +49,7 @@ function type_(form, tags) {
   if (!TYPE_OF.has(id)) {
     const all = new Set(base);
     for (const tag of all) for (const group of IMPLIED[tag] ?? []) all.add(group);
-    TYPE_OF.set(id, { form, base, tags: all, key: wordFor(all), ways: [], raw: [], dear: 0 });
+    TYPE_OF.set(id, { form, base, tags: all, key: wordFor(form, all), ways: [], raw: [], dear: 0 });
   }
   return TYPE_OF.get(id);
 }

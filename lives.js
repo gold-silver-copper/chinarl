@@ -19,14 +19,15 @@ const NEAR = Array.from({ length: 49 }, (_, i) => [i % 7 - 3, Math.floor(i / 7) 
 
 class Lives {
   constructor(world) {
-    Object.assign(this, { world, p: world.places, seed: world.seed, drawn: 0, goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map(), swept: new Map() });
+    Object.assign(this, { world, p: world.places, seed: world.seed, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map(), swept: new Map() });
     this.season = SEASONS[hash(this.seed, 111, 0) % 4];
     const { places } = world, city = places.sites[0];
     this.been = world.joined(...world.near(...city.gate));
     // What is under the ground is as far as the way down to it.
+    // (Each region has its own ways and its own fortune: `taste` and `fate`.)
     this.spots = places.sites.map((site, n) => {
       const down = site.under && [...places.links].find(([, [x, y]]) => x >= site.x && y >= site.y && x < site.x + site.w && y < site.y + site.h)?.[0];
-      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, costs: new Map(), shops: new Map(), bound: new Map() };
+      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: grove(this.seed, 117, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my, 150), costs: new Map(), shops: new Map(), bound: new Map() };
     });
     this.homes = places.houses.map((h, id) => h && { ...h, id, tools: new Map(), spot: this.spotAt(h.x + (h.w >> 1), h.y + (h.h >> 1)) });
     this.traps();
@@ -64,7 +65,7 @@ class Lives {
     let any = -1;
     for (const [dx, dy] of NEAR) {
       const u = x + dx, v = y + dy, j = v * WIDE + u;
-      if (u < 0 || v < 0 || u >= WIDE || v >= HIGH || !this.been[j] || (y < DEEP) !== (v < DEEP)) continue;
+      if (u < 0 || v < 0 || u >= WIDE || v >= HIGH || !this.been[j] || (y < DEEP) !== (v < DEEP) || !this.world.open('me', u, v)) continue;
       if (this.world.house[j] === house) return j;
       if (any < 0) any = j;
     }
@@ -102,7 +103,7 @@ class Lives {
       if (!home) continue;
       const { has, wants } = HOUSES[home.kind];
       home.works = new Set([...wants, ...home.wants].filter(w => w[0] === '=').map(w => w.slice(1).split('*')[0]));
-      home.who = home.who ?? HOUSES[home.kind].who[0];
+      home.who = [home.who, ...HOUSES[home.kind].who].find(who => WHO[who]?.person);
     }
   }
 
@@ -110,25 +111,48 @@ class Lives {
   scan() {
     const { world, found } = this, wanted = new Set([...TYPES.flatMap(t => t.raw.flatMap(r => r.from)), ...RULES.flatMap(r => r.at ?? [])]), tools = new Set(RULES.flatMap(r => r.at ?? [])), thin = new Set();
     for (const key of wanted) found.set(key, []);
-    for (let i = 0; i < world.ground.length; i++) {
-      const thing = world.thingAt(i)?.key, ground = world.groundAt(i).key, key = thing && wanted.has(thing) ? thing : !thing && wanted.has(ground) ? ground : null;
-      if (!key || (world.house[i] && TRAPS.has(key))) continue;
+    const note = (i, key) => {
       const x = i % WIDE, y = (i - x) / WIDE, tool = tools.has(key);
       // (One of a grove is enough.)
       const patch = `${key} ${x >> 3} ${y >> 3}`;
-      if ((!tool && thin.has(patch)) || this.foot(i) < 0) continue;
+      if ((!tool && thin.has(patch)) || this.foot(i) < 0) return;
       thin.add(patch);
       const home = this.homes[world.house[i]] ?? null, spot = home?.spot ?? (tool || y >= DEEP ? this.spotAt(x, y) : null), at = { i, x, y, home, spot };
       if (y >= DEEP) [at.x, at.y] = [spot.x, spot.y];
       found.get(key).push(at);
       if (home && !home.tools.has(key)) home.tools.set(key, at);
+    };
+    for (let i = 0; i < world.ground.length; i++) {
+      const thing = world.thingAt(i)?.key, ground = world.groundAt(i).key, key = thing && wanted.has(thing) ? thing : !thing && wanted.has(ground) ? ground : null;
+      if (key && !(world.house[i] && TRAPS.has(key))) note(i, key);
     }
+    // A tool that no house has is taken up by somebody in a town; and an art that
+    // nobody has is somebody's secret.
+    const towns = this.homes.filter(h => h && ['home', 'shop', 'manor', 'guild'].includes(h.kind) && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
+    for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns)) {
+      const at = this.shuffled(this.rooms(home)).find(([x, y]) => this.p.set(x, y, key));
+      if (at) { note(at[1] * WIDE + at[0], key); break; }
+    }
+    this.masters = new Set();
+    for (const rule of RULES) if (rule.at && rule.art > 1) {
+      const all = rule.at.flatMap(key => found.get(key));
+      if (all.length && !all.some(shop => this.knows(shop, rule))) this.masters.add(`${rule.n} ${all[this.upto(all.length)].i}`);
+    }
+  }
+  // The tiles of a house that are free.
+  rooms({ id, x, y, w, h }) {
+    const all = [];
+    for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) {
+      const i = v * WIDE + u;
+      if (this.world.house[i] === id && this.been[i] && !this.world.thing[i]) all.push([u, v]);
+    }
+    return all;
   }
 
   // The greater arts are not known to all who have the tools, and the greatest
   // to few: whoever wants such a thing must go or send to them.
   knows(shop, rule) {
-    if (rule.art < 2) return true;
+    if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
     return !!shop.home?.works.has(rule.do) && chance(this.seed, 112 + rule.art, rule.n, shop.home.id) < (rule.art > 2 ? 0.4 : 0.75);
   }
   shops(rule, spot) {
@@ -198,9 +222,8 @@ class Lives {
   // ------------------------------------------------------- who wants what
 
   // What people of a place, in such a house, are like.
-  who(site, home) {
-    const fate = FATES[Math.floor(grove(this.seed, 117, site.mx, site.under ? site.my - DEEP : site.my, 150) * FATES.length)];
-    const id = [site.kind, site.trade, fate, home?.kind, ...(home?.wants ?? [])].join();
+  who({ site, region }, home) {
+    const fate = FATES[Math.floor(region * FATES.length)], id = [site.kind, site.trade, fate, home?.kind, ...(home?.wants ?? [])].join();
     if (!this.folk.has(id)) {
       const who = { id, wealth: 0, roles: new Set(['~' + this.season]), likes: new Set(), bans: new Set(), about: [] };
       for (const { wealth, all: [roles = [], likes = [], bans = [], about = []] } of [site.kind, site.trade, fate, this.season].map(k => LIFE[k]).filter(Boolean)) {
@@ -252,7 +275,8 @@ class Lives {
       const type = types[lo], offer = made ? this.own(type, home) : this.offer(type, spot, home);
       if (!offer || offer.far === Infinity || (made && offer.way.rule.do !== goal.slice(1))) continue;
       if (offer.raw && !KEY_OF.has(offer.raw.word)) continue;
-      const much = Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + 4 * (had.get(offer.raw?.word ?? type.key) ?? 0));
+      const word = offer.raw?.word ?? type.key, taste = 6 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
+      const much = taste * Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + 4 * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }
@@ -277,7 +301,7 @@ class Lives {
     for (let i = 0; i < world.thing.length; i++) {
       const key = world.thingAt(i)?.key;
       if (!key || !LEXICON[key]) continue;
-      const x = i % WIDE, y = (i - x) / WIDE, home = this.homes[world.house[i]] ?? null, spot = home?.spot ?? this.spotAt(x, y), who = this.who(spot.site, home);
+      const x = i % WIDE, y = (i - x) / WIDE, home = this.homes[world.house[i]] ?? null, spot = home?.spot ?? this.spotAt(x, y), who = this.who(spot, home);
       if (!spot.bound.has(key)) {
         const sure = BY_KEY.get(key) ?? [], loose = TYPES.filter(t => t.key && LEXICON[key].tags.every(tag => t.tags.has(tag)) && [...t.tags].every(tag => tag[0] !== '~' || who.roles.has(tag)));
         const least = list => list.reduce((best, type) => { const offer = this.cost(type, spot); return offer.far < (best?.offer.far ?? Infinity) ? { type, offer } : best; }, null);
@@ -290,19 +314,15 @@ class Lives {
         if (THING[right].blocks && !THING[key].blocks && !this.p.spare(x, y)) continue;
         world.put(x, y, undefined, right);
       }
-      this.goods.set(i, { lot, home: home?.id, condition: spot.site.kind === 'tombs' ? 'old' : ['battlefield', 'ruins'].includes(spot.site.kind) ? 'broken' : 'worn' });
+      this.goods.set(i, { lot, home: home?.id, condition: spot.site.kind === 'tombs' ? 'old' : ['battlefield', 'ruins'].includes(spot.site.kind) ? 'broken' : this.worn(best.type) });
     }
   }
 
   // Fills a house: what is made in it and of what, then what is wanted there.
   furnish(home) {
-    const { world } = this, rooms = [];
-    for (let y = home.y; y < home.y + home.h; y++) for (let x = home.x; x < home.x + home.w; x++) {
-      const i = y * WIDE + x;
-      if (world.house[i] === home.id && this.been[i] && !world.thing[i]) rooms.push([x, y]);
-    }
+    const { world } = this, rooms = this.rooms(home);
     if (!rooms.length) return;
-    const { spot } = home, who = this.who(spot.site, home), had = new Map(), inner = ([x, y]) => WAYS.every(([a, b]) => world.open('me', x + a, y + b)) ? 1 : 0;
+    const { spot } = home, who = this.who(spot, home), had = new Map(), inner = ([x, y]) => WAYS.every(([a, b]) => world.open('me', x + a, y + b)) ? 1 : 0;
     const free = this.shuffled(rooms).sort((a, b) => inner(a) - inner(b));
     let room = Math.ceil(free.length * 0.72);
     const put = (type, offer, note) => {
@@ -337,7 +357,7 @@ class Lives {
 
   // What lies about in the open at a place.
   strew(spot) {
-    const { site } = spot, who = this.who(site, null), had = new Map();
+    const { site } = spot, who = this.who(spot, null), had = new Map();
     for (const text of who.about) {
       const [goal, many = 1] = text.split('*');
       for (let n = 0, tries = 0; n < many && tries < 60; tries++) {
@@ -351,7 +371,7 @@ class Lives {
   grant(x, y, goal, had) {
     const spot = this.spotAt(x, y), t = this.world.tile(x, y), home = this.homes[t.house] ?? null;
     if (!this.been[y * WIDE + x] || t.thing || (t.is.road && t.ground !== 'street')) return;
-    const one = this.choose(goal, this.who(spot.site, home), spot, home, had ?? this.swept.get(spot) ?? this.swept.set(spot, new Map()).get(spot));
+    const one = this.choose(goal, this.who(spot, home), spot, home, had ?? this.swept.get(spot) ?? this.swept.set(spot, new Map()).get(spot));
     if (one) this.lay(this.make(one.type, one.offer, spot, y * WIDE + x), x, y, { home: home?.id, seller: ['plaza', 'soil', 'street', 'wharf'].includes(t.ground) && goal === '?ware', condition: spot.site.kind === 'tombs' ? 'old' : spot.site.kind === 'battlefield' ? 'broken' : 'new' });
   }
 
@@ -362,7 +382,7 @@ class Lives {
     for (let tries = 0; tries < 400 && many && ways.length; tries++) {
       const way = ways[this.upto(ways.length)], at = 4 + this.upto(Math.max(way.length - 8, 1)), i = way[at], x = i % WIDE, y = (i - x) / WIDE;
       if (i === undefined || !this.been[i] || p.site_(x, y) || world.groundAt(i).span) continue;
-      const spot = this.spotAt(way[0] % WIDE, Math.floor(way[0] / WIDE)), who = this.who(spot.site, null), had = new Map();
+      const spot = this.spotAt(way[0] % WIDE, Math.floor(way[0] / WIDE)), who = this.who(spot, null), had = new Map();
       let left = 1 + this.upto(3);
       for (const [dx, dy] of this.shuffled(NEAR)) {
         const t = world.tile(x + dx, y + dy);
@@ -385,7 +405,7 @@ class Lives {
     while (raw.parts) raw = raw.parts[0];
     const [zh, en] = where(raw.at), [zh2, en2] = where(lot.at), [how, said] = { worn: ['旧了。', ' Worn.'], mended: ['补过。', ' Mended.'], lost: ['有人丢了。', ' Somebody lost it.'], old: ['很古老。', ' Very old.'], broken: ['坏了。', ' Broken.'] }[condition] ?? ['', ''];
     return {
-      zh: lot.rule ? `${zh}的${raw.word}，${zh2 === zh ? '' : zh2}${lot.rule.do}成。${how}` : `${zh}的${raw.word}。${how}`,
+      zh: lot.rule ? `${zh}的${raw.word}，${zh2 === zh ? '就地' : zh2}${lot.rule.do}成。${how}` : `${zh}的${raw.word}。${how}`,
       en: lot.rule ? `Of ${raw.en} from ${en}, ${lot.rule.done} ${zh2 === zh ? 'there' : 'at ' + en2}.${said}` : `From ${en}.${said}`,
     };
   }

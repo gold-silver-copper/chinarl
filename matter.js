@@ -53,6 +53,7 @@ const SOURCES_ = `
   荞麦   buckwheat            grain.buckwheat     荞
   青稞   highland_barley      grain.barley        barley
   稻谷   unhusked_rice        paddy.rice          rice,粳,籼,禾
+  稻草   rice_straw           straw               rice,粳,籼
   糯米   sticky_rice          grain.glutinous     糯
   粟     millet               paddy.millet        millet,稷
   黍米   broomcorn_millet     grain.broomcorn     黍,秬
@@ -129,7 +130,7 @@ const SOURCES_ = `
   蟹     crabs                crab                笱
   蜂蜜   honey                honey               hive
   黄蜡   beeswax              wax                 hive
-  卤水   brine                brine               saltpan
+  卤水   brine                brine.sea           saltpan
   岩盐   rock_salt            salt.rock           salt
 `;
 
@@ -157,7 +158,7 @@ const WORKS_ = `
   纺     spun          纺车       combed                                   yarn                                                              1
   纺     spun          纺车       floss                                    yarn.waste                                                        1
   搓     twisted       纺车       stalk.hemp                               thread/rope                                                       1
-  搓     twisted       纺车       coir                                     rope                                                              1
+  搓     twisted       纺车       coir                                     rope.coir                                                             1
   擀     rolled        mat        fleece                                   felt                                                              1
   结     knotted       shuttle    thread.hemp                              net                                                               1
   // Cloth.
@@ -177,7 +178,7 @@ const WORKS_ = `
   染     dyed          dye        cloth.cotton.tabby.!dyed+^dyestuff.blue+wax cloth.batik.dyed                                               3
   染     dyed          dye        cloth.silk.tabby.!dyed+^dyestuff         cloth.clamped.dyed.-tabby                                         3
   漂     bleached      盆         cloth.plant.tabby.!dyed                  cloth.white.dyed                                                  1
-  绣     embroidered   绷子       cloth.satin/cloth.gauze.!dyed            cloth.embroidered                                                 2
+  绣     embroidered   绷子       cloth.satin/cloth.gauze.!dyed            cloth.embroidered.-satin.-gauze                                                 2
   涂     oiled         桶         cloth.hemp.tabby.!dyed+oil               oilcloth                                                          1
   涂     lacquered     桶         cloth.hemp.tabby.!dyed+lacquer           lacquercloth                                                      2
   // Cut and sewn.
@@ -206,7 +207,7 @@ const WORKS_ = `
   缝     sewn          剪刀       cloth.satin                              garment.robe                                                      2
   缝     sewn          剪刀       cloth.brocade                            garment.robe/pouch/curtain                                        2
   缝     sewn          剪刀       cloth.brocade.yellow                     garment.robe.~king                                                3
-  缝     sewn          剪刀       cloth.embroidered                        shoe/purse/curtain/ball/garment.stole.~bride/garment.robe.~court  2
+  缝     sewn          剪刀       cloth.embroidered                        shoe/purse/curtain/toy/garment.stole.~bride/garment.robe.~court  2
   缝     sewn          剪刀       cloth.tabby.dyed.!white                  banner/streamer.~temple/banner.~inn                               1
   缝     sewn          剪刀       cloth.silk.tabby.!dyed+bamboo            fan                                                               2
   缝     sewn          剪刀       felt                                     hat/hat.brim/boot/tent.~steppe                                    1
@@ -254,7 +255,7 @@ const WORKS_ = `
   锈     rusted        =          ingot.wrought                            rust                                                              0
   // Grain and beans, pounded and ground.
   舂     pounded       mortar     paddy                                    grain                                                             0
-  舂     hulled        mortar     paddy.rice                               bran/straw                                                        0
+  舂     hulled        mortar     paddy.rice                               bran                                                              0
   舂     pounded       mortar     grain.glutinous                          cake.pounded                                                      1
   磨     ground        mill       grain.wheat/grain.glutinous              flour                                                             0
   磨     ground        mill       grain.barley                             ration                                                            0
@@ -374,7 +375,7 @@ const KINDS_ = `
 // be true of a thing for it to be called so, and what it is like. The key is the
 // word where none is given, and the character its last. The words, readings and
 // senses are those of the evidence for this round; the few that are not are in
-// cedict.js: 粟 肉 酒 米酒 葡萄酒.
+// cedict.js: 粟 酒 米酒 葡萄酒.
 const WORDS_ = `
   == cloth
   // Silk, from the worm to the thread.
@@ -393,14 +394,12 @@ const WORDS_ = `
   绒线*绒           róngxiàn       woollen_yarn                 yarn.wool                          -
   棉纱             miánshā        cotton_yarn                  yarn.cotton                        -
   缕              lǚ             yarn                         yarn                               -
-  线              xiàn           thread                       thread                             -
   麻线             máxiàn         hemp_thread                  thread.hemp                        -
   丝线             sīxiàn         silk_thread                  thread.silk                        -
   金线             jīnxiàn        gold_thread                  goldthread                         -
   琴弦             qínxián        zither_string                string.silk                        -
   麻绳             máshéng        hemp_rope                    rope.hemp                          -
   棕绳             zōngshéng      palm_rope                    rope.coir                          -
-  绳              shéng          rope                         rope                               -
   // Cloth, by its fibre, weave and dye.
   cloth:布        bù             cloth                        cloth.plant                        blocks
   麻布             mábù           hemp_cloth                   cloth.hemp                         blocks
@@ -433,7 +432,6 @@ const WORDS_ = `
   // Dyes.
   蓝靛             lándiàn        indigo                       dyestuff.blue                      blocks
   // What is worn.
-  衣裳             yīshang        clothes                      garment                            -
   布衫             bùshān         cloth_shirt                  garment.shirt                      -
   白衣             báiyī          white_clothes                garment.shirt.white                -
   麻衣             máyī           hemp_shirt                   garment.shirt.hemp                 -
@@ -470,7 +468,7 @@ const WORDS_ = `
   乌纱帽*纱          wūshāmào       official's_black_gauze_hat   hat.~official                      -
   毡帽             zhānmào        felt_hat                     hat.wool                           -
   毡笠             zhānlì         broad_felt_hat               hat.wool.brim                      -
-  盖头*盖           gàitou         bride's_veil                 veil                               -
+  盖头*盖           gàitóu         bride's_veil                 veil                               -
   腰带             yāodài         belt                         belt                               -
   布袜             bùwà           cloth_socks                  sock                               -
   罗袜             luówà          gauze_socks                  sock.gauze                         -
@@ -488,7 +486,7 @@ const WORDS_ = `
   褡裢*褡           dālian         double_pouch                 satchel                            -
   荷包*荷           hébāo          embroidered_purse            purse                              -
   锦囊             jǐnnáng        brocade_bag                  pouch                              -
-  绣球             xiùqiú         embroidered_ball             ball                               -
+  绣球             xiùqiú         embroidered_ball             toy                                -
   纨扇             wánshàn        round_silk_fan               fan                                -
   被子*被           bèizi          quilt                        quilt                              -
   棉被             miánbèi        cotton_quilt                 quilt.padded.cotton                -
@@ -676,7 +674,6 @@ const WORDS_ = `
   米粥             mǐzhōu         rice_porridge                porridge.rice                      -
   豆粥             dòuzhōu        porridge_with_beans          porridge.beans                     -
   腊八粥*腊          làbāzhōu       Laba_porridge                porridge.beans.~winter             -
-  饭              fàn            cooked_grain                 meal                               -
   米饭             mǐfàn          cooked_rice                  meal.rice                          -
   粟饭             sùfàn          cooked_millet                meal.millet                        -
   面条             miàntiáo       noodles                      noodles.wheat                      -
@@ -695,7 +692,6 @@ const WORDS_ = `
   烧饼*烧           shāobing       sesame_flatbread             bread.baked.sesame                 -
   胡饼*胡           húbǐng         western_flatbread            bread.baked.sesame.big             -
   煎饼*煎           jiānbǐng       pancake                      bread.baked                        -
-  饼              bǐng           flatbread                    bread                              -
   春饼             chūnbǐng       spring_pancake               bread.baked.~spring                -
   糖饼*糖           tángbǐng       sugar_cake                   bread.baked.sweet                  -
   月饼*月           yuèbǐng        mooncake                     cake.moon                          -
@@ -715,7 +711,6 @@ const WORDS_ = `
   鸡汤             jītāng         chicken_soup                 soup.chicken                       -
   肉羹             ròugēng        meat_stew                    soup.flesh                         -
   // Meat and fish.
-  肉              ròu            meat                         meat                               blocks
   猪肉             zhūròu         pork                         meat.pork                          blocks
   羊肉             yángròu        mutton                       meat.mutton                        blocks
   牛肉             niúròu         beef                         meat.beef                          blocks
@@ -756,8 +751,7 @@ const WORDS_ = `
   // Salt, sweet and sour.
   海盐             hǎiyán         sea_salt                     salt.sea                           blocks
   岩盐             yányán         rock_salt                    salt.rock                          blocks
-  卤水*卤           lǔshuǐ         brine                        brine                              blocks
-  盐              yán            salt                         salt                               blocks
+  卤水*卤           lǔshuǐ         brine                        brine.sea                          blocks
   醋              cù             vinegar                      vinegar                            blocks
   米醋             mǐcù           rice_vinegar                 vinegar.rice                       blocks
   麻油             máyóu          sesame_oil                   oil.sesame                         blocks
@@ -978,9 +972,9 @@ const LIFE_ = `
   village      1 man,woman,farm,poor,inn          -                    brocade                              ?tool*3,?crock*3,?basket*2
   town         2 man,woman,inn                    cloth,bread          -                                    ?ware*4,?crock*2
   harbour      1 man,woman,boat,inn               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2
-  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal      ?streamer*5,?staff*2,?fruit*2,?ding
-  nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal      ?streamer*3,?veg*2
-  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal                ?streamer*3,?fruit*2
+  monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal,fur      ?streamer*4,?staff*2,?fruit*2,?ding,?curd*2,?veg*2,?garment.robe.~monk*2
+  nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal,fur      ?streamer*3,?veg*2,?garment.robe.~monk
+  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal,fur                ?streamer*3,?fruit*2
   sect         2 daoist                           steel                offal                                ?weapon*4
   cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron
   academy      2 scholar,man                      white                arms,offal                           ?linen,?wine
@@ -1011,7 +1005,7 @@ const LIFE_ = `
   ruins        1 man                              -                    -                                    ?crock*4,?coin*2,?rust*3,?tool*2
   tombs        3 old                              bronze               -                                    ?statue,?fruit*2,?wine*2,?~old*4
   altar        3 temple,official                  bronze               -                                    ?ding*2,?meat.roast,?fruit*2,?curtain
-  steles       2 scholar                          -                    -                                    ?ding,?wine
+  steles       2 scholar                          -                    -                                    ?linen,?wine
   pagodas      2 monk,temple                      -                    flesh                                ?fruit*3,?streamer*3
   grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?fruit*3,?streamer
   cave         0 man,poor                         -                    -                                    ?tool*2,?ration

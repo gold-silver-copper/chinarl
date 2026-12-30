@@ -1,27 +1,34 @@
 {
  "ref": "main",
  "seeds": [
-  921427,
-  807647,
-  423319,
-  271838,
-  308150,
-  781671,
-  394381,
-  22509,
-  889495,
-  124870,
-  502344,
-  312011
+  102696,
+  780588,
+  649666,
+  805100,
+  350194,
+  217438,
+  258900,
+  136472,
+  399285,
+  425445,
+  475265,
+  766741
  ],
- "roll": 7,
- "domains": "cloth,metal,food",
+ "roll": 1,
+ "domains": [
+  "cloth,metal,food",
+  "cloth,metal,food,drinks",
+  "drinks"
+ ],
  "extra": [
   "main.js",
   "engine.js"
  ],
+ "main": [
+  "main.js"
+ ],
  "evidence": {
-  "ref": "bakeoff-evidence-v2",
-  "path": "tools/evidence/words.tsv"
+  "ref": "bakeoff-judge-v1-drinks",
+  "path": "tools/judge/requests/words-drinks.tsv"
  }
 }

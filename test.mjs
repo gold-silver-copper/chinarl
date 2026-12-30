@@ -844,9 +844,21 @@ test('no rule takes in what it has made', () => {
 });
 
 test('of every great ware that people use there is enough to know its country by', () => {
-  for (const w of worlds) for (const tag of ['celadon', 'whiteware', 'jian', 'jun']) {
-    const all = [...w.lives.goods].filter(([, { lot }]) => lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)), at = i => w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region;
-    const home = all.filter(([i, { lot }]) => at(i) === at(lot.at)).length;
-    assert.ok(all.length >= 6 && home * 3 >= all.length, `${w.seed}: ${all.length} of ${tag}, ${home} at home`);
+  // (What tells a traveller where he is, is how thick a ware lies about him: how many
+  // pieces to a place. The share of it that is at home would not say so, for a
+  // country may be of eleven places or of fifty, and the more people live
+  // elsewhere the more is bought there, however common it is at home.)
+  const thin = [];
+  for (const w of worlds) {
+    const at = i => w.lives.spotAt(i % L.WIDE, Math.floor(i / L.WIDE)).region, places = new Map();
+    for (const { region } of w.lives.spots) places.set(region, (places.get(region) ?? 0) + 1);
+    for (const tag of ['celadon', 'whiteware', 'jian', 'jun']) {
+      const all = [...w.lives.goods].filter(([, { lot }]) => lot.type.tags.has(tag) && ['crock', 'chinaware'].includes(lot.type.form)), land = all.length ? at(all[0][1].lot.at) : 0;
+      const home = all.filter(([i]) => at(i) === land).length, abroad = all.length - home, near = places.get(land) ?? 0, far = w.lives.spots.length - near;
+      const line = `${w.seed} ${tag}: ${home} at home in ${near} places, ${abroad} abroad in ${far}, ${(home / near / Math.max(abroad / far, 1e-3)).toFixed(1)} times as thick`;
+      console.log(line);
+      if (all.length < 6 || home * far < 3 * abroad * near) thin.push(line);
+    }
   }
+  assert.deepEqual(thin, []);
 });

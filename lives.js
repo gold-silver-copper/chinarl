@@ -343,7 +343,7 @@ class Lives {
       const taste = is(type, 'everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, LEXICON[offer.raw ? KEY_OF.get(word) : type.key].id, Math.floor(spot.region * 1e6)) - 1);
       // (What is precious is carried far; who knows a greater art lives by it; and what
       // one country alone makes is what people have there, and few have elsewhere.)
-      const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 9 : 1) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
+      const { way, shop } = offer, local = way?.rule.homed ? (shop?.home?.spot.region === spot.region ? 16 : 0.6) : 1, reach = (60 + 50 * who.wealth) * (way?.rule.homed ? 1 : 1 + 0.35 * type.dear);
       const much = taste * local * (made ? 3 ** Math.max(way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / reach) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };

@@ -39,6 +39,7 @@ async function exercise(page, seed, phone) {
   let failed = false;
   const fail = error => {
     failed = true;
+    process.exitCode = 1;
     console.error(JSON.stringify(current), error.message, error.stack);
   };
   page.on('pageerror', fail);
@@ -97,11 +98,17 @@ async function exercise(page, seed, phone) {
   await tap(1, 1);
   await page.mouse.wheel(0, -120);
   act('walk');
-  await page.keyboard.down('ArrowLeft');
-  await page.keyboard.up('ArrowLeft');
-  await page.keyboard.down('.');
+  const direction = await page.evaluate(() => {
+    const { x, y } = world.me;
+    return ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].find(code => {
+      const [dx, dy] = KEYS[code];
+      return world.open('me', x + dx, y + dy) && !world.standing(x + dx, y + dy);
+    }) ?? '.';
+  });
+  act(`hold ${direction}`);
+  await page.keyboard.down(direction);
   await page.waitForFunction(() => world.turn > 0);
-  await page.keyboard.up('.');
+  await page.keyboard.up(direction);
   await press('m');
   await page.locator('#atlas').click();
   act('rotate');
@@ -117,6 +124,7 @@ async function exercise(page, seed, phone) {
   await page.mouse.up();
   await check();
   await press('m');
+  act('atlas edge');
   await page.locator('#atlas').click({ position: { x: 1, y: 1 } });
   act('新 ×3 and R, Enter, Esc');
   await key('新').evaluate((e, seed) => {
@@ -127,7 +135,7 @@ async function exercise(page, seed, phone) {
     Math.random = random;
   }, seed);
   await ready();
-  await check();
+  if (current.world !== `#${seed % 99999 + 1}`) throw Error('wrong seed after 新');
 }
 
 for (const engine of [chromium, firefox]) {

@@ -1,23 +1,28 @@
 {
   "lands": {
     "extra": ["judge/fakes/main.js", "regions/strew.js", "regions/lands.js"],
-    "why": "Real regions. Its parts differ much, farther ones and ones on other land more; many types are rare and keep to few parts; new types keep coming.",
-    "says": [["apart", "lo", ">", 0.15], ["near", "lo", ">", 0], ["land", "lo", ">", 0], ["rare", "mid", ">", 0.15], ["strewn", "hi", "<", 0.8], ["later", "lo", ">", 0.05]]
+    "why": "Real regions. Its parts differ much, by finds and by types, and more than scattered neighbourhoods would; farther ones and ones on other land more; many types are rare and keep to few parts; new types keep coming.",
+    "says": [["apart", "lo", ">", 0.15], ["apartTypes", "lo", ">", 0.1], ["apartWhole", "lo", ">", 0.05], ["near", "lo", ">", 0], ["land", "lo", ">", 0], ["rare", "mid", ">", 0.15], ["strewn", "hi", "<", 0.8], ["later", "lo", ">", 0.05]]
+  },
+  "staples": {
+    "extra": ["judge/fakes/main.js", "regions/strew.js", "regions/lands.js", "regions/staples.js"],
+    "why": "Regions under staples. By finds its parts hardly differ, for the staples are everywhere; by types they do, and the scarcer types keep to few parts.",
+    "says": [["apart", "hi", "<", 0.15], ["apartTypes", "lo", ">", 0.05], ["rare", "mid", ">", 0.15], ["strewn", "hi", "<", 0.8], ["later", "lo", ">", 0.05]]
   },
   "even": {
     "extra": ["judge/fakes/main.js", "regions/strew.js", "regions/even.js"],
-    "why": "All types everywhere. No part differs, nothing is rare, and all is met as soon as by dealing.",
-    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.15], ["land", "size", "<", 0.15], ["middling", "mid", ">", 0.9], ["strewn", "lo", ">", 0.9], ["later", "hi", "<", 0.05]]
+    "why": "All types everywhere. No part differs, nothing is rare, and all is met as soon as by dealing. Farther parts are not more different.",
+    "says": [["apart", "hi", "<", 0.05], ["apartTypes", "hi", "<", 0.05], ["apartWhole", "hi", "<", 0.05], ["near", "hi", "<", 0.15], ["middling", "mid", ">", 0.9], ["strewn", "lo", ">", 0.9], ["later", "hi", "<", 0.05]]
   },
   "random": {
     "extra": ["judge/fakes/main.js", "judge/fakes/engine.js", "judge/fakes/random.js"],
     "why": "Types by chance. As the even world, but for noise.",
-    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.15], ["land", "size", "<", 0.15], ["middling", "mid", ">", 0.8], ["strewn", "lo", ">", 0.85], ["later", "hi", "<", 0.05]]
+    "says": [["apart", "hi", "<", 0.05], ["apartTypes", "hi", "<", 0.05], ["apartWhole", "hi", "<", 0.05], ["near", "size", "<", 0.15], ["land", "size", "<", 0.15], ["middling", "mid", ">", 0.8], ["strewn", "lo", ">", 0.85], ["later", "hi", "<", 0.05]]
   },
   "reshuffled": {
     "extra": ["judge/fakes/main.js", "judge/fakes/engine.js", "judge/fakes/reshuffled.js"],
     "why": "The control's goods dealt out again: its amounts, so its rarity, but no regions and no reason. It is one world, so its intervals say nothing of other worlds.",
-    "says": [["apart", "hi", "<", 0.05], ["near", "size", "<", 0.2], ["later", "hi", "<", 0.1]]
+    "says": [["apart", "hi", "<", 0.05], ["apartTypes", "hi", "<", 0.05], ["near", "size", "<", 0.2], ["later", "hi", "<", 0.1]]
   },
   "control": {
     "extra": ["judge/fakes/main.js", "judge/fakes/engine.js"],
@@ -26,7 +31,7 @@
   },
   "main": {
     "extra": ["judge/fakes/main.js"],
-    "why": "One stock list for all, but a trade for each village: parts differ a little, less than real regions, and most types are met about as soon as by dealing.",
-    "says": [["apart", "lo", ">", 0], ["apart", "hi", "<", 0.3], ["later", "mid", "<", 0.1]]
+    "why": "One stock list, but many kinds of shop and a trade for each village, a few of them in each part: parts differ, though less beyond scattered neighbourhoods, and most types are met about as soon as by dealing.",
+    "says": [["apart", "lo", ">", 0], ["apartWhole", "hi", "<", 0.3], ["near", "lo", ">", 0], ["later", "mid", "<", 0.1]]
   }
 }

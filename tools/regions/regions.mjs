@@ -35,7 +35,7 @@ function finds(map, things, { far, door }) {
     for (let v = y - 1; v <= y + 1; v++) for (let u = x - 1; u <= x + 1; u++) { const j = map.at([u, v]); if (j >= 0 && far[j] >= 0 && (near < 0 || far[j] < far[near])) near = j; }
     const i = y < deep ? y * wide + x : near < 0 ? -1 : door[near], key = `${word}|${Math.floor(x / SQUARE)}|${Math.floor(y / SQUARE)}`, had = by.get(key), steps = near < 0 ? null : far[near];
     if (i < 0) continue;
-    if (!had) by.set(key, { word, x: i % wide, y: Math.floor(i / wide), steps });
+    if (!had) by.set(key, { word, square: key.slice(word.length), x: i % wide, y: Math.floor(i / wide), steps });
     else if (steps !== null && (had.steps === null || steps < had.steps)) had.steps = steps;
   }
   return [...by.values()];
@@ -47,6 +47,31 @@ function unlike(a, b, na, nb) {
   let both = 0;
   for (const [w, n] of a) if (b.has(w)) both += Math.min(n / na, b.get(w) / nb);
   return 1 - both;
+}
+// The same, every type that either has counting alike.
+function unlikeTypes(a, b, na, nb) {
+  let both = 0, all = a.size;
+  for (const [w, n] of b) if (a.has(w)) both += Math.min(n / nb, a.get(w) / na) / Math.max(n / nb, a.get(w) / na); else all++;
+  return 1 - both / all;
+}
+
+// Deals the words out again among the same finds, and as in the world none
+// twice in one square, if a few swaps can help it.
+function dealer(all, { roll, shuffled }) {
+  const words = all.map(t => t.word);
+  return () => {
+    const out = shuffled(words), has = new Map(), n = (i, w) => has.get(`${all[i].square}|${w}`) ?? 0, add = (i, w, by) => has.set(`${all[i].square}|${w}`, n(i, w) + by);
+    out.forEach((w, i) => add(i, w, 1));
+    out.forEach((_, i) => {
+      for (let tries = 0; tries < 30 && n(i, out[i]) > 1; tries++) {
+        const j = Math.floor(roll() * out.length), a = out[i], b = out[j];
+        if (all[i].square === all[j].square || n(i, b) || n(j, a)) continue;
+        for (const [k, w, by] of [[i, a, -1], [j, b, -1], [i, b, 1], [j, a, 1]]) add(k, w, by);
+        [out[i], out[j]] = [b, a];
+      }
+    });
+    return out;
+  };
 }
 function ranks(list) {
   const order = list.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), out = [];
@@ -61,44 +86,54 @@ const alone = (ab, ac, bc) => { const all = Math.sqrt((1 - ac ** 2) * (1 - bc **
 
 // The parts of a grid against each other, beyond what the same words dealt out
 // again among the same finds would give.
-function parts(map, all, [across, down], { shuffled }) {
-  const { wide, deep } = map, of = t => Math.floor(t.x * across / wide) + across * Math.floor(t.y * down / deep);
+function parts(map, all, [across, down], random) {
+  const { wide, deep } = map, within = ([a, d]) => t => Math.floor(t.x * a / wide) + a * Math.floor(t.y * d / deep), of = within([across, down]), deal = dealer(all, random);
   const groups = [...Map.groupBy(all.map((t, i) => i), i => of(all[i]))].filter(([, list]) => list.length >= LEAST);
-  if (groups.length < 4) return { held: groups.length, apart: null, near: null, land: null, nearAlone: null, landAlone: null };
+  if (groups.length < 4) return { held: groups.length, apart: null };
   const held = words => groups.map(([, list]) => tally(list.map(i => words[i]))), pairs = groups.flatMap((_, a) => groups.map((_, b) => [a, b]).filter(([a, b]) => a < b));
-  const measure = words => { const h = held(words); return pairs.map(([a, b]) => unlike(h[a], h[b], groups[a][1].length, groups[b][1].length)); };
-  const words = all.map(t => t.word), plain = measure(words), dealt = plain.map(() => 0);
-  for (let k = 0; k < DEALS; k++) measure(shuffled(words)).forEach((v, i) => dealt[i] += v / DEALS);
-  const more = plain.map((v, i) => dealt[i] > 0.99 ? 0 : (v - dealt[i]) / (1 - dealt[i]));
+  const measure = (words, how = unlike) => { const h = held(words); return pairs.map(([a, b]) => how(h[a], h[b], groups[a][1].length, groups[b][1].length)); };
+  const words = all.map(t => t.word), plain = measure(words), dealt = plain.map(() => 0), types = mean(measure(words, unlikeTypes)), typesDealt = [];
+  for (let k = 0; k < DEALS; k++) { const again = deal(); measure(again).forEach((v, i) => dealt[i] += v / DEALS); typesDealt.push(mean(measure(again, unlikeTypes))); }
+  // All that is in each of the small parts, dealt out whole among them: shops
+  // of many kinds put down anywhere are no regions.
+  const small = [...Map.groupBy(all, within(GRIDS[2]))], home = small.map(([, list]) => of(list[0])), wholes = Array.from({ length: DEALS }, () => {
+    const by = new Map();
+    random.shuffled(small).forEach(([, list], k) => by.set(home[k], [...(by.get(home[k]) ?? []), ...list.map(t => t.word)]));
+    const h = groups.map(([part]) => by.get(part));
+    return mean(pairs.map(([a, b]) => unlike(tally(h[a]), tally(h[b]), h[a].length, h[b].length)));
+  });
+  const beyond = (v, by) => by > 0.99 ? 0 : (v - by) / (1 - by);
+  const more = plain.map((v, i) => beyond(v, dealt[i]));
   // The land is what the ground displays, whatever stands on it.
   const land = groups.map(([part]) => { const n = new Map(), w = wide / across, h = deep / down, x = part % across, y = Math.floor(part / across); let sum = 0; for (let v = Math.ceil(y * h); v < (y + 1) * h; v++) for (let u = Math.ceil(x * w); u < (x + 1) * w; u++) { const g = map.ground[v * wide + u]; n.set(g, (n.get(g) ?? 0) + 1); sum++; } return [n, sum]; });
   const away = pairs.map(([a, b]) => Math.hypot((groups[a][0] % across - groups[b][0] % across) * wide / across, (Math.floor(groups[a][0] / across) - Math.floor(groups[b][0] / across)) * deep / down));
   const strange = pairs.map(([a, b]) => unlike(land[a][0], land[b][0], land[a][1], land[b][1])), near = together(more, away), like = together(more, strange), mixed = together(away, strange), order = pairs.map((_, i) => i).sort((a, b) => away[a] - away[b]), third = Math.max(1, Math.floor(order.length / 3));
   return {
-    held: groups.length, plain: mean(plain), dealt: mean(dealt), apart: mean(more), near, land: like, nearAlone: alone(near, like, mixed), landAlone: alone(like, near, mixed),
-    nearest: mean(order.slice(0, third).map(i => more[i])), farthest: mean(order.slice(-third).map(i => more[i])),
+    held: groups.length, plain: mean(plain), dealt: mean(dealt), apart: mean(more), apartTypes: beyond(types, mean(typesDealt)), apartWhole: beyond(mean(plain), mean(wholes)), near, land: like, nearAlone: alone(near, like, mixed), landAlone: alone(like, near, mixed),
+    nearThird: mean(order.slice(0, third).map(i => more[i])), farThird: mean(order.slice(-third).map(i => more[i])),
   };
 }
 
 // How many finds each type has, against an even share of them.
-function rarity(map, all, { shuffled }) {
+function rarity(map, all, random) {
+  const deal = dealer(all, random);
   const words = all.map(t => t.word), n = tally(words), even = all.length / n.size, counts = [...n.values()].sort((a, b) => b - a), share = is => counts.filter(is).length / n.size;
   const at = all.map(t => Math.floor(t.x * GRID[0] / map.wide) + GRID[0] * Math.floor(t.y * GRID[1] / map.deep)), enough = counts.filter(c => c >= 3), half = enough.length ? quantile(enough, 0.5) : 0;
   const scarce = new Set([...n].filter(([, c]) => c >= 3 && c <= half).map(([w]) => w)), kept = list => new Set(list.flatMap((w, i) => scarce.has(w) ? [`${w}|${at[i]}`] : [])).size;
   return {
     types: n.size, finds: all.length, common: share(c => c >= 2 * even), middling: share(c => c < 2 * even && c > even / 4), rare: share(c => c <= even / 4), once: share(c => c === 1),
     tenth: counts.slice(0, Math.ceil(n.size / 10)).reduce((a, b) => a + b, 0) / all.length,
-    strewn: scarce.size ? kept(words) / mean(Array.from({ length: DEALS }, () => kept(shuffled(words)))) : null,
+    strewn: scarce.size ? kept(words) / mean(Array.from({ length: DEALS }, () => kept(deal()))) : null,
   };
 }
 
 // The share of all types that has been met, by finds in the order they are
 // come to, and by steps from the start.
-function growth(all, { shuffled }) {
-  const types = new Set(all.map(t => t.word)).size, way = all.filter(t => t.steps !== null).sort((a, b) => a.steps - b.steps), words = way.map(t => t.word);
+function growth(all, random) {
+  const types = new Set(all.map(t => t.word)).size, way = all.filter(t => t.steps !== null).sort((a, b) => a.steps - b.steps), words = way.map(t => t.word), deal = dealer(way, random);
   const met = (list, n) => new Set(list.slice(0, n)).size / types, after = list => FIRST.map(f => met(list, Math.ceil(f * list.length)));
   if (way.length < 20) return { later: null };
-  const seen = after(words), dealt = Array.from({ length: DEALS }, () => after(shuffled(words))), first = new Map();
+  const seen = after(words), dealt = Array.from({ length: DEALS }, () => after(deal())), first = new Map();
   for (const t of way) if (!first.has(t.word)) first.set(t.word, t.steps);
   const when = [...first.values()], reach = share => when[Math.ceil(share * types) - 1] ?? null;
   return {
@@ -133,8 +168,8 @@ function report() {
   }
   const over = side => Object.fromEntries([...new Set(worlds.flatMap(w => Object.keys(w[side])))].map(k => { const values = worlds.map(w => w[side][k]).filter(v => v !== null && v !== undefined); return [k, values.length < 3 ? null : { ...averaged(values), of: values.length, all: worlds.length }]; }));
   const out = { name: flags.name ?? flags.root, seeds, domains, goods: over('goods'), all: over('all'), worlds }, rows = [
-    ['**1. Parts differ**, beyond dealing (0 no more than chance, 1 nothing shared)', 'apart'], ['the same, plain', 'plain'], ['the same, when dealt', 'dealt'], ['beyond dealing, in 6 large parts', 'apartLarge'], ['beyond dealing, in 96 small parts', 'apartSmall'], ['parts with enough to tell, of 24', 'held'],
-    ['**2. With a reason**: farther parts differ more (-1 to 1)', 'near'], ['parts on unlike land differ more (-1 to 1)', 'land'], ['farther, the land being equal', 'nearAlone'], ['land, the way being equal', 'landAlone'], ['beyond dealing, nearest third of pairs', 'nearest'], ['beyond dealing, farthest third of pairs', 'farthest'],
+    ['**1. Parts differ**, beyond dealing (0 no more than chance, 1 nothing shared)', 'apart'], ['the same, every type counting alike', 'apartTypes'], ['beyond dealing whole neighbourhoods of 50 tiles', 'apartWhole'], ['the same, plain', 'plain'], ['the same, when dealt', 'dealt'], ['beyond dealing, in 6 large parts', 'apartLarge'], ['beyond dealing, in 96 small parts', 'apartSmall'], ['parts with enough to tell, of 24', 'held'],
+    ['**2. With a reason**: farther parts differ more (-1 to 1)', 'near'], ['parts on unlike land differ more (-1 to 1)', 'land'], ['farther, the land being equal', 'nearAlone'], ['land, the way being equal', 'landAlone'], ['beyond dealing, nearest third of pairs', 'nearThird'], ['beyond dealing, farthest third of pairs', 'farThird'],
     ['**3. Rarity**: types', 'types'], ['finds', 'finds'], ['common types (twice an even share or more)', 'common'], ['uncommon types', 'middling'], ['rare types (a quarter of an even share or less)', 'rare'], ['types found once', 'once'], ['finds held by the commonest tenth of types', 'tenth'], ['parts that the scarcer half keeps to, against dealing (1 strewn, less kept)', 'strewn'],
     ['**4. Growth**: later than dealing (0 no, more is later)', 'later'], ...FIRST.flatMap(f => [[`types met in the nearest ${100 * f}% of finds`, `first${f}`], ['the same, when dealt', `dealt${f}`]]), ...STEPS.map(s => [`types met within ${s} steps`, `within${s}`]), ['steps to half of all types', 'half'], ['steps to nine in ten', 'most'], ['steps to the 95th of a hundred finds', 'farthest'], ['types that feet never reach', 'never'],
   ];

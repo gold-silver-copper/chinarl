@@ -14,7 +14,7 @@ const aroundTile = i => [i, i - WIDE, i + WIDE, i - 1, i + 1].filter(j => distan
 const farming = Object.fromEntries([...LAND_WORDS.matchAll(/(\S+) (\S+)/g)].map(([, k, word]) => [k, word]));
 const rules = { yields: Object.fromEntries(Object.entries(SOURCES).map(([word, chars]) => [word, [...chars]])), steps: {} };
 const dyes = { red: 0xff6058, yellow: 0xfcb03c, blue: 0x5698ff, patterned: 0xff5898, white: 0xfffce0 };
-const hue = { silk: 'p', cotton: 'w', hemp: 'n', wool: 'o', ramie: 'y', gold: 'a', silver: 'w', bronze: 'c', copper: 'o', iron: 's', steel: 'b', fruit: 'r', meat: 'p', grain: 'y', vegetable: 'g', sugar: 'w', salt: 'w', hearth: 'o', furnace: 'o', pigment: 'r', rust: 'n', food: 'a', cloth: 'v', metal: 's' };
+const hue = { silk: 'p', cotton: 'w', hemp: 'n', wool: 'o', ramie: 'y', gold: 'a', silver: 'w', bronze: 'c', copper: 'o', iron: 's', steel: 'b', fruit: 'r', meat: 'p', grain: 'y', vegetable: 'g', sugar: 'w', salt: 'w', hearth: 'o', furnace: 'o', pigment: 'r', rust: 'n', food: 'a', cloth: 'v', metal: 's', drinks: 'g', tea: 'g', liquor: 'y', drink: 'c' };
 function display(word, base = {}) {
   const { en, domain, properties: p } = lexicon[word], zh = base.zh && word.includes(base.zh) ? base.zh : stamp(word);
   const shade = hue[p.metal ?? p.alloy ?? p.fibre] ?? hue[p.form] ?? hue[domain];
@@ -121,6 +121,7 @@ const focal = {
   censer: 'rite', bell: 'bell', chain: 'chain', rusted: 'rust', 纛: 'banner', 帆: 'sail', charcoal: 'fuel', 锚: 'anchor',
   hammer: 'craft', chisel: 'craft', axe: 'edge', driedfish: 'fish', net: 'net', 缆: 'rope', 袋: 'bag',
   stove: 'hearth', jar: 'vessel', loom: 'machine', 饼: 'bread', 毯: 'blanket', 肉: 'meat', 碾: 'machine', 仪: 'instrument',
+  wine: 'wine', teapot: 'tea', 杯: 'drink', 盏: 'tea', 瓯: 'tea', 盅: 'drink',
 };
 // One tree for the long hauls. Use the roads where possible. The price of
 // entry depends only on the destination tile, so the first offer wins.
@@ -344,7 +345,7 @@ function furnish(w, rooms, lots, demand, spot) {
       const affinity = tags.filter(t => debt[t] && t !== climate);
       const match = affinity.length || here || (workshop && local);
       if (!match && !market && !tags.some(t => focus.has(t))) continue;
-      if (d > 65 && !p.keeping && ['noodle', 'soup', 'porridge', 'offal', 'milk', 'meat', 'cooked-grain'].includes(p.form)) continue;
+      if (d > 65 && !p.keeping && ['noodle', 'soup', 'porridge', 'offal', 'milk', 'meat', 'cooked-grain', 'drink'].includes(p.form)) continue;
       const price = Math.min(8, d / (market || rich ? 95 : 35)) + a.freight * 0.05 - (tags.includes('dear') ? costly : 0);
       const fashion = chance(seed, 112, goods[word].n) * 6 + chance(seed, 110, s.mx ?? center, goods[word].n) * 5;
       const merit = fashion - price + (here ? 9 : local ? 4 : d < 38 ? 1 : 0) + (tags.includes(climate) ? 3 : 0) + chance(seed, 113, center, goods[word].n) * 6;

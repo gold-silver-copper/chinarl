@@ -517,7 +517,7 @@ test('walk the trades', () => {
       const [x, y] = s.gate;
       assert.ok(seen[y * G.WIDE + x], `${w.seed} ${s.name}: ${s.gate}`);
     }
-    for (const s of w.places.sites.filter(s => ['silk', 'fishing', 'herding', 'iron'].includes(s.trade) || s.under && s.kind === 'tombs')) {
+    for (const s of w.places.sites.filter(s => ['silk', 'fishing', 'herding', 'iron', 'tea', 'wine'].includes(s.trade) || ['teahill', 'vineyard', 'monastery'].includes(s.kind) || s.under && s.kind === 'tombs')) {
       const part = things.filter(t => w.history.has(t.id) && w.site(...t.at) === s);
       console.log(w.seed, s.zh, s.trade ?? s.kind, s.gate.join(','), [...new Set(part.map(t => t.word))].join(' '));
       const score = t => G.LEDGER.trace(w, t.id).steps.length + 20 * Number(w.history.get(t.id).lot.tags.includes(G.RACKS[s.trade]));

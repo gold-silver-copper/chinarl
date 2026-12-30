@@ -6,7 +6,8 @@ iron 铁矿 copper 铜矿 silver 银矿 tin 锡矿 gold 金矿 coal 煤炭 salt 
 wheat 小麦 rice 稻谷 millet 小米 greens 白菜 beans 黄豆 melon 甜瓜 scallion 葱 garlic 蒜 chives 韭菜
 粱 高粱 黍 黍米 荞 荞麦 芋 芋头 茄 茄子 椒 花椒 萝 萝卜 芹 芹菜 芥 芥菜 菠 菠菜 莴 莴苣 葡 葡萄 蔗 甘蔗 茴 茴香 苋 苋菜 稗 稗子 糯 糯米 粳 粳米 籼 籼米 瓠 瓠子 藕 莲藕
 ginger 生姜 笋 竹笋 mushroom 蘑菇 苓 茯苓 蘑 蘑菇
-chestnut 栗子 persimmon 柿子 jujube 枣子 pear 梨子 apricot 杏子 peach 桃子 plum 梅子 cherry 樱桃 tangerine 橘子 pomelo 柚子 lychee 荔枝 banana 甘蕉 coconut 椰子 榛 榛子 李 李子 楂 山楂 榴 石榴 枇 枇杷 柑 柑子 橙 橙子 橄 橄榄 槟 槟榔`;
+chestnut 栗子 persimmon 柿子 jujube 枣子 pear 梨子 apricot 杏子 peach 桃子 plum 梅子 cherry 樱桃 tangerine 橘子 pomelo 柚子 lychee 荔枝 banana 甘蕉 coconut 椰子 榛 榛子 李 李子 楂 山楂 榴 石榴 枇 枇杷 柑 柑子 橙 橙子 橄 橄榄 槟 槟榔
+tea 芽茶`;
 
 // Additional garden crops, by temperature range.
 const FIELDS = `
@@ -18,7 +19,8 @@ const FIELDS = `
 // What can be taken at a visible feature.
 const SOURCES = {
   木: '松杉杨桦材榆桩', 石: '磐石', 泥: '泥', 竹: '竹', 卤水: '盐', 蜂蜜: '蜜',
-  鱼: '船篓筌', 鸡: '窝', 羊: '栏槽', 牛: '栏槽', 猪: '栏槽', 鹿: '犄',
+  鱼: '船篓筌', 鸡: '窝', 羊: '栏槽', 牛: '栏槽', 猪: '栏槽', 马: '栏槽', 鹿: '犄',
+  水: '井', 菊: '菊',
 };
 
 // Names that differ only by a testable axis. Other shapes already have
@@ -36,9 +38,9 @@ const FAMILIES = `
 // marks work done at the source, not at a separate station.
 const WORK = `
 @造 松杉杨桦材榆桩 木 织机 腰机 花机 纺车 缫车 风箱 案板 榨 梭 连枷 扇车 擀面杖 模子
-@编 竹 竹 蒸笼 簸箕 蚕箔 筛子
+@编 竹 竹 蒸笼 簸箕 蚕箔 筛子 茶焙 茶筅
 @凿 磐石 石 石磨 石臼 碓 碾子 磨刀石
-@烧制 泥 泥 灶 炉 染缸 酱缸 瓮 甑 砂锅 坩埚 碗 缸
+@烧制 泥 泥 灶 炉 染缸 酱缸 瓮 甑 砂锅 坩埚 碗 缸 酒壶 酒瓮 茶壶 茶盏 汤瓶
 // Food, heat and time
 收割 碓磨碾 稻谷 糙米 稻草
 舂 碓臼 糙米 白米 米糠
@@ -50,7 +52,7 @@ const WORK = `
 磨 磨臼 绿豆 粉皮 粉丝
 烘 磨碾 青稞 糌粑
 烘 灶 面 炒面
-煮 灶甑 白米/粳米/籼米 米饭 粥
+煮 灶甑 白米/粳米/籼米 米饭 粥 米汤
 煮 灶 小米 粟饭 粥
 煮 灶 黍米/大麦 粥
 煮 灶 小麦 麦饭
@@ -111,6 +113,7 @@ const WORK = `
 熬 灶 卤水 海盐 盐卤
 @挤 槽栏 牛 牛乳
 @挤 槽栏 羊 羊奶
+@挤 槽栏 马 马奶
 煮 灶 牛乳 奶皮
 发酵 瓮缸 牛乳/羊奶 酪
 搅 瓮 酪 酥
@@ -188,7 +191,7 @@ const WORK = `
 熔 埚炉 红铜+锡 青铜
 熔 埚炉 锡+铅 锡镴
 铸 炉模 青铜 铜镜 菱花镜
-铸 炉模 青铜 鼎 簋 彝器 匜 香炉 博山炉 :rite
+铸 炉模 青铜 鼎 簋 彝器 匜 香炉 博山炉 爵 觚 卣 斝 盉 :rite
 铸 炉模 青铜 铜钟 编钟 铎 云板 铜铃 铜鼓 :rite,music
 铸 炉模 青铜 铜像 铜人 :rite
 铸 炉模 青铜 铜钱 铜印 鱼符 铺首 漏壶 浑仪 :state
@@ -203,9 +206,9 @@ const WORK = `
 铸 埚模 金 金锭 金器 金印
 切 锤砧 银锭 碎银
 熔 埚 碎银 纹银
-锤 锤砧 银 银箔 银盘
+锤 锤砧 银 银箔 银盘 银杯 银瓶
 锤 锤砧 锡 锡箔
-锤 锤砧 金 金箔 金钗 金钏 金步摇 金冠 金带
+锤 锤砧 金 金箔 金钗 金钏 金步摇 金冠 金带 金杯 金盏
 锤 锤砧 银/纹银 簪子 钗 步摇 手镯 耳环 戒指 带钩
 磨 臼 金箔 泥金
 // Fibres and colour
@@ -264,6 +267,39 @@ const WORK = `
 穿破 织腰 衣裳 破布
 裁 腰织 破布 补丁
 补 腰织 破布+麻线 百衲衣 袈裟
+
+// Drinks. A row from the drinks pack keeps its output. Any other output or row is general knowledge.
+@采 茶 芽茶 茶叶
+发酵 磨 小麦 酒曲 酒药 酒母 :wine
+发酵 酱 糯米+曲 黄酒 米酒 浊酒 白酒 醪 醴 醪糟 酒 :wine
+发酵 酱 黍米+曲 酎 :wine
+过滤 酱 黄酒 清酒 :wine
+陈 酱 黄酒 老酒 :wine
+压 酱 黄酒 酒糟
+蒸馏 酱甑 酒糟+黄酒 烧酒 :wine
+发酵 瓮 黄酒 醋
+发酵 瓮 葡萄 葡萄酒 果酒 :wine
+发酵 瓮 蜂蜜 蜜酒 :wine
+发酵 瓮 黄酒+菊 菊花酒 :wine
+浸 瓮 黄酒 椒酒 :wine
+浸 瓮 黄酒 药酒
+浸 瓮 黄酒 屠苏酒 :wine,winter
+浸 瓮 黄酒 雄黄酒 :wine,summer
+发酵 瓮 马奶 马奶酒
+磨 磨 黄豆 豆浆
+煮 灶 豆浆+盐卤 豆腐脑
+煮 灶 豆浆 豆腐皮
+发酵 瓮 豆腐+黄酒+海盐/岩盐 腐乳
+搅 瓮 酪 酪浆
+焙 焙 茶叶 茶饼 团茶 茶砖
+焙 焙 茶叶 龙团 蜡茶 :state
+碾 碾筛 茶饼 末茶
+冲 灶盏瓶 末茶 茶汤
+捣 臼 茶叶 擂茶
+焙 灶 茶叶 花茶
+煮 灶 茶叶+酥 酥油茶 :milk
+熬 灶 蜂蜜 蜜水
+煮 灶 水 熟水
 `;
 
 // Display distinctions within families, especially machines which license work.
@@ -271,6 +307,7 @@ const LETTERS = `织机织 腰机腰 花机花 缫车缫 纺车纺 染缸染 酱
 桑树桑 桑叶叶 棉铃铃 草棉棉 菘蓝蓝 大麻麻 苴麻苴 苎麻苎 红花红 小麦麦 小米米 黄豆豆 花椒椒 白菜菜 甜瓜瓜 竹笋笋 生姜姜 莴苣莴 芥菜芥 枣子枣 松子松
 铁矿铁 铜矿铜 金矿金 银矿银 锡矿锡 煤炭煤 岩盐盐 井盐井 海盐盐 稻谷稻 黍米黍 栗子栗 杏子杏 梅子梅 桃子桃 李子李 梨子梨 枇杷枇 荔枝荔 葡萄葡 柿子柿 高粱粱 绿豆绿
 毡靴靴 棉布棉 葛布葛 锦袍袍 布帆帆 麻布麻 棉袄袄 绣鞋鞋 布袜袜 布袋袋 门帘帘 纱帽帽 纨扇扇 绣帘帘 地毯毯 绒毯毯 麻绳绳 棉被被 枕头枕 头巾巾 帐篷帐
+末茶末 花茶花 擂茶擂 蜡茶蜡 酥油茶酥 团茶团
 饺子饺 馒头馒 粽子粽 油饼饼 烧饼烧 月饼饼 鱼干鱼 米粥粥 汤圆圆 蔗浆浆 猪肉猪 羊肉羊 豆腐腐 鸡蛋蛋 乳饼乳 炉渣渣 斧头斧 锄头锄 鱼钩钩 钻子钻 箭镞镞 镰刀镰 菜刀刀 金钗钗`;
 
 // A workplace demands capabilities. Fixed plant comes first, subject to
@@ -285,6 +322,7 @@ weaver embroidery drapers dyeworks : 织机 染缸 纺车 花机
 tailor sailmaker hatter : 腰机 纺车
 mill barn granary tithe : 石磨 碓 石臼 簸箕
 brewery cellar vineyard wine : 瓮 缸 石磨 酱缸
+teahouse roastery teahill tea : 茶焙 茶盏 汤瓶 碾子 灶
 butcher fishhouse fishing cabin : 案板 瓮
 herding stud : 案板 纺车 腰机 瓮
 kitchen bakery inn noodles cookhouse : 灶 案板 蒸笼 甑
@@ -296,7 +334,7 @@ oilshop : 榨 石磨
 // Positive constraints are additive; ! forbids a property through the
 // entire chain of ingredients. Sites, households and livelihoods intersect.
 const WANTS = `
-monastery nunnery cells worship cloister pagodas : rite patched porridge bell banner curd !flesh !weapon !armour !wine !state !gold !ornament
+monastery nunnery cells worship cloister pagodas : rite patched porridge tea bell banner curd !flesh !weapon !armour !wine !state !gold !ornament
 shrine elixirs alchemist : dao rite powder
 cult : rite weapon bell powder
 altar godhouse ancestors : rite bell statue drum
@@ -307,7 +345,7 @@ camp den cabin lodge : tent ration wool meat edge bag
 stud saddler stables : tack ride wool milk
 lodge : venison dried wool
 post caravanserai : travel ration dried footwear ride
-tombs : rite mirror ornament ingot seal gold
+tombs : rite mirror ornament ingot seal gold silver wine
 ruins : scrap rust waste patched
 capital : dear state silk
 court treasury manor : state dear gold brocade seal
@@ -318,8 +356,8 @@ scholar academy steles library school study garden hermitage : writing painting 
 observatory starroom : instrument state
 paper printer : writing fibre rope
 pottery chinashop : vessel mould hearth
-healing healer apothecary : spice powder root fruit
-tea teahill teahouse : snack sweet fruit cake
+healing healer apothecary : spice powder root fruit infused
+tea teahill teahouse roastery : snack sweet fruit cake tea drink
 bath bathhouse : kerchief garment footwear
 harbour stilts fishing fishhouse tacklehouse : river fish net salt rope
 boatyard sailmaker shipwright : sail rope anchor fitting
@@ -332,12 +370,12 @@ weaver drapers dyeworks : cloth dyestuff yarn thread
 embroidery tailor hatter furrier : garment footwear headwear embroidered bag
 herding : milk wool mutton dairy felt blanket
 orchard vineyard : fruit sweet dried
-wine brewery cellar : starter fermented condiment
+wine brewery cellar vineyard inn gambling dicehouse den brothel : starter fermented liquor wine
 salt saltworks saltern : salt brine salted cured
 lotusfarm : lotus-root rice glutinous-rice
 estate village toolshed : farm ration grain rope
-home : home bedding garment porridge vessel
-kitchen inn cookhouse : soup cooked-grain dumpling meat cook
+home : home bedding garment porridge vessel drink tea wine
+kitchen inn cookhouse : soup cooked-grain dumpling meat cook drink
 noodles : noodle dumpling wheat dough
 bakery : bread cake sweet flour
 butcher : meat offal sausage pork mutton
@@ -349,7 +387,7 @@ town shop warehouse guild : travel coin cloth oil dried
 
 // A custom is a pair of needs. Neighbouring households share one.
 const CUSTOMS = `
-monastery nunnery : patched+porridge bell+rite writing+banner
+monastery nunnery : patched+porridge bell+rite writing+banner tea+rite
 shrine cult : dao+powder rite+bell banner+statue
 village : farm+grain fermented+curd wool+bedding cloth+garment
 camp battlefield fortress : armour+weapon tack+guard edge+ration
@@ -360,6 +398,8 @@ academy steles garden : silk+fan painting+kerchief writing+banner
 capital town : brocade+ornament silver+state music+silk
 estate : gold+silk copper+lamp ration+farm
 fair : sweet+toy snack+music bread+cake
+wine brewery : liquor+wine
+teahill teahouse : tea+drink
 tombs : mirror+ornament rite+bell ingot+seal
 `;
 
@@ -367,7 +407,7 @@ tombs : mirror+ornament rite+bell ingot+seal
 // product. Rows belong together. A specialty can fail for lack of inputs.
 const RACKS = {
   silk: 'silk', iron: 'iron', herding: 'wool', salt: 'salt', fishing: 'fish', orchard: 'fruit',
-  wine: 'fermented', healing: 'spice', paper: 'fibre', timber: 'craft', tea: 'sweet', pottery: 'vessel', stone: 'tool',
+  wine: 'liquor', healing: 'spice', paper: 'fibre', timber: 'craft', tea: 'tea', pottery: 'vessel', stone: 'tool',
 };
 
 // Protected orders: only a matching patron can commission one.
@@ -375,5 +415,5 @@ const PATRONS = `
 gold : court goldsmith treasury jeweller tombs estate capital silk
 rite : monastery nunnery tombs shrine sect altar godhouse fair cult grotto pagodas ancestors worship cells capital
 state : court capital estate observatory yamen treasury
-wine : brewery inn wine gambling vineyard fair
+wine : brewery inn wine gambling vineyard fair cellar den brothel dicehouse tombs
 `;

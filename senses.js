@@ -1,5 +1,6 @@
 // Selected fields of the shared ChinaRL evidence, words.tsv. Glosses from
 // CC-CEDICT and Wiktionary contributors under CC BY-SA 4.0 (tools/lexicon/SOURCES.md).
+// Drinks are the drinks pack, same columns, filed under domain drinks.
 const SENSES = `
 桑叶	sāngyè	mulberry leaf	cloth	form=leaf
 桑树	sāngshù	mulberry tree	cloth	form=plant
@@ -567,4 +568,69 @@ const SENSES = `
 乌梅	wūméi	smoked ume; dark plum	food	form=fruit;keeping=smoked
 饼	bǐng	round flat cake	food	form=bread;ingredient=wheat
 缸	gāng	vat	food	form=vessel
+马奶	mǎnǎi	mare's milk	food	form=milk;ingredient=milk
+爵	jué	ancient bronze wine holder with 3 legs and loop handle	drinks	form=vessel;alloy=bronze
+觚	gū	tall bronze wine vessel with a slender body, wide trumpeted mouth, and round base, frequently with ridges	drinks	form=vessel;alloy=bronze
+卣	yǒu	an ancient lidded bronze vessel used to store wine offerings during rituals	drinks	form=vessel;alloy=bronze
+斝	jiǎ	jia (a kind of ritual wine vessel, usually bronze with a round mouth, three legs, and two protruding pillars)	drinks	form=vessel;alloy=bronze
+盉	hé	bronze vessel with a lid, spout, handle, and three or four legs, used to hold and warm wine or water	drinks	form=vessel;alloy=bronze
+金杯	jīnbēi	gold cup; gold trophy	drinks	form=vessel;metal=gold
+银杯	yínbēi	silver cup (trophy)	drinks	form=vessel;metal=silver
+金盏	jīnzhǎn	gold wine cup	drinks	form=vessel;metal=gold
+银瓶	yínpíng	silver bottle	drinks	form=vessel;metal=silver
+酒壶	jiǔhú	wine pot	drinks	form=vessel
+豆浆	dòujiāng	soy milk	drinks	form=drink;ingredient=soybean;method=ground
+蜜水	mìshuǐ	honey-sugar water	drinks	form=drink;ingredient=honey;seasoning=sweet
+酪浆	làojiāng	buttermilk	drinks	form=drink;ingredient=milk
+马奶酒	mǎnǎijiǔ	kumis	drinks	form=liquor;ingredient=milk;method=fermented
+酒	jiǔ	wine (esp. rice wine)	drinks	form=liquor;method=fermented
+黄酒	huángjiǔ	yellow wine (mulled rice wine, usually served warm)	drinks	form=liquor;method=fermented
+米酒	mǐjiǔ	rice wine	drinks	form=liquor;ingredient=rice;method=fermented
+浊酒	zhuójiǔ	unfiltered rice wine	drinks	form=liquor;method=fermented
+清酒	qīngjiǔ	pure wine	drinks	form=liquor;method=fermented
+白酒	báijiǔ	quickly brewed cloudy white wine	drinks	form=liquor;method=fermented
+醪	láo	wine or liquor with sediment	drinks	form=liquor;method=fermented
+醪糟	láozāo	sweet fermented rice	drinks	form=liquor;ingredient=glutinous-rice;method=fermented;seasoning=sweet
+醴	lǐ	sweet wine	drinks	form=liquor;seasoning=sweet;method=fermented
+酎	zhòu	strong wine	drinks	form=liquor;method=fermented
+老酒	lǎojiǔ	wine, esp. Shaoxing wine	drinks	form=liquor;method=fermented;keeping=aged
+烧酒	shāojiǔ	same as 白酒[bai2 jiu3]	drinks	form=liquor;method=distilled
+葡萄酒	pútaojiǔ	(grape) wine	drinks	form=liquor;ingredient=grape;method=fermented
+药酒	yàojiǔ	medicinal liquor; tincture	drinks	form=liquor;method=infused
+屠苏酒	túsūjiǔ	new year wine steeped with herbs	drinks	form=liquor;method=infused
+雄黄酒	xiónghuángjiǔ	realgar wine (traditionally drunk during the Dragon Boat Festival 端午节[Duan1 wu3 jie2])	drinks	form=liquor;method=infused
+菊花酒	júhuājiǔ	wine brewed with chrysanthemums	drinks	form=liquor;ingredient=chrysanthemum;method=fermented
+椒酒	jiāojiǔ	wine steeped with pepper	drinks	form=liquor;method=infused
+蜜酒	mìjiǔ	sweet wine brewed from honey	drinks	form=liquor;ingredient=honey;method=fermented
+果酒	guǒjiǔ	fruit wine	drinks	form=liquor;ingredient=fruit;method=fermented
+酒糟	jiǔzāo	wine lees	drinks	form=byproduct;method=fermented
+酒曲	jiǔqū	brewer's yeast	drinks	form=starter
+酒药	jiǔyào	yeast for fermenting rice wine	drinks	form=starter
+酒母	jiǔmǔ	distiller's yeast; brewer's yeast; yeast for making alcoholic beverages	drinks	form=starter
+茶叶	cháyè	tea leaves	drinks	form=tea;ingredient=tea
+芽茶	yáchá	young tea leaves	drinks	form=tea;ingredient=tea
+末茶	mòchá	tea powder (matcha)	drinks	form=tea;ingredient=tea;cut=powder
+团茶	tuánchá	tea pressed into round cakes	drinks	form=tea;ingredient=tea;method=pressed
+茶饼	chábǐng	dried tea leaves pressed into the shape of a disc	drinks	form=tea;ingredient=tea;method=pressed
+蜡茶	làchá	Fujian cake tea with a waxy froth	drinks	form=tea;ingredient=tea;method=pressed
+龙团	lóngtuán	round cakes of tribute tea stamped with a dragon	drinks	form=tea;ingredient=tea;method=pressed
+茶砖	cházhuān	tea brick	drinks	form=tea;ingredient=tea;method=pressed
+花茶	huāchá	scented tea	drinks	form=tea;ingredient=tea
+擂茶	léichá	leicha; ground tea	drinks	form=drink;ingredient=tea;method=ground
+酥油茶	sūyóuchá	butter tea (Tibetan, Mongolian etc drink derived from milk)	drinks	form=drink;ingredient=tea
+茶汤	chátāng	hot tea (of an average quality)	drinks	form=drink;ingredient=tea
+米汤	mǐtāng	water in which rice has been boiled and then strained out	drinks	form=drink;ingredient=rice;method=boiled
+熟水	shúshuǐ	cool boiled water	drinks	form=drink;method=boiled
+酒坊	jiǔfāng	place that sells wine or serves it	drinks	form=workplace
+酒肆	jiǔsì	wine shop	drinks	form=workplace
+酒楼	jiǔlóu	restaurant	drinks	form=workplace
+酒窖	jiǔjiào	wine cellar	drinks	form=workplace
+茶坊	cháfáng	teahouse	drinks	form=workplace
+茶园	cháyuán	tea plantation	drinks	form=workplace
+酒瓮	jiǔwèng	wine jar	drinks	form=vessel
+茶壶	cháhú	teapot	drinks	form=vessel;ingredient=tea
+茶盏	cházhǎn	tea bowl	drinks	form=vessel;ingredient=tea
+茶筅	cháxiǎn	a kind of tea utensil	drinks	form=tool;ingredient=tea
+汤瓶	tāngpíng	ewer for hot water	drinks	form=vessel;ingredient=tea
+茶焙	chábèi	bamboo frame for drying tea over a fire	drinks	form=tool;ingredient=tea
 `;

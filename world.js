@@ -134,21 +134,29 @@ class World {
 
   // The country a tile is, for what lives there.
   country(x, y) {
-    const t = this.tile(x, y), homes = HOME[t.ground] ?? [t.ground], warm = this.land.warmth[y * WIDE + x];
+    const i = y * WIDE + x, on = this.groundAt(i).key, homes = HOME[on] ?? [on], warm = this.land.warmth[i];
     let home = homes[hash(this.seed, 54, x >> 3, y >> 3) % homes.length];
-    if (t.ground === 'shallow' && warm > 0.7 && this.land.toSea[y * WIDE + x] < 3) home = hash(this.seed, 55, x >> 2, y >> 2) & 1 ? 'mangrove' : 'shallow';
+    if (on === 'shallow' && warm > 0.7 && this.land.toSea[i] < 3) home = hash(this.seed, 55, x >> 2, y >> 2) & 1 ? 'mangrove' : 'shallow';
     if (home !== 'green') return home;
-    const by = WAYS.map(([dx, dy]) => this.tile(x + dx * 2, y + dy * 2)?.thing).find(n => THING[n]?.tree);
-    if (t.ground === 'snow') return by || warm > 0.06 ? 'taiga' : 'tundra';
+    let by = null;
+    for (const [dx, dy] of WAYS) {
+      const u = x + 2 * dx, v = y + 2 * dy, one = u < 0 || v < 0 || u >= WIDE || v >= HIGH ? null : this.thingAt(v * WIDE + u);
+      if (one?.tree) { by = one.key; break; }
+    }
+    if (on === 'snow') return by || warm > 0.06 ? 'taiga' : 'tundra';
     return by === 'bamboo' ? 'bamboo' : by ? (warm > 0.66 ? 'jungle' : 'trees') : 'grass';
   }
 
   wild() {
     const towns = this.places.sites.filter(s => !s.under && !['cave', 'battlefield', 'ruins', 'hermitage', 'lodge', 'mill'].includes(s.kind));
+    // The most that could be met on each kind of ground, whichever country it is of:
+    // most tiles have nobody, and need no more looking into.
+    const kinds = { green: ['taiga', 'tundra', 'bamboo', 'jungle', 'trees', 'grass'], shallow: ['shallow', 'mangrove'] }, homes = GROUNDS.map(g => (HOME[g.key] ?? [g.key]).flatMap(h => kinds[h] ?? [h]));
+    const beasts = homes.map(all => Math.max(...all.map(h => TEEMING[h] ?? 0))), folks = homes.map((all, n) => ROAMED[GROUNDS[n].key]?.[0] ?? Math.max(...all.map(h => ROAMED[h]?.[0] ?? 0)));
     for (let y = 0; y < DEEP; y++) for (let x = 0; x < WIDE; x++) {
       const h = hash(this.seed, 51, x, y), c = (h & 0xffff) / 65.536, d = (h >>> 16) / 65.536;
-      if (c > 100 && d > 6) continue;
       const i = y * WIDE + x;
+      if (c >= beasts[this.ground[i]] && d >= folks[this.ground[i]]) continue;
       if (this.thing[i] || this.house[i]) continue;
       const home = this.country(x, y), ground = this.groundAt(i).key, [often, folk] = ROAMED[ground] ?? ROAMED[home] ?? [0];
       if (c >= (TEEMING[home] ?? 0) && d >= often) continue;

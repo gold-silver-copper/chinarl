@@ -149,10 +149,9 @@ class Places extends Builder {
     if (!city) return;
     const barred = new Set(['rock', 'ash', 'falls', 'ravine', 'hotspring', 'spring']), hard = { hill: 3, slope: 3, ridgeway: 4, alpine: 5, shallow: 9, brook: 9, water: 9, rapids: 20, lake: 12, desert: 2, dune: 2, scree: 3 };
     const ends = new Set(['great', 'estuary', 'bay', 'deep']);
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, t = world.thingAt(i);
-      cost[i] = world.house[i] || world.groundAt(i).rock || world.groundAt(i).shines || barred.has(g) || (t?.blocks && !t.tree && t.key !== 'boulder') ? Infinity : hard[g] ?? 1;
-    }
+    // (Told once of every kind of ground and thing, and then only looked up.)
+    const { ground, thing, house } = world, by = GROUNDS.map(g => g.rock || g.shines || barred.has(g.key) ? Infinity : hard[g.key] ?? 1), stops = THINGS.map(t => !!t?.blocks && !t.tree && t.key !== 'boulder');
+    for (let i = 0; i < size; i++) cost[i] = house[i] || stops[thing[i]] ? Infinity : by[ground[i]];
     // (Not under the city's walls, but away from them.)
     for (let y = Math.max(city.y - 16, 0); y < Math.min(city.y + city.h + 16, DEEP); y++) for (let x = Math.max(city.x - 16, 0); x < Math.min(city.x + city.w + 16, WIDE); x++) cost[y * WIDE + x] += 6;
     const shut = (x, y, w, h) => { for (let v = Math.max(y, 0); v < Math.min(y + h, DEEP); v++) for (let u = Math.max(x, 0); u < Math.min(x + w, WIDE); u++) cost[v * WIDE + u] = Infinity; };
@@ -503,11 +502,8 @@ class Places extends Builder {
   roads() {
     const { world } = this, size = WIDE * DEEP, cost = new Float32Array(size);
     const dear = { mountain: 15, peak: 60, cliff: 24, glacier: 30, karst: 24, water: 9, great: 12, brook: 4, ravine: 7, pool: 30, pond: 40, spring: 5, lake: 14, shallow: 6, deep: 40, bay: 30, falls: 25, saltpan: 9, canal: 9, waterway: 9, reservoir: 40, rapids: 6, estuary: 14, marsh: 3, paddy: 9, field: 9, rock: 2, snow: 1.4, desert: 1.3, dune: 1.8, scree: 3 };
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, t = world.thingAt(i);
-      const shut = world.house[i] || (GROUND[g].blocks && !(g in dear)) || (t?.blocks && !t.tree && !t.ore && t.key !== 'boulder');
-      cost[i] = shut ? Infinity : (dear[g] ?? 1) + (t?.ore ? 12 : t ? 0.5 : 0) + 0.7 * chance(world.seed, 74, i);
-    }
+    const { ground, thing, house } = world, by = GROUNDS.map(g => g.blocks && !(g.key in dear) ? Infinity : dear[g.key] ?? 1), more = THINGS.map(t => !t ? 0 : t.ore ? 12 : t.blocks && !t.tree && t.key !== 'boulder' ? Infinity : 0.5);
+    for (let i = 0; i < size; i++) cost[i] = house[i] ? Infinity : by[ground[i]] + more[thing[i]] + 0.7 * chance(world.seed, 74, i);
     for (const i of this.links.keys()) if (i < size) cost[i] = Infinity;
     // Nobody drives a road through a garden: it goes round, and in by the gate.
     for (const s of this.sites) if (!s.under && s.kind !== 'cave') for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) {
@@ -727,16 +723,14 @@ class Places extends Builder {
   // to the sea, a tower at every beacon's distance and a gate on every road.
   wall() {
     const { world, land } = this, size = WIDE * DEEP, cost = new Float32Array(size);
-    for (let i = 0; i < size; i++) {
-      const g = world.groundAt(i).key, y = Math.floor(i / WIDE);
-      cost[i] = 1 + 9 * (1 - smoothstep(land.sea, land.top, land.height[i])) + 0.12 * Math.abs(y - DEEP * 0.3) + (GROUND[g].wet ? (g === 'deep' ? 90 : 7) : 0) + (world.house[i] ? 90 : 0) + (GROUND[g].road ? 28 : 0);
-    }
+    const { ground, house } = world, by = GROUNDS.map(g => 10 + (g.wet ? (g.key === 'deep' ? 90 : 7) : 0) + (g.road ? 28 : 0));
+    for (let y = 0, i = 0; y < DEEP; y++) for (let x = 0, off = 0.12 * Math.abs(y - DEEP * 0.3); x < WIDE; x++, i++) cost[i] = by[ground[i]] + off - 9 * smoothstep(land.sea, land.top, land.height[i]) + (house[i] ? 90 : 0);
     for (const s of this.sites) if (!s.under) for (let y = Math.max(s.y - 2, 0); y < Math.min(s.y + s.h + 2, DEEP); y++) for (let x = Math.max(s.x - 2, 0); x < Math.min(s.x + s.w + 2, WIDE); x++) cost[y * WIDE + x] = 400;
     const start = Math.floor(DEEP * 0.3) * WIDE + 3;
     let end = Math.floor(DEEP * 0.3) * WIDE + WIDE - 4;
     while (world.groundAt(end).wet && end % WIDE > WIDE / 2) end--;
     this.paint = this.world.styles.push({ colors: { rampart: [0xa8946c, 0xd0bc90], tiles: [0x7c6448, 0xa48860] } }) - 1;
-    const way = wayBack(cheapest(size, [start], over(cost)).back, end);
+    const way = wayBack(cheapest(size, [start], over(cost), i => i === end).back, end);
     const lay = (x, y) => {
       const t = world.tile(x, y);
       if (!t || t.house || t.is.wet || t.is.span) return;

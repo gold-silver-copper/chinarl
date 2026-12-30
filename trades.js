@@ -133,7 +133,7 @@ function planting({ cold, dry, warm }, trade, random) {
 // it, `?` a kind of thing that they have, `+` how rich they are at least, and `~`
 // whom things are for there.
 const HOUSES = Object.fromEntries(rows(`
-  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?wear*2,?kept*2,?cooked,?linen,?drink
+  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?staple,?wear*2,?kept,?cooked,?linen,?drink
   manor       tiles               -         study          city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,椅,瓶,book,柜,zither,扇,+3,?wear*3,?jewel,?mirror,?bedding,?curtain,?comfort,?ware*2,?tea,?cup
   inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?kept*2,?crockery,?cookware,?comfort,?flagon
   tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?cup,?flagon

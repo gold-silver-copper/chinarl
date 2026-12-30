@@ -136,7 +136,8 @@ class Lives {
       if (key && !(world.house[i] && TRAPS.has(key))) note(i, key);
     }
     // A tool that no house has is taken up by somebody in a town, who gives it a
-    // place by a wall, far from where I begin if there is a town there; and an art that nobody has is somebody's secret.
+    // place by a wall, far from where I begin if there is a town there; and an art
+    // that nobody has is somebody's secret.
     const away = ({ x, y }) => Math.hypot(x - this.outset.mx, y - this.outset.my) > 0.3 * WIDE;
     const towns = this.homes.filter(h => h && HOUSES[h.kind].wants.length && h.kind !== 'court' && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
     for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns).sort((a, b) => away(b) - away(a))) {

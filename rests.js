@@ -85,6 +85,7 @@ const RESTS_ = `
   hide                                              -                                  cabin,barn,furrier
   stele,statue                                      -                                  mason
   // And all that is only asked for as goods.
+  staple                                            store,hearth,shelf,work,table     -
   kept                                              store,hearth,shelf,table           stall,barn
   ware                                              shelf,store,chest,table           stall
 `;

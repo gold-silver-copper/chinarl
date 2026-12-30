@@ -192,6 +192,24 @@ const SOURCES_ = `
   灵芝   lingzhi_mushroom     drug.lingzhi        lingzhi
   龙骨   dragon_bones         drug.dragonbone     loess,gully
   鹿茸   velvet_antler        drug.antler         夹
+  // Stuffs that dye one shade alone, and more that healers gather.
+  红花   safflower            safflowers          safflower
+  苏木   sappanwood           sappanwood          sappan
+  黄栌   smoke-tree_wood      smokewood           smoketree
+  槐花   pagoda-tree_buds     pagodabuds          pagodaTree
+  柘     silkworm-thorn_wood  thornwood           柘
+  蒲黄   cattail_pollen       drug.pollen         cattail
+  芦根   reed_root            drug.rooted.reedroot reed,芦
+  酸枣仁 wild_jujube_kernels  drug.sourkernel     thorn
+  柏子仁 cypress_kernels      drug.cypresskernel  cypress
+  侧柏叶 cypress_leaves       drug.cypressleaf    cypress
+  蓖麻子 castor_beans         drug.castor         蓖
+  苦楝子 chinaberry_seeds     drug.chinaberry     楝
+  枳实   unripe_citron        drug.citron         橼
+  紫菀   aster_root           drug.rooted.aster   菀
+  檀香   sandalwood           drug.sandal         sandalwood
+  大腹皮 betel_husk           drug.bark.betelhusk 槟
+  朴硝   mirabilite           drug.mirabilite     alkali
 `;
 
 // ------------------------------------------------------------ work
@@ -527,6 +545,38 @@ const WORKS_ = `
   蚀     whitened_over_vinegar 甑 ingot.lead+vinegar                       cosmetic.ceruse.~woman.-lead                                      2
   浸      soaked        盆          floss+dyestuff.red+fruit.plum.smoked     cosmetic.rouge.~woman                                             2
   熬      melted_with_wax stove      wax+oil+dyestuff.purple                  cosmetic.lipsalve.~woman                                          1
+  // Papers of every kind, books, and what is on a desk.
+  写     written       writing_brush paper.!straw+ink                      book.medical/book.herbal/book.war.~soldier/book.chess/book.genealogy/book.register.~official 1
+  写     written       writing_brush paper.!straw+ink                      writing.fielddeed/writing.housedeed/writing.marriage/writing.pawn/writing.plaint.~official/writing.pass.~soldier/writing.dispatch.~soldier 1
+  写     written       writing_brush paper.!straw+ink                      writing.edict.~court/writing.memorial.~official/writing.patent.~official/writing.memo.~official/writing.ordination.~monk/writing.exam.~scholar 1
+  写     written       writing_brush paper.!straw+ink                      card.name/card.greeting/card.betrothal/scroll.hanging                1
+  写     written       writing_brush notepaper.red+ink                     couplet.~spring                                                   1
+  印     printed       印版       paper.!straw+ink                         writing.saltpermit/writing.teapermit/writing.proclamation.~official/writing.gazette.~official/papernote/playingcards 1
+  印     printed       印版       paper.!straw+ink                         book.academy.~scholar                                             2
+  印     printed       印版       notepaper.!goldflecked+ink               notepaper.printed                                                 2
+  拓     rubbed        stele      paper.bark+ink                           rubbing.-bark                                                     1
+  涂     waxed         stove      paper.bark+wax                           waxpaper.-bark                                                    1
+  裁     cut           剪刀       paper.bark                               fanleaf.-bark                                                     1
+  缝     sewn          剪刀       cloth.plant.tabby.blue.!patterned        bookwrap                                                          1
+  锯     sawn          saw        wood.sandalwood/wood.birch               penrack/straightedge                                              1
+  凿     hewn          chisel     boulder                                  paperweight                                                       1
+  调     stirred       罐子       pigment.vermilion+oil                    sealpaste.-vermilion                                              1
+  // Silk by the name of its shade.
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+safflowers+fruit.plum.smoked cloth.crimson.dyed.-tabby/cloth.pink.dyed.-tabby 2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+smokewood  cloth.golden.dyed.-tabby                                          2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+pagodabuds+dyestuff.blue cloth.officialgreen.dyed.-tabby                      2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue cloth.moonwhite.dyed.-tabby/cloth.skyblue.dyed.-tabby            2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue+sappanwood cloth.darkblue.dyed.-tabby                          2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.blue+smokewood cloth.deepblack.dyed.-tabby                          2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+thornwood  cloth.thornyellow.dyed.-tabby                                     2
+  染     dyed          dye        cloth.silk.tabby.!dyed.!waste+dyestuff.black cloth.inkblack.dyed.-tabby                                        2
+  // More for the healer.
+  宰     taken         砧板       animal.pork                              drug.gall.-pork                                                   1
+  切     cut           砧板       root.lotus                               drug.lotusnode.-lotus                                             1
+  削     scraped       柴刀       bamboo                                   drug.bambooscrape                                                 1
+  熬     boiled_down   stove      wood.camphor                             drug.camphorcake.-camphor                                         1
+  合     mixed         mortar     drug.dragonbone+drugpowder               woundpowder.-dragonbone                                           2
+  烧     spoiled_in_the_fire kiln blank.!porcelain                         shardheap                                                         0
   // What the work is done with.
   锯     sawn          saw        wood                                     machine.potwheel/machine.reel/machine.wheel/machine.loom/machine.bow/machine.hoop/machine.shuttle/machine.rack/machine.press/machine.bellows/machine.board/machine.granary/machine.ladle 1
   锯     sawn          saw        wood                                     machine.drawloom                                                  2
@@ -562,6 +612,9 @@ const KINDS_ = `
   common     pine fir cypress juniper birch elm oak
   fine       nanmu sandalwood zelkova
   tone       paulownia wutong catalpa
+  licence    saltpermit teapermit
+  household  almanac fielddeed housedeed marriage genealogy couplet greeting
+  shade      crimson pink golden officialgreen moonwhite skyblue darkblue deepblack thornyellow inkblack
   dressing   cosmetic comb finecomb box fan
   plant      hemp ramie kudzu banana cotton
   patterned  flowered batik clamped
@@ -1390,6 +1443,78 @@ const WORDS_ = `
   铅粉*粉          qiānfěn        white_lead_for_the_face      cosmetic.ceruse                    -
   胭脂*脂          yānzhī         rouge                        cosmetic.rouge                     -
   口脂             kǒuzhī         lip_salve                    cosmetic.lipsalve                  -
+  == ceramics
+  瓦砾*砾          wǎlì           potsherds                    shardheap                          -
+  == paper
+  医书*医          yīshū          medical_book                 book.medical                       -
+  本草*本          běncǎo         herbal                       book.herbal                        -
+  兵书*兵          bīngshū        book_on_the_art_of_war       book.war                           -
+  棋谱*谱          qípǔ           book_of_games_of_go          book.chess                         -
+  家谱             jiāpǔ          genealogy                    book.genealogy                     -
+  户籍*籍          hùjí           census_register              book.register                      -
+  监本*监          jiànběn        Imperial_Academy_edition     book.academy                       -
+  田契             tiánqì         deed_to_a_field              writing.fielddeed                  -
+  房契             fángqì         deed_to_a_house              writing.housedeed                  -
+  婚书*婚          hūnshū         marriage_contract            writing.marriage                   -
+  当票*票          dàngpiào       pawn_ticket                  writing.pawn                       -
+  状子*状          zhuàngzi       written_complaint            writing.plaint                     -
+  过所*过          guòsuǒ         pass_for_the_barrier_gates   writing.pass                       -
+  檄文*檄          xíwén          denunciation_of_the_enemy    writing.dispatch                   -
+  诏书*诏          zhàoshū        imperial_edict               writing.edict                      -
+  奏章*奏          zòuzhāng       memorial_to_the_throne       writing.memorial                   -
+  告身*身          gàoshēn        certificate_of_office        writing.patent                     -
+  札子*札          zházi          memorandum                   writing.memo                       -
+  度牒*牒          dùdié          ordination_certificate       writing.ordination                 -
+  试卷*试          shìjuàn        examination_paper            writing.exam                       -
+  榜文*榜          bǎngwén        official_posting             writing.proclamation               -
+  邸报*报          dǐbào          court_gazette                writing.gazette                    -
+  盐引*引          yányǐn         licence_to_sell_salt         writing.saltpermit                       -
+  茶引             cháyǐn         licence_to_trade_in_tea      writing.teapermit                        -
+  名纸*名          míngzhǐ        visiting_card                card.name                          -
+  拜帖*拜          bàitiě         card_of_greeting             card.greeting                      -
+  庚帖*庚          gēngtiě        betrothal_card               card.betrothal                     -
+  挂轴*轴          guàzhóu        hanging_scroll               scroll.hanging                     -
+  春联*联          chūnlián       Spring_Festival_couplet      couplet                            -
+  交子*交          jiāozi         paper_money                  papernote                          -
+  纸牌*牌          zhǐpái         playing_cards                playingcards                       -
+  花笺             huājiān        patterned_letter_paper       notepaper.printed                  -
+  拓本*拓          tàběn          rubbing_of_an_inscription    rubbing                            -
+  蜡纸             làzhǐ          wax_paper                    waxpaper                           -
+  扇面*面          shànmiàn       paper_face_of_a_fan          fanleaf                            -
+  书帙*帙          shūzhì         cloth_case_for_a_book        bookwrap                           -
+  笔架             bǐjià          pen_rack                     penrack                            -
+  镇纸*镇          zhènzhǐ        paperweight                  paperweight                        -
+  尺:界尺          jièchǐ         straightedge                 straightedge                       -
+  印色*色          yìnsè          red_paste_for_seals          sealpaste                          -
+  == medicine
+  蒲黄*蒲          púhuáng        cattail_pollen               drug.pollen                        -
+  芦根             lúgēn          reed_root                    drug.reedroot                      -
+  酸枣仁           suānzǎorén     wild_jujube_kernels          drug.sourkernel                    -
+  柏子仁*柏        bǎizǐrén       cypress_kernels              drug.cypresskernel                 -
+  侧柏叶*侧        cèbǎiyè        cypress_leaves               drug.cypressleaf                   -
+  蓖麻子*蓖        bìmázǐ         castor_beans                 drug.castor                        -
+  苦楝子*楝        kǔliànzǐ       chinaberry_seeds             drug.chinaberry                    -
+  枳实*枳          zhǐshí         unripe_citron                drug.citron                        -
+  紫菀*菀          zǐwǎn          aster_root                   drug.aster                         -
+  檀香*檀          tánxiāng       sandalwood                   drug.sandal                        -
+  大腹皮*腹        dàfùpí         betel_husk                   drug.betelhusk                     -
+  朴硝             pòxiāo         mirabilite                   drug.mirabilite                    -
+  猪胆*胆          zhūdǎn         pig's_gall                   drug.gall                          -
+  藕节*节          ǒujié          lotus-root_nodes             drug.lotusnode                     -
+  竹茹*茹          zhúrú          bamboo_shavings              drug.bambooscrape                  -
+  樟脑*脑          zhāngnǎo       camphor                      drug.camphorcake                   -
+  金疮药*疮        jīnchuāngyào   powder_for_wounds            woundpowder                        -
+  == dyes
+  大红*红          dàhóng         crimson_silk                 cloth.silk.crimson                 blocks
+  桃红             táohóng        pink_silk                    cloth.silk.pink                    blocks
+  金黄*黄          jīnhuáng       golden_silk                  cloth.silk.golden                  blocks
+  官绿*绿          guānlǜ         green_silk                   cloth.silk.officialgreen           blocks
+  月白*白          yuèbái         pale_blue_silk               cloth.silk.moonwhite               blocks
+  天蓝*蓝          tiānlán        sky-blue_silk                cloth.silk.skyblue                 blocks
+  天青*青          tiānqīng       dark_blue_silk               cloth.silk.darkblue                blocks
+  玄色*玄          xuánsè         deep_black_silk              cloth.silk.deepblack               blocks
+  柘黄             zhèhuáng       red-yellow_silk              cloth.silk.thornyellow             blocks
+  皂               zào            black_silk                   cloth.silk.inkblack                    blocks
 `;
 
 // What grows or lies on the map by itself, of each domain (catalogue.js).
@@ -1405,6 +1530,30 @@ const WILD_ = `
 // ------------------------------------------------------------ colours
 // The first of these that is true of a thing is its colour.
 const TINTS_ = `
+  crimson f03848
+  pink ff98b0
+  golden ffc838
+  officialgreen 58b868
+  moonwhite c8dcf0
+  skyblue 78b8f0
+  darkblue 5068a8
+  deepblack 70687c
+  thornyellow e89840
+  inkblack 706c70
+  couplet f05048
+  papernote d8d8a8
+  playingcards f0d8b8
+  card f8e0d8
+  rubbing 888888
+  waxpaper f0e8b8
+  fanleaf f8f0e0
+  bookwrap 6880b8
+  penrack c89868
+  straightedge c89868
+  paperweight a8b0b8
+  sealpaste f04038
+  woundpowder d89888
+  shardheap b08870
   jadeware a0f0c0
   gamestones e8e8d8
   pearl f8f4ff
@@ -1639,7 +1788,7 @@ const LIFE_ = `
   stilts           1 boat,man,woman               fish                                   silk                                     ?net*3,?fish*3,?rope*2
   estate           3 man,woman,official,bride     silk,clear,aged                        -                                        柴*3
   fair             2 man,woman,child,inn          snack,sweet,ball                       -                                        -
-  kilns            1 man,woman                    crock,chinaware                        silk                                     ?crock.bowl*4,?crock.teabowl*4,?crock*4,?brick*4,柴*4
+  kilns            1 man,woman                    crock,chinaware                        silk                                     =烧*4,=烧*4,?shardheap*3,?crock*4,?brick*4,柴*4
   quarry           0 poor,man                     stone,iron                             silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
   lotusfarm        1 farm,woman                   lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
   garden           3 man,woman,scholar            silk,clear                             arms                                     ?wine*2,?fruit*2

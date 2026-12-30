@@ -168,7 +168,9 @@ class Lives {
       const from = [able.filter(away), all.filter(away), able, all].find(list => list.length);
       if (rule.homed && able.length) {
         const load = r => given.get(`${rule.do} ${r}`) ?? 0, luck = r => chance(this.seed, 115, rule.n, Math.floor(r * 1e6));
-        const [land] = [...new Set(able.map(shop => shop.home.spot.region))].sort((a, b) => load(a) - load(b) || luck(a) - luck(b));
+        // (Before all in a country where there are whole villages that do such work.)
+        const many = r => able.filter(shop => shop.home.spot.region === r && SITES[shop.home.spot.site.kind].craft === rule.do).length;
+        const [land] = [...new Set(able.map(shop => shop.home.spot.region))].sort((a, b) => load(a) - load(b) || many(b) - many(a) || luck(a) - luck(b));
         given.set(`${rule.do} ${land}`, load(land) + 1);
         for (const shop of able) if (shop.home.spot.region === land) this.masters.add(`${rule.n} ${shop.i}`);
         continue;
@@ -454,13 +456,23 @@ class Lives {
     return !world.thing[i] && !world.house[i] && !g.wet && !g.blocks && !g.road && this.been[i] === 1 && !this.p.links.has(i) && !(shut(i - 1) && shut(i + 1)) && !(shut(i - WIDE) && shut(i + WIDE)) && !WAYS.some(([a, b]) => door(i + a + b * WIDE) || door(i + 2 * a + 2 * b * WIDE));
   }
 
+  // What a place is proud of: of what is made there by such a work, and stands by the
+  // walls of that workshop, whatever no other country makes, if there is any.
+  pride(goal, homes) {
+    const home = homes.find(h => h.works.has(goal.slice(1)));
+    if (!home) return null;
+    const all = answers(goal).filter(type => ![...type.tags].some(tag => tag[0] === '~') && restOf(type).without.includes(home.kind)).map(type => ({ type, offer: this.own(type, home) }));
+    const made = all.filter(({ offer }) => offer && offer.far < Infinity && offer.way.rule.do === goal.slice(1)), own = made.filter(({ offer }) => offer.way.rule.homed), from = own.length ? own : made;
+    return from[this.upto(from.length)] ?? null;
+  }
+
   // What stands in the open at a place: rows of one thing each, that begin at
   // something (rests.js). Where there is nothing for them to begin at, or no
   // room there, there are none.
   outside(spot) {
     const { world } = this, { site } = spot, who = this.who(spot, null), had = new Map(), rows = new Map(), homes = who.about.length ? this.homes.filter(h => h?.spot === spot) : [];
     for (const text of who.about) {
-      const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : { key: goal };
+      const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : goal[0] === '=' ? this.pride(goal, homes) : { key: goal };
       if (!one) continue;
       let row = null;
       for (const name of restOf(one.type ?? goal).without) {

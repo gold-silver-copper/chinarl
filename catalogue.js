@@ -551,7 +551,6 @@ const THINGS_ = `
   cave:洞      dòng   cave_mouth         c8b8ff -
   steps:阶     jiē    steps_down         d0d8e8 -
   ladder:梯    tī     ladder_up          f0d090 -
-  尺           chǐ    ruler              s      -
   炮           pào    cannon             k      blocks
   窝           wō     coop               n      blocks
   // In the kitchen and at table.

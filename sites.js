@@ -849,21 +849,28 @@ const SITES = {
   // kiln climbs it; and anywhere all may be about one great kiln. The nearer a town, the more
   // workshops there are.
   kilns: {
-    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[31, 23], [27, 21]],
+    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[31, 23], [27, 21]], craft: '烧',
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world, land } = p, high = (u, v) => land.height[clamp(v, 0, DEEP - 1) * WIDE + clamp(u, 0, WIDE - 1)];
       const east = high(mx + 11, my) - high(mx - 11, my), south = high(mx, my + 9) - high(mx, my - 9), climbs = Math.abs(east) > Math.abs(south);
-      const can = [Math.max(Math.abs(east), Math.abs(south)) > 0.07 * (land.foot - land.sea) && 'dragon', p.sum('water', x, y, w, h) > 8 && 'washing', 'greatkiln'].filter(Boolean);
-      // (Of those that it allows, the one that there are fewest of.)
-      const others = plan => p.sites.filter(s => s !== site && s.plan === plan).length, plan = site.plan = can.reduce((a, b) => others(b) < others(a) ? b : a);
-      const wet = new Set(), out = (dx, dy, from) => dx === 0 && dy > from;
-      if (plan === 'washing') p.each(site, (u, v) => { if (world.tile(u, v).is.wet) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) wet.add((v + b) * WIDE + u + a); });
-      const [burns, street] = {
-        washing: [(dx, dy) => dx === 0 && Math.abs(dy) < 2 && !wet.has((my + dy) * WIDE + mx), (dx, dy) => wet.has((my + dy) * WIDE + mx + dx) || out(dx, dy, 2)],
+      const wet = new Set(), out = (dx, dy, from) => dx === 0 && dy > from, dry = (dx, dy) => { const t = world.tile(mx + dx, my + dy); return t && !t.is.wet; };
+      p.each(site, (u, v) => { if (world.tile(u, v).is.wet) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) wet.add((v + b) * WIDE + u + a); });
+      const washed = (dx, dy) => wet.has((my + dy) * WIDE + mx + dx);
+      // (By the water the kiln is on the bank, as near the middle as there is room.)
+      const [bx, by] = [...circle(1, 0), ...[3, 6, 9].flatMap(r => circle(8, r))].map(c => c.map(Math.round)).find(([a, b]) => [-1, 0, 1].every(k => dry(a, b + k) && !washed(a, b + k))) ?? [];
+      const plans = {
         // (It is fired from its foot, and a path goes up beside it.)
         dragon: climbs ? [(dx, dy) => dy === 0 && Math.abs(dx) < 8, (dx, dy) => (dy === 2 && Math.abs(dx) < 11) || out(dx, dy, 2)] : [(dx, dy) => dx === -2 && dy > -9 && dy < 5, (dx, dy) => dx === 0 && dy > -10],
+        washing: [(dx, dy) => dx === bx && Math.abs(dy - by) < 2, (dx, dy) => washed(dx, dy) || out(dx, dy, 2)],
         greatkiln: [(dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) < 2, (dx, dy) => Math.max(Math.abs(dx), Math.abs(dy)) === 3 || out(dx, dy, 3)],
-      }[plan];
+      };
+      // Of the plans that the land allows, the one that there are fewest of. A kiln
+      // stands whole on dry ground, or is not built.
+      const whole = ([burns]) => { let n = 0; for (let b = -10; b <= 10; b++) for (let a = -10; a <= 10; a++) if (burns(a, b)) { if (!dry(a, b)) return false; n++; } return n > 0; };
+      const can = [Math.max(Math.abs(east), Math.abs(south)) > 0.07 * (land.foot - land.sea) && 'dragon', wet.size > 40 && 'washing', 'greatkiln'].filter(k => k && whole(plans[k]));
+      const others = plan => p.sites.filter(s => s !== site && s.plan === plan).length;
+      if (!can.length) return void p.sites.pop();
+      const plan = site.plan = can.reduce((a, b) => others(b) < others(a) ? b : a), [burns, street] = plans[plan];
       p.stream = true;
       p.each(site, (u, v, dx, dy, a, b) => {
         const r = Math.hypot(a, b);

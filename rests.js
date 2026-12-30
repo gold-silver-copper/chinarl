@@ -108,6 +108,9 @@ const RESTS_ = `
   drum                                              altar,shelf,work,desk              -
   // Of paper.
   paper,oilpaper                                    desk,shelf,work,store              -
+  shardheap                                         -                                  kiln,pottery
+  woundpowder                                       shelf,chest,table,work             stall
+  card,couplet,papernote,playingcards,rubbing,waxpaper,fanleaf,bookwrap,penrack,paperweight,straightedge,sealpaste desk,table,shelf,chest,work,altar,bed stall
   talisman,papermoney                               altar,desk,shelf,work,table        stall,censer
   notepaper,papercut,writing,book,model,scroll,almanac,scripture,painting,slips,printblock,brush,ink,doorgod desk,shelf,table,chest,altar,work,bed stall
   wear,veil,linen,fan,toy                                chest,bed,shelf,work,rack,desk     bathhouse,stall

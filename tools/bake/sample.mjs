@@ -34,6 +34,7 @@ for (const seed of seeds) {
     words.set(t.word, (words.get(t.word) ?? 0) + 1);
   }
   for (const [kind, words] of held) console.log(`  ${kind}: ${[...words].sort((a, b) => b[1] - a[1]).slice(0, 28).map(([w, n]) => `${w}${n}`).join(' ')}`);
+  console.log('where:', world.places.sites.filter(s => !s.under).map(s => `${s.zh} ${s.en} (${s.kind}${s.trade ? ` ${s.trade}` : ''}) ${s.mx},${s.my}`).join('; '), '; I begin at', world.me.x, world.me.y);
   // How much each kind of place holds, and a village's houses with what was made in each.
   console.log('held:', [...held].map(([kind, words]) => `${kind} ${[...words.values()].reduce((a, b) => a + b, 0)}/${words.size}`).join(', '));
   for (const s of world.places.sites.filter(s => s.trade)) {

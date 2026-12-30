@@ -232,6 +232,7 @@ const SITES = {
       const { crops, suited, grain } = planting(facts, trade, () => p.random());
       const stock = cold ? ['sheep', 'yak', 'pig'] : dry ? ['camel', 'sheep', 'horse', 'yak'] : ['ox', 'pig', 'sheep', 'donkey', 'mule', 'horse'];
       const pens = [...(trade.pens ?? [])];
+      let sown = 0;
       const mine = new Set(), on = (u, v) => world.tile(u, v)?.house || ['road', 'bridge'].includes(world.tile(u, v)?.ground);
 
       if (plan === 'tulou') {
@@ -260,6 +261,8 @@ const SITES = {
           p.raise({ kind: work ?? 'home', x: u, y: v, w: wide, h: wide, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: ['mat'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }
         p.set(mx, my, 'fire');
+        // The herds that the tents live by are penned to the south, either side of the way in.
+        for (const u of [mx - 13, mx + 5]) if (pens.length && p.all(u, my + 15, 9, 6, t => vacant(t))) (p.pen(u, my + 15, 9, 6, pens.pop(), 3), p.set(u + 2, my + 19, 'trough'));
         for (const s of [-1, 1]) p.set(mx + 3 * s, my - 2, 'banner');
         for (let i = 0; i < 26; i++) { const a = i * GOLDEN, r = 13 + 1.3 * Math.sqrt(i * 3); p.live(p.pick(stock), mx + r * Math.cos(a), my + r * Math.sin(a)); }
       } else {
@@ -314,7 +317,8 @@ const SITES = {
         if (pens.length) (p.pen(u, v, 9, high, pens.pop(), 3), p.set(u + 2, v + high - 2, 'trough'));
         else if (yards < 3 && p.random() < 0.3) (p.yard(u, v, wide, high, trade), yards++);
         else if (p.random() < 0.3) (p.pen(u, v, 9, high, p.pick(stock), 3), p.set(u + 2, v + high - 2, 'trough'));
-        else p.field(u, v, wide, high, p.pick(crops));
+        // (The first field is of what the village lives by, if it lives by a crop.)
+        else p.field(u, v, wide, high, (sown++ ? null : suited[0]) ?? p.pick(crops));
         u += wide;
       }
       p.stream = false;

@@ -844,8 +844,8 @@ const HOUSEHOLD_ = `
   home        灶,锅|釜|砂锅     @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹 0
   manor       灶,锅                  袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey 0
   inn         灶,锅,蒸笼,火盆             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥 2
-  smithy      炉,风箱,铁砧,铁锤      木炭|煤炭,生铁|熟铁
-  foundry     炉,模,坩埚             木炭|煤炭,青铜|红铜|生铁
+  smithy      炉,铁砧                木炭|煤炭,生铁|熟铁
+  foundry     炉,模                  木炭|煤炭,青铜|红铜|生铁
   shop        -                      @cloth,@cloth,@kerchief|@bag,@sugar|@fruit,铜钱
   healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜 0
   weaver      织机,纺车,梭,绷弓           -
@@ -909,7 +909,7 @@ const HOUSEHOLD_ = `
   ancestors   -                      香炉,烛台
   cellar      酱缸,瓮                @salt,黄豆|黑豆
   grocer      -                      @fruit,@fruit,@vegetable,@sugar|@honey,@spice,@pickle,@sauce,@oil,@nut
-  armourer    炉,铁砧,铁锤           铁片,钢
+  armourer    炉,铁砧                铁片,钢
   saddler     -                      马镫
   cartwright  -                      铁钉,铁环
   drapers     -                      @cloth,@cloth,@cloth,@cloth,被子

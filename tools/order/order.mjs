@@ -70,7 +70,8 @@ function measures(m) {
     return serves.get(id) || around(i, CLOSE).some(j => house[j] === house[i] && at[j] === at[i]);
   }
   const inner = i => around(i, EIGHT).every(j => house[j] === house[i] && m.floor[j]);
-  return { held, row, heap, kin, inner, around };
+  const loose = (i, at) => !held(i, at[i]) && !row(i, at) && !heap(i, at);
+  return { held, row, loose, kin, inner, around };
 }
 
 // The doors of houses, and for each house with a hearth its shortest ways from
@@ -122,7 +123,7 @@ function describe(m, n, tools, way, { shuffled }) {
   const dealt = () => { const at = fresh(); for (const [p, list] of by) { const to = shuffled(free.get(p) ?? list); list.forEach((i, k) => { at[to[k] ?? i] = m.kind[i]; }); } return at; };
   const swapped = groups => { const at = fresh(); for (const list of groups) { const to = shuffled(list); list.forEach((i, k) => { at[to[k]] = m.kind[i]; }); } return at; };
   const share = (at, is) => { let all = 0, yes = 0; for (let i = 0; i < m.size; i++) if (at[i] && m.side(i) === n) (all++, yes += is(i, at)); return yes / all; };
-  const { held, row, heap, kin, inner } = tools, loose = (i, at) => !held(i, at[i]) && !row(i, at) && !heap(i, at), often = is => mean(is);
+  const { held, row, loose, kin, inner } = tools, often = is => mean(is);
   const deals = Array.from({ length: DEALS }, dealt), over = f => often(deals.map(f)), at = m.kind;
   const near = share(at, kin), withRow = share(at, row), out = {
     ...base, places: by.size, each: sum(by) / by.size, loose: share(at, loose), looseDealt: over(d => share(d, loose)),
@@ -141,15 +142,20 @@ function describe(m, n, tools, way, { shuffled }) {
   return out;
 }
 
-// Movable things for each hundred open tiles, inside and out, by kind of place.
-function density(m) {
+// Movable things for each hundred open tiles, inside and out, by kind of place;
+// and which of them are loose. `words` counts the loose ones outside.
+function density(m, { loose }, words) {
   const by = new Map();
   for (let i = 0; i < m.size; i++) {
     const n = m.side(i);
     if (n === 2 || !m.floor[i] || m.wet[i]) continue;
-    const kind = m.place[i] >= 0 ? m.kinds[m.place[i]] : 'no place', had = by.get(kind) ?? by.set(kind, { open: [0, 0], things: [0, 0] }).get(kind);
+    const kind = m.place[i] >= 0 ? m.kinds[m.place[i]] : 'no place', had = by.get(kind) ?? by.set(kind, { open: [0, 0], things: [0, 0], loose: [0, 0] }).get(kind);
     had.open[n]++;
-    if (m.kind[i]) had.things[n]++;
+    if (!m.kind[i]) continue;
+    had.things[n]++;
+    if (!loose(i, m.kind)) continue;
+    had.loose[n]++;
+    if (n) words.set(m.word[i], (words.get(m.word[i]) ?? 0) + 1);
   }
   return by;
 }
@@ -162,16 +168,16 @@ const n = v => v === null || v === undefined || !Number.isFinite(v) ? '?' : Math
 function report() {
   const seeds = list(flags.seeds).map(Number);
   if (seeds.length < 3 || !seeds.every(Number.isSafeInteger)) throw Error('--seeds needs three worlds or more');
-  const game = load(flags.root, list(flags.extra)), worlds = [], places = new Map(), strange = new Map();
+  const game = load(flags.root, list(flags.extra)), worlds = [], places = new Map(), strange = new Map(), astray = new Map();
   for (const seed of seeds) {
     const begun = performance.now(), m = lay(game, new game.World(seed)), tools = measures(m), way = ways(m, tools), random = dice(flags.seed ?? '1', seed, 'order');
     worlds.push({ seed, ...Object.fromEntries(SIDES.map((side, k) => [side, describe(m, k, tools, way, random)])) });
-    for (const [kind, d] of density(m)) { const had = places.get(kind) ?? places.set(kind, { open: [0, 0], things: [0, 0] }).get(kind); for (const k of [0, 1]) (had.open[k] += d.open[k], had.things[k] += d.things[k]); }
+    for (const [kind, d] of density(m, tools, astray)) { const had = places.get(kind) ?? places.set(kind, { open: [0, 0], things: [0, 0], loose: [0, 0] }).get(kind); for (const k of [0, 1]) for (const what in d) had[what][k] += d[what][k]; }
     for (const [word, much] of m.strange) strange.set(word, (strange.get(word) ?? 0) + much);
     console.error(flags.name, seed, `${((performance.now() - begun) / 1000).toFixed(1)} s`);
   }
   const over = side => Object.fromEntries([...new Set(worlds.flatMap(w => Object.keys(w[side])))].map(k => { const values = worlds.map(w => w[side][k]).filter(v => v !== null && v !== undefined); return [k, values.length < 3 ? null : { ...averaged(values), of: values.length, all: worlds.length }]; }));
-  const out = { name: flags.name ?? flags.root, seeds, ...Object.fromEntries(SIDES.map(s => [s, over(s)])), places: Object.fromEntries(places), strange: Object.fromEntries([...strange].sort((a, b) => b[1] - a[1])), worlds }, rows = [
+  const out = { name: flags.name ?? flags.root, seeds, ...Object.fromEntries(SIDES.map(s => [s, over(s)])), places: Object.fromEntries(places), astray: Object.fromEntries([...astray].sort((a, b) => b[1] - a[1])), strange: Object.fromEntries([...strange].sort((a, b) => b[1] - a[1])), worlds }, rows = [
     ['**How much there is**: movable things in a world', 'things'], ['different words among them', 'words'], ['houses or places with any', 'places'], ['things in each of these', 'each'], ['things for 100 open tiles', 'per100'],
     ['**1. Loose**: with nothing to hold them', 'loose'], ['the same, when dealt over the free tiles of the place', 'looseDealt'], ...['wall', 'seat', 'bed', 'store', 'work', 'stall', 'pen', 'altar', 'grave', 'water', 'field', 'like'].map(h => [`held by ${{ seat: 'table or seat', bed: 'bed or mat', store: 'shelf or chest', work: 'workstation', like: 'a row or heap of its like' }[h] ?? h}`, `by_${h}`]),
     ['**2. Pattern**: within two tiles of what belongs with it', 'kin'], ['the same, when dealt', 'kinDealt'], ['beyond dealing', 'kinBeyond'], ['**beyond changing places with each other in the same place**', 'kinSwap'], ['beyond changing places over the whole world', 'kinWorld'], ['in a row of three or more', 'row'], ['the same, when dealt', 'rowDealt'], ['beyond dealing', 'rowBeyond'],
@@ -179,8 +185,8 @@ function report() {
   ];
   mkdirSync(flags.out, { recursive: true });
   writeFileSync(join(flags.out, 'order.json'), JSON.stringify(out, null, 1));
-  const dense = [...places].filter(([, d]) => d.things[0] + d.things[1]).sort((a, b) => b[1].things[1] / (b[1].open[1] || 1) - a[1].things[1] / (a[1].open[1] || 1)), per = (d, k) => d.open[k] ? n(100 * d.things[k] / d.open[k]) : '-';
-  const text = `## Order: ${out.name}\n\nA description, not a score. Worlds ${seeds.join(', ')}; 95% intervals over worlds. Beyond: 0 is no more than chance, 1 is all.\n\n| | Inside | Outside | Under the ground |\n|---|---|---|---|\n${rows.map(([label, k]) => `| ${label} | ${SIDES.map(s => span(out[s][k])).join(' | ')} |`).join('\n')}\n\n**4. Density**: movable things for 100 open tiles, all worlds together\n\n| Place | Inside | Outside |\n|---|---|---|\n${dense.map(([kind, d]) => `| ${kind} | ${per(d, 0)} | ${per(d, 1)} |`).join('\n')}\n\nNames that the table does not know: ${[...strange].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([w, k]) => `${w} ${k}`).join(', ') || 'none'}\n`;
+  const dense = [...places].filter(([, d]) => d.things[0] + d.things[1]).sort((a, b) => b[1].things[1] / (b[1].open[1] || 1) - a[1].things[1] / (a[1].open[1] || 1)), per = (d, k) => d.open[k] ? n(100 * d.things[k] / d.open[k]) : '-', share = (d, k) => d.things[k] ? n(d.loose[k] / d.things[k]) : '-', most = map => [...map].sort((a, b) => b[1] - a[1]).slice(0, 40).map(([w, k]) => `${w} ${k}`).join(', ') || 'none';
+  const text = `## Order: ${out.name}\n\nA description, not a score. Worlds ${seeds.join(', ')}; 95% intervals over worlds. Beyond: 0 is no more than chance, 1 is all.\n\n| | Inside | Outside | Under the ground |\n|---|---|---|---|\n${rows.map(([label, k]) => `| ${label} | ${SIDES.map(s => span(out[s][k])).join(' | ')} |`).join('\n')}\n\n**4. Density**: movable things for 100 open tiles, all worlds together\n\n| Place | Inside | Of them loose | Outside | Of them loose | Loose outside, in a world |\n|---|---|---|---|---|---|\n${dense.map(([kind, d]) => `| ${kind} | ${per(d, 0)} | ${share(d, 0)} | ${per(d, 1)} | ${share(d, 1)} | ${n(d.loose[1] / seeds.length)} |`).join('\n')}\n\nMost often loose outside, all worlds together: ${most(astray)}\n\nNames that the table does not know: ${most(strange)}\n`;
   writeFileSync(join(flags.out, 'order.md'), text);
   console.log(text);
 }

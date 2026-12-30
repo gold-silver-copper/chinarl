@@ -11,8 +11,8 @@
   },
   "dealt": {
     "root": "d", "extra": ["order/kinds.js", "order/move.js", "order/dealt.js"],
-    "why": "D's things at random in the same places: worse than D in everything, but outside only a little, for much of that was random already.",
-    "says": [["inside", "loose", "lo", ">", "d.hi"], ["inside", "middle", "lo", ">", "d.hi"], ["inside", "hearth", "lo", ">", "d.hi"], ["outside", "loose", "mid", ">", "d.mid"], ["outside", "row", "hi", "<", "d.lo"], ["inside", "kinBeyond", "hi", "<", 0.05], ["outside", "kinBeyond", "hi", "<", 0.05]]
+    "why": "D's things at random in the same places: worse than D, but little worse outside and on the way to the hearth, for much of that was random already.",
+    "says": [["inside", "loose", "lo", ">", "d.hi"], ["inside", "middle", "lo", ">", "d.hi"], ["inside", "hearth", "mid", ">", "d.mid"], ["inside", "hearth", "lo", ">", "main.hi"], ["outside", "loose", "mid", ">", "d.mid"], ["outside", "row", "hi", "<", "d.lo"], ["inside", "kinBeyond", "hi", "<", 0.05], ["outside", "kinBeyond", "hi", "<", 0.05]]
   },
   "walls": {
     "root": "d", "extra": ["order/kinds.js", "order/move.js", "order/walls.js"],
@@ -32,6 +32,6 @@
   "rooms-dealt": {
     "root": "tools/order/rooms", "extra": ["order/kinds.js", "order/move.js", "order/dealt.js"],
     "why": "The same rooms in disorder: worse in all.",
-    "says": [["inside", "loose", "lo", ">", "rooms.hi"], ["outside", "loose", "lo", ">", 0.3], ["inside", "kinSwap", "hi", "<", 0.15], ["outside", "rowBeyond", "hi", "<", 0.1], ["inside", "door", "lo", ">", "rooms.hi"], ["inside", "middle", "lo", ">", "rooms.hi"]]
+    "says": [["inside", "loose", "lo", ">", "rooms.hi"], ["outside", "loose", "lo", ">", 0.3], ["inside", "kinSwap", "mid", "<", 0.15], ["inside", "kinSwap", "hi", "<", "rooms.lo"], ["outside", "rowBeyond", "hi", "<", 0.1], ["inside", "door", "lo", ">", "rooms.hi"], ["inside", "middle", "lo", ">", "rooms.hi"]]
   }
 }

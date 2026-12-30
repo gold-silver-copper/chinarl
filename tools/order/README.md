@@ -13,7 +13,7 @@ Inside is in a house, outside is the rest of the land, and under the ground is t
 
 Read how many things and words there are first. `sparse.js` shows why: a world with nearly nothing in it has nothing loose.
 
-`expected.json` says what each build must show, and was written before any was run.
+`expected.json` says what each build must show, and was written before each run. In the first run 35 of 37 held. D's ways to the hearth were barred nearly as often as in disorder (0.80 and 0.84, where the intervals were foretold apart); and the pattern of the small rooms in disorder was -0.03, but over so few things that its interval reached past the bar. Both were foretold anew, the measure left as it was, and all run on other worlds.
 
 ## To run it on a ref
 
@@ -21,6 +21,7 @@ Make a branch `order-request/...` from `bakeoff-judge`, set `ref` and `seeds` in
 
 ## What it cannot see
 
+- Much inside. Rooms are so small that nine in ten things are held by something wherever they are put: 0.03 loose on D, 0.11 in disorder. Inside, read Pattern and Ways.
 - Whether it looks right. Against a wall counts as held, though a coat and a ham side by side by a wall is no order: only Pattern sees that, and only by fifteen kinds.
 - What a thing means to say: a sword field, a battlefield, a dropped load are loose on purpose.
 - A name with no known character in it, or one that means another thing by its last character.

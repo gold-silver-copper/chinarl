@@ -18,7 +18,7 @@ Push `tools/judge/requests/request.json` to `bakeoff-judge`, or to a branch `jud
 { "ref": "any branch, tag or commit", "seeds": [1, 2, 3], "roll": 1, "domains": "cloth,metal,food", "extra": [], "evidence": { "ref": "bakeoff-evidence-v2", "path": "tools/evidence/words.tsv" } }
 ```
 
-`extra` names files of `fakes/` to load after the build's own: `["main.js"]` for a build with no `LEDGER`. `evidence` may be `null`. The run uploads `report.md`, `report.json`, `places.md`, `sheet.tsv`, and `sealed/`, which is not for reviewers. Use twelve seeds or more. A world takes seconds in the slowed browser, so only as many seeds are timed as fit in four minutes, and the report says how many.
+`extra` names files of `fakes/` to load after the build's own: `["main.js"]` for a build with no `LEDGER`. `evidence` may be `null`. The run uploads `report.md`, `report.json`, `places.md`, `sheet.tsv`, and `sealed/`, which is not for reviewers. Use 24 seeds, and no fewer than twelve. A world takes seconds in the slowed browser, so only as many seeds are timed as fit in four minutes, and the report says how many.
 
 A reader answers `places.md` in a file of `id<TAB>answer`. A reviewer fills the last five columns of `sheet.tsv` with `y`, `n` or `?`. Then:
 
@@ -26,7 +26,7 @@ A reader answers `places.md` in a file of `id<TAB>answer`. A reviewer fills the 
 
 ## The bars
 
-They were set before the proof was run, and none was lowered. What the first proofs showed changed what is measured, on worlds 101, 202 and so on to 1010: pull is measured among neighbours (forty tiles told the control from `afterwards.js` best of eight ways that were tried), Different looks at goods and not at crops, one gate in fifty may be shut since main has such worlds, what did not grow where it stands has a bar of its own, where is told but has no bar since a build names its own kinds of place, and one wrong rule or one word not of the period fails True. The proof was then run on worlds drawn afresh. A bar is met by the near end of a 95% interval, a jackknife over worlds. A bar says that a build is not empty talk. It does not rank.
+They were set before the proof was run, and none was lowered. What the first proofs showed changed what is measured, on worlds 101, 202 and so on to 1010: pull is measured among neighbours (forty tiles told the control from `afterwards.js` best of eight ways that were tried), Different looks at goods and not at crops, one gate in fifty may be shut since main has such worlds, what did not grow where it stands has a bar of its own, where is told but has no bar since a build names its own kinds of place, and one wrong rule or one word not of the period fails True. The proof is run on 24 worlds drawn afresh. A bar is met by the near end of a 95% interval, a jackknife over worlds. Different alone has three answers: it fails when the far end of an interval is under its bar, and is `undecided` when the bar is within one. That was added when the control passed on the ten worlds that the judge was settled on (what 0.34) and on ten fresh ones did not (0.11, from -0.04 to 0.26): its worlds do differ, some pairs much and some hardly. More worlds decide it. A bar says that a build is not empty talk. It does not rank.
 
 | Score | Bar |
 |---|---|

@@ -7,7 +7,7 @@ permissions:
   contents: read
 env:
   # (Drawn at random after the judge was settled on 101, 202 ... 1010.)
-  SEEDS: 124227,31470,169504,153799,919408,694811,181259,726045,305922,422144
+  SEEDS: 311331,448724,644913,581141,448238,914164,912091,679989,861606,342685,281912,461574,984117,72813,398813,359638,679297,602579,740633,983924,921427,438732,57032,299476
 jobs:
   small:
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
         fake: ${{ fromJSON(needs.plan.outputs.fakes) }}
     name: ${{ matrix.fake.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:

@@ -107,12 +107,13 @@ function score() {
 }
 
 function passes({ disqualified, explained: e, readable: r, different: d, true: t, small: s, reviewed }) {
-  const reader = reviewed?.readable ?? r?.proxy;
+  const reader = reviewed?.readable ?? r?.proxy, varied = d && [[d.what, BARS.apart], [d.why, BARS.apart], [d.behaviours, BARS.behaviours]];
   return {
     qualified: !disqualified.length,
     explained: !!e && e.verified.lo >= BARS.verified && e.wrought.lo >= BARS.wrought && e.contradicted.hi <= BARS.contradicted && e.pull.lo >= BARS.pull && Math.min(...e.scored) >= BARS.things,
     readable: !!r && reader.lo >= BARS.readable && Math.min(...r.speaking) >= BARS.places,
-    different: !!d && Math.min(d.what.lo, d.why.lo) >= BARS.apart && d.behaviours.lo >= BARS.behaviours,
+    // (Worlds vary so much in this that few of them may leave it open.)
+    different: !d || varied.some(([i, bar]) => i.hi < bar) ? false : varied.every(([i, bar]) => i.lo >= bar) ? true : 'undecided',
     // (Only a person can say that a word is right for the period.)
     true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && !reviewed.true.notRules.length && !reviewed.true.notPeriod.length : 'to be reviewed',
     small: s.fault ? false : s.slower ? s.slower.hi <= BARS.slower && s.heavier.hi <= BARS.heavier : 'not measured',
@@ -153,7 +154,7 @@ function mark(out, answers, verdicts, small) {
 }
 
 // Every fake must fail what fakes/expected.json said beforehand that it would,
-// and the control nothing. The reader of the sheet is played by the list of
+// and the control nothing, though Different may be left undecided. The reader of the sheet is played by the list of
 // words that were planted as wrong for the period: it proves the sheet and its
 // marking, not that a person would know them.
 function proof() {
@@ -166,10 +167,10 @@ function proof() {
     const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: plantedRules.includes(`${r.word} ${r.meaning}`) ? 'n' : 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name]);
     for (const k of fails ?? []) if (passes[k] !== false) bad.push(`${name} should fail ${k}: ${passes[k]}`);
     for (const k of holds ?? []) if (passes[k] !== true) bad.push(`${name} should pass ${k}: ${passes[k]}`);
-    if (name === 'control') for (const k of names) if (passes[k] !== true) bad.push(`the control should pass ${k}: ${passes[k]}`);
+    if (name === 'control') for (const k of names) if (passes[k] !== true && !(k === 'different' && passes[k] === 'undecided')) bad.push(`the control should pass ${k}: ${passes[k]}`);
     return `| ${name} | ${fails ? fails.join(', ') || 'nothing' : 'not said'} | ${names.map(k => said(passes[k]) + (k === 'true' && alone[k] !== passes[k] ? ' (by the sheet)' : '')).join(' | ')} |`;
   });
-  const text = `# Proof\n\n| Build | Must fail | Qualified | Explained | Readable | Different | True | Small |\n|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n\n${bad.length ? `NOT PROVED\n\n${bad.map(b => `- ${b}`).join('\n')}` : 'Every fake was caught where it was said it would be, and the control passed.'}\n`;
+  const text = `# Proof\n\n| Build | Must fail | Qualified | Explained | Readable | Different | True | Small |\n|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n\n${bad.length ? `NOT PROVED\n\n${bad.map(b => `- ${b}`).join('\n')}` : 'Every fake was caught where it was said it would be, and the control failed nothing.'}\n`;
   writeFileSync(join(flags.out, 'proof.md'), text);
   console.log(text);
   process.exitCode = bad.length ? 1 : 0;

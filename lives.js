@@ -38,7 +38,7 @@ class Lives {
     // (Each country has its own ways and its own fortune: `taste` and `fate`.)
     this.spots = places.sites.map((site, n) => {
       const down = site.under && [...places.links].find(([, [x, y]]) => x >= site.x && y >= site.y && x < site.x + site.w && y < site.y + site.h)?.[0];
-      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: regionAt(this.seed, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my), costs: new Map(), shops: new Map(), bound: new Map() };
+      return { n, site, x: down ? down % WIDE : site.mx, y: down ? Math.floor(down / WIDE) : site.my, region: regionAt(this.seed, down ? down % WIDE : site.mx, down ? Math.floor(down / WIDE) : site.my), costs: new Array(TYPES.length), shops: new Map(), bound: new Map() };
     });
     this.lanes = this.network();
     this.homes = places.houses.map((h, id) => h && { ...h, id, tools: new Map(), spot: this.spotAt(h.x + (h.w >> 1), h.y + (h.h >> 1)) });
@@ -133,7 +133,7 @@ class Lives {
     const note = (i, key) => {
       const x = i % WIDE, y = (i - x) / WIDE, tool = tools.has(key);
       // (One of a grove is enough.)
-      const patch = `${key} ${x >> 3} ${y >> 3}`;
+      const patch = `${key} ${x >> 4} ${y >> 4}`;
       if ((!tool && thin.has(patch)) || this.foot(i) < 0) return;
       thin.add(patch);
       const home = this.homes[world.house[i]] ?? null, spot = home?.spot ?? (tool || y >= DEEP ? this.spotAt(x, y) : null), at = { i, x, y, home, spot };
@@ -220,21 +220,23 @@ class Lives {
   }
 
   shops(rule, spot) {
-    if (!spot.shops.has(rule.n)) {
+    // (What is anybody's work is done at the same two, whatever it is.)
+    const id = rule.art < 2 ? String(rule.at) : rule.n;
+    if (!spot.shops.has(id)) {
       const all = rule.at.flatMap(key => this.found.get(key)).filter(shop => this.knows(shop, rule)).map(shop => [this.carried(shop, spot), shop]);
-      spot.shops.set(rule.n, all.sort((a, b) => a[0] - b[0]).slice(0, 2));
+      spot.shops.set(id, all.sort((a, b) => a[0] - b[0]).slice(0, 2));
     }
-    return spot.shops.get(rule.n);
+    return spot.shops.get(id);
   }
   haul(type, far) { return far * (type.tags.has('fresh') ? 6 : 1); }
 
   // The easiest way to have a type of thing at a place: { far, and either raw
   // and i, or way and shop }.
   cost(type, spot) {
-    const had = spot.costs.get(type.n);
+    const had = spot.costs[type.n];
     if (had) return had;
     const best = { far: Infinity };
-    spot.costs.set(type.n, best);  // (nothing is made of itself)
+    spot.costs[type.n] = best;  // (nothing is made of itself)
     const near = [];
     for (const raw of type.raw) {
       let top = null, far = Infinity;
@@ -371,9 +373,13 @@ class Lives {
       if (!key || !LEXICON[key]) continue;
       const x = i % WIDE, y = (i - x) / WIDE, home = this.homes[world.house[i]] ?? null, spot = home?.spot ?? this.spotAt(x, y), who = this.who(spot, home);
       if (!spot.bound.has(key)) {
-        const sure = BY_KEY.get(key) ?? [], loose = TYPES.filter(t => t.key && LEXICON[key].tags.every(tag => t.tags.has(tag)) && [...t.tags].every(tag => tag[0] !== '~' || who.roles.has(tag)));
-        const least = list => list.reduce((best, type) => { const offer = this.cost(type, spot); return offer.far < (best?.offer.far ?? Infinity) ? { type, offer } : best; }, null);
-        spot.bound.set(key, least(sure) ?? least(loose));
+        const least = list => {
+          let best = null, far = Infinity;
+          for (const type of list) { const offer = this.cost(type, spot); if (offer.far < far) [best, far] = [{ type, offer }, offer.far]; }
+          return best;
+        };
+        // (Whatever else it might be called is looked for only where nothing is called so.)
+        spot.bound.set(key, least(BY_KEY.get(key) ?? []) ?? least(TYPES.filter(t => t.key && LEXICON[key].tags.every(tag => t.tags.has(tag)) && [...t.tags].every(tag => tag[0] !== '~' || who.roles.has(tag)))));
       }
       const best = spot.bound.get(key);
       if (!best) continue;

@@ -748,7 +748,7 @@ test('kilns show the ware that is theirs alone, and stand whole on dry ground', 
   for (const w of worlds) for (const s of w.places.sites.filter(s => s.kind === 'kilns')) {
     const inside = i => { const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)]; return x >= s.x - 2 && y >= s.y - 2 && x < s.x + s.w + 2 && y < s.y + s.h + 2; };
     const theirs = homed.filter(r => [...w.lives.masters].some(id => { const [n, i] = id.split(' ').map(Number); return n === r.n && inside(i); })), rows = new Map();
-    for (const [i, { lot }] of w.lives.goods) if (inside(i) && !w.house[i] && theirs.includes(lot.rule)) rows.set(lot, (rows.get(lot) ?? 0) + 1);
+    for (const [i, { lot }] of w.lives.goods) if (inside(i) && !w.house[i] && theirs.some(r => r.n === lot.rule?.n)) rows.set(lot, (rows.get(lot) ?? 0) + 1);
     if (theirs.length) assert.ok([...rows.values()].some(n => n >= 2), `${w.seed}: ${s.en} (${s.plan}) hides its ware`);
     let kilns = 0;
     for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) if (w.tile(x, y).thing === 'kiln' && !w.tile(x, y).house) kilns++;

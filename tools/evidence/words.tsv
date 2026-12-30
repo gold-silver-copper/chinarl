@@ -1343,3 +1343,174 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 棕榈	zōnglǘ	palm tree	wood	form=tree;material=palm	attested	cedict	cedict.js:57912 sense 1	cite: wikisource:本草衍義@2187271「棕榈木今人旋为器」 Its bark fibre makes rope and rain capes (from memory).
 葫芦	húlu	bottle gourd; calabash	wood	form=fruit;material=gourd	attested	cedict	cedict.js:94790 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/栽桑柘附/种椹「于葫芦内点种」 Dried and hollowed for a flask or a seed drill (from memory).
 簟	diàn	bamboo mat	wood	form=mat;material=bamboo	attested	kaikki	en-簟-zh-character-K1Hzg-8n (line 16709, sense 1)	cite: library.js:天工开物/上篇/粹精「承借以簟席也」 Literary for 竹席.
+楮	chǔ	Broussonetia kasinoki	paper	form=plant;material=mulberry-bark	attested	cedict	cedict.js:58316 sense 1	cite: library.js:天工开物/中篇/杀青「凡纸质用楮树」 Its bark makes paper, says the text. 构树 is the same tree.
+纸浆	zhǐjiāng	paper pulp	paper	form=pulp	plausible	cedict	cedict.js:84636 sense 1	天工开物 beats bamboo and bark to a mud in the vat, without this word.
+纸	zhǐ	paper	paper	form=sheet	attested	cedict	cedict.js:84611 sense 1	cite: library.js:天工开物/中篇/杀青「凡焙纸先以土砖砌成夹巷」
+纸张	zhǐzhāng	paper	paper	form=sheet	attested	cedict	cedict.js:84630 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零八回「帅府南街纸张铺间壁」 Paper as goods.
+废纸	fèizhǐ	waste paper	paper	form=waste	attested	cedict	cedict.js:38484 sense 1	cite: library.js:天工开物/中篇/杀青「其废纸洗去朱墨污秽」
+纸屑	zhǐxiè	scraps of paper	paper	form=waste	attested	kaikki	en-紙屑-zh-noun-mD66yZPE (line 64111, sense 1)	cite: wikisource:墨法集要@2585983「去其毛翎纸屑」
+故纸	gùzhǐ	old used paper	paper	form=waste	attested	moe	/66238/heteronyms/0/definitions/0	cite: wikisource:文房四譜/卷4@2346963「或书故纸」
+还魂纸	huánhúnzhǐ	recycled paper	paper	form=sheet;material=waste-paper	attested	cedict	cedict.js:108824 sense 1	cite: library.js:天工开物/中篇/杀青「名曰还魂纸」 where: the north, where scraps are saved because bamboo is dear, says the text
+竹纸	zhúzhǐ	paper made of bamboo	paper	form=sheet;material=bamboo	attested	moe	/107230/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「用竹麻者为竹纸」 where: the south, Fujian above all, says the text
+皮纸	pízhǐ	tough paper of bark fibre	paper	form=sheet;material=bark	attested	moe	/99767/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「芙蓉膜等诸物者为皮纸」
+绵纸	miánzhǐ	soft white paper of bark fibre	paper	form=sheet;material=bark	attested	moe	/111612/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「扯断绵丝，故曰绵纸」 Tears like floss along the grain, says the text.
+楮纸	chǔzhǐ	paper of paper-mulberry bark	paper	form=sheet;material=mulberry-bark	attested	moe	/76178/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:元史/志/卷二十七「饰以精洁楮纸」
+桑皮纸	sāngpízhǐ	tough paper of mulberry bark	paper	form=sheet;material=mulberry-bark	attested	moe	/75271/heteronyms/0/definitions/0	cite: wikisource:農政全書/卷31@2626211「连必桑皮纸」 where: Nanxun in the silk country of Zhejiang, in the cited line
+麻纸	mázhǐ	paper of hemp fibre	paper	form=sheet;material=hemp	attested	moe	/159203/heteronyms/0/definitions/0	cite: wikisource:歷代名畫記/卷第七@2369930「白麻纸图」 where: Yangzhou sent it as tribute, says 宋史
+藤纸	téngzhǐ	paper of old vines	paper	form=sheet;material=rattan	attested	moe	/124000/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷18@2619994「由拳村出藤纸」 where: Zhejiang, near Hangzhou in the cited line
+蚕茧纸	cánjiǎnzhǐ	paper made from silkworm cocoons	paper	form=sheet	attested	cedict	cedict.js:97333 sense 1	cite: Classical-Modern@4e746ea:太平御览/工艺部/卷五「用蚕茧纸、鼠须笔」 Whether it was truly silk is argued (from memory).
+草纸	cǎozhǐ	rough straw paper	paper	form=sheet;material=straw	attested	cedict	cedict.js:93622 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/服器部@14251078「草纸：作捻」
+火纸	huǒzhǐ	coarse paper that burns easily	paper	form=sheet;material=bamboo	attested	moe	/89242/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「粗者为火纸、包裹纸」 Mostly burnt for the dead, says the text.
+宣纸	xuānzhǐ	fine writing paper, originally from Jing county 泾县, Xuancheng 宣城, Anhui	paper	form=sheet	attested	cedict	cedict.js:32518 sense 1	cite: wikisource:歷代名畫記/卷第二@2369468「宜置宣纸百幅」 where: Xuanzhou in Anhui, by the gloss
+连四纸	liánsìzhǐ	fine paper prized for writing	paper	form=sheet;material=bark	attested	moe	/139524/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「其次曰连四纸」
+侧理纸	cèlǐzhǐ	old paper with a slanting grain	paper	form=sheet	attested	moe	/12582/heteronyms/0/definitions/0	cite: wikisource:文房四譜/卷4@2346963「晋武帝赐侧理纸」 where: tribute of the far south in the Jin, says the text
+白纸	báizhǐ	blank sheet of paper	paper	form=sheet;finish=plain	attested	kaikki	en-白紙-zh-noun-KJfBP6Jo (line 88782, sense 1)	cite: wikisource:洞天清錄@2607897「犹隐隐见白纸处」
+硬黄	yìnghuáng	glossy yellow paper used for tracing	paper	form=sheet;finish=dyed	attested	moe	/103169/heteronyms/0/definitions/0	cite: wikisource:輟耕錄/卷06@2573872「唐人硬黄临」 Dyed with cork-tree bark against bookworms, says 洞天清录. where: Tang copyists of scriptures, says 洞天清录
+蜡纸	làzhǐ	wax paper	paper	form=sheet;finish=waxed	attested	cedict	cedict.js:97283 sense 1	cite: wikisource:太平惠民和劑局方@2187376「用蜡纸裹一丸」
+油纸	yóuzhǐ	oilpaper	paper	form=sheet;finish=oiled	attested	cedict	cedict.js:63342 sense 1	cite: wikisource:洞天清錄@2607897「窗牖必油纸糊」
+笺	jiān	note-paper	paper	form=letter-paper	attested	cedict	cedict.js:82861 sense 2	cite: wikisource:硯箋@1546339「正色浮端砚，精光动蜀笺」
+笺纸	jiānzhǐ	letter paper; writing paper	paper	form=letter-paper	attested	kaikki	en-箋紙-zh-noun-b8IH4H1M (line 288420, sense 1)	cite: wikisource:墨史/卷下@2491529「献晋帝笺纸三千枚」
+花笺	huājiān	fine letter paper with a printed pattern	paper	form=letter-paper;finish=patterned	attested	moe	/120172/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第七十二回「象管笔、花笺」
+金花笺	jīnhuājiān	letter paper painted with gold flowers	paper	form=letter-paper;finish=gold	attested	moe	/143647/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷二百四十四「书五色金花笺以赐之」 where: the court, in the cited line
+薛涛笺	xuētáojiān	small deep red letter paper, called after the poet Xue Tao	paper	form=letter-paper;finish=dyed	attested	moe	/123682/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/杀青「四川薛涛笺」 Of hibiscus bark, says the text. where: Sichuan, says the text
+冷金笺	lěngjīnjiān	letter paper dusted all over with gold	paper	form=letter-paper;finish=gold	attested	moe	/17017/heteronyms/0/definitions/0	cite: wikisource:墨史/卷上@2633013「以蜀中冷金笺试墨」 where: Sichuan, in the cited line
+澄心堂纸	chéngxīntángzhǐ	fine paper of the Southern Tang court	paper	form=sheet	attested	moe	/88438/heteronyms/0/definitions/0	cite: wikisource:硯譜@2343269「澄心堂纸、李廷珪墨」 where: the Southern Tang court, by the MOE entry; prized by Song scholars, in the cited line
+乌丝栏	wūsīlán	black ruled lines on a scroll, or silk woven with them	paper	form=ruled-sheet;finish=ruled	attested	moe	/89764/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷四百八十七·杂传记「乌丝栏素缣三尺」
+金纸	jīnzhǐ	joss paper	paper	form=offering	plausible	cedict	cedict.js:110664 sense 1	Gilt paper is sold in 梦粱录, but there it may be for craftsmen, not for burning.
+窗纸	chuāngzhǐ	paper pasted over a window	paper	form=sheet	attested	moe	/106492/heteronyms/0/definitions/0	cite: wikisource:王禎農書 (維基文庫點校本)/集06@14152463「剪开窗纸透风日」
+纸钱	zhǐqián	ritual money made of paper burnt for the Gods or the dead	paper	form=offering	attested	cedict	cedict.js:84660 sense 1	cite: library.js:天工开物/中篇/杀青「以纸钱代焚帛」 where: offered to spirits, says the text
+冥钱	míngqián	joss paper made to resemble paper money	paper	form=offering	attested	cedict	cedict.js:12467 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「挂搭衣服冥钱在上焚之」 where: the Ghost Festival, in the cited line
+纸马	zhǐmǎ	paper dolls for ritual use in the shape of people or animals	paper	form=offering	attested	cedict	cedict.js:84663 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「纸马铺皆于当街」 where: shops before the Qingming festival, in the cited text
+纸人	zhǐrén	human figure made of paper or papier-mâché	paper	form=figure	attested	cedict	cedict.js:84613 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷三百三十二·鬼十七「多剪纸人奴婢」
+纸花	zhǐhuā	paper flower	paper	form=ornament	attested	cedict	cedict.js:84651 sense 1	cite: wikisource:文房四譜/卷4@2346963「童子持纸花插地」
+剪纸	jiǎnzhǐ	papercutting (Chinese folk art)	paper	form=ornament;method=cut	attested	cedict	cedict.js:14619 sense 1	cite: Classical-Modern@4e746ea:太平御览/兵部/卷五十一「剪纸为羽」 The cited line cuts paper into feathers.
+纸鸢	zhǐyuān	kite	paper	form=toy	attested	cedict	cedict.js:84666 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷三「竞纵纸鸢」 where: spring, on the banks of West Lake in the cited line
+风筝	fēngzheng	kite (lit. "wind zither", traditionally explained as being named after kites fitted with bamboo whistles that produced musical sounds when flown)	paper	form=toy	attested	cedict	cedict.js:118793 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷三「流星、水爆、风筝」
+纸灯	zhǐdēng	Chinese lantern made of materials such as paper and bamboo	paper	form=lantern	attested	kaikki	en-紙燈-zh-noun-SbGq6V9h (line 290405, sense 1)	cite: wikisource:西湖老人繁勝錄@11117137「或纸灯，或装故事」 where: the Lantern Festival, in the cited text
+纸扇	zhǐshàn	fan made of paper	paper	form=fan	attested	moe	/109814/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「细色纸扇」
+折扇	zhéshàn	folding fan	paper	form=fan	attested	cedict	cedict.js:45455 sense 1	cite: wikisource:宣和奉使高麗圖經/卷二十九@2340311「白折扇，编竹为骨」 where: seen in Korea by a Song envoy; common in China only from the Ming (from memory)
+扇面	shànmiàn	paper or silk face of a fan	paper	form=fan-leaf	attested	moe	/56696/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「梅竹扇面儿」
+纸牌	zhǐpái	playing card	paper	form=game	attested	cedict	cedict.js:84644 sense 1	cite: Classical-Modern@4e746ea:万历野获编/卷二十「双陆、骨牌、纸牌」 Ming (from memory).
+叶子戏	yèzixì	game of cards	paper	form=game	attested	moe	/122435/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷二百三十七·奢侈二「好为叶子戏」 where: late Tang nobles, in the cited line
+纸袋	zhǐdài	paper bag	paper	form=bag	attested	cedict	cedict.js:84654 sense 1	cite: wikisource:太平惠民和劑局方@2187376「逐片用纸袋盛」
+纸条	zhǐtiáo	slip of paper	paper	form=slip	attested	cedict	cedict.js:84634 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷十三「一条白纸条儿」
+封条	fēngtiáo	seal	paper	form=slip	plausible	cedict	cedict.js:33686 sense 1	Sealing strips are attested in Ming tales (from memory). The hits read across other words.
+交子	jiāozi	paper money of the Song	paper	form=money;method=printed	attested	moe	/7411/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百「议以交子权之」 The first paper money, by the MOE entry. where: Sichuan, says 金史
+会子	huìzǐ	paper money of the Southern Song	paper	form=money;method=printed	attested	moe	/71412/heteronyms/1/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十三「两界会子」 where: the Southern Song, by the MOE entry
+关子	guānzi	paper money of the late Southern Song	paper	form=money;method=printed	attested	moe	/147098/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十三「贾似道欲造关子」 where: the last years of the Southern Song, in the cited line
+钱引	qiányǐn	paper money of the Song	paper	form=money;method=printed	attested	moe	/144799/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十一「蜀钱引旧约两界」 where: Sichuan, in the cited line
+宝钞	bǎochāo	baochao (inscription used for banknotes in ancient China and Vietnam)	paper	form=money;method=printed	attested	kaikki	en-寶鈔-zh-noun-iBfIOcmC (line 188387, sense 1)	cite: Classical-Modern@4e746ea:元史/列传/卷七十一「诸路宝钞提举」 where: the Yuan, in the cited line, and the Ming (from memory)
+盐钞	yánchāo	licence to trade in salt	paper	form=licence	attested	moe	/158895/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:岭外代答/卷三/兵丁门「岁取广西盐钞钱」 where: salt merchants, by the MOE entry
+盐引	yányǐn	licence to carry and sell salt	paper	form=licence	attested	moe	/158856/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:元史/列传/卷三十「江浙、福建盐引」 where: salt merchants, by the MOE entry
+茶引	cháyǐn	licence to trade in tea	paper	form=licence	attested	moe	/120989/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:梦溪笔谈/官政二「三分茶引」 where: tea merchants, by the MOE entry
+度牒	dùdié	Buddhist or Taoist ordination certificate issued by government	paper	form=licence	attested	cedict	cedict.js:38181 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷七「度牒一百道」 where: Buddhist monks and Daoist priests, by the gloss
+路引	lùyǐn	travel pass	paper	form=licence	plausible	moe	/135806/heteronyms/0/definitions/0	A Ming traveller needed one (from memory). The hits read across other words.
+过所	guòsuǒ	pass for the barrier gates	paper	form=licence	attested	moe	/140227/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷三十·三府督护州县「六畜、过所」 where: Tang frontier passes (from memory)
+公文	gōngwén	official document	paper	form=document;content=official	attested	cedict	cedict.js:11786 sense 1	cite: wikisource:桂海虞衡志@2619995「亦有文书公文」
+文书	wénshū	document	paper	form=document	attested	cedict	cedict.js:51168 sense 1	cite: wikisource:文房四譜/卷1@2401958「行则诵文书」
+契约	qìyuē	contract	paper	form=document;content=contract	attested	cedict	cedict.js:29417 sense 2	cite: Classical-Modern@4e746ea:宋史/志/卷一百零七「以此字私为契约」
+地契	dìqì	title deed (for land)	paper	form=document;content=contract	plausible	cedict	cedict.js:24895 sense 1	Land deeds are attested as 田契. The hits read across other words.
+田契	tiánqì	farmland deed	paper	form=document;content=contract	attested	kaikki	en-田契-zh-noun-TCDbeKQ2 (line 272426, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷二百二十七「立法索民田契」
+房契	fángqì	deed (for a house)	paper	form=document;content=contract	attested	cedict	cedict.js:43985 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷十五「房契已还」
+文契	wénqì	deed of sale or loan	paper	form=document;content=contract	attested	moe	/67158/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百三十二「遗令焚削文契」
+红契	hóngqì	contract that has been stamped with an official seal	paper	form=document;content=contract	attested	kaikki	en-紅契-zh-noun-FJL0khxZ (line 227591, sense 1)	cite: wikisource:輟耕錄/卷17@2574198「有曰红契买到者」 Stamped by an office, by the gloss.
+婚书	hūnshū	(old) marriage contract	paper	form=document;content=contract	attested	cedict	cedict.js:30721 sense 1	cite: wikisource:瀛涯勝覽@2697570「写立婚书已定」
+休书	xiūshū	letter of divorce (from the husband to the wife)	paper	form=document;content=contract	attested	kaikki	en-休書-zh-noun-lpEC3o92 (line 147725, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百零二回「你须立纸休书」
+当票	dàngpiào	pawnticket	paper	form=document;content=contract	attested	kaikki	en-當票-zh-noun-1Ype1Yaj (line 280343, sense 1)	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷一「写了一张当票」 where: pawnshops, by the MOE entry
+状子	zhuàngzi	written complaint; indictment; plaint	paper	form=document;content=lawsuit	attested	kaikki	en-狀子-zh-noun-segMFm4g (line 113487, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百二十回「写与他状子」 where: the county court (from memory)
+诏书	zhàoshū	imperial edict	paper	form=document;content=imperial	attested	cedict	cedict.js:100247 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百一十一「城得全，诏书嘉奖」 圣旨 is the later common word. where: from the emperor
+敕书	chìshū	imperial edict	paper	form=document;content=imperial	attested	kaikki	en-敕書-zh-noun-i72ixE8L (line 209406, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十八「令草敕书戒谕」 where: from the emperor, by the gloss
+告身	gàoshēn	certificate of appointment to office	paper	form=document;content=official	attested	moe	/26521/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷二·尚书吏部「夺当年禄，追告身」 where: Tang officials, by the MOE entry
+札子	zházi	memorandum between offices	paper	form=document;content=official	attested	moe	/72994/heteronyms/0/definitions/0	cite: wikisource:營造法式@2337124「所奏札子及进书序」
+奏章	zòuzhāng	report to the Emperor; memorial to the throne	paper	form=document;content=official	attested	kaikki	en-奏章-zh-noun-sNornq6E (line 81097, sense 1)	cite: Classical-Modern@4e746ea:岭外代答/卷十/蛮俗门「为代作奏章」 where: from officials to the throne, by the gloss
+檄文	xíwén	official denunciation	paper	form=document;content=official	attested	cedict	cedict.js:59440 sense 2	cite: Classical-Modern@4e746ea:宋史/列传/卷一百零一「遂自草檄文」 where: war (from memory)
+露布	lùbù	open dispatch of victory	paper	form=document;content=official	attested	moe	/150792/heteronyms/0/definitions/1	cite: wikisource:輟耕錄/卷10@2573875「持露布至」 where: war, in the cited line
+告示	gàoshi	announcement	paper	form=notice;content=official	attested	cedict	cedict.js:20754 sense 1	cite: wikisource:夢粱錄/卷02@2315989「各库预颁告示」
+榜文	bǎngwén	flyer; announcement; official posting from the government	paper	form=notice;content=official	attested	kaikki	en-榜文-zh-noun-VzE5DYCw (line 35971, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百一十七回「便出榜文，安抚了百姓」
+邸报	dǐbào	imperial bulletin, palace report dating back to Han dynasty	paper	form=news;content=official	attested	cedict	cedict.js:109059 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百一十一「邸报闻四方」 where: officials, by the gloss
+书信	shūxìn	letter	paper	form=letter;content=private	attested	cedict	cedict.js:54185 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十二·横吹曲辞二「军中书信稀」
+尺牍	chǐdú	(literary) a one-foot-long strip of wood or bamboo, used for writing in ancient times; (as a metonym) letter; written message	paper	form=letter;content=private	attested	cedict	cedict.js:34935 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百九十九「人多藏尺牍」 Literary word for a letter.
+名帖	míngtiě	name card	paper	form=card;content=name	plausible	cedict	cedict.js:20134 sense 1	Visiting cards are attested as 名纸. The hits read across other words.
+名纸	míngzhǐ	visiting card	paper	form=card;content=name	attested	moe	/25706/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「用名纸一副」
+门状	ménzhuàng	card sent in when calling on a superior	paper	form=card;content=name	attested	moe	/146153/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:旧五代史/后晋/列传十三「自写门状，求见彦泽」
+拜帖	bàitiě	card with greetings, given when visiting someone	paper	form=card;content=name	attested	kaikki	en-拜帖-zh-noun-VAYMzSre (line 230843, sense 1)	cite: Classical-Modern@4e746ea:警世通言/卷四十「写一个门生拜帖」
+庚帖	gēngtiě	card with the horoscope of a boy or girl sent as a proposal for betrothal	paper	form=card;content=birth	attested	kaikki	en-庚帖-zh-noun-wJbxH6p~ (line 166905, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷九「朱家将庚帖回来」 where: betrothals, by the gloss
+帖子	tiězi	card	paper	form=card	attested	cedict	cedict.js:37125 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷五「先起草帖子」 The cited one opens a betrothal.
+竹简	zhújiǎn	bamboo slips (used for writing on in ancient times)	paper	form=slip;material=bamboo;method=handwritten	attested	cedict	cedict.js:82383 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/雜錄@14152517「谓之竹简」 where: antiquity, by the gloss; relics by the Song (from memory)
+木简	mùjiǎn	wooden slip used for writing	paper	form=slip;material=wood;method=handwritten	attested	kaikki	en-木簡-zh-noun-lAVi-~KJ (line 53966, sense 1)	cite: Classical-Modern@4e746ea:太平御览/居处部/卷十七「得一木简」 where: antiquity, by the MOE entry; the cited one came out of a well
+简牍	jiǎndú	bamboo and wooden slips (used for writing on in ancient times)	paper	form=slip;method=handwritten	attested	cedict	cedict.js:83258 sense 1	cite: wikisource:文房四譜/卷2@2610495「简牍是资」 Literary.
+笏	hù	(old) ceremonial tablet (held by officials at an audience)	paper	form=tablet	attested	cedict	cedict.js:82432 sense 1	cite: wikisource:文房四譜/卷1@2401958「古者贵贱皆执笏」 Of jade, ivory or bamboo (from memory). where: court officials, says the text
+书	shū	book	paper	form=book	attested	cedict	cedict.js:54181 sense 1	cite: wikisource:營造法式@2337124「至元祐六年成书」
+书籍	shūjí	books	paper	form=book	attested	cedict	cedict.js:54236 sense 1	cite: library.js:天工开物/中篇/杀青「书籍繁甚」
+卷轴	juànzhóu	scroll (book or painting)	paper	form=scroll	attested	cedict	cedict.js:17687 sense 1	cite: wikisource:夢粱錄/卷03@2610522「灵符、卷轴」 where: books before the Song; paintings since (from memory)
+刻本	kèběn	block printed edition	paper	form=book;method=woodblock	plausible	cedict	cedict.js:14225 sense 1	Books cut in wood are attested as 监本 and 印本. The hits are in editors' prefaces.
+印本	yìnběn	printed book; printed copy	paper	form=book;method=printed	attested	cedict	cedict.js:17514 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百九十「以印本经书遗高从诲」
+监本	jiànběn	edition cut by the Imperial Academy	paper	form=book;method=woodblock	attested	moe	/100186/heteronyms/0/definitions/0	cite: wikisource:太平惠民和劑局方@2187376「以监本药方颁诸路」 where: the Imperial Academy, by the MOE entry
+抄本	chāoběn	handwritten copy	paper	form=book;method=handwritten	plausible	cedict	cedict.js:45140 sense 1	Books copied by hand are attested as 写本. The hits are in editors' prefaces.
+写本	xiěběn	handwritten copy of a book	paper	form=book;method=handwritten	attested	cedict	cedict.js:33459 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/雜錄@14152517「然皆写本，学者艰于传录」
+经	jīng	classics	paper	form=book;content=scripture	attested	cedict	cedict.js:85540 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷十「传衣庵写经寮」 Second sense. A classic or a scripture, copied or printed.
+佛经	fójīng	Buddhist texts; Buddhist scripture	paper	form=book;content=scripture	attested	cedict	cedict.js:7316 sense 1	cite: wikisource:桂海虞衡志@2619995「商人持其国佛经题识」 where: Buddhists, by the gloss
+贝叶	bèiyè	pattra palm tree (Corypha umbraculifera), whose leaves were used as paper substitute for Buddhist sutras	paper	form=leaf;material=palm-leaf	attested	cedict	cedict.js:102446 sense 1	cite: wikisource:真臘風土記@5447188「皆以贝叶叠成」 where: Buddhist lands to the south, in the cited text
+道藏	dàozàng	Daoist scripture	paper	form=book;content=scripture	plausible	cedict	cedict.js:108146 sense 1	The Daoist canon was printed in the Song (from memory). The hits checked cite single works in it. where: Daoist temples
+符箓	fúlù	(Taoism) talisman in the form of a painting of symbols thought to have magical powers	paper	form=talisman;content=charm	attested	cedict	cedict.js:82520 sense 1	cite: library.js:水浒传/第一回「天书符箓」 where: Daoist priests, by the gloss
+灵符	língfú	Daoist talisman	paper	form=talisman;content=charm	attested	cedict	cedict.js:116884 sense 1	cite: wikisource:夢粱錄/卷03@2610522「符袋、灵符、卷轴」 where: the fifth-month festival, in the cited text
+历日	lìrì	almanac	paper	form=book;content=calendar	attested	kaikki	en-曆日-zh-noun-QJ4KMzvX (line 106399, sense 1)	cite: Classical-Modern@4e746ea:梦溪笔谈/补笔谈卷二「如此历日，岂不简易端平」
+家谱	jiāpǔ	genealogy	paper	form=book;content=genealogy	attested	cedict	cedict.js:32749 sense 1	cite: wikisource:輟耕錄/卷16@2574196「所以家谱不传于世」
+医书	yīshū	medical book	paper	form=book;content=medicine	attested	cedict	cedict.js:109946 sense 1	cite: wikisource:證類本草/1@2379916「应诸家医书」
+药方	yàofāng	prescription	paper	form=slip;content=medicine	attested	cedict	cedict.js:95919 sense 1	cite: wikisource:太平惠民和劑局方@2187376「以监本药方颁诸路」
+兵书	bīngshū	a book on the art of war	paper	form=book;content=war	attested	cedict	cedict.js:12116 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十一回「曾读兵书战策」
+棋谱	qípǔ	kifu (record of a game of go or shogi)	paper	form=book;content=games	attested	cedict	cedict.js:57857 sense 1	cite: wikisource:輟耕錄/卷28@1382709「棋谱===《通玄集」
+地图	dìtú	map	paper	form=picture;content=map	attested	cedict	cedict.js:24879 sense 1	cite: Classical-Modern@4e746ea:太平御览/人事部/卷五「与燕地图，秦王必喜」
+户籍	hùjí	census register	paper	form=book;content=register	attested	cedict	cedict.js:43957 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十四「是岁更定户籍」 where: government offices (from memory)
+帐簿	zhàngbù	variant of 账簿[zhang4 bu4]	paper	form=book;content=accounts	attested	cedict	cedict.js:37236 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十五「只有帐簿一本」 where: shops and landlords (from memory)
+试卷	shìjuàn	examination paper	paper	form=document;content=examination	attested	cedict	cedict.js:100368 sense 1	cite: wikisource:夢粱錄/卷02@2315989「试卷入柜而出」 where: the examination halls
+书帙	shūzhì	cloth case that wraps a book	paper	form=wrapper	attested	moe	/71153/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第三@364628「书帙令不生虫法」
+字画	zìhuà	calligraphy and painting	paper	form=picture	plausible	cedict	cedict.js:31229 sense 2	Song texts say 书画. The hits are strokes of letters.
+画轴	huàzhóu	scroll painting	paper	form=scroll	attested	cedict	cedict.js:74965 sense 2	cite: wikisource:洞天清錄@2607897「古画轴===古人多作」
+挂轴	guàzhóu	hanging scroll (calligraphy or painting)	paper	form=scroll	attested	cedict	cedict.js:47498 sense 1	cite: Classical-Modern@4e746ea:喻世明言/卷四十「取下挂轴相赠」
+门神	ménshén	door god	paper	form=picture;content=charm	attested	cedict	cedict.js:112661 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「如门神之像」 where: doors at the new year (from memory)
+桃符	táofú	peach-wood boards at the gate against evil	paper	form=tablet;material=peach-wood;content=charm	attested	moe	/75135/heteronyms/0/definitions/0	cite: wikisource:證類本草/13@2490515「桃符与桃掘同功也」 where: gates at the new year (from memory)
+春联	chūnlián	Spring Festival couplet (the first line of which is pasted on the right side of a doorway at New Year, and the second on the left side)	paper	form=picture;content=couplet	attested	cedict	cedict.js:53072 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷十七「喜逢新岁写春联」 where: gates at the new year, by the gloss; Ming (from memory)
+法帖	fǎtiè	model calligraphy	paper	form=book;method=rubbed;content=calligraphy	attested	kaikki	en-法帖-zh-noun-Wpp6Nw2v (line 207941, sense 1)	cite: wikisource:墨史/卷中@2491532「刻法帖墨百本」 where: those who study writing, by the MOE entry
+拓本	tàběn	rubbing of inscription	paper	form=sheet;method=rubbed	attested	cedict	cedict.js:46088 sense 1	cite: wikisource:文房四譜/卷4@2346963「亦有御府拓本」
+雕版	diāobǎn	a carved printing block	paper	form=printing-block;material=wood	plausible	cedict	cedict.js:115342 sense 1	Block printing is attested as 刻本 and 监本; this word was not found.
+印版	yìnbǎn	printing plate	paper	form=printing-block	attested	cedict	cedict.js:17526 sense 1	cite: Classical-Modern@4e746ea:旧五代史/后周/列传六「雕为印版，流布天下」
+泥活字	níhuózì	movable type of baked clay	paper	form=type;material=clay	plausible	moe	/83326/heteronyms/0/definitions/0	梦溪笔谈 describes how Bi Sheng made it, without this word.
+木活字	mùhuózì	movable type of wood	paper	form=type;material=wood	plausible	moe	/72607/heteronyms/0/definitions/0	王祯 had such type made and tells of it, without this word.
+墨	mò	ink stick	paper	form=ink	attested	cedict	cedict.js:26474 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「凡墨烧烟凝质而为之」
+墨汁	mòzhī	prepared Chinese ink	paper	form=ink	attested	cedict	cedict.js:26490 sense 1	cite: wikisource:硯箋@1546339「晨兴作墨汁满斗」
+松烟	sōngyān	pine soot	paper	form=soot;material=pine-soot	attested	kaikki	en-松煙-zh-noun-bYJ1IYrU (line 184631, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「取松烟为者居十之九」 where: pine mountains (from memory)
+油烟	yóuyān	soot	paper	form=soot;material=oil-soot	attested	cedict	cedict.js:63331 sense 1	cite: wikisource:墨史/卷下@2491529「盖油烟墨也」
+松烟墨	sōngyānmò	Chinese ink or ink stick made from pine soot	paper	form=ink;material=pine-soot	attested	kaikki	en-松煙墨-zh-noun-~Jm-kYBP (line 184632, sense 1)	cite: wikisource:本草衍義@2187271「须松烟墨，方可入药」
+徽墨	Huīmò	Anhui ink (known for its quality)	paper	form=ink	plausible	cedict	cedict.js:40571 sense 1	天工开物 says the best ink is made by men of Huizhou, without this word. where: Huizhou in Anhui, by the gloss
+笔	bǐ	writing brush; writing implement (pen, pencil etc)	paper	form=brush	attested	cedict	cedict.js:82635 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「频以废笔蘸水」
+毛笔	máobǐ	writing brush	paper	form=brush	attested	cedict	cedict.js:61392 sense 1	cite: wikisource:文房四譜/卷1@2401958「以簿中白毛笔染血」
+兔毫	tùháo	brush of hare's hair	paper	form=brush;material=hare-hair	attested	moe	/14501/heteronyms/0/definitions/1	cite: wikisource:硯箋@1546339「王屋松烟紫兔毫」
+羊毫	yángháo	wool inkbrush; goat-hair inkbrush	paper	form=brush;material=goat-hair	attested	kaikki	en-羊毫-zh-noun-DoxmFO7m (line 306445, sense 1)	cite: Classical-Modern@4e746ea:岭外代答/卷六/器用门「静江府羊毫笔则绝佳」 where: Jingjiang, now Guilin, says the text
+紫毫	zǐháo	stiff brush of dark hare's hair	paper	form=brush;material=hare-hair	attested	moe	/110086/heteronyms/0/definitions/0	cite: wikisource:歷代名畫記/卷第一@2369381「通能用紫毫秃锋」
+狼毫	lángháo	writing brush of weasel bristle	paper	form=brush;material=weasel-hair	plausible	cedict	cedict.js:72035 sense 1	Weasel-tail brushes are in 宋史 as a Korean product; this word was not found.
+画笔	huàbǐ	painting brush	paper	form=brush	attested	cedict	cedict.js:74957 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/书画「巨然画笔，皆宜远观」
+笔管	bǐguǎn	barrel of a pen	paper	form=brush-part	attested	kaikki	en-筆管-zh-noun-ihygzHB3 (line 251866, sense 1)	cite: wikisource:證類本草/1@2379916「以笔管吸其烟」
+砚	yàn	ink-stone	paper	form=inkstone	attested	cedict	cedict.js:79381 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「磨于锡砚之上」
+砚台	yàntái	ink stone	paper	form=inkstone	plausible	cedict	cedict.js:79397 sense 1	Inkstones are attested as 砚. The hits are a raised part of one, and a place.
+端砚	Duānyàn	high-quality ink stonemade in Duanxi and Guangdong	paper	form=inkstone;material=stone	attested	cedict	cedict.js:82294 sense 1	cite: wikisource:洞天清錄@2607897「端砚涌岩泉」 where: Duanxi in Guangdong, by the gloss
+歙砚	shèyàn	fine inkstone from the She river at Wuyuan	paper	form=inkstone;material=stone	attested	moe	/78054/heteronyms/0/definitions/0	cite: wikisource:硯史@503304「歙砚婺源石」 where: Wuyuan in Huizhou, in the cited line
+洮砚	táoyàn	green inkstone from the Tao river	paper	form=inkstone;material=stone	attested	moe	/83885/heteronyms/0/definitions/0	cite: wikisource:洞天清錄@2607897「虽知有洮砚」 where: the Tao river, by the MOE entry, in the far northwest (from memory)
+砚滴	yàndī	small cup for adding water to an ink stone	paper	form=water-pot	attested	cedict	cedict.js:79391 sense 1	cite: wikisource:硯箋@1546339「若以为砚滴」
+笔架	bǐjià	pen rack	paper	form=desk-tool	attested	cedict	cedict.js:82654 sense 1	cite: wikisource:洞天清錄@2607897「刻作笔架」 The cited ones are cut from odd stones.
+笔筒	bǐtǒng	pen container; brush pot	paper	form=desk-tool	plausible	cedict	cedict.js:82663 sense 1	Brush pots are attested in Ming studies (from memory). The hits are brush tubes.
+镇纸	zhènzhǐ	paperweight	paper	form=desk-tool	attested	cedict	cedict.js:111860 sense 1	cite: wikisource:雲林石譜@2395742「亦磨作镇纸」 Stone in the cited line; also metal, by the MOE entry.
+界尺	jièchǐ	straightedge (also used as a paperweight)	paper	form=desk-tool	attested	cedict	cedict.js:74711 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/异事异疾附「弓弦界尺之类」
+书案	shū'àn	writing desk	paper	form=furniture	attested	cedict	cedict.js:54214 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷八「内官进书案听宣」
+书箱	shūxiāng	box container for books	paper	form=chest	attested	kaikki	en-書箱-zh-noun-2G50OLZX (line 159501, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百一十四回「背着琴剑书箱上路」 where: travelling scholars, in the cited line
+印章	yìnzhāng	seal	paper	form=seal	attested	cedict	cedict.js:17531 sense 1	cite: wikisource:洞天清錄@2607897「古印章===古之居官」
+官印	guānyìn	official seal	paper	form=seal	attested	cedict	cedict.js:32173 sense 1	cite: wikisource:歷代名畫記/卷第三@2369582「恐是官印」 where: government offices, by the MOE entry
+玉玺	yùxǐ	a royal seal made from jade	paper	form=seal;material=jade	attested	kaikki	en-玉璽-zh-noun-JsMGyKxl (line 31591, sense 1)	cite: wikisource:證類本草/3@2490818「玉在石内，乃为玉玺」 where: the emperor only
+私印	sīyìn	personal seal	paper	form=seal	attested	kaikki	en-私印-zh-noun-cD2MbVo5 (line 318389, sense 1)	cite: wikisource:洞天清錄@2607897「吴说私印」
+印色	yìnsè	a type of red ink paste used to create seals; Chinese vermilion seal paste	paper	form=seal-paste	attested	kaikki	en-印色-zh-noun-HH3UtJFW (line 157297, sense 1)	cite: wikisource:西湖老人繁勝錄@11117137「银朱印色」 Red with vermilion, in the cited line. 印泥 is the later word.
+芸香	yúnxiāng	(botany) rue (Ruta graveolens)	paper	form=herb	attested	cedict	cedict.js:92994 sense 1	cite: wikisource:香譜@2366241「芸香====《仓颉」 Laid in books against worms (from memory). Which plant the old word means is argued.
+蠹鱼	dùyú	silverfish	paper	form=pest	attested	cedict	cedict.js:97357 sense 1	cite: wikisource:農政全書/卷42@2605855「则断蠹鱼」 Eats paper and cloth (from memory).
+纸坊	zhǐfáng	paper mill	paper	form=workplace	attested	kaikki	en-紙坊-zh-noun-vqhLcY26 (line 268789, sense 1)	cite: wikisource:輟耕錄/卷21@2619873「印造茶监引局抄纸坊」 where: streams near bamboo or mulberry (from memory)
+书坊	shūfāng	bookshop with printing works	paper	form=workplace	attested	kaikki	en-書坊-zh-noun-0b0rhi7G (line 120017, sense 1)	cite: Classical-Modern@4e746ea:宋史/本纪/卷三十五「申饬书坊擅刻书籍之禁」 where: cities (from memory)
+书铺	shūpù	bookshop; bookstore	paper	form=workplace	attested	kaikki	en-書鋪-zh-noun-edjWX7Lx (line 107252, sense 1)	cite: Classical-Modern@4e746ea:警世通言/卷十七「邀马德称向书铺中去买书」 In Song a 书铺 also drew up petitions, as in 真腊风土记. where: cities
+书院	shūyuàn	academy of classical learning (Tang Dynasty - Qing Dynasty)	paper	form=workplace	attested	cedict	cedict.js:54256 sense 1	cite: wikisource:輟耕錄/卷30@2574215「三山书院山长」 where: hills outside a town (from memory)

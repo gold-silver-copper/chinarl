@@ -16,9 +16,10 @@ One list for every builder. It says what a thing must be for a word to be true o
 | food | 354 | 63 | 417 |
 | ceramics | 112 | 42 | 154 |
 | wood | 204 | 10 | 214 |
-| all | 1152 | 192 | 1344 |
+| paper | 154 | 17 | 171 |
+| all | 1306 | 209 | 1515 |
 
-Senses come from 914 cedict, 271 kaikki, 150 moe, 9 zhwiki. There are 278 processes: 156 cite a text and 122 are general knowledge. 177 words are held.
+Senses come from 1010 cedict, 300 kaikki, 196 moe, 9 zhwiki. There are 316 processes: 173 cite a text and 143 are general knowledge. 212 words are held.
 
 ## words.tsv
 
@@ -76,6 +77,11 @@ An axis is given only if the definition, the cited text or the word itself says 
 - wood `wood`: birch box camphor catalpa cypress ebony elm fir huali ironwood juniper lacquer nanmu oak pagoda-tree paulownia pine poplar red-sandalwood willow wutong zelkova
 - wood `joint`: 
 - wood `finish`: carved cloth-core gold-filled inlaid marbled red
+- paper `form`: bag book brush brush-part card chest desk-tool document fan fan-leaf figure furniture game herb ink inkstone lantern leaf letter letter-paper licence money news notice offering ornament pest picture plant printing-block pulp ruled-sheet scroll seal seal-paste sheet slip soot tablet talisman toy type waste water-pot workplace wrapper
+- paper `material`: bamboo bark clay goat-hair hare-hair hemp jade mulberry-bark oil-soot palm-leaf peach-wood pine-soot rattan stone straw waste-paper weasel-hair wood
+- paper `method`: cut handwritten printed rubbed woodblock
+- paper `finish`: dyed gold oiled patterned plain ruled waxed
+- paper `content`: accounts birth calendar calligraphy charm contract couplet examination games genealogy imperial lawsuit map medicine name official private register scripture war
 
 ## processes.tsv
 
@@ -83,22 +89,32 @@ An axis is given only if the definition, the cited text or the word itself says 
 
 - `material:bag`
 - `material:bamboo`
+- `material:bamboo-fibre`
+- `material:bamboo-hills`
 - `material:bean-slurry`
 - `material:beehive`
+- `material:block-wood`
 - `material:board`
+- `material:brush`
 - `material:clay`
 - `material:cobalt-stone`
 - `material:fern`
 - `material:fire`
 - `material:forest`
 - `material:glue`
+- `material:hare-skin`
+- `material:hemp-rags`
 - `material:ink`
+- `material:inkstone-rock`
+- `material:inscribed-stone`
 - `material:lake-brine`
 - `material:leaf`
 - `material:limestone`
 - `material:liquor`
 - `material:mountain`
+- `material:mugwort`
 - `material:oil`
+- `material:old-vines`
 - `material:ox`
 - `material:paper`
 - `material:porcelain-paste`
@@ -109,6 +125,8 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:seawater`
 - `material:shell`
 - `material:shrimp`
+- `material:silk-ground`
+- `material:sized-paper`
 - `material:straw`
 - `material:sulphur`
 - `material:tung-nuts`
@@ -129,6 +147,7 @@ These were met again in the later domains and already stand in cloth, metal or f
 
 - ceramics: 模子 金砖 碗 罐子 瓮 缸 香炉 坩埚
 - wood: 竹笋 描金 食盒 衣架 簸箕 蒸笼 锯 凿 锉 松香 木炭 棕绳 木耳 碓 纺车 椰子 门环 纺锤 连枷
+- paper: 破布 稻草 纸被 帛画 活字 浆糊 黄檗 泥金
 
 ## How good it is
 
@@ -157,6 +176,7 @@ For the later domains, samples of 60 are drawn from two or three domains togethe
 - Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Cooked vegetable dishes and river fish are thin.
 - Ceramics: many wares are plausible only, because the books read name few kilns. Pillows, saggars, warming bowls and half-round tile are attested and undefined. Shapes of vases, and decoration by carving, stamping and slip, are thin.
 - Wood: joinery terms, furniture shapes and the parts of boats and carts are thin, because the dictionaries define few of them and only the contents of 营造法式 could be read. Dyed, burnt and turned bamboo wares are missing.
+- Paper: what is written is better covered than how a book is bound, for the names of bindings are modern. Song paper bed curtains, rat-whisker brushes and several bookshop words are attested and undefined. Painting subjects were left out.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

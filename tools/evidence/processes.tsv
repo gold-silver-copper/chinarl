@@ -277,3 +277,41 @@ material:straw	plait	草鞋	麻绳	general knowledge
 木料	carve in relief on the flat of the board	木雕	凿	general knowledge		
 木料	choose long wood for the axle, short for the hub, then joint	车轮	斧头;凿	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「凡车质惟先择长者为轴，短者为毂」	Pagoda tree, jujube, sandal tree and elm are best.
 material:forest	gather fallen wood	柴	柴刀	general knowledge		
+material:bamboo-hills	cut young bamboo about midsummer and soak it a hundred days	material:bamboo-fibre	material:water;柴刀	library.js	library.js:天工开物/中篇/杀青「节界芒种，则登山斫伐」	Bamboo about to put out branches is best.
+material:bamboo-fibre	coat with lime, boil eight days, steep in ash lye, then pound	纸浆	石灰;草木灰;锅;水碓	library.js	library.js:天工开物/中篇/杀青「火以八日八夜为率」	
+楮	strip the bark in late spring, soak with lime and boil	纸浆	石灰;锅;material:water	library.js	library.js:天工开物/中篇/杀青「楮皮六十斤，仍入绝嫩竹麻四十斤」	Bark papers may take a part of bamboo or straw.
+纸浆	dip a fine screen in the vat, press the pile and dry on a hot wall	竹纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「两手持帘入水，荡起竹麻入于帘内」	For bamboo pulp.
+纸浆	dip a fine screen in the vat, press the pile and dry on a hot wall	皮纸	竹帘;纸坊;material:water	library.js	library.js:天工开物/中篇/杀青「其盛水槽甚宽，巨帘非一人手力所胜」	For bark pulp.
+纸浆	dip, press and dry in the sun	火纸	竹帘;material:water	library.js	library.js:天工开物/中篇/杀青「压水去湿，日晒成干而已」	
+material:hemp-rags	pound, dip and dry	麻纸	竹帘;石臼;material:water	general knowledge		
+material:old-vines	strip, boil, pound, dip and dry	藤纸	竹帘;石臼;material:water	general knowledge		
+废纸	wash off the ink, steep and dip again	还魂纸	竹帘;material:water	library.js	library.js:天工开物/中篇/杀青「其废纸洗去朱墨污秽，浸烂入槽再造」	
+皮纸	brush with alum water	material:sized-paper	明矾;material:water	library.js	library.js:天工开物/中篇/杀青「凡皮纸供用画幅，先用巩水荡过」	For painting: the hairs lie down.
+白纸	dye with cork-tree bark	硬黄	黄檗;material:water	wikisource	wikisource:洞天清錄@2607897「染以黄蘗，取其辟蠧」	
+白纸	wax	蜡纸	黄蜡	general knowledge		
+皮纸	soak in tung oil	油纸	桐油	general knowledge		
+material:sized-paper	dye and scatter gold leaf	冷金笺	金箔;material:glue	general knowledge		
+笺纸	print with a carved block	花笺	雕版	general knowledge		
+火纸	cut in strings of coins	纸钱	剪刀	general knowledge		
+白纸	cut	剪纸	剪刀	general knowledge		
+白纸;篾	paste on a light frame	纸鸢	浆糊;麻绳	general knowledge		
+白纸;篾	paste on a frame	纸灯	浆糊	general knowledge		
+白纸;篾	fold and rib	折扇	浆糊	general knowledge		
+松树	drain the resin, then burn the wood in a long bamboo tunnel	松烟	篾;material:fire	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「凡烧松烟，伐松斩成尺寸，鞠篾为圆屋」	Soot from the far end is finest.
+桐油	burn in many small lamps and scrape the soot	油烟	灯盏;灯心	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「每油一斤得上烟一两余」	
+松烟	mix with glue, beat and press in a mould	松烟墨	material:glue;模子;木槌	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「其和胶之后，以捶敲多寡分脆坚」	
+油烟	mix with glue, scent, beat and press in a mould	墨	material:glue;模子;木槌	Classical-Modern	Classical-Modern@4e746ea:天工开物/下篇/丹青「其增入珍料与漱金、衔麝」	
+墨	rub on a wet stone	墨汁	砚;material:water	general knowledge		
+material:inkstone-rock	quarry, saw, hollow and polish	砚	凿;磨刀石;material:water	wikisource	wikisource:硯譜@2343269「匠琢石成砚」	
+material:hare-skin	comb the hair, even the tips, bind round a core and set in a tube	兔毫	笔管;material:glue	wikisource	wikisource:齊民要術/卷第九@10040910「先次以铁梳梳兔毫及羊青毛」	
+羊毛	comb, bind and set in a tube	羊毫	笔管;material:glue	general knowledge		
+紫竹	cut and smooth	笔管	柴刀	general knowledge		
+material:block-wood	plane, paste the text face down and cut round the letters	雕版	凿;浆糊	general knowledge		Pear or jujube wood (from memory).
+雕版;墨汁;material:paper	ink, lay the sheet and rub with a dry brush	印本	material:brush	general knowledge		
+胶泥	cut a letter on each piece and fire	泥活字	material:fire	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「每字为一印，火烧令坚」	
+木板	cut letters, saw apart and trim	木活字	锯;凿	general knowledge		王祯 tells how he had it done.
+泥活字;墨汁;material:paper	set in an iron frame with resin and wax, press flat and print	印本	铁板;松脂	Classical-Modern	Classical-Modern@4e746ea:梦溪笔谈/技艺「先设一铁版，其上以松脂腊和纸灰之类冒之」	
+material:inscribed-stone;material:paper;墨	press damp paper into the letters and dab with ink	拓本	material:water	general knowledge		
+material:silk-ground;墨汁	paint, back with paper and mount on a roller	画轴	画笔;浆糊;material:wood	general knowledge		
+竹竿	split, dry over fire and scrape	竹简	柴刀;material:fire	general knowledge		
+朱砂;material:oil	grind fine and knead with oil and floss	印色	material:mugwort	general knowledge		

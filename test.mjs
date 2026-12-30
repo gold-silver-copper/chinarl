@@ -530,7 +530,7 @@ test('places have a gate that feet can come to, and people of their own', () => 
 test('it is said of every kind of thing where it rests, in places that there are', () => {
   for (const { kinds, within, without } of L.RESTS) {
     for (const part of within) assert.ok(L.QUARTERS.includes(part), `${kinds}: ${part}`);
-    for (const name of without) assert.ok(L.HOUSES[name] || L.THING[name] || L.GROUND[name] || name === 'wet', `${kinds}: ${name}`);
+    for (const name of without) assert.ok(L.HOUSES[name] || L.THING[name.replace('^', '')] || L.GROUND[name] || name === 'wet', `${kinds}: ${name}`);
   }
   // (`ware` and `kept` are for what is asked for, not for what a thing is.)
   const lost = L.TYPES.filter(t => t.key || t.raw.some(r => L.KEY_OF.has(r.word))).filter(t => { const { kinds } = L.restOf(t); return !kinds.length || kinds.includes('ware') || kinds.includes('kept'); });
@@ -549,9 +549,12 @@ test('what is made rests where it is said to, and is never strewn', () => {
       if (by === undefined) continue;
       placed++;
       if (condition === 'lost') loads++;
-      if (apart(i, by) > 7) no('is far from what it is by', i);
+      // (What is set out before a great thing goes on to both sides of it alike.)
+      const [x, y] = [i % L.WIDE, Math.floor(i / L.WIDE)], [u, v] = [by % L.WIDE, Math.floor(by / L.WIDE)], twin = [y * L.WIDE + 2 * u - x, (2 * v - y) * L.WIDE + x].some(j => j !== i && w.thing[j] === w.thing[i]);
+      if (apart(i, by) > (twin ? 12 : 7)) no('is far from what it is by', i);
       if (w.house[i]) {
-        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door')) no('is in the middle of a room', i);
+        // (Along the walls; but the things of an altar are about it.)
+        if (!ways.some(d => w.house[i + d] !== w.house[i] || w.groundAt(i + d).blocks || w.thingAt(i + d)?.key === 'door') && !(twin && apart(i, by) < 6)) no('is in the middle of a room', i);
         if (w.house[by] !== w.house[i]) no('is by what is in another house', i);
       } else if (wished) {
         // (The builders set it by a stall, a cart, one of the fallen, a stack, a
@@ -647,5 +650,14 @@ test('what is laid with the dead is a set of different things', () => {
     for (let y = s.y; y < s.y + s.h; y++) for (let x = s.x; x < s.x + s.w; x++) { const i = y * L.WIDE + x, good = w.lives.goods.get(i); if (good?.wished) words.push(w.thingAt(i).zh); }
     const next = words.filter((z, k) => z === words[k + 1]).length;
     assert.ok(words.length >= 4 && next <= words.length / 4, `${w.seed}: ${words}`);
+  }
+});
+
+test('a town, a village and a harbour have houses in them', () => {
+  for (const w of worlds) for (const s of w.places.sites) {
+    const least = { town: 7, village: 5, harbour: 3, capital: 20 }[s.kind];
+    if (!least || s.plan === 'tulou') continue;
+    const n = w.places.houses.filter((h, id) => h && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length;
+    assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);
   }
 });

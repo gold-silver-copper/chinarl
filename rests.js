@@ -188,7 +188,9 @@ function layRoom(p, id, own, wants, heart, facing) {
     if (its) of(its).want += +n * (all > 30 ? 2 : 1);
   }
   for (let room = Math.max(Math.floor(all * (all < 14 ? 0.86 : 0.78)) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
-    [...parts.values()].reduce((a, b) => b.want > a.want ? b : a).want--;
+    // (The hearth and the bed are the last to go without.)
+    const spares = ([part, { want }]) => want ? want * 2 + (part === 'hearth' || part === 'bed' ? 0 : 1) : 0;
+    [...parts].reduce((a, b) => spares(b) > spares(a) ? b : a)[1].want--;
   }
 
   const before = (depth, side) => step(hc, [facing[0] * depth + facing[1] * side, facing[1] * depth + facing[0] * side]);
@@ -204,9 +206,12 @@ function layRoom(p, id, own, wants, heart, facing) {
   const reserve = (c, part, by, key) => house.rest.push({ i: tile(c), part, by, key, twin: !!heart && part === 'altar' });
   if (altar) {
     parts.delete('altar');
-    const order = [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
+    // (One in the midst of a hall has its things about it, and the ways to it
+    // from all four sides are clear.)
+    const midst = facing && [-1, -2].every(d => floor.has(before(d, 0)));
+    const order = midst ? [[1, 1], [-1, 1], [1, 2], [-1, 2], [2, 1], [-2, 1], [2, 2], [-2, 2], [1, 3], [-1, 3]].flatMap(([d, side]) => [before(d, side), before(d, -side)]).filter(c => floor.has(c) && !edge(c)) : [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
     // (Alike on both sides: the first before it, the rest beside it.)
-    const kinds = [...new Set(altar.own.map(o => o.key))], fore = facing ? [before(1, -1), before(1, 1)] : [];
+    const kinds = [...new Set(altar.own.map(o => o.key))], fore = facing && !midst ? [before(1, -1), before(1, 1)] : [];
     for (const key of kinds) for (let k = 0; k < 2; k++) {
       if (fore.length && floor.has(fore[0]) && !world.thing[tile(fore[0])] && put(fore.shift(), key)) continue;
       while (order.length && !put(order.shift(), key));
@@ -225,7 +230,7 @@ function layRoom(p, id, own, wants, heart, facing) {
     let led = 0, anchor = null;
     own.forEach(({ key, leads }, n) => {
       if (leads && at + 1 < free.length && corner(free[at]) && apart(free[at], free[at + 1]) === 1) [free[at], free[at + 1]] = [free[at + 1], free[at]];
-      while (at < free.length && !put(free[at], key)) at++;
+      while (at < free.length && ((part === 'hearth' && leads && corner(free[at])) || !put(free[at], key))) at++;
       if (at >= free.length) return;
       if (leads || anchor === null) (anchor = { c: free[at], key }, led++);
       at++;
@@ -247,7 +252,7 @@ function layRoom(p, id, own, wants, heart, facing) {
 function rowsBy(world, site, homes, named) {
   const before = named[0] === '^', name = before ? named.slice(1) : named;
   const out = [], x0 = Math.max(site.x - 2, 1), y0 = Math.max(site.y - 2, 1), x1 = Math.min(site.x + site.w + 2, WIDE - 1), y1 = Math.min(site.y + site.h + 2, HIGH - 1);
-  if (HOUSES[name]) {
+  if (HOUSES[name] && !before) {
     for (const { id, kind, x, y, w, h } of homes) {
       if (kind !== name) continue;
       for (const [u, v, long, dx, dy, a, b] of [[x, y + h, w, 1, 0, 0, -1], [x, y - 1, w, 1, 0, 0, 1], [x - 1, y, h, 0, 1, 1, 0], [x + w, y, h, 0, 1, -1, 0]]) {

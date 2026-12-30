@@ -230,8 +230,10 @@ class Places extends Builder {
     for (const mark of LANDMARKS) (by[mark[0]] ??= []).push({ often: mark[1], mark });
     for (let tries = 0; tries < 5200 && this.marks.length < 110; tries++) {
       const x = 6 + this.upto(WIDE - 20), y = 6 + this.upto(DEEP - 16), country = world.country(x, y);
-      if (!by[country]) continue;
-      const [, , zh, en, plan, legend] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
+      // (An old foundry comes first: what is in the tombs was cast there.)
+      const all = tries < 2600 && !this.marks.some(m => m.zh === '古冶') ? by[country]?.filter(({ mark }) => mark[2] === '古冶') : by[country];
+      if (!all?.length) continue;
+      const [, , zh, en, plan, legend] = drawn_(all, this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
       if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
       const mirror = chance(world.seed, 91, x, y) < 0.5;

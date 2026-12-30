@@ -42,7 +42,7 @@ class Lives {
     delete this.found;
     delete this.menus;
     delete this.lots;
-    for (const spot of this.spots) (spot.costs = spot.shops = spot.bound = null);
+    for (const spot of this.spots) (spot.costs = spot.shops = spot.bound = spot.laid = null);
   }
 
   random() { return chance(this.seed, 110, this.drawn++); }
@@ -132,11 +132,11 @@ class Lives {
       const thing = world.thingAt(i)?.key, ground = world.groundAt(i).key, key = thing && wanted.has(thing) ? thing : !thing && wanted.has(ground) ? ground : null;
       if (key && !(world.house[i] && TRAPS.has(key))) note(i, key);
     }
-    // A tool that no house has is taken up by somebody in a town, who has a wall
-    // free for it; and an art that nobody has is somebody's secret.
+    // A tool that no house has is taken up by somebody in a town, who gives it a
+    // place by a wall; and an art that nobody has is somebody's secret.
     const towns = this.homes.filter(h => h && ['home', 'shop', 'manor', 'guild'].includes(h.kind) && ['capital', 'town', 'harbour', 'estate'].includes(h.spot.site.kind));
     for (const key of tools) for (const home of found.get(key).length || !LEXICON[key] || key === '炉渣' ? [] : this.shuffled(towns)) {
-      const at = (home.spare ?? []).find(i => this.been[i] && this.p.set(i % WIDE, Math.floor(i / WIDE), key));
+      const at = [...home.spare ?? [], ...(home.rest ?? []).map(r => r.i)].find(i => this.been[i] && this.p.set(i % WIDE, Math.floor(i / WIDE), key));
       if (at) { note(at, key); break; }
     }
     // (Nobody in this world has these: only for looking into.)
@@ -416,10 +416,10 @@ class Lives {
   // What the builders wished for (build.js: pile): all of a kind, or a set of
   // different things. What is by nothing in particular is by its wall.
   grant({ tiles, goal, by, set }) {
-    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i]), had = new Map();
+    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i]);
     if (!all.length) return;
-    const spot = this.spotAt(...tiles[0]), who = this.who(spot, null), condition = { tombs: 'old', battlefield: 'broken' }[spot.site.kind] ?? 'new';
-    let one = this.choose(goal, who, spot, null, had);
+    const spot = this.spotAt(...tiles[0]), had = set ? spot.laid ??= new Map() : new Map(), who = this.who(spot, null), condition = { tombs: 'old', battlefield: 'broken' }[spot.site.kind] ?? 'new';
+    let one = this.choose(goal, who, spot, null, had, 40);
     for (const i of all) {
       if (!one) return;
       const from = by ? by[1] * WIDE + by[0] : [1, -1, WIDE, -WIDE].map(d => i + d).find(j => world.groundAt(j).blocks) ?? i;

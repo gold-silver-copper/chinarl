@@ -613,9 +613,10 @@ const SITES = {
       const { x, y, w, h, mx, my } = site, { world } = p, round = p.random() < 0.5;
       site.plan = round ? 'roundtown' : 'town';
       p.stream = true;
-      const form = (dx, dy) => round ? Math.hypot(dx / (w / 2), dy / (h / 2)) : Math.max(Math.abs(dx) / (w / 2), Math.abs(dy) / (h / 2));
+      // (Round, but as a coin worn square: houses must fit in it.)
+      const form = (dx, dy) => round ? Math.cbrt(Math.abs(dx / (w / 2)) ** 3 + Math.abs(dy / (h / 2)) ** 3) : Math.max(Math.abs(dx) / (w / 2), Math.abs(dy) / (h / 2));
       const square = (dx, dy) => round ? Math.hypot(dx, dy) < 5.6 : Math.abs(dx) < 6 && Math.abs(dy) < 4;
-      const lanes = (dx, dy) => Math.abs(dx) < 1 || Math.abs(dy) < 1 || Math.abs(form(dx, dy) - 0.66) < 0.05;
+      const lanes = (dx, dy) => Math.abs(dx) < 1 || Math.abs(dy) < 1 || (!round && Math.abs(form(dx, dy) - 0.66) < 0.05);
       p.each(site, (u, v, dx, dy) => {
         if (form(dx, dy) > 1) return;
         p.put(u, v, square(dx, dy) ? 'plaza' : lanes(dx, dy) ? 'street' : 'soil');
@@ -895,13 +896,13 @@ const SITES = {
   },
   // Storehouses along a quay, and piers out to where the water is deep.
   harbour: {
-    name: ['港', 'Harbour'], hour: 'noon', sizes: [[33, 25], [29, 21]], vast: true,
+    name: ['港', 'Harbour'], hour: 'noon', sizes: [[33, 27], [29, 23]], vast: true,
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p;
       p.stream = true;
       p.each(site, (u, v) => p.put(u, v, 'plaza'));
       const lanes = (u, v) => Math.abs(u - mx) <= 1 || Math.abs(v - my) <= 1, kinds = p.shuffled(HOUSING.harbour);
-      p.pack(site, (u, v) => u > x && v > y && u < x + w - 1 && v < y + h - 1 && !lanes(u, v) && world.tile(u, v).ground === 'plaza', lanes, [[7, 5, 'hall'], [6, 5, 'hall'], [6, 5, 'hall'], [7, 6, 'hall'], [13, 5, 'hall']], () => kinds.pop() ?? 'warehouse', 16);
+      p.pack(site, (u, v) => u > x && v > y && u < x + w - 1 && v < y + h - 1 && !lanes(u, v) && world.tile(u, v).ground === 'plaza', lanes, [[7, 5, 'hall'], [6, 5, 'hall'], [13, 5, 'hall']], () => kinds.pop() ?? 'warehouse', 16);
       p.stream = false;
       // Which way the sea is nearest, from each side.
       const sides = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => {

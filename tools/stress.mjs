@@ -62,10 +62,11 @@ async function exercise(page, seed, phone) {
   await page.goto(new URL(`../index.html#${seed}`, import.meta.url).href);
   await ready();
   act('玩; click and keys on reveal');
-  await key('玩').click();
+  await key('玩').tap();
   await ready();
   act('看 without dictionary');
   await page.evaluate(() => {
+    if (tour) throw Error('玩 did not enter play');
     if (Dictionary.words.size) throw Error('dictionary already here');
     if (ui.mode !== '看') dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE' }));
     burst();
@@ -125,7 +126,9 @@ async function exercise(page, seed, phone) {
   await check();
   await press('m');
   act('atlas edge');
-  await page.locator('#atlas').click({ position: { x: 1, y: 1 } });
+  await page.locator('#atlas').waitFor();
+  const bounds = await page.locator('#atlas').boundingBox();
+  await tap(Math.ceil(bounds.x + 4), Math.floor(width / 2));
   act('新 ×3 and R, Enter, Esc');
   await key('新').evaluate((e, seed) => {
     const random = Math.random;
@@ -149,7 +152,9 @@ for (const engine of [chromium, firefox]) {
         await exercise(page, seed, phone);
         console.log('ok', JSON.stringify(current));
       } catch (error) {
-        console.error(JSON.stringify(current), error);
+        const state = await page.evaluate(() => ({ play: !!document.querySelector('.foot'), mode: ui.mode,
+          card: !!ui.card, many: touch.many, error: document.querySelector('#wrong')?.textContent })).catch(() => null);
+        console.error(JSON.stringify(current), state, error);
         process.exitCode = 1;
       } finally { await page.close(); }
     }

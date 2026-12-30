@@ -382,7 +382,7 @@ const THINGS_ = `
   rose:蔷          qiáng wild_rose              ff7898 -          open:4@20..80
   mugwort:艾       ài    mugwort                88b888 -          open:3@14..76
   wormwood:蒿      hāo   wormwood               a0b080 -          open:4@-40..60,steppe:4@-40..60,loess:4@-40..60
-  sunflower:葵     kuí   sunflower              ffd030 -          open:3@14..56,loess:3@14..56
+  sunflower:葵     kuí   sunflower              ffd030 -
   cotton:棉        mián  cotton                 f0f0f0 -          open:1@40..90
   芸               yún   rue                    a      -          open:3@14..60
   茉               mò    jasmine                w      -          open:4@56..120
@@ -452,7 +452,7 @@ const THINGS_ = `
   粱               liáng sorghum                r      -          farm:5@0..60
   黍               shǔ   broomcorn_millet       a      -          farm:4@-10..50
   荞               qiáo  buckwheat              p      -          farm:4@-20..44
-  薯               shǔ   sweet_potato           v      -          farm:4@24..120
+  薯               shǔ   sweet_potato           v      -
   芋               yù    taro                   g      -          farm:4@56..130
   茄               qié   aubergine              v      -          farm:3@34..110
   椒               jiāo  pepper                 r      -          farm:3@40..110,under:3@40..110
@@ -608,44 +608,44 @@ const THINGS_ = `
   窝           wō     coop               n      blocks
   桅           wéi    mast               n      blocks
   // In the kitchen and at table.
-  锅               guō    wok                      k      blocks     kitchen
-  bowl:碗          wǎn    bowl                     e8e0d8 -          kitchen
+  锅               guō    wok                      k      blocks
+  bowl:碗          wǎn    bowl                     e8e0d8 -
   盘               pán    dish                     w      -          kitchen
   杯               bēi    cup                      w      -          kitchen
-  勺               sháo   ladle                    n      -          kitchen
+  勺               sháo   ladle                    n      -
   盆               pén    basin                    c      -          kitchen
   桶               tǒng   bucket                   n      -          kitchen,farm
-  knife:刀         dāo    knife                    d8e0e8 -          kitchen,weapons
-  蛋               dàn    eggs                     w      -          kitchen,market
-  肉               ròu    meat                     r      blocks     kitchen
-  饼               bǐng   flatbread                a      -          kitchen,market
-  糕               gāo    cake                     p      -          kitchen,market
+  knife:刀         dāo    knife                    d8e0e8 -
+  蛋               dàn    eggs                     w      -
+  肉               ròu    meat                     r      blocks
+  饼               bǐng   flatbread                a      -
+  糕               gāo    cake                     p      -
   盒               hé     small_box                a      -          kitchen,ladies
   盏               zhǎn   little_cup               w      -          kitchen,temple
   盅               zhōng  handleless_cup           b      -          kitchen
   瓯               ōu     tea_bowl                 c      -          kitchen
-  瓮               wèng   great_urn                n      blocks     kitchen,cellar
-  甑               zèng   rice_steamer             n      blocks     kitchen
-  釜               fǔ     cauldron                 k      blocks     kitchen
-  屉               tì     steamer_tray             y      -          kitchen
-  筛               shāi   sieve                    y      -          kitchen,farm
-  箅               bì     steaming_grid            y      -          kitchen
-  笊               zhào   wicker_ladle             y      -          kitchen
+  瓮               wèng   great_urn                n      blocks
+  甑               zèng   rice_steamer             n      blocks
+  釜               fǔ     cauldron                 k      blocks
+  屉               tì     steamer_tray             y      -
+  筛               shāi   sieve                    y      -
+  箅               bì     steaming_grid            y      -
+  笊               zhào   wicker_ladle             y      -
   帚               zhǒu   broom                    y      -          kitchen,temple
-  箕               jī     winnowing_basket         y      -          farm,kitchen
-  米               mǐ     rice                     w      -          kitchen,market
-  饭               fàn    cooked_rice              w      -          kitchen
-  粥               zhōu   porridge                 w      -          kitchen
-  羹               gēng   thick_soup               o      -          kitchen
-  馍               mó     steamed_bun              w      -          kitchen,market
-  粽               zòng   rice_dumplings_in_leaves g      -          kitchen,market
-  粑               bā     sticky_cake              p      -          market
-  馄               hún    wonton                   w      -          kitchen
-  腊               là     cured_meat               r      -          kitchen,cellar
-  脯               fǔ     jerky                    r      -          market,hunt
-  脍               kuài   sliced_raw_fish          p      -          kitchen
-  酱               jiàng  soybean_paste            n      blocks     cellar,market
-  腌               yān    pickles                  g      blocks     cellar
+  箕               jī     winnowing_basket         y      -
+  米               mǐ     rice                     w      -
+  饭               fàn    cooked_rice              w      -
+  粥               zhōu   porridge                 w      -
+  羹               gēng   thick_soup               o      -
+  馍               mó     steamed_bun              w      -
+  粽               zòng   rice_dumplings_in_leaves g      -
+  粑               bā     sticky_cake              p      -
+  馄               hún    wonton                   w      -
+  腊               là     cured_meat               r      -
+  脯               fǔ     jerky                    r      -
+  脍               kuài   sliced_raw_fish          p      -
+  酱               jiàng  soybean_paste            n      blocks
+  腌               yān    pickles                  g      blocks
   醪               láo    unstrained_wine          y      blocks     cellar
   醴               lǐ     sweet_wine               a      -          cellar,palace
   酎               zhòu   strong_wine              o      blocks     cellar
@@ -654,59 +654,59 @@ const THINGS_ = `
   柴               chái   firewood                 n      blocks     kitchen,hunt
   皿               mǐn    vessel                   w      -          kitchen
   煲               bāo    clay_pot                 n      blocks     kitchen
-  饽               bō     steamed_cake             y      -          kitchen,market
+  饽               bō     steamed_cake             y      -
   箪               dān    rice_basket              y      -          kitchen
   埕               chéng  wine_jar                 n      blocks     cellar
-  粿               guǒ    rice_cake                w      -          market
+  粿               guǒ    rice_cake                w      -
   // For the house, and to wear.
-  枕               zhěn   pillow                   c      -          ladies
-  镜               jìng   bronze_mirror            c      blocks     ladies
+  枕               zhěn   pillow                   c      -
+  镜               jìng   bronze_mirror            c      blocks
   梳               shū    comb                     n      -          ladies
   扇               shàn   fan                      p      -          ladies,market
-  衣               yī     clothes                  b      blocks     ladies
-  毯               tǎn    rug                      r      -          ladies,palace
-  帘               lián   door_curtain             b      -          ladies
-  幔               màn    hangings                 v      -          ladies,palace
-  帷               wéi    curtain                  r      -          palace
-  褥               rù     mattress                 r      -          ladies
+  衣               yī     clothes                  b      blocks
+  毯               tǎn    rug                      r      -
+  帘               lián   door_curtain             b      -
+  幔               màn    hangings                 v      -
+  帷               wéi    curtain                  r      -
+  褥               rù     mattress                 r      -
   几               jī     low_table                n      blocks     study,ladies
   榻               tà     couch                    n      blocks     ladies,study
   匣               xiá    casket                   a      -          ladies,tomb
   箧               qiè    travelling_case          n      blocks     study,ladies
   篦               bì     fine_comb                y      -          ladies
-  钗               chāi   hairpin                  a      -          ladies,jewels
+  钗               chāi   hairpin                  a      -
   簪               zān    jade_hairpin             g      -          ladies,jewels
-  镯               zhuó   bracelet                 g      -          jewels
+  镯               zhuó   bracelet                 g      -
   环               huán   ring                     c      -          jewels,tomb
   佩               pèi    girdle_pendant           g      -          jewels,tomb
   璎               yīng   bead_necklace            r      -          jewels
-  裙               qún    skirt                    p      -          ladies,market
-  袍               páo    robe                     b      -          ladies,palace
-  袖               xiù    sleeve                   v      -          ladies
-  襦               rú     short_jacket             o      -          ladies
-  裤               kù     trousers                 k      -          market
-  袜               wà     socks                    w      -          market
-  裘               qiú    fur_coat                 n      -          hunt,market
-  履               lǚ     cloth_shoes              r      -          ladies
+  裙               qún    skirt                    p      -
+  袍               páo    robe                     b      -
+  袖               xiù    sleeve                   v      -
+  襦               rú     short_jacket             o      -
+  裤               kù     trousers                 k      -
+  袜               wà     socks                    w      -
+  裘               qiú    fur_coat                 n      -
+  履               lǚ     cloth_shoes              r      -
   屐               jī     wooden_clogs             n      -          market
   笠               lì     rain_hat                 y      -          farm,boats
-  蓑               suō    straw_raincoat           y      -          farm,boats
-  绢               juàn   thin_silk                p      -          cloths
-  绫               líng   patterned_silk           c      -          cloths
-  缎               duàn   satin                    r      -          cloths
-  绡               xiāo   raw_silk                 w      -          cloths
-  纱               shā    gauze                    w      -          cloths
-  绒               róng   velvet                   v      -          cloths
-  绣               xiù    embroidery               r      -          cloths,ladies
-  帛               bó     silk_roll                a      -          cloths,palace,tomb
-  缯               zēng   heavy_silk               o      -          cloths
-  线               xiàn   thread                   r      -          cloths
-  针               zhēn   needle                   s      -          cloths
-  杼               zhù    weaver's_shuttle         n      -          cloths
-  纺               fǎng   spun_silk                w      -          cloths
+  蓑               suō    straw_raincoat           y      -
+  绢               juàn   thin_silk                p      -
+  绫               líng   patterned_silk           c      -
+  缎               duàn   satin                    r      -
+  绡               xiāo   raw_silk                 w      -
+  纱               shā    gauze                    w      -
+  绒               róng   velvet                   v      -
+  绣               xiù    embroidery               r      -
+  帛               bó     silk_roll                a      -
+  缯               zēng   heavy_silk               o      -
+  线               xiàn   thread                   r      -
+  针               zhēn   needle                   s      -
+  杼               zhù    weaver's_shuttle         n      -
+  纺               fǎng   spun_silk                w      -
   簟               diàn   fine_bamboo_mat          y      -          ladies
-  纨               wán    fine_white_silk          w      -          cloths,ladies
-  缇               tí     orange_silk              o      -          cloths
+  纨               wán    fine_white_silk          w      -
+  缇               tí     orange_silk              o      -
   // For the scholar.
   writing_brush:笔 bǐ     writing_brush            e0c0a0 -          study
   ink:墨           mò     ink_stick                505868 -          study
@@ -730,9 +730,9 @@ const THINGS_ = `
   // To play on.
   笛               dí     flute                    y      -          music
   琵               pí     pipa                     o      blocks     music
-  锣               luó    gong                     a      blocks     music
+  锣               luó    gong                     a      blocks
   drum:鼓          gǔ     drum                     e86850 blocks     music
-  铃               líng   hand_bell                a      -          music,temple
+  铃               líng   hand_bell                a      -
   箫               xiāo   end-blown_flute          y      -          music
   笙               shēng  mouth_organ              y      -          music
   瑟               sè     great_zither             n      blocks     music,tomb
@@ -740,63 +740,63 @@ const THINGS_ = `
   阮               ruǎn   moon_lute                o      -          music
   笳               jiā    reed_pipe                y      -          music
   唢               suǒ    shawm                    a      -          music
-  钹               bó     cymbals                  a      -          music,temple
+  钹               bó     cymbals                  a      -
   磬               qìng   stone_chime              c      blocks     music,temple,tomb
-  铎               duó    great_hand_bell          a      -          music,tomb
-  镛               yōng   great_bronze_bell        a      blocks     music,tomb
+  铎               duó    great_hand_bell          a      -
+  镛               yōng   great_bronze_bell        a      blocks
   // To fight with.
   弩               nǔ     crossbow                 n      -          weapons
   箭               jiàn   arrows                   s      -          weapons,hunt
-  spear:矛         máo    spear                    c0c8d0 -          weapons
-  halberd:戟       jǐ     halberd                  c0c8d0 -          weapons
+  spear:矛         máo    spear                    c0c8d0 -
+  halberd:戟       jǐ     halberd                  c0c8d0 -
   shield:盾        dùn    shield                   b08860 -          weapons
-  armour:甲        jiǎ    armour                   a8b0c0 -          weapons
-  helmet:盔        kuī    helmet                   b0b8c8 -          weapons
-  sword:剑         jiàn   sword                    d8e8f8 -          weapons
-  戈               gē     dagger-axe               s      -          weapons,tomb
-  枪               qiāng  long_spear               s      -          weapons
-  戚               qī     battle_axe               s      -          weapons,tomb
-  钺               yuè    great_axe                a      -          weapons,tomb
+  armour:甲        jiǎ    armour                   a8b0c0 -
+  helmet:盔        kuī    helmet                   b0b8c8 -
+  sword:剑         jiàn   sword                    d8e8f8 -
+  戈               gē     dagger-axe               s      -
+  枪               qiāng  long_spear               s      -
+  戚               qī     battle_axe               s      -
+  钺               yuè    great_axe                a      -
   棍               gùn    staff                    n      -          weapons
   棒               bàng   cudgel                   n      -          weapons
   杖               zhàng  walking_staff            n      -          temple,weapons
-  匕               bǐ     dagger                   s      -          weapons
+  匕               bǐ     dagger                   s      -
   鞘               qiào   scabbard                 k      -          weapons
-  锏               jiǎn   iron_mace                s      -          weapons
-  铠               kǎi    iron_mail                s      blocks     weapons
-  胄               zhòu   war_helm                 s      -          weapons,tomb
+  锏               jiǎn   iron_mace                s      -
+  铠               kǎi    iron_mail                s      blocks
+  胄               zhòu   war_helm                 s      -
   韬               tāo    bow-case                 n      -          weapons,hunt
-  弦               xián   bowstring                w      -          weapons
-  帜               zhì    pennant                  r      blocks     weapons
-  旌               jīng   feathered_banner         p      blocks     weapons,palace
-  麾               huī    commander's_flag         r      blocks     weapons
-  纛               dào    great_army_banner        r      blocks     weapons
+  弦               xián   bowstring                w      -
+  帜               zhì    pennant                  r      blocks
+  旌               jīng   feathered_banner         p      blocks
+  麾               huī    commander's_flag         r      blocks
+  纛               dào    great_army_banner        r      blocks
   // For fields and beasts.
-  锄               chú    hoe                      s      -          farm
-  镰               lián   sickle                   s      -          farm
-  耙               pá     rake                     n      -          farm
+  锄               chú    hoe                      s      -
+  镰               lián   sickle                   s      -
+  耙               pá     rake                     n      -
   篮               lán    basket                   a      -          farm,market
-  袋               dài    sack                     a      blocks     farm,cellar
-  plough:犁        lí     plough                   c09868 blocks     farm
+  袋               dài    sack                     a      blocks
+  plough:犁        lí     plough                   c09868 blocks
   耒               lěi    wooden_spade             n      -          farm
-  耜               sì     ploughshare              s      -          farm
-  锹               qiāo   shovel                   s      -          farm
-  镐               gǎo    pickaxe                  s      -          farm,mine
-  铲               chǎn   scraper                  s      -          farm,mine
+  耜               sì     ploughshare              s      -
+  锹               qiāo   shovel                   s      -
+  镐               gǎo    pickaxe                  s      -
+  铲               chǎn   scraper                  s      -
   箩               luó    grain_basket             y      blocks     farm,market
   畚               běn    earth_basket             y      -          farm,mine
   扁               biǎn   carrying_pole            n      -          farm
-  绳               shéng  rope                     y      -          farm,boats,tack
+  绳               shéng  rope                     y      -
   种               zhǒng  seed_corn                a      -          farm
-  秆               gǎn    straw                    y      blocks     farm,tack
-  糠               kāng   chaff                    y      -          farm,tack
+  秆               gǎn    straw                    y      blocks
+  糠               kāng   chaff                    y      -
   saddle:鞍        ān     saddle                   d08850 blocks     tack
   鞭               biān   whip                     n      -          tack
   缰               jiāng  bridle_rope              n      -          tack
   辔               pèi    reins                    n      -          tack
-  镫               dèng   stirrup                  s      -          tack
+  镫               dèng   stirrup                  s      -
   轭               è      yoke                     n      -          tack,carts
-  鞯               jiān   saddle_blanket           r      -          tack
+  鞯               jiān   saddle_blanket           r      -
   辕               yuán   cart_shaft               n      blocks     carts
   辐               fú     spokes                   n      -          carts
   毂               gǔ     hub                      k      -          carts
@@ -805,25 +805,25 @@ const THINGS_ = `
   轺               yáo    light_gig                n      blocks     carts
   笸               pǒ     flat_basket              y      -          farm
   戽               hù     water_scoop              n      -          farm
-  砻               lóng   rice_huller              n      blocks     farm
+  砻               lóng   rice_huller              n      blocks
   // For the river and the hunt.
-  net:网           wǎng   fishing_net              a8b8b8 -          boats
+  net:网           wǎng   fishing_net              a8b8b8 -
   creel:篓         lǒu    fish_basket              c8b078 -          boats
   oar:桨           jiǎng  oar                      c8a070 -          boats
-  缆               lǎn    mooring_rope             a      -          boats
-  锚               máo    anchor                   k      blocks     boats
+  缆               lǎn    mooring_rope             a      -
+  锚               máo    anchor                   k      blocks
   篙               gāo    punting_pole             y      -          boats
   舵               duò    rudder                   n      -          boats
   橹               lǔ     sculling_oar             n      -          boats
-  罾               zēng   lift_net                 w      blocks     boats
-  罟               gǔ     drag_net                 w      -          boats
+  罾               zēng   lift_net                 w      blocks
+  罟               gǔ     drag_net                 w      -
   笱               gǒu    fish_trap                y      -          boats
-  钩               gōu    hook                     s      -          boats
+  钩               gōu    hook                     s      -
   竿               gān    fishing_rod              y      -          boats
   篷               péng   boat_awning              n      blocks     boats
   hide:皮          pí     hide                     c8a078 blocks     hunt
   夹               jiā    snare                    s      -          hunt
-  罝               jū     hare_net                 w      -          hunt
+  罝               jū     hare_net                 w      -
   犄               jī     horns                    w      -          hunt
   革               gé     tanned_leather           n      blocks     hunt,tack
   艇               tǐng   light_boat               o      blocks     boats
@@ -839,21 +839,21 @@ const THINGS_ = `
   // In temples.
   incense:香       xiāng  incense                  f0b080 shines=2.5 temple
   candle:烛        zhú    candle                   ffe890 shines=4.5 temple
-  幡               fān    prayer_flag              r      blocks     temple
+  幡               fān    prayer_flag              r      blocks
   符               fú     talisman                 a      -          temple,alchemy
   钵               bō     alms_bowl                k      -          temple
   杵               chǔ    pestle                   a      -          temple,alchemy
-  铙               náo    great_cymbals            a      -          temple
+  铙               náo    great_cymbals            a      -
   偈               jì     hymn_board               n      -          temple
   舍               shè    relic_box                a      -          temple
   祭               jì     offerings                r      blocks     temple
   丹               dān    elixir                   r      -          alchemy
   medicine:药      yào    medicine                 88d888 blocks     alchemy
-  汞               gǒng   quicksilver              s      -          alchemy
+  汞               gǒng   quicksilver              s      -
   硫               liú    sulphur                  y      -          alchemy
   砒               pī     arsenic                  w      -          alchemy
-  矾               fán    alum                     w      -          alchemy
-  铅               qiān   lead                     k      -          alchemy,mine
+  矾               fán    alum                     w      -
+  铅               qiān   lead                     k      -
   硝               xiāo   saltpetre                w      -          alchemy,mine
   砭               biān   stone_needle             s      -          alchemy
   // Precious stones.
@@ -881,20 +881,20 @@ const THINGS_ = `
   笏               hù     court_tablet             w      -          palace
   帑               tǎng   treasure_of_state        a      blocks     palace
   贡               gòng   tribute                  r      blocks     palace
-  衮               gǔn    imperial_robe            a      -          palace
-  绶               shòu   seal_ribbon              r      -          palace
-  鼐               nài    greatest_tripod          g      blocks     palace,tomb
+  衮               gǔn    imperial_robe            a      -
+  绶               shòu   seal_ribbon              r      -
+  鼐               nài    greatest_tripod          g      blocks
   // What is laid with the dead: bronzes and jades.
   尊               zūn    wine_vase                g      blocks     tomb
-  彝               yí     sacrificial_bronze       g      blocks     tomb
+  彝               yí     sacrificial_bronze       g      blocks
   觚               gū     trumpet_goblet           g      -          tomb
   斝               jiǎ    three-legged_goblet      g      -          tomb
   卣               yǒu    wine_bucket              g      blocks     tomb
   罍               léi    great_wine_urn           g      blocks     tomb
-  簋               guǐ    food_tureen              g      -          tomb
+  簋               guǐ    food_tureen              g      -
   簠               fǔ     square_dish              g      -          tomb
   鬲               lì     hollow-legged_pot        n      -          tomb
-  甗               yǎn    bronze_steamer           g      blocks     tomb
+  甗               yǎn    bronze_steamer           g      blocks
   盉               hé     wine_kettle              g      -          tomb
   觥               gōng   beast-shaped_ewer        g      -          tomb
   瓿               bù     squat_jar                n      -          tomb
@@ -908,22 +908,22 @@ const THINGS_ = `
   琛               chēn   heirloom_treasure        a      -          tomb
   // Underground, and at the pit.
   orecart:矿       kuàng  heap_of_ore              c09078 blocks,ore mine
-  charcoal:炭      tàn    charcoal                 383840 blocks     mine
+  charcoal:炭      tàn    charcoal                 383840 blocks
   timber:材        cái    timber                   d0a068 blocks     mine
-  hammer:锤        chuí   hammer                   b8c0c8 -          mine
-  钻               zuàn   drill                    s      -          mine
+  hammer:锤        chuí   hammer                   b8c0c8 -
+  钻               zuàn   drill                    s      -
   楔               xiē    wedge                    n      -          mine
   // In the market.
   筐               kuāng  crate                    n      blocks     market,cellar
   伞               sǎn    paper_umbrella           r      blocks     market
-  鞋               xié    shoes                    r      -          market
-  帽               mào    hat                      k      -          market
-  糖               táng   sugar                    w      -          market
-  果               guǒ    fruit                    r      -          market
+  鞋               xié    shoes                    r      -
+  帽               mào    hat                      k      -
+  糖               táng   sugar                    w      -
+  果               guǒ    fruit                    r      -
   茗               míng   fine_tea                 g      -          market,study
   玩               wán    toy                      r      -          market
-  饴               yí     malt_sugar               a      -          market
-  钉               dīng   nails                    s      -          market
+  饴               yí     malt_sugar               a      -
+  钉               dīng   nails                    s      -
 `;
 
 // ------------------------------------------------------------ creatures

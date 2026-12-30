@@ -241,10 +241,10 @@ class Builder {
   yard(x, y, w, h, trade) {
     if (trade.pans) {
       for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) this.put(u, v, (u - x) % 4 === 3 || (v - y) % 3 === 2 ? 'soil' : 'saltpan');
-      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, 'salt');
+      for (let i = 0; i < 3; i++) this.set(x + 3 + 4 * i, y + 2, '筐');
     } else {
       this.fill(x, y, w, h, trade.ground ?? 'soil');
-      const lined = ['satin', 'paper', 'driedfish'];
+      const lined = ['筐', 'paper'];
       for (let v = 0; v < h; v += 2) {
         const thing = trade.yard[(v >> 1) % trade.yard.length];
         for (let u = 0; u < w; u++) if (lined.includes(thing) ? u % 6 !== 5 : u % 2 === 0) this.set(x + u, y + v, thing);
@@ -261,7 +261,7 @@ class Builder {
       this.put(u, v, bank ? (wet && (u - x) % 7 === 6 ? 'canal' : 'soil') : wet ? 'paddy' : 'field', grows ? crop : null);
     }
     if (this.random() < 0.6) this.live(this.among('farm'), x + this.upto(w), y + 1);
-    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', 'plough', '锄', '耙', '镰', '篮']));
+    if (this.random() < 0.35) this.set(x + (w >> 1), y + 1, this.pick(['scarecrow', '篮']));
   }
 
   pen(x, y, w, h, who, count) {

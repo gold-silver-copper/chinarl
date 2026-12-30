@@ -56,6 +56,20 @@ const askedOf = ({ noun, glyph }) => ({ text: noun.zh, at: Math.max([...noun.zh]
 
 // Every word that a character is in where it stands, the longest first, with
 // all that the dictionary has; the game's own meaning of one comes before.
+function provenance({ lot, condition, who }) {
+  const path = [];
+  function show(a) {
+    if (a.inputs) {
+      a.inputs.forEach(show);
+      path.push(...words(a.verb, 'deed'));
+    }
+    const e = lexicon[a.word];
+    path.push(...words(a.word, 'gear', e && noun(a.word, e.pinyin, e.en)), ' ');
+  }
+  show(lot);
+  const [x, y] = address(lot.at), here = world.place(x, y)[0];
+  return make('p', {}, ...path, '· ', ...words(here), ` (${x}, ${y}) · ${condition}`, ...(who ? [' · ', ...words(who)] : []));
+}
 function dictionaryOf({ text, at, noun }) {
   const found = Dictionary.around(text, at);
   if (noun && !found.some(f => f.zh === noun.zh)) found.unshift({ zh: noun.zh });
@@ -64,6 +78,7 @@ function dictionaryOf({ text, at, noun }) {
     if (own) all.sort((a, b) => (b.pinyin === own.pinyin) - (a.pinyin === own.pinyin));
     return make('section', {},
       box('head', ...words(zh, 'gear'), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
+      ...(own?.tale ? [provenance(own.tale)] : []),
       ...all.map(f => make('p', {}, make('i', { textContent: `${f.pinyin} ` }), [...f.meanings, ...f.rest].join(' · '))),
       ...(own || all.length ? [] : [make('p', { textContent: Dictionary.words.size ? 'not in the dictionary' : 'the dictionary is still coming' })]));
   });

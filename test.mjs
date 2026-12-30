@@ -8,7 +8,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ LEDGER, lexicon, goods, GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -457,4 +457,53 @@ test('the tour shows many different places', () => {
   for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
   for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
+});
+
+
+test('the workshop vocabulary is closed and every work has a name', () => {
+  for (const [verb, { makes }] of Object.entries(G.LEDGER.rules.steps)) {
+    assert.ok(G.Dictionary.find(verb).length, verb);
+    for (const step of makes) for (const word of [...step.in, step.out]) {
+      assert.ok(G.lexicon[word] || G.Dictionary.find(word).length, word);
+      assert.ok(G.goods[word] || G.LEDGER.rules.yields[word], word);
+    }
+  }
+});
+
+test('walk the trades', () => {
+  for (const w of worlds) {
+    const things = G.LEDGER.things(w), domains = {};
+    const read = ([x, y]) => w.tile(x, y);
+    for (const t of things) {
+      if (t.domain === 'other') continue;
+      assert.equal(t.glyph, read(t.at).on.zh);
+      assert.ok(t.word.includes(t.glyph), t.word);
+      const history = G.LEDGER.trace(w, t.id);
+      if (!history.steps.length) continue;
+      (domains[t.domain] ??= new Set()).add(t.word);
+      for (const { at, word } of history.materials) {
+        const { on, is } = read(at);
+        assert.ok([on?.zh, is.zh].some(c => G.LEDGER.rules.yields[word].includes(c)), `${word} at ${at}`);
+      }
+      for (const { at, do: verb } of history.steps) {
+        const { on, is } = read(at);
+        assert.ok([on?.zh, is.zh].some(c => G.LEDGER.rules.steps[verb].at.includes(c)), `${verb} at ${at}`);
+      }
+      for (const { path } of history.routes) for (const [j, [x, y]] of path.entries()) {
+        if (!j) continue;
+        const [u, v] = path[j - 1];
+        if (w.places.links.has(v * G.WIDE + u)) assert.deepEqual(w.places.links.get(v * G.WIDE + u), [x, y]);
+        else {
+          assert.ok(u === x || v === y);
+          for (let i = 0; i <= Math.abs(x - u) + Math.abs(y - v); i++) assert.ok(w.open('me', u + i * Math.sign(x - u), v + i * Math.sign(y - v)), `${t.word}: ${u},${v} to ${x},${y}`);
+        }
+      }
+    }
+    console.log(w.seed, 'made', ...Object.entries(domains).map(([d, set]) => `${d}: ${set.size}`));
+    for (const d of ['metal', 'food', 'cloth']) assert.ok(domains[d]?.size > 30, d);
+    for (const s of w.places.sites.filter(s => s.trade || ['tombs', 'monastery', 'fair', 'mine'].includes(s.kind))) {
+      const part = things.filter(t => w.history.has(t.id) && w.site(...t.at) === s);
+      console.log(w.seed, s.zh, s.trade ?? s.kind, s.gate.join(','), [...new Set(part.map(t => t.word))].join(' '));
+    }
+  }
 });

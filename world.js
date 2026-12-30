@@ -42,6 +42,7 @@ class World {
     const joined = this.joined(...city.gate);
     const starts = [...this.places.sites.filter(s => s.kind === 'village'), city].map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
+    livelihood(this);
     this.wild();
     // Whoever a wall or a tree was built upon is not there after all.
     this.leave(a => !this.open(a.who, a.x, a.y) || (a.x === x && a.y === y));
@@ -99,13 +100,19 @@ class World {
   }
 
   // Where feet can go from a tile, stairs and all.
-  joined(x, y) {
+  joined(x, y, back) {
     const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
     been[next[0]] = 1;
     for (const i of next) {
       const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
-      const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
-      for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
+      const visit = (a, b) => {
+        const j = b * WIDE + a;
+        if (been[j] || !this.open('me', a, b)) return;
+        been[j] = 1;
+        if (back) back[j] = i;
+        next.push(j);
+      };
+      if (!back || !way) for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
       if (way) visit(...way);
     }
     return been;
@@ -467,6 +474,10 @@ class World {
     if (roof) return { noun: KIND_OF[drawnAs(this.seed, roof, x, y)] ?? GROUND[roof], tone: 'plain' };
     const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
+    if (t.on?.word) {
+      const tale = this.history.get(y * WIDE + x), entry = lexicon[t.on.word];
+      return { glyph: t.on.zh, noun: { ...noun(entry.word, entry.pinyin, entry.en), tale }, tone: 'plain' };
+    }
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
     return { noun: t.on ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain' };
   }

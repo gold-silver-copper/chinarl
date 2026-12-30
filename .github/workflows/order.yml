@@ -1,0 +1,78 @@
+name: Order
+on:
+  push:
+    branches: [order-proof/**]
+permissions:
+  contents: read
+env:
+  SEEDS: 607664,59831,768332,431594,60421,444166,61123,889186,533519,222201,179986,943232,209245,922746,304430,554248,60108,440751,548814,321279,437358,679578,363066,140358
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      builds: ${{ steps.list.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: The scorer is a frozen one
+        run: git diff --exit-code bakeoff-judge-v1-drinks -- tools/judge ':!tools/judge/requests'
+      - run: for f in tools/order/*.mjs tools/order/*.js tools/order/rooms/*.js; do node --check "$f"; done
+      - id: list
+        run: echo "builds=$(jq -c 'to_entries | map({name:.key, root:.value.root, extra:(.value.extra | map("tools/" + .) | join(","))})' tools/order/expected.json)" >> "$GITHUB_OUTPUT"
+  measure:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        build: ${{ fromJSON(needs.plan.outputs.builds) }}
+    name: ${{ matrix.build.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          NAME: ${{ matrix.build.name }}
+          ROOT: ${{ matrix.build.root }}
+          EXTRA: ${{ matrix.build.extra }}
+        run: |
+          mkdir d main
+          git archive bakeoff-d-r2 | tar x -C d
+          git archive 4a491fc95453ef7f157b81b1decb7228c2040b8c | tar x -C main
+          node tools/order/order.mjs report --root "$ROOT" --extra "$EXTRA" --name "$NAME" --seeds "$SEEDS" --seed 1 --out "out/$NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order-${{ matrix.build.name }}
+          path: out
+  check:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: order-*
+          merge-multiple: true
+          path: got
+      - run: |
+          status=0
+          node tools/order/order.mjs check --out got > /dev/null || status=$?
+          cat got/found.md got/*/order.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order
+          path: got

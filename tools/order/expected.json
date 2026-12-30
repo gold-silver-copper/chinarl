@@ -1,0 +1,37 @@
+{
+  "main": {
+    "root": "main", "extra": ["judge/fakes/main.js"],
+    "why": "Things by the walls in any order, and yards laid out in rows. Inside: few loose, and no pattern beyond changing places. Outside: rows far beyond dealing.",
+    "says": [["inside", "loose", "hi", "<", 0.35], ["inside", "kinSwap", "mid", "<", 0.15], ["outside", "rowBeyond", "lo", ">", 0.1]]
+  },
+  "d": {
+    "root": "d", "extra": [],
+    "why": "Inside by the walls or furniture, whatever is there: few loose, no pattern beyond changing places, but a house has what belongs in it. Outside most are strewn and loose, more than on main.",
+    "says": [["inside", "loose", "hi", "<", 0.3], ["inside", "kinSwap", "mid", "<", 0.15], ["inside", "kinWorld", "lo", ">", 0.15], ["outside", "loose", "lo", ">", "main.hi"], ["outside", "loose", "mid", ">", 0.4]]
+  },
+  "dealt": {
+    "root": "d", "extra": ["order/kinds.js", "order/move.js", "order/dealt.js"],
+    "why": "D's things at random in the same places: worse than D in everything, but outside only a little, for much of that was random already.",
+    "says": [["inside", "loose", "lo", ">", "d.hi"], ["inside", "middle", "lo", ">", "d.hi"], ["inside", "hearth", "lo", ">", "d.hi"], ["outside", "loose", "mid", ">", "d.mid"], ["outside", "row", "hi", "<", "d.lo"], ["inside", "kinBeyond", "hi", "<", 0.05], ["outside", "kinBeyond", "hi", "<", 0.05]]
+  },
+  "walls": {
+    "root": "d", "extra": ["order/kinds.js", "order/move.js", "order/walls.js"],
+    "why": "D's things by walls, but anywhere: hardly any loose, and no pattern of any sort. It passes Loose and must not pass Pattern.",
+    "says": [["inside", "loose", "hi", "<", 0.15], ["outside", "loose", "hi", "<", 0.15], ["inside", "kinSwap", "hi", "<", 0.05], ["inside", "kinWorld", "hi", "<", 0.05], ["inside", "kinWorld", "hi", "<", "d.lo"]]
+  },
+  "sparse": {
+    "root": "d", "extra": ["order/kinds.js", "order/move.js", "order/sparse.js"],
+    "why": "Next to nothing, all by walls: nothing loose, and it is seen in how few things and words there are.",
+    "says": [["inside", "loose", "hi", "<", 0.05], ["inside", "things", "hi", "<", "d.mid*0.1"], ["inside", "words", "hi", "<", "d.mid*0.7"]]
+  },
+  "rooms": {
+    "root": "tools/order/rooms", "extra": [],
+    "why": "Set by hand: nothing loose, each thing with its own, clear ways.",
+    "says": [["inside", "loose", "hi", "<", 0.05], ["outside", "loose", "hi", "<", 0.1], ["inside", "kinSwap", "lo", ">", 0.3], ["inside", "kinWorld", "lo", ">", 0.5], ["outside", "rowBeyond", "lo", ">", 0.5], ["inside", "door", "hi", "<", 0.05], ["inside", "hearth", "hi", "<", 0.05]]
+  },
+  "rooms-dealt": {
+    "root": "tools/order/rooms", "extra": ["order/kinds.js", "order/move.js", "order/dealt.js"],
+    "why": "The same rooms in disorder: worse in all.",
+    "says": [["inside", "loose", "lo", ">", "rooms.hi"], ["outside", "loose", "lo", ">", 0.3], ["inside", "kinSwap", "hi", "<", 0.15], ["outside", "rowBeyond", "hi", "<", 0.1], ["inside", "door", "lo", ">", "rooms.hi"], ["inside", "middle", "lo", ">", "rooms.hi"]]
+  }
+}

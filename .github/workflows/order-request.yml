@@ -1,0 +1,40 @@
+name: Order of a build
+on:
+  push:
+    branches: [order-request/**]
+    paths: [tools/judge/requests/order.json]
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          R=tools/judge/requests/order.json
+          ref=$(jq -r .ref $R)
+          commit=$(git rev-parse --verify --quiet "origin/$ref^{commit}" || git rev-parse --verify "$ref^{commit}")
+          mkdir -p out build d main
+          git archive "$commit" | tar x -C build
+          git archive bakeoff-d-r2 | tar x -C d
+          git archive 4a491fc95453ef7f157b81b1decb7228c2040b8c | tar x -C main
+          echo "$ref is $commit, described by $(git rev-parse HEAD)" | tee out/what.txt
+          set -- --seeds "$(jq -r '.seeds | join(",")' $R)" --seed "$(jq -r '.roll // 1' $R)"
+          status=0
+          node tools/order/order.mjs report --root build --name build --extra "$(jq -r '.extra // [] | map("tools/" + .) | join(",")' $R)" --out out/build "$@" > /dev/null & a=$!
+          node tools/order/order.mjs report --root d --name bakeoff-d-r2 --out out/bakeoff-d-r2 "$@" > /dev/null & b=$!
+          node tools/order/order.mjs report --root main --name main --extra tools/judge/fakes/main.js --out out/main "$@" > /dev/null & c=$!
+          for job in $a $b $c; do wait $job || status=1; done
+          cat out/what.txt out/build/order.md out/bakeoff-d-r2/order.md out/main/order.md >> "$GITHUB_STEP_SUMMARY" || status=1
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: order-of-a-build
+          path: out

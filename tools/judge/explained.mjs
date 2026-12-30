@@ -128,9 +128,13 @@ export function draw(good, most, { shuffled }) {
   return picks;
 }
 
-// How much nearer things lie to where they could have been made, and that to
-// its land, than the same things dealt out again among the same tiles. A trace
-// made up afterwards to suit a thing put down by chance scores nothing.
+// How often a thing lies nearer to where it could have been made, and that to
+// its land, than the other goods about it would if they were the same thing:
+// 1 always, 0 as often as not. Goods are only held against goods within
+// `ABOUT` tiles, for a trace made up afterwards can be made up only where
+// there is some workshop to be found, and that alone looks like a cause when
+// the whole map is the measure.
+const ABOUT = 40;
 export function pull(map, good, checks, { shuffled }) {
   const { wide, deep } = map, size = wide * deep, far = new Map();
   const spread = from => {
@@ -145,17 +149,24 @@ export function pull(map, good, checks, { shuffled }) {
   }
   const things = good.filter(t => far.has(t.word) && t.at[1] < deep && Number.isFinite(far.get(t.word)[map.at(t.at)]));
   if (things.length < 30) return null;
-  const total = words => mean(things.map((t, k) => far.get(words[k])[map.at(t.at)])), words = things.map(t => t.word);
-  return 1 - total(words) / mean(Array.from({ length: 20 }, () => total(shuffled(words))));
+  const leads = shuffled(things).slice(0, 1500).map(t => {
+    const way = far.get(t.word), mine = way[map.at(t.at)];
+    let lead = 0, n = 0;
+    for (const o of things) if (o !== t && Math.abs(o.at[0] - t.at[0]) <= ABOUT && Math.abs(o.at[1] - t.at[1]) <= ABOUT) (n++, lead += Math.sign(way[map.at(o.at)] - mine));
+    return n ? lead / n : null;
+  }).filter(l => l !== null);
+  return leads.length < 30 ? null : mean(leads);
 }
 
 export function shares(checks, coverage) {
-  const by = new Map();
-  for (const [{ word }, c] of checks) by.has(word) ? by.get(word).push(c) : by.set(word, [c]);
-  const share = is => by.size ? coverage * mean([...by.values()].map(list => mean(list.map(c => +is(c))))) : 0;
+  const by = Map.groupBy(checks, ([t]) => t.word);
+  for (const [word, list] of by) by.set(word, list.map(([, c]) => c));
+  const over = (lists, is) => lists.length ? coverage * mean(lists.map(list => mean(list.map(c => +is(c))))) : 0, share = is => over([...by.values()], is);
+  // (What truly grew where it stands is the land's doing. The rest is the test.)
+  const wrought = [...by.values()].map(list => list.filter(c => c.made || c.carried || c.status !== 'verified')).filter(list => list.length);
   return {
     ...Object.fromEntries(['verified', 'partly', 'contradicted', 'unknown'].map(s => [s, share(c => c.status === s)])),
-    made: share(c => c.status === 'verified' && c.made), carried: share(c => c.status === 'verified' && c.carried),
+    wrought: over(wrought, c => c.status === 'verified'), carried: share(c => c.status === 'verified' && c.carried),
     behaviours: by.size ? new Set([...by.values()].flatMap(list => list.filter(c => ['verified', 'partly'].includes(c.status)).slice(0, 1).map(c => c.does))).size / by.size : 0,
   };
 }

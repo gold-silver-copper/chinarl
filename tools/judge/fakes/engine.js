@@ -1,6 +1,7 @@
 // The control: a small honest economy on main's land, after main.js. Goods are
 // made where there is a workshop, of what is had from the nearest land, and
-// carried on foot to the nearest places. It keeps what it did.
+// carried on foot to the nearest places. How much is made is the land's doing:
+// each place works what grows or lies near it. It keeps what it did.
 const CONTROL = {
   // glyph word reading name domain craft material source, then step@fixture>product
   recipes: `
@@ -21,7 +22,7 @@ const CONTROL = {
     酒 米酒 mǐjiǔ   rice_wine     food  brewer  稻谷 稻 酿@坛>米酒
     酱 酱   jiàng   bean_paste    food  paste   豆子 豆 酿@缸>酱
     腐 豆腐 dòufu   bean_curd     food  curd    豆子 豆 磨@磨>豆腐`,
-  runs: 6, goods: 9, reach: 30000,
+  runs: 20, goods: 9, near: 8000, reach: 30000,
   kept: new WeakMap(),
 
   // Reads the recipes, makes a thing of each product, and the rules of all.
@@ -45,13 +46,13 @@ const CONTROL = {
   xy: i => [i % WIDE, Math.floor(i / WIDE)],
   shows: (world, i) => { const t = world.thingAt(i); return t && !t.key.startsWith('made:') ? t.zh : null; },
   // Outward on foot from a tile until `found(j)`: { end, order, back }.
-  walk(world, from, found = () => false) {
+  walk(world, from, found = () => false, reach = this.reach) {
     const back = this.back ??= new Int32Array(WIDE * HIGH), order = [from];
     back.fill(-2);
     back[from] = -1;
     for (const i of order) {
       if (found(i)) return { end: i, order, back };
-      if (order.length > this.reach) break;
+      if (order.length > reach) break;
       const x = i % WIDE, y = (i - x) / WIDE;
       for (const [dx, dy] of WAYS) { const j = i + dy * WIDE + dx; if (x + dx >= 0 && x + dx < WIDE && y + dy >= 0 && y + dy < DEEP && back[j] === -2 && this.feet[j]) (back[j] = i, order.push(j)); }
     }
@@ -67,7 +68,7 @@ const CONTROL = {
   // The nearest thing of a word to walk to: [its tile, the way from it].
   nearest(world, from, word) {
     let at = -1;
-    const { end, back } = this.walk(world, from, i => { for (const d of [0, 1, -1, WIDE, -WIDE]) if (i + d !== from && this.shows(world, i + d) === word) return (at = i + d, true); return false; });
+    const { end, back } = this.walk(world, from, i => { for (const d of [0, 1, -1, WIDE, -WIDE]) if (i + d !== from && this.shows(world, i + d) === word) return (at = i + d, true); return false; }, this.near);
     return end < 0 ? null : [at, end === from ? [] : this.way(back, end)];
   },
   // How a recipe's thing comes to be at a workshop: a trace, but for its end.
@@ -109,10 +110,13 @@ const CONTROL = {
     for (let i = WIDE; i < WIDE * (DEEP - 1); i++) if (world.house[i] && world.thing[i] && [1, -1, WIDE, -WIDE].some(d => all[i + d])) (shops[world.thingAt(i).zh] ??= []).push(i);
     this.list.forEach((r, n) => {
       const fit = (shops[r.chain.at(-1)[1]] ?? []).map(i => [chance(world.seed, 900 + n, i), i]).sort((a, b) => a[0] - b[0]);
-      for (let k = 0, made = 0; k < fit.length && k < 3 * this.runs && made < this.runs; k++) {
-        const shop = fit[k][1], chain = this.chain(world, r, shop);
+      const done = new Set();
+      for (const [, shop] of fit) {
+        const where = this.sites[shop] ?? world.house[shop];
+        if (done.has(where) || done.size >= this.runs) continue;
+        const chain = this.chain(world, r, shop);
         if (!chain) continue;
-        made++;
+        done.add(where);
         this.carry(world, r, shop, chain, n);
       }
     });
@@ -128,6 +132,7 @@ const CONTROL = {
       if (!s || s === home) continue;
       if (!by.has(s)) { if (by.size === 2) continue; by.set(s, []); }
       by.get(s).push(i);
+      if (by.size === 2 && [...by.values()].every(tiles => tiles.length > 60)) break;
     }
     [near, ...by.values()].forEach((tiles, k) => {
       for (let m = 0; m < this.goods / 3 && tiles.length; m++) {

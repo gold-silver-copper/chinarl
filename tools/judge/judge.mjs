@@ -16,7 +16,7 @@ const list = text => (text ?? '').split(',').filter(Boolean), here = f => new UR
 const read = f => readFileSync(f, 'utf8'), json = f => JSON.parse(read(f)), table = f => { const [head, ...rows] = read(f).replace(/\r/g, '').trim().split('\n').map(l => l.split('\t')); return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]]))); };
 
 // What each score must reach. README.md says why.
-const BARS = { verified: 0.5, contradicted: 0.05, pull: 0.05, things: 100, readable: 0.5, places: 8, apart: 0.05, behaviours: 0.25, right: 0.9, slower: 3, heavier: 3 };
+const BARS = { verified: 0.5, wrought: 0.5, contradicted: 0.05, pull: 0.05, things: 100, readable: 0.5, places: 8, apart: 0.05, behaviours: 0.25, right: 0.9, slower: 3, heavier: 3 };
 
 // The rule of main's own tests: a way on foot to every gate; more than twenty
 // tiles of nearly every place, and of the chief one, can be stood on.
@@ -106,11 +106,11 @@ function passes({ disqualified, explained: e, readable: r, different: d, true: t
   const reader = reviewed?.readable ?? r?.proxy;
   return {
     qualified: !disqualified.length,
-    explained: !!e && e.verified.lo >= BARS.verified && e.contradicted.hi <= BARS.contradicted && e.pull.lo >= BARS.pull && Math.min(...e.scored) >= BARS.things,
+    explained: !!e && e.verified.lo >= BARS.verified && e.wrought.lo >= BARS.wrought && e.contradicted.hi <= BARS.contradicted && e.pull.lo >= BARS.pull && Math.min(...e.scored) >= BARS.things,
     readable: !!r && reader.lo >= BARS.readable && Math.min(...r.speaking) >= BARS.places,
-    different: !!d && Math.min(d.what.lo, d.where.lo, d.why.lo) >= BARS.apart && d.behaviours.lo >= BARS.behaviours,
+    different: !!d && Math.min(d.what.lo, d.why.lo) >= BARS.apart && d.behaviours.lo >= BARS.behaviours,
     // (Only a person can say that a word is right for the period.)
-    true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && !reviewed.true.notRules.length : 'to be reviewed',
+    true: !t || t.unattested.length ? false : reviewed?.true ? reviewed.true.read === reviewed.true.rows && reviewed.true.right.lo >= BARS.right && !reviewed.true.notRules.length && !reviewed.true.notPeriod.length : 'to be reviewed',
     small: s.fault ? false : s.slower ? s.slower.hi <= BARS.slower && s.heavier.hi <= BARS.heavier : 'not measured',
   };
 }
@@ -119,9 +119,9 @@ const n = v => Number.isFinite(v) ? v.toFixed(2) : '?', span = i => i ? `${n(i.m
 function write(out, report) {
   const { explained: e, readable: r, different: d, true: t, small: s, passes: p, reviewed } = report, rows = [
     ['Disqualified', said(p.qualified), report.disqualified.length ? `${report.disqualified.length}: ${report.disqualified.slice(0, 8).join('; ')}` : 'no'],
-    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified and made ${n(e.made.mid)}, and carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
+    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified of what did not grow where it stands ${span(e.wrought)}, carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
     ['Readable', said(p.readable), r && `${reviewed?.readable ? `reader ${span(reviewed.readable)}; ` : ''}PROXY ${span(r.proxy)}, chance 0.25; ${Math.min(...r.speaking)} places or more with things`],
-    ['Different', said(p.different), d && `what ${span(d.what)}, where ${span(d.where)}, why ${span(d.why)}; behaviours a word ${span(d.behaviours)}`],
+    ['Different', said(p.different), d && `beyond chance: what ${span(d.what)}, why ${span(d.why)}, where ${span(d.where)}; plain distance ${span(d.apart)}; origins a word ${span(d.behaviours)}`],
     ['True', said(p.true), t && `${t.words} words scored, unattested ${t.unattested.length}; ${t.notInEvidence.length} in the dictionary but not in the evidence: ${t.notInEvidence.slice(0, 60).join(' ')}${reviewed?.true ? `; right ${span(reviewed.true.right)}, wrong rules ${reviewed.true.notRules.length}: ${reviewed.true.notRules.slice(0, 5).join('; ')}, of the period ${span(reviewed.true.period)}, read ${reviewed.true.read} of ${reviewed.true.rows}, not of the period: ${reviewed.true.notPeriod.join(' ')}` : ''}`],
     ['Small', said(p.small), `code ${s.codeLines} lines ${s.codeBytes} bytes, data ${s.dataLines} lines ${s.dataBytes} bytes${s.fault ? `; ${s.fault}` : ''}${s.ms ? `; ${s.timed} worlds timed, each ${s.ms.median.toFixed(0)} ms (p95 ${s.ms.p95.toFixed(0)}), ${span(s.slower)} of main; heap ${s.mb.median.toFixed(1)} MB (p95 ${s.mb.p95.toFixed(1)}), ${span(s.heavier)} of main` : ''}`],
   ];

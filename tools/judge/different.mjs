@@ -1,6 +1,6 @@
 // Different: what two worlds have, where, and why, against the same things
 // dealt out between the two by chance.
-import { interval, mean } from './load.mjs';
+import { averaged, interval, mean } from './load.mjs';
 import { placeAt } from './explained.mjs';
 
 const WILD = 50;
@@ -18,7 +18,7 @@ export function facts(good, checks, places) {
   // (A cause that the map denies is no cause.)
   for (const [t, c] of checks) if (['verified', 'partly'].includes(c.status)) {
     const from = c.last?.at ?? t.at, far = Math.abs(from[0] - t.at[0]) + Math.abs(from[1] - t.at[1]);
-    why.add(`${t.word}|${c.does}|${placeAt(places, ...from)?.kind ?? 'wild'}|${far < 4 ? 'here' : far < 40 ? 'near' : far < 120 ? 'far' : 'very far'}#${placeAt(places, ...t.at)?.id ?? 'wild'}`);
+    why.add(`${t.word}|${c.does}|${far < 4 ? 'here' : far < 40 ? 'near' : far < 120 ? 'far' : 'very far'}#${placeAt(places, ...t.at)?.id ?? 'wild'}`);
   }
   return { what, where, why: [...why].map(w => w.split('#')[0]) };
 }
@@ -41,9 +41,11 @@ function beyond(a, b, { shuffled }) {
 export function different(worlds, random) {
   const out = {};
   for (const part of ['what', 'where', 'why']) {
+    // (Less than 0 is more alike than chance, as when every world has one of each.)
     const pairs = worlds.map((a, i) => worlds.map((b, j) => i < j ? beyond(a.facts[part], b.facts[part], random) : 0));
     out[part] = interval(worlds.length, some => some.length < 2 ? NaN : mean(some.flatMap((i, k) => some.slice(k + 1).map(j => pairs[i][j]))));
   }
+  out.apart = averaged(worlds.map((a, i) => mean(worlds.filter((_, j) => j !== i).map(b => a.facts.what.length + b.facts.what.length ? apart(a.facts.what, b.facts.what) : 0))));
   out.behaviours = interval(worlds.length, some => mean(some.map(i => worlds[i].shares.behaviours)));
   return out;
 }

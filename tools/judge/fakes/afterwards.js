@@ -1,5 +1,6 @@
 // Goods put down anywhere, and then a true field, workshop and road found for
 // each: every claim is right, and none of it is why the thing is there.
+CONTROL.near = CONTROL.reach;
 CONTROL.settle = function (world) {
   this.kept.set(world, new Map());
   this.clear(world);

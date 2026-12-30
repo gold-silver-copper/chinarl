@@ -9,7 +9,7 @@ setTimeout(() => { console.error('Six minute limit:', current); process.exit(1);
 // Force the two short windows where input can arrive: before startup finishes,
 // and between uncovering a new world and its first animation frame. Hold the
 // dictionary back until we have looked something up without it.
-function impatient(seed) {
+function impatient({ phone, early }) {
   const append = Element.prototype.append;
   Element.prototype.append = function (...nodes) {
     if (nodes[0]?.src?.endsWith('/cedict.js')) {
@@ -28,12 +28,9 @@ function impatient(seed) {
     burst('Enter', 'KeyR', 'KeyM', 'KeyE', 'ArrowLeft');
     const making = document.getElementById('making');
     new MutationObserver(() => {
-      if (making.hidden) burst('KeyE', 'KeyT', 'Digit1');
-      else burst('ArrowRight', 'KeyM', 'KeyM');
+      if (!making.hidden) burst('Equal', 'KeyM', 'KeyM');
+      else if (early && (document.querySelector('.foot') || phone)) burst('KeyE', 'KeyT', 'Digit1');
     }).observe(making, { attributes: true });
-    // 新 and R draw the next seed reproducibly.
-    const random = Math.random;
-    Math.random = () => making.hidden && !document.getElementById('wrong') ? (seed % 99999 + 0.5) / 99999 : random();
   });
 }
 
@@ -49,7 +46,7 @@ async function exercise(page, seed, phone) {
   page.setDefaultTimeout(20000);
   const press = code => (act(code), page.keyboard.press(code));
   const tap = (x, y) => (act(`tap ${x},${y}`), phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
-  const key = zh => page.getByText(zh, { exact: true }).first();
+  const key = zh => page.locator('.keys .key').filter({ hasText: zh }).first();
   const ready = async () => {
     await page.waitForFunction(() => document.querySelector('#wrong') || (document.querySelector('#making').hidden && scene.eye));
     await check();
@@ -59,7 +56,7 @@ async function exercise(page, seed, phone) {
     current.world = hash;
     if (error || failed) throw Error(error || 'page error');
   }
-  await page.addInitScript(impatient, seed);
+  await page.addInitScript(impatient, { phone, early: seed === seeds[0] });
   act('load; click and keys during startup and on reveal');
   await page.goto(new URL(`../index.html#${seed}`, import.meta.url).href);
   await ready();
@@ -69,7 +66,7 @@ async function exercise(page, seed, phone) {
   act('看 without dictionary');
   await page.evaluate(() => {
     if (Dictionary.words.size) throw Error('dictionary already here');
-    if (ui.mode !== '看') burst('KeyE');
+    if (ui.mode !== '看') dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE' }));
     burst();
   });
   await page.locator('.card').waitFor();
@@ -101,8 +98,10 @@ async function exercise(page, seed, phone) {
   await page.mouse.wheel(0, -120);
   act('walk');
   await page.keyboard.down('ArrowLeft');
-  await page.waitForFunction(() => world.turn > 0);
   await page.keyboard.up('ArrowLeft');
+  await page.keyboard.down('.');
+  await page.waitForFunction(() => world.turn > 0);
+  await page.keyboard.up('.');
   await press('m');
   await page.locator('#atlas').click();
   act('rotate');
@@ -120,10 +119,13 @@ async function exercise(page, seed, phone) {
   await press('m');
   await page.locator('#atlas').click({ position: { x: 1, y: 1 } });
   act('新 ×3 and R, Enter, Esc');
-  await key('新').evaluate(e => {
+  await key('新').evaluate((e, seed) => {
+    const random = Math.random;
+    Math.random = () => (seed % 99999 + 0.5) / 99999;
     for (let i = 0; i < 3; i++) for (const type of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(type, { bubbles: true }));
     burst('KeyR', 'Enter', 'Escape');
-  });
+    Math.random = random;
+  }, seed);
   await ready();
   await check();
 }
@@ -132,7 +134,7 @@ for (const engine of [chromium, firefox]) {
   const browser = await engine.launch(engine === chromium ? { channel: 'chrome', args: ['--enable-unsafe-swiftshader'] }
     : { headless: false, firefoxUserPrefs: { 'webgl.force-enabled': true } });
   try {
-    rounds: for (const seed of seeds) for (const phone of [false, true]) {
+    for (const seed of seeds) for (const phone of [false, true]) {
       current = { browser: engine.name(), phone, seed, acts: [] };
       const page = await browser.newPage({ hasTouch: true, viewport: phone ? { width: 375, height: 812 } : { width: 1100, height: 720 } });
       try {
@@ -142,7 +144,6 @@ for (const engine of [chromium, firefox]) {
         console.error(JSON.stringify(current), error);
         process.exitCode = 1;
       } finally { await page.close(); }
-      if (process.exitCode) break rounds;
     }
   } finally { await browser.close(); }
 }

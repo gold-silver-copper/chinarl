@@ -175,7 +175,7 @@ const SITES = {
         if (t.thing || t.house) return;
         const c = chance(p.world.seed, 60, x, y);
         if (t.ground === 'plaza' && market(x, y)) {
-          if (dx % 3 === 0 && dy % 3 === 0) { if (p.random() < 0.55) p.ware(x, y); else p.set(x, y, p.pick(['stall', 'stall', 'medicine', 'book', 'porcelain', 'creel', 'tea', 'scales', 'painting', 'pottery', '伞', '扇', '筐', '珠', '笼', '瓶', ...STOCK.market])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
+          if (dx % 3 === 0 && dy % 3 === 0) { if (p.random() < 0.55) p.ware(x, y); else p.set(x, y, p.pick(['stall', 'stall', 'medicine', 'book', 'porcelain', 'creel', 'scales', 'painting', 'pottery', '伞', '扇', '筐', '珠', '笼', '瓶', ...STOCK.market])); if (c < 0.8) p.live(p.among('market'), x, y - 1); }
         } else if (t.ground === 'plaza' && c < 0.13) p.set(x, y, p.pick(['pagodaTree', 'willow', 'osmanthus', 'cherry', 'maple']));
         else if (t.ground === 'street' && (Math.abs(dx) === 1) !== (Math.abs(dy) === 1) && (dx + dy) % 9 === 0) p.set(x, y, 'lantern');
         else if (t.ground === 'water' && c < 0.05) p.stand(x, y, 'boat');
@@ -573,7 +573,7 @@ const SITES = {
         p.fill(u, v, 2, 2, 'soil', 'tent');
         p.live('bandit', u + (u < mid ? 3 : -1), v + 1);
       }
-      for (const [u, v, thing] of [[mid - 3, y + 12, 'wine'], [mid + 3, y + 13, 'chest'], [mid + 2, y + 15, 'chest'], [mid - 2, y + 20, 'banner'], [mid + 3, y + 20, 'banner'], [mid - 3, y + 15, 'bones']]) p.stand(u, v, thing);
+      for (const [u, v, thing] of [[mid - 3, y + 12, '桶'], [mid + 3, y + 13, 'chest'], [mid + 2, y + 15, 'chest'], [mid - 2, y + 20, 'banner'], [mid + 3, y + 20, 'banner'], [mid - 3, y + 15, 'bones']]) p.stand(u, v, thing);
       for (const [u, v] of [[mid - 1, y + 14], [mid + 1, y + 12], [mid - 2, y + 11]]) p.live('bandit', u, v);
     },
   },
@@ -691,8 +691,8 @@ const SITES = {
         const way = dx === 0 || dy === 0, row = Math.floor(r) % 3;
         p.put(u, v, way ? 'steps' : row ? 'slope' : 'balk', !way && row === 1 ? 'tea' : null);
       });
-      p.raise({ kind: 'teahouse', x: mx - 4, y: my - 4, w: 9, h: 6 });
-      p.arrange(mx, my, '篮 -2 3, 箩 2 3, 茗 -3 2');
+      p.raise({ kind: 'roastery', x: mx - 4, y: my - 4, w: 9, h: 6 });
+      p.arrange(mx, my, '篮 -2 3, 箩 2 3, plantation -3 2');
       p.crowd(['farmer', '妞', 'woman', '佣', 'child', '挑', '贩'], mx - 6, my + 3, 13, 5);
     },
   },
@@ -752,7 +752,7 @@ const SITES = {
       const { mx, y } = site;
       p.each(site, (u, v, dx, dy) => { const lane = dx === 0 || dy % 3 === 0; p.put(u, v, lane ? 'balk' : 'field', !lane && p.random() < 0.9 ? '葡' : null); });
       p.fill(mx - 7, y, 15, 8, 'soil');
-      p.raise({ kind: 'brewery', x: mx - 5, y: y + 1, w: 11, h: 6, has: ['vat', 'vat', 'wine', 'vat', '桶', '桶'] });
+      p.raise({ kind: 'brewery', x: mx - 5, y: y + 1, w: 11, h: 6, has: ['篮', '筐', '桶', '桶'] });
       for (const [thing, a] of [['篮', -6], ['筐', 6], ['桶', -7]]) p.set(mx + a, y + 7, thing);
       gather(p, mx, y + 10, 5, 'farmer', '佣', '妞', 'child', 'merchant', 'donkey');
     },
@@ -951,7 +951,7 @@ const SITES = {
       const { x, y, w, h, mx, my } = site;
       site.gate = [mx, y + h];
       p.fill(x, y, w, h, 'soil');
-      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', 'table', 'teapot', 'wine', 'bed', '筐', 'bed', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
+      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', 'table', 'teapot', 'bed', '筐', 'bed', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
       p.set(mx, my, 'well');
       p.arrange(mx, my, 'trough 3 0, hay -4 1, 筐 5 -2, 筐 -5 -2, fire -2 -2');
       for (let i = 0; i < 6; i++) p.live('camel', mx - 5 + p.upto(11), my - 2 + p.upto(5));

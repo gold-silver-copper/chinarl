@@ -8,14 +8,6 @@ const TRADES = {
     goods: 'porcelain', suits: e => e.clay * 0.1 + 1, crops: ['wheat', 'greens', 'beans'], yard: ['clayware', 'kiln', 'pottery', 'clayware'], ground: 'clay', who: ['potter', 'potter'],
     works: ['pottery', 'chinashop'],
   },
-  wine: {
-    goods: 'wine', suits: e => e.warm > 0.3 ? 1.5 : 0.5, crops: ['rice', 'millet', 'rice'], yard: ['vat', 'yeast', 'vat'], who: ['brewer', 'brewer'],
-    works: ['brewery', 'inn', 'inn'],
-  },
-  tea: {
-    goods: 'tea', suits: e => (e.high ? 1.5 : 0) + (e.warm > 0.45 ? 1.4 : 0), crops: ['tea', 'tea', 'tea'], yard: ['tea', 'creel', 'tea'], who: ['woman', 'farmer'],
-    works: ['teahouse', 'roastery'],
-  },
   paper: {
     goods: 'paper', suits: e => e.bamboo * 0.1 + 0.8, crops: ['hemp', 'hemp', 'bamboo'], yard: ['paper', 'pulp', 'paper'], who: ['scholar', 'weaver'],
     works: ['papermill', 'inkshop', 'school'],
@@ -34,7 +26,7 @@ const TRADES = {
   },
 };
 
-// The villages that live by cloth, metal or food have no list of goods: the
+// The villages that live by cloth, metal, food or drinks have no list of goods: the
 // land they are on, their houses and their tools are here (matter.js), and
 // what comes of them is made by the world (engine.js).
 for (const [name, suits, crops, works, who, pens, yard] of rows(LIVINGS_)) {
@@ -103,11 +95,11 @@ function planting({ cold, dry, warm }, trade, random) {
 // The houses, a line each: the roofs it may have, the sign it has out, the
 // stores it is filled from (catalogue.js), the towns that have one (or more:
 // `*2`), who may be in, and what always is, its two chief things first. What
-// a house has of cloth, metal and food is not here: it is made (matter.js).
+// a house has of cloth, metal, food and drinks is not here: it is made (matter.js).
 const HOUSES = Object.fromEntries(rows(`
   home        tiles,thatch,thatch -         kitchen,ladies -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse bed,table,柜,椅,chest,篮,bench,盆,杯
   manor       tiles               -         study,ladies   city*2                      scholar,woman,仆,婢,孕,娘              bed,screen,椅,瓶,book,柜,zither,扇
-  inn         tiles               wine      kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,wine,table,bench,wine,bed
+  inn         tiles               tavern    kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,table,bench,bed
   smithy      tiles               -         -              city,village,town,fort      smith                              -
   foundry     tiles               -         -              city,town                   smith                              -
   shop        tiles               -         market         city*2,village              merchant,woman                     shelf,scales,table,teapot
@@ -123,15 +115,15 @@ const HOUSES = Object.fromEntries(rows(`
   armory      gilded              -         weapons        -                           disciple                           chest
   cells       gilded              -         temple         -                           monk                               bed,bed,mat,mat,book
   library     gilded              -         study          -                           monk                               scripture,scripture,scripture,book,table
-  den         thatch              -         weapons,cellar -                           bandit,bandit                      bed,wine,wine,chest,table
+  den         thatch              -         weapons,cellar -                           bandit,bandit                      bed,chest,table
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       -
   reelery     tiles,thatch        -         -              -                           weaver                             wheel
   dyeworks    tiles,thatch        -         -              city                        dyer                               -
   pottery     tiles,thatch        -         -              city,town                   potter                             wheel,clayware,clayware,pottery
   chinashop   tiles               porcelain -              city                        merchant                           porcelain,porcelain,pottery,table,porcelain
-  brewery     tiles,thatch        wine      cellar         city,town                   brewer                             vat,vat,wine,vat
-  teahouse    tiles               tea       music          city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,teapot,bench,zither
-  roastery    tiles,thatch        -         -              -                           farmer                             tea,tea,creel
+  brewery     tiles,thatch        brewery   cellar         city,town                   brewer                             桶,桶
+  teahouse    tiles               teahouse  music          city*2,village,town         elder,merchant,scholar             table,bench,table,bench,zither
+  roastery    tiles,thatch        -         -              -                           farmer                             creel,creel
   papermill   tiles,thatch        -         -              -                           farmer                             pulp,pulp,paper,paper
   inkshop     tiles               ink       -              city                        scholar                            ink,inkstone,writing_brush,paper,painting,table
   armoury     tiles               -         weapons        city                        smith                              shield
@@ -158,8 +150,8 @@ const HOUSES = Object.fromEntries(rows(`
   bank        tiles               -         -              city                        账                                  算,柜,scales,table
   pawnshop    tiles               -         jewels,ladies  city,town                   账,beggar                           柜,瓶
   instruments tiles               琵         music          city                        乐                                  琵,笛,zither,drum
-  brothel     tiles               lantern   -              city                        舞,乐,scholar                        琵,wine,screen,bed
-  gambling    tiles               lantern   -              city,harbour                swordsman,贩,beggar                 table,bench,wine,table
+  brothel     tiles               lantern   -              city                        舞,乐,scholar                        琵,screen,bed
+  gambling    tiles               lantern   -              city,harbour                swordsman,贩,beggar                 table,bench,table
   bathhouse   tiles               桶         -              city                        elder,仆                            盆,桶,bench,盆
   boxing      tiles               -         -              city,village                拳,disciple,disciple                drum
   yamen       tiles               drum      -              city,town                   官,吏,捕                              table,鞭,drum,screen,book
@@ -180,7 +172,7 @@ const HOUSES = Object.fromEntries(rows(`
   cookhouse   tiles               -         kitchen        city,fort                   cook                               篮,盘,杯
   starroom    tiles               -         -              -                           scholar,daoist                     仪,尺,book,painting,仪
   ancestors   tiles               -         temple         city,village,town           耆,elder                            candle,incense,screen
-  cellar      tiles,thatch        -         cellar         city,village                brewer                             vat
+  cellar      tiles,thatch        cellar    cellar         city,village                brewer                             桶
   grocer      tiles               -         market,kitchen city,village,town           贾,厮                                shelf,scales
   armourer    tiles               shield    weapons        city                        smith,卫                            shelf
   saddler     tiles,thatch        saddle    tack           city,village,town           工,horse                            hide
@@ -191,7 +183,7 @@ const HOUSES = Object.fromEntries(rows(`
   furrier     tiles,thatch        -         hunt           city,town                   hunter,贾                           hide,hide
   printer     tiles               paper     study          city,town                   工,scholar                          ink,paper,shelf
   musichall   tiles               drum      music          city,town                   乐,舞,actor                          screen,drum
-  dicehouse   tiles,thatch        wine      games          city,village,town           贩,俗,beggar                         table,wine,bench
+  dicehouse   tiles,thatch        wineshop  games          city,village,town           贩,俗,beggar                         table,bench
   apothecary  tiles               medicine  alchemy        city,village,town           healer,掌                           medicine,shelf
   tacklehouse tiles,thatch        -         boats          -                           fisher                             boat
   bower       tiles               -         ladies         city                        妾,婢                                screen,bed

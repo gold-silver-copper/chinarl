@@ -1,9 +1,9 @@
 // Matter: what the land gives, how one thing becomes another, and the words
 // for what comes of it. This is all that the world knows of cloth, metal,
-// food and drinks, and all of it is data: engine.js reads it and knows no trade by name.
+// food and drinks. The engine reads the data and knows no trade by name.
 // The words and what is true of them are from the evidence of the bake-off
-// (words.tsv, processes.tsv); the steps marked there as general knowledge, and
-// those added here for tools of wood, stone and clay, are no more than that.
+// (words.tsv, processes.tsv). Additional processes are general knowledge.
+// Raw materials not in the packs use CC-CEDICT, including 雄黄 (115111).
 
 // The words of cloth, metal, food and drinks that the world can make, from the
 // evidence: word, reading, domain, what is true of it, the character it is
@@ -500,6 +500,7 @@ const WORDS_ = `
   麦饭 màifàn food form=cooked-grain;ingredient=wheat 饭 fàn o coarse_meal_of_boiled_cracked_wheat
   米粥 mǐzhōu food form=porridge;ingredient=rice;method=boiled 粥 zhōu o congee
   陈醋 chéncù food form=condiment;method=fermented;seasoning=sour;keeping=aged 醋 cù o mature_vinegar
+  雄黄 xiónghuáng other form=mineral 雄 xióng r realgar
   酥油 sūyóu food form=fat;ingredient=milk 酥 sū o butter
   杵臼 chǔjiù food form=tool 杵 chǔ n mortar_and_pestle
   爵 jué drinks form=vessel;alloy=bronze 爵 jué c ancient_three-legged_bronze_wine_cup
@@ -616,6 +617,21 @@ const VERBS_ = `
   熏 灶
   渍 罐子
   切 菜刀,砧板
+  建 *
+  锤 铁锤,铁砧
+  搅 瓮
+  调 汤瓶
+  酿制 酒瓮 method=fermented
+  发酵 酒瓮 method=fermented
+  藏 酒瓮 keeping=aged
+  蒸馏 甑 method=distilled
+  浸 酒壶 method=infused
+  焙 茶焙
+  压 茶焙 method=pressed
+  窨 茶焙
+  碾 碾子
+  沏 汤瓶,茶筅
+  擂 杵臼
 `;
 
 // What the land gives, and where it is had from: things of the catalogue,
@@ -647,7 +663,12 @@ const YIELDS_ = `
   岩盐 salt
   卤水 _saltpan
   冰 _glacier
-  酒 wine,vat
+  水 _spring,_brook
+  竹 bamboo,篁
+  茶 tea
+  茉莉 茉
+  菊花 chrysanthemum
+  雄黄 realgar
   蜂蜜 hive
   黄蜡 hive
   稻谷 rice,粳,籼
@@ -817,7 +838,8 @@ const RECIPES_ = `
   磨 糯米 糯米粉
   磨 白米 米粉
   磨 绿豆 粉皮
-  磨 黄豆+盐卤 豆腐脑 +豆渣
+  磨 黄豆+水 豆浆 +豆渣
+  煮 豆浆+盐卤 !豆腐脑
   榨 豆腐脑 豆腐
   榨 豆腐 豆腐干
   榨 菜籽 菜油
@@ -840,7 +862,7 @@ const RECIPES_ = `
   煮 牛乳|羊奶|马奶 酪
   煮 猪肉 白肉,肉汤,猪油 +油渣
   煮 鸡肉 鸡汤
-  煮 黄豆 豆腐皮
+  煮 豆浆 !豆腐皮
   蒸 面团 蒸饼
   蒸 面团+肉馅 馒头,包子
   蒸 糯米 糍粑
@@ -857,14 +879,14 @@ const RECIPES_ = `
   腌 鱼肉+饭 鱼鲊
   腌 黄瓜+豆酱 酱瓜
   腌 萝卜+豆酱 酱菜
-  腌 豆腐+@salt 腐乳
+  腌 豆腐+@salt+黄酒 腐乳
   酿 黄豆+面 豆酱
   酿 面 甜面酱
   酿 豆酱 酱油
   酿 黑豆+@salt 豆豉
   酿 小麦 曲
   酿 白米 米醋
-  酿 酒 醋 +糟
+  酿 酒|黄酒 醋 +糟
   酿 羊肉+@salt 肉酱
   酿 虾+@salt 虾酱
   晒 柿子 柿饼
@@ -887,6 +909,47 @@ const RECIPES_ = `
   切 猪肉|羊肉 肉馅,臊子,肉丝
   切 鱼肉 鱼脍
   切 生姜 姜丝
+  建 木+泥 !酒楼,!酒肆,!酒坊,!酒窖,!茶坊
+  建 茶+木 !茶园
+  铸 青铜 !爵,!觚,!卣,!斝,!盉
+  锤 银 !银杯,!银瓶
+  锤 金 !金杯,!金盏
+  烧 泥 酒瓮,酒壶,茶盏,汤瓶,!茶壶
+  做 竹 茶筅,茶焙
+  凿 石头 杵臼
+  搅 酪 !酥油 +!酪浆
+  调 蜂蜜+水 蜜水
+  煮 白米+水 !米汤
+  煮 水 !熟水
+  发酵 小麦+水 酒曲
+  发酵 米粉+水 酒药
+  发酵 白米+曲+水 酒母
+  酿制 黍米|小米+曲|酒曲+水 酒,醴
+  酿制 白米+酒药|酒母+水 米酒,浊酒
+  酿制 糯米+曲+水 黄酒,醪
+  酿制 糯米+酒药 醪糟
+  酿制 黍米+酒曲+水 白酒
+  酿制 酒+黍米+曲 酎
+  榨 黄酒 !清酒 +!酒糟
+  藏 黄酒|米酒 !老酒
+  蒸馏 酒糟+黄酒 !烧酒
+  酿制 葡萄 葡萄酒
+  酿制 李子|桃子|梨子|荔枝 果酒
+  酿制 蜂蜜+水 蜜酒
+  酿制 菊花+糯米+曲+水 菊花酒
+  搅 马奶 !马奶酒
+  浸 酒+茯苓|干姜 !药酒
+  浸 酒+茯苓+花椒 !屠苏酒
+  浸 酒+雄黄 !雄黄酒
+  浸 酒+花椒 !椒酒
+  焙 茶 茶叶,芽茶
+  压 茶叶 茶饼,团茶,茶砖
+  压 芽茶 蜡茶,!龙团
+  窨 茶叶+茉莉 花茶
+  碾 茶饼|团茶|蜡茶 末茶
+  沏 末茶+水 茶汤
+  擂 茶叶+生姜+水 擂茶
+  搅 茶砖+酥油+水 !酥油茶
 `;
 
 // Things of the catalogue that have a word here: what stands or grows by
@@ -900,6 +963,8 @@ const STAND_ = `
   scallion 葱  garlic 蒜  chives 韭菜  ginger 生姜  melon 甜瓜  greens 白菜  糯 糯米  粱 高粱  黍 黍米  荞 荞麦  蔗 甘蔗
   苎 苎麻  蓝 蓝  葛 葛  稗 稗子  芋 芋头  茄 茄子  萝 萝卜  芹 芹菜  芥 芥菜  菠 菠菜  莴 莴苣  苋 苋菜  茴 茴香
   葡 葡萄  笋 竹笋  柘 柘
+  tavern 酒楼  wineshop 酒肆  brewery 酒坊  cellar 酒窖  teahouse 茶坊  plantation 茶园
+  teapot 茶壶  realgar 雄黄
 `;
 
 // What each kind of house works with, and what its people want. A want is
@@ -907,27 +972,28 @@ const STAND_ = `
 // with what it can make, from the nearest cause. Last, how many kinds of
 // thing a house with tools makes to sell: six, where nothing is said.
 const HOUSEHOLD_ = `
-  home        灶,锅|釜|砂锅     @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹 0
-  manor       灶,锅                  袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey 0
-  inn         灶,锅,蒸笼,火盆             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥 2
+  home        灶,锅|釜|砂锅     @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹,米汤|熟水|豆浆|醪糟 0
+  manor       灶,锅                  袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey,银杯|金盏,菊花酒|屠苏酒,花茶|芽茶 0
+  inn         灶,锅,蒸笼,火盆             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥,浊酒|米酒|酒,白酒|黄酒,酒壶 2
   smithy      炉,铁砧                木炭|煤炭,生铁|熟铁
   foundry     炉,模                  木炭|煤炭,青铜|红铜|生铁
   shop        -                      @cloth,@cloth,@kerchief|@bag,@sugar|@fruit,铜钱
-  healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜 0
+  healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜,药酒,蜜水 0
   weaver      织机,纺车,梭,绷弓           -
   barn        石磨|碓,簸箕           稻草|米糠|麸皮,@grain
-  dairy       灶,锅,瓮               牛乳|羊奶|马奶,@salt
+  dairy       灶,锅,瓮               牛乳|羊奶|马奶,@salt,酪浆,酥油,马奶酒,酥油茶
   barracks    -                      刀|枪|矛,战袍,铁甲|铠甲,糒|饼,被子
   armory      -                      剑,剑,刀|枪,戟|钺|锏
-  cells       -                      袈裟|百衲衣,被子,粥|饭,豆腐|豆腐干|腌菜
+  cells       -                      袈裟|百衲衣,被子,粥|饭,豆腐|豆腐干|腌菜,茶汤|熟水
   library     -                      烛台|灯台
-  den         -                      刀|朴刀|腰刀,脯|腊肉|咸鱼,碎银|铜钱,匕首
+  den         -                      刀|朴刀|腰刀,脯|腊肉|咸鱼,碎银|铜钱,匕首,浊酒|醪,酒
   silkhouse   蚕箔                   桑叶
   reelery     缫车,灶                蚕茧
   dyeworks    染缸,捣衣杵            蓝靛,@cloth
   pottery     :kiln                  -
-  brewery     缸                     曲,糟,醋 2
-  teahouse    灶                     @cake|@snack|@bread,铜壶,蜜煎|蜜枣|果干 2
+  brewery     酒瓮,缸,甑,榨,布袋      曲,糟,醋,酒糟,@starter,黄酒,清酒,烧酒,醪糟,蜜酒|果酒 5
+  roastery    茶焙,杵臼,甑,碾子,筛子   茶饼,末茶,@tea:method=pressed,花茶
+  teahouse    汤瓶,茶盏,茶筅,杵臼,灶    @cake|@snack|@bread,铜壶,蜜煎|蜜枣|果干,末茶,茶汤,擂茶,蜜水 2
   armoury     铁砧,铁锤              铁甲,铠甲,剑,枪,戟,刀,箭镞,锁子甲
   mason       凿,錾子                铁锤
   carpenter   锯,刨子                铁钉,斧头,锉
@@ -937,16 +1003,16 @@ const HOUSEHOLD_ = `
   granary     碓,石臼                @grain,@grain,@pulse
   kitchen     灶,锅,蒸笼,案板,菜刀,擀面杖,瓮,铛  @salt,@oil,酱油|豆酱|醋 2
   theatre     -                      铜锣,铙钹,袍
-  study       -                      烛台|灯台,帛书
+  study       -                      烛台|灯台,帛书,花茶|芽茶,茶盏
   mill        石磨,碓|水碓           @grain
-  hut         灶                     粥|饭,衫|麻衣|衣裳 0
-  post        灶                     糒|饼,被子,马镫 0
+  hut         灶                     粥|饭,衫|麻衣|衣裳,茶汤|熟水 0
+  post        灶                     糒|饼,被子,马镫,茶砖,熟水 0
   tailor      针,剪刀,衣架           @cloth,@cloth,丝线|棉线|麻线
   butcher     菜刀,砧板              猪肉|羊肉|牛肉,猪肉|羊肉|驴肉,腊肉|火腿|咸肉,猪油
   bakery      灶,鏊子,蒸笼,案板,铛      面,@sugar|@honey
   noodles     灶,锅,案板,擀面杖      醋|酱油,碗,面
   oilshop     榨                     瓮,醋
-  tofu        石磨,榨,灶,锅          黄豆,盐卤
+  tofu        石磨,榨,灶,锅          黄豆,盐卤,豆浆,豆腐皮,豆腐脑
   sugar       榨,灶,锅               甘蔗
   fruitery    簸箕,罐子,灶           蜂蜜,@fruit
   hatter      针,剪刀,釜             毡,@cloth
@@ -954,8 +1020,8 @@ const HOUSEHOLD_ = `
   bank        -                      铜钱,银锭,碎银,金锭
   pawnshop    -                      铜钱,@garment,@ornament,铜镜,剑
   instruments -                      铜锣,铃,铙钹,云板
-  brothel     -                      铜镜,纱帐,罗衣|裙,钗
-  gambling    -                      铜钱,碎银
+  brothel     -                      铜镜,纱帐,罗衣|裙,钗,银瓶,清酒|醴
+  gambling    -                      铜钱,碎银,酒|白酒
   bathhouse   灶                     手巾,手巾 0
   boxing      -                      枪,戟,刀
   yamen       -                      公服,铜印,铁链,锁
@@ -972,8 +1038,8 @@ const HOUSEHOLD_ = `
   toolshed    -                      锄头,镰刀,耙,铁锹,犁铧,连枷
   cabin       灶                     脯|鹿脯,刀|柴刀 0
   cookhouse   灶,锅,蒸笼,案板,菜刀,火盆   @salt,@grain 2
-  ancestors   -                      香炉,烛台
-  cellar      酱缸,瓮                @salt,黄豆|黑豆
+  ancestors   -                      香炉,烛台,醴|清酒,酒壶
+  cellar      酱缸,瓮,酒瓮            @salt,黄豆|黑豆,老酒,酒糟,醪|酎
   grocer      -                      @fruit,@fruit,@vegetable,@sugar|@honey,@spice,@pickle,@sauce,@oil,@nut
   armourer    炉,铁砧                铁片,钢
   saddler     -                      马镫
@@ -982,25 +1048,27 @@ const HOUSEHOLD_ = `
   embroidery  绣架,绷子,针           罗,丝线
   goldsmith   坩埚,戥子,模           金|银,金箔
   musichall   -                      铜锣,铙钹
-  dicehouse   -                      铜钱
-  apothecary  石臼                   干姜|陈皮,蜂蜜 0
+  dicehouse   -                      铜钱,酒旗,醪|白酒,浊酒|酒,酒壶
+  apothecary  石臼,酒壶              干姜|陈皮,蜂蜜,药酒,屠苏酒|雄黄酒 0
   tacklehouse -                      渔网,鱼钩,麻绳|棕绳
   bower       -                      铜镜,钗,绣鞋,纱帐,霞帔
   treasury    -                      金锭,银锭,金器,马蹄金
   tithe       -                      @grain,@grain,@grain,布袋
   minehouse   灶                     铁锤,凿,饭|粥 0
-  court       -                      朝服,金印,编钟,鼎
-  worship     -                      香炉,烛台,幡
-  elixirs     炉                     香炉,道袍 0
+  court       -                      朝服,金印,编钟,鼎,龙团,金盏|金杯,银瓶,老酒|酎
+  worship     汤瓶,茶筅              香炉,烛台,幡,茶盏,茶汤 0
+  elixirs     炉,酒壶                香炉,道袍,菊花酒,药酒|椒酒,雄黄酒 0
   command     -                      战袍,铜印,铜鼓,旗,剑,旗
   hall        -                      剑
 `;
 
-// What a village may live by, of these three kinds of thing: how well a
+// What a village may live by, of these kinds of thing: how well a
 // place suits it (a worth, and what must be so), what is sown, the houses
 // the work is done in, who does it, and what is kept in pens or stands in
 // the yard. Which of its goods it makes most of is the world's affair.
 const LIVINGS_ = `
+  tea     2.9:high&warm>0.45&!dry;1.4:warm>0.45&!dry tea,tea,tea       teahouse,roastery                 woman,farmer     -          creel
+  wine    1.5:warm>0.3;0.5:      糯,黍,rice,wheat                            brewery,inn,brewery                brewer,brewer    -          yeast
   silk    3:warm>0.42&wet        mulberry,mulberry,mulberry,rice           silkhouse,reelery,weaver,dyeworks  weaver,dyer      -          -
   cotton  2.2:warm>0.4&!cold&!dry cotton,cotton,蓝,cotton                  weaver,dyeworks,tailor             weaver,dyer      -          -
   hemp    1.2:!dry&!cold         hemp,hemp,苎,葛                           weaver,tailor,sailmaker            weaver,woman     -          -
@@ -1026,11 +1094,14 @@ const COARSE_ = '蟒袍 编钟 红曲 百炼钢';
 // state it is in, what work once done there has left over, and what lies
 // about.
 const LEAVINGS_ = `
-  tombs       old buried -     鼎,簋,彝器,编钟,铜镜,剑,刀币|五铢钱,金器|银器,铜鼓,铜钱,钗|钏
+  tombs       old buried -     鼎,簋,彝器,编钟,铜镜,剑,刀币|五铢钱,金器|银器,铜鼓,铜钱,钗|钏,爵|觚,斝|盉,卣
+  vineyard    now new    -     葡萄酒,葡萄酒,酒壶
+  caravanserai now kept  -     茶砖,酥油茶,马奶酒
+  teahill     now new    -     茶叶,芽茶,团茶|蜡茶
   ruins       old broken 炉渣  锅|釜,刀,锄头|镰刀,铜钱,碗,铁钉
   battlefield now lost   -     箭镞,箭镞,刀|枪|矛,铁甲,战袍,箭镞,旗
   mine        now new    炉渣  铁锤,凿
-  monastery   now kept   -     铜钟,铜像,云板
+  monastery   now kept   -     铜钟,铜像,云板,末茶,茶盏
   altar       now kept   -     鼎,编钟,铜人
   harbour     now kept   -     铁牛,铁锚
 `;

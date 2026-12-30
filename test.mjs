@@ -416,7 +416,7 @@ test('a village has about it what it is said to live by', () => {
   }
 });
 
-test('whatever is of cloth, metal or food can tell how it came to be, and tells it truly', () => {
+test('whatever is of cloth, metal, food or drink can tell how it came to be, and tells it truly', () => {
   for (const w of worlds.slice(0, 3)) {
     const report = audit(G, w, 2);
     assert.deepEqual(report.wrong.slice(0, 12), [], `${w.seed}`);
@@ -433,6 +433,20 @@ test('whatever is of cloth, metal or food can tell how it came to be, and tells 
   const places = G.LEDGER.places(worlds[0]);
   assert.ok(places.length >= 20 && places.filter(p => p.chief).length === 1);
   JSON.stringify(G.LEDGER.rules);
+});
+
+test('drink workshops have sources, and old wine bronzes are grave goods', () => {
+  const seen = new Set();
+  for (const w of worlds) for (const t of G.LEDGER.things(w)) if (t.domain === 'drinks') {
+    const trace = G.LEDGER.trace(w, t.id);
+    if (t.properties.alloy === 'bronze') {
+      assert.equal(w.site(...t.at).kind, 'tombs');
+      if (!trace.unknown) assert.equal(trace.condition, 'buried');
+    }
+    if (!trace.unknown) seen.add(t.word);
+  }
+  console.log('drinks with traces in six worlds:', seen.size, [...seen].join(' '));
+  for (const word of ['茶叶', '末茶', '茶汤', '酒', '葡萄酒', '豆浆']) assert.ok(seen.has(word), word);
 });
 
 test('rivers run downhill to the sea', () => {

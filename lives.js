@@ -22,7 +22,7 @@ class Lives {
     Object.assign(this, { world, p: world.places, seed: world.seed, drawn: 0, masters: new Set(), goods: new Map(), found: new Map(), lots: new Map(), menus: new Map(), folk: new Map(), swept: new Map() });
     this.season = SEASONS[hash(this.seed, 111, 0) % 4];
     const { places } = world, city = places.sites[0];
-    this.been = world.joined(...world.near(...city.gate));
+    this.been = world.joined(...world.near(...city.gate), false);
     // What is under the ground is as far as the way down to it.
     // (Each region has its own ways and its own fortune: `taste` and `fate`.)
     this.spots = places.sites.map((site, n) => {

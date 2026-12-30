@@ -99,16 +99,16 @@ class World {
     return [x, y];
   }
 
-  // Where feet can go from a tile, stairs and all.
-  joined(x, y) {
+  // Where feet can go from a tile, stairs and all; or, not going `over` a stair,
+  // only where they come who are at its other end when they step on it.
+  joined(x, y, over = true) {
     const been = new Uint8Array(WIDE * HIGH), next = [y * WIDE + x];
     been[next[0]] = 1;
     for (const i of next) {
       const u = i % WIDE, v = (i - u) / WIDE, way = this.places.links.get(i);
       const visit = (a, b) => { if (this.open('me', a, b) && !been[b * WIDE + a]) (been[b * WIDE + a] = 1, next.push(b * WIDE + a)); };
-      // (Whoever steps on a stair is at its other end.)
+      if (over || !way) for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
       if (way) visit(...way);
-      else for (const [dx, dy] of WAYS) visit(u + dx, v + dy);
     }
     return been;
   }

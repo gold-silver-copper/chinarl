@@ -1069,8 +1069,8 @@ const SURVEY = [
 // Small scenes that stand by themselves in the wild: the country, how common,
 // the name in both languages, a plan, and what its letters are (a thing, or
 // a ground after \`_\`).
-// A lost cargo (`c`) is of the goods that were on their way to market:
-// which, is for the world to say (engine.js).
+// Last, where there was a cargo, how much of it lies about: goods that were
+// on their way to market, and which is for the world to say (engine.js).
 
 const LANDMARKS = [
   ['bamboo', 3, '竹林琴台', 'Zither Terrace', ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
@@ -1085,7 +1085,7 @@ const LANDMARKS = [
   ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
   ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
   ['desert', 3, '枯井', 'Dry Well', ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
-  ['desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 . c', '辕 筐 b .', '. c 骨 c'], { b: 'bones', 骨: 'skull', c: 'lost' }],
+  ['desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 辐 . .', '辕 筐 b .', '. . 骨 .'], { b: 'bones', 骨: 'skull' }, 3],
   ['desert', 2, '烽燧', 'Beacon Tower', ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
   ['grass', 3, '古树', 'Ancient Tree', ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
   ['grass', 3, '土地庙', 'Shrine of the Earth God', [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
@@ -1104,7 +1104,7 @@ const LANDMARKS = [
   ['rock', 3, '石阵', 'Ring of Stones', [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
   ['loess', 3, '窑洞', 'Cave Dwelling', ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
   ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', '箩 . w'], { h: 'hay', w: 'wheat' }],
-  ['beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . c', ' b b .', ' c 锚 c'], { b: 'boat', c: 'lost' }],
+  ['beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . .', ' b b .', ' . 锚 .'], { b: 'boat' }, 3],
   ['beach', 2, '晒鱼架', 'Drying Racks', ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
   ['beach', 1, '鲸骨', 'Whale Bones', ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
   ['tundra', 3, '鹿角堆', 'Pile of Antlers', [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],

@@ -7,12 +7,12 @@ const seeds = (process.argv[2] ?? '8,1,2').split(',').map(Number);
 for (const seed of seeds) {
   const began = performance.now(), world = new World(seed), took = performance.now() - began;
   const report = audit(G, world, 3), places = LEDGER.places(world);
-  console.log(`\n=== world ${seed}: made in ${took.toFixed(0)} ms, ${report.things} things, ${report.glyphs} glyphs, ${places.length} places`);
+  console.log(`\n=== world ${seed}: made in ${took.toFixed(0)} ms, of which its matter ${world.made.took.toFixed(0)} ms, ${report.things} things, ${report.glyphs} glyphs, ${places.length} places`);
   console.log('counts', JSON.stringify(report.count), 'sampled', report.sampled, 'verified', report.verified, 'of which only grew', report.grown, 'unknown', report.unknown, 'wrong', report.wrong.length);
   for (const [domain, words] of Object.entries(report.words)) console.log(`${domain} (${words.length}): ${words.join(' ')}`);
   console.log(report.wrong.slice(0, 40).join('\n'));
   const unknown = new Map();
-  for (const t of LEDGER.things(world)) if (t.domain !== 'other' && LEDGER.trace(world, t.id).unknown) unknown.set(t.word, (unknown.get(t.word) ?? 0) + 1);
+  for (const t of LEDGER.things(world)) if (t.domain !== 'other' && world.made.is.has(t.id) && !world.made.is.get(t.id).plan) unknown.set(t.word, (unknown.get(t.word) ?? 0) + 1);
   console.log('unknown:', [...unknown].map(([w, n]) => `${w}${n}`).join(' '));
   console.log('trades:', world.places.sites.filter(s => s.trade).map(s => `${s.zh} ${s.trade}`).join(', '));
   // What each kind of place holds of the three domains.
@@ -31,7 +31,7 @@ for (const seed of seeds) {
     console.log(`  ${t.word} ${t.at}: ${told}`);
   }
   if (seed === seeds[0]) {
-    const t = all.findLast(t => LEDGER.trace(world, t.id).steps?.length > 2);
+    const t = all.findLast(t => world.made.is.get(t.id)?.plan?.ins?.[0]?.ins?.[0]?.verb);
     if (t) console.log(JSON.stringify(t), '\n', JSON.stringify(LEDGER.trace(world, t.id)));
     // A village and a corner of the city, as characters.
     for (const s of [world.places.sites.find(s => s.trade && TRADES_MADE(s)), world.places.sites[0]].filter(Boolean)) {

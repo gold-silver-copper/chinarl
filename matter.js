@@ -569,7 +569,7 @@ const YIELDS_ = `
   蓝 蓝
   羊毛 pen:sheep
   棕 palm
-  木 stump,timber,柴
+  木 stump,timber,柴,dead,株,枝,桠
   石头 _rock,boulder
   泥 _clay,clayware
   铁矿 iron
@@ -838,15 +838,16 @@ const STAND_ = `
 
 // What each kind of house works with, and what its people want. A want is
 // a word, any of a form (`@`), or one of several (`|`); the world answers it
-// with what it can make, from the nearest cause.
+// with what it can make, from the nearest cause. Last, how many kinds of
+// thing a house with tools makes to sell: six, where nothing is said.
 const HOUSEHOLD_ = `
-  home        灶,锅|釜|砂锅,瓮       @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹
-  manor       灶,铁锅                袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey
-  inn         灶,锅,蒸笼             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥
+  home        灶,锅|釜|砂锅     @cooked-grain|@porridge|@bread|@noodle,@cooked-grain|@porridge|@dumpling,@pickle|@sauce|@condiment,@vegetable|@fruit|@pulse,@garment,@garment|@bedding,@footwear|@headwear|@kerchief,菜刀|刀,碗,针|剪刀|纺车,锄头|镰刀|斧头|铁锹 0
+  manor       灶,锅                  袍|罗衣|绵衣,绣帘|纱帐|帐子,铜镜,钗|簪子|手镯|耳环|戒指,香炉|手炉,烛台|灯台,@cake|@dumpling|@snack,蜜煎|蜜枣|果干|柿饼,银器|锡器|铜壶,纨扇,被子,枕头,@sugar|@honey 0
+  inn         灶,锅,蒸笼             酒旗,@noodle|@dumpling,@bread,烧肉|白肉|烧鸡|脯,豆酱|酱油|醋,碗,饭|粥 2
   smithy      炉,风箱,铁砧,铁锤      木炭|煤炭,生铁|熟铁
   foundry     炉,模,坩埚             木炭|煤炭,青铜|红铜|生铁
   shop        -                      @cloth,@cloth,@kerchief|@bag,@sugar|@fruit,铜钱
-  healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜
+  healer      石臼                   干姜|陈皮|茯苓|乌梅,蜂蜜 0
   weaver      织机,纺车,梭           -
   barn        石磨|碓,簸箕           稻草|米糠|麸皮,@grain
   dairy       灶,锅,瓮               牛乳|羊奶|马奶,@salt
@@ -859,8 +860,8 @@ const HOUSEHOLD_ = `
   reelery     缫车,灶                蚕茧
   dyeworks    染缸,捣衣杵            蓝靛,@cloth
   pottery     :kiln                  -
-  brewery     缸                     曲,糟,醋
-  teahouse    灶                     @cake|@snack|@bread,铜壶,蜜煎|蜜枣|果干
+  brewery     缸                     曲,糟,醋 2
+  teahouse    灶                     @cake|@snack|@bread,铜壶,蜜煎|蜜枣|果干 2
   armoury     铁砧,铁锤              铁甲,铠甲,剑,枪,戟,刀,箭镞,锁子甲
   mason       凿,錾子                铁锤
   carpenter   锯,刨子                铁钉,斧头,锉
@@ -868,12 +869,12 @@ const HOUSEHOLD_ = `
   fishhouse   簸箕,瓮                渔网,鱼钩,菜刀,@salt
   saltern     灶,釜                  木炭|煤炭
   granary     碓,石臼                @grain,@grain,@pulse
-  kitchen     灶,锅,蒸笼,案板,菜刀,擀面杖,瓮  @salt,@oil,酱油|豆酱|醋
+  kitchen     灶,锅,蒸笼,案板,菜刀,擀面杖,瓮  @salt,@oil,酱油|豆酱|醋 2
   theatre     -                      铜锣,铙钹,袍
   study       -                      烛台|灯台,帛书
   mill        石磨,碓|水碓           @grain
-  hut         灶                     粥|饭,衫|麻衣|衣裳
-  post        灶                     糒|饼,被子,马镫
+  hut         灶                     粥|饭,衫|麻衣|衣裳 0
+  post        灶                     糒|饼,被子,马镫 0
   tailor      针,剪刀,衣架           @cloth,@cloth,丝线|棉线|麻线
   butcher     菜刀,砧板              猪肉|羊肉|牛肉,猪肉|羊肉|驴肉,腊肉|火腿|咸肉,猪油
   bakery      灶,鏊子,蒸笼,案板      面,@sugar|@honey
@@ -889,22 +890,22 @@ const HOUSEHOLD_ = `
   instruments -                      铜锣,铃,铙钹,云板
   brothel     -                      铜镜,纱帐,罗衣|裙,钗
   gambling    -                      铜钱,碎银
-  bathhouse   灶                     手巾,手巾
+  bathhouse   灶                     手巾,手巾 0
   boxing      -                      枪,戟,刀
   yamen       -                      公服,铜印,铁链,锁
   gaol        -                      铁链,锁,粥
   guild       -                      铜钱,银锭,@cloth
   godhouse    -                      香炉,烛台,幡,铃
   fortune     -                      铃
-  alchemist   炉,坩埚                铅,锡,银
+  alchemist   炉,坩埚                铅,锡,银 0
   stables     -                      马镫,铡刀
   arsenal     -                      箭镞,枪,铁甲,刀
   warehouse   -                      布袋,麻绳,@cloth,@salt,@sugar,@grain
   sailmaker   针,织机                麻线,布帆
   shipwright  -                      铁锚,铁钉,锯
   toolshed    -                      锄头,镰刀,耙,铁锹,犁铧,连枷
-  cabin       灶                     脯|鹿脯,刀|柴刀
-  cookhouse   灶,锅,蒸笼,案板,菜刀   @salt,@grain
+  cabin       灶                     脯|鹿脯,刀|柴刀 0
+  cookhouse   灶,锅,蒸笼,案板,菜刀   @salt,@grain 2
   ancestors   -                      香炉,烛台
   cellar      酱缸,瓮                @salt,黄豆|黑豆
   grocer      -                      @fruit,@fruit,@vegetable,@sugar|@honey,@spice,@pickle,@sauce,@oil,@nut
@@ -916,15 +917,15 @@ const HOUSEHOLD_ = `
   goldsmith   坩埚,戥子,模           金|银,金箔
   musichall   -                      铜锣,铙钹
   dicehouse   -                      铜钱
-  apothecary  石臼                   干姜|陈皮,蜂蜜
+  apothecary  石臼                   干姜|陈皮,蜂蜜 0
   tacklehouse -                      渔网,鱼钩,麻绳|棕绳
   bower       -                      铜镜,钗,绣鞋,纱帐,霞帔
   treasury    -                      金锭,银锭,金器,马蹄金
   tithe       -                      @grain,@grain,@grain,布袋
-  minehouse   灶                     铁锤,凿,饭|粥
+  minehouse   灶                     铁锤,凿,饭|粥 0
   court       -                      朝服,金印,编钟,鼎
   worship     -                      香炉,烛台,幡
-  elixirs     炉                     香炉,道袍
+  elixirs     炉                     香炉,道袍 0
   command     -                      战袍,铜印,铜鼓
   hall        -                      剑
 `;

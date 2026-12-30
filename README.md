@@ -49,6 +49,8 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `styles.js` | the peoples and schools, each with its own geometry and colours |
 | `build.js` | houses on any plan with roofs to fit, and land divided among them |
 | `trades.js` | what villages live by, from the field to the shop, and what is in every kind of house |
+| `matter.js` | cloth, metal and food as data: what the land gives, how one thing becomes another, the tools that mark each work, what each house wants, and the words for what comes of it |
+| `engine.js` | follows `matter.js` over the finished land, so that every such thing was made somewhere of something; `LEDGER` tells how |
 | `sites.js` | every kind of place, an entry each: its name, its hour, who suits it, how it is built |
 | `places.js` | who gets which site; caves and tombs; canals, roads and the Long Wall between them |
 | `library.js`, `quotes.js` | old books, and what the game quotes from them |
@@ -59,7 +61,9 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 | `main.js` | the page: every frame, the map of the whole, walking, keys |
 | `tools/build.py`, `tools/library.py` | make `cedict.js` and the typefaces, and `library.js`, from what others publish |
 
-`node --test` checks the rules. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
+Nothing of cloth, metal or food is placed from a list. A house asks for what its people want, and the world answers with what can be made from the nearest cause: 看 on a bolt of cloth says what it is of, where that grew, who wove it and whose it is. To add a kind of thing, add its lines to `matter.js`.
+
+`node --test` checks the rules. `node tools/bake/sample.mjs 8` prints what a world holds and whether every thing can account for itself. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
 
 ## Licences
 

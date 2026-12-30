@@ -228,7 +228,7 @@ class Places extends Builder {
     for (let tries = 0; tries < 5200 && this.marks.length < 110; tries++) {
       const x = 6 + this.upto(WIDE - 20), y = 6 + this.upto(DEEP - 16), country = world.country(x, y);
       if (!by[country]) continue;
-      const [, , zh, en, plan, legend] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
+      const [, , zh, en, plan, legend, lost = 0] = drawn_(by[country], this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
       if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
       const mirror = chance(world.seed, 91, x, y) < 0.5;
@@ -236,10 +236,10 @@ class Places extends Builder {
         const u = mirror ? w - column - 1 : column;
         if (c === '.') return;
         const what = legend[c] ?? (THING[c] ? c : null);
-        if (what === 'lost') this.ware(x + u, y + v, null, true);
-        else if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
+        if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
         else this.stand(x + u, y + v, what);
       }));
+      for (let k = 0; k < lost; k++) this.ware(x + 2 * k, y + h, null, true);
       this.marks.push({ x, y, w, h, zh, en });
     }
   }

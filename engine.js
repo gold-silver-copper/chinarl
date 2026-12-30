@@ -63,7 +63,7 @@ function meant(token) {
   const [form, must] = token.slice(1).split(':'), [k, v] = must?.split('=') ?? [];
   return (OF_FORM.get(form) ?? []).filter(word => !k || lex(word).axes[k] === v);
 }
-const HOUSEHOLD = new Map(rows(HOUSEHOLD_).map(([kind, tools, wants]) => [kind, [tools, wants].map(list => list === '-' ? [] : list.split(',').map(alts => alts.split('|')))]));
+const HOUSEHOLD = new Map(rows(HOUSEHOLD_).map(([kind, tools, wants, wares = 6]) => [kind, [...[tools, wants].map(list => list === '-' ? [] : list.split(',').map(alts => alts.split('|'))), +wares]]));
 const LEAVINGS = new Map(rows(LEAVINGS_).map(([kind, age, state, left, wants]) => [kind, { old: age === 'old', state, left: left === '-' ? [] : left.split(','), wants: wants.split(',').map(alts => alts.split('|')) }]));
 const WORD_N = new Map([...LEX.keys()].map((word, n) => [word, n]));
 // The tiles within two steps of a tile, the nearest first.
@@ -73,17 +73,20 @@ const BESIDE = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -
 
 class Making {
   constructor(world, joined) {
-    Object.assign(this, { world, joined, p: world.places, is: new Map(), plans: new Map(), feet: new Map(), sources: new Map(), shops: new Map(), wares: new Map(), free: new Map(), homes: new Map() });
+    Object.assign(this, { world, joined, p: world.places, is: new Map(), plans: new Map(), feet: new Map(), sources: new Map(), shops: new Map(), near: new Map(), free: new Map(), homes: new Map() });
     // Where the stair to each place under the ground comes up.
     this.mouths = this.p.sites.filter(s => s.under).map(s => {
       const up = [...this.p.links].find(([, [u, v]]) => u >= s.x && v >= s.y && u < s.x + s.w && v < s.y + s.h)?.[0];
       return { ...s, up: up === undefined ? [s.x, s.y - DEEP] : [up % WIDE, Math.floor(up / WIDE)] };
     });
+    const began = performance.now();
     this.equip();
     this.survey();
     this.furnish();
     this.adopt();
     this.feet.clear();
+    this.near.clear();
+    this.took = performance.now() - began;
   }
 
   roll(salt, i) { return chance(this.world.seed, 130 + salt, i); }
@@ -190,9 +193,12 @@ class Making {
     world.pens.forEach((who, i) => { for (const word of GIVEN.get(`pen:${who}`) ?? []) push(sources, word, i); });
   }
 
-  // The nearest of some tiles that feet can come to, at most `many`.
-  nearest(list, x, y, many) {
-    const best = [];
+  // The nearest of some tiles that feet can come to, at most `many`: found
+  // once for each list and each stretch of country.
+  nearest(all, name, x, y, many) {
+    const key = `${all === this.shops ? '!' : ''}${name}@${(y >> 5) * 32 + (x >> 5)}`, list = all.get(name), best = [];
+    if (this.near.has(key)) return this.near.get(key);
+    [x, y] = [(x >> 5) * 32 + 16, (y >> 5) * 32 + 16];
     for (const i of list ?? []) {
       const far = this.gap(i, x, y);
       if (best.length === many && far >= best[many - 1][0]) continue;
@@ -201,7 +207,8 @@ class Making {
       best.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       if (best.length > many) best.pop();
     }
-    return best.map(([, i]) => i);
+    this.near.set(key, best.map(([, i]) => i));
+    return this.near.get(key);
   }
 
   // How a recipe can be followed at a place of work: every need met from
@@ -226,12 +233,12 @@ class Making {
     this.plans.set(key, null);
     if (deep > 9) return null;
     let best = null;
-    const [source] = this.nearest(this.sources.get(word), x, y, 1);
+    const [source] = this.nearest(this.sources, word, x, y, 2);
     if (source !== undefined) best = { word, at: source, cost: this.gap(source, x, y) };
     else for (const recipe of ways) {
       const here = MARKS.get(recipe.verb)[0] === '*';
       // (What is old was made where such work has left its traces, if anywhere.)
-      const shops = here ? [near] : [...(old ? this.nearest(this.shops.get(`<${recipe.verb}`), x, y, 1) : []), ...this.nearest(this.shops.get(recipe.verb), x, y, 2)];
+      const shops = here ? [near] : [...(old ? this.nearest(this.shops, `<${recipe.verb}`, x, y, 2) : []), ...this.nearest(this.shops, recipe.verb, x, y, 2)];
       for (const shop of shops) {
         const plan = this.make(recipe, shop, old, deep);
         if (!plan) continue;
@@ -268,12 +275,14 @@ class Making {
         const plan = this.make(recipe, shop);
         if (plan) plans.push([(plan.cost + 40) * (0.2 + this.roll(6, shop + recipe.n)) * (recipe.left ? 0.4 : 1), plan]);
       }
-      plans.sort((a, b) => a[0] - b[0]);
-      const most = h.kind === 'home' ? 2 : 6;
-      for (const [, plan] of plans.slice(0, most)) this.keep(id, plan.word, plan, 'new');
-      if (site?.trade && h.kind !== 'home') for (const [, plan] of plans.slice(0, most)) push(made, site, plan);
+      // (A house sells what it has near at hand, not what it must send far for.)
+      const [, wants, most] = HOUSEHOLD.get(h.kind) ?? [[], [], 0], least = Math.min(...plans.map(([, plan]) => plan.cost));
+      const wares = plans.filter(([, plan]) => plan.cost <= 2 * least + 60).sort((a, b) => a[0] - b[0]).slice(0, most);
+      for (const [, plan] of wares) this.keep(id, plan.word, plan, 'new');
+      if (site?.trade) for (const [, plan] of wares) push(made, site, plan);
+      // What its people want, in no order: a small house has not room for all.
       const centre = (h.y + (h.h >> 1)) * WIDE + h.x + (h.w >> 1);
-      for (const alts of (HOUSEHOLD.get(h.kind) ?? [[], []])[1]) {
+      for (const [, alts] of wants.map((alts, k) => [this.roll(9, id * 16 + k), alts]).sort((a, b) => a[0] - b[0])) {
         const plan = this.any(alts, centre);
         if (plan) this.keep(id, plan.word, plan);
       }
@@ -330,13 +339,15 @@ class Making {
     const { world } = this, size = WIDE * HIGH;
     if (this.from !== a || this.back[b] < 0) {
       const back = this.back ??= new Int32Array(size), next = this.next ??= new Int32Array(size);
+      // (Where feet can go does not change once the world is made.)
+      const walk = this.walk ??= this.joined.map((reached, j) => reached && world.open('me', j % WIDE, Math.floor(j / WIDE)) ? 1 : 0);
       back.fill(-1);
       back[a] = a;
       next[0] = a;
       this.from = a;
       for (let head = 0, tail = 1; head < tail && back[b] < 0; head++) {
         const i = next[head], x = i % WIDE, link = this.p.links.get(i);
-        const visit = j => { if (back[j] < 0 && this.joined[j] && world.open('me', j % WIDE, Math.floor(j / WIDE))) (back[j] = i, next[tail++] = j); };
+        const visit = j => { if (back[j] < 0 && walk[j]) (back[j] = i, next[tail++] = j); };
         if (x > 0) visit(i - 1);
         if (x < WIDE - 1) visit(i + 1);
         if (i >= WIDE) visit(i - WIDE);
@@ -381,10 +392,12 @@ class Making {
       return { unknown: true, why: word ? 'nobody near could have made it, and no road leads to who could' : 'it is not of cloth, metal or food' };
     }
     const materials = [], steps = [], routes = [];
+    let cut = false;
     const carry = (a, b) => {
       if (this.together(a, b)) return;
       const path = this.foot(a) >= 0 && this.foot(b) >= 0 && this.way(this.foot(a), this.foot(b));
       if (path) routes.push({ by: 'foot', path });
+      else cut = true;
     };
     const follow = plan => {
       if (!plan.verb) { materials.push({ word: plan.word, at: [plan.at % WIDE, Math.floor(plan.at / WIDE)] }); return plan.at; }
@@ -394,6 +407,7 @@ class Making {
       return shop;
     };
     carry(follow(had.plan), i);
+    if (cut) return { unknown: true, why: 'the way it came can no longer be walked' };
     return { materials, steps, routes, maker: steps.length ? { at: steps.at(-1).at } : null, owner: this.owner(i, had), condition: this.state(i, had) };
   }
   // The same in a line, for the card: the state it is in, what it is of

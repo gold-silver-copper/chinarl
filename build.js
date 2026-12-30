@@ -178,7 +178,7 @@ class Builder {
     // Its two chief things come first, the rest in any order: a small house has
     // not room for all.
     const all = [...own.slice(0, 2), ...this.shuffled([...own.slice(2), ...this.stock(kind)])];
-    let room = Math.max(Math.floor(walls.length * 0.62), 1);
+    let room = Math.max(Math.floor(walls.length * 0.45), 1);
     for (const [u, v] of walls) if (all.length && room && this.set(u, v, all[0])) (all.shift(), room--);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;

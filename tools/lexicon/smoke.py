@@ -15,7 +15,7 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True) as db:
     assert search(db)['more']
     assert search(db, view='items', q='手镯', category='jewellery')['rows'][0]['word'] == '手镯'
     assert search(db, q='mijiu', kind='gear', status='verified')['rows'][0]['word'] == '米酒'
-    assert details(db, '簪')['labels'][0]['status'] == 'rejected'
+    assert details(db, '狮')['labels'][0]['status'] == 'rejected'
     assert len(details(db, '只')['senses']) > 1
     assert search(db, view='all', q='bracelet', source='cedict')['rows']
     assert not search(db, view='items', q="' OR 1=1 --")['rows']

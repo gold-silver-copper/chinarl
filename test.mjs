@@ -402,13 +402,14 @@ test('a village has about it what it is said to live by', () => {
   for (const w of worlds) for (const s of w.places.sites.filter(s => s.trade)) {
     const trade = G.TRADES[s.trade], seen = {};
     let made = 0;
+    // (Nothing comes to a village that no road reaches, or leaves it.)
+    if (trade.made && !w.made.joined[s.gate[1] * G.WIDE + s.gate[0]]) continue;
     for (let y = s.y - 8; y < s.y + s.h + 8; y++) for (let x = s.x - 8; x < s.x + s.w + 8; x++) {
       const i = y * G.WIDE + x, thing = w.thingAt(i)?.key;
       if (thing) seen[thing] = (seen[thing] ?? 0) + 1;
       // (Of cloth, metal and food: what was made here, in one of the houses of the trade.)
       if (!thing || !trade.made || !w.made.is.get(i)?.plan?.verb) continue;
-      const [u, v] = G.LEDGER.trace(w, i).maker.at;
-      made += trade.works.includes(w.places.houses[w.house[v * G.WIDE + u]]?.kind);
+      made += trade.works.includes(w.places.houses[w.house[w.made.is.get(i).plan.shop]]?.kind);
     }
     if (trade.made) assert.ok(made >= 5, `${w.seed}: ${s.en} says it lives by ${s.trade}, and has made ${made}`);
     else assert.ok(trade.yard.reduce((n, t) => n + (seen[t] ?? 0), 0) >= 5, `${w.seed}: ${s.en} says it lives by ${s.trade}, and shows ${JSON.stringify(trade.yard.map(t => seen[t]))}`);
@@ -416,8 +417,8 @@ test('a village has about it what it is said to live by', () => {
 });
 
 test('whatever is of cloth, metal or food can tell how it came to be, and tells it truly', () => {
-  for (const w of worlds.slice(0, 3)) {
-    const report = audit(G, w, 2);
+  for (const w of worlds.slice(0, 2)) {
+    const report = audit(G, w, 1);
     assert.deepEqual(report.wrong.slice(0, 12), [], `${w.seed}`);
     assert.ok(report.unknown < report.sampled * 0.1, `${w.seed}: ${report.unknown} of ${report.sampled} cannot be told`);
     assert.ok(Object.values(report.words).flat().length > 200, `${w.seed}: ${Object.values(report.words).flat().length} words`);

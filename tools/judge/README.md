@@ -26,7 +26,7 @@ A reader answers `places.md` in a file of `id<TAB>answer`. A reviewer fills the 
 
 ## The bars
 
-They were set before the proof was run. What the first proof showed changed the judge before it was frozen: pull is measured among neighbours, what did not grow where it stands has a bar of its own, where is told but has no bar since a build names its own kinds of place, and one wrong rule or one word not of the period fails True. A bar is met by the near end of a 95% interval, a jackknife over worlds. A bar says that a build is not empty talk. It does not rank.
+They were set before the proof was run, and none was lowered. What the first proofs showed changed what is measured, on worlds 101, 202 and so on to 1010: pull is measured among neighbours (forty tiles told the control from `afterwards.js` best of eight ways that were tried), Different looks at goods and not at crops, one gate in fifty may be shut since main has such worlds, what did not grow where it stands has a bar of its own, where is told but has no bar since a build names its own kinds of place, and one wrong rule or one word not of the period fails True. The proof was then run on worlds drawn afresh. A bar is met by the near end of a 95% interval, a jackknife over worlds. A bar says that a build is not empty talk. It does not rank.
 
 | Score | Bar |
 |---|---|
@@ -38,7 +38,7 @@ They were set before the proof was run. What the first proof showed changed the 
 
 Pull: for a thing, the way to the nearest workshop that could have made it and on to its nearest land is held against the same way from each other made thing within forty tiles. It is the share of those that are farther, less the share that are nearer.
 
-Beyond chance: the distance of two worlds, less what is had when all their facts are dealt out between them again, as a share of what was left. A fact is that a word is in a place, few, some or many of it (what), or in a kind of place (where), or is of an origin and came from so far (why). Less than 0 is more alike than chance.
+Beyond chance: the distance of two worlds, less what is had when all their facts are dealt out between them again, as a share of what was left. A fact is that a word is in a place, few, some or many of it (what), or in a kind of place (where), or that something there is of an origin and came from so far (why). Up to 4000 things a world are drawn evenly for it, and those that only grew where they stand are left out. Less than 0 is more alike than chance.
 
 Code and data: a line is data when it is the inside of a long text, or holds a literal and besides it only names of fields and punctuation. All else is code. Comments and blank lines are neither. `cedict.js` is not counted.
 

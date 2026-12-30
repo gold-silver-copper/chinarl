@@ -6,7 +6,8 @@ on:
 permissions:
   contents: read
 env:
-  SEEDS: 101,202,303,404,505,606,707,808,909,1010
+  # (Drawn at random after the judge was settled on 101, 202 ... 1010.)
+  SEEDS: 124227,31470,169504,153799,919408,694811,181259,726045,305922,422144
 jobs:
   small:
     runs-on: ubuntu-latest

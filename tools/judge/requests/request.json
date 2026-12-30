@@ -1,0 +1,19 @@
+{
+ "ref": "main",
+ "seeds": [
+  430551,
+  790687,
+  400103,
+  663683
+ ],
+ "roll": 7,
+ "domains": "cloth,metal,food",
+ "extra": [
+  "main.js",
+  "engine.js"
+ ],
+ "evidence": {
+  "ref": "bakeoff-evidence-v2",
+  "path": "tools/evidence/words.tsv"
+ }
+}

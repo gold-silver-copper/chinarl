@@ -50,6 +50,10 @@ for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
     }).join(''));
   }
   made.forEach(t => everywhere.add(t.word));
+  // What is worth a journey: the work of the few who know how.
+  const best = new Map();
+  for (const t of made) { const { lot } = w.lives.goods.get(t.id); if (lot.rule?.art > 2 && !best.has(t.word)) best.set(t.word, t); }
+  for (const t of best.values()) console.log(`rare: ${t.word} ${t.at} at ${w.place(...t.at)[0]} | ${w.lives.tale(...t.at).zh}`);
   const lines = new Map();
   for (const t of made) if (!lines.has(t.word)) lines.set(t.word, t);
   for (const t of [...lines.values()].filter((_, i) => i % 6 === 0)) {

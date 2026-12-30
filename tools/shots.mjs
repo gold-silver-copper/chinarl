@@ -24,8 +24,9 @@ for (const seed of process.argv.slice(2)) {
     await page.screenshot({ path: `shots/${seed}-${name}.png` });
   }
   // The card of one thing, as 看 shows it.
-  await page.evaluate(() => { const [i] = [...world.lives.goods].find(([i, g]) => g.lot.parts?.[0]?.parts && i < WIDE * DEEP && !world.house[i]); tour.next(now, { at: [i % WIDE, Math.floor(i / WIDE)], when: 'noon', stay: true }); ui.open(askedOf(world.seen(i % WIDE, Math.floor(i / WIDE))), { y: 500 }); });
+  await page.evaluate(() => { const [i] = [...world.lives.goods].find(([i, g]) => g.lot.parts?.[0]?.parts && i < WIDE * DEEP && !world.house[i]); tour.next(now, { at: [i % WIDE, Math.floor(i / WIDE)], when: 'noon', stay: true }); window.asked = [i % WIDE, Math.floor(i / WIDE)]; });
   await page.waitForTimeout(700);
+  await page.evaluate(() => ui.open(askedOf(world.seen(...window.asked)), { y: 500 }));
   await page.screenshot({ path: `shots/${seed}-card.png` });
   console.log(seed, 'card:', (await page.innerText('.card')).replace(/\s+/g, ' ').slice(0, 400));
 }

@@ -1418,7 +1418,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 休书	xiūshū	letter of divorce (from the husband to the wife)	paper	form=document;content=contract	attested	kaikki	en-休書-zh-noun-lpEC3o92 (line 147725, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百零二回「你须立纸休书」
 当票	dàngpiào	pawnticket	paper	form=document;content=contract	attested	kaikki	en-當票-zh-noun-1Ype1Yaj (line 280343, sense 1)	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷一「写了一张当票」 where: pawnshops, by the MOE entry
 状子	zhuàngzi	written complaint; indictment; plaint	paper	form=document;content=lawsuit	attested	kaikki	en-狀子-zh-noun-segMFm4g (line 113487, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百二十回「写与他状子」 where: the county court (from memory)
-诏书	zhàoshū	imperial edict	paper	form=document;content=imperial	attested	cedict	cedict.js:100247 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百一十一「城得全，诏书嘉奖」 圣旨 is the later common word. where: from the emperor
+诏书	zhàoshū	imperial edict	paper	form=document;content=imperial	attested	cedict	cedict.js:100247 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百一十一「城得全，诏书嘉奖」 圣旨 is the later common word. where: from the emperor, by the gloss
 敕书	chìshū	imperial edict	paper	form=document;content=imperial	attested	kaikki	en-敕書-zh-noun-i72ixE8L (line 209406, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百七十八「令草敕书戒谕」 where: from the emperor, by the gloss
 告身	gàoshēn	certificate of appointment to office	paper	form=document;content=official	attested	moe	/26521/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷二·尚书吏部「夺当年禄，追告身」 where: Tang officials, by the MOE entry
 札子	zházi	memorandum between offices	paper	form=document;content=official	attested	moe	/72994/heteronyms/0/definitions/0	cite: wikisource:營造法式@2337124「所奏札子及进书序」
@@ -1605,7 +1605,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 五加皮	wǔjiāpí	bark of Eleutherococcus (a herb used in traditional Chinese medicine to eliminate "wind-dampness")	medicine	form=bark;source=plant	attested	kaikki	en-五加皮-zh-noun-IUYr7yyW (line 47838, sense 1)	cite: wikisource:本草圖經/木部上品卷第十@1324774「五加皮，生汉中及冤句」 Steeped in wine (from memory).
 牡丹皮	mǔdanpí	root bark of the peony tree (used in TCM)	medicine	form=bark;source=plant	attested	cedict	cedict.js:71383 sense 1	cite: wikisource:證類本草/3@2490818「以牡丹皮同煮一伏时」
 秦皮	qínpí	bark of the Chinese ash (Fraxinus chinensis) (An herb used in traditional Chinese medicine to treat swollen eyes and to reduce "heat".)	medicine	form=bark;source=plant	attested	kaikki	en-秦皮-zh-noun-h1Rc4FrO (line 47951, sense 1)	cite: wikisource:本草圖經/木部中品卷第十一@1750847「秦皮，生庐江川谷及冤句」
-苦楝子	kǔliànzǐ	seed of the chinaberry (Melia azedarach) (a herb used in traditional Chinese medicine to "activate qi")	medicine	form=fruit;source=plant	attested	kaikki	en-苦楝子-zh-noun-~v2iVDST (line 191044, sense 1)	cite: wikisource:本草圖經/木部下品卷第十二@1324775「俗间谓之苦楝子」
+苦楝子	kǔliànzǐ	seed of the chinaberry (Melia azedarach) (a herb used in traditional Chinese medicine to "activate qi")	medicine	form=seed;source=plant	attested	kaikki	en-苦楝子-zh-noun-~v2iVDST (line 191044, sense 1)	cite: wikisource:本草圖經/木部下品卷第十二@1324775「俗间谓之苦楝子」
 桑寄生	sāngjìshēng	Twig of the mistletoe Viscum album (A hemi-parasitic shrub used as an herb in traditional Chinese medicine.)	medicine	form=stem;source=plant	attested	kaikki	en-桑寄生-zh-noun-CoHFMz~w (line 47837, sense 1)	cite: wikisource:本草圖經/木部上品卷第十@1324774「桑寄生，出弘农山谷桑上」 where: in mulberry trees, as in the cited line
 木通	mùtōng	stem of the Akebia, especially Akebia quinata or Akebia trifoliata	medicine	form=stem;source=plant	attested	kaikki	en-木通-zh-noun-h4lzxjQb (line 47909, sense 1)	cite: wikisource:本草圖經/本草圖經序@1529613「若通脱次于木通」
 灯心草	dēngxīncǎo	rush (botany)	medicine	form=herb;source=plant	attested	cedict	cedict.js:70588 sense 1	cite: wikisource:本草衍義@2187271「灯心草陜西亦有」 where: wet ground (from memory)
@@ -1640,7 +1640,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 辛夷	xīnyí	flower bud of lily magnolia	medicine	form=flower;source=plant	attested	kaikki	en-辛夷-zh-noun-Z6MXHDk9 (line 98757, sense 2)	cite: wikisource:本草圖經/木部上品卷第十@1324774「辛夷，生汉中川谷」
 蒲黄	púhuáng	pollen of the Typha (cattail or reedmace) (a substance used in traditional Chinese medicine to lower blood cholesterol.)	medicine	form=powder;source=plant	attested	kaikki	en-蒲黃-zh-noun-5z3~sASo (line 90108, sense 1)	cite: wikisource:本草圖經/草部上品之下卷第五@384225「蒲黄，生河东池泽」 where: cattail marsh, says 本草图经
 蒲公英	púgōngyīng	dandelion (Taraxacum mongolicum)	medicine	form=herb;source=plant	attested	cedict	cedict.js:94956 sense 1	cite: wikisource:本草圖經/草部下品之下卷第九@1529607「俗呼为蒲公英」
-车前草	chēqiáncǎo	see 车前[che1 qian2]	medicine	form=herb;source=plant	attested	cedict	cedict.js:105153 sense 1	cite: wikisource:證類本草/6@2490674「今车前草，大叶长穗」 where: roadsides (from memory)
+车前草	chēqiáncǎo	dried whole plantain	medicine	form=herb;source=plant	attested	zhwiki	zh-車前草-zh-noun-urWdvJbN (line 24171, sense 2)	cite: wikisource:證類本草/6@2490674「今车前草，大叶长穗」 where: roadsides (from memory)
 泽兰	zélán	Eupatorium, e.g. Japanese bog orchid (Eupatorium japonicum Thunb)	medicine	form=herb;source=plant	attested	cedict	cedict.js:68124 sense 1	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「泽兰，生汝南诸大泽旁」 where: the edge of marshes, in the cited line
 石韦	shíwěi	leaf of Pyrrosia lingua (An herb used in traditional Chinese medicine to treat urinary tract infection.)	medicine	form=leaf;source=plant	attested	kaikki	en-石韋-zh-noun-bS0goO8x (line 87694, sense 1)	cite: wikisource:本草圖經/草部中品之上卷第六@1430438「石韦，生华阴山谷石上」 where: on rocks, in the cited line
 刘寄奴	liújìnú	Artemisia anomala	medicine	form=herb;source=plant	attested	kaikki	en-劉寄奴-zh-noun-0H0CUBxO (line 149548, sense 1)	cite: wikisource:本草圖經/草部下品之下卷第九@1529607「===刘寄奴===刘寄奴草，生江南」
@@ -1651,7 +1651,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 曼陀罗	màntuóluó	(botany) devil's trumpet (Datura stramonium) (loanword from Sanskrit "māndāra")	medicine	form=flower;source=plant;use=poison	attested	cedict	cedict.js:54316 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷八/花木门「广西曼陀罗花，遍生原野」 Thieves drug food with it, says the same text. where: Guangxi, in the cited line
 羊踯躅	yángzhízhú	yellow azalea that kills sheep	medicine	form=flower;source=plant;use=poison	attested	moe	/113426/heteronyms/0/definitions/0	cite: wikisource:本草圖經/草部下品之上卷第八@1324772「羊踯躅，生太行山川谷及淮南山」 Very poisonous, says 证类本草.
 藜芦	lílú	false hellebore	medicine	form=root;source=plant;use=poison	attested	moe	/123951/heteronyms/0/definitions/0	cite: wikisource:本草圖經/草部下品之上卷第八@1324772「藜芦，生泰山山谷」 Poisonous, says 证类本草.
-常山	chángshān	shrub whose root is taken against ague	medicine	form=root;source=plant;use=poison	attested	moe	/47297/heteronyms/0/definitions/0	cite: wikisource:本草圖經/草部下品之上卷第八@1324772「===常山===常山，文具蜀漆条下」 Poisonous, says 证类本草.
+常山	chángshān	dried root of Dichroa febrifuga	medicine	form=root;source=plant;use=poison	attested	zhwiki	zh-常山-zh-noun-x5XZd1bg (line 38000, sense 2)	cite: wikisource:本草圖經/草部下品之上卷第八@1324772「===常山===常山，文具蜀漆条下」 Poisonous, says 证类本草.
 莨菪	làngdàng	black henbane	medicine	form=seed;source=plant;use=poison	attested	cedict	cedict.js:93851 sense 1	cite: wikisource:本草圖經/草部下品之上卷第八@1324772「===莨菪子===莨菪子，生海滨」 Drives men mad if eaten raw (from memory).
 钩吻	gōuwěn	heartbreak grass (Gelsemium elegans)	medicine	form=herb;source=plant;use=poison	attested	cedict	cedict.js:111019 sense 1	cite: wikisource:本草圖經/草部上品之上卷第四@1315342「稍类钩吻」 Very poisonous, says 证类本草. Also 断肠草. where: Lingnan (from memory)
 枳壳	zhǐqiào	bitter orange (Fructus aurantii) (used in TCM)	medicine	form=fruit;source=plant	attested	cedict	cedict.js:56626 sense 1	cite: wikisource:證類本草/11@2490563「木贼、枳壳各二两」
@@ -1675,8 +1675,8 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 远志	yuǎnzhì	milkwort (Polygala myrtifolia), with roots used in Chinese medicine	medicine	form=root;source=plant	attested	cedict	cedict.js:108349 sense 3	cite: wikisource:本草圖經/草部上品之上卷第四@1315342「远志，生泰山及冤句川谷」
 覆盆子	fùpénzǐ	raspberry	medicine	form=fruit;source=plant	attested	cedict	cedict.js:99163 sense 1	cite: wikisource:證類本草/1@2379916「加胡麻、覆盆子、柏子仁」
 金樱子	jīngyīngzǐ	fruit of Cherokee rose (Rosa laevigata) (a fruit used in traditional Chinese medicine)	medicine	form=fruit;source=plant	attested	kaikki	en-金櫻子-zh-noun-hIixYnec (line 91200, sense 1)	cite: wikisource:本草圖經/草部下品之下卷第九@1529607「===金樱子===金樱子」
-补骨脂	bǔgǔzhī	fruit of the babchi (Psoralea corylifolia)	medicine	form=seed;source=plant	attested	kaikki	en-補骨脂-zh-noun-SrlpTaJR (line 47765, sense 1)	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「补骨脂，生广南诸州及波斯国」 where: Guangnan and Persia, in the cited line
-益智仁	yìzhìrén	fruit of the Alpinia oxyphylla (An herb used in traditional Chinese medicine to treat "yang" deficiency)	medicine	form=seed;source=plant	attested	kaikki	en-益智仁-zh-noun-GvHFUgAt (line 47768, sense 1)	cite: wikisource:太平惠民和劑局方@2187376「益智仁（炒，六十两）」 where: Lingnan (from memory)
+补骨脂	bǔgǔzhī	fruit of the babchi (Psoralea corylifolia)	medicine	form=fruit;source=plant	attested	kaikki	en-補骨脂-zh-noun-SrlpTaJR (line 47765, sense 1)	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「补骨脂，生广南诸州及波斯国」 where: Guangnan and Persia, in the cited line
+益智仁	yìzhìrén	fruit of the Alpinia oxyphylla (An herb used in traditional Chinese medicine to treat "yang" deficiency)	medicine	form=fruit;source=plant	attested	kaikki	en-益智仁-zh-noun-GvHFUgAt (line 47768, sense 1)	cite: wikisource:太平惠民和劑局方@2187376「益智仁（炒，六十两）」 where: Lingnan (from memory)
 白豆蔻	báidòukòu	cardamom (Elettaria cardamomum)	medicine	form=fruit;source=plant	attested	cedict	cedict.js:76445 sense 1	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「白豆蔻，出伽古罗国」 where: foreign ships bring the best, says 本草图经
 肉豆蔻	ròudòukòu	nutmeg (Myristica fragrans Houtt)	medicine	form=seed;source=plant	attested	cedict	cedict.js:89418 sense 1	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「肉豆蔻，出胡国」 where: lands beyond the sea; also grown in Lingnan, says 本草图经
 荜茇	bìbá	long pepper	medicine	form=fruit;source=plant	attested	moe	/123199/heteronyms/0/definitions/0	cite: wikisource:本草圖經/草部中品之下卷第七@1147815「荜茇，出波斯国」 where: Persia and Lingnan, says 本草图经
@@ -1785,3 +1785,310 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 药局	yàojú	dispensary	medicine	form=workplace	attested	cedict	cedict.js:95910 sense 2	cite: wikisource:諸蕃志/卷下@2372386「创药局，人稍知服药」 where: seats of government (from memory)
 本草	běncǎo	a book on Chinese (herbal) medicine	medicine	form=book	attested	cedict	cedict.js:55561 sense 1	cite: library.js:天工开物/下篇/五金「方书、本草，无端妄想」
 针灸	zhēnjiǔ	acupuncture and moxibustion	medicine	form=technique;use=moxibustion	attested	cedict	cedict.js:110834 sense 1	cite: wikisource:證類本草/13@2490515「儿新生慎不可逆加针灸」
+石头	shítou	stone	stone	form=block	attested	cedict	cedict.js:78947 sense 1	cite: library.js:千家诗/太上隐者/答人「高枕石头眠」
+石材	shícái	stone (as building material)	stone	form=block	attested	cedict	cedict.js:78845 sense 1	cite: wikisource:雲林石譜@2395742「土人各以石材厚大者为贵」
+石块	shíkuài	stone	stone	form=block	attested	cedict	cedict.js:78815 sense 1	cite: library.js:天工开物/下篇/五金「其外包环石块曰矿」
+石子	shízǐ	small stone; gravel	stone	form=pebble	attested	cedict	cedict.js:78820 sense 1	cite: wikisource:桂海虞衡志@2619995「小黑石子也」
+卵石	luǎnshí	cobble; cobblestone; pebble	stone	form=pebble	attested	cedict	cedict.js:17653 sense 1	cite: wikisource:硯箋@1546339「端州东溪灵卵石」 where: river beds (from memory)
+鹅卵石	éluǎnshí	pebble	stone	form=pebble	attested	cedict	cedict.js:122381 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十四回「苦竹枪、鹅卵石」 where: river beds (from memory)
+碎石	suìshí	gravel; crushed rock; rock debris	stone	form=gravel	attested	cedict	cedict.js:79434 sense 1	cite: wikisource:雲林石譜@2395742「西京洛河水中出碎石」
+沙砾	shālì	grains of sand	stone	form=gravel	attested	cedict	cedict.js:63132 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷六十一·杂曲歌辞一「沙砾自飘扬」
+沙子	shāzi	sand	stone	form=sand	plausible	cedict	cedict.js:63065 sense 1	Sand is attested as 沙 and 细沙. The hits are of an alchemist's grit.
+细沙	xìshā	fine sand	stone	form=sand	attested	cedict	cedict.js:84925 sense 1	cite: library.js:天工开物/下篇/五金「掘深井取细沙淘炼」
+沙石	shāshí	sand and stones	stone	form=gravel	attested	cedict	cedict.js:63130 sense 1	cite: wikisource:營造法式/第三卷@1314291「用沙石水磨」 Grinds stone smooth, in the cited line.
+流沙	liúshā	quicksand	stone	form=sand	attested	cedict	cedict.js:64675 sense 1	cite: wikisource:諸蕃志/卷上@2372388「西有弱水、流沙」 where: the deserts of the west, as in the cited line
+石板	shíbǎn	slab	stone	form=slab	attested	cedict	cedict.js:78846 sense 1	cite: wikisource:諸蕃志/卷上@2372388「左右铺砌靑黑石板」
+青石	qīngshí	bluestone	stone	form=block;colour=blue-grey	attested	cedict	cedict.js:116995 sense 1	cite: library.js:天工开物/中篇/杀青「巨阔青石覆于炕面」
+条石	tiáoshí	rectangular slab of stone	stone	form=block;working=cut	attested	kaikki	en-條石-zh-noun-9oUjDxZM (line 296992, sense 1)	cite: wikisource:農政全書/卷45@2633281「仍用条石垫」
+滑石	huáshí	talc	stone	form=mineral;stone=talc;colour=white	attested	cedict	cedict.js:67150 sense 1	cite: wikisource:雲林石譜@2395742「以滑石末治令光润」 Soft enough to polish other stone, in the cited line.
+云母	yúnmǔ	mica	stone	form=mineral;stone=mica	attested	cedict	cedict.js:116052 sense 1	cite: wikisource:桂海虞衡志@2619995「轻明如云母爪甲」
+石英	shíyīng	quartz	stone	form=mineral;stone=quartz	plausible	cedict	cedict.js:78924 sense 1	Attested in the names of its white and purple kinds; the plain word was not found alone.
+紫石英	zǐshíyīng	amethyst	stone	form=gem;stone=quartz;colour=purple	attested	cedict	cedict.js:84816 sense 1	cite: wikisource:嶺表錄異/卷01@362102「陇州山中多紫石英」 where: the hills of Longzhou, in the cited line
+火石	huǒshí	flint	stone	form=mineral;stone=flint	attested	cedict	cedict.js:68717 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「囊中悬吊火石、火镰」 Struck for fire.
+浮石	fúshí	pumice	stone	form=mineral;stone=pumice	attested	cedict	cedict.js:64895 sense 1	cite: wikisource:諸蕃志/卷上@2372388「碎如浮石」 Thrown out by a burning mountain, in the cited text.
+不灰木	bùhuīmù	asbestos	stone	form=mineral;stone=asbestos	attested	moe	/3948/heteronyms/0/definitions/0	cite: wikisource:本草圖經/玉石下品卷第三@1324777「不灰木，出上党」 where: Shangdang in Shanxi, in the cited line
+石墨	shímò	graphite	stone	form=mineral;stone=graphite;colour=black	attested	cedict	cedict.js:78816 sense 2	cite: wikisource:文房四譜/卷3@1765358「石墨相着而黑」 In early texts it may mean coal or mineral ink.
+白垩	bái'è	chalk	stone	form=mineral;stone=chalk;colour=white	attested	cedict	cedict.js:76156 sense 1	cite: wikisource:本草圖經/玉石下品卷第三@1324777「又有白垩，生邯郸山谷」 where: Handan, in the cited line
+金刚石	jīngāngshí	diamond	stone	form=gem;stone=diamond	attested	cedict	cedict.js:110483 sense 1	cite: wikisource:諸蕃志/卷上@2372388「有金刚石，似紫石英，百炼不销」 where: India and beyond (from memory)
+金刚钻	jīngāngzuàn	a diamond	stone	form=tool;stone=diamond	attested	cedict	cedict.js:110487 sense 1	cite: wikisource:證類本草/20@2490584「欲穿须得金刚钻」 Drills pearls, in the cited line.
+解玉砂	jiěyùshā	hard sand for cutting jade	stone	form=abrasive	attested	moe	/128977/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/志/卷三十九「贡绢、白磁盏、解玉砂」 where: Xingzhou in Hebei, which sent it as tribute, in the cited text
+石燕	shíyàn	fossil shell shaped like a swallow	stone	form=fossil	attested	moe	/102585/heteronyms/0/definitions/0	cite: wikisource:雲林石譜@2395742「零陵石燕」 where: Lingling in Yongzhou, in the cited line
+陨石	yǔnshí	meteorite	stone	form=block	attested	cedict	cedict.js:114807 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷十五「陨石入地七尺」 An omen (from memory).
+石笋	shísǔn	stalagmite	stone	form=dripstone	attested	cedict	cedict.js:78914 sense 1	cite: wikisource:雲林石譜@2395742「巉崄怪岩窦中出石笋」 where: caves, in the cited line
+钟乳	zhōngrǔ	stalactite	stone	form=dripstone	attested	cedict	cedict.js:111987 sense 1	cite: wikisource:桂海虞衡志@2619995「钟乳垂下累累」 where: caves, in the cited text
+黄土	huángtǔ	loess (yellow sandy soil typical of north China)	stone	form=earth;colour=yellow	attested	cedict	cedict.js:122998 sense 1	cite: library.js:天工开物/上篇/粹精「洁净黄土于内」 where: the northern plateau, by the gloss
+石炭	shítàn	coal (old)	stone	form=fuel;stone=coal;colour=black	attested	cedict	cedict.js:78889 sense 1	cite: wikisource:營造法式/第二十七卷@2399580「软石炭：三十二斤」 where: the north (from memory)
+石油	shíyóu	petroleum	stone	form=fuel	attested	cedict	cedict.js:78869 sense 2	cite: wikisource:證類本草/13@2490515「内有石油，燃之烟甚浓」 where: Yan'an in Shaanxi, in the cited text
+猛火油	měnghuǒyóu	petroleum thrown as fire in war	stone	form=fuel	attested	moe	/93484/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武经总要/前集/卷十二「右放猛火油」 where: war, in the cited text
+硫黄	liúhuáng	sulfur	stone	form=mineral;stone=sulphur;colour=yellow	attested	cedict	cedict.js:79309 sense 1	cite: library.js:天工开物/下篇/五金「土硫黄十两」
+硝石	xiāoshí	niter	stone	form=mineral;stone=saltpetre	attested	cedict	cedict.js:79271 sense 1	cite: library.js:天工开物/下篇/五金「硝石一两。」
+白矾	báifán	alum	stone	form=mineral;stone=alum;colour=white	attested	cedict	cedict.js:76328 sense 1	cite: library.js:天工开物/中篇/杀青「先以白矾水染过」 Also 明矾.
+礜石	yùshí	arsenopyrite (FeAsS)	stone	form=mineral;stone=arsenic	attested	cedict	cedict.js:79857 sense 1	cite: wikisource:雲林石譜@2395742「===礜石===鹳巢中」 Kills rats (from memory).
+信石	xìnshí	arsenolite	stone	form=mineral;stone=arsenic	attested	kaikki	en-信石-zh-noun-8KEjFcVV (line 143527, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「皆有砒井，故名信石」 where: Xinzhou in Jiangxi, in the cited text
+火药	huǒyào	gunpowder	stone	form=powder	attested	cedict	cedict.js:68739 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「火药机械之窍」
+白灰	báihuī	lime	stone	form=lime;colour=white	attested	kaikki	en-白灰-zh-noun-77qoy~~8 (line 142765, sense 1)	cite: wikisource:營造法式/第二十八卷@1375726「黄白灰同」
+灰泥	huīní	plaster	stone	form=plaster	attested	cedict	cedict.js:68810 sense 1	cite: wikisource:營造法式/第二十八卷@1375726「用破灰泥」
+玉	yù	jade	stone	form=gem;stone=jade	attested	cedict	cedict.js:72557 sense 1	cite: library.js:天工开物/下篇/五金「云钢可切玉」 where: Khotan sends the best, says 天工开物
+玉石	yùshí	jade	stone	form=gem;stone=jade	attested	cedict	cedict.js:72609 sense 1	cite: wikisource:硯箋@1546339「我有歙州韫玉石」
+璞玉	púyù	uncut or unpolished jade	stone	form=gem;stone=jade;working=raw	attested	kaikki	en-璞玉-zh-noun-o~8gsgBE (line 207006, sense 1)	cite: Classical-Modern@4e746ea:孟子/梁惠王章句下/第九节「今有璞玉于此」
+白玉	báiyù	white jade	stone	form=gem;stone=jade;colour=white	attested	cedict	cedict.js:76275 sense 1	cite: wikisource:歷代名畫記/卷第三@2369582「小轴白玉为上」 where: the white jade river of Khotan, says 天工开物
+碧玉	bìyù	jasper	stone	form=gem;stone=jasper	attested	cedict	cedict.js:79493 sense 1	cite: wikisource:硯譜@2343269「以碧玉为砚」 The gloss says jasper; old writers often mean green jade (from memory).
+羊脂玉	yángzhīyù	finest white jade, like mutton fat	stone	form=gem;stone=jade;colour=white	attested	moe	/113404/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「中藏羊脂玉」 where: the far west, says 天工开物
+珉	mín	jade-like stone	stone	form=gem	attested	cedict	cedict.js:72889 sense 1	cite: Classical-Modern@4e746ea:山海经/山经/中山经「其阴多白珉」
+碔砆	wǔfū	stone that passes for jade	stone	form=gem	attested	moe	/103275/heteronyms/0/definitions/0	cite: wikisource:王禎農書 (維基文庫點校本)/集05@14152461「易碔砆而为美玉」
+玉器	yùqì	jade artifact	stone	form=carving;stone=jade;working=carved	attested	cedict	cedict.js:72562 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「凡玉器琢余碎」
+玉佩	yùpèi	jade pendant	stone	form=pendant;stone=jade	attested	cedict	cedict.js:72560 sense 1	cite: wikisource:硯箋@1546339「大明宫里玉佩鸣」 where: men and women of rank (from memory)
+玉环	yùhuán	jade ring worn at the girdle	stone	form=ring;stone=jade	attested	moe	/94238/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「玉龙冠绶玉环」
+玉玦	yùjué	penannular jade pendant (often used as a symbol of separation or resolution, for homophony reasons)	stone	form=ring;stone=jade	attested	cedict	cedict.js:72598 sense 1	cite: Classical-Modern@4e746ea:太平御览/休征部/卷二「玉玦二，玉璜一」 A gap in the ring; sent as a sign of parting (from memory).
+玉簪	yùzān	jade hairpin	stone	form=hairpin;stone=jade	attested	moe	/94270/heteronyms/0/definitions/0	cite: wikisource:輟耕錄/卷13@2634048「惟遗一玉簪」
+玉带	yùdài	jade belt	stone	form=belt;stone=jade	attested	kaikki	en-玉帶-zh-noun-jGSzjOMn (line 39898, sense 1)	cite: wikisource:諸蕃志/卷上@2372388「系玉带，蹑间金」 where: the highest officials, by the MOE entry
+璧	bì	jade annulus	stone	form=ring;stone=jade;working=carved	attested	cedict	cedict.js:73521 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「连城之璧」 where: rites and gifts of state (from memory)
+圭	guī	jade tablet, square at the base and rounded or pointed at the top, held by the nobility at ceremonies	stone	form=tablet;stone=jade	attested	cedict	cedict.js:24825 sense 1	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「命圭九寸，谓之桓圭」 where: rites of state (from memory)
+璋	zhāng	jade tablet used in ceremonies, shaped like the left or right half of a "gui" 圭[gui1], also given to male infants to play with	stone	form=tablet;stone=jade	attested	cedict	cedict.js:73506 sense 1	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「大璋中璋九寸」 where: rites of state, by the gloss
+琮	cóng	jade tube with round hole and rectangular sides, used ceremonially in ancient times	stone	form=tube;stone=jade	attested	cedict	cedict.js:73301 sense 1	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「璧琮九寸，诸侯」 where: rites of state (from memory)
+璜	huáng	semicircular jade ornament	stone	form=pendant;stone=jade	attested	cedict	cedict.js:73511 sense 1	cite: Classical-Modern@4e746ea:太平御览/休征部/卷二「玉玦二，玉璜一」
+如意	rúyì	ruyi scepter, a symbol of power and good fortune	stone	form=sceptre	attested	cedict	cedict.js:30065 sense 2	cite: Classical-Modern@4e746ea:世说新语/汰侈「以铁如意击之」 Of iron in the cited line; also of jade (from memory).
+玉磬	yùqìng	chime of jade	stone	form=instrument;stone=jade	attested	moe	/94260/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷十「前列编钟玉磬」 where: court rites, in the cited text
+玉壶	yùhú	wine pot of jade	stone	form=vessel;stone=jade	attested	moe	/94154/heteronyms/0/definitions/0	cite: wikisource:文房四譜/卷3@1765358「比藏冰之玉壶」
+玉盘	yùpán	jade plate	stone	form=vessel;stone=jade	attested	kaikki	en-玉盤-zh-noun-yQ6kw-7d (line 170262, sense 1)	cite: wikisource:齊民要術/卷第十@328912「以玉盘盛仙桃七颗」
+玉枕	yùzhěn	jade pillow	stone	form=pillow;stone=jade	attested	moe	/94198/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:乐府诗集/卷七十九·近代曲辞一「向灯垂玉枕」
+玉屑	yùxiè	crumbs of jade, eaten to live for ever	stone	form=powder;stone=jade	attested	moe	/94164/heteronyms/0/definitions/0	cite: wikisource:證類本草/1@2379916「若玉屑、玉泉」 where: Daoist seekers of long life, by the MOE entry
+玉匣	yùxiá	jade burial suit	stone	form=garment;stone=jade	attested	kaikki	en-玉匣-zh-noun-eRD8pCt8 (line 298355, sense 1)	cite: wikisource:證類本草/3@2490818「皆用珠玉匣，是使不朽」 where: Han royal tombs, by the MOE entry
+宝石	bǎoshí	precious stone; gem	stone	form=gem	attested	cedict	cedict.js:33602 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「凡宝石皆出井中」 where: wells of Yunnan and the western lands, says 天工开物
+玛瑙	mǎnǎo	agate	stone	form=gem;stone=agate	attested	cedict	cedict.js:73454 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「凡玛瑙非石」
+红玛瑙	hóngmǎnǎo	cornelian	stone	form=gem;stone=agate;colour=red	attested	cedict	cedict.js:84260 sense 1	cite: wikisource:諸蕃志/卷上@2372388「缦布、红玛瑙」 where: lands beyond the sea, in the cited text
+水晶	shuǐjīng	crystal	stone	form=gem;stone=crystal	attested	cedict	cedict.js:62042 sense 1	cite: wikisource:文房四譜/卷2@2610495「火齐、水晶之饰」
+紫水晶	zǐshuǐjīng	amethyst	stone	form=gem;stone=crystal;colour=purple	attested	cedict	cedict.js:84812 sense 1	cite: wikisource:夢粱錄/卷17@2399618「紫水晶数珠」
+祖母绿	zǔmǔlǜ	emerald	stone	form=gem;stone=emerald;colour=green	attested	cedict	cedict.js:80080 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷三十二「其他祖母绿、猫儿眼」 where: Muslim traders (from memory)
+瑟瑟	sèsè	blue-green gem of the west	stone	form=gem;colour=blue	attested	moe	/95206/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「为瑟瑟珠」
+珊瑚	shānhú	coral	stone	form=gem;stone=coral	attested	cedict	cedict.js:72892 sense 1	cite: wikisource:洞天清錄@2607897「或以小株珊瑚为之」 where: warm seas, by the MOE entry
+珊瑚树	shānhúshù	branching coral set up as a treasure	stone	form=gem;stone=coral	attested	moe	/94626/heteronyms/0/definitions/0	cite: wikisource:證類本草/4@2490646「珊瑚树皮如花」 where: rich men's halls, in the cited line
+珍珠	zhēnzhū	pearl	stone	form=gem;stone=pearl	attested	cedict	cedict.js:72905 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「凡珍珠必产蚌腹」 where: the pearl beds of Leizhou and Lianzhou, says 天工开物
+珠子	zhūzi	pearl	stone	form=bead;stone=pearl	attested	cedict	cedict.js:72942 sense 1	cite: wikisource:諸蕃志@14221009「珠子砗磲象牙」
+夜明珠	yèmíngzhū	luminous pearl; a kind of legendary pearl that glows in the dark	stone	form=gem;stone=pearl	attested	kaikki	en-夜明珠-zh-noun-1NQmsPRz (line 176643, sense 1)	cite: Classical-Modern@4e746ea:元史/列传/卷七十一「藏隐玉杯夜明珠」 Said to shine by itself.
+珠母	zhūmǔ	oyster that bears pearls	stone	form=shellfish;stone=pearl	attested	moe	/94699/heteronyms/0/definitions/0	cite: wikisource:諸蕃志/卷下@2372386「所采者曰珠母」 where: the pearl beds of the southern sea (from memory)
+砗磲	chēqú	giant clam (subfamily Tridacninae)	stone	form=shell	attested	cedict	cedict.js:79282 sense 1	cite: wikisource:證類本草/22@2490616「状似砗磲」 where: the southern sea (from memory)
+玳瑁	dàimào	tortoiseshell	stone	form=shell;colour=mottled	attested	cedict	cedict.js:72843 sense 2	cite: wikisource:雲林石譜@2395742「全若玳瑁」 where: the southern sea (from memory)
+琥珀	hǔpò	amber	stone	form=gem;stone=amber	attested	cedict	cedict.js:73293 sense 1	cite: wikisource:諸蕃志/卷上@2372388「猫儿睛、琥珀、蕃布」 where: Yunnan and lands beyond the sea (from memory)
+琅玕	lánggān	pearl-like gemstone	stone	form=gem	attested	kaikki	en-琅玕-zh-noun-4DJD8ugr (line 143711, sense 1)	cite: wikisource:雲林石譜@2395742「===琅玕石===」 Branches like coral; white when raised, then purple-black, says the text. where: the sea off Mingzhou, says the text
+琉璃	liúli	colored or clear glass art object	stone	form=glass	attested	cedict	cedict.js:73273 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/珠玉「玛瑙水晶琉璃」 The word covers glass and glaze.
+玻璃	bōli	glass	stone	form=glass	attested	cedict	cedict.js:72859 sense 1	cite: wikisource:硯譜@2343269「以玻璃为匣」 where: the western lands (from memory)
+琉璃珠	liúlízhū	coloured glass bead	stone	form=bead;stone=glass	attested	moe	/95035/heteronyms/0/definitions/0	cite: wikisource:諸蕃志/卷上@2372388「五色茸、琉璃珠」 where: trade with lands beyond the sea, in the cited text
+念珠	niànzhū	prayer beads	stone	form=bead	attested	cedict	cedict.js:41117 sense 1	cite: wikisource:證類本草/14@2490533「今僧家贯之为念珠」 Of seeds in the cited line; also of crystal and wood (from memory). where: Buddhist monks, in the cited line
+数珠	shùzhū	prayer beads	stone	form=bead	attested	cedict	cedict.js:51012 sense 2	cite: wikisource:夢粱錄/卷17@2399618「紫水晶数珠」 where: Buddhists, by the MOE entry
+璎珞	yīngluò	jade or pearl necklace	stone	form=necklace	attested	cedict	cedict.js:73661 sense 1	cite: wikisource:諸蕃志/卷上@2372388「身披璎珞」 where: foreign kings, in the cited line, and Buddhist figures
+珠帘	zhūlián	curtain of strung pearls or beads	stone	form=curtain;stone=pearl	attested	moe	/94717/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷七「锦额珠帘」
+珠翠	zhūcuì	ornaments made with pearls and jade	stone	form=ornament;stone=pearl	attested	kaikki	en-珠翠-zh-noun-JamxkK0M (line 183186, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「加之珠翠装饰」
+珠宝	zhūbǎo	jewels	stone	form=gem	attested	cedict	cedict.js:72943 sense 2	cite: wikisource:諸蕃志/卷上@2372388「皆饰以金玉珠宝」
+假山	jiǎshān	rockery	stone	form=rockery	attested	cedict	cedict.js:8885 sense 2	cite: wikisource:營造法式/第二十七卷@2399580「泥假山：」 where: gardens (from memory)
+怪石	guàishí	stone of strange shape, prized	stone	form=scholar-rock	attested	moe	/52873/heteronyms/0/definitions/0	cite: wikisource:雲林石譜@2395742「皆有怪石隐草木中」 where: gardens and studies (from memory)
+太湖石	tàihúshí	pierced limestone from Lake Tai	stone	form=scholar-rock;stone=limestone	attested	moe	/36511/heteronyms/0/definitions/0	cite: wikisource:雲林石譜@2395742「===太湖石===平江府」 where: Lake Tai, by the name
+英石	yīngshí	ornamental limestone rock (供石[gong1 shi2]) from Yingde 英德[Ying1 de2], Guangdong	stone	form=scholar-rock;stone=limestone	attested	cedict	cedict.js:93297 sense 1	cite: wikisource:雲林石譜@2395742「===英石===英州」 where: Yingzhou in Guangdong, in the cited line
+端石	duānshí	inkstone rock from Duanxi	stone	form=block	attested	moe	/107134/heteronyms/0/definitions/0	cite: wikisource:雲林石譜@2395742「===端石===端州」 where: Duanxi in Guangdong, by the MOE entry
+石碑	shíbēi	stele	stone	form=stele;working=carved	attested	cedict	cedict.js:78906 sense 1	cite: wikisource:輟耕錄/卷17@2574198「或植一小石碑」
+墓碑	mùbēi	gravestone	stone	form=stele;working=carved	attested	cedict	cedict.js:26386 sense 1	cite: wikisource:輟耕錄/卷01@2450799「墓碑〉云：太宗」 where: graves, by the gloss
+墓志	mùzhì	inscribed stone tablet placed in a tomb; memorial inscription on such a tablet	stone	form=tablet;working=carved	attested	cedict	cedict.js:26392 sense 1	cite: wikisource:硯箋@1546339「保母墓志，云：」 where: inside a tomb, by the gloss
+碑石	bēishí	vertical stone tablet for carved inscriptions	stone	form=stele	attested	cedict	cedict.js:79453 sense 2	cite: wikisource:文房四譜/卷5@2346966「以书碑石」
+石刻	shíkè	stone inscription	stone	form=inscription;working=carved	attested	cedict	cedict.js:78797 sense 1	cite: wikisource:洞天清錄@2607897「古今石刻辨」
+石像	shíxiàng	stone statue	stone	form=statue;working=carved	attested	cedict	cedict.js:78793 sense 1	cite: wikisource:歷代名畫記/卷第九@2369990「雕刻石像」
+石人	shírén	stone figure of a man	stone	form=statue;working=carved	attested	moe	/102499/heteronyms/0/definitions/0	cite: wikisource:文房四譜/卷3@1765358「捧烛石人四十余人」 where: before great tombs (from memory)
+石狮子	shíshīzi	guardian lion, a lion statue traditionally placed at the entrance of Chinese imperial palaces, imperial tombs, temples etc	stone	form=statue;working=carved	attested	cedict	cedict.js:78899 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷一/地理门「石磬、石狮子、石牀」 where: gates, by the gloss
+翁仲	wēngzhòng	great figure that guards a tomb	stone	form=statue	attested	moe	/113948/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷四十三「石翁仲他兽」 where: the tombs of men of rank, in the cited text
+华表	huábiǎo	marble pillar (ornamental column in front of places, tombs)	stone	form=pillar;working=carved	attested	cedict	cedict.js:94149 sense 1	cite: wikisource:營造法式/目錄@1136485「乌头门华表」 where: before palaces and tombs, by the gloss
+石经	shíjīng	stone classic	stone	form=inscription;working=carved	attested	kaikki	en-石經-zh-noun-T7EYSWxi (line 208311, sense 1)	cite: wikisource:文房四譜/卷1@2401958「见蔡邕《石经》」 where: the Han and Tang schools of the capital (from memory)
+石窟	shíkū	grotto	stone	form=cave	attested	cedict	cedict.js:78909 sense 2	cite: Classical-Modern@4e746ea:武林旧事/卷五「坐禅石窟中」 where: Buddhist cliffs, by the gloss
+石室	shíshì	stone hut; stone chamber	stone	form=cave	attested	kaikki	en-石室-zh-noun-ISgNHTA6 (line 48459, sense 1)	cite: wikisource:文房四譜/卷1@2401958「于石室内得素书」 where: mountain hermits, in the cited line
+石棺	shíguān	sarcophagus	stone	form=coffin	attested	cedict	cedict.js:78860 sense 1	cite: wikisource:輟耕錄/卷03@2316092「国人殓以石棺」
+石柱	shízhù	upright stone	stone	form=pillar	attested	cedict	cedict.js:78853 sense 2	cite: Classical-Modern@4e746ea:东京梦华录/卷一「桥下密排石柱」
+石阶	shíjiē	stone step	stone	form=step	attested	cedict	cedict.js:78942 sense 1	cite: wikisource:輟耕錄/卷05@2127513「清风堂石阶上」
+石桥	shíqiáo	stone bridge	stone	form=bridge	attested	kaikki	en-石橋-zh-noun-HBSLpgqK (line 59740, sense 1)	cite: wikisource:桂海虞衡志@2619995「石桥甚华」
+石栏	shílán	stone railing	stone	form=railing	attested	kaikki	en-石欄-zh-noun-JZbSD4Oy (line 295012, sense 1)	cite: wikisource:夢粱錄/卷11@1324881「以石栏护」
+石幢	shíchuáng	stone pillar cut with scripture	stone	form=pillar;working=carved	attested	moe	/102531/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷五「《道德经》石幢」 where: temples, by the MOE entry
+石敢当	shígǎndāng	stone tablet erected to ward off evil spirits	stone	form=stele;working=carved	attested	cedict	cedict.js:78840 sense 1	cite: wikisource:輟耕錄/卷17@2574198「镌其上曰石敢当」 where: set against a lane that points at a house, says the text
+石墩	shídūn	carved stone block used as a seat (especially a stone block used as the base of a column)	stone	form=seat	attested	kaikki	en-石墩-zh-noun-xITd7WNR (line 270894, sense 1)	cite: wikisource:夢粱錄/卷07@1155655「人家门首有青石墩」 where: house gates, in the cited line
+石壁	shíbì	cliff; precipice	stone	form=cliff	attested	kaikki	en-石壁-zh-noun-Q5Gm9ETO (line 121707, sense 1)	cite: wikisource:桂海虞衡志@2619995「石壁下有大洞」
+石墙	shíqiáng	stone wall	stone	form=wall	attested	kaikki	en-石牆-zh-noun--KqHU8JU (line 164730, sense 1)	cite: Classical-Modern@4e746ea:武经总要/前集/卷十六「石墙约五十里」
+磨石	móshí	whetstone	stone	form=abrasive	attested	cedict	cedict.js:79768 sense 1	cite: library.js:天工开物/上篇/粹精「凡磨石有两种」
+石斧	shífǔ	polished stone axe	stone	form=tool	attested	moe	/102542/heteronyms/0/definitions/0	cite: wikisource:雲林石譜@2395742「石斧大如掌」 Found in the ground and called thunder's (from memory).
+碌碡	liùzhou	stone roller (for threshing grain, leveling ground etc)	stone	form=tool	attested	cedict	cedict.js:79415 sense 1	cite: wikisource:齊民要術/卷第二@1142957「映日用碌碡碾」 where: threshing floors, by the gloss
+磬	qìng	chime stones, ancient percussion instrument made of stone or jade pieces hung in a row and struck as a xylophone	stone	form=instrument	attested	cedict	cedict.js:79793 sense 1	cite: wikisource:雲林石譜@2395742「名磬石山」 where: court rites and monasteries (from memory)
+石鼓	shígǔ	drum-shaped stone; ten were cut with old script	stone	form=stele	attested	moe	/102657/heteronyms/0/definitions/0	cite: wikisource:洞天清錄@2607897「作石鼓文书」
+石锅	shíguō	stone bowl; dolsot	stone	form=vessel	attested	kaikki	en-石鍋-zh-noun-Xu6C1~3z (line 170217, sense 1)	cite: wikisource:太平惠民和劑局方@2187376「于石锅内，慢火熬」
+围棋	wéiqí	the game of Go	stone	form=game	attested	cedict	cedict.js:24416 sense 1	cite: wikisource:夢粱錄/卷03@2610522「围棋投壶」
+棋子	qízǐ	chess piece	stone	form=game	attested	cedict	cedict.js:57851 sense 1	cite: wikisource:雲林石譜@2395742「磨砻为棋子」 Of black and white stone, in the cited line.
+猫儿眼	māoryǎn	chrysoberyl that shows a line of light like a cat's eye	stone	form=gem	attested	moe	/132863/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:醒世恒言/卷二十三「顶上嵌猫儿眼」 where: Muslim traders and lands beyond the sea (from memory)
+兽皮	shòupí	animal skin	hides	form=skin;material=hide	attested	cedict	cedict.js:72474 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡取兽皮制服」
+皮毛	pímáo	fur	hides	form=skin;material=fur	attested	cedict	cedict.js:76911 sense 1	cite: wikisource:洞天清錄@2607897「飞禽走兽但取皮毛」
+生皮	shēngpí	raw hide	hides	form=skin;material=hide;working=raw	attested	cedict	cedict.js:74200 sense 2	cite: wikisource:齊民要術/卷第九@10040910「但是生皮，无问年岁久远」 Boiled for glue, in the cited text.
+熟皮	shúpí	tanned skin	hides	form=leather;material=hide;working=tanned	attested	moe	/91069/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「以熟皮一方置坐下」
+皮革	pígé	leather	hides	form=leather;material=hide	attested	cedict	cedict.js:76955 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/锤锻「攻皮革用扁钻」
+革	gé	animal hide	hides	form=leather;material=hide	attested	cedict	cedict.js:117423 sense 1	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「凡察革之道」
+韦	wéi	soft leather	hides	form=leather;material=hide;working=tanned	attested	cedict	cedict.js:117591 sense 1	cite: Classical-Modern@4e746ea:周礼/春官宗伯/典命&职丧「凡兵事，韦弁服」 Dressed soft, without hair, by the MOE entry.
+牛皮	niúpí	cowhide	hides	form=leather;animal=ox;material=hide	attested	cedict	cedict.js:71299 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「或以最厚牛皮」 Thick: shields, drums, soles, glue (from memory).
+羊皮	yángpí	sheepskin	hides	form=leather;animal=sheep;material=hide	attested	cedict	cedict.js:87387 sense 1	cite: library.js:天工开物/下篇/五金「硝扩羊皮使最薄」 Gilt thin for trimming, in the cited line.
+羔皮	gāopí	lambskin	hides	form=fur;animal=sheep;material=fur	attested	cedict	cedict.js:87639 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零四「为裘以黑羔皮」 where: court robes, in the cited line
+鹿皮	lùpí	deerskin	hides	form=leather;animal=deer;material=hide	attested	kaikki	en-鹿皮-zh-noun-qAkvZfAz (line 154706, sense 1)	cite: Classical-Modern@4e746ea:大唐西域记/卷七　五国「去珍服，披鹿皮」 where: hermits, as in the cited line
+麂皮	jǐpí	suede	hides	form=leather;animal=deer;material=hide	attested	cedict	cedict.js:122698 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「麂皮去毛，硝熟为袄裤」 where: Chu, with its market below Mount Hua, says 天工开物
+虎皮	hǔpí	skin of tiger	hides	form=fur;animal=tiger;material=fur	attested	kaikki	en-虎皮-zh-noun-~ooBWHfm (line 314560, sense 1)	cite: wikisource:諸蕃志/卷上@2372388「以虎皮蒙杌」 where: chiefs and generals (from memory)
+貂皮	diāopí	mink fur	hides	form=fur;animal=sable;material=fur	attested	cedict	cedict.js:102335 sense 1	cite: Classical-Modern@4e746ea:唐六典/卷二十二·少府军器监「貂皮出诸军州」 where: Liaodong and Korea, says 天工开物
+银鼠	yínshǔ	ermine, whose white fur is worn	hides	form=fur;animal=ermine;material=fur	attested	moe	/144294/heteronyms/0/definitions/0	cite: wikisource:輟耕錄/卷21@2619873「银鼠皮壁幢」 where: the Yuan court, in the cited text
+象皮	xiàngpí	elephant hide	hides	form=leather;animal=elephant;material=hide	attested	kaikki	en-象皮-zh-noun-tBY9G6Kq (line 110861, sense 1)	cite: wikisource:桂海虞衡志@2619995「象皮兜鍪」 where: the far southwest (from memory)
+蛇皮	shépí	snake skin	hides	form=skin;animal=snake;material=hide	attested	cedict	cedict.js:96590 sense 1	cite: wikisource:桂海虞衡志@2619995「蚺蛇皮腰鼓」 Drumheads of python, in the cited line. where: the far south (from memory)
+皮裘	píqiú	coat of fur	hides	form=garment;material=fur	attested	moe	/99793/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「羊皮裘母贱子贵」 where: the cold north (from memory)
+狐裘	húqiú	fox-fur robe	hides	form=garment;animal=fox;material=fur	attested	kaikki	en-狐裘-zh-noun-Tmgvmvq3 (line 89361, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「黄褐狐裘值貂五分之一」 where: the cold north; the rich (from memory)
+貂裘	diāoqiú	coat of sable	hides	form=garment;animal=sable;material=fur	attested	moe	/132824/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「服貂裘者立风雪中」 where: the cold north; the very rich (from memory)
+皮袄	pí'ǎo	fur-lined jacket	hides	form=garment;material=fur	attested	kaikki	en-皮襖-zh-noun-FD0wzG8m (line 178489, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第十一回「身穿貂鼠皮袄」 where: the cold north (from memory)
+皮衣	píyī	leather jacket or coat	hides	form=garment;material=hide	plausible	cedict	cedict.js:76941 sense 1	Fur coats are attested as 皮裘 and 皮袄. The hits read across other words.
+皮裤	píkù	leather pants	hides	form=garment;material=hide	attested	cedict	cedict.js:76945 sense 1	cite: Classical-Modern@4e746ea:水浒传/第四十九回「穿了豹皮裤、虎皮」 where: hunters, in the cited text
+皮帽	pímào	fur cap; fur hat	hides	form=headwear;material=fur	attested	kaikki	en-皮帽-zh-noun-f21LVuSq (line 324418, sense 1)	cite: Classical-Modern@4e746ea:元史/志/卷三十「殓用貂皮袄、皮帽」 where: the Mongol court, in the cited text
+暖帽	nuǎnmào	warm hat of fur	hides	form=headwear;material=fur	attested	moe	/70472/heteronyms/0/definitions/0	cite: wikisource:本草衍義@2187271「取皮为暖帽」
+皮弁	píbiàn	cap of deerskin worn at rites	hides	form=headwear;animal=deer;material=hide	attested	moe	/99723/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:周礼/春官宗伯/典命&职丧「眡朝，则皮弁服」 where: Zhou lords and later rites, by the MOE entry
+皮靴	píxuē	leather shoe	hides	form=footwear;material=hide	attested	kaikki	en-皮靴-zh-noun-vECOeW7z (line 258335, sense 1)	cite: Classical-Modern@4e746ea:宋史/志/卷一百零一「银带、乌皮靴」
+靴	xuē	boots	hides	form=footwear	attested	cedict	cedict.js:117457 sense 1	cite: wikisource:諸蕃志/卷上@2372388「着番杉，穿皂靴」
+革履	gélǚ	leather shoes	hides	form=footwear;material=hide	attested	cedict	cedict.js:117436 sense 1	cite: wikisource:諸蕃志/卷上@2372388「锦袍，蹑革履」
+皮鞋	píxié	leather shoes	hides	form=footwear;material=hide	attested	cedict	cedict.js:76957 sense 1	cite: wikisource:瀛涯勝覽@2697570「脚穿皮鞋」
+皂靴	zàoxuē	black formal riding boots	hides	form=footwear	attested	kaikki	en-皂靴-zh-noun-V7AeSpNY (line 86152, sense 1)	cite: wikisource:輟耕錄/卷11@2573876「皂靴，用烟墨标」 where: officials (from memory)
+皮带	pídài	leather belt	hides	form=belt;material=hide	attested	cedict	cedict.js:76900 sense 2	cite: Classical-Modern@4e746ea:新唐书/列传/卷一百四十五「素皮带，乌革履」
+犀带	xīdài	belt set with rhinoceros horn	hides	form=belt;animal=rhinoceros;material=horn	attested	moe	/92856/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷一百一十三「始命犀带佩鱼」 where: high officials, in the cited line
+角带	jiǎodài	belt with plaques of horn	hides	form=belt;material=horn	attested	moe	/128846/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷五「皂衫角带不顶帽」 where: shop managers in Kaifeng, in the cited text
+韝	gōu	archer's arm guard	hides	form=arm-guard;material=hide	attested	cedict	cedict.js:117674 sense 1	cite: Classical-Modern@4e746ea:汉书/传/东方朔传「绿帻傅韝」 where: archers, by the gloss
+鞍	ān	(bound form) saddle	hides	form=saddle	attested	cedict	cedict.js:117507 sense 1	cite: wikisource:桂海虞衡志@2619995「蛮鞍，西南诸蕃所作」 Wood under leather (from memory).
+马鞍	mǎ'ān	saddle	hides	form=saddle;animal=horse	attested	cedict	cedict.js:120122 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷七十三·杂曲歌辞十「举手拍马鞍」
+鞍鞯	ānjiān	(literary) a saddle with a saddle blanket	hides	form=saddle;animal=horse	attested	cedict	cedict.js:117513 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十五·横吹曲辞五「西市买鞍鞯」
+障泥	zhàngní	flaps that hang from the saddle against mud	hides	form=saddle-flap;animal=horse	attested	moe	/148722/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:乐府诗集/卷二十五·横吹曲辞五「绿地障泥锦」 Of brocade in the cited line; also of leather (from memory).
+辔	pèi	bridle; reins	hides	form=bridle;animal=horse	attested	cedict	cedict.js:106099 sense 1	cite: wikisource:諸蕃志/卷上@2372388「鞍辔皆以乌金」
+缰绳	jiāngshéng	reins	hides	form=bridle;animal=horse	attested	cedict	cedict.js:117581 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五回「不曾解得缰绳」
+笼头	lóngtou	headstall	hides	form=bridle	attested	cedict	cedict.js:83414 sense 1	cite: wikisource:歷代名畫記/卷第七@2369930「以金笼头牵之」
+马鞭	mǎbiān	horsewhip	hides	form=whip	attested	cedict	cedict.js:120125 sense 1	cite: wikisource:本草圖經/木部下品卷第十二@1324775「苗如马鞭，有节」
+鞭子	biānzi	whip	hides	form=whip	attested	cedict	cedict.js:117556 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷五「把马鞭子打在板上」
+皮鞭	píbiān	lash	hides	form=whip;material=hide	attested	cedict	cedict.js:76960 sense 1	cite: Classical-Modern@4e746ea:旧唐书/列传/卷一百四十六「或皮鞭鞭之」 A punishment, in the cited line.
+皮条	pítiáo	thong	hides	form=thong;material=hide	attested	cedict	cedict.js:76907 sense 1	cite: wikisource:桂海虞衡志@2619995「靶以皮条缠束」
+皮囊	pínáng	leather bag	hides	form=bag;material=hide	attested	cedict	cedict.js:76887 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷二百四十三「皮囊贮铁蒺莉」
+皮袋	pídài	leather bag	hides	form=bag;material=hide	attested	cedict	cedict.js:76942 sense 1	cite: wikisource:諸蕃志/卷下@2372386「以皮袋收之」
+皮箱	píxiāng	leather suitcase	hides	form=box;material=hide	attested	cedict	cedict.js:76926 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷二百五十一·诙谐七「共有一巨皮箱」
+皮匣	píxiá	box of leather	hides	form=box;material=hide	attested	moe	/99703/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:喻世明言/卷一「放在个大皮匣内」
+皮船	píchuán	boat of hide stretched on a frame	hides	form=boat;material=hide	attested	moe	/99784/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:宋史/列传/卷十八「太祖乘皮船入城壕」 where: the rivers of the far southwest, and sieges (from memory)
+犀甲	xījiǎ	armour of rhinoceros hide	hides	form=armour;animal=rhinoceros;material=hide	attested	moe	/92862/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「犀甲七属，兕甲六属」 where: the age of Zhou, in the cited text
+胡禄	húlù	arrow case; quiver	hides	form=quiver	attested	kaikki	en-胡祿-zh-noun-ZVF7i6Ec (line 147405, sense 1)	cite: Classical-Modern@4e746ea:唐六典/卷二十四·诸卫「则以胡禄队坐」 where: Tang palace guards, in the cited line
+箭袋	jiàndài	bag for arrows	hides	form=quiver	attested	moe	/108005/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「虎豹皮弓箭袋」
+鞬	jiān	a quiver on a horse	hides	form=quiver	attested	cedict	cedict.js:117553 sense 1	cite: Classical-Modern@4e746ea:左传/僖公/僖公二十三年「右属櫜鞬」
+箙	fú	quiver	hides	form=quiver	attested	cedict	cedict.js:82913 sense 1	cite: Classical-Modern@4e746ea:周礼/夏官司马/虎贲氏&道右「献矢箙」
+剑鞘	jiànqiào	scabbard; sheath of a sword	hides	form=sheath	attested	kaikki	en-劍鞘-zh-noun-RxoY-2AB (line 127677, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷二十四·横吹曲辞四「翠羽装剑鞘」
+刀鞘	dāoqiào	scabbard	hides	form=sheath	attested	cedict	cedict.js:13317 sense 1	cite: Classical-Modern@4e746ea:水浒传/第三十一回「撇了刀鞘，提了朴刀」
+角弓	jiǎogōng	bow decorated with animal horns	hides	form=bow;material=horn	attested	cedict	cedict.js:99544 sense 1	cite: wikisource:桂海虞衡志@2619995「筋胶之制一如角弓」 The gloss says decorated; it is built of horn, sinew and wood, says 天工开物.
+弓弦	gōngxián	bowstring	hides	form=bowstring	attested	cedict	cedict.js:38843 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「凡琴弦、弓弦丝」 Of silk in the cited line; of sinew in the north, says the same text.
+鼓	gǔ	drum	hides	form=drum	attested	cedict	cedict.js:123886 sense 1	cite: library.js:诗经/击鼓「击鼓其镗」
+皮鼓	pígǔ	leather drum	hides	form=drum;material=hide	attested	kaikki	en-皮鼓-zh-noun-3srYc3bE (line 126598, sense 1)	cite: wikisource:諸蕃志/卷上@2372388「凉伞、皮鼓、酒」
+鼓皮	gǔpí	drumhead; drumskin	hides	form=drumhead;material=hide	attested	kaikki	en-鼓皮-zh-noun-0ZlBMOIQ (line 275751, sense 1)	cite: wikisource:本草圖經/獸禽部卷第十三@1147796「败鼓皮，主蛊毒」
+蹴鞠	cùjū	cuju, ancient Chinese football (soccer)	hides	form=game	attested	cedict	cedict.js:104917 sense 1	cite: Classical-Modern@4e746ea:都城纪胜/社会「蹴鞠打球社」 where: city clubs, in the cited line
+鞠	jū	leather ball used in ancient times	hides	form=ball;material=hide	attested	cedict	cedict.js:117539 sense 2	cite: Classical-Modern@4e746ea:汉书/传/东方朔传「观鸡鞠之会」
+骨牌	gǔpái	dominoes	hides	form=game;material=bone	attested	cedict	cedict.js:120699 sense 1	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷三十四「抹骨牌，斗百草」
+猪鬃	zhūzōng	bristles of the pig's neck	hides	form=hair;animal=pig;material=hair	attested	moe	/132772/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武经总要/前集/卷十二「入猪鬃、马尾」 Mixed in fireproof clay, in the cited line.
+马尾	mǎwěi	horse's tail	hides	form=hair;animal=horse;material=hair	attested	cedict	cedict.js:119914 sense 2	cite: wikisource:洞天清錄@2607897「用马尾或丝拂」
+马鬃	mǎzōng	horse's mane	hides	form=hair;animal=horse;material=hair	attested	kaikki	en-馬鬃-zh-noun-igXnZXwy (line 92116, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「屈右脚挂马鬃」
+羽毛	yǔmáo	feather	hides	form=feather;animal=bird;material=feather	attested	cedict	cedict.js:87817 sense 1	cite: wikisource:諸蕃志/卷上@2372388「饰以羽毛」
+翎	líng	tail feathers	hides	form=feather;animal=bird;material=feather	attested	cedict	cedict.js:87860 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「本端翎羽之上」 Flights arrows, in the cited text.
+雉尾	zhìwěi	the tail of a pheasant	hides	form=feather;animal=pheasant;material=feather	attested	kaikki	en-雉尾-zh-noun-Xu67JPlI (line 42289, sense 1)	cite: Classical-Modern@4e746ea:宋史/志/卷一百「团雉尾扇二」
+翠羽	cuìyǔ	blue-green feathers of the kingfisher	hides	form=feather;animal=kingfisher;material=feather	attested	moe	/114059/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:岭外代答/卷二/外国门上「翠羽五十只」 where: Annam and the far south, in the cited text
+鹅毛	émáo	goose feather	hides	form=feather;animal=goose;material=feather	attested	cedict	cedict.js:122385 sense 1	cite: wikisource:嶺表錄異/卷01@362102「鹅毛柔暖而性冷」
+羽扇	yǔshàn	feather fan	hides	form=fan;material=feather	attested	kaikki	en-羽扇-zh-noun-Me~EmxI5 (line 215246, sense 1)	cite: Classical-Modern@4e746ea:武经总要/后集/卷六「服，摇羽扇」
+麈尾	zhǔwěi	whisk (for swatting flies, whisking dust, etc.); duster	hides	form=whisk;material=hair	attested	kaikki	en-麈尾-zh-noun-KAC5vaVO (line 154694, sense 1)	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百二十四「以所执麈尾柄驱牛」 where: talkers of the Jin, as in the cited text
+拂尘	fúchén	horsetail whisk	hides	form=whisk;material=hair	plausible	cedict	cedict.js:45727 sense 1	Whisks of yak tail are attested as 拂. The hits mean to brush dust off.
+纛	dào	big banner	hides	form=banner	attested	cedict	cedict.js:86953 sense 1	cite: wikisource:諸蕃志/卷上@2372388「仪仗有纛，用孔雀羽」
+牛角	niújiǎo	cow horn	hides	form=horn;animal=ox;material=horn	attested	cedict	cedict.js:71328 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「以竹与牛角为正中」 For bows, in the cited line.
+羊角	yángjiǎo	sheep's or goat's horn	hides	form=horn;animal=sheep;material=horn	attested	cedict	cedict.js:87406 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「以羊角四接而束之」 For short bows, in the cited line.
+象牙	xiàngyá	ivory	hides	form=tooth;animal=elephant;material=ivory	attested	cedict	cedict.js:102214 sense 1	cite: wikisource:文房四譜/卷1@2401958「以象牙犀角为管」 where: the far south and lands beyond the sea (from memory)
+牙笏	yáhù	ivory tablet held at court	hides	form=tablet;material=ivory	attested	moe	/92327/heteronyms/0/definitions/0	cite: wikisource:輟耕錄/卷11@2573876「牙笏，用好粉」 where: officials at court, by the MOE entry
+觿	xī	ivory bodkin for undoing knots	hides	form=bodkin	attested	cedict	cedict.js:99792 sense 1	cite: library.js:诗经/芄兰「童子佩觿」
+觥	gōng	cup made of horn	hides	form=cup;material=horn	attested	cedict	cedict.js:99718 sense 2	cite: library.js:诗经/七月「称彼兕觥」
+骨头	gǔtou	bone	hides	form=bone;material=bone	attested	cedict	cedict.js:120734 sense 1	cite: Classical-Modern@4e746ea:水浒传/第三十八回「和骨头都嚼吃了」
+牛骨	niúgǔ	ox bone	hides	form=bone;animal=ox;material=bone	attested	kaikki	en-牛骨-zh-noun-LpXNi3pb (line 105597, sense 1)	cite: wikisource:嶺表錄異/卷01@362102「跳石牛骨碌」
+蚌壳	bàngké	clamshell	hides	form=shell;material=shell	attested	cedict	cedict.js:96524 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「以大蚌壳磨」 Burnishes gilding, in the cited line.
+牛筋	niújīn	tendon or ligament of cattle (often as food)	hides	form=sinew;animal=ox;material=sinew	attested	kaikki	en-牛筋-zh-noun-kC0u0D3y (line 98514, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「铺置牛筋与胶」 Backs a bow, in the cited line.
+胶	jiāo	glue; gum	hides	form=glue	attested	cedict	cedict.js:90786 sense 1	cite: wikisource:齊民要術/卷第三@364628「乃融好胶清」
+黄明胶	huángmíngjiāo	clear yellow glue boiled from oxhide	hides	form=glue;animal=ox	attested	moe	/159332/heteronyms/0/definitions/0	cite: wikisource:本草圖經/獸禽部卷第十三@1147796「时方家用黄明胶」
+鱼胶	yújiāo	fish glue; ichthyocolla; isinglass	hides	form=glue;animal=fish	attested	kaikki	en-魚膠-zh-noun-fwbCMNgC (line 206026, sense 1)	cite: wikisource:墨經@2343276「或以牛胶、鱼胶、阿胶」
+鳔胶	biàojiāo	isinglass	hides	form=glue;animal=fish	attested	cedict	cedict.js:122061 sense 1	cite: wikisource:營造法式/第十四卷@2633367「贴金地以鳔胶水」 Lays gold leaf, in the cited line.
+皮硝	píxiāo	mirabilite; Glauber's salt	hides	form=salt	attested	kaikki	en-皮硝-zh-noun-CvruFgjU (line 237988, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「皮硝各一两」 The salt that dresses skins, as its name says.
+刮刀	guādāo	scraper	hides	form=tool	attested	cedict	cedict.js:14050 sense 2	cite: wikisource:王禎農書 (維基文庫點校本)/集34@14152496「懒刀如皮匠刮刀」 The tanner's, in the cited line.
+鞋底	xiédǐ	sole (of a shoe)	hides	form=footwear;material=hide	attested	cedict	cedict.js:117498 sense 1	cite: wikisource:齊民要術/卷第九@10040910「破皮履、鞋底、」 Of rawhide, boiled down for glue, in the cited text.
+颜料	yánliào	pigment	dyes	form=pigment	attested	cedict	cedict.js:118502 sense 3	cite: wikisource:輟耕錄/卷21@2619873「丝颜料总库」
+丹青	dānqīng	reds and blues, the painter's colours	dyes	form=pigment	attested	moe	/5576/heteronyms/0/definitions/0	cite: wikisource:歷代名畫記/卷第一@2369381「丹青之兴，比」 where: painters, by the MOE entry
+银朱	yínzhū	vermilion; cinnabar	dyes	form=pigment;colour=red;source=mineral	attested	kaikki	en-銀朱-zh-noun-uNzBcTGd (line 309992, sense 1)	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「水银又升银朱」 Made from quicksilver, in the cited line.
+铅丹	qiāndān	red lead	dyes	form=pigment;colour=red;source=metal	attested	moe	/144094/heteronyms/0/definitions/0	cite: wikisource:本草圖經/玉石下品卷第三@1324777「铅丹，黄丹也」 The learned name of 黄丹.
+赭石	zhěshí	ocher (pigment)	dyes	form=pigment;colour=brown;source=mineral	attested	cedict	cedict.js:103706 sense 1	cite: library.js:天工开物/中篇/陶埏「黛赭石、松香、蒲草」
+赭	zhě	ocher	dyes	form=pigment;colour=brown;source=mineral	attested	cedict	cedict.js:103705 sense 1	cite: wikisource:營造法式/第十四卷@2633367「并以赭笔描画」
+藤黄	ténghuáng	gamboge, a yellow gum that painters use	dyes	form=pigment;colour=yellow;source=plant	attested	moe	/124006/heteronyms/0/definitions/1	cite: wikisource:營造法式/第二十七卷@2399580「藤黄：三钱」 where: Champa and Cambodia, by ship (from memory)
+螺青	luóqīng	blue near to black	dyes	form=pigment;colour=blue	attested	moe	/125537/heteronyms/0/definitions/0	cite: wikisource:營造法式/第十四卷@2633367「螺青：（紫粉同」
+铅粉	qiānfěn	pigment for painting	dyes	form=pigment;colour=white;source=metal	attested	kaikki	en-鉛粉-zh-noun-FZaLfI8x (line 154856, sense 2)	cite: wikisource:營造法式/第十四卷@2633367「刷白铅粉」 Also face powder, as 胡粉. where: Guilin is famed for it, says 桂海虞衡志
+蛤粉	géfěn	ground clamshell, for drugs and white paint	dyes	form=pigment;colour=white;source=shell	attested	moe	/125051/heteronyms/0/definitions/0	cite: library.js:天工开物/下篇/五金「豆粉二两、蛤粉四两」 Mixed into white lead, in the cited line.
+黛	dài	(literary) dark pigment traditionally used to paint the eyebrows	dyes	form=cosmetic;colour=black	attested	cedict	cedict.js:123662 sense 1	cite: wikisource:文房四譜/卷3@1765358「点黛文字」 Eyebrow black (from memory).
+石黛	shídài	green-black makeup for the eyebrows (usually made from graphite)	dyes	form=cosmetic;colour=black;source=mineral	attested	kaikki	en-石黛-zh-noun-GEPizQys (line 163389, sense 1)	cite: Classical-Modern@4e746ea:艺文类聚/卷五十五·杂文部一「南都石黛，最发双娥」 where: women, by the gloss
+油漆	yóuqī	lacquer	dyes	form=paint	attested	cedict	cedict.js:63322 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「圬墁及油漆家用之」
+灰汁	huīzhī	lixivium; (chemistry) lye	dyes	form=lye	attested	kaikki	en-灰汁-zh-noun-ZFKNR6iS (line 183303, sense 1)	cite: wikisource:齊民要術/卷第三@364628「用灰汁则色黄」
+碱水	jiǎnshuǐ	lye water; alkaline water (used in cooking)	dyes	form=lye	attested	cedict	cedict.js:122625 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「又用碱水澄数次」 Brings out the red of safflower, in the cited line.
+涅石	nièshí	alunite (TCM)	dyes	form=mordant;colour=black;source=mineral	attested	cedict	cedict.js:65304 sense 2	cite: Classical-Modern@4e746ea:山海经/山经/北山经「多黄垩，多涅石」 Used for black dye, by the sense of 涅.
+靛	diàn	indigo pigment	dyes	form=dyestuff;colour=blue;source=plant	attested	cedict	cedict.js:117101 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「凡靛入缸必用稻灰水」
+马蓝	mǎlán	Strobilanthes cusia	dyes	form=plant;colour=blue;source=plant	attested	kaikki	en-馬藍-zh-noun-gX9tF6Mz (line 262361, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「蓼蓝、马蓝、吴蓝」 where: the warm south (from memory)
+木蓝	mùlán	Indigofera tinctoria	dyes	form=plant;colour=blue;source=plant	attested	kaikki	en-木藍-zh-noun-T6lV1EnB (line 265015, sense 1)	cite: wikisource:本草圖經/草部上品之下卷第五@384225「有木蓝，出岭南」 where: Lingnan, in the cited line
+苏枋	sūfāng	sappanwood (Caesalpinia sappan)	dyes	form=dyestuff;colour=red;source=plant	attested	cedict	cedict.js:96053 sense 1	cite: wikisource:南方草木狀/卷中@2459561「===苏枋===苏枋，树类」 The old form of 苏木. where: Annam and the south (from memory)
+燕支	yānzhī	rouge; also a red for painters	dyes	form=cosmetic;colour=red;source=plant	attested	moe	/91530/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第五@1814183「作燕支法：」 Another writing of 胭脂.
+柿漆	shìqī	juice pressed from green persimmons	dyes	form=varnish;colour=brown;source=plant	attested	moe	/74698/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/果之二@14227976「谓之柿漆，可以染罾、扇」 Proofs nets and fans, in the cited line.
+橡子	xiàngzǐ	acorn	dyes	form=fruit;colour=black;source=plant	attested	cedict	cedict.js:59279 sense 1	cite: wikisource:齊民要術/卷第五@1814183「俗人呼杼为橡子」 Its cups dye black, says 证类本草. where: oak woods (from memory)
+石榴皮	shíliúpí	pericarp of the pomegranate fruit	dyes	form=dyestuff;source=plant	attested	kaikki	en-石榴皮-zh-noun-YS2VQXUq (line 47784, sense 1)	cite: wikisource:墨經@2343276「用醋、石榴皮」 Put in ink, in the cited line.
+鼠李	shǔlǐ	Rhamnus davurica	dyes	form=plant;colour=green;source=plant	attested	kaikki	en-鼠李-zh-noun-tzCMjXen (line 229236, sense 1)	cite: wikisource:本草圖經/木部下品卷第十二@1324775「===鼠李===鼠李，即」 Its bark and berries dye green (from memory).
+山矾	shānfán	evergreen whose leaf ash serves for alum	dyes	form=mordant;source=plant	attested	moe	/45181/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/木之三@14227962「===山矾===」 where: hills of the south (from memory)
+棠梨	tánglí	birch-leaved pear (Pyrus betulaefolia)	dyes	form=dyestuff;colour=red;source=plant	attested	cedict	cedict.js:58001 sense 1	cite: wikisource:文房四譜/卷5@2346966「棠梨所染，滋润多方」 Its leaves dye red, says 齐民要术.
+凤仙花	fèngxiānhuā	balsam	dyes	form=dyestuff;colour=red;source=plant	attested	cedict	cedict.js:122193 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥下@14227998「凤仙花叶（捣涂」 where: women and girls, who stain their nails with it (from memory)
+口脂	kǒuzhī	salve for the lips	dyes	form=cosmetic	attested	moe	/23986/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷二十二·少府军器监「腊日，进口脂」 where: given at court in the twelfth month, in the cited line
+唇脂	chúnzhī	coloured salve for the lips	dyes	form=cosmetic;colour=red	attested	moe	/116969/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第五@1814183「若作唇脂者，以熟朱和之」
+香粉	xiāngfěn	face powder	dyes	form=cosmetic;colour=white	attested	cedict	cedict.js:119757 sense 1	cite: wikisource:齊民要術/卷第五@1814183「乃作香粉以供妆摩身体」
+铅华	qiānhuá	face powder; ceruse	dyes	form=cosmetic;colour=white;source=metal	attested	kaikki	en-鉛華-zh-noun-tlaSPshj (line 302863, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第三十二回「懒染铅华，生定天姿」
+朱粉	zhūfěn	rouge and white lead	dyes	form=cosmetic	attested	cedict	cedict.js:55618 sense 2	cite: Classical-Modern@4e746ea:喻世明言/卷二十四「合和朱粉千余两」
+螺黛	luódài	costly dark paint for the eyebrows	dyes	form=cosmetic;colour=black	attested	moe	/125539/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:醒世恒言/卷二十四「独绛仙得赐螺黛」 where: the women of the Sui palace, in the cited tale
+额黄	éhuáng	yellow painted on a woman's brow	dyes	form=cosmetic;colour=yellow	attested	moe	/152964/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷四十·神仙四十「智琼额黄十二枚」
+花钿	huādiàn	ornament stuck on a woman's brow	dyes	form=cosmetic	attested	moe	/120266/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平广记/卷一百五十九·定数十「眉间常贴一花钿」
+大红	dàhóng	crimson	dyes	form=shade;colour=red;method=dyed	attested	cedict	cedict.js:28147 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「诸色质料大红色」 Safflower alone, drawn with sour plum water, says the text.
+桃红	táohóng	pink	dyes	form=shade;colour=red;method=dyed	attested	cedict	cedict.js:57410 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「莲红、桃红色」 A thinner bath of safflower, on white silk only, says the text.
+银红	yínhóng	pale rose color	dyes	form=shade;colour=red;method=dyed	attested	cedict	cedict.js:111112 sense 3	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「桃红色、银红」 A thinner bath of safflower, says the text.
+水红	shuǐhóng	pink	dyes	form=shade;colour=red;method=dyed	attested	moe	/80841/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「银红、水红色」 A thinner bath of safflower, says the text.
+深红	shēnhóng	crimson; dark red	dyes	form=shade;colour=red	attested	kaikki	en-深紅-zh-noun-5lSUFrDE (line 60923, sense 1)	cite: wikisource:桂海虞衡志@2619995「上元红，深红色」
+粉红	fěnhóng	pink	dyes	form=shade;colour=red	attested	cedict	cedict.js:83538 sense 1	cite: wikisource:桂海虞衡志@2619995「玉修花，粉红色」
+朱红	zhūhóng	vermilion	dyes	form=pigment;colour=red	attested	cedict	cedict.js:55619 sense 1	cite: wikisource:營造法式/第二十七卷@2399580「心子朱红」
+猩红	xīnghóng	scarlet	dyes	form=shade;colour=red;method=dyed	attested	cedict	cedict.js:72141 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「所谓猩红也」 Safflower with lac, for paper at weddings and feasts, says the text.
+绛	jiàng	purple-red	dyes	form=shade;colour=red	attested	cedict	cedict.js:85484 sense 1	cite: wikisource:齊民要術/卷第五@1814183「棠叶有中染绛者」
+绯	fēi	dark red	dyes	form=shade;colour=red	attested	cedict	cedict.js:86141 sense 1	cite: wikisource:諸蕃志/卷下@2372386「可染绯紫」 Robes of officials of the middle ranks (from memory).
+紫	zǐ	purple	dyes	form=shade;colour=purple;method=dyed	attested	cedict	cedict.js:84788 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「紫色、（苏木为地」 Sappan wood under green vitriol, says the text.
+鹅黄	éhuáng	yellow like the feathers of a young goose; goose yellow; light yellow; bright orange	dyes	form=shade;colour=yellow;method=dyed	attested	kaikki	en-鵝黃-zh-adj-n-Y~2GI0 (line 160664, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「鹅黄色、（黄蘖煎水染」 Cork-tree bark, then a dip of indigo, says the text.
+金黄	jīnhuáng	golden yellow; golden	dyes	form=shade;colour=yellow;method=dyed	attested	cedict	cedict.js:110778 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「金黄色、（芦木煎水」 Smoke-tree wood, then hemp ash, says the text.
+赭黄	zhěhuáng	yellow with a cast of red earth	dyes	form=shade;colour=yellow;method=dyed	attested	moe	/134780/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「赭黄亦先染丝」 where: the emperor's robe, in the cited text
+杏黄	xìnghuáng	apricot yellow, a little redder than orange	dyes	form=shade;colour=yellow	attested	moe	/73283/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷二「杏黄龙旗二」
+土黄	tǔhuáng	the colour of loess; khaki; ochre	dyes	form=pigment;colour=yellow;source=mineral	attested	kaikki	en-土黃-zh-noun-xY7G6cji (line 168255, sense 1)	cite: wikisource:營造法式/第二十七卷@2399580「土黄：二钱六分」
+柘黄	zhèhuáng	yellow dye made from the bark of the 柘[zhe4] tree	dyes	form=dyestuff;colour=yellow;source=plant	attested	cedict	cedict.js:56775 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之三@14227962「谓之柘黄，天子所服」 where: the emperor's robe from the Sui on, in the cited texts
+茶褐色	cháhèsè	dark brown	dyes	form=shade;colour=brown;method=dyed	attested	cedict	cedict.js:93514 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「茶褐色、（莲子壳煎水染」 Lotus-seed husks under green vitriol, says the text.
+豆绿	dòulǜ	pea green	dyes	form=shade;colour=green;method=dyed	attested	kaikki	en-豆綠-zh-adj-dUEWzf3g (line 291360, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「豆绿色、（黄蘖水染」 Cork-tree bark under indigo, says the text.
+官绿	guānlǜ	a green that painters and dyers made	dyes	form=shade;colour=green;method=dyed	attested	moe	/41017/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「官绿色、（槐花煎水染」 Pagoda-tree buds under indigo, says the text.
+油绿	yóulǜ	glossy green	dyes	form=shade;colour=green;method=dyed	attested	moe	/82575/heteronyms/0/definitions/1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「油绿色、（槐花薄染」 Pagoda-tree buds under green vitriol, says the text.
+深绿	shēnlǜ	dark green	dyes	form=shade;colour=green	attested	cedict	cedict.js:65911 sense 1	cite: wikisource:營造法式/第二十七卷@2399580「合深绿及常使朱红」
+草绿	cǎolǜ	green mixed of plant blue and gamboge	dyes	form=pigment;colour=green	attested	moe	/121226/heteronyms/0/definitions/0	cite: wikisource:營造法式/第十四卷@2633367「若合草绿汁，以螺青华汁」
+翠绿	cuìlǜ	emerald green	dyes	form=shade;colour=green	attested	cedict	cedict.js:87914 sense 2	cite: wikisource:嶺表錄異/卷01@362102「其色翠绿，土蚀」
+天青	tiānqīng	very dark blue with a cast of red	dyes	form=shade;colour=blue;method=dyed	attested	moe	/36322/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「天青色、（入靛缸浅染」 A light indigo dip under sappan wood, says the text.
+天蓝	tiānlán	sky blue	dyes	form=shade;colour=blue;method=dyed	attested	cedict	cedict.js:28779 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「翠蓝、天蓝（二色俱靛水」 Indigo, thin or strong, says the text.
+月白	yuèbái	pale blue	dyes	form=shade;colour=blue;method=dyed	attested	moe	/71601/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「月白草色二色、（俱靛水微染」 The faintest dip of indigo, says the text.
+蛋青	dànqīng	pale green-blue of a duck's egg	dyes	form=shade;colour=green;method=dyed	attested	moe	/124997/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「蛋青色、（黄蘖水染」 Cork-tree bark, then the indigo vat, says the text.
+绀	gàn	blue, especially navy blue or dark blue	dyes	form=shade;colour=blue	attested	kaikki	en-紺-zh-character-R-kD~p9G (line 17042, sense 1)	cite: library.js:论语/乡党篇「君子不以绀緅饰」 Dark blue with red in it, by the MOE entry.
+缥	piǎo	(literary) light blue	dyes	form=shade;colour=blue	attested	cedict	cedict.js:86523 sense 1	cite: wikisource:文房四譜/卷3@1765358「斗缥胜瓷」
+缃	xiāng	light yellow color	dyes	form=shade;colour=yellow	attested	cedict	cedict.js:86154 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十八·相和歌辞三「缃绮为下裙」
+玄色	xuánsè	black (without gloss)	dyes	form=shade;colour=black;method=dyed	attested	cedict	cedict.js:72538 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「玄色、（靛水染深青」 Deep indigo, then smoke-tree wood and bayberry bark, says the text.
+缁	zī	black; to dye black	dyes	form=shade;colour=black	attested	moe	/111642/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:周礼/冬官考工记/筑氏&玉人「五入为緅，七入为缁」 Also the robe of Buddhist monks.
+皂	zào	black	dyes	form=shade;colour=black	attested	cedict	cedict.js:76737 sense 2	cite: wikisource:文房四譜/卷1@2401958「领袖如皂，唇齿」
+乌黑	wūhēi	jet-black	dyes	form=shade;colour=black	attested	cedict	cedict.js:69290 sense 1	cite: Classical-Modern@4e746ea:水浒传/第十五回「身上交加乌黑点」
+褐色	hèsè	brown	dyes	form=shade;colour=brown	attested	cedict	cedict.js:98626 sense 1	cite: wikisource:雲林石譜@2395742「兖州出石如褐色」
+素色	sùsè	plain color, especially white	dyes	form=shade;colour=white	attested	kaikki	en-素色-zh-noun-HiJr3YCQ (line 176373, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第七十六回「素色罗袍光闪闪」
+五色	wǔsè	the five colours: blue-green, yellow, red, white, black	dyes	form=shade	attested	moe	/7140/heteronyms/0/definitions/0	cite: wikisource:營造法式/第十四卷@2633367「五色之中，唯青、绿」
+染	rǎn	to dye	dyes	form=technique;method=dyed	attested	cedict	cedict.js:56719 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「凡红花染帛之后」
+彩画	cǎihuà	color painting	dyes	form=technique;method=painted	attested	cedict	cedict.js:39511 sense 1	cite: wikisource:營造法式/第二十七卷@2399580「彩画作应刷染木植」 where: palaces and temples (from memory)
+粉本	fěnběn	painter's cartoon for tracing	dyes	form=drawing	attested	moe	/108717/heteronyms/0/definitions/0	cite: wikisource:歷代名畫記/卷第九@2369990「粉本旣成」
+粉墙	fěnqiáng	whitewashed wall	dyes	form=wall;colour=white;method=painted	attested	cedict	cedict.js:83529 sense 1	cite: wikisource:輟耕錄/卷08@2573873「其父执某之粉墙上」
+粉壁	fěnbì	whitewashed wall where laws are posted	dyes	form=wall;colour=white;method=painted	attested	moe	/108704/heteronyms/0/definitions/0	cite: wikisource:農政全書/卷43@2635423「分明粉壁晓示」 where: government gates and villages, by the MOE entry
+朱笔	zhūbǐ	brush dipped in red ink (used in former times for writing official documents, grading papers etc)	dyes	form=brush;colour=red	attested	cedict	cedict.js:55617 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/人事一「乃以大朱笔横抹」 where: examiners and officials, in the cited line

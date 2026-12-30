@@ -1,6 +1,6 @@
 # Words of made things
 
-One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design. Food covers what is eaten, with the ingredients, tools and places it needs. Cloth, metal and food are the lists of `bakeoff-evidence-v2`, unchanged. Later domains are added one at a time.
+One list for every builder. It says what a thing must be for a word to be true of it. It is evidence, not a design. Food covers what is eaten, with the ingredients, tools and places it needs. Cloth, metal and food are the lists of `bakeoff-evidence-v2`, unchanged. Ceramics, wood, paper, medicine, stone, hides and dyes are new in `bakeoff-evidence-v3`. Three shades once held under cloth (缁, 绯, 缥) now stand under dyes. Medicine is a list of goods, with how they are got and made up. It is not advice.
 
 - `words.tsv`: the words
 - `processes.tsv`: how one thing becomes another
@@ -18,9 +18,12 @@ One list for every builder. It says what a thing must be for a word to be true o
 | wood | 204 | 10 | 214 |
 | paper | 154 | 17 | 171 |
 | medicine | 270 | 1 | 271 |
-| all | 1576 | 210 | 1786 |
+| stone | 130 | 2 | 132 |
+| hides | 93 | 2 | 95 |
+| dyes | 80 | 0 | 80 |
+| all | 1879 | 214 | 2093 |
 
-Senses come from 1155 cedict, 401 kaikki, 210 moe, 20 zhwiki. There are 360 processes: 183 cite a text and 177 are general knowledge. 247 words are held.
+Senses come from 1339 cedict, 454 kaikki, 278 moe, 22 zhwiki. There are 460 processes: 225 cite a text and 235 are general knowledge. 339 words are held.
 
 ## words.tsv
 
@@ -50,6 +53,11 @@ Two books in Classical-Modern were not used as witnesses. Its 本草纲目 is a 
 ## Axes
 
 An axis is given only if the definition, the cited text or the word itself says so. A missing axis means unknown, not no. `form` is what kind of thing it is. `alloy` names a mixed metal and `metal` a single one.
+
+- Medicine: `source` is the kingdom a drug comes from. `use=poison` means the cited herbal or the definition calls it poisonous. `use=scent` means it was burnt, worn or blended for its smell. No other cure is claimed.
+- Stone: `stone` is the mineral or gem. Shell, pearl, coral and amber stand here because they were worked and sold as gems.
+- Hides: `material` is the part of the beast. Feather, horn, bone, ivory, sinew and glue stand here.
+- Dyes: `form=shade` is a colour a thing shows, `form=dyestuff` or `form=pigment` is the stuff that gives it. `method=dyed` marks a shade whose bath 天工开物 gives.
 
 - cloth `form`: animal bag banner bedding belt blanket boll carpet cloth cocoon cord detergent dyestuff egg embroidery fan felt fibre floss footwear furniture garment hanging headwear kerchief leaf lining machine mordant net painting paste patch plant rope sail sheet sliver tent thread tool toy vessel waste wick workplace wrapper writing yarn
 - cloth `fibre`: asbestos bamboo banana coir cotton down feather fur gold hemp kudzu paper ramie silk waste-silk wild-silk wool
@@ -87,6 +95,18 @@ An axis is given only if the definition, the cited text or the word itself says 
 - medicine `source`: animal fungus human mineral plant
 - medicine `method`: boiled fermented ground sliced steamed
 - medicine `use`: acupuncture anaesthetic antidote moxibustion poison purge scent worms
+- stone `form`: abrasive bead belt block bridge carving cave cliff coffin curtain dripstone earth fossil fuel game garment gem glass gravel hairpin inscription instrument lime mineral necklace ornament pebble pendant pillar pillow plaster powder railing ring rockery sand sceptre scholar-rock seat shell shellfish slab statue stele step tablet tool tube vessel wall
+- stone `stone`: agate alum amber arsenic asbestos chalk coal coral crystal diamond emerald flint glass graphite jade jasper limestone mica pearl pumice quartz saltpetre sulphur talc
+- stone `colour`: black blue blue-grey green mottled purple red white yellow
+- stone `working`: carved cut raw
+- hides `form`: arm-guard armour bag ball banner belt boat bodkin bone bow bowstring box bridle cup drum drumhead fan feather footwear fur game garment glue hair headwear horn leather quiver saddle saddle-flap salt sheath shell sinew skin tablet thong tool tooth whip whisk
+- hides `animal`: bird deer elephant ermine fish fox goose horse kingfisher ox pheasant pig rhinoceros sable sheep snake tiger
+- hides `material`: bone feather fur hair hide horn ivory shell sinew
+- hides `working`: raw tanned
+- dyes `form`: brush cosmetic drawing dyestuff fruit lye mordant paint pigment plant shade technique varnish wall
+- dyes `colour`: black blue brown green purple red white yellow
+- dyes `source`: metal mineral plant shell
+- dyes `method`: dyed painted
 
 ## processes.tsv
 
@@ -96,8 +116,12 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:bamboo`
 - `material:bamboo-fibre`
 - `material:bamboo-hills`
+- `material:bayberry-bark`
 - `material:bean-slurry`
 - `material:beehive`
+- `material:beeswax`
+- `material:birch-bark`
+- `material:bird`
 - `material:block-wood`
 - `material:board`
 - `material:brush`
@@ -105,38 +129,57 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:cave`
 - `material:cicada`
 - `material:clay`
+- `material:coal-seam`
 - `material:cobalt-stone`
 - `material:deer`
 - `material:donkey-hide`
+- `material:elephant`
 - `material:fern`
 - `material:fire`
+- `material:fish-bladder`
 - `material:forest`
+- `material:gem-well`
+- `material:gilt-leather`
 - `material:glue`
+- `material:green-persimmons`
+- `material:gum-tree`
 - `material:hare-skin`
 - `material:hemp-rags`
+- `material:horse`
 - `material:incense-tree`
 - `material:ink`
 - `material:inkstone-rock`
 - `material:inscribed-stone`
+- `material:kingfisher`
 - `material:lake-brine`
+- `material:lakeshore`
 - `material:leaf`
 - `material:limestone`
 - `material:liquor`
+- `material:lotus-husks`
 - `material:mountain`
 - `material:mugwort`
 - `material:musk-deer`
+- `material:ochre-hills`
 - `material:oil`
+- `material:oil-seep`
 - `material:old-bones`
 - `material:old-vines`
 - `material:ox`
+- `material:oyster-bed`
+- `material:painted-ground`
 - `material:paper`
+- `material:pig`
 - `material:porcelain-paste`
 - `material:river-mud`
 - `material:river-sand`
 - `material:river-valley`
+- `material:sable-forest`
+- `material:safflower-cake`
 - `material:saltpetre`
 - `material:seashore`
 - `material:seawater`
+- `material:sheep`
 - `material:shell`
 - `material:shrimp`
 - `material:silk-ground`
@@ -147,6 +190,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:tiger`
 - `material:toad`
 - `material:tung-nuts`
+- `material:warm-sea`
 - `material:water`
 - `material:wax-insects`
 - `material:white-clay-hills`
@@ -166,6 +210,9 @@ These were met again in the later domains and already stand in cloth, metal or f
 - wood: 竹笋 描金 食盒 衣架 簸箕 蒸笼 锯 凿 锉 松香 木炭 棕绳 木耳 碓 纺车 椰子 门环 纺锤 连枷
 - paper: 破布 稻草 纸被 帛画 活字 浆糊 黄檗 泥金
 - medicine: 茯苓 桂皮 陈皮 杏仁 黄檗 薄荷 紫苏 桑叶 山药 栀子 蚕沙 朱砂 辰砂 水银 密陀僧 炉甘石 石膏 硼砂 磁石 自然铜 胆矾 砒霜 丁香 豆蔻 草果 砂仁 胡椒 槟榔 红花 苏木 百合 芡实 莲子 乌梅 茜草 槐花 木瓜 蜂蜜 药酒 香囊 黄蜡 赤小豆 灯心 芥子 金箔 空青 绿豆 马齿苋 麦芽 桑椹 薏苡仁 针
+- stone: 石灰 石膏 石青 石绿 朱砂 磨刀石 磁石 明矾 盐 硼砂 石臼 石磨 錾子 胆矾 皂矾
+- hides: 裘 羊毛 点翠 石灰 五倍子 毡
+- dyes: 染料 朱砂 黄丹 栀子 黄栌 黄檗 槐花 石青 石绿 空青 铜绿 蓝靛 蓼蓝 菘蓝 茜草 红花 苏木 紫草 胭脂 胡粉 米粉 金粉 泥金 金箔 皂矾 明矾 五倍子 荩草 乌梅 石灰 草木灰 染坊 染缸 蓝 靛花 黑豆
 
 ## How good it is
 
@@ -187,16 +234,24 @@ For the later domains, samples of 60 are drawn from two or three domains togethe
 |---|---|---|
 | 6, ceramics and wood | 5 (8.3%) | 2 citations to another thing, 2 unmarked memories, 1 `where` that said less than its text |
 | 7, paper and medicine | 6 (10.0%) | 5 axes with no source or not quite true, 1 citation to another thing |
+| 8, stone, hides and dyes | 7 (11.7%) | 2 shades given the wrong sense, 2 axes with no source, 2 unmarked memories, 1 note that its text denies |
+| 9, medicine, stone, hides and dyes, after the corrections | 2 (3.3%) | 2 citations to another thing |
+
+The faults found were corrected, and each kind was looked for across its domains. After sample 8 every gloss of our own in medicine, stone, hides and dyes was reread against its source, and every note there that leans on the cited text was reread in its place. That found and corrected six more. Sample 9 was drawn after that, 15 from each: 2 errors in 60, a true rate of up to about 11%. The rates of samples 6 to 8 are those of drafts. Processes were not sampled.
 
 ## What is missing
 
 - Metal: co-fused steel (灌钢, 团钢), gong bronze (响铜), vitriol copper (胆铜) and many tools are in the texts but in no dictionary here. The words for heat treatment and for solder are thin.
-- Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades were not collected.
+- Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades now stand under dyes.
 - Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Cooked vegetable dishes and river fish are thin.
 - Ceramics: many wares are plausible only, because the books read name few kilns. Pillows, saggars, warming bowls and half-round tile are attested and undefined. Shapes of vases, and decoration by carving, stamping and slip, are thin.
-- Wood: joinery terms, furniture shapes and the parts of boats and carts are thin, because the dictionaries define few of them and only the contents of 营造法式 could be read. Dyed, burnt and turned bamboo wares are missing.
+- Wood: joinery terms, furniture shapes and the parts of boats and carts are thin, because the dictionaries define few of them, and the copy of 营造法式 read here lacks the chapters on carving, turning, sawing and bamboo. Dyed, burnt and turned bamboo wares are missing.
 - Paper: what is written is better covered than how a book is bound, for the names of bindings are modern. Song paper bed curtains, rat-whisker brushes and several bookshop words are attested and undefined. Painting subjects were left out.
 - Medicine: famous pills and brews, such as 苏合香丸, 牛黄清心丸 and 四君子汤, are attested and undefined, and so are the drug mill (药碾), the doctor's bag (药囊) and the drug market (药市). Doctors and other people were left out. Which plant an old name means is often argued, and the glosses give the modern identity. This list is of goods, not of cures.
+- Stone: vessels and figures are the largest gap. Pillar bases, stone pagodas, outer coffins, chairs, lamps and most jade cups, bowls and seals are attested and undefined. Most garden and seal stones have no old entry. Sorts of building stone are few, because the names used now are modern.
+- Hides: named skins are the largest gap. Horse, leopard, fox, bear, otter and shark skins, leather belts and leather armour are attested and undefined. How a skin was tanned is hardly told in these books, so those steps are general knowledge.
+- Dyes: the words a painter or dyer used for raw stuff are often undefined: lac (紫矿), red ochre (土朱), acorn cups (皂斗), bayberry bark and lotus husks. A shade is a colour a thing shows, not a stuff. Its recipe follows 天工开物, which is late Ming, and other ages dyed the same shade in other ways.
+- Disputable: 芦木 in the dyer's list is read as 黄栌, smoke-tree. 青矾 is read as 皂矾. 月白 and 天青 follow the MOE definitions, pale blue and red-black, and not the modern ones. 石墨 in early texts may be coal. 碧玉 is glossed jasper but often means green jade. Old plant names carry modern species.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

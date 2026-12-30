@@ -121,9 +121,6 @@ word	domain	kind	reason
 苹果	food	late or doubtful	One hit in 封神演义 beside 林檎; the modern apple is late.
 香蕉	food	late	Use 甘蕉.
 果酱	food	late	No hit.
-缁	cloth	wrong sense	Black silk by definition, but in every passage read it is only the colour.
-绯	cloth	wrong sense	Red silk by definition, but in the passages read only the colour. The English gloss says purple.
-缥	cloth	wrong sense	Pale blue silk by definition, but in the passages read only the colour.
 缇	cloth	wrong sense	Orange-red silk by definition; the passages mix soil, silk and riders' dress.
 菱粉	food	wrong sense	Water caltrop starch by its letters, but the one dictionary sense is tapioca, which is American.
 匣钵	ceramics	no dictionary sense	Attested in 天工开物 for the clay box that shields porcelain in the fire.
@@ -246,3 +243,98 @@ word	domain	kind	reason
 拔火罐	medicine	late or doubtful	No hit.
 马钱子	medicine	foreign	Only in the late Ming herbal, as a Muslim drug.
 鸦片	medicine	late or doubtful	Known to the late Ming herbal; a trade of later times.
+大理石	stone	late or doubtful	Marble of Dali. The one hit is late Ming.
+汉白玉	stone	late or doubtful	No hit. White marble is 白石 in the building book.
+花岗岩	stone	late	Modern geology.
+石灰岩	stone	late	Modern geology.
+砂岩	stone	late	Modern geology.
+页岩	stone	late	Modern geology.
+玄武岩	stone	late	Modern geology.
+石棉	stone	late	Use 不灰木.
+碧玺	stone	late	Qing.
+蓝宝石	stone	late or doubtful	No hit under this name.
+红宝石	stone	late or doubtful	The hit reads across red and blue stones together. Use 宝石.
+钻石	stone	late	Use 金刚石.
+绿松石	stone	late	Qing name. 甸子 is the Yuan one, undefined in this sense.
+翡翠	stone	wrong sense	The dictionary makes it jadeite; before the Qing it is a bird or a green lustre.
+墨玉	stone	wrong sense	The hits are a black stone of Shu, not jade.
+白石	stone	no dictionary sense	White building stone, much used in 营造法式.
+柱础	stone	no dictionary sense	The base under a pillar.
+珠花	stone	wrong sense	The hits are show pieces on a table and a singer's name.
+花石	stone	wrong sense	The dictionary makes it marble; the hits are names of patterned stones.
+朝珠	stone	late	Qing court beads.
+寿山石	stone	late or doubtful	No hit. Seal stone; use 印章 for the seal.
+青田石	stone	late or doubtful	No hit.
+鸡血石	stone	late or doubtful	No hit.
+雨花石	stone	late or doubtful	No hit.
+玉镯	stone	late or doubtful	No hit. Use 玉环.
+灵璧石	stone	no dictionary sense	A scholar's rock that rings.
+昆山石	stone	no dictionary sense	A scholar's rock.
+石磬	stone	no dictionary sense	Use 磬.
+石塔	stone	no dictionary sense	A stone pagoda.
+石椁	stone	no dictionary sense	A stone outer coffin.
+石凳	stone	no dictionary sense	A garden seat. Use 石墩.
+玉杯	stone	no dictionary sense	Use 玉壶.
+玉带钩	stone	no dictionary sense	Use 带钩.
+炮石	stone	no dictionary sense	A stone shot from a war engine.
+欧泊	stone	foreign	Opal.
+三合土	stone	late or doubtful	No hit.
+牌坊	stone	late or doubtful	Memorial arches are Ming; the hits do not name stone.
+皮子	hides	wrong sense	The hits read across other words. Use 兽皮.
+皮货	hides	late or doubtful	Yuan offices had it; the trade word is later.
+皮袍	hides	late or doubtful	The hits read across other words. Use 皮裘.
+灰鼠	hides	late or doubtful	Squirrel. The hit reads across other words.
+紫貂	hides	wrong sense	The hits are a purple marten coat. Use 貂皮.
+皮筏	hides	late or doubtful	No hit. Use 皮船.
+皮影	hides	late or doubtful	Shadow plays of hide are Song (from memory); no hit.
+手套	hides	late	The hits read across other words.
+靴子	hides	late or doubtful	No hit. Use 靴.
+盾牌	hides	late or doubtful	No hit. The old word is 牌.
+栲胶	hides	late	Modern tanning extract.
+鞣	hides	late or doubtful	Tanning is attested by this word once, as a verb.
+气球	hides	wrong sense	The dictionary makes it a balloon; in Song and Ming it is a kicked ball of leather.
+皮球	hides	wrong sense	The dictionary makes it a rubber ball.
+浑脱	hides	wrong sense	The hits are a dance and a verb. Whole-skin floats are known (from memory).
+号角	hides	wrong sense	The dictionary makes it a bugle; the hits read across other words.
+牙雕	hides	wrong sense	The hits read 象牙 and 雕 apart.
+革带	hides	no dictionary sense	A leather belt, common in the histories.
+皮履	hides	no dictionary sense	Use 革履.
+牛皮胶	hides	no dictionary sense	Use 黄明胶.
+皮甲	hides	no dictionary sense	Leather armour. Use 犀甲 for the old kind.
+豹皮	hides	no dictionary sense	Leopard skin.
+狐皮	hides	no dictionary sense	Fox skin. Use 狐裘.
+马皮	hides	no dictionary sense	Horsehide.
+鲛鱼皮	hides	no dictionary sense	Shark skin, for sword grips and polishing.
+牙梳	hides	no dictionary sense	An ivory comb.
+羽箭	hides	no dictionary sense	A feathered arrow.
+靛蓝	dyes	late or doubtful	No hit. Use 靛.
+靛青	dyes	wrong sense	The hits read across other words or mean a scum on water.
+群青	dyes	late	Ultramarine by that name is late.
+孔雀石	dyes	late or doubtful	No hit. Use 石绿.
+青金石	dyes	late or doubtful	The hits are an inkstone rock, not lapis.
+花青	dyes	wrong sense	The hits read across other words. Use 螺青.
+大青	dyes	wrong sense	A deep mineral blue in the building book; the dictionary has only a plant.
+虫胶	dyes	late	Use of lac is old; this name is modern.
+胭脂虫	dyes	American	Cochineal.
+洋红	dyes	late	Carmine from the west.
+茜素	dyes	late	Modern chemistry.
+锌白	dyes	late	Modern paint.
+印泥	dyes	late or doubtful	Use 印色.
+眉黛	dyes	wrong sense	The brows themselves. Use 黛.
+薯莨	dyes	late or doubtful	No hit.
+葱绿	dyes	late or doubtful	No hit.
+藏青	dyes	late	The hit reads across other words.
+棕色	dyes	late	Use 褐色.
+鸦青	dyes	wrong sense	A blue-black shade in the texts; the dictionary has only a banknote.
+木红	dyes	no dictionary sense	Red of sappan wood.
+土朱	dyes	no dictionary sense	Red ochre in the building book.
+紫粉	dyes	no dictionary sense	Dregs of safflower rouge, used by painters.
+紫矿	dyes	no dictionary sense	Lac.
+石黄	dyes	no dictionary sense	A yellow stone paint.
+青矾	dyes	no dictionary sense	Use 皂矾.
+芦木	dyes	no dictionary sense	The dyer's smoke-tree wood. Use 黄栌.
+莲子壳	dyes	no dictionary sense	Lotus-seed husks, for brown.
+杨梅皮	dyes	no dictionary sense	Bayberry bark, for black.
+皂斗	dyes	no dictionary sense	Acorn cups, for black. Use 橡子.
+面脂	dyes	no dictionary sense	Face salve.
+羔裘	hides	wrong sense	A lambskin coat in the texts, but the dictionary has only the poems of that name. Use 羔皮.

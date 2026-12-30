@@ -15,9 +15,10 @@ One list for every builder. It says what a thing must be for a word to be true o
 | metal | 226 | 36 | 262 |
 | food | 354 | 63 | 417 |
 | ceramics | 112 | 42 | 154 |
-| all | 948 | 182 | 1130 |
+| wood | 204 | 10 | 214 |
+| all | 1152 | 192 | 1344 |
 
-Senses come from 767 cedict, 220 kaikki, 135 moe, 8 zhwiki. There are 239 processes: 145 cite a text and 94 are general knowledge. 155 words are held.
+Senses come from 914 cedict, 271 kaikki, 150 moe, 9 zhwiki. There are 278 processes: 156 cite a text and 122 are general knowledge. 177 words are held.
 
 ## words.tsv
 
@@ -70,6 +71,11 @@ An axis is given only if the definition, the cited text or the word itself says 
 - ceramics `colour`: black blue green red white yellow
 - ceramics `decoration`: carved coloured-glaze crackled moulded painted
 - ceramics `kiln`: cizhou ding ge guan jian jizhou jun longquan ru xing yaozhou yue
+- wood `form`: axle bark basket beam bed blind boat bolster box bracket branch bridge bucket cabinet cage cart chair chest chip coffin comb door door-bolt fan fence figure footwear fruit fuel gate grove hat instrument joint lacquer ladder lantern litter machine mallet mast mat music oar oil painting peg pillar plank plant pole post purlin rack raft rafter railing resin root rudder screen shell shrine spoon staff stairs stick stool strip stump table tablet technique thatch threshold timber tool torch tray tree tube umbrella ware waste wax weapon wheel window workplace
+- wood `material`: bamboo cattail coconut gourd grass lacquer palm rattan reed straw wood
+- wood `wood`: birch box camphor catalpa cypress ebony elm fir huali ironwood juniper lacquer nanmu oak pagoda-tree paulownia pine poplar red-sandalwood willow wutong zelkova
+- wood `joint`: 
+- wood `finish`: carved cloth-core gold-filled inlaid marbled red
 
 ## processes.tsv
 
@@ -84,6 +90,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:cobalt-stone`
 - `material:fern`
 - `material:fire`
+- `material:forest`
 - `material:glue`
 - `material:ink`
 - `material:lake-brine`
@@ -100,9 +107,13 @@ An axis is given only if the definition, the cited text or the word itself says 
 - `material:river-valley`
 - `material:saltpetre`
 - `material:seawater`
+- `material:shell`
 - `material:shrimp`
+- `material:straw`
 - `material:sulphur`
+- `material:tung-nuts`
 - `material:water`
+- `material:wax-insects`
 - `material:white-clay-hills`
 - `material:wood`
 
@@ -117,6 +128,7 @@ An axis is given only if the definition, the cited text or the word itself says 
 These were met again in the later domains and already stand in cloth, metal or food, or in the drinks rows of `tools/judge/requests/words-drinks.tsv` at tag `bakeoff-judge-v1-drinks`. Use them where they are.
 
 - ceramics: 模子 金砖 碗 罐子 瓮 缸 香炉 坩埚
+- wood: 竹笋 描金 食盒 衣架 簸箕 蒸笼 锯 凿 锉 松香 木炭 棕绳 木耳 碓 纺车 椰子 门环 纺锤 连枷
 
 ## How good it is
 
@@ -132,12 +144,19 @@ For cloth, metal and food, samples of 60, 20 from each domain, were drawn from s
 
 The faults found were corrected. After sample 5 every gloss of our own was reread against its source, which found five more to correct. Samples 4 and 5 together give 4 errors in 120, a true rate of up to about 8%. The same curator judged them all, so shared blind spots remain.
 
+For the later domains, samples of 60 are drawn from two or three domains together, in the same way. No word was drawn twice.
+
+| sample | errors | kind |
+|---|---|---|
+| 6, ceramics and wood | 5 (8.3%) | 2 citations to another thing, 2 unmarked memories, 1 `where` that said less than its text |
+
 ## What is missing
 
 - Metal: co-fused steel (灌钢, 团钢), gong bronze (响铜), vitriol copper (胆铜) and many tools are in the texts but in no dictionary here. The words for heat treatment and for solder are thin.
 - Cloth: Song garments and weaves suffer most. 背子, 半臂, 纻丝, 倭缎, 生绢 and plain dyed cloths such as 青布 have no usable entry. Named dye shades were not collected.
 - Food: Song dishes are the largest gap. 角子, 水晶脍, 灌肺, 糍糕 and 青精饭 are attested and undefined. Cooked vegetable dishes and river fish are thin.
 - Ceramics: many wares are plausible only, because the books read name few kilns. Pillows, saggars, warming bowls and half-round tile are attested and undefined. Shapes of vases, and decoration by carving, stamping and slip, are thin.
+- Wood: joinery terms, furniture shapes and the parts of boats and carts are thin, because the dictionaries define few of them and only the contents of 营造法式 could be read. Dyed, burnt and turned bamboo wares are missing.
 - 居家必用事类全集, 云林堂饮食制度集 and 吴氏中馈录 were not found in a readable copy. 天工开物 carries much of the metal, so late Ming practice may colour a Song setting.
 - No hit in these texts does not prove a word modern.
 

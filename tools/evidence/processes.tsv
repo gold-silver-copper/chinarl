@@ -238,3 +238,42 @@ material:river-mud	mix with the ash of leaves	瓷釉	material:water	library.js	l
 material:clay	model, dry and paint	泥人	material:water	general knowledge		
 泥胎	paint and gild	泥菩萨	金箔;胶泥	general knowledge		The clay is built on a frame of wood and straw (from memory).
 方砖	carve	砖雕	凿	general knowledge		
+material:forest	fell in the fourth or seventh month and season	木料	斧头;锯	wikisource	wikisource:齊民要術/卷第五@1814183「凡伐木，四月、七月则不虫而坚肕」	Wood cut out of season is soaked a month or dried by fire.
+木料	saw along a snapped line	木板	锯;material:ink	general knowledge		
+木料	saw	木屑	锯	general knowledge		
+木板	plane	刨花	刨子	general knowledge		
+木料	split	劈柴	斧头	general knowledge		
+松木	split out the resinous heart	松明	斧头	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「人斫老松根，取松明燃之」	
+松树	cut the bark and gather the drip	松脂	斧头	general knowledge		
+樟木	chip, soak three days, boil and let settle	樟脑	锅;material:water	wikisource	wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「以井水浸三日三夜，入锅煎之」	
+material:tung-nuts	crush, steam and press	桐油	榨;釜	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/膏液「其余则皆从榨出也」	
+material:wax-insects	gather from privet twigs, melt and strain	白蜡	女贞;锅;material:water	general knowledge		
+漆树	slit the bark in summer and catch the sap	生漆	斧头;竹筒	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「以刚斧斫其皮开，以竹管承之，汁滴则成漆」	
+生漆	stir in cinnabar	朱漆	朱砂	general knowledge		
+木板;生漆	joint, prime, brush on thin coats and dry each in damp air	漆器	布;石灰	wikisource	wikisource:王禎農書 (維基文庫點校本)/集15@14152471「得阴湿，虽寒月亦易干」	The primer is cloth and lacquer paste (from memory).
+漆器	build up many coats of red and carve	剔红	朱漆;凿	general knowledge		
+漆器	cut lines and fill with gold leaf	戗金	金箔;凿	general knowledge		
+漆器	set thin shell in the ground and polish	螺钿	material:shell;磨刀石	general knowledge		
+布;生漆	lay cloth and lacquer over a clay core, then take out the core	脱胎漆器	material:clay	general knowledge		
+毛竹	fell and trim	竹竿	斧头	general knowledge		
+竹竿	split and pare the skin	篾	柴刀	Classical-Modern	Classical-Modern@4e746ea:天工开物/上篇/甘嗜「将新青竹破成篾片」	
+篾	weave	竹篮		general knowledge		
+篾	weave	竹席		general knowledge		
+篾;material:leaf	weave two layers with leaves between	箬笠		general knowledge		
+竹竿	saw between the joints	竹筒	锯	general knowledge		
+竹竿	split, pare and lace	竹帘	麻线;柴刀	general knowledge		
+芦苇	split, flatten and weave	芦席		general knowledge		
+material:straw	weave on a frame	草席	麻绳	general knowledge		
+material:straw	plait	草鞋	麻绳	general knowledge		
+篾;material:paper	frame and paste	灯笼	浆糊	general knowledge		
+竹竿;material:paper	split ribs, paste and oil	纸伞	桐油;浆糊	library.js	library.js:天工开物/中篇/杀青「凡糊雨伞与油扇，皆用小皮纸」	
+木板	joint and nail or peg	箱子	刨子;凿;material:glue	general knowledge		
+木料	joint without nails	桌子	锯;刨子;凿;曲尺	general knowledge		
+木料	joint without nails	椅子	锯;刨子;凿;曲尺	general knowledge		
+木板	joint, tar with lime and oil	棺材	生漆;铁钉	general knowledge		
+木板	nail or peg, caulk with hemp, lime and tung oil	船	桐油;石灰;麻絮;铁钉	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「凡船板合隙缝以白麻斫絮为筋」	
+杉木	trim straight and hoop with iron	桅	铁箍;斧头	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「长不足则接，其表铁箍逐寸包围」	
+木料	turn or carve hollow	木鱼	凿	general knowledge		
+木料	carve in relief on the flat of the board	木雕	凿	general knowledge		
+木料	choose long wood for the axle, short for the hub, then joint	车轮	斧头;凿	Classical-Modern	Classical-Modern@4e746ea:天工开物/中篇/舟车「凡车质惟先择长者为轴，短者为毂」	Pagoda tree, jujube, sandal tree and elm are best.
+material:forest	gather fallen wood	柴	柴刀	general knowledge		

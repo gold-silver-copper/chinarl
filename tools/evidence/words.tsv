@@ -977,7 +977,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 鬲	lì	ancient ceramic three-legged vessel used for cooking with cord markings on the outside and hollow legs	food	form=vessel	plausible	cedict	cedict.js:121540 sense 1	Hollow-legged cooking pot, antique by the Song (from memory).
 陶土	táotǔ	potter's clay	ceramics	form=clay	attested	cedict	cedict.js:114539 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷二百五十四「陶土为釜」 where: tile clay lies within a hundred li of anywhere, says 天工开物
 白土	báitǔ	white potter's clay; kaolin; china clay	ceramics	form=clay;body=porcelain	attested	kaikki	en-白土-zh-noun-BOWM-Np1 (line 35867, sense 2)	cite: library.js:天工开物/中篇/陶埏「凡白土曰垩土，为陶家」 Porcelain clay in the cited text; elsewhere any chalky earth. where: few places: the text names Dingzhou, Huating, Pingding, Yuzhou, Dehua and the hills of Wuyuan and Qimen
-高岭土	gāolǐngtǔ	kaolin (clay)	ceramics	form=clay;body=porcelain	plausible	cedict	cedict.js:121043 sense 1	天工开物 names the hill of 高梁山 for the hard clay; this word was not found. where: hills near the porcelain town of Jingdezhen (from memory)
+高岭土	gāolǐngtǔ	kaolin (clay)	ceramics	form=clay;body=porcelain	plausible	cedict	cedict.js:121043 sense 1	天工开物 names the hill of 高梁山 for the hard clay; this word was not found. where: hills near Jingdezhen (from memory)
 胶泥	jiāoní	clay	ceramics	form=clay	attested	cedict	cedict.js:90811 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/技艺「其法用胶泥刻字」 Sticky clay. The cited line makes type of it.
 红土	hóngtǔ	red soil	ceramics	form=clay	plausible	cedict	cedict.js:84164 sense 1	Red clay. 天工开物 mixes red mud into ash glaze under other words. where: much of Fujian and Guangdong, says 天工开物 of red mud
 黏土	niántǔ	clay	ceramics	form=clay	attested	cedict	cedict.js:123285 sense 1	cite: Classical-Modern@4e746ea:太平御览/工艺部/卷九「埴，黏土也」
@@ -985,7 +985,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 坯子	pēizi	shaped piece not yet fired	ceramics	form=blank;glaze=none	attested	moe	/31838/heteronyms/0/definitions/0	cite: wikisource:農政全書/卷20@2432622「取瓶缶坯子一具」
 泥坯	nípī	raw brick or tile not yet fired	ceramics	form=blank;glaze=none	attested	moe	/83297/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「始以泥坯烧作瓦」
 砖坯	zhuānpī	unburnt brick; adobe	ceramics	form=blank;glaze=none	attested	kaikki	en-磚坯-zh-noun---8VA1n~ (line 251535, sense 1)	cite: Classical-Modern@4e746ea:农桑辑要/簇蚕缫丝等法/缲丝「半破砖坯，圆垒一遭」
-土坯	tǔpī	sun-dried mud brick; adobe	ceramics	form=brick;glaze=none	attested	kaikki	en-土坯-zh-noun-oVYqqeRY (line 44246, sense 1)	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十五「与人脱土坯的」 Used unfired, dried in the sun. where: dry northern country (from memory)
+土坯	tǔpī	sun-dried mud brick; adobe	ceramics	form=brick;glaze=none	attested	kaikki	en-土坯-zh-noun-oVYqqeRY (line 44246, sense 1)	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十五「与人脱土坯的」 Used unfired, dried in the sun (from memory). where: dry northern country (from memory)
 土墼	tǔjī	sun-dried mudbrick; adobe brick	ceramics	form=brick;glaze=none	attested	cedict	cedict.js:24658 sense 1	cite: Classical-Modern@4e746ea:岭外代答/卷四/风土门「小民垒土墼为墙」 where: walls of common people, in the cited line in the far south
 釉	yòu	glaze (of porcelain)	ceramics	form=glaze	attested	cedict	cedict.js:110021 sense 1	cite: library.js:天工开物/中篇/陶埏「器精者中外皆过釉」
 瓷釉	cíyòu	porcelain glaze	ceramics	form=glaze;body=porcelain	attested	cedict	cedict.js:73789 sense 1	cite: library.js:天工开物/中篇/陶埏「凡饶镇白瓷釉用小港嘴泥浆」
@@ -1002,7 +1002,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 瓦器	wǎqì	fired earthen vessels	ceramics	form=ware;body=earthenware	attested	moe	/95560/heteronyms/0/definitions/0	cite: wikisource:真臘風土記@5447188「一锡器或瓦器盛水」 where: poor households (from memory)
 土器	tǔqì	earthenware	ceramics	form=ware;body=earthenware	plausible	cedict	cedict.js:24642 sense 1	Same as 瓦器. The hits are a digging tool.
 炻器	shíqì	stoneware	ceramics	form=ware;body=stoneware	plausible	cedict	cedict.js:69135 sense 1	Stoneware is old in China, but the word is a modern term.
-白瓷	báicí	white porcelain, best known from Dingzhou, Jingdezhen and Fujian	ceramics	form=ware;body=porcelain;colour=white	attested	moe	/98808/heteronyms/0/definitions/0	cite: wikisource:墨法集要@2585983「于白瓷盆」 where: Dingzhou in the north, Jingdezhen and Dehua in the south, by the MOE entry
+白瓷	báicí	white porcelain, best known from Dingzhou, Jingdezhen and Fujian	ceramics	form=ware;body=porcelain;colour=white	attested	moe	/98808/heteronyms/0/definitions/0	cite: wikisource:墨法集要@2585983「于白瓷盆」 where: Dingzhou in the north, Jingdezhen and Fujian in the south, by the MOE entry
 青瓷	qīngcí	celadon (pottery)	ceramics	form=ware;colour=green	attested	cedict	cedict.js:116985 sense 1	cite: Classical-Modern@4e746ea:太平御览/鳞介部/卷十五「其壳莹净，滑如青瓷碗」 where: Zhejiang, at Yuezhou and later Longquan (from memory)
 秘色	mìsè	celadon glaze	ceramics	form=ware;colour=green	attested	kaikki	en-秘色-zh-noun-w69R8B4j (line 197861, sense 1)	cite: wikisource:雲麓漫鈔@2618453「云出自李王，号秘色」 The secret colour of Yue ware (from memory). where: the text gives it to the southern courts of Li or Qian
 青花	qīnghuā	blue and white (porcelain)	ceramics	form=ware;body=porcelain;colour=blue;decoration=painted	plausible	cedict	cedict.js:117018 sense 1	天工开物 describes painting in blue under the glaze. The hits are marks in inkstones. where: Jingdezhen, Yuan and later (from memory)
@@ -1013,18 +1013,18 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 碎瓷	suìcí	porcelain whose glaze has cracked into a net of lines	ceramics	form=ware;body=porcelain;decoration=crackled	plausible	moe	/103238/heteronyms/0/definitions/0	天工开物 has the same as 碎器.
 冰裂纹	bīnglièwén	ice-crack pattern in a glaze	ceramics	form=pattern;decoration=crackled	attested	moe	/16825/heteronyms/0/definitions/0	cite: library.js:园冶/卷三/铺地「斗冰裂纹，宜于山堂」 The cited line lays paving in the same pattern.
 窑变	yáobiàn	unplanned colours that come in the firing	ceramics	form=effect	attested	moe	/106704/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「竞传窑变」
-汝窑	rǔyáo	Ru ware, mostly pale blue-green	ceramics	form=ware;colour=green;kiln=ru	attested	moe	/81279/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷七「水晶玻璃天青汝窑金瓶」 where: Ruzhou in Henan, for the Northern Song court
+汝窑	rǔyáo	Ru ware, mostly pale blue-green	ceramics	form=ware;colour=green;kiln=ru	attested	moe	/81279/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:武林旧事/卷七「水晶玻璃天青汝窑金瓶」 where: Ruzhou in Henan, by the MOE entry
 官窑	guānyáo	ware of the Song court's own kilns	ceramics	form=ware;kiln=guan	attested	moe	/41007/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷19@14225439「官窑碗碟」 where: the capital: Kaifeng, later Hangzhou (from memory)
 哥窑	gēyáo	ware of the elder Zhang brother's kiln	ceramics	form=ware;kiln=ge	attested	moe	/27444/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「古董行所谓哥窑器者」 where: Longquan in Zhejiang, says the cited text
-定窑	dìngyáo	thin white ware of Dingzhou	ceramics	form=ware;colour=white;kiln=ding	plausible	moe	/41168/heteronyms/0/definitions/0	武林旧事 has the ware as 定器. where: Dingzhou in Hebei
-钧窑	jūnyáo	ware of Junzhou with changing glaze colours	ceramics	form=ware;kiln=jun	plausible	moe	/143985/heteronyms/0/definitions/0	Named from its town. The word was not found. where: Junzhou in Henan
-建窑	jiànyáo	kiln in Fujian known for black glazed ware	ceramics	form=ware;colour=black;kiln=jian	plausible	moe	/49172/heteronyms/0/definitions/0	Its bowls are in 太平惠民和剂局方 as 建盏. where: Jian'an in Fujian
-龙泉窑	lóngquányáo	ware of Longquan	ceramics	form=ware;colour=green;kiln=longquan	plausible	moe	/160659/heteronyms/0/definitions/0	天工开物 describes the Longquan kilns; this word was not found. where: Longquan in Zhejiang
-越窑	yuèyáo	Tang kiln at Yuezhou	ceramics	form=ware;kiln=yue	attested	moe	/135285/heteronyms/0/definitions/0	cite: wikisource:雲麓漫鈔@2618453「九秋风露越窑开」 where: Yuezhou in Zhejiang, Tang
-邢窑	xíngyáo	Tang kiln known for white ware	ceramics	form=ware;colour=white;kiln=xing	plausible	moe	/141534/heteronyms/0/definitions/0	茶经 praises the ware as 邢瓷. where: Xingzhou in Hebei, Tang
-磁州窑	cízhōuyáo	ware of Cizhou	ceramics	form=ware;kiln=cizhou	plausible	moe	/103472/heteronyms/0/definitions/0	Popular northern ware of the Song (from memory); the word was not found. where: Cizhou in Hebei
-耀州窑	yàozhōuyáo	ware of Yaozhou	ceramics	form=ware;kiln=yaozhou	plausible	moe	/114269/heteronyms/0/definitions/0	Northern green ware of the Song (from memory); the word was not found. where: near Xi'an, in Shaanxi
-吉州窑	jízhōuyáo	ware of Jizhou	ceramics	form=ware;kiln=jizhou	plausible	moe	/25234/heteronyms/0/definitions/0	Song kiln by the MOE entry; the word was not found. where: Jizhou in Jiangxi
+定窑	dìngyáo	thin white ware of Dingzhou	ceramics	form=ware;colour=white;kiln=ding	plausible	moe	/41168/heteronyms/0/definitions/0	武林旧事 has the ware as 定器. where: Dingzhou in Hebei, by the MOE entry
+钧窑	jūnyáo	ware of Junzhou with changing glaze colours	ceramics	form=ware;kiln=jun	plausible	moe	/143985/heteronyms/0/definitions/0	Named from its town. The word was not found. where: Junzhou in Henan, by the MOE entry
+建窑	jiànyáo	kiln in Fujian known for black glazed ware	ceramics	form=ware;colour=black;kiln=jian	plausible	moe	/49172/heteronyms/0/definitions/0	Its bowls are in 太平惠民和剂局方 as 建盏. where: Jian'an in Fujian, by the MOE entry
+龙泉窑	lóngquányáo	ware of Longquan	ceramics	form=ware;colour=green;kiln=longquan	plausible	moe	/160659/heteronyms/0/definitions/0	天工开物 describes the Longquan kilns; this word was not found. where: Longquan in Zhejiang, by the MOE entry
+越窑	yuèyáo	Tang kiln at Yuezhou	ceramics	form=ware;kiln=yue	attested	moe	/135285/heteronyms/0/definitions/0	cite: wikisource:雲麓漫鈔@2618453「九秋风露越窑开」 where: Yuezhou in Zhejiang, Tang, by the MOE entry
+邢窑	xíngyáo	Tang kiln known for white ware	ceramics	form=ware;colour=white;kiln=xing	plausible	moe	/141534/heteronyms/0/definitions/0	茶经 praises the ware as 邢瓷. where: Xingzhou in Hebei, Tang, by the MOE entry
+磁州窑	cízhōuyáo	ware of Cizhou	ceramics	form=ware;kiln=cizhou	plausible	moe	/103472/heteronyms/0/definitions/0	Popular northern ware of the Song (from memory); the word was not found. where: Cizhou in Hebei, by the MOE entry
+耀州窑	yàozhōuyáo	ware of Yaozhou	ceramics	form=ware;kiln=yaozhou	plausible	moe	/114269/heteronyms/0/definitions/0	Northern green ware of the Song (from memory); the word was not found. where: near Xi'an, in Shaanxi, by the MOE entry
+吉州窑	jízhōuyáo	ware of Jizhou	ceramics	form=ware;kiln=jizhou	plausible	moe	/25234/heteronyms/0/definitions/0	Song kiln by the MOE entry; the word was not found. where: Jizhou in Jiangxi, by the MOE entry
 砖	zhuān	brick	ceramics	form=brick	attested	cedict	cedict.js:79715 sense 1	cite: library.js:天工开物/中篇/陶埏「凡埏泥造砖」
 砖头	zhuāntou	brick	ceramics	form=brick	attested	cedict	cedict.js:79722 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十四「把砖头瓦片」
 方砖	fāngzhuān	square paving brick	ceramics	form=brick	attested	moe	/68165/heteronyms/0/definitions/0	cite: library.js:园冶/卷三/墙垣「皆可用磨成方砖」
@@ -1032,7 +1032,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 红砖	hóngzhuān	red brick	ceramics	form=brick;colour=red	plausible	moe	/109506/heteronyms/0/definitions/0	Bricks fired without a last quenching with water are red (from memory). The word was not found. where: Fujian coast (from memory)
 地砖	dìzhuān	floor brick	ceramics	form=brick	attested	moe	/31481/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:古今谭概/鸷忍部「自拾簪触地砖数次」
 砖瓦	zhuānwǎ	tiles and bricks	ceramics	form=building-material	attested	cedict	cedict.js:79717 sense 1	cite: library.js:天工开物/中篇/陶埏「砖瓦百钧用水四十石」
-砖雕	zhuāndiāo	brick carving	ceramics	form=brick;decoration=carved	plausible	kaikki	en-磚雕-zh-noun-P7e9fCRg (line 147017, sense 1)	A builder's craft on square bricks; the word was not found. where: rich houses, temples, tombs (from memory)
+砖雕	zhuāndiāo	brick carving	ceramics	form=brick;decoration=carved	plausible	kaikki	en-磚雕-zh-noun-P7e9fCRg (line 147017, sense 1)	A builder's craft on square bricks; the word was not found (from memory). where: rich houses, temples, tombs (from memory)
 甓	pì	an old word for brick	ceramics	form=brick	attested	moe	/95676/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:尔雅/释宫「瓴甋谓之甓」 Literary. The gloss of glazed tile is not used.
 瓦	wǎ	roof tile	ceramics	form=tile	attested	cedict	cedict.js:73713 sense 1	cite: library.js:天工开物/中篇/陶埏「凡埏泥造瓦」
 瓦片	wǎpiàn	tile	ceramics	form=tile	attested	cedict	cedict.js:73741 sense 1	cite: wikisource:真臘風土記@5447188「瓦片不敢上屋」
@@ -1041,8 +1041,8 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 瓦当	wǎdāng	eaves-tile	ceramics	form=tile;decoration=moulded	plausible	cedict	cedict.js:73743 sense 1	The round end tile of the eaves is ancient (from memory); the word was not found.
 琉璃瓦	liúliwǎ	glazed roof tile	ceramics	form=tile;decoration=coloured-glaze	attested	cedict	cedict.js:73276 sense 1	cite: library.js:天工开物/中篇/陶埏「其制为琉璃瓦者，或为板片」 where: palaces, princes' halls and temples only: forbidden to commoners, says the text
 琉璃砖	liúlízhuān	glazed brick	ceramics	form=brick;decoration=coloured-glaze	attested	moe	/95038/heteronyms/0/definitions/0	cite: library.js:天工开物/中篇/陶埏「其琉璃砖色料」 where: palaces and monuments, by the MOE entry
-琉璃塔	liúlitǎ	glazed pagoda	ceramics	form=building;decoration=coloured-glaze	attested	cedict	cedict.js:73274 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「左右有两瓶琉璃塔」 where: Buddhist temples
-鸱吻	chīwěn	ceramic ornament shaped like an owl's mouth open upward at either end of a roof ridge	ceramics	form=roof-ornament	attested	kaikki	en-鴟吻-zh-noun-FNQ42w8A (line 163898, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百六十八「太庙鸱吻为雷雨坏」 where: palaces and temples
+琉璃塔	liúlitǎ	glazed pagoda	ceramics	form=building;decoration=coloured-glaze	attested	cedict	cedict.js:73274 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「左右有两瓶琉璃塔」 where: Buddhist temples (from memory)
+鸱吻	chīwěn	ceramic ornament shaped like an owl's mouth open upward at either end of a roof ridge	ceramics	form=roof-ornament	attested	kaikki	en-鴟吻-zh-noun-FNQ42w8A (line 163898, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百六十八「太庙鸱吻为雷雨坏」 where: palaces, by the MOE entry
 鸱尾	chīwěi	ornament on a roof ridge in the shape of an owl's tail	ceramics	form=roof-ornament	attested	kaikki	en-鴟尾-zh-noun-qe1IFsQ3 (line 298314, sense 1)	cite: Classical-Modern@4e746ea:宋史/列传/卷一百五十九「内北门鸱尾灾」 where: palaces, before 鸱吻 (from memory)
 瓦砾	wǎlì	rubble	ceramics	form=waste	attested	cedict	cedict.js:73745 sense 1	cite: wikisource:硯箋@1546339「无为瓦砾看」
 陶管	táoguǎn	ceramic pipe	ceramics	form=pipe;body=earthenware	plausible	kaikki	en-陶管-zh-noun-8tIFkRab (line 107900, sense 1)	Fired drain pipes are ancient (from memory); the word was not found. where: towns and palaces (from memory)
@@ -1055,7 +1055,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 陶钧	táojūn	potter's wheel	ceramics	form=tool	attested	kaikki	en-陶鈞-zh-noun-na7Oi6M5 (line 96419, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷七十八·杂曲歌辞十「乃能出陶钧」 Literary. 天工开物 calls the wheel 陶车.
 陶轮	táolún	potter's wheel	ceramics	form=tool	plausible	kaikki	en-陶輪-zh-noun-na7Oi6M5 (line 96420, sense 1)	The wheel is in 天工开物 as 陶车; this word was not found.
 罐	guàn	jar	ceramics	form=jar	attested	cedict	cedict.js:87025 sense 2	cite: library.js:天工开物/中篇/陶埏「小者瓶罐」
-坛子	tánzi	jug (earthenware with a big belly and a small opening)	ceramics	form=jar;body=earthenware	plausible	cedict	cedict.js:87018 sense 1	A big-bellied jar for wine, vinegar or sauce. The hits are a fruit and an altar.
+坛子	tánzi	jug (earthenware with a big belly and a small opening)	ceramics	form=jar;body=earthenware	plausible	cedict	cedict.js:87018 sense 1	A big-bellied jar for wine, vinegar or sauce, by the MOE entry. The hits are a fruit and an altar.
 坛	tán	earthen jar	ceramics	form=jar;body=earthenware	attested	cedict	cedict.js:26593 sense 4	cite: library.js:天工开物/中篇/陶埏「匝口、坛瓮亦两截」
 瓿	pǒu	small earthen jar	ceramics	form=jar	attested	moe	/95639/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/金石之一@14228054「悬于酱瓿上生霜」
 罂	yīng	earthen jar with small mouth	ceramics	form=jar;body=earthenware	attested	cedict	cedict.js:87020 sense 1	cite: library.js:天工开物/中篇/陶埏「罂瓮凡陶家为缶属」
@@ -1068,10 +1068,10 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 瓦盆	wǎpén	earthen basin	ceramics	form=basin;body=earthenware	attested	moe	/95590/heteronyms/0/definitions/0	cite: wikisource:墨法集要@2585983「用圆厚瓦盆」
 瓦罐	wǎguàn	earthen jar for drawing water	ceramics	form=jar;body=earthenware	attested	moe	/95593/heteronyms/0/definitions/0	cite: wikisource:本草衍義@2187271「出新瓦罐，满注热水」
 药罐	yàoguàn	pot for decocting herbal medicine	ceramics	form=pot	attested	cedict	cedict.js:95942 sense 1	cite: Classical-Modern@4e746ea:三国演义/第二十三回「教取药罐，当面煎之」
-汤罐	tāngguàn	hot water jar in an old-style kitchen range for heating water	ceramics	form=pot	attested	kaikki	en-湯罐-zh-noun-z3nOa7B4 (line 210844, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第三十一回「正在那汤罐边埋怨」 Sunk in the stove top; pottery or iron.
-盆	pén	basin	ceramics	form=basin	attested	cedict	cedict.js:76990 sense 1	cite: wikisource:夢粱錄/卷13@14227883「砂盆、水缸、乌盆」 Pottery, wood or metal.
+汤罐	tāngguàn	hot water jar in an old-style kitchen range for heating water	ceramics	form=pot	attested	kaikki	en-湯罐-zh-noun-z3nOa7B4 (line 210844, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第三十一回「正在那汤罐边埋怨」 Sunk in the stove top; pottery or iron (from memory).
+盆	pén	basin	ceramics	form=basin	attested	cedict	cedict.js:76990 sense 1	cite: wikisource:夢粱錄/卷13@14227883「砂盆、水缸、乌盆」 Pottery, wood or metal (from memory).
 花盆	huāpén	flower pot	ceramics	form=pot	attested	cedict	cedict.js:92872 sense 1	cite: wikisource:農政全書/卷37@2626098「实土花盆内种之」
-脸盆	liǎnpén	basin for washing hands and face	ceramics	form=basin	attested	cedict	cedict.js:90962 sense 2	cite: Classical-Modern@4e746ea:警世通言/卷四十「洗脸盆及碗盏之类」 Pottery, wood or copper.
+脸盆	liǎnpén	basin for washing hands and face	ceramics	form=basin	attested	cedict	cedict.js:90962 sense 2	cite: Classical-Modern@4e746ea:警世通言/卷四十「洗脸盆及碗盏之类」 Pottery, wood or copper (from memory).
 水盆	shuǐpén	basin	ceramics	form=basin	attested	cedict	cedict.js:62141 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「倾入清水盆内」
 水罐	shuǐguàn	container for holding and pouring water (or other liquid): jug, pitcher, clay jar, jerry can, water bottle etc	ceramics	form=jar	attested	cedict	cedict.js:62164 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「唾盂、水罐、果垒」 The cited one is carried in the emperor's train.
 瓷碗	cíwǎn	porcelain bowl	ceramics	form=bowl;body=porcelain	attested	cedict	cedict.js:73787 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/土部@14227950「用青瓷碗片为末」
@@ -1080,7 +1080,7 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 茶碗	cháwǎn	tea bowl; teacup	ceramics	form=bowl	attested	kaikki	en-茶碗-zh-noun-N0AXPaV~ (line 62664, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/燔石「一圆孔如茶碗口大」
 瓯	ōu	(pottery) bowl or drinking vessel	ceramics	form=bowl	attested	cedict	cedict.js:73815 sense 1	cite: wikisource:香譜@2366241「以沸汤一大瓯」
 盏	zhǎn	a small cup	ceramics	form=cup	attested	cedict	cedict.js:77119 sense 1	cite: wikisource:太平惠民和劑局方@2187376「用瓷盏盛」
-盘子	pánzi	plate; dish	ceramics	form=dish	attested	kaikki	en-盤子-zh-noun-qvJrfAxv (line 54560, sense 1)	cite: wikisource:易牙遺意@2354251「排在汤盘子内」 Pottery, lacquer or metal.
+盘子	pánzi	plate; dish	ceramics	form=dish	attested	kaikki	en-盤子-zh-noun-qvJrfAxv (line 54560, sense 1)	cite: wikisource:易牙遺意@2354251「排在汤盘子内」 Pottery, lacquer or metal (from memory).
 瓷盘	cípán	ceramic plate	ceramics	form=dish;body=porcelain	attested	kaikki	en-瓷盤-zh-noun-IzduiKFG (line 253456, sense 1)	cite: Classical-Modern@4e746ea:元史/志/卷二十五「或青瓷盘，馔未入」
 碟子	diézi	small dish	ceramics	form=dish	attested	cedict	cedict.js:79478 sense 2	cite: wikisource:香譜@2366241「取白角碟子」 The cited one is of horn.
 碟	dié	dish	ceramics	form=dish	attested	cedict	cedict.js:79476 sense 1	cite: wikisource:夢粱錄/卷19@14225439「官窑碗碟」
@@ -1090,42 +1090,256 @@ word	pinyin	gloss	domain	axes	period	source	ref	note
 花瓶	huāpíng	flower vase	ceramics	form=vase	attested	cedict	cedict.js:92859 sense 1	cite: wikisource:夢粱錄/卷01@852981「御校椅、金花瓶」 The cited one is gold.
 胆瓶	dǎnpíng	long-necked vase shaped like a hanging gall	ceramics	form=vase	attested	moe	/117763/heteronyms/0/definitions/0	cite: wikisource:山家清供@2621257「胆瓶清气撩诗兴」 where: studies of scholars (from memory)
 梅瓶	méipíng	plum vase	ceramics	form=vase	plausible	kaikki	en-梅瓶-zh-noun-TWKgqPvQ (line 253457, sense 1)	The shape is Song, then a wine bottle (from memory); the name was not found.
-净瓶	jìngpíng	water bottle a monk washes his hands with	ceramics	form=bottle	attested	moe	/85574/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:夷坚志/夷坚甲志/卷二「僧执净瓶呼神授名」 where: Buddhist monks
-军持	jūnchí	water vessel (used by monastics for carrying water and in rituals)	ceramics	form=bottle	attested	kaikki	en-軍持-zh-noun-JKyHwW-U (line 296489, sense 1)	cite: Classical-Modern@4e746ea:大唐西域记/卷十　十七国「旧曰军持，讹略也」 Copper or pottery. where: Buddhist monks
+净瓶	jìngpíng	water bottle a monk washes his hands with	ceramics	form=bottle	attested	moe	/85574/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:夷坚志/夷坚甲志/卷二「僧执净瓶呼神授名」 where: Buddhist monks, by the MOE entry
+军持	jūnchí	water vessel (used by monastics for carrying water and in rituals)	ceramics	form=bottle	attested	kaikki	en-軍持-zh-noun-JKyHwW-U (line 296489, sense 1)	cite: Classical-Modern@4e746ea:大唐西域记/卷十　十七国「旧曰军持，讹略也」 Copper or pottery (from memory). where: Buddhist monks, by the gloss
 葫芦瓶	húlupíng	gourd-shaped vase	ceramics	form=vase	plausible	kaikki	en-葫蘆瓶-zh-noun-rUnkWQak (line 253459, sense 1)	A gourd shape in pottery is Song and later (from memory); the word was not found.
 执壶	zhíhú	ewer with a handle at the side	ceramics	form=pot	plausible	moe	/32147/heteronyms/0/definitions/1	Song wine ewers have this shape (from memory). The hits mean to hold a pot.
-注子	zhùzi	long-necked wine ewer	ceramics	form=pot	attested	moe	/83382/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「酒盏、注子、偏提」 Pottery or metal.
-水盂	shuǐyú	water pot or goblet (for Chinese calligraphy)	ceramics	form=water-pot	attested	cedict	cedict.js:62140 sense 1	cite: wikisource:洞天清錄@2607897「晋人水盂」 where: a scholar's desk
+注子	zhùzi	long-necked wine ewer	ceramics	form=pot	attested	moe	/83382/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「酒盏、注子、偏提」 Pottery or metal (from memory).
+水盂	shuǐyú	water pot or goblet (for Chinese calligraphy)	ceramics	form=water-pot	attested	cedict	cedict.js:62140 sense 1	cite: wikisource:洞天清錄@2607897「晋人水盂」 where: a scholar's desk, by the MOE entry
 水注	shuǐzhù	tiny pot that holds water for an inkstone	ceramics	form=water-pot	plausible	kaikki	en-水注-zh-noun-6hnDBLoA (line 275163, sense 1)	Song desk ware (from memory). The hits are water flowing in. where: a scholar's desk (from memory)
 陶砚	táoyàn	ink stone made of pottery	ceramics	form=inkstone;body=earthenware	attested	cedict	cedict.js:114549 sense 1	cite: wikisource:硯史@503304「相州土人自制陶砚」 where: Xiangzhou in Henan, in the cited text
 澄泥砚	chéngníyàn	inkstone fired from fine washed mud	ceramics	form=inkstone;body=earthenware	attested	moe	/88441/heteronyms/0/definitions/0	cite: wikisource:硯箋@1546339「澄泥砚泽州金道人」 where: Zezhou in Shanxi, in the cited text
-瓦砚	wǎyàn	ink stone or ink slab made from an antique palace tile	ceramics	form=inkstone;body=earthenware	attested	cedict	cedict.js:73744 sense 1	cite: wikisource:硯箋@1546339「瓦砚如骑驴也」 Cut from an old palace tile. where: Ye, from the ruins of the Bronze Bird Terrace (from memory)
+瓦砚	wǎyàn	ink stone or ink slab made from an antique palace tile	ceramics	form=inkstone;body=earthenware	attested	cedict	cedict.js:73744 sense 1	cite: wikisource:硯箋@1546339「瓦砚如骑驴也」 Cut from an old palace tile (from memory). where: Ye, from the ruins of the Bronze Bird Terrace (from memory)
 瓷砚	cíyàn	porcelain inkstone	ceramics	form=inkstone;body=porcelain	plausible	kaikki	en-瓷硯-zh-noun-WqO0PABM (line 275165, sense 1)	Tang green-ware inkstones survive (from memory); the word was not found.
-灯盏	dēngzhǎn	uncovered oil lamp	ceramics	form=lamp	attested	cedict	cedict.js:70596 sense 2	cite: Classical-Modern@4e746ea:水浒传/第七十三回「原来把灯盏砍翻了」 Pottery or iron.
+灯盏	dēngzhǎn	uncovered oil lamp	ceramics	form=lamp	attested	cedict	cedict.js:70596 sense 2	cite: Classical-Modern@4e746ea:水浒传/第七十三回「原来把灯盏砍翻了」 Pottery or iron (from memory).
 唾盂	tuòyú	spittoon	ceramics	form=basin	attested	kaikki	en-唾盂-zh-noun-X5rW86R~ (line 191654, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「如金交椅、唾盂」 The cited one is in the emperor's train.
 夜壶	yèhú	chamber pot	ceramics	form=pot	attested	cedict	cedict.js:27389 sense 1	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十一「拿出一个夜壶来」
-便壶	biànhú	bed urinal	ceramics	form=pot	plausible	cedict	cedict.js:7861 sense 1	Same as 夜壶, which is attested.
+便壶	biànhú	bed urinal	ceramics	form=pot	plausible	cedict	cedict.js:7861 sense 1	Same as 夜壶, which is attested (from memory).
 溺器	niàoqì	vessel for urine	ceramics	form=pot	attested	moe	/87086/heteronyms/0/definitions/0	cite: wikisource:本草衍義@2187271「当覆其溺器」
-粉盒	fěnhé	(cosmetics) powder box	ceramics	form=box	attested	cedict	cedict.js:83530 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷三「红粉妓倾翻粉盒」 Porcelain, silver or lacquer. where: a woman's dressing table
+粉盒	fěnhé	(cosmetics) powder box	ceramics	form=box	attested	cedict	cedict.js:83530 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷三「红粉妓倾翻粉盒」 Porcelain, silver or lacquer. where: a woman's dressing table (from memory)
 扑满	pūmǎn	clay money box with one slit	ceramics	form=box;body=earthenware	attested	moe	/64456/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:西京杂记/卷五「扑满一枚，书题遗之」
 俑	yǒng	tomb figurine	ceramics	form=figure	attested	kaikki	en-俑-zh-character-mScWs3eT (line 1427, sense 1)	cite: Classical-Modern@4e746ea:孟子/梁惠王章句上/第四节「始作俑者」 where: tombs; rare after the Tang (from memory)
 陶俑	táoyǒng	a pottery figurine buried with the dead	ceramics	form=figure;body=earthenware	plausible	cedict	cedict.js:114532 sense 1	Clay tomb figures are ancient (from memory); the word was not found. where: tombs, Qin to Tang (from memory)
-泥人	nírén	clay figurine	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63909 sense 1	cite: wikisource:真臘風土記@5447188「装塑泥人、泥兽」 Dried, not fired.
-泥塑	nísù	clay figurine or statue	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63916 sense 2	cite: Classical-Modern@4e746ea:水浒传/第九十六回「都是泥塑金装彩画」 where: temples
+泥人	nírén	clay figurine	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63909 sense 1	cite: wikisource:真臘風土記@5447188「装塑泥人、泥兽」 Dried, not fired (from memory).
+泥塑	nísù	clay figurine or statue	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63916 sense 2	cite: Classical-Modern@4e746ea:水浒传/第九十六回「都是泥塑金装彩画」 where: temples (from memory)
 土偶	tǔ'ǒu	clay idol; clay figurine	ceramics	form=figure;glaze=none	attested	kaikki	en-土偶-zh-noun-SfcVYCE6 (line 161569, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷八「乃小塑土偶耳」
-磨喝乐	móhēlè	doll offered on the Seventh Night festival	ceramics	form=figure	attested	moe	/103597/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷八「皆卖磨喝乐」 Clay, wood or wax. where: city markets, seventh day of the seventh month
-泥孩	níhái	clay doll	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63918 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷三「及泥孩儿号摩罗」 where: city markets, at the Seventh Night festival
+磨喝乐	móhēlè	doll offered on the Seventh Night festival	ceramics	form=figure	attested	moe	/103597/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:东京梦华录/卷八「皆卖磨喝乐」 Clay, wood or wax, by the MOE entry. where: city markets on the Seventh Night festival, by the MOE entry
+泥孩	níhái	clay doll	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63918 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷三「及泥孩儿号摩罗」 where: city markets, at the Seventh Night festival, in the cited text
 泥娃娃	níwáwa	clay doll	ceramics	form=figure;glaze=none	attested	kaikki	en-泥娃娃-zh-noun-x7Eu-jcF (line 95780, sense 1)	cite: Classical-Modern@4e746ea:初刻拍案惊奇/卷三十五「便买个泥娃娃」
-泥菩萨	nípúsà	clay Bodhisattva	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63946 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷四十「正是泥菩萨落水」 where: Buddhist temples
-泥胎	nítāi	clay idol before paint or gold	ceramics	form=figure;glaze=none	plausible	moe	/83351/heteronyms/0/definitions/0	Every painted clay god begins so; the word was not found. where: temples
-土牛	tǔniú	clay ox	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:24699 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集01@14152451「季冬“出土牛”」 where: before the county office, at the beginning of spring
-埙	xūn	xun; egg-shaped flute made of clay or ceramic	ceramics	form=instrument;body=earthenware	attested	kaikki	en-塤-zh-character-QOSoq4BV (line 4866, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷九「箫、笙、埙、篪」 where: court and temple music
+泥菩萨	nípúsà	clay Bodhisattva	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:63946 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷四十「正是泥菩萨落水」 where: Buddhist temples, by the gloss
+泥胎	nítāi	clay idol before paint or gold	ceramics	form=figure;glaze=none	plausible	moe	/83351/heteronyms/0/definitions/0	Every painted clay god begins so; the word was not found. where: temples (from memory)
+土牛	tǔniú	clay ox	ceramics	form=figure;glaze=none	attested	cedict	cedict.js:24699 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集01@14152451「季冬“出土牛”」 Made to be seen at the end of winter, before the ploughing, says the text. where: official rites at the beginning of spring, by the MOE entry
+埙	xūn	xun; egg-shaped flute made of clay or ceramic	ceramics	form=instrument;body=earthenware	attested	kaikki	en-塤-zh-character-QOSoq4BV (line 4866, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷九「箫、笙、埙、篪」 where: court and temple music (from memory)
 瓮棺	wèngguān	funerary urn	ceramics	form=coffin;body=earthenware	plausible	cedict	cedict.js:73830 sense 1	Jar burial is old (from memory); the word was not found.
 骨坛	gǔtán	jar for the ashes of the dead	ceramics	form=jar	plausible	moe	/156263/heteronyms/0/definitions/0	Song people often burned the dead (from memory); the word was not found. where: Buddhist burials (from memory)
 弹丸	dànwán	ball shot from a pellet bow	ceramics	form=pellet	attested	moe	/49945/heteronyms/0/definitions/0	cite: wikisource:硯譜@2343269「有黄石如弹丸」
 泥丸	níwán	small clay ball	ceramics	form=pellet;glaze=none	attested	kaikki	en-泥丸-zh-noun-MTcyRSYr (line 121769, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「旋烧泥丸子」
 封泥	fēngní	sealing clay	ceramics	form=seal;glaze=none	plausible	cedict	cedict.js:33691 sense 1	Clay that seals a tied document, Qin to Tang (from memory). The hits are for sealing wine jars. where: old government offices (from memory)
-火炕	huǒkàng	kang; heatable brick bed	ceramics	form=bed	attested	kaikki	en-火炕-zh-noun-tg3woK~~ (line 303415, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷二十七「侧边便是个火炕」 where: the cold north
-土炕	tǔkàng	heated brick common bed	ceramics	form=bed	attested	cedict	cedict.js:24698 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十八回「今日呜呼丧土炕」 where: the cold north
-钵	bō	a monk's alms bowl	ceramics	form=bowl	attested	cedict	cedict.js:87001 sense 2	cite: wikisource:雲林石譜@2395742「徒弟折衣钵得此石」 Pottery or iron (from memory). where: Buddhist monks
+火炕	huǒkàng	kang; heatable brick bed	ceramics	form=bed	attested	kaikki	en-火炕-zh-noun-tg3woK~~ (line 303415, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷二十七「侧边便是个火炕」 where: the cold north (from memory)
+土炕	tǔkàng	heated brick common bed	ceramics	form=bed	attested	cedict	cedict.js:24698 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百一十八回「今日呜呼丧土炕」 where: the cold north (from memory)
+钵	bō	a monk's alms bowl	ceramics	form=bowl	attested	cedict	cedict.js:87001 sense 2	cite: wikisource:雲林石譜@2395742「徒弟折衣钵得此石」 Pottery or iron (from memory). where: Buddhist monks, by the gloss
 壶	hú	big-bellied vessel for liquids, of pottery or metal	ceramics	form=pot	attested	moe	/33439/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:太平御览/工艺部/卷十「使人执壶」
+木头	mùtou	wood; log	wood	form=timber;material=wood	attested	cedict	cedict.js:55331 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷六「人一日吃三十丈木头」 The cited line jokes about firewood.
+木料	mùliào	timber	wood	form=timber;material=wood	attested	cedict	cedict.js:55251 sense 2	cite: Classical-Modern@4e746ea:水浒传/第七十八回「官价收买木料」 木材 is the same.
+木板	mùbǎn	plank	wood	form=plank;material=wood	attested	cedict	cedict.js:55257 sense 3	cite: library.js:天工开物/中篇/杀青「四维皆用木板合缝砌完」
+木条	mùtiáo	wood cut into thin strips	wood	form=strip;material=wood	attested	moe	/72595/heteronyms/0/definitions/0	cite: wikisource:齊民要術/卷第二@1142957「凝霜封着木条也」 In the cited line a twig.
+木片	mùpiàn	flat piece of wood	wood	form=chip;material=wood	attested	cedict	cedict.js:55274 sense 1	cite: wikisource:洞天清錄@2607897「方二三寸许小桐木片」
+木屑	mùxiè	wood shavings; sawdust	wood	form=waste;material=wood	attested	cedict	cedict.js:55248 sense 1	cite: Classical-Modern@4e746ea:梦溪笔谈/杂志二「旋以面糊木屑写其形势」 锯末 is the same.
+刨花	bàohuā	wood shavings	wood	form=waste;material=wood	plausible	cedict	cedict.js:13939 sense 1	The plane is attested, so its shavings are ordinary; the word was not found.
+树皮	shùpí	tree bark	wood	form=bark	attested	cedict	cedict.js:59048 sense 1	cite: wikisource:齊民要術/卷第十@328912「子生树皮中」
+树枝	shùzhī	branch	wood	form=branch	attested	cedict	cedict.js:59035 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/冶铸「走铜如树枝样」
+树根	shùgēn	tree roots	wood	form=root	attested	cedict	cedict.js:59037 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃粒「他处树根放光」
+树桩	shùzhuāng	tree stump	wood	form=stump	plausible	cedict	cedict.js:59040 sense 1	A felled tree leaves one. The hits read as driving posts in a row.
+柴	chái	firewood	wood	form=fuel	attested	cedict	cedict.js:56949 sense 1	cite: library.js:天工开物/下篇/五金「或用硬木柴，或用」
+木柴	mùchái	firewood	wood	form=fuel;material=wood	attested	cedict	cedict.js:55258 sense 1	cite: library.js:天工开物/下篇/五金「或用硬木柴，或用煤炭」
+薪	xīn	(literary) firewood; fuel	wood	form=fuel	attested	cedict	cedict.js:95633 sense 1	cite: library.js:天工开物/上篇/作咸「其下列灶燃薪」 Literary.
+劈柴	pǐchai	chopped wood	wood	form=fuel;material=wood	attested	cedict	cedict.js:14863 sense 1	cite: Classical-Modern@4e746ea:武林旧事/卷六「棒槌舂米劈柴」 The cited line lists the trade of splitting it.
+松明	sōngmíng	pine torch	wood	form=torch;wood=pine	attested	cedict	cedict.js:56282 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集15@14152471「取松明燃之，以代油烛」 where: mountain folk without oil (from memory)
+松木	sōngmù	pine wood	wood	form=timber;wood=pine	attested	cedict	cedict.js:56283 sense 1	cite: library.js:天工开物/下篇/五金「用松木炭匝围」
+松树	sōngshù	pine tree	wood	form=tree;wood=pine	attested	cedict	cedict.js:56293 sense 2	cite: Classical-Modern@4e746ea:天工开物/下篇/丹青「先将松树流去胶香」
+杉木	shāmù	Chinese fir wood	wood	form=timber;wood=fir	attested	kaikki	en-杉木-zh-noun-SC046Vac (line 254690, sense 1)	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「凡木色桅用端直杉木」 Straight; masts and oars (from memory). where: the hills of the south (from memory)
+柏木	bǎimù	cypress; cedar	wood	form=timber;wood=cypress	attested	kaikki	en-柏木-zh-noun-3d9WD1IN (line 56789, sense 1)	cite: Classical-Modern@4e746ea:梦溪笔谈/权智「旧自吉底用柏木为干」 The cited line shores a wet well with it.
+柏树	bǎishù	cypress tree	wood	form=tree;wood=cypress	attested	cedict	cedict.js:56693 sense 1	cite: library.js:乐府诗集/卷九十九·新乐府辞十「君指南山松柏树」 where: tombs and temples (from memory)
+桧木	kuàimù	wood of the Chinese juniper	wood	form=timber;wood=juniper	attested	moe	/77383/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「橹用杉木、桧木、楸木」
+樟木	zhāngmù	camphorwood	wood	form=timber;wood=camphor	attested	cedict	cedict.js:58935 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「樟木春夏伐者，久则粉蛀」 Scented (from memory). where: the warm south (from memory)
+樟树	zhāngshù	camphor tree (Cinnamomum officinarum)	wood	form=tree;wood=camphor	attested	cedict	cedict.js:58937 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「如雪，樟树脂膏也」 where: the warm south (from memory)
+楠木	nánmù	Machilus nanmu	wood	form=timber;wood=nanmu	attested	cedict	cedict.js:58271 sense 2	cite: Classical-Modern@4e746ea:武林旧事/卷三「悉用香楠木抢金为之」 Fine and scented. The cited boat was an emperor's. where: Sichuan and the southwest; palaces and the rich (from memory)
+紫檀	zǐtán	red sandalwood	wood	form=timber;wood=red-sandalwood	attested	cedict	cedict.js:84809 sense 1	cite: Classical-Modern@4e746ea:太平御览/释部/卷五「三十二匠更刻紫檀」 Heavy, dark red (from memory). where: imported from the southern seas (from memory)
+花梨木	huālímù	fragrant rosewood, Chinese rosewood (Dalbergia odorifera), a rare and valuable hardwood used especially in the construction of luxury furniture	wood	form=timber;wood=huali	attested	kaikki	en-花梨木-zh-noun-9vVQpngv (line 52150, sense 1)	cite: wikisource:瀛涯勝覽@2697570「沉香、花梨木」 where: the southern seas, in the cited text; Hainan (from memory)
+乌木	wūmù	ebony	wood	form=timber;wood=ebony	attested	cedict	cedict.js:69204 sense 1	cite: wikisource:洞天清錄@2607897「海舶所货乌木」 Black and heavy (from memory). where: imported by sea, says the text
+铁力木	tiělìmù	ironwood (Mesua ferrea)	wood	form=timber;wood=ironwood	attested	cedict	cedict.js:112053 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「舵杆必用铁力木」 For the rudder posts of seagoing ships. where: Guangdong and Guangxi (from memory)
+黄杨木	huángyángmù	boxwood	wood	form=timber;wood=box	attested	kaikki	en-黃楊木-zh-noun-hilKQjoa (line 52256, sense 1)	cite: Classical-Modern@4e746ea:酉阳杂俎/卷十八「黄杨木，性难长」 Slow grown, says the text. Combs and small carving (from memory).
+桦木	huàmù	birch	wood	form=timber;wood=birch	attested	cedict	cedict.js:59079 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「凡桦木关外」 where: the cold north and northwest above all, though the text finds it in Fujian, Guangdong and Zhejiang too
+榆木	yúmù	elmwood	wood	form=timber;wood=elm	attested	cedict	cedict.js:58420 sense 2	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「舵杆用榆木、榔木、槠木」 where: the dry north (from memory)
+槐树	huáishù	pagoda tree (Styphnolobium japonicum)	wood	form=tree;wood=pagoda-tree	attested	kaikki	en-槐樹-zh-noun-aEHK9G6V (line 42963, sense 1)	cite: Classical-Modern@4e746ea:天工开物/上篇/彰施「凡槐树十余年后方生花」 Its wood is best for axles and hubs, says 天工开物. where: streets and courts of the north (from memory)
+柳树	liǔshù	willow	wood	form=tree;wood=willow	attested	cedict	cedict.js:56926 sense 1	cite: wikisource:齊民要術/卷第九@10040910「桑、榆、柳树边」 where: river banks and dykes (from memory)
+柳条	liǔtiáo	willow twig; osier; wicker	wood	form=strip;wood=willow	attested	cedict	cedict.js:56922 sense 1	cite: wikisource:太平惠民和劑局方@2187376「以柳条七个，逐个搅」 Woven into baskets (from memory).
+杨树	yángshù	poplar tree	wood	form=tree;wood=poplar	attested	cedict	cedict.js:58198 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷二十七·相和歌辞二「青松白杨树」 where: northern plains and graves (from memory)
+泡桐	pāotóng	Paulownia (genus)	wood	form=tree;wood=paulownia	attested	cedict	cedict.js:63726 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之二@14227964「俗谓之白桐、泡桐」 Light wood (from memory).
+梓	zǐ	(bound form) Chinese catalpa (Catalpa ovata), a tree that serves as a symbol of one's hometown and whose wood is used to make various items	wood	form=tree;wood=catalpa	attested	cedict	cedict.js:57648 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集05@14152461「先种梓、漆」 Printing blocks and the backs of zithers (from memory).
+柞木	zuòmù	oak	wood	form=timber;wood=oak	attested	kaikki	en-柞木-zh-noun-34d2RUBH (line 168380, sense 1)	cite: wikisource:齊民要術/卷第九@10040910「柞木穿，缓火遥炙」
+橡树	xiàngshù	oak tree	wood	form=tree;wood=oak	attested	kaikki	en-橡樹-zh-noun-WNvKP2AZ (line 98920, sense 1)	cite: Classical-Modern@4e746ea:太平御览/人事部/卷一百三十二「家有山田橡树」
+榉木	jǔmù	Zelkova serrata	wood	form=timber;wood=zelkova	attested	kaikki	en-櫸木-zh-noun-8f1VGQd4 (line 74903, sense 1)	cite: wikisource:本草衍義@2187271「榉木皮今人呼为榉柳」 Read jǔmù. The other gloss, beech, is a European tree (from memory).
+枫树	fēngshù	maple tree	wood	form=tree	attested	kaikki	en-楓樹-zh-noun-zi0kyP8I (line 90765, sense 1)	cite: library.js:千家诗/戴叔伦/过三闾庙「萧萧枫树林」 The MOE entry makes it the sweet gum.
+漆树	qīshù	lacquer tree; varnish tree (Toxicodendron vernicifluum)	wood	form=tree;wood=lacquer	attested	kaikki	en-漆樹-zh-noun-Haklp7Kb (line 201261, sense 1)	cite: wikisource:王禎農書 (維基文庫點校本)/集15@14152471「漆树，皮白，叶似椿」 where: many places; best in Liang and Shu, says the text
+皂荚树	zàojiáshù	Chinese honey locust (Gleditsia sinensis)	wood	form=tree	attested	cedict	cedict.js:76743 sense 1	cite: Classical-Modern@4e746ea:太平御览/木部/卷九「甘露降荆州皂荚树」
+女贞	nǚzhēn	privet (genus Ligustrum)	wood	form=tree	attested	cedict	cedict.js:29787 sense 1	cite: Classical-Modern@4e746ea:乐府诗集/卷五十八·琴曲歌辞二「鲁处女见女贞木」 Wax insects feed on it (from memory).
+冬青	dōngqīng	holly	wood	form=tree	attested	cedict	cedict.js:12513 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「冬青子油又次之」
+荆条	jīngtiáo	branch of the Chinese chaste tree (used for purposes such as basket-weaving, and in ancient times, torture)	wood	form=strip	plausible	kaikki	en-荊條-zh-noun-OkTmaUsu (line 113687, sense 1)	For baskets and for beating, by the MOE entry. The hits read across other words. where: dry northern hills (from memory)
+竹林	zhúlín	bamboo forest	wood	form=grove;material=bamboo	attested	cedict	cedict.js:82366 sense 1	cite: wikisource:齊民要術/卷第九@10040910「菜生竹林下」 where: the warm south; sheltered spots north to the Yellow River (from memory)
+毛竹	máozhú	moso bamboo (Phyllostachys edulis), used as timber etc	wood	form=plant;material=bamboo	attested	cedict	cedict.js:61391 sense 1	cite: wikisource:農政全書/卷39@2626251「又作毛竹。干大而厚」 The timber bamboo (from memory). where: southern hills (from memory)
+紫竹	zǐzhú	black bamboo (Phyllostachys nigra)	wood	form=plant;material=bamboo	attested	cedict	cedict.js:84821 sense 1	cite: Classical-Modern@4e746ea:宋史/志/卷一百零一「鞭用紫竹」
+斑竹	bānzhú	mottled bamboo	wood	form=plant;material=bamboo	attested	cedict	cedict.js:51292 sense 1	cite: wikisource:桂海虞衡志@2619995「斑竹，中有叠晕」 湘妃竹 is the same. where: Quanzhou and Xiang country in Hunan and Guangxi, says 岭外代答
+方竹	fāngzhú	Chimonobambusa, a genus of bamboo	wood	form=plant;material=bamboo	attested	kaikki	en-方竹-zh-noun-fHp6vJva (line 311384, sense 1)	cite: wikisource:夢粱錄/卷18@2619994「苦方竹、鹤膝」 Square in section (from memory).
+苦竹	kǔzhú	bitter bamboo (Pleioblastus amarus)	wood	form=plant;material=bamboo	attested	cedict	cedict.js:93175 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「截苦竹筒两破」
+慈竹	cízhú	Bambusa emeiensis	wood	form=plant;material=bamboo	attested	kaikki	en-慈竹-zh-noun-57~m-YVC (line 296019, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/木之五@14227966「慈竹一名义竹」 Grows in clumps, says the text. where: Sichuan (from memory)
+竹竿	zhúgān	bamboo pole	wood	form=pole;material=bamboo	attested	cedict	cedict.js:82369 sense 1	cite: wikisource:齊民要術/卷第七@329094「竹竿万个」
+竹片	zhúpiàn	bamboo strips	wood	form=strip;material=bamboo	attested	kaikki	en-竹片-zh-noun-ShrD43a1 (line 271175, sense 1)	cite: wikisource:易牙遺意@2354251「荷叶盖竹片扦定」
+篾	miè	the outer layer of a stalk of bamboo (or reed or sorghum); a thin bamboo strip	wood	form=strip;material=bamboo	attested	cedict	cedict.js:83194 sense 1	cite: library.js:天工开物/上篇/粹精「其法篾织为圆盘」 竹篾 is the same.
+藤条	téngtiáo	rattan	wood	form=strip;material=rattan	attested	cedict	cedict.js:95884 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷十「执一长软藤条」 where: from the hot south (from memory)
+白藤	báiténg	Calamus tetradactylus (white rattan)	wood	form=strip;material=rattan	attested	kaikki	en-白藤-zh-noun-l-Mn3kOq (line 177758, sense 1)	cite: Classical-Modern@4e746ea:岭外代答/卷三/外国门下「苏木、白锡、长白藤」 where: Hainan and the far south, in the cited line
+芦苇	lúwěi	reed	wood	form=plant;material=reed	attested	cedict	cedict.js:96008 sense 1	cite: wikisource:王氏農書 (四庫全書本)/卷02@625409「泊下芦苇地内」 where: marshes and lake shores (from memory)
+茅草	máocǎo	cogon grass (Imperata cylindrica)	wood	form=thatch;material=grass	attested	kaikki	en-茅草-zh-noun-Ob8xopha (line 124664, sense 1)	cite: library.js:天工开物/上篇/作咸「上盖茅草尺许」
+椰壳	yēké	coconut shell	wood	form=shell;material=coconut	attested	cedict	cedict.js:58150 sense 1	cite: wikisource:瀛涯勝覽@2697570「吹椰壳筒」 where: Hainan and the southern seas (from memory)
+树脂	shùzhī	resin	wood	form=resin	attested	cedict	cedict.js:59055 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「乳是树脂」
+桃胶	táojiāo	peach gum; peach resin (resin from peach trees)	wood	form=resin	attested	kaikki	en-桃膠-zh-noun-0sFMRLDP (line 277568, sense 1)	cite: wikisource:桂海虞衡志@2619995「以木枝杂桃胶」
+樟脑	zhāngnǎo	camphor	wood	form=resin;wood=camphor	attested	cedict	cedict.js:58939 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/木之一@14227960「樟脑出韶州、漳州」 where: Shaozhou and Zhangzhou, says the text
+白蜡	báilà	white wax from Chinese white wax bug (Ericerus pela)	wood	form=wax	attested	cedict	cedict.js:76432 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/膏液「桕混油每斤入白蜡」 From an insect on privet and ash trees (from memory). where: Sichuan and the southwest, by the MOE entry
+桐油	tóngyóu	tung oil, from the Japanese wood-oil tree Aleurites cordata, used in making lacquer	wood	form=oil	attested	cedict	cedict.js:57490 sense 1	cite: Classical-Modern@4e746ea:天工开物/上篇/乃服「其下忌桐油」 Pressed from tung nuts; paints boats and umbrellas (from memory).
+生漆	shēngqī	raw lacquer	wood	form=lacquer;material=lacquer	attested	cedict	cedict.js:74108 sense 1	cite: wikisource:墨經@2343276「以生漆三钱、熟漆二钱」
+漆	qī	lacquer	wood	form=lacquer;material=lacquer	attested	cedict	cedict.js:67503 sense 2	cite: wikisource:王禎農書 (維基文庫點校本)/集15@14152471「汁滴则成漆」 Sap of the lacquer tree. Dries in damp air, says the text.
+朱漆	zhūqī	red lacquer	wood	form=lacquer;material=lacquer;finish=red	attested	cedict	cedict.js:55609 sense 2	cite: Classical-Modern@4e746ea:东京梦华录/卷一「门皆金钉朱漆」 where: palace gates, in the cited line; not for commoners' houses (from memory)
+漆器	qīqì	lacquerware	wood	form=ware;material=lacquer	attested	cedict	cedict.js:67504 sense 1	cite: wikisource:齊民要術/卷第五@1814183「凡漆器，不问真伪」
+雕漆	diāoqī	carved lacquerware	wood	form=ware;material=lacquer;finish=carved	attested	cedict	cedict.js:115341 sense 1	cite: Classical-Modern@4e746ea:万历野获编/卷二十六「北宋以雕漆擅名」
+剔红	tīhóng	carved red lacquer	wood	form=ware;material=lacquer;finish=carved	attested	moe	/19193/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:万历野获编/卷二十六「永乐之剔红」 where: the court workshops of the early Ming, in the cited line
+犀皮	xīpí	marbled lacquer of many coloured layers, rubbed smooth	wood	form=ware;material=lacquer;finish=marbled	attested	moe	/92863/heteronyms/0/definitions/1	cite: wikisource:夢粱錄/卷13@14227883「清湖河下戚家犀皮铺」 Not rhinoceros hide here. where: Hangzhou shops, in the cited line
+螺钿	luódiàn	mother-of-pearl inlay, often in lacquer	wood	form=technique;finish=inlaid	attested	kaikki	en-螺鈿-zh-noun-wVyAD1Oa (line 93913, sense 1)	cite: wikisource:西湖老人繁勝錄@11117137「关朴、螺钿交椅」
+戗金	qiàngjīn	lines cut in lacquer and filled with gold	wood	form=technique;finish=gold-filled	attested	moe	/56246/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷12@2185353「七宝、戗金」
+漆画	qīhuà	picture painted in lacquer	wood	form=painting;material=lacquer	attested	moe	/87722/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:唐六典/卷二十七·家令率更仆「节鼓朱漆画」
+脱胎漆器	tuōtāiqīqì	bodiless lacquerware	wood	form=ware;material=lacquer;finish=cloth-core	plausible	cedict	cedict.js:90282 sense 1	The craft is attested as 夹纻, cloth and lacquer over a mould. The word is later. where: statues and light vessels (from memory)
+桌子	zhuōzi	table	wood	form=table	attested	cedict	cedict.js:57464 sense 1	cite: Classical-Modern@4e746ea:北山酒经/卷中「安桌子上，须稍干」 High tables spread in the Song (from memory).
+八仙桌	bāxiānzhuō	old-fashioned square table to seat eight people	wood	form=table	attested	cedict	cedict.js:11504 sense 1	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷八「一张八仙桌外」
+供桌	gòngzhuō	altar table	wood	form=table	attested	kaikki	en-供桌-zh-noun-9Hbf0uOx (line 164075, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第十三回「只见供桌上赤条条」 where: temples and ancestral halls (from memory)
+书桌	shūzhuō	desk	wood	form=table	attested	cedict	cedict.js:54215 sense 1	cite: wikisource:夢粱錄/卷19@14225439「交椅、桌凳、书桌」
+香几	xiāngjī	a small table to accommodate an incense burner	wood	form=table	attested	cedict	cedict.js:119672 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷三十四·神仙三十四「进于香几上」
+椅子	yǐzi	chair	wood	form=chair	attested	cedict	cedict.js:58080 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷五「上置椅子，谓之高坐」
+交椅	jiāoyǐ	old-style wooden folding armchair, typically featuring a footrest	wood	form=chair	attested	cedict	cedict.js:5368 sense 1	cite: wikisource:夢粱錄/卷13@14227883「凉床、交椅」 where: also carried behind officials on the road (from memory)
+太师椅	tàishīyǐ	Grand Preceptor armchair (a traditional wooden armchair with a wide seat)	wood	form=chair	attested	kaikki	en-太師椅-zh-noun-Yc7nm~-c (line 200827, sense 1)	cite: Classical-Modern@4e746ea:万历野获编/卷二十六「桮棬联前者，名太师椅」
+藤椅	téngyǐ	rattan chair	wood	form=chair;material=rattan	plausible	cedict	cedict.js:95886 sense 1	Rattan beds and litters are attested; this word was not found. where: the south (from memory)
+凳子	dèngzi	stool	wood	form=stool	attested	cedict	cedict.js:12927 sense 1	cite: Classical-Modern@4e746ea:水浒传/第七十三回「李逵掇条凳子」
+板凳	bǎndèng	wooden bench or stool	wood	form=stool;material=wood	attested	cedict	cedict.js:56333 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零一回「王庆掇条板凳」
+杌子	wùzi	square stool without a back	wood	form=stool	attested	moe	/73167/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第一百零四回「在杌子上坐地」
+胡床	húchuáng	a type of portable folding chair	wood	form=stool	attested	kaikki	en-胡床-zh-noun-wXDQjFb8 (line 142879, sense 1)	cite: wikisource:齊民要術/卷第五@1814183「任为马鞭、胡床」 Came from the steppe peoples (from memory). where: camps and journeys (from memory)
+马扎	mǎzhá	campstool	wood	form=stool	plausible	cedict	cedict.js:120039 sense 1	A folding stool; its forebear 胡床 is attested. The hits mean to camp.
+床榻	chuángtà	bed; couch	wood	form=bed	attested	kaikki	en-床榻-zh-noun-eQvLBRVb (line 129374, sense 1)	cite: Classical-Modern@4e746ea:岭外代答/卷四/风土门「不施椅桌床榻」
+藤床	téngchuáng	bed woven from rattan	wood	form=bed;material=rattan	attested	kaikki	en-藤床-zh-noun-fOcEZxCb (line 142839, sense 1)	cite: Classical-Modern@4e746ea:醒世恒言/卷二十九「只见藤床湘簟」 where: hot summers (from memory)
+围屏	wéipíng	folding screen set round a seat	wood	form=screen	attested	moe	/30740/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第八十二回「织锦围屏」
+柜子	guìzi	cabinet	wood	form=cabinet	attested	cedict	cedict.js:59570 sense 2	cite: Classical-Modern@4e746ea:水浒传/第四十五回「把柜子和肉案都拆了」
+橱	chú	cabinet	wood	form=cabinet	attested	cedict	cedict.js:59589 sense 3	cite: Classical-Modern@4e746ea:太平广记/卷二百一十·画一「曾以一橱画」
+书柜	shūguì	bookcase	wood	form=cabinet	attested	cedict	cedict.js:54217 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十七「在书柜里，与我检好」
+木箱	mùxiāng	wooden box	wood	form=chest;material=wood	attested	kaikki	en-木箱-zh-noun-F8wcgjZq (line 60648, sense 1)	cite: Classical-Modern@4e746ea:二刻拍案惊奇/卷十六「床边木箱上内」
+箧	qiè	chest	wood	form=chest	attested	cedict	cedict.js:83113 sense 1	cite: wikisource:硯譜@2343269「一箧磨穴砚」 Bamboo, wood or hide (from memory).
+笥	sì	bamboo hamper; wicker basket for storing clothes, food, etc.	wood	form=box;material=bamboo	attested	kaikki	en-笥-zh-character-GbkFSmDv (line 16426, sense 1)	cite: Classical-Modern@4e746ea:饮膳正要/卷三/果品「置衣服箧笥中」
+匣子	xiázi	small box	wood	form=box	attested	cedict	cedict.js:16313 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷八「用梅红匣子盛裹」
+盒子	hézi	box; case	wood	form=box	attested	cedict	cedict.js:77046 sense 1	cite: wikisource:太平惠民和劑局方@2187376「用瓷盒子盛」 The cited one is porcelain.
+架子	jiàzi	frame	wood	form=rack	attested	cedict	cedict.js:56633 sense 2	cite: Classical-Modern@4e746ea:农桑辑要/簇蚕缫丝等法/缲丝「或用木为架子」
+书架	shūjià	bookshelf	wood	form=rack	attested	cedict	cedict.js:54212 sense 1	cite: wikisource:夢粱錄/卷13@14227883「墨、书架、书攀」
+木梳	mùshū	wooden comb	wood	form=comb;material=wood	attested	kaikki	en-木梳-zh-noun-xFeHlu4i (line 127226, sense 1)	cite: wikisource:夢粱錄/卷13@14227883「木梳、篦子、刷子」
+篦子	bìzi	fine-toothed bamboo comb	wood	form=comb;material=bamboo	attested	moe	/108233/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷13@14227883「木梳、篦子、刷子」
+水桶	shuǐtǒng	bucket	wood	form=bucket	attested	cedict	cedict.js:62056 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「梢桶如长水桶」
+马桶	mǎtǒng	chamber pot	wood	form=bucket	attested	cedict	cedict.js:119984 sense 1	cite: wikisource:夢粱錄/卷13@14227883「只用马桶，每日自有出粪」 where: city houses without privies, says the text
+木勺	mùsháo	wooden spoon	wood	form=spoon;material=wood	attested	kaikki	en-木勺-zh-noun-rhsnZvDs (line 128130, sense 1)	cite: Classical-Modern@4e746ea:太平御览/器物部/卷七「木勺数枚」
+托盘	tuōpán	tray	wood	form=tray	attested	cedict	cedict.js:44758 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷四「托盘、下请书」
+木槌	mùchuí	wooden mallet	wood	form=mallet;material=wood	attested	kaikki	en-木槌-zh-noun-Op9yn0UM (line 117698, sense 1)	cite: Classical-Modern@4e746ea:武林旧事/卷八「绿油柳木槌」
+棒槌	bàngchuí	wooden club (used to beat clothes in washing)	wood	form=mallet;material=wood	attested	cedict	cedict.js:57886 sense 1	cite: wikisource:夢粱錄/卷13@14227883「鞋楦、棒槌、烘盘」
+篮子	lánzi	basket	wood	form=basket	attested	cedict	cedict.js:83353 sense 1	cite: Classical-Modern@4e746ea:北山酒经/卷中「以篮子悬通风处」
+竹篮	zhúlán	bamboo basket	wood	form=basket;material=bamboo	attested	kaikki	en-竹籃-zh-noun-F9LkyUN0 (line 187003, sense 1)	cite: wikisource:夢粱錄/卷02@2315989「以马头竹篮盛之」
+竹筐	zhúkuāng	square basket woven of bamboo strips	wood	form=basket;material=bamboo	attested	zhwiki	zh-竹筐-zh-noun-ii32PDUm (line 284370, sense 1)	cite: wikisource:山家清供@2621257「实竹筐，噀以醋」
+栲栳	kǎolǎo	round-bottomed wicker basket	wood	form=basket	attested	cedict	cedict.js:57105 sense 1	cite: wikisource:本草衍義@2187271「取以缘栲栳与箕唇」 Willow or bamboo, by the MOE entry.
+筲箕	shāojī	bamboo basket for rice-washing	wood	form=basket;material=bamboo	attested	cedict	cedict.js:82846 sense 1	cite: wikisource:夢粱錄/卷13@14227883「酒笼、筲箕」
+鸟笼	niǎolóng	birdcage	wood	form=cage	attested	cedict	cedict.js:122158 sense 1	cite: Classical-Modern@4e746ea:喻世明言/卷二十一「罗平捉了鸟笼」
+灯笼	dēnglóng	lantern	wood	form=lantern	attested	cedict	cedict.js:70599 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷六「各执红纱珠络灯笼」 A frame covered with paper or gauze (from memory).
+草席	cǎoxí	straw mat	wood	form=mat;material=straw	attested	cedict	cedict.js:93638 sense 1	cite: wikisource:真臘風土記@5447188「明州之草席」 where: Mingzhou in Zhejiang was known for them, in the cited text
+芦席	lúxí	reed mat	wood	form=mat;material=reed	attested	cedict	cedict.js:95992 sense 1	cite: library.js:天工开物/上篇/作咸「以竹木架芦席于上」 苇席 is the same.
+竹席	zhúxí	bamboo mat	wood	form=mat;material=bamboo	attested	cedict	cedict.js:82396 sense 1	cite: wikisource:真臘風土記@5447188「睡只以竹席卧于地」 where: summer beds, by the MOE entry
+蒲团	pútuán	praying mat (Buddhism, made of woven cattail)	wood	form=mat;material=cattail	attested	cedict	cedict.js:94959 sense 1	cite: Classical-Modern@4e746ea:宋史/列传/卷一百四十六「即蒲团、纸帐如僧然」 where: Buddhist temples, by the gloss
+竹帘	zhúlián	blind made of bamboo splints	wood	form=blind;material=bamboo	attested	moe	/107225/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:水浒传/第七十二回「里挂斑竹帘」
+帘子	liánzi	hanging screen; curtain; blind	wood	form=blind	attested	kaikki	en-簾子-zh-noun-MBMTqT2r (line 63781, sense 1)	cite: Classical-Modern@4e746ea:太平广记/卷一百七十二·精察二「下帘子毕」
+竹夫人	zhúfūrén	bamboo wife	wood	form=bolster;material=bamboo	attested	kaikki	en-竹夫人-zh-noun-SzCXvFyd (line 184077, sense 1)	cite: wikisource:夢粱錄/卷13@14227883「豆袋、竹夫人、懒架」 A cage hugged in bed for coolness. where: hot summers (from memory)
+扇子	shànzi	fan; hand fan	wood	form=fan	attested	kaikki	en-扇子-zh-noun-baG7xFqd (line 45831, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷三「换扇子柄」
+竹扇	zhúshàn	fan of thin bamboo	wood	form=fan;material=bamboo	attested	moe	/107190/heteronyms/0/definitions/0	cite: wikisource:本草綱目 (維基文庫點校本)/草之四@14228038「竹扇杵末同扑之」
+蒲扇	púshàn	palm-leaf fan	wood	form=fan;material=palm	attested	cedict	cedict.js:94963 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零三回「一把三角细蒲扇」 Palm or cattail leaf (from memory).
+木屐	mùjī	wooden clogs	wood	form=footwear;material=wood	attested	cedict	cedict.js:55247 sense 1	cite: Classical-Modern@4e746ea:太平御览/刑法部/卷十「京师长者皆着木屐」 where: wet weather, and the rainy south (from memory)
+箬笠	ruòlì	Asian conical hat made from interwoven thin strips and leaves of large-leaved bamboo (Indocalamus tessellatus)	wood	form=hat;material=bamboo	attested	kaikki	en-箬笠-zh-noun-N6yf5coX (line 116232, sense 1)	cite: Classical-Modern@4e746ea:乐府诗集/卷八十三·杂歌谣辞一「青箬笠，绿蓑衣」 where: fishermen and farmers in the rain (from memory)
+纸伞	zhǐsǎn	paper umbrella; oilpaper umbrella	wood	form=umbrella	attested	kaikki	en-紙傘-zh-noun-jJHi6T3Q (line 313672, sense 1)	cite: wikisource:本草綱目 (維基文庫點校本)/百病主治藥下@14227998「绯帛旧油纸伞」 Oiled paper on bamboo ribs. 油纸伞 is the same (from memory).
+棍子	gùnzi	stick; rod	wood	form=stick	attested	cedict	cedict.js:57863 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷三十六「等候棍子落下」
+扁担	biǎndan	carrying pole	wood	form=pole	attested	cedict	cedict.js:44077 sense 1	cite: Classical-Modern@4e746ea:水浒传/第九十七回「将扁担做个拐杖」
+算盘	suànpán	abacus	wood	form=instrument	attested	cedict	cedict.js:82900 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十二「央他去拿算盘」 Ming (from memory).
+算筹	suànchóu	counting rod	wood	form=instrument	attested	kaikki	en-算籌-zh-noun-GkT429ZM (line 181424, sense 1)	cite: Classical-Modern@4e746ea:夷坚志/夷坚丁志/卷四「皆劈裂如算筹」 Bamboo or wood; before the abacus (from memory).
+拍板	pāibǎn	wooden clappers (percussion instrument)	wood	form=music;material=wood	attested	cedict	cedict.js:46014 sense 1	cite: wikisource:夢粱錄/卷03@2610522「前列拍板，次画面琵琶」
+木鱼	mùyú	wooden fish (percussion instrument)	wood	form=music;material=wood	attested	cedict	cedict.js:55337 sense 2	cite: Classical-Modern@4e746ea:东京梦华录/卷三「打铁牌子或木鱼循门报晓」 where: Buddhist temples and begging monks
+木偶	mù'ǒu	puppet; marionette	wood	form=figure;material=wood	attested	kaikki	en-木偶-zh-noun-3vZJMo1t (line 51802, sense 2)	cite: Classical-Modern@4e746ea:东京梦华录/卷七「出小木偶人」
+木雕	mùdiāo	wood carving	wood	form=figure;material=wood;finish=carved	plausible	kaikki	en-木雕-zh-noun-f53jhqtw (line 128129, sense 1)	Carving in wood is everywhere in the texts. The hits read across other words.
+木牌	mùpái	wooden sign; wooden tablet	wood	form=tablet;material=wood	attested	kaikki	en-木牌-zh-noun-G4Nqd84U (line 141271, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷六「其灯以木牌为之」
+牌位	páiwèi	memorial tablet	wood	form=tablet	attested	cedict	cedict.js:71170 sense 1	cite: Classical-Modern@4e746ea:元史/志/卷二十七「始造木质金表牌位」 where: ancestral halls and temples (from memory)
+神主	shénzhǔ	spirit tablet; ancestral tablet (tablet with the name of an ancestor inscribed on it)	wood	form=tablet	attested	kaikki	en-神主-zh-noun-8DtqQF3b (line 29820, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷十「太庙奉神主出室」 where: ancestral temples; the cited one is the emperor's
+佛龛	fókān	niche for statue (esp. Buddhist, Christian etc)	wood	form=shrine	attested	cedict	cedict.js:7334 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷九十二·异僧六「见佛龛题柱」 where: Buddhist temples and houses
+匾额	biǎn'é	a horizontal inscribed board	wood	form=tablet;material=wood	attested	cedict	cedict.js:16386 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷二十五「厅内匾额题知稼堂」 where: over a hall door, by the MOE entry
+棺材	guāncai	coffin	wood	form=coffin	attested	cedict	cedict.js:58071 sense 1	cite: wikisource:齊民要術/卷第五@1814183「以为棺材，胜于柏松」 棺木 is the same.
+椁	guǒ	outer coffin	wood	form=coffin	attested	cedict	cedict.js:58650 sense 1	cite: wikisource:夢粱錄/卷15@852995「以衣衾棺椁择地葬之」 where: the well-born, in old ritual (from memory)
+门板	ménbǎn	door plank; door sheet	wood	form=door	attested	kaikki	en-門板-zh-noun-EfOSZN~e (line 123980, sense 1)	cite: Classical-Modern@4e746ea:北史/列传/卷二十二「洛京宫殿诸门板题」
+门闩	ménshuān	horizontal bar to hold a door closed (made of wood or metal)	wood	form=door-bolt;material=wood	attested	cedict	cedict.js:112687 sense 1	cite: Classical-Modern@4e746ea:醒世恒言/卷九「只得拔了门闩」
+门槛	ménkǎn	threshold	wood	form=threshold;material=wood	attested	cedict	cedict.js:112647 sense 3	cite: Classical-Modern@4e746ea:醒世恒言/卷二十七「承祖跨入门槛」
+窗棂	chuānglíng	window lattice	wood	form=window	attested	cedict	cedict.js:81918 sense 1	cite: library.js:园冶/卷一/装折「窗棂遵时各式」
+梁	liáng	roof beam laid across pillars	wood	form=beam	attested	moe	/75324/heteronyms/0/definitions/0	cite: wikisource:洞天清錄@2607897「古梁柱」
+柱子	zhùzi	pillar	wood	form=pillar	attested	cedict	cedict.js:56892 sense 1	cite: Classical-Modern@4e746ea:水浒传/第五十六回「在你家柱子上跌下来」
+椽	chuán	rafter	wood	form=rafter	attested	cedict	cedict.js:58167 sense 2	cite: wikisource:墨經@2343276「以椽架苇悬室中」
+檩	lǐn	purlin	wood	form=purlin	attested	kaikki	en-檁-zh-character-36tIrx2E (line 11075, sense 1)	cite: wikisource:王氏農書 (四庫全書本)/卷16@789042「以䋲悬檩上」
+斗栱	dǒugǒng	interlocking brackets between pillar and beam	wood	form=bracket	attested	moe	/67446/heteronyms/0/definitions/0	cite: Classical-Modern@4e746ea:元史/志/卷四「丽正门楼斗栱内」 where: palaces, temples and great houses (from memory)
+榫	sǔn	(cabinetmaking) tenon	wood	form=joint	plausible	cedict	cedict.js:58488 sense 1	Joinery is old; the word was not found in this sense.
+栏杆	lángān	railing	wood	form=railing	attested	cedict	cedict.js:59625 sense 1	cite: wikisource:夢粱錄/卷18@2619994「斜凭栏杆首重回」
+楼梯	lóutī	stair	wood	form=stairs	attested	cedict	cedict.js:58818 sense 1	cite: library.js:园冶/卷一/装折「楼梯仅乎室侧」
+梯子	tīzi	ladder; stepladder	wood	form=ladder	attested	cedict	cedict.js:57741 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「斧锯、梯子、火杈」
+木桩	mùzhuāng	wooden pile	wood	form=post;material=wood	attested	cedict	cedict.js:55270 sense 1	cite: wikisource:農政全書/卷14@2631978「木桩下老岸」
+木栅	mùzhà	wooden fence	wood	form=fence;material=wood	attested	kaikki	en-木柵-zh-noun-ZfR2~N5S (line 283163, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第一百零三回「一扇木栅」 where: camps and stables (from memory)
+篱笆	líba	fence (esp. of bamboo or wood railings)	wood	form=fence	attested	cedict	cedict.js:83426 sense 1	cite: wikisource:本草綱目 (維基文庫點校本)/草之二@14228026「可以为篱笆故也」
+柴门	cháimén	gate of sticks, a poor house	wood	form=gate	attested	moe	/74680/heteronyms/0/definitions/0	cite: wikisource:夢粱錄/卷18@2619994「柴门尽日少蹄轮」 where: poor and rustic houses, by the MOE entry
+竹筏	zhúfá	bamboo raft (flat structure that floats on water and is used for transport)	wood	form=raft;material=bamboo	attested	kaikki	en-竹筏-zh-noun-wfwLuOD~ (line 185362, sense 1)	cite: Classical-Modern@4e746ea:资治通鉴/唐纪/唐纪七十三「乘竹筏沿江而下」 where: southern rivers (from memory)
+木筏	mùfá	wooden raft; log raft	wood	form=raft;material=wood	attested	cedict	cedict.js:55285 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百回「军卒乘木筏冲来」
+桨	jiǎng	oar; paddle	wood	form=oar	attested	cedict	cedict.js:58663 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「首尾共桨六把」
+橹	lǔ	scull (single oar worked from side to side over the stern of a boat)	wood	form=oar	attested	cedict	cedict.js:59574 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「橹用杉木、桧木、楸木」
+舵	duò	rudder	wood	form=rudder	attested	cedict	cedict.js:92285 sense 2	cite: Classical-Modern@4e746ea:武林旧事/卷三「其舟平底，有舵」
+桅	wéi	mast	wood	form=mast	attested	cedict	cedict.js:57428 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「凡木色桅用端直杉木」
+车轮	chēlún	wheel	wood	form=wheel	attested	cedict	cedict.js:105214 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「凡车轮一曰辕」
+车轴	chēzhóu	axle	wood	form=axle	attested	cedict	cedict.js:105209 sense 1	cite: wikisource:齊民要術/卷第九@10040910「如楔车轴法」
+轿子	jiàozi	sedan chair	wood	form=litter	attested	cedict	cedict.js:106065 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷七「轿子即以杨柳杂花装」 where: women, officials and the rich (from memory)
+曲尺	qūchǐ	carpenter's square	wood	form=tool	attested	cedict	cedict.js:54082 sense 1	cite: wikisource:夢粱錄/卷05@2610777「玉磬状似曲尺」
+楔子	xiēzi	wedge	wood	form=peg;material=wood	attested	cedict	cedict.js:58235 sense 1	cite: Classical-Modern@4e746ea:太平广记/卷二百三十四·食（能「木楔子三五十枚」
+木钉	mùdīng	peg	wood	form=peg;material=wood	attested	cedict	cedict.js:55327 sense 1	cite: wikisource:王禎農書 (維基文庫點校本)/集15@14152471「用木钉钉之，泥封窍」
+竹篙	zhúgāo	bamboo pole (used to punt a boat)	wood	form=pole;material=bamboo	attested	cedict	cedict.js:82380 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零九回「拿根竹篙，撑船拢岸」
+水车	shuǐchē	water wheel	wood	form=machine	attested	kaikki	en-水車-zh-noun-V9mv5E68 (line 32699, sense 2)	cite: wikisource:王禎農書 (維基文庫點校本)/集17@14152506「则用水车出之」 where: paddy country (from memory)
+龙骨车	lónggǔchē	wooden chain pump for watering fields	wood	form=machine;material=wood	attested	moe	/160796/heteronyms/0/definitions/0	cite: wikisource:王禎農書 (維基文庫點校本)/集30@14152490「今人谓龙骨车也」 where: paddy country (from memory)
+桔槔	jiégāo	well sweep (device for raising and lowering a bucket in a well, using a pivoted pole)	wood	form=machine	attested	cedict	cedict.js:57541 sense 1	cite: library.js:天工开物/上篇/作咸「井上悬桔槔、辘轳」
+辘轳	lùlu	well pulley	wood	form=machine	attested	cedict	cedict.js:105867 sense 1	cite: library.js:天工开物/上篇/作咸「井上悬桔槔、辘轳」
+木作	mùzuò	carpentry workshop	wood	form=workplace	plausible	kaikki	en-木作-zh-noun-UCeCWceo (line 251240, sense 1)	Carpentry is a chapter of 营造法式. As a shop no clean hit was found.
+弩	nǔ	crossbow	wood	form=weapon	attested	cedict	cedict.js:39047 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「凡弩为守营兵器」
+笛子	dízi	bamboo flute	wood	form=music;material=bamboo	attested	cedict	cedict.js:82491 sense 1	cite: Classical-Modern@4e746ea:水浒传/第七十九回「吹着一管笛子来」
+箫	xiāo	xiao, a vertical bamboo flute	wood	form=music;material=bamboo	attested	cedict	cedict.js:83301 sense 1	cite: library.js:乐府诗集/卷四十七·清商曲辞四「吹洞箫，望极浦」 (written 洞箫) In court lists 箫 alone is the panpipe.
+笙	shēng	sheng, a free reed wind instrument with vertical bamboo pipes	wood	form=music	attested	cedict	cedict.js:82482 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷九「次列箫、笙、埙」 A gourd bowl with bamboo pipes (from memory).
+古琴	gǔqín	guqin or qin, a long zither with seven strings, plucked with the fingers	wood	form=music	attested	cedict	cedict.js:18822 sense 1	cite: wikisource:洞天清錄@2607897「凡古琴辨三十二条」 Tong wood above, catalpa below (from memory). where: scholars (from memory)
+琵琶	pípa	pipa, Chinese lute, with 4 strings, a large pear-shaped body and a fretted fingerboard	wood	form=music	attested	cedict	cedict.js:73331 sense 1	cite: wikisource:夢粱錄/卷03@2610522「次画面琵琶」
+筝	zhēng	zither	wood	form=music	attested	kaikki	en-箏-zh-character-zyPRMoky (line 16547, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷十「如筝而大者」
+梧桐	wútóng	Chinese parasol tree	wood	form=tree;wood=wutong	attested	cedict	cedict.js:57716 sense 2	cite: wikisource:本草衍義@2187271「醋糊丸如梧桐子大」 The cited pills are the size of its seed.
+楸	qiū	Manchurian catalpa (Catalpa bungei)	wood	form=tree;wood=catalpa	attested	kaikki	en-楸-zh-character-qC6jTq1v (line 10761, sense 1)	cite: Classical-Modern@4e746ea:东京梦华录/卷八「满街卖楸叶」 Its wood makes oars, says 天工开物. where: the north (from memory); its leaves are sold at the start of autumn, in the cited line
+藤	téng	rattan	wood	form=plant;material=rattan	attested	cedict	cedict.js:95878 sense 1	cite: Classical-Modern@4e746ea:唐六典/卷三·尚书户部「循、振二州五色藤盘」 where: the far south, in the cited line
+竹筒	zhútǒng	bamboo tube	wood	form=tube;material=bamboo	attested	cedict	cedict.js:82372 sense 1	cite: wikisource:桂海虞衡志@2619995「截大竹筒以当铛鼎」
+松脂	sōngzhī	pine resin	wood	form=resin;wood=pine	attested	kaikki	en-松脂-zh-noun-4RJa2GIM (line 99843, sense 1)	cite: wikisource:香譜@2366241「形似松脂，作杉木气」
+榻	tà	couch	wood	form=bed	attested	cedict	cedict.js:58549 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷五「于中堂升一榻」 Long, narrow and low (from memory).
+草鞋	cǎoxié	straw sandals	wood	form=footwear;material=straw	attested	cedict	cedict.js:93647 sense 1	cite: library.js:水浒传/第一回「何曾穿草鞋」 where: walkers, soldiers and the poor (from memory)
+斗笠	dǒulì	conical bamboo hat	wood	form=hat;material=bamboo	attested	cedict	cedict.js:51347 sense 1	cite: Classical-Modern@4e746ea:警世通言/卷一「除了斗笠，头上是青布」
+伞	sǎn	umbrella	wood	form=umbrella	attested	cedict	cedict.js:9487 sense 1	cite: library.js:天工开物/中篇/杀青「凡糊雨伞与油扇」 Oiled paper or silk on bamboo ribs (from memory).
+拐杖	guǎizhàng	walking stick	wood	form=staff	attested	cedict	cedict.js:46050 sense 3	cite: Classical-Modern@4e746ea:水浒传/第九十七回「将扁担做个拐杖」
+箭杆	jiàngǎn	arrow shaft	wood	form=weapon	attested	cedict	cedict.js:82999 sense 1	cite: Classical-Modern@4e746ea:天工开物/下篇/佳兵「名曰三不齐箭杆」 Bamboo in the south, willow or birch in the north (from memory).
+箱子	xiāngzi	chest	wood	form=chest	plausible	cedict	cedict.js:83017 sense 2	Chests are attested as 木箱 and 箧. The hits read across other words.
+窗户	chuānghu	window	wood	form=window	attested	cedict	cedict.js:81913 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷四「近里门面窗户」
+木桥	mùqiáo	wooden bridge	wood	form=bridge;material=wood	attested	kaikki	en-木橋-zh-noun-jaJnsx1C (line 269419, sense 1)	cite: Classical-Modern@4e746ea:水浒传/第六回「独木桥边」
+船	chuán	boat	wood	form=boat	attested	cedict	cedict.js:92295 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「广东黑楼船、盐船」
+渔船	yúchuán	fishing boat	wood	form=boat	attested	cedict	cedict.js:67465 sense 1	cite: Classical-Modern@4e746ea:水浒传/第一百零九回「有一簇渔船」 where: rivers, lakes and coasts (from memory)
+画舫	huàfǎng	decorated pleasure boat	wood	form=boat	attested	cedict	cedict.js:74959 sense 1	cite: wikisource:夢粱錄/卷01@852981「西湖画舫尽开」 where: West Lake at Hangzhou, in the cited text
+楼船	lóuchuán	ship with several decks	wood	form=boat	attested	cedict	cedict.js:58826 sense 1	cite: Classical-Modern@4e746ea:天工开物/中篇/舟车「广东黑楼船、盐船」
+独轮车	dúlúnchē	wheelbarrow	wood	form=cart	attested	cedict	cedict.js:72378 sense 1	cite: Classical-Modern@4e746ea:东京梦华录/卷三「又有独轮车，前后二人把驾」
+牛车	niúchē	oxcart	wood	form=cart	attested	kaikki	en-牛車-zh-noun-vpkzBAa3 (line 57725, sense 1)	cite: Classical-Modern@4e746ea:岭外代答/卷五/财计门「官以牛车自廉州」
+锛	bēn	adze	wood	form=tool	attested	cedict	cedict.js:111509 sense 2	cite: wikisource:農政全書/卷32@14149544「快锛更妙」
+棕榈	zōnglǘ	palm tree	wood	form=tree;material=palm	attested	cedict	cedict.js:57912 sense 1	cite: wikisource:本草衍義@2187271「棕榈木今人旋为器」 Its bark fibre makes rope and rain capes (from memory).
+葫芦	húlu	bottle gourd; calabash	wood	form=fruit;material=gourd	attested	cedict	cedict.js:94790 sense 1	cite: Classical-Modern@4e746ea:农桑辑要/栽桑柘附/种椹「于葫芦内点种」 Dried and hollowed for a flask or a seed drill (from memory).
+簟	diàn	bamboo mat	wood	form=mat;material=bamboo	attested	kaikki	en-簟-zh-character-K1Hzg-8n (line 16709, sense 1)	cite: library.js:天工开物/上篇/粹精「承借以簟席也」 Literary for 竹席.

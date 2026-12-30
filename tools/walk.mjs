@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const scripts = [...read('index.html').matchAll(/script src="([^"]+)"/g)].map(m => m[1]).filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f));
 const born = performance.now();
-const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, TYPES, WIDE, DEEP, Lives, drawnAs }`)();
+const G = new Function(`${scripts.map(read).join('\n')};return { World, LEDGER, TYPES, WIDE, DEEP, Lives, drawnAs, THING, KEY_OF }`)();
 // How long each part takes.
 const spent = {};
 for (const [name, of] of [['Lives', G.Lives]]) for (const part of ['traps', 'equip', 'scan', 'bind', 'furnish', 'strew', 'lose', 'who', 'menu', 'cost', 'foot']) {
@@ -17,8 +17,14 @@ for (const [name, of] of [['Lives', G.Lives]]) for (const part of ['traps', 'equ
 console.log(`grammar and all: ${Math.round(performance.now() - born)} ms, ${G.TYPES.length} types`);
 const rules = G.LEDGER.rules, makes = Object.values(rules.steps).reduce((n, s) => n + s.makes.length, 0);
 console.log(`rules: ${Object.keys(rules.yields).length} yields, ${Object.keys(rules.steps).length} works, ${makes} makings`);
+if (process.argv.includes('rules')) for (const [verb, { at, makes }] of Object.entries(rules.steps)) {
+  const by = {};
+  for (const { in: into, out } of makes) (by[out] ??= []).push(into.join('+'));
+  console.log(`${verb} @${at.join('')}: ${Object.entries(by).map(([out, list]) => `${out} < ${list.join(' / ')}`).join('; ')}`);
+}
+const everywhere = new Set();
 const scored = new Set(['cloth', 'metal', 'food']), tally = list => { const n = {}; for (const w of list) n[w] = (n[w] ?? 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1]).map(([w, k]) => k > 1 ? `${w}${k}` : w).join(' '); };
-for (const seed of process.argv.slice(2).map(Number)) {
+for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
   const began = performance.now(), w = new G.World(seed), took = Math.round(performance.now() - began), all = G.LEDGER.things(w).filter(t => scored.has(t.domain)), made = all.filter(t => w.lives.goods.has(t.id));
   console.log(`\n==== world ${seed}, ${w.lives.season}: ${took} ms, ${made.length} made things of ${new Set(made.map(t => t.word)).size} words, ${all.length - made.length} wild or unknown`);
   console.log(tally(made.map(t => t.word)));
@@ -43,6 +49,7 @@ for (const seed of process.argv.slice(2).map(Number)) {
       return t.on ? t.on.zh : w.at.has(v * G.WIDE + x + u) ? '人' : t.house && !t.is.blocks ? '　' : ['grass', 'soil', 'plaza', 'slab', 'street', 'road', 'moss'].includes(t.ground) ? '・' : G.drawnAs(w.seed, t.ground, x + u, v);
     }).join(''));
   }
+  made.forEach(t => everywhere.add(t.word));
   const lines = new Map();
   for (const t of made) if (!lines.has(t.word)) lines.set(t.word, t);
   for (const t of [...lines.values()].filter((_, i) => i % 6 === 0)) {
@@ -50,3 +57,5 @@ for (const seed of process.argv.slice(2).map(Number)) {
     console.log(`${t.word} ${t.at} | ${zh} | ${en} | ${trace.steps.map(s => `${s.do}(${s.in})>${s.out}`).join(' ')} | ${trace.routes.map(r => r.path.reduce((n, [a, b], i, all) => i ? n + Math.abs(a - all[i - 1][0]) + Math.abs(b - all[i - 1][1]) : 0, 0)).join('+')} | ${trace.owner?.who ?? '-'} ${trace.condition}`);
   }
 }
+const all = new Set(G.TYPES.flatMap(t => [t.key && G.THING[t.key].zh, ...t.raw.map(r => r.word)]).filter(z => z && [...G.KEY_OF.keys()].includes(z)));
+console.log(`\nof ${all.size} words not met in these worlds: ${[...all].filter(z => !everywhere.has(z)).join(' ')}`);

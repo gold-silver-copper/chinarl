@@ -100,7 +100,7 @@ for (const type of TYPES) {
   else if (tags.has('dried') || tags.has('salted') || tags.has('pickle') || tags.has('smoked') || tags.has('honeyed')) type.tells.keeps = 'months';
   if (tags.has('steel')) type.tells.edge = tags.has('hundred') ? 3 : 2;
 }
-for (const all of BY_KEY.values()) for (const type of all) type.share = all.length ** -0.8;
+for (const all of BY_KEY.values()) for (const type of all) type.share = all.length ** -0.8 * Object.keys(OFTEN).reduce((n, t) => type.tags.has(t) ? n * OFTEN[t] : n, 1);
 
 // The domain of a thing on the map: that of its word, or of what grows.
 const WILDS = new Map(rows(WILD_).flatMap(([domain, ...keys]) => keys.map(k => [k, domain])));

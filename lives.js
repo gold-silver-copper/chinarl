@@ -226,7 +226,7 @@ class Lives {
     const fate = FATES[Math.floor(region * FATES.length)], id = [site.kind, site.trade, fate, home?.kind, ...(home?.wants ?? [])].join();
     if (!this.folk.has(id)) {
       const who = { id, wealth: 0, roles: new Set(['~' + this.season]), likes: new Set(), bans: new Set(), about: [] };
-      for (const { wealth, all: [roles = [], likes = [], bans = [], about = []] } of [site.kind, site.trade, fate, this.season].map(k => LIFE[k]).filter(Boolean)) {
+      for (const { wealth, all: [roles = [], likes = [], bans = [], about = []] } of [site.kind, `${site.trade}-village`, fate, this.season].map(k => LIFE[k]).filter(Boolean)) {
         who.wealth += wealth;
         for (const r of roles) who.roles.add('~' + r);
         for (const t of likes) who.likes.add(t);
@@ -337,9 +337,11 @@ class Lives {
     };
     const ruined = spot.site.kind === 'ruins';
     const asked = (ruined ? ['?crockery', '?tool'] : [...home.wants, ...HOUSES[home.kind].wants]).filter(w => w[0] === '=' || w[0] === '?').map(w => w.split('*'));
-    // (One of each before a second of any: a small house has not room for all.)
-    for (let round = 0; round < 8; round++) for (const [goal, many = 1] of asked) {
-      if (round >= many || room <= 0) continue;
+    // (One of each before a second of any, for a small house has not room for all;
+    // and a great one has more of everything.)
+    const great = clamp(Math.floor(free.length / 22), 1, 3);
+    for (let round = 0; round < 24; round++) for (const [goal, many = 1] of asked) {
+      if (round >= many * great || room <= 0) continue;
       const one = this.choose(goal, who, spot, home, had);
       if (!one) continue;
       const { type, offer } = one;

@@ -446,7 +446,7 @@ const THINGS_ = `
   greens:白菜*菜          báicài       vegetables             8ce068 -          farm:4@-20..130
   beans:黄豆*豆           huángdòu     beans                  98d078 -          farm:4@0..100
   melon:黄瓜*瓜           huángguā     melon                  68d078 -          farm:3@20..100
-  hemp:大麻*麻            dàmá         hemp                   a8c870 -          farm:2@0..70
+  hemp:大麻*麻            dàmá         hemp                   a8c870 -          farm:2@0..70,open:1@0..70
   scallion:葱      cōng  scallion               a0f0a0 -          farm:2@-10..90
   garlic:蒜        suàn  garlic                 f0e8e0 -          farm:2@-10..80
   chives:韭菜*韭          jiǔcài       garlic_chives          70d070 -          farm:2@-10..90

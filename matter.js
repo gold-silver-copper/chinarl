@@ -144,14 +144,14 @@ const WORKS_ = `
   // Silk.
   养     raised        =          leaf.silk                                worm                                                              1
   养     raised        silkworm   leaf.silk                                cocoon                                                            1
-  缫     reeled        缫车       cocoon                                   yarn.raw                                                          1
+  缫     reeled        缫车       cocoon                                   yarn.gummed                                                          1
   煮     boiled_open   stove      cocoon.!tussah.!thorn                    floss                                                             1
-  练     scoured       stove      yarn.silk.raw.!tussah.!thorn             yarn.cooked.-raw                                                  2
+  练     scoured       stove      yarn.silk.gummed.!tussah.!thorn             yarn.scoured.-gummed                                                  2
   练     scoured       stove      cloth.silk.tabby.!dyed                   cloth.white.dyed                                                  2
-  染     dyed          dye        yarn.cooked.!dyed+^dyestuff              yarn.dyed                                                         2
-  搓     twisted       纺车       yarn.silk.raw.!tussah                    string.-raw                                                       2
-  搓     twisted       纺车       yarn.cooked.!dyed                        thread.-cooked                                                    1
-  搓     twisted       纺车       leafmetal.gold+yarn.cooked.!dyed         goldthread                                                        3
+  染     dyed          dye        yarn.scoured.!dyed+^dyestuff              yarn.dyed                                                         2
+  搓     twisted       纺车       yarn.silk.gummed.!tussah                    string.-gummed                                                       2
+  搓     twisted       纺车       yarn.scoured.!dyed                        thread.-scoured                                                    1
+  搓     twisted       纺车       leafmetal.gold+yarn.scoured.!dyed         goldthread                                                        3
   // Every other fibre.
   弹     bowed         绷弓       boll                                     wadding                                                           1
   绩     joined        纺车       stalk                                    yarn                                                              1
@@ -162,15 +162,15 @@ const WORKS_ = `
   擀     rolled        mat        fleece                                   felt                                                              1
   结     knotted       shuttle    thread.hemp                              net                                                               1
   // Cloth.
-  织     woven         loom       yarn.!raw.!cooked                        cloth.tabby                                                       1
+  织     woven         loom       yarn.!gummed.!scoured                        cloth.tabby                                                       1
   织     woven         loom       yarn.wool                                rug                                                               2
-  织     woven         loom       yarn.raw.!tussah                         cloth.tabby.-raw/cloth.gauze.-raw                                 1
-  织     woven         loom       yarn.raw.tussah                          cloth.pongee.-raw                                                 1
-  织     woven         loom       yarn.raw.!tussah.!thorn                  cloth.crepe.-raw                                                  2
-  织     woven         花机       yarn.raw.!tussah.!thorn                  cloth.figured.-raw                                                2
-  织     woven         花机       yarn.cooked.dyed                         cloth.satin.-cooked/cloth.brocade.-cooked                         2
-  织     woven         花机       yarn.cooked.dyed+goldthread              cloth.brocade.gilt.-cooked                                        3
-  织     woven         loom       yarn.cooked.dyed                         cloth.tapestry.-cooked                                            3
+  织     woven         loom       yarn.gummed.!tussah                         cloth.tabby.-gummed/cloth.gauze.-gummed                                 1
+  织     woven         loom       yarn.gummed.tussah                          cloth.pongee.-gummed                                                 1
+  织     woven         loom       yarn.gummed.!tussah.!thorn                  cloth.crepe.-gummed                                                  2
+  织     woven         花机       yarn.gummed.!tussah.!thorn                  cloth.figured.-gummed                                                2
+  织     woven         花机       yarn.scoured.dyed                         cloth.satin.-scoured/cloth.brocade.-scoured                         2
+  织     woven         花机       yarn.scoured.dyed+goldthread              cloth.brocade.gilt.-scoured                                        3
+  织     woven         loom       yarn.scoured.dyed                         cloth.tapestry.-scoured                                            3
   沤     steeped       dye        dyeplant                                 dyestuff                                                          1
   染     dyed          dye        cloth.tabby.!dyed.!wool.!waste+^dyestuff cloth.dyed                                                        1
   染     dyed          dye        cloth.gauze.!dyed+^dyestuff              cloth.dyed                                                        2
@@ -385,8 +385,8 @@ const WORDS_ = `
   silk:丝         sī             silk                         yarn.silk                          blocks
   柞蚕丝            zuòcánsī       tussah_silk                  yarn.silk.tussah                   blocks
   柘丝*柘           zhèsī          thorn-fed_silk               yarn.silk.thorn                    blocks
-  生丝             shēngsī        raw_silk                     yarn.silk.raw                      blocks
-  熟丝             shúsī          boiled_silk                  yarn.silk.cooked                   blocks
+  生丝             shēngsī        raw_silk                     yarn.silk.gummed                      blocks
+  熟丝             shúsī          boiled_silk                  yarn.silk.scoured                   blocks
   丝绵             sīmián         silk_floss                   floss.silk                         -
   // Other fibres.
   羊毛             yángmáo        wool                         fleece                             -
@@ -671,8 +671,8 @@ const WORDS_ = `
   蟹酱             xièjiàng       crab_paste                   sauce.crab                         blocks
   // Cooked.
   粥              zhōu           porridge                     porridge                           -
-  米粥             mǐzhōu         rice_porridge                porridge.rice                      -
   豆粥             dòuzhōu        porridge_with_beans          porridge.beans                     -
+  米粥             mǐzhōu         rice_porridge                porridge.rice                      -
   腊八粥*腊          làbāzhōu       Laba_porridge                porridge.beans.~winter             -
   米饭             mǐfàn          cooked_rice                  meal.rice                          -
   粟饭             sùfàn          cooked_millet                meal.millet                        -
@@ -962,6 +962,8 @@ const TINTS_ = `
 
 // How dear what is so is, and how warm.
 const VALUE = { gold: 4, silver: 2, silk: 2, fur: 2, brocade: 1, gilt: 1, bronze: 1, copper: 1, brass: 1, steel: 1, sugar: 1, honeyed: 1, honey: 1, flesh: 1, purple: 1, hundred: 1, armour: 1, wine: 1 };
+// How common what is so is, where it is not as common as anything else.
+const OFTEN = { wildveg: 0.4, cake: 0.35, snack: 0.6, bran: 0.5, straw: 0.5 };
 const WARM = { padded: 3, fur: 3, wool: 2, felt: 2, quilt: 2, silk: 1, hemp: 1, cotton: 1 };
 
 // ------------------------------------------------------------ people
@@ -974,7 +976,7 @@ const LIFE_ = `
   harbour      1 man,woman,boat,inn               fish,salted,rope     -                                    ?rope*3,?ware*8,?tool.anchor*2
   monastery    2 monk,temple                      bronze,curd          flesh,fish,silk,arms,wine,offal,fur      ?streamer*4,?staff*2,?fruit*2,?ding,?curd*2,?veg*2,?garment.robe.~monk*2
   nunnery      1 monk,temple                      curd,veg             flesh,fish,silk,arms,wine,offal,fur      ?streamer*3,?veg*2,?garment.robe.~monk
-  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal,fur                ?streamer*3,?fruit*2
+  shrine       2 daoist,temple                    bronze               flesh,fish,arms,offal,fur                ?streamer*3,?fruit*2,?censer*2,?garment.robe.~daoist*2,?handbell
   sect         2 daoist                           steel                offal                                ?weapon*4
   cult         1 poor,temple                      black                -                                    ?streamer*3,?cauldron
   academy      2 scholar,man                      white                arms,offal                           ?linen,?wine
@@ -1010,18 +1012,18 @@ const LIFE_ = `
   grotto       2 monk,temple                      bronze               flesh                                ?censer*2,?fruit*3,?streamer
   cave         0 man,poor                         -                    -                                    ?tool*2,?ration
   // What a village lives by.
-  silk         1 -                                silk,worm,cocoon     -                                    ?basket
-  wine         1 -                                wine,grain,starter   -                                    ?wine*2
-  iron         0 -                                iron,steel           -                                    ?ingot.iron*3,?slag*2,?fuel*2
-  bronze       1 -                                bronze,copper,brass  -                                    ?ingot.copper*2,?slag*2
-  cloth        0 -                                cloth,yarn,thread    -                                    ?cloth.plant*3,?yarn
-  fishing      0 boat                             fish,net,shrimp      -                                    ?fish*4,?net*2
-  salt         0 boat                             salt,salted          -                                    ?salt*4
-  herding      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2
-  orchard      0 -                                fruit,honey,dried    -                                    ?fruit*5
-  stone        0 -                                stone                -                                    ?tool.chisel*2
-  timber       0 -                                machine,veg          -                                    ?machine*2
-  pottery      0 -                                crock                -                                    ?crock*5
+  silk-village         1 -                                silk,worm,cocoon     -                                    ?basket
+  wine-village         1 -                                wine,grain,starter   -                                    ?wine*2
+  iron-village         0 -                                iron,steel           -                                    ?ingot.iron*3,?slag*2,?fuel*2
+  bronze-village       1 -                                bronze,copper,brass  -                                    ?ingot.copper*2,?slag*2
+  cloth-village        0 -                                cloth,yarn,thread    -                                    ?cloth.plant*3,?yarn
+  fishing-village      0 boat                             fish,net,shrimp      -                                    ?fish*4,?net*2
+  salt-village         0 boat                             salt,salted          -                                    ?salt*4
+  herding-village      0 steppe                           wool,mutton,milk,dairy,felt -                                    ?fleece*3,?milk*2
+  orchard-village      0 -                                fruit,honey,dried    -                                    ?fruit*5
+  stone-village        0 -                                stone                -                                    ?tool.chisel*2
+  timber-village       0 -                                machine,veg          -                                    ?machine*2
+  pottery-village      0 -                                crock                -                                    ?crock*5
   // What has befallen a country.
   war          0 soldier                          arms,steel,ration,black silk,fruit                           ?weapon.caltrop*3,?weapon.arrowhead*3,?arms*2
   plenty       1 -                                flesh,wine,sugar,red,cake -                                    ?wine*2,?cake*2

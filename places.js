@@ -603,7 +603,7 @@ class Places extends Builder {
         // A post house, wherever there is room for one.
         for (const [a, b] of [[-5, -9], [-5, 4], [4, -4], [-15, -4], [-5, -11], [-5, 6]]) {
           const [u, v] = [x + a, y + b];
-          if (!this.all(u, v, 11, 7, vacant)) continue;
+          if (!this.all(u, v, 11, 7, vacant) || this.sites.some(s => !s.under && touches(s, [u, v, 11, 7], 1))) continue;
           this.found('post', u, v, 11, 7, { side: b < 0 ? 's' : 'n' });
           done.push([x, y]);
           break;

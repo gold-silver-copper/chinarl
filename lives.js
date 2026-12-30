@@ -438,7 +438,7 @@ class Lives {
       const row = [1, -1].map(side => [0, 1, 2, 3, 4].map(k => i + side * WIDE + k)).find(row => row.every(j => this.bare(j)));
       const spot = this.spotAt(way[0] % WIDE, Math.floor(way[0] / WIDE)), one = row && this.choose('?ware', this.who(spot, null), spot, null);
       if (!one) continue;
-      p.set(row[0] % WIDE, Math.floor(row[0] / WIDE), '辕');
+      if (!p.set(row[0] % WIDE, Math.floor(row[0] / WIDE), '辕')) continue;
       p.set(row[1] % WIDE, Math.floor(row[1] / WIDE), 'wheel');
       for (const j of row.slice(2)) this.lay(one, spot, j, { by: row[0], wished: true, condition: 'lost' });
       many--;

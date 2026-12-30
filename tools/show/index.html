@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChinaRL · four worlds</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #101324; color: #f7f1df; font: 14px system-ui }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px }
+button, input { font: inherit; padding: 5px 10px; border: 1px solid #454961; border-radius: 5px; background: #23273b; color: inherit }
+button { cursor: pointer }
+button[aria-pressed=true] { background: #ffcd75; color: #151527 }
+#seed { width: 8em }
+main { flex: 1; min-height: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 4px }
+main.one { grid-template: 1fr / 1fr }
+main.one section:not(.shown) { display: none }
+section { position: relative; min-width: 0; min-height: 0 }
+iframe { width: 100%; height: 100%; border: 0; display: block; background: #0f1020 }
+section b { position: absolute; top: 6px; left: 50%; translate: -50%; padding: 2px 12px; border-radius: 12px; background: #ffcd75; color: #151527; pointer-events: none }
+</style>
+<form>
+  <label>World <input id="seed" type="number" min="1" max="2147483647" value="8" required></label>
+  <button>Go</button>
+  <button type="button" id="another">Another</button>
+  <span id="views"></span>
+</form>
+<main></main>
+<script>
+// The same world made by each of the four, to be walked in. Keys go to the one
+// that was clicked last. #8 is world 8, and #8/3 is world 8 in the third alone.
+const main = document.querySelector('main'), seed = document.getElementById('seed'), views = document.getElementById('views');
+const all = [1, 2, 3, 4], frames = {}, buttons = {};
+let loads = 0, shown = 0;
+for (const n of all) {
+  const section = document.createElement('section'), label = document.createElement('b');
+  frames[n] = Object.assign(document.createElement('iframe'), { title: `World maker ${n}` });
+  label.textContent = n;
+  section.append(frames[n], label);
+  main.append(section);
+}
+for (const n of [0, ...all]) {
+  const b = buttons[n] = Object.assign(document.createElement('button'), { type: 'button', textContent: n || 'All four' });
+  b.onclick = () => show(n);
+  views.append(b, ' ');
+}
+function show(n) {
+  shown = n;
+  main.classList.toggle('one', n > 0);
+  all.forEach(k => frames[k].parentNode.classList.toggle('shown', k === n));
+  for (const k in buttons) buttons[k].setAttribute('aria-pressed', String(Number(k) === n));
+  history.replaceState(null, '', `#${seed.value}${n ? `/${n}` : ''}`);
+  if (n) frames[n].focus();
+}
+// (A new address each time, since a page is not made again for a new hash.)
+function load() {
+  loads++;
+  for (const n of all) frames[n].src = `${n}/index.html?${loads}#${seed.value}`;
+  show(shown);
+}
+document.querySelector('form').onsubmit = e => { e.preventDefault(); load(); };
+document.getElementById('another').onclick = () => { seed.value = 1 + Math.floor(Math.random() * 99999); load(); };
+const [world, one] = location.hash.slice(1).split('/').map(Number);
+if (world) seed.value = world;
+if (all.includes(one)) shown = one;
+load();
+</script>
+</html>

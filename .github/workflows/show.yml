@@ -1,0 +1,20 @@
+name: Show
+on:
+  push:
+    branches: [bakeoff-show]
+permissions:
+  contents: read
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/show/pack.py show key.json HEAD HEAD HEAD HEAD
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node tools/show/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: show
+          path: show-*.png

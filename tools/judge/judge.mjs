@@ -1,5 +1,5 @@
 //   node tools/judge/judge.mjs score --root DIR --extra a.js,b.js --seeds 1,2,3 --seed 1 --domains cloth,metal,food --evidence e.tsv --name NAME --out DIR
-//   node tools/judge/judge.mjs mark --out DIR --answers answers.tsv --sheet sheet.tsv --small small.json
+//   node tools/judge/judge.mjs mark --out DIR --answers answers.tsv --sheet sheet.tsv --small small.json --main DIR
 //   node tools/judge/judge.mjs proof --out DIR --small small.json
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +16,7 @@ const list = text => (text ?? '').split(',').filter(Boolean), here = f => new UR
 const read = f => readFileSync(f, 'utf8'), json = f => JSON.parse(read(f)), table = f => { const [head, ...rows] = read(f).replace(/\r/g, '').trim().split('\n').map(l => l.split('\t')); return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]]))); };
 
 // What each score must reach. README.md says why.
-const BARS = { verified: 0.5, wrought: 0.5, contradicted: 0.05, pull: 0.05, things: 100, readable: 0.5, places: 8, apart: 0.05, behaviours: 0.25, right: 0.9, slower: 3, heavier: 3 };
+const BARS = { verified: 0.5, wrought: 0.5, contradicted: 0.05, pull: 0.05, pulled: 0.8, things: 100, readable: 0.5, places: 8, apart: 0.05, behaviours: 0.25, right: 0.9, slower: 3, heavier: 3 };
 
 // The rule of main's own tests, but that one gate in fifty may be shut, as
 // main has some seeds where a ruin is: a way on foot to every gate; more than twenty
@@ -29,7 +29,7 @@ function unreachable(map, places) {
   if (shut.some(p => p.chief) || shut.length > places.length / 50) faults.push(`no way to ${shut.map(p => p.name)}`);
   const lost = places.filter(p => !stood(p));
   if (lost.some(p => p.chief) || lost.length > places.length * 0.2) faults.push(`cannot enter ${lost.map(p => p.name)}`);
-  return faults;
+  return { faults, bad: shut.length + lost.length };
 }
 
 function score() {
@@ -38,7 +38,7 @@ function score() {
   const words = truth.dictionary(read(here('../../cedict.js'))), proof = flags.evidence ? truth.evidence(read(flags.evidence)) : new Map();
   const scope = new Map(read(here('scope.tsv')).trim().split('\n').flatMap(l => { const [domain, all] = l.split('\t'); return all.split(' ').map(c => [c, domain]); }));
   mkdirSync(join(out, 'sealed'), { recursive: true });
-  const worlds = [], disqualified = [], unattested = new Map(), again = new Map();
+  const worlds = [], disqualified = [], unreached = [], unattested = new Map(), again = new Map();
   const build = (game, seed) => {
     const spent = {}, from = { at: performance.now() }, lap = k => { const now = performance.now(); spent[k] = ((now - from.at) / 1000).toFixed(1); from.at = now; };
     const world = new game.World(seed);
@@ -68,7 +68,8 @@ function score() {
   if (game) for (const seed of seeds) try {
     const begun = performance.now(), { map, things, places, told, picks, traces, mark, spent, world } = build(game, seed), random = dice(roll, seed, 'pull');
     if (mark !== again.get(seed)) disqualified.push(`${seed}: not the same world twice`);
-    disqualified.push(...unreachable(map, places).map(f => `${seed}: ${f}`));
+    const cut = unreachable(map, places);
+    if (cut.faults.length) unreached.push({ seed, ...cut });
     const checks = picks.map((t, i) => [t, explained.check(t, traces[i], { map, rules, places })]), faults = {};
     for (const [, c] of checks) for (const f of [...c.faults, ...c.gaps]) { const k = f.split(/:| is /)[0]; faults[k] = (faults[k] ?? 0) + 1; }
     const even = random.shuffled(told.good).slice(0, 4000).map(t => { let trace; try { trace = game.LEDGER.trace(world, t.id); } catch { trace = { materials: 'threw' }; } return [t, explained.check(t, trace, { map, rules, places })]; });
@@ -84,11 +85,13 @@ function score() {
   for (const word of new Set([...Object.keys(rules.yields ?? {}), ...Object.entries(rules.steps ?? {}).flatMap(([how, { makes = [] }]) => [how, ...makes.map(m => m.out)])])) { const fault = truth.attest(word, undefined, words, proof); if (fault) unattested.set(word, fault); }
   for (const [word, fault] of unattested) disqualified.push(`unattested: ${word} (${fault})`);
 
-  const report = { name: flags.name ?? root, seeds, roll, domains, bars: BARS, disqualified };
+  const report = { name: flags.name ?? root, seeds, roll, domains, bars: BARS, disqualified, unreached };
   const few = worlds.length < 3, over = f => averaged(worlds.map(f));
   if (!few) {
     const share = Object.fromEntries(Object.keys(worlds[0].shares).map(k => [k, over(w => w.shares[k])]));
-    report.explained = { ...share, coverage: over(w => w.coverage), told: over(w => w.told), pull: worlds.some(w => w.pull === null) ? { mid: 0, lo: -Infinity, hi: Infinity } : over(w => w.pull), scored: worlds.map(w => w.scored), misfiled: over(w => w.misfiled), doubtful: over(w => w.doubtful), phantom: over(w => w.phantom) };
+    // (A poor world has too few goods to tell by, but most must have enough.)
+    const pulled = worlds.map(w => w.pull).filter(p => p !== null);
+    report.explained = { ...share, coverage: over(w => w.coverage), told: over(w => w.told), pull: pulled.length < worlds.length * BARS.pulled ? { mid: 0, lo: -Infinity, hi: Infinity } : averaged(pulled), pulled: pulled.length, scored: worlds.map(w => w.scored), misfiled: over(w => w.misfiled), doubtful: over(w => w.doubtful), phantom: over(w => w.phantom) };
     const asked = readable.questions(worlds, 12, dice(roll, 'questions'));
     report.readable = { proxy: readable.proxy(worlds, asked), chance: 0.25, speaking: worlds.map(w => w.speaking.length), asked: asked.length };
     report.different = different(worlds, dice(roll, 'different'));
@@ -106,10 +109,10 @@ function score() {
   write(out, report);
 }
 
-function passes({ disqualified, explained: e, readable: r, different: d, true: t, small: s, reviewed }) {
+function passes({ disqualified, unreached, inherited = [], explained: e, readable: r, different: d, true: t, small: s, reviewed }) {
   const reader = reviewed?.readable ?? r?.proxy, varied = d && [[d.what, BARS.apart], [d.why, BARS.apart], [d.behaviours, BARS.behaviours]];
   return {
-    qualified: !disqualified.length,
+    qualified: !disqualified.length && unreached.every(u => inherited.includes(u.seed)),
     explained: !!e && e.verified.lo >= BARS.verified && e.wrought.lo >= BARS.wrought && e.contradicted.hi <= BARS.contradicted && e.pull.lo >= BARS.pull && Math.min(...e.scored) >= BARS.things,
     readable: !!r && reader.lo >= BARS.readable && Math.min(...r.speaking) >= BARS.places,
     // (Worlds vary so much in this that few of them may leave it open.)
@@ -123,8 +126,8 @@ function passes({ disqualified, explained: e, readable: r, different: d, true: t
 const n = v => Number.isFinite(v) ? v.toFixed(2) : '?', span = i => i ? `${n(i.mid)} [${n(i.lo)}, ${n(i.hi)}]` : '-', said = v => v === true ? 'pass' : v === false ? 'FAIL' : v;
 function write(out, report) {
   const { explained: e, readable: r, different: d, true: t, small: s, passes: p, reviewed } = report, rows = [
-    ['Disqualified', said(p.qualified), report.disqualified.length ? `${report.disqualified.length}: ${report.disqualified.slice(0, 8).join('; ')}` : 'no'],
-    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified of what did not grow where it stands ${span(e.wrought)}, carried ${n(e.carried.mid)}; pull ${span(e.pull)}; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
+    ['Disqualified', said(p.qualified), `${report.disqualified.length}: ${report.disqualified.slice(0, 8).join('; ')}${report.unreached.map(u => `; ${u.seed}: ${u.faults.join(', ')}${report.inherited?.includes(u.seed) ? ' (as on main)' : ''}`).join('')}`],
+    ['Explained', said(p.explained), e && `verified ${span(e.verified)}, partly ${span(e.partly)}, contradicted ${span(e.contradicted)}, unknown ${span(e.unknown)}; coverage ${span(e.coverage)} (all things ${n(e.told.mid)}); verified of what did not grow where it stands ${span(e.wrought)}, carried ${n(e.carried.mid)}; pull ${span(e.pull)} in ${e.pulled} worlds; things ${Math.min(...e.scored)} or more; misfiled ${n(e.misfiled.mid)}, perhaps ${n(e.doubtful.mid)} more, phantom ${n(e.phantom.mid)}`],
     ['Readable', said(p.readable), r && `${reviewed?.readable ? `reader ${span(reviewed.readable)}; ` : ''}PROXY ${span(r.proxy)}, chance 0.25; ${Math.min(...r.speaking)} places or more with things`],
     ['Different', said(p.different), d && `beyond chance: what ${span(d.what)}, why ${span(d.why)}, where ${span(d.where)}; plain distance ${span(d.apart)}; origins a word ${span(d.behaviours)}`],
     ['True', said(p.true), t && `${t.words} words scored, unattested ${t.unattested.length}; ${t.notInEvidence.length} in the dictionary but not in the evidence: ${t.notInEvidence.slice(0, 60).join(' ')}${reviewed?.true ? `; right ${span(reviewed.true.right)}, wrong rules ${reviewed.true.notRules.length}: ${reviewed.true.notRules.slice(0, 5).join('; ')}, of the period ${span(reviewed.true.period)}, read ${reviewed.true.read} of ${reviewed.true.rows}, not of the period: ${reviewed.true.notPeriod.join(' ')}` : ''}`],
@@ -138,9 +141,12 @@ function write(out, report) {
 // (JSON has no infinity.)
 const revive = report => { for (const part of [report.explained, report.readable, report.different, report.small]) for (const i of Object.values(part ?? {})) if (i && 'lo' in Object(i)) (i.lo ??= -Infinity, i.hi ??= Infinity); return report; };
 
-function mark(out, answers, verdicts, small) {
+function mark(out, answers, verdicts, small, main) {
   const report = json(join(out, 'report.json'));
   Object.assign(report.small, small);
+  // What cannot be reached on main's world of the same seed puts nobody out,
+  // unless there is more of it here.
+  if (main) report.inherited = report.unreached.filter(u => main.unreached.some(m => m.seed === u.seed && m.bad >= u.bad)).map(u => u.seed);
   revive(report);
   report.reviewed = { ...report.reviewed };
   if (answers) report.reviewed.readable = readable.mark(json(join(out, 'sealed', 'places.json')), answers);
@@ -160,11 +166,12 @@ function mark(out, answers, verdicts, small) {
 function proof() {
   const { fakes, planted, plantedRules } = json(here('fakes/expected.json')), bad = [], names = ['qualified', 'explained', 'readable', 'different', 'true', 'small'];
   const small = flags.small && existsSync(flags.small) ? json(flags.small) : {};
+  const main = json(join(flags.out, 'main', 'report.json'));
   const rows = Object.entries(fakes).map(([name, { fails, holds }]) => {
     const out = join(flags.out, name), alone = existsSync(join(out, 'report.json')) && json(join(out, 'report.json')).passes;
     if (!alone) { bad.push(`${name}: no report`); return `| ${name} | no report |`; }
     const rows = existsSync(join(out, 'sealed', 'sheet.json')) ? json(join(out, 'sealed', 'sheet.json')) : [];
-    const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: plantedRules.includes(`${r.word} ${r.meaning}`) ? 'n' : 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name]);
+    const { passes } = mark(out, null, name === 'main' || !rows.length ? null : new Map(rows.map(r => [r.id, { word_ok: 'y', meaning_ok: plantedRules.includes(`${r.word} ${r.meaning}`) ? 'n' : 'y', period_ok: planted.includes(r.word) ? 'n' : 'y', properties_ok: 'y' }])), small[name], main);
     for (const k of fails ?? []) if (passes[k] !== false) bad.push(`${name} should fail ${k}: ${passes[k]}`);
     for (const k of holds ?? []) if (passes[k] !== true) bad.push(`${name} should pass ${k}: ${passes[k]}`);
     if (name === 'control') for (const k of names) if (passes[k] !== true && !(k === 'different' && passes[k] === 'undecided')) bad.push(`the control should pass ${k}: ${passes[k]}`);
@@ -177,6 +184,6 @@ function proof() {
 }
 
 if (command === 'score') score();
-else if (command === 'mark') mark(flags.out, flags.answers && new Map(read(flags.answers).trim().split('\n').map(l => l.split('\t').map(c => c.trim()))), flags.sheet && new Map(table(flags.sheet).map(r => [r.id, r])), flags.small && json(flags.small)[json(join(flags.out, 'report.json')).name]);
+else if (command === 'mark') mark(flags.out, flags.answers && new Map(read(flags.answers).trim().split('\n').map(l => l.split('\t').map(c => c.trim()))), flags.sheet && new Map(table(flags.sheet).map(r => [r.id, r])), flags.small && json(flags.small)[json(join(flags.out, 'report.json')).name], flags.main && json(join(flags.main, 'report.json')));
 else if (command === 'proof') proof();
 else throw Error('score, mark or proof');

@@ -42,7 +42,8 @@ jobs:
           node tools/judge/judge.mjs score --root build --name build --extra "$extra" --out out/build "$@"
           node tools/judge/judge.mjs score --root base --name main --extra $F/main.js --out out/main "$@"
           timeout 360 node tools/judge/small.mjs --seeds "$seeds" --minutes 4 --out out/small.json main=base+$F/main.js "build=build${extra:++}${extra//,/+}" || echo "Timing stopped early" | tee -a out/what.txt
-          if [ -f out/small.json ]; then for b in build main; do node tools/judge/judge.mjs mark --out out/$b --small out/small.json; done; fi
+          [ -f out/small.json ] || echo '{}' > out/small.json
+          for b in build main; do node tools/judge/judge.mjs mark --out out/$b --small out/small.json --main out/main; done
           cat out/what.txt out/build/report.md out/main/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

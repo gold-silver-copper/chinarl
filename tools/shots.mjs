@@ -21,6 +21,7 @@ function spots(were) {
     if (one) out[name] = middle(one);
   }
   for (const [name, kind] of [['village', 'village'], ['town-market', 'town'], ['harbour', 'harbour'], ['mine', 'mine'], ['monastery', 'monastery'], ['camp', 'camp'], ['fortress', 'fortress'], ['battlefield', 'battlefield']]) { const s = of(kind); if (s) out[name] = [s.mx, s.my]; }
+  sites.filter(s => s.kind === 'village').slice(1, 3).forEach((s, k) => out[`village-${k + 2}`] = [s.mx, s.my]);
   const market = city.kind && [city.mx + 7, city.my + (city.plan === 'chess' || city.plan === 'canals' ? 6 : Math.round(city.h * 0.22) + 5)], tomb = sites.find(s => s.kind === 'tombs' && s.under);
   out['city-market'] = market;
   if (tomb) out.tomb = tomb.see;
@@ -30,7 +31,7 @@ function spots(were) {
   if (were) out['road-as-it-was'] = were.road;
   return out;
 }
-const WIDER = new Set(['village', 'town-market', 'harbour', 'mine', 'monastery', 'camp', 'fortress', 'battlefield', 'city-market', 'tomb']);
+const WIDER = new Set(['village', 'village-2', 'village-3', 'town-market', 'harbour', 'mine', 'monastery', 'camp', 'fortress', 'battlefield', 'city-market', 'tomb']);
 
 async function take(folder, name, seed, were) {
   const page = await browser.newPage({ viewport: { width: 900, height: 700 } });

@@ -123,7 +123,7 @@ function planting({ cold, dry, warm }, trade, random) {
 // it, `?` a kind of thing that they have, `+` how rich they are at least, and `~`
 // whom things are for there.
 const HOUSES = Object.fromEntries(rows(`
-  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,柜,椅,chest,bench,盆,?cooked*2,?kept*3,?wear*2,?bedding,?tool,?linen,?crockery,?cookware,?drink
+  home        tiles,thatch,thatch -         ladies         -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse stove,bed,table,chest,柜,bench,椅,盆,?cooked,?bedding,?cookware,?wear*2,?kept*2,?cooked,?linen,?drink
   manor       tiles               -         study          city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,椅,瓶,book,柜,zither,扇,+3,?wear*3,?jewel,?mirror,?bedding,?curtain,?comfort,?ware*2,?tea,?cup
   inn         tiles               酒旗      -              city*2,village,town,harbour merchant,swordsman,beggar          stove,table,bench,table,bench,bed,鏊子,?wine*3,?cooked*4,?kept*2,?crockery,?cookware,?comfort,?flagon
   tavern      tiles               酒旗      -              city                        merchant,scholar,舞                stove,table,bench,table,bench,screen,+3,?wine*4,?cooked*3,?bottle,?cup,?flagon
@@ -216,7 +216,7 @@ const HOUSES = Object.fromEntries(rows(`
   tithe       thatch              -         farm           village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
   minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?garment.coarse
   court       tiles               -         palace         -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?ding*2,?cup,?tea.cake
-  worship     tiles               -         temple         -                           monk                               ?streamer*2,?ding,?statue,?comfort,?handbell,?garment.robe.~monk,?tea
+  worship     tiles               -         temple         -                           monk                               ?streamer,?comfort,?fruit,?cake,?handbell,?tea
   elixirs     tiles               -         temple,alchemy -                           daoist                             ?ding,?garment.robe.~daoist,?handbell,?quicksilver
   command     tiles               -         weapons        -                           general                            ?armour,?weapon*2,?banner
   hall        tiles               -         -              -                           -                                  +2,?garment
@@ -230,6 +230,28 @@ const HOUSES = Object.fromEntries(rows(`
 }));
 // What a house is called by whoever stands in it, where it has a name.
 const CALLED = { inn: ['酒肆', 'Wine Shop'], tavern: ['酒楼', 'Wine House'], brewery: ['酒坊', 'Winery'], cellar: ['酒窖', 'Wine Cellar'], teahouse: ['茶坊', 'Teahouse'] };
+// Whose a home is: who lives there, what more stands in it, and what they ask
+// for besides what everybody does.
+const CALLINGS = Object.fromEntries(rows(`
+  farmer    farmer     jar                 ?tool.~farm,?kept
+  weaver    weaver     纺车                ?yarn,?cloth.plant
+  fisher    fisher     creel               ?net,?fish
+  hunter    hunter     箭                  ?meat.venison,?garment.fur
+  scholar   scholar    book,writing_brush  ?garment.robe.~scholar,~scholar
+  brewer    brewer     瓮                  ?wine,?starter
+  smith     smith      hammer              ?tool,?fuel
+  potter    potter     wheel               ?crock,?crock
+  shepherd  shepherd   saddle              ?dairy,?felt,~steppe
+  tea       woman      teapot              ?tea,?crock.teabowl
+  woodman   woodcutter axe                 ?tool.chopper,?basket
+  salter    farmer     瓮                  ?salt,?pickle
+  healer    healer     medicine            ?spice,?wine.steeped
+  trader    merchant   scales              ?coin,?cloth
+  soldier   soldier    shield              ?weapon,?ration,~soldier
+  player    乐         笛                  ?wine,?garment
+  devout    nurse      incense             ?fruit,?cake
+`).map(([name, who, has, wants]) => [name, { who, has: has.split(','), wants: wants.split(',') }]));
+const CALLING_OF = { silk: 'weaver', cloth: 'weaver', pottery: 'potter', wine: 'brewer', tea: 'tea', paper: 'scholar', iron: 'smith', bronze: 'smith', stone: 'smith', timber: 'woodman', fishing: 'fisher', salt: 'salter', herding: 'shepherd', healing: 'healer', orchard: 'farmer' };
 // What each kind of town may have.
 const HOUSING = {};
 for (const [kind, { towns }] of Object.entries(HOUSES)) for (const town of towns) {

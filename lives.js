@@ -139,6 +139,8 @@ class Lives {
       const at = (home.spare ?? []).find(i => this.been[i] && this.p.set(i % WIDE, Math.floor(i / WIDE), key));
       if (at) { note(at, key); break; }
     }
+    // (Nobody in this world has these: only for looking into.)
+    this.lacks = [...tools].filter(key => !found.get(key).length);
     this.masters = new Set();
     for (const rule of RULES) if (rule.at && rule.art > 1) {
       const all = rule.at.flatMap(key => found.get(key));
@@ -229,7 +231,7 @@ class Lives {
         for (const t of bans) who.bans.add(t);
         who.about.push(...about);
       }
-      for (const w of home ? HOUSES[home.kind].wants : []) w[0] === '+' ? who.wealth = Math.max(who.wealth, +w) : w[0] === '~' && who.roles.add(w);
+      for (const w of home ? [...home.wants, ...HOUSES[home.kind].wants] : []) w[0] === '+' ? who.wealth = Math.max(who.wealth, +w) : w[0] === '~' && who.roles.add(w);
       who.wealth = clamp(who.wealth, 0, 4);
       this.folk.set(id, who);
     }
@@ -261,7 +263,8 @@ class Lives {
   }
 
   // One of them, once the roads are counted: { type, offer }.
-  choose(goal, who, spot, home, had = new Map()) {
+  // (`shy`: how much rather it is something that they have not got.)
+  choose(goal, who, spot, home, had = new Map(), shy = 4) {
     const { types, upto, all } = this.menu(goal, who), made = goal[0] === '=';
     let best = null, total = 0;
     for (let k = 0; k < 9 && all; k++) {
@@ -272,7 +275,7 @@ class Lives {
       if (!offer || offer.far === Infinity || (made && offer.way.rule.do !== goal.slice(1))) continue;
       if (offer.raw && !KEY_OF.has(offer.raw.word)) continue;
       const word = offer.raw?.word ?? type.key, taste = 6 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
-      const much = taste * Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + 4 * (had.get(word) ?? 0));
+      const much = taste * Math.exp(-offer.far / (45 + 40 * who.wealth)) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }
@@ -321,14 +324,19 @@ class Lives {
     if (!rest.length) return;
     const { spot } = home, who = this.who(spot, home), had = new Map(), room = {}, kept = [], ruined = spot.site.kind === 'ruins';
     for (const { part } of rest) room[part] = (room[part] ?? 0) + 1;
+    const twin = new Set(rest.filter(r => r.twin).map(r => r.part));
     const keep = (one, parts, condition, tool) => {
       const part = parts.find(q => room[q] > 0);
       if (!part) return false;
-      room[part]--;
-      return kept.push({ ...one, part, tool, condition, form: `${tool} ${one.type.form}`, word: one.offer.raw?.word ?? one.type.key });
+      // (Before a great thing there is one to each side.)
+      for (let n = twin.has(part) ? 2 : 1; n && room[part]; n--, room[part]--) kept.push({ ...one, part, tool, condition, form: `${tool} ${one.type.form}`, word: one.offer.raw?.word ?? one.type.key });
+      return true;
     };
     const asked = ruined ? ['?crockery', '?tool'] : [...home.wants, ...HOUSES[home.kind].wants], great = rest.length > 20 ? 2 : 1;
-    const goals = [...asked.filter(w => w[0] === '='), ...this.shuffled(asked.filter(w => w[0] === '?'))].map(w => w.split('*'));
+    const wanted = asked.filter(w => w[0] === '?'), sure = home.wants.length ? 4 : 2;
+    // (What is named first is surest: of a home its food, its bedding and what
+    // tells whose it is.)
+    const goals = [...asked.filter(w => w[0] === '='), ...wanted.slice(0, sure), ...this.shuffled(wanted.slice(sure))].map(w => w.split('*'));
     // (One of each before a second of any, for a small house has not room for all.)
     for (let round = 0; round < 16 && kept.length < rest.length; round++) for (const [goal, many = 1] of goals) {
       if (round >= many * great || (goal[0] === '?' && !restOf(goal).within.some(q => room[q] > 0))) continue;
@@ -342,6 +350,11 @@ class Lives {
       for (let n = this.random() < 0.5 ? 2 : 1; n && keep(one, parts, 'new', tool); n--);
       const type = way.parts[this.upto(way.parts.length)], offer = this.offer(type, spot, home);
       if (this.random() < 0.4 && offer.far < Infinity) keep({ type, offer }, parts, 'new', tool);
+    }
+    // Places that are still kept go to whatever else suits that part of the room.
+    if (!ruined && goals.length) for (const part in room) for (let n = 0, all = this.shuffled(SUITS[part]); room[part] > 0 && n < 6; n++) {
+      const one = this.choose(all[n % all.length], who, spot, home, had);
+      if (one && restOf(one.type).within.concat('shelf').includes(part)) keep(one, [part], this.worn(one.type));
     }
     const first = (list, of) => { const at = new Map(); for (const k of list) if (!at.has(k[of])) at.set(k[of], at.size); return k => at.get(k[of]); };
     const form = first(kept, 'form'), word = first(kept, 'word');
@@ -359,11 +372,11 @@ class Lives {
   }
 
   // Whether something could stand at a tile and be in nobody's way: no road, no
-  // water, and not before a door.
+  // water, not before a door, and not between two walls.
   bare(i) {
-    const { world } = this, g = world.groundAt(i), x = i % WIDE, y = (i - x) / WIDE, door = j => ['door', 'gate'].includes(world.thingAt(j)?.key);
+    const { world } = this, g = world.groundAt(i), x = i % WIDE, y = (i - x) / WIDE, door = j => ['door', 'gate'].includes(world.thingAt(j)?.key), shut = j => world.house[j] || world.groundAt(j).blocks;
     if (x < 3 || y < 3 || x > WIDE - 4 || y > HIGH - 4) return false;
-    return !world.thing[i] && !world.house[i] && !g.wet && !g.blocks && !g.road && this.been[i] === 1 && !this.p.links.has(i) && !WAYS.some(([a, b]) => door(i + a + b * WIDE) || door(i + 2 * a + 2 * b * WIDE));
+    return !world.thing[i] && !world.house[i] && !g.wet && !g.blocks && !g.road && this.been[i] === 1 && !this.p.links.has(i) && !(shut(i - 1) && shut(i + 1)) && !(shut(i - WIDE) && shut(i + WIDE)) && !WAYS.some(([a, b]) => door(i + a + b * WIDE) || door(i + 2 * a + 2 * b * WIDE));
   }
 
   // What stands in the open at a place: rows of one thing each, that begin at
@@ -375,9 +388,9 @@ class Lives {
       const [goal, many = 1] = text.split('*'), one = goal[0] === '?' ? this.choose(goal, who, spot, null, had) : { key: goal };
       if (!one) continue;
       let row = null;
-      for (const name of restOf(goal === '?ware' ? goal : one.type ?? goal).without) {
+      for (const name of restOf(one.type ?? goal).without) {
         if (!rows.has(name)) rows.set(name, rowsBy(world, site, homes, name));
-        const all = rows.get(name);
+        const all = rows.get(name), laid = name[0] === '^';
         for (let tries = 0; tries < 24 && all.length && !row; tries++) {
           let run = [];
           for (const at of all[this.upto(all.length)]) {
@@ -385,24 +398,34 @@ class Lives {
             else if (run.length >= Math.min(many, 2)) break;
             else run = [];
           }
-          // (It begins at its thing, not beyond something else.)
-          if (run.length >= Math.min(many, 2) && Math.abs(run[0].i % WIDE - run[0].by % WIDE) < 2) row = run.slice(0, many);
+          // (It begins at its thing, not beyond something else. An offering is
+          // whole or is not made.)
+          if (run.length >= (laid ? 3 : Math.min(many, 2)) && Math.abs(run[0].i % WIDE - run[0].by % WIDE) < 2) row = run.slice(0, many);
         }
-        if (row) break;
+        if (row) { row.laid = laid; break; }
       }
       for (const { i, by } of row ?? []) {
-        if (one.key) this.p.set(i % WIDE, Math.floor(i / WIDE), one.key);
-        else this.lay(one, spot, i, { home: world.house[by] || undefined, by, condition: { tombs: 'old', ruins: 'broken' }[site.kind] ?? 'new' });
+        if (one.key) { this.p.set(i % WIDE, Math.floor(i / WIDE), one.key); continue; }
+        // (Offerings are each a different thing; what is stacked is all of one.)
+        const next = row.laid && i !== row[0].i ? this.choose(goal, who, spot, null, had, 40) ?? one : one;
+        this.lay(next, spot, i, { home: world.house[by] || undefined, by, condition: { tombs: 'old', ruins: 'broken' }[site.kind] ?? 'new' });
       }
     }
   }
 
-  // What the builders wished for (build.js: pile), all of a kind.
-  grant({ tiles, goal, by }) {
-    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i]), from = by[1] * WIDE + by[0];
+  // What the builders wished for (build.js: pile): all of a kind, or a set of
+  // different things. What is by nothing in particular is by its wall.
+  grant({ tiles, goal, by, set }) {
+    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i]), had = new Map();
     if (!all.length) return;
-    const spot = this.spotAt(...tiles[0]), one = this.choose(goal, this.who(spot, null), spot, null);
-    if (one) for (const i of all) this.lay(one, spot, i, { by: from, wished: true, seller: world.thingAt(from)?.key === 'stall', condition: { tombs: 'old', battlefield: 'broken' }[spot.site.kind] ?? 'new' });
+    const spot = this.spotAt(...tiles[0]), who = this.who(spot, null), condition = { tombs: 'old', battlefield: 'broken' }[spot.site.kind] ?? 'new';
+    let one = this.choose(goal, who, spot, null, had);
+    for (const i of all) {
+      if (!one) return;
+      const from = by ? by[1] * WIDE + by[0] : [1, -1, WIDE, -WIDE].map(d => i + d).find(j => world.groundAt(j).blocks) ?? i;
+      this.lay(one, spot, i, { by: from, wished: true, seller: world.thingAt(from)?.key === 'stall', condition });
+      if (set) one = this.choose(goal, who, spot, null, had, 40);
+    }
   }
 
   // Carts that broke down on the way, their loads beside them.

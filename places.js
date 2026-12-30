@@ -47,6 +47,7 @@ class Places extends Builder {
         const facts = villages.map(s => farmland(this, s));
         const trades = matchTrades(facts);
         villages.forEach((site, j) => SITES.village.build(this, site, facts[j], trades[j]));
+        this.callings = null;
       }
     }
     for (const { name, at: [x, y] } of land.wonders) {
@@ -99,6 +100,7 @@ class Places extends Builder {
     if (kind !== 'village') build?.(this, site);
     this.paint = 0;
     this.stream = false;
+    this.callings = null;
     return site;
   }
 
@@ -182,7 +184,7 @@ class Places extends Builder {
           for (let m = -3; m <= 3; m++) { const [u, v] = at(k); if (world.tile(u + m * across[1], v + m * across[0])?.ground === 'dyke') this.put(u + m * across[1], v + m * across[0], 'wharf'); }
           const [u, v] = at(k > 0 ? 3 : -3);
           // (Two stacks of what has been landed.)
-          for (const m of [-2, 1]) this.pile([[u + m * across[1], v + m * across[0]], [u + (m + 1) * across[1], v + (m + 1) * across[0]]], this.pick(['筐', '?ware', '?ware', '桶']), at(k > 0 ? 2 : -2));
+          for (const m of [-2, 1]) this.pile([[u + m * across[1], v + m * across[0]], [u + (m + 1) * across[1], v + (m + 1) * across[0]]], this.pick(['筐', '?paddy', '?crock.winejar', '?salt', '桶']), at(k > 0 ? 2 : -2));
           for (const who of ['纤', '挑', 'merchant', 'boatman']) this.live(who, ...at(k));
           break;
         }
@@ -397,10 +399,15 @@ class Places extends Builder {
     for (let v = top + 10; v < top + 27; v += 5) for (const u of [mid - 1, mid + 1]) this.stand(u, v, 'candle');
     this.fill(mid - 1, top + 36, 3, 2, 'crypt', 'coffin');
     for (const [u, v] of [[-6, 33], [6, 33], [-6, 40], [6, 40]]) (this.stand(mid + u, top + v, 'pillar'), this.stand(mid + u + 1, top + v, 'candle'));
-    // What he was given stands in pairs to both sides of him.
-    for (const u of [3, 5, 7]) for (const v of [31, 42]) this.pile([[mid - u, top + v], [mid + u, top + v]], this.random() < 0.6 ? '?~old' : this.pick(STOCK.tomb), [mid, top + 36]);
-    // The side chambers are stores, a row of one thing along each wall.
-    for (const s of [-1, 1]) for (const v of [13, 21]) this.pile([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]), this.pick(['?~old', '?~old', this.pick(STOCK.tomb), 'chest']), [mid + s * 20, top + (v === 13 ? 12 : 22)]);
+    // What he was given stands about him along the walls, no two alike, and more
+    // of it in the side chambers.
+    const others = this.shuffled(STOCK.tomb), given = tiles => {
+      const n = 1 + this.upto(tiles.length);
+      this.pile(tiles.slice(0, n), '?~old', null, true);
+      for (const at of tiles.slice(n)) this.pile([at], others.pop());
+    };
+    for (const v of [31, 42]) (given([3, 5, 7].map(u => [mid - u, top + v])), given([3, 5, 7].map(u => [mid + u, top + v])));
+    for (const s of [-1, 1]) for (const v of [13, 21]) given([0, 2, 4, 6, 8].map(i => [mid + s * 20 - 4 + i, top + v]));
     for (const [who, u, v] of [['corpse', 0, 34], ['corpse', -4, 38], ['ghost', 20, 18], ['ghost', -20, 18], ['rat', 1, 13], ['rat', -1, 22]]) this.live(who, mid + u, top + v);
     this.descend(this.sites.at(-1), [x, y], 'steps', [mid, top], area, [mid, top + 18]);
   }
@@ -429,7 +436,7 @@ class Places extends Builder {
     this.room(mid - 4, heart - 3, 9, 7);
     this.stand(mid, heart, 'coffin');
     for (const [a, b] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) this.stand(mid + a, heart + b, 'candle');
-    for (const u of [1, 2]) this.pile([[mid - u, heart], [mid + u, heart]], '?~old', [mid, heart]);
+    this.pile([-2, -1, 1, 2].map(u => [mid + u, heart]), '?~old', [mid, heart], true);
     this.pile([[mid - 2, heart - 3], [mid + 2, heart - 3]], this.pick(STOCK.tomb), [mid, heart]);
     for (let v = top + 6; v < top + 6 + 2 * down; v++) for (let u = mid - 2 * across; u <= mid + 2 * across; u++) {
       if (!this.world.open('me', u, v) || WAYS.filter(([a, b]) => this.world.open('me', u + a, v + b)).length !== 1) continue;

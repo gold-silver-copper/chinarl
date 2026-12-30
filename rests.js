@@ -12,7 +12,7 @@ const QUARTERS_ = `
   hearth  stove 鏊子 蒸笼 汤瓶 *kitchen
   table   table teapot *games
   altar   incense candle censer 符 丹 *temple
-  store   jar 瓮 vat 酱缸 罐子 granary 筐 hay trough *cellar *farm *tack *hunt
+  store   jar creel 瓮 vat 酱缸 罐子 granary 筐 hay trough *cellar *farm *tack *hunt
   chest   chest 柜 珠 jade *ladies *jewels *palace
   bed     bed 炕
   desk    book scripture painting zither chessboard writing_brush ink inkstone paper 仪 *study *music
@@ -21,64 +21,72 @@ const QUARTERS_ = `
   with    bench mat 椅 screen 盆 桶 lantern banner chain 瓶
 `;
 
+// What a part of a room is filled up with, where there is still a place kept in
+// it that nobody has asked for anything for.
+const SUITS = {
+  hearth: ['?cooked', '?cookware', '?kept', '?cooked'], table: ['?drink', '?crockery', '?fruit', '?cake'], altar: ['?fruit', '?cake', '?comfort'], store: ['?kept', '?crock', '?grain'],
+  chest: ['?wear', '?linen', '?wear'], bed: ['?bedding', '?wear', '?comfort'], rack: ['?arms'], shelf: ['?ware'], work: ['?tool', '?basket'], desk: ['?linen', '?drink'],
+};
+
 // What rests where: kinds of thing (as they are asked for in matter.js, or a
 // thing of catalogue.js), the parts of a room that will do, the best first, and
 // what a row of them begins at out of doors: by the wall of a kind of house, by
-// a thing, or along a ground (`wet`: all water). The first line that fits a
-// thing is its own.
+// a thing, or along a ground (`wet`: all water); `^` is before a thing, where
+// offerings are laid, each a different one. The first line that fits a thing is
+// its own.
 const RESTS_ = `
   // Eaten and drunk.
   wine.mash,starter,lees,malt                       store,hearth,work                  brewery,cellar
-  crock.winejar                                     store,table,shelf                  brewery,inn,cellar,home
-  drink,cup,bottle,flagon,crock.teabowl,crock.teapot,crock.pourer,crock.bowl,basket.whisk,basket.chopsticks,dish  table,hearth,shelf,chest,altar,store  stall,pavilion,fire
-  wine                                              table,store,altar,shelf,hearth     stall,pavilion,grave,stele,censer,fire,chest
+  crock.winejar                                     store,table,shelf                 brewery,inn,cellar,warehouse,boat
+  drink,cup,bottle,flagon,crock.teabowl,crock.teapot,crock.pourer,crock.bowl,basket.whisk,basket.chopsticks,dish table,hearth,shelf,chest,altar,store stall,pavilion,fire
+  wine                                              table,store,altar,shelf,hearth    stall,pavilion,^grave,^stele,^censer,fire,brewery,inn
   tea                                               table,shelf,work,altar,store,hearth stall,roastery,teahouse
-  fruit,nut,cake                                    table,altar,shelf,hearth,store,work stall,censer,buddha,pagoda,grave,stele,pavilion,筐,tithe,barn,home,brewery
-  cooked,ration,curd,dairy,butter,egg,fish.raw      hearth,table,work,shelf,store,rack,altar,bed  stall,censer,fire,inn
-  meat,offal,fat,fish,shrimp                        work,hearth,store,shelf,table      fishhouse,driedfish,net,butcher,cabin,wet
-  salt,brine                                        store,hearth,work,shelf,table      saltern,warehouse
+  fruit,nut,cake                                    table,altar,shelf,hearth,store,work stall,^censer,^buddha,^pagoda,^grave,^stele,pavilion,筐,tithe,barn,home,brewery
+  cooked,ration,curd,dairy,butter,egg,fish.raw      hearth,table,work,shelf,store,rack,altar,bed stall,^censer,fire,inn
+  meat,offal,fat,fish,shrimp                        work,hearth,store,shelf,table     fishhouse,driedfish,net,butcher,cabin,boat
+  salt,brine                                        store,hearth,work,shelf,table     saltern,warehouse,boat
   milk,fleece                                       store,hearth,work,shelf            fold,byre,barn
   vinegar,oil,sauce,soysauce,beans,pickle,sugar,honey,wax,juice,cane,spice,veg,root,flower  store,hearth,shelf,table,work  stall,barn,tithe,home
-  paddy,grain,pulse,seed,flour,starch,bran,straw    store,hearth,shelf,work,table      granary,mill,barn,tithe,stables,post,home
+  paddy,grain,pulse,seed,flour,starch,bran,straw    store,hearth,shelf,work,table     granary,mill,barn,tithe,stables,post,warehouse,boat
   // Worked with, and worked.
   coin.~old,mirror.~old,knifemoney,hookclasp,gui,yi,ewer,jue,gu,you,jia,he,bellset,weapon.dagger-axe  chest,altar,desk  coffin
   coin,seal,jewel,leafmetal,ingot.silver,ingot.gold chest,desk,table,work,shelf        stall
   fuel,slag,ingot,crucible,mould,quicksilver,rust   work,hearth,altar,store            smithy,minehouse,foundry,forge,home
-  yarn,floss,wadding,thread,goldthread,string,dyestuff,cocoon,worm,scrap  work,chest,shelf,desk,store  weaver,silkhouse,stall
-  rope,net,sail,raincape,tool.anchor,tool.fishhook  work,store,shelf,chest             fishhouse,tacklehouse,sailmaker,boatyard,warehouse,wet
+  yarn,floss,wadding,thread,goldthread,string,dyestuff,cocoon,worm,scrap,stalk  work,chest,shelf,desk,store  weaver,silkhouse,stall
+  rope,net,sail,raincape,tool.anchor,tool.fishhook  work,store,shelf,chest            boat,fishhouse,tacklehouse,sailmaker,boatyard,warehouse
   tool.knife,tool.chopper,tool.firetongs,tool.striker hearth,work,store,shelf,chest    cabin,minehouse,barn
   tool.needle,tool.scissors,tool.razor              work,chest,shelf,bed               stall
   tool.plate,tool.nail,tool.chain,tool.lock,tool.file work,store,shelf,rack,chest,table smithy,warehouse
   tool,machine,stone,basket                         work,store,shelf,hearth,rack,chest toolshed,barn,mason,minehouse,basketry,carpenter,stables,tithe,teahouse,roastery,home
-  cauldron,bronzedrum                               hearth,altar,shelf,work            fire,censer
+  cauldron,bronzedrum                               hearth,altar,shelf,work           fire
   crock,crockery,cookware                           hearth,store,shelf,work,table,altar,bed pottery,brewery,saltern,barn,hut,home,rubble
   // Worn, slept in and hung up.
   staff                                             altar,rack,bed,work                censer
-  wear,linen,fan,toy                                chest,bed,shelf,work,rack,desk     bathhouse,stall
+  wear,veil,linen,fan,toy                                chest,bed,shelf,work,rack,desk     bathhouse,stall
   bedding,felt                                      bed,chest,shelf,work,table         inn,stall
   tent                                              store,chest,shelf,work             fold,byre,fire,well
-  cloth,oilcloth,lacquercloth                       shelf,work,chest,altar             dyeworks,weaver,tailor,stall
+  cloth,oilcloth,lacquercloth                       shelf,work,chest,altar            dyeworks,weaver,tailor,warehouse,stall
   streamer                                          altar,shelf,table,work             censer,buddha,pagoda,niche
-  banner                                            altar,rack,table,chest,work        tent,barracks,inn
+  banner                                            altar,rack,table,chest,work       tent,barracks
   curtain                                           bed,altar,chest,desk,shelf,work,table stall
   picture,letter                                    desk,chest,altar                   coffin
   mirror                                            chest,bed,table,shelf,work         stall
   // For war, for the gods, and for music.
-  arms                                              rack,chest,work,store,shelf,altar  arsenal,barracks,armory,command,den,tent,shelf
-  ox                                                -                                  wet
-  brazier                                           bed,hearth,altar,table,rack,shelf,work banner,tent,fire
+  arms                                              rack,chest,work,store,shelf,altar arsenal,barracks,armory,command,den,tent,shelf
+  ox                                                -                                 wet
+  brazier                                           bed,hearth,altar,table,rack,shelf,work fire
   comfort,ding,statue.copper                           altar,bed,table,desk,chest,shelf,work censer,buddha
   gong,cymbals,handbell,bell,instrument             desk,altar,shelf,table,work        censer
   hearth,furnace                                    -                                  -
   // Of catalogue.js.
   柴,hay                                            -                                  home,inn,cabin,hut,stables,saltern,cookhouse
   timber                                            -                                  carpenter,minehouse,shipwright,boatyard,cabin
-  筐,桶                                             -                                  warehouse,barn,tithe,shop,grocer,wet
+  筐,桶                                               -                                 warehouse,barn,tithe,shop,grocer,boat
   hide                                              -                                  cabin,barn,furrier
   stele,statue                                      -                                  mason
   // And all that is only asked for as goods.
   kept                                              store,hearth,shelf,table           stall,barn
-  ware                                              shelf,store,chest,table            warehouse,stall,wet
+  ware                                              shelf,store,chest,table           stall
 `;
 
 const QUARTERS = rows(QUARTERS_).filter(([part]) => part !== 'with').map(([part]) => part), PART_OF = {};
@@ -102,6 +110,8 @@ function restOf(what) {
   }
   return rested.get(what);
 }
+// What stands in ranks down the sides of a great hall.
+const RANKED = new Set(['statue', 'pillar']);
 // The tools that each kind of work is done at.
 const TOOLS_OF = {};
 for (const { do: verb, at } of RULES) for (const key of at ?? []) (TOOLS_OF[verb] ??= new Set()).add(key);
@@ -130,6 +140,8 @@ function layRoom(p, id, own, wants, heart, facing) {
   for (const door of doors) for (const d of WAYS) {
     const c = step(door, d);
     if (floor.has(c)) (steps.push(c), clear.add(c), clear.add(step(c, d)));
+    // (Where there is room, nothing stands at either hand of a door.)
+    if (floor.has(c) && floor.size > 18) for (const e of WAYS) if (e[0] * d[0] + e[1] * d[1] === 0) clear.add(step(c, e));
   }
   if (!steps.length) return;
   // The ways, by the middle of the rooms wherever they have one.
@@ -153,14 +165,16 @@ function layRoom(p, id, own, wants, heart, facing) {
   const all = round.length, put = (c, key) => p.set(x + c % w, y + Math.floor(c / w), key);
   if (!all) return;
 
+  // (What is worked at is not put in a corner, where nobody could come to it.)
+  const corner = c => !WAYS.some(d => { const n = step(c, d); return floor.has(n) && (!edge(n) || clear.has(n)); });
+
   // What stands in which part: the furniture named first is surest of a place.
   const parts = new Map(), of = part => parts.get(part) ?? parts.set(part, { own: [], want: 0 }).get(part);
   const goods = wants.filter(t => t[0] === '?' || t[0] === '=');
   let part = heart ? 'altar' : 'table', many = Math.max(2, Math.floor(all * (goods.length ? 0.5 : 0.62)));
-  const seats = [];
   for (const key of own) {
     const its = PART_OF[key] ?? 'with';
-    if (key === 'mat' && facing && heart) { seats.push(key); continue; }
+    if (facing && heart && (key === 'mat' || RANKED.has(key))) continue;
     if (!many) break;
     if (its !== 'with') part = its;
     of(part).own.push({ key, leads: its !== 'with' || !of(part).own.length });
@@ -173,23 +187,32 @@ function layRoom(p, id, own, wants, heart, facing) {
     const its = goal[0] === '=' ? tool && parts.has(PART_OF[tool]) && PART_OF[tool] : restOf(goal).within.find(q => parts.has(q));
     if (its) of(its).want += +n * (all > 30 ? 2 : 1);
   }
-  for (let room = Math.max(Math.floor(all * 0.76) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
+  for (let room = Math.max(Math.floor(all * (all < 14 ? 0.86 : 0.78)) - taken, all > 2 ? 1 : 0), sum = [...parts.values()].reduce((n, { want }) => n + want, 0); sum > room; sum--) {
     [...parts.values()].reduce((a, b) => b.want > a.want ? b : a).want--;
   }
 
-  // Seats in ranks before the great thing, on both sides of the way to it.
-  if (facing && heart) for (let k = 0, depth = 3; depth < 12 && k < seats.length; depth += 2) for (const side of [-2, 2, -4, 4]) {
-    const n = step(hc, [facing[0] * depth + facing[1] * side, facing[1] * depth + facing[0] * side]);
-    if (k < seats.length && floor.has(n) && !edge(n) && put(n, 'mat')) k++;
+  const before = (depth, side) => step(hc, [facing[0] * depth + facing[1] * side, facing[1] * depth + facing[0] * side]);
+  const altar = heart && parts.get('altar');
+  if (heart && facing) {
+    // Mats in ranks before the great thing, on both sides of the way to it.
+    if (own.includes('mat')) for (let depth = 3; depth < 9; depth += 2) for (const side of [-2, 2, -4, 4]) { const n = before(depth, side); if (floor.has(n) && !edge(n)) put(n, 'mat'); }
+    // Down both sides of the hall stand carved figures, or pillars.
+    const rank = own.find(key => RANKED.has(key)), out = c => Math.abs((c % w - hc % w) * facing[1]) + Math.abs((Math.floor(c / w) - Math.floor(hc / w)) * facing[0]), deep = c => (c % w - hc % w) * facing[0] + (Math.floor(c / w) - Math.floor(hc / w)) * facing[1];
+    if (rank) for (const c of round) if (out(c) > 4 && deep(c) > 1 && deep(c) % 2 === 0 && [1, -1].some(k => !floor.has(step(c, [facing[1] * k, facing[0] * k])))) put(c, rank);
   }
   // The altar, from the middle outward to both sides alike.
-  const reserve = (c, part, by, key) => house.rest.push({ i: tile(c), part, by, key });
-  const altar = heart && parts.get('altar');
+  const reserve = (c, part, by, key) => house.rest.push({ i: tile(c), part, by, key, twin: !!heart && part === 'altar' });
   if (altar) {
     parts.delete('altar');
     const order = [...round].sort((a, b) => Math.hypot(a % w - hc % w, Math.floor(a / w) - Math.floor(hc / w)) - Math.hypot(b % w - hc % w, Math.floor(b / w) - Math.floor(hc / w)));
-    for (const { key } of altar.own) while (order.length && !put(order.shift(), key));
-    for (const c of order.slice(0, altar.want)) if (apart(c, hc) < 7) reserve(c, 'altar', tile(hc), world.thingAt(tile(hc))?.key);
+    // (Alike on both sides: the first before it, the rest beside it.)
+    const kinds = [...new Set(altar.own.map(o => o.key))], fore = facing ? [before(1, -1), before(1, 1)] : [];
+    for (const key of kinds) for (let k = 0; k < 2; k++) {
+      if (fore.length && floor.has(fore[0]) && !world.thing[tile(fore[0])] && put(fore.shift(), key)) continue;
+      while (order.length && !put(order.shift(), key));
+    }
+    const kept = order.filter(c => !world.thing[tile(c)] && apart(c, hc) < 12);
+    for (const c of kept.slice(0, 2 * Math.max(altar.want, 1))) reserve(c, 'altar', tile(hc), world.thingAt(tile(hc))?.key);
   }
   const held = new Set(house.rest.map(r => r.i)), free = round.filter(c => !world.thing[tile(c)] && !held.has(tile(c)));
   const list = QUARTERS.filter(q => parts.has(q)).map(q => ({ part: q, ...parts.get(q) }));
@@ -201,6 +224,7 @@ function layRoom(p, id, own, wants, heart, facing) {
     const lead = own.filter(o => o.leads).length;
     let led = 0, anchor = null;
     own.forEach(({ key, leads }, n) => {
+      if (leads && at + 1 < free.length && corner(free[at]) && apart(free[at], free[at + 1]) === 1) [free[at], free[at + 1]] = [free[at + 1], free[at]];
       while (at < free.length && !put(free[at], key)) at++;
       if (at >= free.length) return;
       if (leads || anchor === null) (anchor = { c: free[at], key }, led++);
@@ -220,7 +244,8 @@ function layRoom(p, id, own, wants, heart, facing) {
 
 // The rows that things could stand in at a place, beginning at what is named so:
 // each a list of { i, by }. `homes` are the houses of the place.
-function rowsBy(world, site, homes, name) {
+function rowsBy(world, site, homes, named) {
+  const before = named[0] === '^', name = before ? named.slice(1) : named;
   const out = [], x0 = Math.max(site.x - 2, 1), y0 = Math.max(site.y - 2, 1), x1 = Math.min(site.x + site.w + 2, WIDE - 1), y1 = Math.min(site.y + site.h + 2, HIGH - 1);
   if (HOUSES[name]) {
     for (const { id, kind, x, y, w, h } of homes) {
@@ -240,8 +265,8 @@ function rowsBy(world, site, homes, name) {
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const i = y * WIDE + x;
     if (thing && world.thing[i] === thing) {
-      for (const d of [1, -1]) out.push([1, 2, 3, 4].map(k => ({ i: i + d * k, by: i })));
-      out.push([-1, 0, 1].map(k => ({ i: i + WIDE + k, by: i })));
+      if (before) out.push([0, -1, 1].map(k => ({ i: i + WIDE + k, by: i })));
+      else for (const d of [1, -1]) out.push([1, 2, 3, 4].map(k => ({ i: i + d * k, by: i })));
     } else if (grounds?.has(world.ground[i]) && !world.house[i]) {
       for (const [d, along] of [[WIDE, 1], [-WIDE, 1], [1, WIDE], [-1, WIDE]]) {
         const row = [];

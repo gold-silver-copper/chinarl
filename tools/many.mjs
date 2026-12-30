@@ -30,7 +30,7 @@ for (let seed = from; seed < from + many; seed++) {
   const tight = places.filter(({ box: [x, y, a, b] }) => { let n = 0; for (let v = y; v < y + b; v++) for (let u = x; u < x + a; u++) n += came[v * G.WIDE + u]; return n <= 20; });
   if (places.length < 20 || !places.some(p => p.chief) || lost.length > places.length / 50 || tight.length > places.length / 5 || [...lost, ...tight].some(p => p.chief)) faults.push(`places (${unknown}): ${places.length}, lost ${lost.map(p => p.name)}, tight ${tight.map(p => p.name)}`);
   for (const word of words.keys()) met.set(word, (met.get(word) ?? 0) + 1);
-  console.log(`${seed}: ${made} things of ${words.size} words, ${unknown} words unknown, ${places.length} places, ${faults.length} faults ${faults.slice(0, 6).join(' | ')}`);
+  console.log(`${seed}: ${made} things of ${words.size} words, ${unknown} words unknown, ${places.length} places, ${faults.length} faults${w.lives.lacks?.length ? `, lacks ${w.lives.lacks}` : ''} ${faults.slice(0, 6).join(' | ')}`);
   bad += faults.length;
 }
 console.log(`words met: ${met.size}; in how many worlds: ${[...met].sort((a, b) => a[1] - b[1]).slice(0, 60).map(([z, n]) => `${z}${n}`).join(' ')}`);

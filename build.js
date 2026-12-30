@@ -12,7 +12,7 @@ const SLOPE = { crest: 1, north: 2, south: 3, west: 4, east: 5 };
 
 class Builder {
   constructor(world, land) {
-    Object.assign(this, { world, land, houses: [null], wishes: [], drawn: 0, paint: 0, stream: false });
+    Object.assign(this, { world, land, houses: [null], wishes: [], callings: null, drawn: 0, paint: 0, stream: false });
   }
 
   random() { return chance(this.world.seed, 71, this.drawn++); }
@@ -85,8 +85,9 @@ class Builder {
   // Several of one thing, by what is at `by`. `?ware` is not a thing yet but a wish
   // for one, which is granted when all is built and it is known what there is to
   // be had (lives.js).
-  pile(tiles, what, by) {
-    if (what[0] === '?') this.wishes.push({ tiles, goal: what, by });
+  // (`set`: they are of one sort, but no two alike.)
+  pile(tiles, what, by = null, set = false) {
+    if (what[0] === '?') this.wishes.push({ tiles, goal: what, by, set });
     else for (const [x, y] of tiles) this.set(x, y, what);
   }
   // A stall, its goods beside it, all of a kind.
@@ -187,7 +188,10 @@ class Builder {
       for (let k = ways === 4 ? (h >> 1) : 1; k < h; k++) if (is(...line(k)) && at(...line(k)) > 1.2) { const [u, v] = line(k); if (this.set(x + u, y + v, back)) { this.heart = [x + u, y + v]; break; } }
     }
     // Along the walls the furniture, and room for what belongs to it (rests.js).
-    const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], wants = [...(has ?? []).filter(h => h[0] === '?'), ...what.wants];
+    // (A home is somebody's, and shows whose.)
+    const own = [...(has ?? what.has).filter(h => h[0] !== '?'), ...this.stock(kind)], calling = kind === 'home' && !has ? CALLINGS[this.callings ? this.pick(this.callings) : this.pick(Object.keys(CALLINGS))] : null;
+    if (calling) (own.splice(2, 0, ...calling.has), who ??= [calling.who, this.pick(what.who)], Object.assign(this.houses[id], { who: calling.who, wants: calling.wants }));
+    const wants = [...this.houses[id].wants, ...what.wants];
     layRoom(this, id, own, wants, back && this.world.tile(...(this.heart ?? [x, y])).house === id ? this.heart : null, back && wide > 1 && { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] }[side]);
     const people = who ?? this.shuffled(what.who).slice(0, 1 + this.upto(2)), free = this.shuffled(rooms);
     for (const one of people) for (let tries = 0; tries < 6 && free.length; tries++) if (this.live(one, ...free.pop())) break;

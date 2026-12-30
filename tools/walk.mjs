@@ -28,6 +28,7 @@ for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
   const began = performance.now(), w = new G.World(seed), took = Math.round(performance.now() - began), all = G.LEDGER.things(w).filter(t => scored.has(t.domain)), made = all.filter(t => w.lives.goods.has(t.id));
   console.log(`\n==== world ${seed}, ${w.lives.season}: ${took} ms, ${made.length} made things of ${new Set(made.map(t => t.word)).size} words, ${all.length - made.length} wild or unknown`);
   console.log(tally(made.map(t => t.word)));
+  if (w.lives.lacks.length) console.log(`nobody has: ${w.lives.lacks.join(' ')}`);
   console.log('ms: ' + Object.entries(spent).map(([k, t]) => { spent[k] = 0; return `${k} ${Math.round(t)}`; }).join(', '));
   const shown = new Set();
   G.LEDGER.places(w).forEach((p, k) => {
@@ -40,7 +41,7 @@ for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
   const drawn = new Set();
   for (const [k, p] of G.LEDGER.places(w).entries()) {
     const kind = p.kind + (w.places.sites[k].trade ?? '');
-    if (drawn.has(kind) || !/^(village|town|capital|monastery|fortress|mine|temple fair|manor|tombs)/.test(kind)) continue;
+    if (drawn.has(kind) || !/^(village|town|capital|monastery|fortress|mine|temple fair|manor|tombs|harbour|stronghold|battlefield)/.test(kind)) continue;
     drawn.add(kind);
     const [x, y, wide, high] = p.box;
     console.log(`\n${p.name} ${p.kind} ${w.places.sites[k].trade ?? ''}`);

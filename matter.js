@@ -1071,15 +1071,15 @@ const LIFE_ = `
   capital          3 man,woman,official,scholar,inn silk,jewel,tea                         -                                        柴*3,柴*3,筐*3,?crock*3
   village          1 man,woman,farm,poor,inn      -                                      brocade                                  柴*3,柴*3,柴*2,?tool.~farm*3,?crock*3,?basket*2
   town             2 man,woman,inn                cloth,bread                            -                                        柴*3,?crock*3,筐*3
-  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?ware*4,?ware*4,?ware*3,?salt*3,?rope*3,?net*3,?tool.anchor*2,筐*4,桶*3,?ox
-  monastery        2 monk,temple                  bronze,curd,tea                        flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?streamer*2,?fruit*3
-  nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?fruit*2
-  shrine           2 daoist,temple                bronze,steeped                         flesh,fish,arms,offal,fur                ?streamer*2,?fruit*3,?wine.steeped*2
+  harbour          1 man,woman,boat,inn,river     fish,salted,rope                       -                                        ?crock.winejar*4,?salt*4,?paddy*4,?rope*3,?rope*3,?net*3,?net*3,?tool.anchor*2,?cloth.plant*3,筐*4,筐*3,桶*3,?ox
+  monastery        2 monk,temple                  bronze,curd,tea                        flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?streamer*2,?fruit*3,?fruit*3
+  nunnery          1 monk,temple                  curd,veg,tea                           flesh,fish,silk,arms,wine,offal,fur      ?streamer*2,?fruit*3
+  shrine           2 daoist,temple                bronze,steeped                         flesh,fish,arms,offal,fur                ?streamer*2,?fruit*3,?wine.steeped*3
   sect             2 daoist                       steel                                  offal                                    ?weapon*4,?weapon*4
-  cult             1 poor,temple                  black                                  -                                        ?streamer*2,?cauldron,?bronzedrum
+  cult             1 poor,temple                  black                                  -                                        ?streamer*2,?cauldron
   academy          2 scholar,man                  white,tea                              arms,offal                               -
-  fortress         1 soldier,man,inn              arms,ration                            silk                                     ?arms*4,?arms*4,?arms*3,?brazier,?banner*2
-  camp             1 poor,camp,man                roast                                  silk                                     ?arms*4,?arms*3,?meat.roast*2,?brazier
+  fortress         1 soldier,man,inn              arms,ration                            silk                                     ?arms*4,?arms*4,?arms*3,?arms*3
+  camp             1 poor,camp,man                roast                                  silk                                     ?arms*4,?arms*3,?meat.roast*2,柴*2
   waterfort        1 boat,camp,man                fish                                   silk                                     ?arms*3,?net*3,?rope*3
   mine             0 poor,man                     iron,copper                            silk                                     ?slag*4,?fuel*4,?ingot*3,timber*4,?tool.hammer*2,?basket*2
   mill             1 farm,man,river               flour,grain                            -                                        ?sack*3,?paddy*3,?ox
@@ -1103,11 +1103,11 @@ const LIFE_ = `
   battlefield      1 soldier,man                  arms                                   -                                        -
   duel             1 man,inn                      arms                                   -                                        -
   ruins            1 man                          -                                      -                                        ?crock*2,?crock*2
-  tombs            3 old                          bronze                                 -                                        ?fruit*2,?wine*2,?fruit*2
-  altar            3 temple,official              bronze,malted                          -                                        ?fruit*3,?wine.malted*2,?meat.roast*2
+  tombs            3 old                          bronze                                 -                                        ?fruit*3,?wine*3,?cake*2
+  altar            3 temple,official              bronze,malted                          -                                        ?fruit*3,?cooked*3
   steles           2 scholar                      -                                      -                                        -
-  pagodas          2 monk,temple                  -                                      flesh                                    ?fruit*3,?fruit*2,?streamer*2
-  grotto           2 monk,temple                  bronze                                 flesh                                    ?fruit*2,?fruit*2,?streamer*2
+  pagodas          2 monk,temple                  -                                      flesh                                    ?fruit*3,?fruit*3,?streamer*2
+  grotto           2 monk,temple                  bronze                                 flesh                                    ?fruit*3,?fruit*3,?streamer*2
   cave             0 man,poor                     -                                      -                                        -
   // What a village lives by.
   silk-village     1 -                            silk,worm,cocoon                       -                                        ?basket*3

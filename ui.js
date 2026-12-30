@@ -64,7 +64,7 @@ function provenance({ lot, condition, who }) {
       path.push(...words(a.verb, 'deed'));
     }
     const e = lexicon[a.word];
-    path.push(...words(a.word, 'gear', e && noun(a.word, e.pinyin, e.en)), ' ');
+    path.push(...words(a.word, 'gear', e && noun(a.word, e.pinyin, e.en)), a.inputs ? ' ' : ` (${address(a.at).join(',')}) `);
   }
   show(lot);
   const [x, y] = address(lot.at), here = world.place(x, y)[0];

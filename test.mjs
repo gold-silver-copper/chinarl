@@ -485,10 +485,20 @@ test('walk the trades', () => {
         const { on, is } = read(at);
         assert.ok([on?.zh, is.zh].some(c => G.LEDGER.rules.yields[word].includes(c)), `${word} at ${at}`);
       }
-      for (const { at, do: verb } of history.steps) {
+      const material = history.materials.map(m => m.word);
+      for (const { at, do: verb, in: used, out } of history.steps) {
+        assert.ok(G.LEDGER.rules.steps[verb].makes.some(r => r.out === out && String(r.in) === String(used)), `${used} ${verb} ${out}`);
+        for (const word of used) {
+          const n = material.indexOf(word);
+          assert.notEqual(n, -1, word);
+          material.splice(n, 1);
+        }
+        material.push(out);
         const { on, is } = read(at);
         assert.ok([on?.zh, is.zh].some(c => G.LEDGER.rules.steps[verb].at.includes(c)), `${verb} at ${at}`);
       }
+      assert.deepEqual(material, [t.word]);
+      if (read(t.at).house) assert.ok(history.owner);
       for (const { path } of history.routes) for (const [j, [x, y]] of path.entries()) {
         if (!j) continue;
         const [u, v] = path[j - 1];
@@ -501,9 +511,19 @@ test('walk the trades', () => {
     }
     console.log(w.seed, 'made', ...Object.entries(domains).map(([d, set]) => `${d}: ${set.size}`));
     for (const d of ['metal', 'food', 'cloth']) assert.ok(domains[d]?.size > 30, d);
-    for (const s of w.places.sites.filter(s => s.trade || ['tombs', 'monastery', 'fair', 'mine'].includes(s.kind))) {
+    const seen = w.joined(w.me.x, w.me.y);
+    for (const s of G.LEDGER.places(w)) {
+      const [x, y] = s.gate;
+      assert.ok(seen[y * G.WIDE + x], `${w.seed} ${s.name}: ${s.gate}`);
+    }
+    for (const s of w.places.sites.filter(s => ['silk', 'fishing', 'herding', 'iron'].includes(s.trade) || s.under && s.kind === 'tombs')) {
       const part = things.filter(t => w.history.has(t.id) && w.site(...t.at) === s);
       console.log(w.seed, s.zh, s.trade ?? s.kind, s.gate.join(','), [...new Set(part.map(t => t.word))].join(' '));
+      const sample = part.sort((a, b) => G.LEDGER.trace(w, b.id).steps.length - G.LEDGER.trace(w, a.id).steps.length)[0];
+      if (sample) {
+        const story = G.LEDGER.trace(w, sample.id);
+        console.log('   ', sample.word, sample.at.join(','), story.condition, story.materials.map(m => `${m.word}@${m.at}`).join(' + '), story.steps.map(t => t.out).join(' > '));
+      }
     }
   }
 });

@@ -49,7 +49,12 @@ for (const [action, stations, need, ...outputs] of rows(WORK)) {
   const choices = need.split('+').reduce((list, input) => list.flatMap(prev => input.split('/').map(w => [...prev, w])), [[]]);
   for (const out of outputs.flatMap(o => [o, ...families[o] ?? []])) {
     goods[out] ??= display(out);
-    for (const input of choices) step.makes.push({ in: input, out });
+  }
+  for (const input of choices) for (const head of outputs) {
+    // 麻 in these relations is stripped from a hemp plant, never flax.
+    const first = input[0] === '麻' ? { fibre: 'hemp' } : lexicon[input[0]]?.properties;
+    const out = nameOf(head, { ...first, ...lexicon[head].properties });
+    step.makes.push({ in: input, out });
   }
   relations.push({ local, verb, stations, choices, outputs, uses });
 }
@@ -119,7 +124,9 @@ function livelihood(w) {
   const add = (table, k, a) => (table[k] ??= []).push(a);
   const spot = (i, lot, who, condition) => {
     thing[i] = goods[lot.word].n;
-    history.set(i, { lot, who, condition });
+    const p = lot.properties, thread = lot.inputs.find(a => a.properties?.dye);
+    const color = dyes[thread?.properties.dye] ?? dyes[p.dye] ?? SHADES[hue[p.fibre ?? p.alloy ?? p.metal]] ?? goods[lot.word].color;
+    history.set(i, { lot, who, condition, color });
   };
   for (let i = 0; i < thing.length; i++) {
     const t = w.thingAt(i);
@@ -142,6 +149,8 @@ function livelihood(w) {
   }
   const root = indexOfTile(sites[0].gate), back = w.carriage = transport(w, root);
   const access = i => (i === root || back[i] >= 0) && !places.links.has(i);
+  const herds = {};
+  for (const a of w.actors) if (WHO[a.who].herd) add(herds, WHO[a.who].glyph, indexOfTile(a.home));
   const material = (i, word) => add(origins, word, { at: i, word, properties: lexicon[word]?.properties });
   const byLetter = {};
   for (const [word, chars] of Object.entries(SOURCES)) for (const c of chars) add(byLetter, c, word);
@@ -153,6 +162,7 @@ function livelihood(w) {
     if (t?.word) material(i, t.word);
     // Don't take a legend painted on another thing for a source.
     if (byLetter[ch] && !t?.word) for (const word of byLetter[ch]) {
+      if ('槽栏'.includes(ch) && !herds[word]?.some(at => distance(i, at) < 10)) continue;
       if (word === '卤水' && g.key !== 'saltpan') continue;
       if (word === '鱼' && w.land.toWater[i] > 10 && w.land.toSea[i] > 10) continue;
       material(i, word);
@@ -163,7 +173,11 @@ function livelihood(w) {
   // Rooms are all-different cells, with a capacity. Workshops reserve
   // their tools first. Open courts can host a trade too, even in a yurt
   // village without a dedicated building.
-  const rooms = [], seen = new Set();
+  const rooms = [], seen = new Set(), atHome = {};
+  for (const a of w.actors) {
+    const id = house[indexOfTile(a.home)];
+    if (id && WHO[a.who].person) atHome[id] ??= WHO[a.who].zh;
+  }
   function room(s, id, area) {
     const { x, y, w: width, h } = area, kind = id ? area.kind : s.kind;
     const center = (y + (h >> 1)) * WIDE + x + (width >> 1), free = [], fixed = [];
@@ -176,11 +190,11 @@ function livelihood(w) {
     if (!free.length && !fixed.length) return;
     const order = i => chance(seed, 106, i) + (id ? 0 : distance(i, center) * 0.08);
     free.sort((a, b) => order(a) - order(b));
-    const plant = [...(equipment[kind] ?? []), ...(!id ? equipment[s.trade] ?? [] : [])];
+    const plant = [...new Set([...(equipment[kind] ?? []), ...(!id ? equipment[s.trade] ?? [] : [])])];
     const n = id ? Math.min(8, Math.ceil(free.length * 0.42)) : kind === 'capital' ? 26 : kind === 'cave' ? 0 : 5 + hash(seed, 108, center) % 7;
-    const cells = [...fixed, ...free.slice(0, n + plant.length)];
+    const cells = [...free.slice(0, plant.length), ...fixed, ...free.slice(plant.length, n + plant.length)];
     for (const i of cells) seen.add(i);
-    rooms.push({ s, kind, center, cells, plant, id });
+    rooms.push({ s, kind, center, cells, plant, id, who: atHome[id] ?? s.zh });
   }
   houses.forEach((h, id) => { if (h) room(w.site(h.x, h.y) ?? h, id, h); });
   for (const s of sites) room(s, 0, s);
@@ -201,7 +215,7 @@ function livelihood(w) {
     for (const a of origins[input] ?? []) {
       const i = a.at, ch = w.thingAt(i)?.zh ?? w.groundAt(i).zh;
       if (!r.stations.includes(ch)) continue;
-      const region = (Math.floor(i / WIDE) >> 4) * WIDE + (i % WIDE >> 4);
+      const region = (Math.floor(i / WIDE) >> 5) * WIDE + (i % WIDE >> 5);
       const key = input + r.verb + region;
       if (local.has(key)) continue;
       local.add(key);
@@ -212,7 +226,7 @@ function livelihood(w) {
     const i = room.cells[0];
     if (i === undefined) return;
     const lot = nearestWork(lots[word], i);
-    spot(i, lot, room.s.zh, 'in use');
+    spot(i, lot, room.who, 'in use');
     room.cells.shift();
     add(stations, goods[word].zh, i);
   }
@@ -228,24 +242,27 @@ function livelihood(w) {
   // Eliminate inputs in process order. For each alternative keep its
   // lowest transport cost witness at each compatible station. A recycling
   // edge only sees the previous generation, never itself.
-  const pass = r => {
-    if (r.local) return;
-    for (const choice of r.choices) {
+  let pending = relations.filter(r => !r.local).flatMap(r => r.choices.map(choice => ({ r, choice })));
+  for (let sweep = 0; sweep < 5; sweep++) {
+    const wait = [];
+    for (const edge of pending) {
+      const { r, choice } = edge;
       const pools = choice.map(k => lots[k] ?? origins[k]);
-      if (!pools.every(Boolean)) continue;
+      if (!pools.every(Boolean) || ![...r.stations].some(ch => stations[ch])) {
+        wait.push(edge);
+        continue;
+      }
       for (const ch of r.stations) for (const i of stations[ch] ?? []) {
         const parts = pools.map(pool => nearestWork(pool, i));
-        if (!parts.every(Boolean)) continue;
         for (const out of r.outputs) bind(r, out, i, parts);
       }
+      for (const word of r.outputs) if (needed.has(word) && lots[word]) {
+        for (const room of needed.get(word)) install(room, word);
+        needed.delete(word);
+      }
     }
-  };
-  for (const r of relations) {
-    pass(r);
-    for (const word of r.outputs) if (needed.has(word) && lots[word]) {
-      for (const room of needed.get(word)) install(room, word);
-      needed.delete(word);
-    }
+    if (pending.length === wait.length) break;
+    pending = wait;
   }
   furnish(w, rooms, lots, demand, spot);
 }
@@ -255,8 +272,9 @@ function livelihood(w) {
 // and shared materials, colour and provenance pull the group together.
 function furnish(w, rooms, lots, demand, spot) {
   const { seed } = w, stock = Object.values(lots), districts = new Map();
+  const byWard = new Map();
   const season = hash(seed, 111, 0) % 2 ? 'summer' : 'winter';
-  for (const { s, kind, id, center, cells } of rooms) {
+  for (const { s, kind, id, center, cells, who } of rooms) {
     if (!cells.length) continue;
     const power = [s.kind, s.trade, id && kind], debt = {}, district = districts.get(s) ?? {};
     districts.set(s, district);
@@ -273,8 +291,13 @@ function furnish(w, rooms, lots, demand, spot) {
     const market = ['capital', 'town', 'fair', 'harbour'].includes(s.kind);
     const focus = new Set(cells.map(i => demand.get(i)).filter(Boolean));
     const candidates = [];
-    for (const pool of stock) {
-      const a = nearestWork(pool, center), { tags, word, at, properties: p } = a;
+    // Neighbours use the same suppliers unless this is a workshop.
+    const ward = (center % WIDE >> 4) + WIDE * (Math.floor(center / WIDE) >> 4);
+    if (!byWard.has(ward)) byWard.set(ward, stock.map(pool => nearestWork(pool, center)));
+    const near = byWard.get(ward);
+    for (let j = 0; j < near.length; j++) {
+      const a = id && equipment[kind] && distance(near[j].at, center) < 40 ? nearestWork(stock[j], center) : near[j];
+      const { tags, word, at, properties: p } = a;
       if (tags.some(t => debt['!' + t])) continue;
       if (left && tags.includes('food') && !p.keeping) continue;
       if (tags.includes(climate === 'summer' ? 'winter' : 'summer')) continue;
@@ -312,7 +335,7 @@ function furnish(w, rooms, lots, demand, spot) {
       const condition = s.kind === 'tombs' ? 'buried' : left ? (hash(seed, 114, i) % 2 ? 'lost' : 'broken')
         : p.finish === 'patched' ? 'mended' : p.form === 'scrap' || p.form === 'rust' ? 'broken'
         : id && ['tool', 'garment', 'footwear', 'bedding', 'armour', 'weapon'].includes(p.form) ? 'worn' : 'new';
-      spot(i, a, !left || id ? s.zh : null, condition);
+      spot(i, a, !left || id ? who : null, condition);
     }
   }
 }

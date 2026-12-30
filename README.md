@@ -17,6 +17,8 @@ It begins by showing you the land. Tap 玩, or press any arrow, to walk in it. A
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 
+A single character can hide a long history. Look at a robe to see its whole name, the fibre, who worked it and where to find the loom. The little words in its history can be looked up too. Try comparing the clothes in a temple with the ones under a palace roof.
+
 ## Words that are not ours
 
 Whatever the game says that is worth saying, somebody said first. When you come to a lotus pond it is 杨万里 who speaks, at the salt works it is 天工开物, and a farmer you pass quotes a Tang poem about farmers. None of that Chinese is written in the code:
@@ -41,7 +43,9 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 
 | File | |
 |---|---|
-| `catalogue.js` | everything there is, a line each: what it is called, how it looks, what it is like, where it is found |
+| `catalogue.js` | the terrain, creatures, plants and buildings, a line each: what it is called, how it looks, what it is like, where it is found |
+| `senses.js`, `relations.js` | attested words, materials, processes, needs and customs |
+| `work.js` | solves the constraints of each workshop and household, keeping the evidence of how its things were made |
 | `words.js` | the sentences, in both languages from one meaning |
 | `dictionary.js`, `cedict.js` | every other word: CC-CEDICT, in simplified characters |
 | `land.js` | heights, rain, rivers and climate, and what grows |
@@ -62,5 +66,7 @@ Every world is new: mountains in the west, the sea in the east and south, and ri
 `node --test` checks the rules. `index.html#8` is world 8, and `index.html#8@3` its third sight, still. The tag [`bake-off`](https://github.com/gold-silver-copper/chinarl/tree/bake-off) has the ten art directions this one was chosen from.
 
 ## Licences
+
+The selected senses in `senses.js` are drawn from the shared ChinaRL words evidence, including CC-CEDICT and Wiktionary contributors ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). See [source notes](tools/lexicon/SOURCES.md). `relations.js` adapts the processes evidence and general craft knowledge into game constraints, not historical recipes.
 
 The code is under MIT or Apache-2.0, as you like. `cedict.js` is [CC-CEDICT](https://cc-cedict.org), CC BY-SA 4.0. `library.js` is made from [chinese-poetry](https://github.com/chinese-poetry/chinese-poetry) and [Classical-Modern](https://github.com/NiuTrans/Classical-Modern), both MIT; the works in it belong to everyone. The typefaces are cut from [GNU Unifont](https://unifoundry.com/unifont/) and [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font), SIL Open Font License 1.1 (`fonts/OFL.txt`).

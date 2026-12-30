@@ -37,6 +37,13 @@ const mixed = (a, b, t) => [16, 8, 0].reduce((c, at) => c | lerp(a >> at & 255, 
 // A colour a little lighter or darker.
 const tinted = (hex, by) => by ? [16, 8, 0].reduce((c, at) => c | clamp((hex >> at & 255) * (1 + by), 0, 255) << at, 0) : hex;
 
+function patina({ condition, color }) {
+  if (condition === 'broken') return mixed(color, 0xb86038, 0.68);
+  if (condition === 'lost' || condition === 'buried') return mixed(color, 0x80b4aa, 0.5);
+  if (condition === 'worn') return mixed(color, 0xc0aca0, 0.35);
+  return color;
+}
+
 class Scene {
   constructor(glyphs) {
     this.glyphs = glyphs;
@@ -137,7 +144,8 @@ class Scene {
       let canopy = what?.tree ? 1.5 : 0;
       if (!bare && open) for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++) if ((d || e) && world.thingAt(i + d * WIDE + e)?.tree) canopy++;
       const back = tinted(green ?? bg, patch - Math.min(canopy, 6) * 0.055 - (what && !what.tree ? (is.soft ? 0.08 : 0.34) : 0));
-      const front = what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length]
+      const craft = what?.word && world.history.get(i);
+      const front = craft ? legible(patina(craft), back) : what?.dyed ? LOOK.dyes[(x * 3 + (y >> 1)) % LOOK.dyes.length]
         : what?.tree ? tinted(what.color, ((h >>> 8) % 5 - 2) * 0.075)
         : what ? legible(what.color, back)
         : tinted(frost ? 0xb8d0e8 : green ? mixed(green, 0xc8e890, 0.17) : ground === 'finial' ? is.colors[1] : plain, patch);

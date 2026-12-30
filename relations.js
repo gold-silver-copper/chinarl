@@ -8,22 +8,19 @@ wheat 小麦 rice 稻谷 millet 小米 greens 白菜 beans 黄豆 melon 甜瓜 s
 ginger 生姜 笋 竹笋 mushroom 蘑菇 苓 茯苓 蘑 蘑菇
 chestnut 栗子 persimmon 柿子 jujube 枣子 pear 梨子 apricot 杏子 peach 桃子 plum 梅子 cherry 樱桃 tangerine 橘子 pomelo 柚子 lychee 荔枝 banana 甘蕉 coconut 椰子 榛 榛子 李 李子 楂 山楂 榴 石榴 枇 枇杷 柑 柑子 橙 橙子 橄 橄榄 槟 槟榔`;
 
-// In addition to the crop itself, what can be taken at a visible feature.
-// Timber, rock and clay are the materials of the workshops themselves.
+// Additional garden crops, by temperature range.
 const FIELDS = `
 0 48 青稞 大麦 黑豆 赤小豆
 12 69 芝麻 菜籽 绿豆 黄瓜 红花
 40 96 甘蔗 菘蓝 草棉
 54 96 糯米
 `;
+// What can be taken at a visible feature.
 const SOURCES = {
   木: '松杉杨桦材榆桩', 石: '磐石', 泥: '泥', 竹: '竹', 卤水: '盐', 蜂蜜: '蜜',
   鱼: '船篓筌', 鸡: '窝', 羊: '栏槽', 牛: '栏槽', 猪: '栏槽', 鹿: '犄',
 };
 
-// Relations adapted from processes.tsv. Verb, visible station(s),
-// inputs (+ together, / alternatives), attainable forms, uses. Small
-// operations at source use the feature itself as the work site.
 // Names that differ only by a testable axis. Other shapes already have
 // a single attested name. Specific readings win over the bare head.
 const FAMILIES = `
@@ -34,6 +31,9 @@ const FAMILIES = `
 裙 罗裙
 粥 米粥
 `;
+// Relations adapted from processes.tsv. Verb, visible station(s),
+// inputs (+ together, / alternatives), attainable forms, uses. An @
+// marks work done at the source, not at a separate station.
 const WORK = `
 @造 松杉杨桦材榆桩 木 织机 腰机 花机 纺车 缫车 风箱 案板 榨 梭 连枷 扇车 擀面杖 模子
 @编 竹 竹 蒸笼 簸箕 蚕箔 筛子
@@ -141,7 +141,7 @@ const WORK = `
 发酵 瓮缸 白菜/芥菜+海盐/岩盐 酸菜
 腌 酱 黄瓜+豆酱 酱瓜
 晒 案簸 白菜/芥菜/萝卜 干菜
-晒 案簸 竹笋 笋干
+晒干 案簸 竹笋 笋干
 切 案 生姜 姜丝
 切 案 葱 葱花
 捣 臼 蒜 蒜泥
@@ -174,7 +174,7 @@ const WORK = `
 锻 砧锤 熟铁 锄头 耙 铁锹 :farm
 锻 砧锤 熟铁 马镫 马衔 :ride
 敲打 砧 熟铁 铁线
-切 锤砧 铁线 铁针 针 绣针 鱼钩
+切 锤砧 铁线 铁针 绣针 鱼钩
 编 砧 铁线 锁子甲
 锻 砧锤 钢/百炼钢 剪刀 菜刀 镰刀 柴刀 剃刀 镊子 火镰 :edge
 锻 砧锤 钢/百炼钢 剑 钢刀 腰刀 朴刀 匕首 枪 矛 戟 钺 箭镞 锏
@@ -210,10 +210,10 @@ const WORK = `
 磨 臼 金箔 泥金
 // Fibres and colour
 @摘 桑 桑树 桑叶 桑椹
-养 蚕箔 桑叶 蚕 蚕茧 蚕沙
+养 箔 桑叶 蚕 蚕茧 蚕沙
 缫 缫 蚕茧 生丝 蚕蛹
 制 缫 蚕茧 丝绵
-纺 纺 丝绵 绵绸
+纺织 织 丝绵 绵绸
 绕 缫纺 生丝 线 络丝 琴弦
 绕 纺 金箔+丝线 金线
 洗 缫染 生丝+草木灰 熟丝
@@ -316,7 +316,7 @@ pawnshop jeweller goldsmith bower brothel : ornament mirror dear
 instruments musichall theatre : music embroidered silk fan
 scholar academy steles library school study garden hermitage : writing painting fan silk kerchief
 observatory starroom : instrument state
-paper printer : writing fibre ink rope
+paper printer : writing fibre rope
 pottery chinashop : vessel mould hearth
 healing healer apothecary : spice powder root fruit
 tea teahill teahouse : snack sweet fruit cake

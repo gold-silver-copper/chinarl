@@ -414,9 +414,10 @@ class Lives {
   }
 
   // What the builders wished for (build.js: pile): all of a kind, or a set of
-  // different things. What is by nothing in particular is by its wall.
+  // different things. What is by nothing in particular is by its wall. (Where a
+  // house was built since, the wish is off.)
   grant({ tiles, goal, by, set }) {
-    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i]);
+    const { world } = this, all = tiles.map(([x, y]) => y * WIDE + x).filter(i => this.been[i] && !world.thing[i] && (!by || world.house[i] === world.house[by[1] * WIDE + by[0]]));
     if (!all.length) return;
     const spot = this.spotAt(...tiles[0]), had = set ? spot.laid ??= new Map() : new Map(), who = this.who(spot, null), condition = { tombs: 'old', battlefield: 'broken' }[spot.site.kind] ?? 'new';
     let one = this.choose(goal, who, spot, null, had, 40);

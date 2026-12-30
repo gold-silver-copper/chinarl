@@ -42,7 +42,7 @@ const RESTS_ = `
   wine                                              table,store,altar,shelf,hearth    stall,pavilion,^grave,^stele,^censer,fire,brewery,inn
   tea                                               table,shelf,work,altar,store,hearth stall,roastery,teahouse
   fruit,nut,cake                                    table,altar,shelf,hearth,store,work stall,^censer,^buddha,^pagoda,^grave,^stele,pavilion,筐,tithe,barn,home,brewery
-  cooked,ration,curd,dairy,butter,egg,fish.raw      hearth,table,work,shelf,store,rack,altar,bed stall,^censer,fire,inn
+  cooked,ration,curd,dairy,butter,egg,fish.raw      hearth,table,work,shelf,store,rack,altar stall,^censer,fire,inn
   meat,offal,fat,fish,shrimp                        work,hearth,store,shelf,table     fishhouse,driedfish,net,butcher,cabin,boat
   salt,brine                                        store,hearth,work,shelf,table     saltern,warehouse,boat
   milk,fleece                                       store,hearth,work,shelf            fold,byre,barn

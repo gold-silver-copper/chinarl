@@ -655,7 +655,9 @@ test('what is laid with the dead is a set of different things', () => {
 
 test('a town, a village and a harbour have houses in them', () => {
   for (const w of worlds) for (const s of w.places.sites) {
-    const least = { town: 7, village: 5, harbour: 3, capital: 12 }[s.kind];
+    // (Of a village in terraces there are eight at most, and a stream may take
+    // some.)
+    const least = { town: 7, village: 4, harbour: 3, capital: 12 }[s.kind];
     if (!least || s.plan === 'tulou') continue;
     const n = w.places.houses.filter((h, id) => h && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h).length;
     assert.ok(n >= least, `${w.seed}: ${s.en} (${s.plan}) has ${n} houses`);

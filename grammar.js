@@ -19,7 +19,7 @@ function pattern(text) {
 }
 
 const RULES = rows(WORKS_).flatMap(([verb, done, at, needs, makes, art]) => (needs.includes('+') ? [needs] : needs.split('/')).map(need => ({
-  do: verb, done: spaced(done), art: +art,
+  do: verb, done: spaced(done), art: parseInt(art), homed: art.endsWith('*'),  // (at home in one country)
   at: at === '=' ? null : at.split(','),  // (null: it is made where it stands)
   needs: need.split('+').map(pattern),
   makes: makes.split('/').map(out => {

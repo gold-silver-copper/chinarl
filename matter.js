@@ -198,7 +198,8 @@ const SOURCES_ = `
 // Verb, how it is said when done, the tools it is done at (`=`: it is done
 // where the thing stands), what it is done to (all that is joined by `+`; `^`
 // hands down what it is), what comes of it (`/`: any of them; `-` is true no
-// more), and how great an art it is: 0 anybody's, 3 a secret of few. A tag with
+// more), and how great an art it is: 0 anybody's, 2 known in some countries, `2*`
+// in one alone, 3 a secret of few and 4 of one. A tag with
 // `~` is whom it is for, or when.
 const WORKS_ = `
   // Silk.
@@ -544,13 +545,13 @@ const WORKS_ = `
   调     stirred       jar        clay.!porcelain+veg.fern.!done           glaze.ash                                                         1
   调     stirred       jar        clay.porcelain+wrap                      glaze.white                                                       1
   调     stirred       jar        clay.porcelain+veg.fern.!done            glaze.celadon                                                     1
-  烧     fired         kiln       blank.porcelain+glaze.celadon            chinaware.celadon/crock.bowl.celadon/crock.plate.celadon/crock.vase.celadon/crock.bottle.celadon/crock.teabowl.celadon/crock.phial.~monk 2
-  烧     fired         kiln       blank.porcelain+glaze.white              chinaware.whiteware/crock.bowl.whiteware/crock.plate.whiteware/crock.vase.whiteware/crock.bottle.whiteware/crock.teabowl.whiteware/crock.powderbox.~woman/crock.waterpot.~scholar 2
-  烧     fired         kiln       blank.porcelain+glaze.white+pigment      chinaware.bluewhite/crock.bowl.bluewhite/crock.plate.bluewhite/crock.vase.bluewhite/crock.bottle.bluewhite/crock.teabowl.bluewhite 2
-  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.iron      chinaware.jian/crock.bowl.jian/crock.teabowl.jian/crock.vase.jian 2
-  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.copper    chinaware.jun/crock.bowl.jun/crock.vase.jun/crock.flowerpot.jun   2
+  烧     fired         kiln       blank.porcelain+glaze.celadon            chinaware.celadon/crock.bowl.celadon/crock.plate.celadon/crock.vase.celadon/crock.bottle.celadon/crock.teabowl.celadon/crock.phial.~monk 2*
+  烧     fired         kiln       blank.porcelain+glaze.white              chinaware.whiteware/crock.bowl.whiteware/crock.plate.whiteware/crock.vase.whiteware/crock.bottle.whiteware/crock.teabowl.whiteware/crock.powderbox.~woman/crock.waterpot.~scholar 2*
+  烧     fired         kiln       blank.porcelain+glaze.white+pigment.cobalt      chinaware.bluewhite/crock.bowl.bluewhite/crock.plate.bluewhite/crock.vase.bluewhite/crock.bottle.bluewhite/crock.teabowl.bluewhite 4
+  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.iron      chinaware.jian/crock.bowl.jian/crock.teabowl.jian/crock.vase.jian 2*
+  烧     fired         kiln       blank.!porcelain+glaze.ash+ore.copper    chinaware.jun/crock.bowl.jun/crock.vase.jun/crock.flowerpot.jun   2*
   烧     crackled_in_the_fire kiln blank.porcelain+glaze.celadon+glaze.ash chinaware.ge/crock.vase.ge/crock.plate.ge                         3
-  烧     fired         kiln       blank.porcelain+glaze.celadon+leafmetal.gold chinaware.ru.~court/crock.vase.ru.~court                      3
+  烧     fired         kiln       blank.porcelain+glaze.celadon chinaware.ru.~court/crock.vase.ru.~court                      3
   烧     burnt         kiln       wood                                     fuel                                                              1
   砌     built         =          clay.!porcelain                          hearth/furnace/kiln/kang                                                    0
 `;
@@ -1638,7 +1639,7 @@ const LIFE_ = `
   stilts           1 boat,man,woman               fish                                   silk                                     ?net*3,?fish*3,?rope*2
   estate           3 man,woman,official,bride     silk,clear,aged                        -                                        柴*3
   fair             2 man,woman,child,inn          snack,sweet,ball                       -                                        -
-  kilns            1 man,woman                    crock,chinaware                        silk                                     ?chinaware*4,?chinaware*4,?crock.bowl*4,?crock.teabowl*3,?crock*4,?brick*4,柴*4
+  kilns            1 man,woman                    crock,chinaware                        silk                                     ?crock.bowl*4,?crock.teabowl*4,?crock*4,?brick*4,柴*4
   quarry           0 poor,man                     stone,iron                             silk                                     ?stone.stele*3,?stone.statue*2,?tool.chisel*2,?tool.hammer*2
   lotusfarm        1 farm,woman                   lotus                                  -                                        ?root.lotus*4,?nut.lotus*3,?basket*2
   garden           3 man,woman,scholar            silk,clear                             arms                                     ?wine*2,?fruit*2

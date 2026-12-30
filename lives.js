@@ -159,13 +159,23 @@ class Lives {
     // The rarest arts are each known to two houses at the most, far from where I begin,
     // and of those that do such work if any there does; an art that no country knows is
     // somebody's secret.
+    // An art that is at home in one country is known to all there whose work it is;
+    // such arts of one kind of work are shared out among the countries.
     this.masters = new Set();
+    const given = new Map();
     for (const rule of RULES) if (rule.at && rule.art > 1) {
       const all = rule.at.flatMap(key => found.get(key)), able = all.filter(shop => shop.home?.works.has(rule.do));
       const from = [able.filter(away), all.filter(away), able, all].find(list => list.length);
+      if (rule.homed && able.length) {
+        const load = r => given.get(`${rule.do} ${r}`) ?? 0, luck = r => chance(this.seed, 115, rule.n, Math.floor(r * 1e6));
+        const [land] = [...new Set(able.map(shop => shop.home.spot.region))].sort((a, b) => load(a) - load(b) || luck(a) - luck(b));
+        given.set(`${rule.do} ${land}`, load(land) + 1);
+        for (const shop of able) if (shop.home.spot.region === land) this.masters.add(`${rule.n} ${shop.i}`);
+        continue;
+      }
       if (!from || (rule.art === 2 && all.some(shop => this.knows(shop, rule)))) continue;
       const far = shop => Math.hypot(shop.x - this.outset.mx, shop.y - this.outset.my) * (0.7 + 0.3 * chance(this.seed, 113, rule.n, shop.i));
-      for (const shop of from.sort((a, b) => far(b) - far(a)).slice(0, rule.art > 2 ? 2 : 1)) this.masters.add(`${rule.n} ${shop.i}`);
+      for (const shop of from.sort((a, b) => far(b) - far(a)).slice(0, rule.art === 3 ? 2 : 1)) this.masters.add(`${rule.n} ${shop.i}`);
     }
   }
 
@@ -174,9 +184,9 @@ class Lives {
   // but of every kind of work each country knows two of the greater arts.
   knows(shop, rule) {
     if (rule.art < 2 || this.masters.has(`${rule.n} ${shop.i}`)) return true;
-    if (rule.art > 2 || !shop.home?.works.has(rule.do)) return false;
+    if (rule.art > 2 || rule.homed || !shop.home?.works.has(rule.do)) return false;
     const id = `${rule.do} ${shop.home.spot.region}`, luck = r => chance(this.seed, 114, r.n, Math.floor(shop.home.spot.region * 1e6));
-    if (!this.arts.has(id)) this.arts.set(id, RULES.filter(r => r.art === 2 && r.do === rule.do).sort((a, b) => luck(a) - luck(b)).filter((r, k) => k < 2 || luck(r) < 0.4));
+    if (!this.arts.has(id)) this.arts.set(id, RULES.filter(r => r.art === 2 && !r.homed && r.do === rule.do).sort((a, b) => luck(a) - luck(b)).filter((r, k) => k < 2 || luck(r) < 0.4));
     return this.arts.get(id).includes(rule);
   }
 
@@ -330,7 +340,7 @@ class Lives {
       // (What everybody needs is liked alike in every country; the rest is not.)
       const taste = type.tags.has('everyday') ? 1 : 9 ** (2 * chance(this.seed, 131, word.charCodeAt(0) * 7 + word.charCodeAt(1), Math.floor(spot.region * 1e6)) - 1);
       // (What is precious is carried far; and who knows a greater art lives by it.)
-      const much = taste * (made ? 3 ** Math.max(offer.way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / ((60 + 50 * who.wealth) * (1 + 0.7 * type.dear))) / (1 + shy * (had.get(word) ?? 0));
+      const much = taste * (made ? 3 ** Math.max(offer.way.rule.art - 1, 0) : 1) * Math.exp(-offer.far / ((60 + 50 * who.wealth) * (1 + 0.35 * type.dear))) / (1 + shy * (had.get(word) ?? 0));
       total += much;
       if (this.random() * total < much) best = { type, offer };
     }

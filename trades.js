@@ -152,7 +152,7 @@ const HOUSES = Object.fromEntries(rows(`
   silkhouse   tiles,thatch        -         -              -                           weaver,woman                       silkworm,silkworm,mat,=养*4,?basket
   reelery     tiles,thatch        -         -              -                           weaver                             缫车,stove,缫车,=缫*2,=练,=煮,?cocoon*2
   dyeworks    tiles,thatch        -         -              city                        dyer                               dye,dye,盆,dye,=染*4,=浸,=漂,=沤,?cloth.tabby.!dyed
-  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze,?chinaware*2
+  pottery     tiles,thatch        -         -              city,town,village           potter                             kiln,potwheel,clayware,clayware,jar,=拉,=烧*7,=捏,?glaze
   chinashop   tiles               porcelain -              city                        merchant                           shelf,table,porcelain,shelf,?chinaware*6,?crock.vase*2,?crock.plate,?crock.bowl,?crock.teabowl,?clayfigure
   brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
   teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?basket.whisk,?cake,?snack,?bread,?nut,?fruit
@@ -225,7 +225,7 @@ const HOUSES = Object.fromEntries(rows(`
   treasury    tiles               -         -              city                        卫,账                              chest,chest,+4,?ingot.gold*2,?ingot.silver*2,?jadeware*2,?pearl,?coin,?cloth.brocade*2
   tithe       thatch              -         -              village                     吏,佣                              granary,筐,?grain*2,?pulse,?cloth.plant,?sack
   minehouse   thatch              -         mine           -                           miner                              stove,bed,forge,=炼*3,?tool*2,?ration,?staple,?garment.coarse
-  court       tiles               -         -              -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?chinaware*2,?crock.vase,?jadeware*2,?courttablet,?ding,?cup,?tea.cake
+  court       tiles               -         -              -                           -                                  +4,~court,~king,~official,?garment.robe.~king,?garment*3,?jewel.~court,?curtain*2,?chinaware.ru,?chinaware,?crock.vase,?jadeware*2,?courttablet,?ding,?cup,?tea.cake
   worship     tiles               -         temple         -                           monk                               ~temple,?rosary,?music.woodfish,?scripture,?streamer,?crock.vase,?comfort,?fruit,?cake,?handbell,?tea
   elixirs     tiles               -         temple,alchemy -                           daoist                             ?talisman*2,?ding,?garment.robe.~daoist,?handbell,?elixir,?quicksilver
   command     tiles               -         weapons        -                           general                            ?armour,?weapon*2,?banner

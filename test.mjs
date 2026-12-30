@@ -727,3 +727,11 @@ test('great roads join the countries, with an inn near most borders', () => {
     }
   }
 });
+
+test('each of the great wares is fired in one country alone', () => {
+  for (const w of worlds) for (const tag of ['celadon', 'whiteware', 'jian', 'jun', 'bluewhite']) {
+    const lands = new Set();
+    for (const { lot } of w.lives.goods.values()) if (lot.type.tags.has(tag) && lot.rule) lands.add(w.lives.spotAt(lot.at % L.WIDE, Math.floor(lot.at / L.WIDE)).region);
+    assert.ok(lands.size <= 1, `${w.seed}: ${tag} is fired in ${lands.size}`);
+  }
+});

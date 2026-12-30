@@ -1,20 +1,19 @@
 {
- "ref": "main",
+ "ref": "925a7fb",
  "seeds": [
-  287009,
-  904390,
-  28293,
-  325264
+  436114,
+  411166,
+  398380,
+  121146,
+  536889,
+  815501,
+  69557,
+  864364
  ],
- "roll": 3,
- "domains": "cloth,metal,food",
- "extra": [
-  "judge/fakes/main.js",
-  "regions/strew.js",
-  "regions/lands.js"
- ],
+ "roll": 11,
+ "domains": "cloth,metal,food,drinks,ceramics,wood,paper,medicine,stone,hides,dyes",
  "evidence": {
-  "ref": "bakeoff-evidence-v2",
+  "ref": "bakeoff-evidence-v5",
   "path": "tools/evidence/words.tsv"
  }
 }

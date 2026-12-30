@@ -149,13 +149,23 @@ export function pull(map, good, checks, { shuffled }) {
   }
   const things = good.filter(t => far.has(t.word) && t.at[1] < deep && Number.isFinite(far.get(t.word)[map.at(t.at)]));
   if (things.length < 30) return null;
-  const leads = shuffled(things).slice(0, 1500).map(t => {
-    const way = far.get(t.word), mine = way[map.at(t.at)];
-    let lead = 0, n = 0;
-    for (const o of things) if (o !== t && Math.abs(o.at[0] - t.at[0]) <= ABOUT && Math.abs(o.at[1] - t.at[1]) <= ABOUT) (n++, lead += Math.sign(way[map.at(o.at)] - mine));
-    return n ? lead / n : null;
-  }).filter(l => l !== null);
-  return leads.length < 30 ? null : mean(leads);
+  const some = shuffled(things).slice(0, 1500), most = new Map();
+  for (const t of things) most.set(t.word, Math.max(most.get(t.word) ?? 0, far.get(t.word)[map.at(t.at)]));
+  const trial = (about, capped) => {
+    const leads = some.map(t => {
+      const way = far.get(t.word), mine = way[map.at(t.at)];
+      let lead = 0, n = 0;
+      for (const o of things) {
+        const its = way[map.at(o.at)];
+        if (o !== t && Math.abs(o.at[0] - t.at[0]) <= about && Math.abs(o.at[1] - t.at[1]) <= about && !(capped && its > most.get(t.word))) (n++, lead += Math.sign(its - mine));
+      }
+      return n ? lead / n : null;
+    }).filter(l => l !== null);
+    return leads.length < 30 ? null : mean(leads);
+  };
+  const all = Object.fromEntries([40, 80, 150, 999].flatMap(r => [[r, trial(r, false)], [`${r}c`, trial(r, true)]]));
+  console.error('PULL', JSON.stringify(all));
+  return all['150c'];
 }
 
 export function shares(checks, coverage) {

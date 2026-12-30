@@ -16,7 +16,7 @@ export function facts(good, checks, places) {
   }
   for (const { n, word, kind } of by.values()) (what.push(`${word}|${n < 4 ? 'few' : n < 16 ? 'some' : 'many'}`), where.push(`${word}|${kind}`));
   // (A cause that the map denies is no cause.)
-  for (const [t, c] of checks) if (['verified', 'partly'].includes(c.status)) {
+  for (const [t, c] of checks) if ((c.made || c.carried) && ['verified', 'partly'].includes(c.status)) {
     const from = c.last?.at ?? t.at, far = Math.abs(from[0] - t.at[0]) + Math.abs(from[1] - t.at[1]);
     why.add(`${t.word}|${c.does}|${far < 4 ? 'here' : far < 40 ? 'near' : far < 120 ? 'far' : 'very far'}#${placeAt(places, ...t.at)?.id ?? 'wild'}`);
   }
@@ -32,9 +32,16 @@ function apart(a, b) {
   return 1 - 2 * both / (a.length + b.length);
 }
 
-function beyond(a, b, { shuffled }) {
+// Causes are dealt within each word: as many of a word are drawn from every
+// world, so only what is said of the word can differ.
+function beyond(a, b, { shuffled }, within) {
   if (!a.length || !b.length) return 0;
-  const all = [...a, ...b], chance = mean(Array.from({ length: 20 }, () => { const dealt = shuffled(all); return apart(dealt.slice(0, a.length), dealt.slice(a.length)); }));
+  const group = within ? t => t.split('|')[0] : () => '', mine = Map.groupBy(a, group), theirs = Map.groupBy(b, group), words = new Set([...mine.keys(), ...theirs.keys()]);
+  const chance = mean(Array.from({ length: 20 }, () => {
+    const left = [], right = [];
+    for (const w of words) { const n = mine.get(w)?.length ?? 0, dealt = shuffled([...mine.get(w) ?? [], ...theirs.get(w) ?? []]); (left.push(...dealt.slice(0, n)), right.push(...dealt.slice(n))); }
+    return apart(left, right);
+  }));
   return chance > 0.99 ? 0 : (apart(a, b) - chance) / (1 - chance);
 }
 
@@ -42,7 +49,7 @@ export function different(worlds, random) {
   const out = {};
   for (const part of ['what', 'where', 'why']) {
     // (Less than 0 is more alike than chance, as when every world has one of each.)
-    const pairs = worlds.map((a, i) => worlds.map((b, j) => i < j ? beyond(a.facts[part], b.facts[part], random) : 0));
+    const pairs = worlds.map((a, i) => worlds.map((b, j) => i < j ? beyond(a.facts[part], b.facts[part], random, part === 'why') : 0));
     out[part] = interval(worlds.length, some => some.length < 2 ? NaN : mean(some.flatMap((i, k) => some.slice(k + 1).map(j => pairs[i][j]))));
   }
   out.apart = averaged(worlds.map((a, i) => mean(worlds.filter((_, j) => j !== i).map(b => a.facts.what.length + b.facts.what.length ? apart(a.facts.what, b.facts.what) : 0))));

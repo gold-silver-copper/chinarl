@@ -273,11 +273,11 @@ class Making {
       for (const [verb, shop] of works ?? []) for (const recipe of WORKS.get(verb)) {
         if (recipe.named || MARKS.get(verb)[0] === '*') continue;
         const plan = this.make(recipe, shop);
-        if (plan) plans.push([(plan.cost + 40) * (0.2 + this.roll(6, shop + recipe.n)) * (recipe.left ? 0.4 : 1), plan]);
+        if (plan) plans.push([(plan.cost + 20) * (0.7 + 0.6 * this.roll(6, shop + recipe.n)) * (recipe.left ? 0.5 : 1), plan]);
       }
       // (A house sells what it has near at hand, not what it must send far for.)
       const [, wants, most] = HOUSEHOLD.get(h.kind) ?? [[], [], 0], least = Math.min(...plans.map(([, plan]) => plan.cost));
-      const wares = plans.filter(([, plan]) => plan.cost <= 2 * least + 60).sort((a, b) => a[0] - b[0]).slice(0, most);
+      const wares = plans.filter(([, plan]) => plan.cost <= 1.3 * least + 25).sort((a, b) => a[0] - b[0]).slice(0, most);
       for (const [, plan] of wares) this.keep(id, plan.word, plan, 'new');
       if (site?.trade) for (const [, plan] of wares) push(made, site, plan);
       // What its people want, in no order: a small house has not room for all.
@@ -355,8 +355,20 @@ class Making {
     for (let i = a; ; i = up[i]) { out.set(i, out.size); if (up[i] === i) break; }
     let meet = b;
     for (; !out.has(meet); meet = up[meet]) back.push(meet);
-    const tiles = [...[...out.keys()].slice(0, out.get(meet) + 1), ...back.reverse()];
-    const path = [], step = k => tiles[k + 1] - tiles[k], near = d => Math.abs(d) === 1 || Math.abs(d) === WIDE;
+    const near = d => Math.abs(d) === 1 || Math.abs(d) === WIDE, tiles = [], { links } = this.p;
+    // (A stair is climbed from its own foot: the way back up is not the way down.)
+    for (const i of [...[...out.keys()].slice(0, out.get(meet) + 1), ...back.reverse()]) {
+      const last = tiles.at(-1), lands = k => { const to = links.get(k); return to ? to[1] * WIDE + to[0] : -1; };
+      if (tiles.length && !near(i - last) && lands(last) !== i) for (const k of [last - WIDE, last + WIDE, last - 1, last + 1]) {
+        const to = lands(k);
+        if (to !== i && !near(to - i)) continue;
+        tiles.push(k);
+        if (to !== i) tiles.push(to);
+        break;
+      }
+      tiles.push(i);
+    }
+    const path = [], step = k => tiles[k + 1] - tiles[k];
     tiles.forEach((i, k) => {
       const first = k === 0, last = k === tiles.length - 1;
       if (first || last || step(k) !== step(k - 1) || !near(step(k)) || !near(step(k - 1))) path.push([i % WIDE, Math.floor(i / WIDE)]);

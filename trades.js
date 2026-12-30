@@ -114,7 +114,8 @@ function planting({ cold, dry, warm }, trade, random) {
 const HOUSES = Object.fromEntries(rows(`
   home        tiles,thatch,thatch -         kitchen,ladies -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse bed,table,stove,柜,椅,jar,枕,锅,chest,篮,bench,盆,杯
   manor       tiles               -         study,ladies   city*2                      scholar,woman,仆,婢,孕,娘          bed,screen,椅,瓶,毯,book,镜,柜,zither,扇
-  inn         tiles               wine      kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,wine,table,bench,wine,stove,bed
+  inn         tiles               酒肆      kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,wine,table,bench,wine,stove,bed
+  winehouse   tiles               酒楼      kitchen        city*2                      merchant,scholar,舞             table,wine,screen,table,wine,椅,琵
   smithy      tiles               hammer    -              city,village,town,fort      smith                              forge,anvil,hammer,charcoal,sword,plough
   shop        tiles               cloth     market         city*2,village              merchant,woman                     shelf,scales,cloth,table,teapot,bowl
   healer      tiles               medicine  -              city,village,fort           healer                             medicine,mortar,shelf,scales,bed,ginseng
@@ -131,8 +132,8 @@ const HOUSES = Object.fromEntries(rows(`
   dyeworks    tiles,thatch        -         -              city                        dyer                               dye,dye,dye,satin,satin
   pottery     tiles,thatch        -         -              -                           potter                             wheel,clayware,clayware,jar,pottery
   chinashop   tiles               porcelain -              city                        merchant                           porcelain,porcelain,pottery,bowl,table,porcelain
-  brewery     tiles,thatch        wine      cellar         city,town                   brewer                             vat,yeast,vat,wine,stove,vat
-  teahouse    tiles               tea       music          city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,teapot,bench,zither
+  brewery     tiles,thatch        酒坊      cellar         city,town                   brewer                             vat,yeast,vat,wine,stove,vat
+  teahouse    tiles               茶坊      music          city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,teapot,bench,zither
   roastery    tiles,thatch        -         -              -                           farmer                             stove,tea,stove,tea,creel
   papermill   tiles,thatch        -         -              -                           farmer                             pulp,pulp,paper,paper,stove
   inkshop     tiles               ink       -              city                        scholar                            ink,inkstone,writing_brush,paper,painting,table
@@ -182,7 +183,7 @@ const HOUSES = Object.fromEntries(rows(`
   cookhouse   tiles               -         kitchen        city,fort                   cook                               stove,锅,勺,bowl,篮,盘,杯
   starroom    tiles               -         -              -                           scholar,daoist                     仪,尺,book,painting,仪
   ancestors   tiles               -         temple         city,village,town           耆,elder                           censer,candle,incense,screen
-  cellar      tiles,thatch        -         cellar         city,village                brewer                             vat,jar
+  cellar      tiles,thatch        酒窖      cellar         city,village                brewer                             vat,jar
   grocer      tiles               果        market,kitchen city,village,town           贾,厮                              shelf,scales
   armourer    tiles               shield    weapons        city                        smith,卫                           shelf,forge
   saddler     tiles,thatch        saddle    tack           city,village,town           工,horse                           hide

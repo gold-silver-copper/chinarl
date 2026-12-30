@@ -8,7 +8,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, LEDGER, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, LEDGER, PAST, Tour, WIDE, DEEP, HIGH, WAYS, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -457,6 +457,37 @@ test('the tour shows many different places', () => {
   for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
   for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
   assert.ok(names.size >= 20, `${names.size} places`);
+});
+
+test('a drink is what the pack says it is, and is drunk where it belongs', () => {
+  const words = new Map(G.PAST.w.map(row => [row[0], row])), same = s => s.toLowerCase().replace(/[\s'’]/g, '');
+  assert.equal(words.size, G.PAST.w.length, 'a word is there twice');
+  for (const [word, pinyin, , domain] of G.PAST.w) if (domain === 'drinks' || domain === 'other') {
+    const found = G.Dictionary.find(word);
+    if (found.length) assert.ok(found.some(f => same(f.pinyin) === same(pinyin)), `${word} is ${found.map(f => f.pinyin)}`);
+  }
+  for (const [from, to, , , , source] of G.PAST.p) {
+    for (const word of [...from.split('|'), to]) assert.ok(words.has(word), word);
+    if (words.get(to)[3] === 'drinks') assert.ok(source, `${to} has no source`);
+  }
+  for (const [kinds, list] of G.PAST.use) {
+    for (const kind of kinds.split('|')) assert.ok(G.HOUSES[kind], kind);
+    for (const word of list.split('|')) assert.ok(G.PAST.p.some(p => p[1] === word), word);
+  }
+  const custom = kind => G.PAST.use.filter(([kinds]) => kinds.split('|').includes(kind)).flatMap(([, list]) => list.split('|'));
+  for (const w of worlds) {
+    let drinks = 0;
+    for (const { id, word, domain, properties } of G.LEDGER.things(w)) {
+      if (domain !== 'drinks') continue;
+      const { steps } = G.LEDGER.trace(w, id), kind = w.places.houses[w.house[id]]?.kind;
+      // An antique has no maker that anyone could name.
+      if (properties.age === 'antique') assert.ok(!steps, word);
+      if (!steps?.length) continue;
+      drinks++;
+      if (kind) assert.ok(custom(kind).includes(word), `${w.seed}: ${word} in a ${kind}`);
+    }
+    assert.ok(drinks > 30, `${w.seed} has ${drinks} drinks`);
+  }
 });
 
 test('what was made can be asked about, and the same seed tells it the same way', () => {

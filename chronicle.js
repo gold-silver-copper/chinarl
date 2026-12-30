@@ -1,6 +1,7 @@
 // Households work, trade, lose and bury. What the walker finds is what they left.
 
-const READ = {"乳": ["rǔ", "breast"], "作": ["zuō", "worker"], "像": ["xiàng", "to resemble"], "具": ["jù", "tool"], "养": ["yǎng", "to raise (animals)"], "冰": ["bīng", "ice"], "冶": ["yě", "to smelt"], "凝": ["níng", "to congeal"], "切": ["qiē", "to cut; to slice; to carve"], "刷": ["shuā", "a brush"], "剥": ["bāo", "to peel"], "劈": ["pī", "to hack"], "包": ["bāo", "to cover"], "卤": ["lǔ", "to stew in soy sauce and spices"], "叶": ["xié", "to be in harmony"], "器": ["qì", "device"], "团": ["tuán", "round"], "埚": ["guō", "crucible"], "塑": ["sù", "to model (a figure) in clay"], "填": ["tián", "to fill or stuff"], "头": ["tóu", "head"], "子": ["zǐ", "son"], "孵": ["fū", "breeding"], "室": ["shì", "room"], "山": ["shān", "mountain; hill"], "巴": ["Bā", "Ba, a state during the Zhou dynasty (in"], "干": ["gān", "dry"], "弓": ["gōng", "a bow (weapon)"], "弹": ["dàn", "crossball"], "打": ["dá", "(loanword) dozen"], "抽": ["chōu", "to draw out; to pull out from in between"], "拉": ["lā", "to pull"], "捻": ["niǎn", "to twirl (in the fingers)"], "揉": ["róu", "to knead"], "搅": ["jiǎo", "to disturb"], "撇": ["piē", "to cast away"], "晒": ["shài", "(of the sun) to shine on"], "晾": ["liàng", "to dry in the air"], "服": ["fú", "clothes"], "木": ["mù", "tree"], "条": ["tiáo", "strip"], "板": ["bǎn", "board"], "枷": ["jiā", "cangue (wooden collar like stocks used to"], "榨": ["zhà", "to press"], "模": ["mó", "to imitate"], "毡": ["zhān", "felt (fabric)"], "水": ["shuǐ", "water"], "汁": ["zhī", "juice"], "汲": ["jí", "to draw (water)"], "沙": ["shā", "granule"], "泥": ["ní", "mud"], "海": ["hǎi", "ocean"], "浸": ["jìn", "to immerse"], "淬": ["cuì", "dip into water"], "渣": ["zhā", "slag (in mining or smelting)"], "溶": ["róng", "to dissolve"], "滤": ["lǜ", "to strain"], "澄": ["chéng", "clear"], "灰": ["huī", "ash"], "炒": ["chǎo", "to sauté; to stir-fry"], "炼": ["liàn", "to refine; to smelt"], "烤": ["kǎo", "to roast; to grill; to broil; to bake; to toast"], "煎": ["jiān", "to pan fry"], "煮": ["zhǔ", "to cook"], "熏": ["xūn", "to smoke"], "熔": ["róng", "to smelt"], "熬": ["āo", "to simmer; to boil slowly"], "牛": ["niú", "ox"], "砂": ["shā", "sand"], "破": ["pò", "broken"], "碓": ["duì", "pestle"], "称": ["chèn", "to fit; to match; to suit"], "筋": ["jīn", "muscle"], "筘": ["kòu", "(a measure of width of cloth)"], "箔": ["bó", "plaited matting (of rushes, bamboo etc)"], "籽": ["zǐ", "seed (of a plant)"], "粉": ["fěn", "powder"], "糊": ["hū", "to smear; to daub; to cover (a surface with sth"], "糒": ["bèi", "food for a journey"], "絮": ["xù", "cotton wadding"], "练": ["liàn", "to practice"], "织": ["zhī", "to weave"], "绵": ["mián", "silk floss"], "综": ["zèng", "heddle"], "绿": ["lù", "used in names"], "编": ["biān", "to weave"], "缝": ["féng", "to sew"], "缬": ["xié", "knot"], "罗": ["luó", "gauze"], "肠": ["cháng", "intestines"], "胶": ["jiāo", "glue; gum"], "脂": ["zhī", "fat"], "腐": ["fǔ", "decay"], "腿": ["tuǐ", "leg"], "舂": ["chōng", "to pound (grain etc) with a mortar and pestle"], "草": ["cǎo", "grass"], "菹": ["zū", "marshland"], "落": ["là", "to leave out"], "蒸": ["zhēng", "to evaporate"], "蔟": ["cù", "see 蚕蔟[can2 cu4]"], "藏": ["Zàng", "Tibetan ethnic group"], "虾": ["há", "used in 虾蟆[ha2 ma5]"], "蛹": ["yǒng", "pupa"], "蜡": ["là", "candle"], "衫": ["shān", "garment"], "袄": ["ǎo", "coat"], "褐": ["hè", "brown"], "褙": ["bèi", "paper or cloth pasted together"], "豉": ["chǐ", "salted fermented beans"], "车": ["chē", "car"], "轧": ["gá", "to crush together (in a crowd)"], "酥": ["sū", "flaky pastry"], "酵": ["jiào", "yeast; leaven"], "酿": ["niàng", "to ferment"], "醐": ["hú", "used in 醍醐[ti2 hu2]"], "采": ["cǎi", "to pick"], "钢": ["gāng", "steel"], "铆": ["mǎo", "to fasten with a rivet; to rivet"], "铧": ["huá", "plowshare"], "铸": ["zhù", "to cast or found metals"], "锉": ["cuò", "(literary) to fracture (a bone)"], "锦": ["jǐn", "brocade"], "锭": ["dìng", "(weaving) spindle"], "锻": ["duàn", "to forge"], "镴": ["là", "solder"], "霜": ["shuāng", "frost"], "靛": ["diàn", "indigo pigment"], "饦": ["tuō", "used in 馎饦[bo2 tuo1]"], "饨": ["tún", "used in 馄饨[hun2 tun5]"], "鱼": ["yú", "fish"], "鲊": ["zhǎ", "salted fish"]};
+const READ = {"乳": ["rǔ", "breast"], "作": ["zuō", "worker"], "像": ["xiàng", "to resemble"], "具": ["jù", "tool"], "养": ["yǎng", "to raise (animals)"], "冰": ["bīng", "ice"], "冶": ["yě", "to smelt"], "凝": ["níng", "to congeal"], "切": ["qiē", "to cut; to slice; to carve"], "刷": ["shuā", "a brush"], "剥": ["bāo", "to peel"], "劈": ["pī", "to hack"], "包": ["bāo", "to cover"], "卤": ["lǔ", "to stew in soy sauce and spices"], "叶": ["xié", "to be in harmony"], "器": ["qì", "device"], "团": ["tuán", "round"], "埚": ["guō", "crucible"], "塑": ["sù", "to model (a figure) in clay"], "填": ["tián", "to fill or stuff"], "头": ["tóu", "head"], "子": ["zǐ", "son"], "孵": ["fū", "breeding"], "室": ["shì", "room"], "山": ["shān", "mountain; hill"], "巴": ["Bā", "Ba, a state during the Zhou dynasty (in"], "干": ["gān", "dry"], "弓": ["gōng", "a bow (weapon)"], "弹": ["dàn", "crossball"], "打": ["dá", "(loanword) dozen"], "抽": ["chōu", "to draw out; to pull out from in between"], "拉": ["lā", "to pull"], "捻": ["niǎn", "to twirl (in the fingers)"], "揉": ["róu", "to knead"], "搅": ["jiǎo", "to disturb"], "撇": ["piē", "to cast away"], "晒": ["shài", "(of the sun) to shine on"], "晾": ["liàng", "to dry in the air"], "服": ["fú", "clothes"], "木": ["mù", "tree"], "条": ["tiáo", "strip"], "板": ["bǎn", "board"], "枷": ["jiā", "cangue (wooden collar like stocks used to"], "榨": ["zhà", "to press"], "模": ["mó", "to imitate"], "毡": ["zhān", "felt (fabric)"], "水": ["shuǐ", "water"], "汁": ["zhī", "juice"], "汲": ["jí", "to draw (water)"], "沙": ["shā", "granule"], "泥": ["ní", "mud"], "海": ["hǎi", "ocean"], "浸": ["jìn", "to immerse"], "淬": ["cuì", "dip into water"], "渣": ["zhā", "slag (in mining or smelting)"], "溶": ["róng", "to dissolve"], "滤": ["lǜ", "to strain"], "澄": ["chéng", "clear"], "灰": ["huī", "ash"], "炒": ["chǎo", "to sauté; to stir-fry"], "炼": ["liàn", "to refine; to smelt"], "烤": ["kǎo", "to roast; to grill; to broil; to bake; to toast"], "煎": ["jiān", "to pan fry"], "煮": ["zhǔ", "to cook"], "熏": ["xūn", "to smoke"], "熔": ["róng", "to smelt"], "熬": ["āo", "to simmer; to boil slowly"], "牛": ["niú", "ox"], "砂": ["shā", "sand"], "破": ["pò", "broken"], "碓": ["duì", "pestle"], "称": ["chèn", "to fit; to match; to suit"], "筋": ["jīn", "muscle"], "筘": ["kòu", "(a measure of width of cloth)"], "箔": ["bó", "plaited matting (of rushes, bamboo etc)"], "籽": ["zǐ", "seed (of a plant)"], "粉": ["fěn", "powder"], "糊": ["hū", "to smear; to daub; to cover (a surface with sth"], "糒": ["bèi", "food for a journey"], "絮": ["xù", "cotton wadding"], "练": ["liàn", "to practice"], "织": ["zhī", "to weave"], "绵": ["mián", "silk floss"], "综": ["zèng", "heddle"], "绿": ["lù", "used in names"], "编": ["biān", "to weave"], "缝": ["féng", "to sew"], "缬": ["xié", "knot"], "罗": ["luó", "gauze"], "肠": ["cháng", "intestines"], "胶": ["jiāo", "glue; gum"], "脂": ["zhī", "fat"], "腐": ["fǔ", "decay"], "腿": ["tuǐ", "leg"], "舂": ["chōng", "to pound (grain etc) with a mortar and pestle"], "草": ["cǎo", "grass"], "菹": ["zū", "marshland"], "落": ["là", "to leave out"], "蒸": ["zhēng", "to evaporate"], "蔟": ["cù", "see 蚕蔟[can2 cu4]"], "藏": ["Zàng", "Tibetan ethnic group"], "虾": ["há", "used in 虾蟆[ha2 ma5]"], "蛹": ["yǒng", "pupa"], "蜡": ["là", "candle"], "衫": ["shān", "garment"], "袄": ["ǎo", "coat"], "褐": ["hè", "brown"], "褙": ["bèi", "paper or cloth pasted together"], "豉": ["chǐ", "salted fermented beans"], "车": ["chē", "car"], "轧": ["gá", "to crush together (in a crowd)"], "酥": ["sū", "flaky pastry"], "酵": ["jiào", "yeast; leaven"], "酿": ["niàng", "to ferment"], "醐": ["hú", "used in 醍醐[ti2 hu2]"], "采": ["cǎi", "to pick"], "钢": ["gāng", "steel"], "铆": ["mǎo", "to fasten with a rivet; to rivet"], "铧": ["huá", "plowshare"], "铸": ["zhù", "to cast or found metals"], "锉": ["cuò", "(literary) to fracture (a bone)"], "锦": ["jǐn", "brocade"], "锭": ["dìng", "(weaving) spindle"], "锻": ["duàn", "to forge"], "镴": ["là", "solder"], "霜": ["shuāng", "frost"], "靛": ["diàn", "indigo pigment"], "饦": ["tuō", "used in 馎饦[bo2 tuo1]"], "饨": ["tún", "used in 馄饨[hun2 tun5]"], "鱼": ["yú", "fish"], "鲊": ["zhǎ", "salted fish"],
+  "末": ["mò", "powder"], "母": ["mǔ", "source"], "龙": ["lóng", "Chinese dragon"], "砖": ["zhuān", "brick"], "擂": ["léi", "to pound"], "药": ["yào", "substance used for fermenting"], "糟": ["zāo", "dregs"], "筅": ["xiǎn", "bamboo brush for utensils"], "焙": ["bèi", "to dry over a fire"], "浆": ["jiāng", "thick liquid"], "蜜": ["mì", "honey"], "汤": ["tāng", "soup or hot water"], "脑": ["nǎo", "brain"]};
 
 const HIST = (() => {
   const word = new Map();
@@ -32,36 +33,39 @@ const HIST = (() => {
     if (!byOut.has(s.out)) byOut.set(s.out, []);
     byOut.get(s.out).push(s);
   }
-  const memo = new Map();
-  function chainOf(name, stack) {
-    if (raw.has(name)) return [];
-    if (memo.has(name)) return memo.get(name);
-    if (stack.has(name)) return null;
-    stack.add(name);
-    let best = null;
-    for (const s of byOut.get(name) || []) {
-      const sub = [], have = new Set();
-      let ok = true;
-      for (const inn of s.in) {
-        if (have.has(inn) || raw.has(inn)) { have.add(inn); continue; }
-        const part = chainOf(inn, stack);
-        if (!part) { ok = false; break; }
-        for (const st of part) if (!have.has(st.out)) { sub.push(st); have.add(st.out); }
-        have.add(inn);
+  // The shortest way to each word, where `has` tells what there is to work on
+  // and `can` what else is at hand.
+  function solver(has, can) {
+    const memo = new Map();
+    return function chainOf(name, stack = new Set()) {
+      if (raw.has(name)) return has(name) ? [] : null;
+      if (memo.has(name)) return memo.get(name);
+      if (stack.has(name)) return null;
+      stack.add(name);
+      let best = null;
+      for (const s of byOut.get(name) || []) {
+        if (!s.tok.every(can)) continue;
+        const sub = [], have = new Set();
+        let ok = true;
+        for (const inn of s.in) {
+          if (have.has(inn)) continue;
+          const part = chainOf(inn, stack);
+          if (!part) { ok = false; break; }
+          for (const st of part) if (!have.has(st.out)) { sub.push(st); have.add(st.out); }
+          have.add(inn);
+        }
+        if (!ok) continue;
+        sub.push(s);
+        if (!best || sub.length < best.length) best = sub;
       }
-      if (!ok) continue;
-      sub.push(s);
-      if (!best || sub.length < best.length) best = sub;
-    }
-    stack.delete(name);
-    memo.set(name, best);
-    return best;
+      stack.delete(name);
+      // (What failed inside a circle may do outside it.)
+      if (best || !stack.size) memo.set(name, best);
+      return best;
+    };
   }
-  const made = new Map();
-  for (const out of byOut.keys()) {
-    const chain = chainOf(out, new Set());
-    if (chain && chain.length) made.set(out, chain);
-  }
+  const made = new Set(), chainOf = solver(() => true, () => true);
+  for (const out of byOut.keys()) if (chainOf(out)?.length) made.add(out);
   const yields = new Map();
   const yieldAdd = (w, ch) => {
     if (!w || !ch || !word.has(w)) return;
@@ -131,16 +135,19 @@ const HIST = (() => {
   }
   const need = new Set([...Object.keys(READ)]);
   for (const s of steps) for (const ch of s.at) need.add(ch);
-  for (const [w] of made) need.add(word.get(w).glyph);
+  for (const w of made) need.add(word.get(w).glyph);
   const needList = [...need].sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
   const outGlyph = new Set();
-  for (const w of made.keys()) outGlyph.add(word.get(w).glyph);
+  for (const w of made) outGlyph.add(word.get(w).glyph);
   for (const pool in STOCK) {
-    const next = STOCK[pool].filter(k => !outGlyph.has(THING[k]?.zh));
+    const next = STOCK[pool].filter(k => PAST.k[k] === '' || !outGlyph.has(THING[k]?.zh));
     if (next.length) STOCK[pool] = next;
   }
+  // Which kinds of house use which goods. What no row names is used anywhere.
+  const use = new Map(PAST.use.flatMap(([kinds, words]) => kinds.split('|').map(kind => [kind, words.split('|')])));
+  const used = new Set([...use.values()].flat());
   return {
-    word, made, yields, yieldedBy, raw, srcOf, byGlyph, domainGlyph, groundCh, keyOf, ensure,
+    word, made, solver, use, used, yields, yieldedBy, raw, srcOf, byGlyph, domainGlyph, groundCh, keyOf, ensure,
     need: needList, tok: PAST.tok, rules: { yields: ruleYields, steps: ruleSteps },
   };
 })();
@@ -159,13 +166,13 @@ function tellPast(world) {
     return {
       n, x: s.x, y: s.y, w: s.w, h: s.h, mx, my, gate, under,
       kind: s.kind, zh: s.zh || '', trade: s.trade || '',
-      shown: new Map(), tokens: new Set(), home: null, shops: new Map(), make: [],
+      shown: new Map(), tokens: new Set(), home: null, shops: new Map(), make: [], how: new Map(),
     };
   });
   const gates = new Set(sites.map(s => s.gate[1] * W + s.gate[0]));
   const draft = new Map(), held = new Set(), spots = [];
   const cache = new Map();
-  let budget = 200;
+  let budget = Math.round(1.35 * HIST.made.size);
 
   const shows = (x, y) => {
     const t = world.thingAt(y * W + x);
@@ -239,18 +246,19 @@ function tellPast(world) {
     }
     return need.filter((w, i) => HIST.raw.has(w) && need.indexOf(w) === i);
   }
-  function canMake(site, name) {
-    const chain = HIST.made.get(name);
-    if (!chain) return false;
-    const have = new Set();
-    for (const s of chain) {
-      for (const inn of s.in) if (!have.has(inn) && !HIST.raw.has(inn)) return false;
-      for (const tok of s.tok) if (!site.tokens.has(tok)) return false;
-      have.add(s.out);
+  for (const site of sites) {
+    const chainOf = HIST.solver(w => [...HIST.yields.get(w) ?? []].some(ch => site.shown.has(ch)), tok => site.tokens.has(tok));
+    for (const name of HIST.made) {
+      const chain = chainOf(name);
+      if (chain) (site.make.push(name), site.how.set(name, chain));
     }
-    return rawNeeds(chain).every(w => materialTiles(site, w).length);
   }
-  for (const site of sites) for (const name of HIST.made.keys()) if (canMake(site, name)) site.make.push(name);
+  const houseAt = (x, y) => world.places.houses[world.house[y * W + x]];
+  // Whether a thing belongs in the house it would stand in.
+  function fits(name, x, y) {
+    const house = houseAt(x, y);
+    return !house || !HIST.used.has(name) || !!HIST.use.get(house.kind)?.includes(name);
+  }
 
   function spare(x, y) {
     const o = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0]].map(([dx, dy]) => world.open('me', x + dx, y + dy));
@@ -373,7 +381,7 @@ function tellPast(world) {
   }
   function buildShop(site, name) {
     if (site.shops.has(name)) return site.shops.get(name);
-    const chain = HIST.made.get(name);
+    const chain = site.how.get(name);
     const info = HIST.word.get(name);
     if (!chain || !info) return null;
     const mats = new Map();
@@ -382,7 +390,6 @@ function tellPast(world) {
       if (!tiles.length) return null;
       mats.set(w, tiles);
     }
-    for (const s of chain) for (const tok of s.tok) if (!site.tokens.has(tok)) return null;
     const focus = tilesOf(site, info.glyph)[0];
     const centers = [];
     const pushC = (x, y) => {
@@ -521,9 +528,10 @@ function tellPast(world) {
         if (destRoute === false) return 0;
       }
     } else if (!farOk && !together(shop.last, at)) {
-      destRoute = carry(shop.last, at, 20);
+      destRoute = carry(shop.last, at, 56);
       if (destRoute === false) return 0;
     }
+    if (!fits(name, at[0], at[1])) return 0;
     world.put(at[0], at[1], null, key);
     const i = at[1] * W + at[0];
     held.add(i);
@@ -552,7 +560,7 @@ function tellPast(world) {
     });
   }
   const seenDomain = new Set();
-  const plan = [...HIST.made.keys()].filter(name => sites.some(s => s.make.includes(name))).sort((a, b) => {
+  const plan = [...HIST.made].filter(name => sites.some(s => s.make.includes(name))).sort((a, b) => {
     const A = HIST.word.get(a), B = HIST.word.get(b);
     return B.rare - A.rare || A.i - B.i;
   });
@@ -597,7 +605,9 @@ function tellPast(world) {
       const i = t[1] * W + t[0];
       if (draft.has(i) || held.has(i)) continue;
       const thing = world.thingAt(i);
-      if (!thing || thing.zh !== glyph || thing.tree || thing.ore || selfWord(thing, glyph)) continue;
+      if (!thing || thing.zh !== glyph || thing.tree || thing.ore || PAST.k[thing.key] === '' || !fits(name, t[0], t[1])) continue;
+      // (What grows is itself out of doors, and goods within.)
+      if (selfWord(thing, glyph) && !world.house[i]) continue;
       const at = [t[0], t[1]];
       let route = null;
       if (!together(shop.last, at)) {
@@ -651,11 +661,10 @@ function tellPast(world) {
     d.trace.routes.push(...extra);
     return true;
   }
-  function placeFar(from, name, cond, destSite, spot, outside) {
+  function placeFar(from, name, cond, destSite, spot, outside, dest = null) {
     const key = HIST.keyOf(HIST.word.get(name).glyph);
     if (!key) return false;
-    let dest = null;
-    if (!outside) for (let y = destSite.y; y < destSite.y + destSite.h; y++) for (let x = destSite.x; x < destSite.x + destSite.w; x++) {
+    if (!outside && !dest) for (let y = destSite.y; y < destSite.y + destSite.h; y++) for (let x = destSite.x; x < destSite.x + destSite.w; x++) {
       if (!dest && world.house[y * W + x] && canSet(x, y, key)) dest = [x, y];
     }
     if (!dest) dest = findSpot([destSite.mx, destSite.my], 6, key, outside) || findSpot(destSite.gate, 5, key, outside);
@@ -733,6 +742,31 @@ function tellPast(world) {
       else { left--; first = false; }
     }
   }
+  // Every kind of house in turn is given what its people use: what is made
+  // about them, or else what a road brings from the nearest that makes it.
+  budget = Math.max(budget, 0) + HIST.used.size * 3;
+  const turns = new Map(), users = [];
+  world.places.houses.forEach((h, id) => {
+    const site = h && HIST.use.has(h.kind) && sites.find(s => !s.under && h.x >= s.x && h.y >= s.y && h.x < s.x + s.w && h.y < s.y + s.h);
+    if (!site) return;
+    const turn = turns.get(h.kind) ?? 0;
+    turns.set(h.kind, turn + 1);
+    users.push({ h, id, site, turn });
+  });
+  const makerNear = (name, to) => sites.filter(s => !s.under && s.make.includes(name)).sort((a, b) => manh(a.gate, to.gate) - manh(b.gate, to.gate) || a.n - b.n)[0];
+  for (const { h, id, site } of users.sort((a, b) => a.turn - b.turn || a.id - b.id)) {
+    const own = [], far = [];
+    for (const name of HIST.use.get(h.kind)) (site.make.includes(name) ? own : far).push([hash(seed, 17, id, HIST.word.get(name).i), name]);
+    let left = 2;
+    for (const [, name] of [...own.sort((a, b) => a[0] - b[0]), ...far.sort((a, b) => a[0] - b[0]).slice(0, 3)]) {
+      if (!left || budget <= 0) break;
+      const from = makerNear(name, site), key = HIST.keyOf(HIST.word.get(name).glyph);
+      let dest = null;
+      for (let y = h.y; y < h.y + h.h && !dest; y++) for (let x = h.x; x < h.x + h.w && !dest; x++) if (world.house[y * W + x] === id && canSet(x, y, key)) dest = [x, y];
+      if (!from || !dest) continue;
+      if (own.some(o => o[1] === name) ? placeProduct(site, name, condOf(site, name), dest, null, false, false) : placeFar(from, name, condOf(from, name), site, null, false, dest)) left--;
+    }
+  }
   const homes = [];
   world.places.houses.forEach((h, id) => { if (h && h.kind === 'home') homes.push(id); });
   if (homes.length) {
@@ -765,7 +799,8 @@ function tellPast(world) {
   if (capital) spots.push({ kind: 'prosper', x: capital.gate[0], y: capital.gate[1], word: '', cond: 'full', place: capital.zh });
 
   const list = [], byId = new Map(), card = new Map();
-  function unknownWord(ch) {
+  function unknownWord({ key, zh: ch }) {
+    if (key in PAST.k) return HIST.word.get(PAST.k[key]);
     const list = HIST.byGlyph.get(ch);
     if (!list) return null;
     let best = null;
@@ -795,7 +830,7 @@ function tellPast(world) {
         const owner = world.house[i] ? ownerFor([x, y], sites[0], cond) : null;
         trace = { materials: [{ word, at: [x, y] }], steps: [], routes: [], maker: null, owner, condition: cond };
       } else {
-        const named = unknownWord(t.zh);
+        const named = unknownWord(t);
         if (named && named.word.includes(t.zh)) {
           info = named;
           word = named.word; py = named.py; en = named.en; domain = named.domain; cond = 'new';
@@ -815,7 +850,7 @@ function tellPast(world) {
     if (cond !== 'new' && cond !== 'growing' && cond !== 'native') properties.condition = cond;
     list.push({ id: i, at: [x, y], glyph: t.zh, word, pinyin: py, en, domain, properties });
     byId.set(i, trace);
-    if (domain === 'cloth' || domain === 'metal' || domain === 'food') card.set(i, { word, py, en });
+    if (info) card.set(i, { word, py, en });
   }
   const placeList = [];
   let chief = false;

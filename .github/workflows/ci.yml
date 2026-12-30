@@ -84,12 +84,18 @@ jobs:
         with:
           path: _site/chinarl
   history:
-    if: github.event_name == 'pull_request' && github.head_ref == 'bakeoff-c'
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'bakeoff-c')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: node tools/history-sample.mjs
+        with:
+          fetch-depth: 0
+      - run: node tools/history-sample.mjs . 8,1,2,30,77,1234,5,6,7,9
+      - run: |
+          mkdir before
+          git archive bakeoff-c-r1 | tar x -C before
+          node tools/history-sample.mjs before 8,1,2,30
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
     needs: [test, evidence, site]

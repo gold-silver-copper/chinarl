@@ -42,31 +42,39 @@ const small = text => make('small', { textContent: text });
 const textOf = side => side.map(([text]) => text).join('');
 
 // A Chinese text whose every character can be looked up: pointed at with a
-// mouse, tapped, or slid over.
-function words(text, tone = 'plain', noun = null) {
+// mouse, tapped, or slid over. (`named` is true of the names of men and books.)
+function words(text, tone = 'plain', noun = null, named = false) {
   return [...text].map((c, at) => {
     if (!chinese(c)) return make('span', { textContent: c, lang: 'zh' });
-    const span = Object.assign(hanzi('span', c), { className: `word ${tone}`, what: { text, at, noun } });
+    const span = Object.assign(hanzi('span', c), { className: `word ${tone}`, what: { text, at, noun, named } });
     input(span, 'pointerenter', e => e.pointerType === 'mouse' && !e.buttons && ui.open(span.what, { span, held: false }));
     input(span, 'pointerleave', e => e.pointerType === 'mouse' && ui.card && !ui.held && ui.shut());
     return touch(span, { tap: () => ui.open(span.what, { span }), hold: (x, y) => ui.aim(x, y), move: (x, y) => ui.aim(x, y), end: () => ui.lift() });
   });
 }
+// A running text of both languages, in which what is Chinese can be looked up.
+const lookable = (text, named) => text.split(/(\p{Script=Han}+)/u).flatMap(part => chinese(part) ? words(part, 'plain', null, named) : [part]);
 const wordsIn = line => line.zh.flatMap(run => words(...run));
 // (童 on the map is 孩童: it is the 童 of it that was pointed at.)
-const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, tale });
+const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, glyph, tale });
 
 // Every word that a character is in where it stands, the longest first, with
-// all that the dictionary has; the game's own meaning of one comes before.
-function dictionaryOf({ text, at, noun }) {
+// all that the dictionary has; the game's own meaning of one comes before. A
+// thing may be seen as a character that is not in its name (雉 is 野鸡): then that
+// is told of too. What only sends its reader on to another word is followed.
+function dictionaryOf({ text, at, noun, glyph, named }) {
   const found = Dictionary.around(text, at);
   if (noun && !found.some(f => f.zh === noun.zh)) found.unshift({ zh: noun.zh });
+  if (glyph && !text.includes(glyph)) found.splice(1, 0, { zh: glyph });
+  for (const { zh } of [...found]) for (const on of Dictionary.beyond(zh)) if (!found.some(f => f.zh === on)) found.push({ zh: on });
   return found.map(({ zh }) => {
-    const own = noun?.zh === zh ? noun : SMALL[zh], all = Dictionary.find(zh);
-    if (own) all.sort((a, b) => (b.pinyin === own.pinyin) - (a.pinyin === own.pinyin));
+    const own = noun?.zh === zh ? noun : SMALL[zh], all = Dictionary.find(zh), same = f => own && soundOf(f.pinyin) === soundOf(own.pinyin);
+    if (own) all.sort((a, b) => same(b) - same(a));
+    // (老子 who wrote the book, before 老子 the father.)
+    else if (named) all.sort((a, b) => /^[A-Z]/.test(b.pinyin) - /^[A-Z]/.test(a.pinyin));
     return make('section', {},
-      box('head', ...words(zh, 'gear'), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
-      ...all.map(f => make('p', {}, make('i', { textContent: `${f.pinyin} ` }), [...f.meanings, ...f.rest].join(' · '))),
+      box('head', ...words(zh, 'gear', own ?? null), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
+      ...all.map(f => make('p', {}, ...(same(f) ? [] : [make('i', { textContent: `${f.pinyin} ` })]), ...lookable([...f.meanings, ...f.rest].join(' · ')))),
       ...(own || all.length ? [] : [make('p', { textContent: Dictionary.words.size ? 'not in the dictionary' : 'the dictionary is still coming' })]));
   });
 }
@@ -85,7 +93,7 @@ const ui = {
     this.pins = new Set();
     this.passed = new Map();  // when each kind of thing last said its name
     this.foes = [];           // who has which row of the list
-    Object.assign(this, { turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, where: null, hurt: null, sky: null, lit: [] });
+    Object.assign(this, { turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, under: null, keep: null, where: null, hurt: null, sky: null, lit: [] });
     $('ui').replaceChildren();
     if (tour) {
       $('ui').append(box('keys', this.button('玩', 'play', () => begin(true)), this.button('图', 'map', () => atlas.toggle()), this.button('新', 'new world', anew)));
@@ -98,15 +106,24 @@ const ui = {
 
   button(zh, en, tap) { return touch(box('key', hanzi('b', zh), small(en)), { tap }); },
   later(f, ms) { const t = setTimeout(guard(() => (this.timers.delete(t), f())), ms); this.timers.add(t); },
-  // Takes something away when it has been read; what is being looked up waits.
-  fade(e, ms) {
+  // Takes something away when it has been read. What was said stays while I stand
+  // where I heard it, or look a word up, or have the mouse on it.
+  fade(e, ms, turn = world.turn) {
+    const said = e.matches('.speech, .sky');
     this.later(() => {
-      if (e.matches('.speech, .sky') && this.card) return this.fade(e, 1500);
+      if (!e.isConnected) return;
+      if (said && (this.card || e.matches(':hover') || (!tour && world.turn === turn))) return this.fade(e, 700, turn);
       e.classList.add('out');
-      this.later(() => e.remove(), 500);
+      this.later(() => {
+        // (Whoever was about to touch it does not want to walk there.)
+        if (said) this.quiet = performance.now() + QUIET;
+        e.remove();
+      }, 500);
     }, ms);
     return e;
   },
+  // What was said, that a tap beside its words puts away.
+  told(e) { return touch(e, { tap: () => this.shut() || tour || e.remove() }); },
 
   // Keeps something over a tile, or over someone wherever they go. `up` is how
   // far over it, less than nothing under it, null upon it.
@@ -128,8 +145,8 @@ const ui = {
   // ---------------------------------------------------------- what is said
 
   say(line) {
-    const { kind } = line, e = kind === 'speech' ? box('speech', box('zh', ...words(textOf(line.zh.slice(2)))), small(line.from), make('p', { textContent: textOf(line.en.slice(1)) }))
-      : kind === 'quote' ? box('said', box('zh', ...wordsIn(line)), small(line.from), make('p', { textContent: textOf(line.en) })) : null;
+    const { kind } = line, e = kind === 'speech' ? this.told(box('speech', box('zh', ...words(textOf(line.zh.slice(2)))), make('small', {}, ...lookable(line.from ?? '', true)), make('p', { textContent: textOf(line.en.slice(1)) })))
+      : kind === 'quote' ? this.told(box('said', box('zh', ...wordsIn(line)), make('small', {}, ...lookable(line.from ?? '', true)), make('p', { textContent: textOf(line.en) }))) : null;
     if (kind === 'place') this.title(textOf(line.zh).replace('。', ''), textOf(line.en).replace('.', ''));
     else if (kind === 'deed') {
       $('ui').querySelector('.blow')?.remove();
@@ -150,7 +167,7 @@ const ui = {
   },
   title(zh, en) {
     $('ui').querySelector('.title')?.remove();
-    if (tour) (this.sky?.remove(), this.sky = null, this.shut());
+    if (tour) (this.sky?.remove(), this.sky = null, this.clear());
     const e = box('title', box('zh', ...words(zh)), small(en));
     $('ui').append(e);
     this.fade(e, 2400);
@@ -237,7 +254,7 @@ const ui = {
   choose(target) {
     // (In a fight the list stays; to talk to somebody is to be done with it.)
     if (target.verb !== '打') this.mode = null;
-    this.shut();
+    this.clear();
     this.quiet = performance.now() + QUIET;
     route = null;
     target.verb === '打' ? world.hit(target.one, now) : world.talk(target.one, now);
@@ -246,7 +263,7 @@ const ui = {
   // where to go.
   turnTo(mode) {
     this.mode = mode;
-    if (mode && mode !== '看') this.shut();
+    if (mode && mode !== '看') this.clear();
     this.keys();
   },
 
@@ -286,7 +303,7 @@ const ui = {
   aim(x, y) {
     const under = document.elementsFromPoint(x, y), span = under.find(e => e.what), tile = !span && under[0] === $('map') && tileAt(x, y), seen = tile && world.seen(...tile);
     this.point();
-    this.aimed = span ? { what: span.what, span, y } : seen ? { what: askedOf(seen), y } : null;
+    this.aimed = span ? { what: span.what, span, y } : seen ? { what: askedOf(seen), y, x } : null;
     if (!this.aimed) return;
     const { what } = this.aimed, zh = what.noun?.zh ?? Dictionary.around(what.text, what.at)[0].zh, [found] = Dictionary.find(zh);
     const { pinyin, en } = what.noun ?? SMALL[zh] ?? { pinyin: found?.pinyin ?? '', en: found?.meanings[0] ?? '' };
@@ -302,7 +319,9 @@ const ui = {
     $('ui').append(this.tip);
     const w = this.tip.offsetWidth, h = this.tip.offsetHeight;
     this.tip.style.translate = `${clamp(x - w / 2, 6, innerWidth - w - 6)}px ${y - h - 24 < 4 ? y + 34 : y - h - 24}px`;
-    if (tile) this.ring = this.pin(box('ring'), { x: tile[0], y: tile[1] }, null, -99);
+    if (!tile) return;
+    this.ring = this.pin(box('ring'), { x: tile[0], y: tile[1] }, null, -99);
+    this.ring.style.width = this.ring.style.height = `${TILE * dot / devicePixelRatio}px`;
   },
   lift() {
     const { aimed } = this;
@@ -311,31 +330,63 @@ const ui = {
     if (aimed) this.open(aimed.what, aimed);
   },
 
-  // The card: at the top, or at the foot when that would cover what was asked.
-  open(what, { span = null, y = 0, held = true } = {}) {
+  // The card of a word or of what is at a tile. What was asked of, with all that
+  // was said there, stays in sight beside it; a word of a card opens in its place.
+  open(what, { span = null, x = innerWidth / 2, y = 0, held = true } = {}) {
     if (!held && this.held) return;
-    const at = span ? span.getBoundingClientRect().top : y, talk = $('ui').querySelector('.speech, .sky');
+    const from_ = span?.closest('.card'), about = span?.closest('.speech, .said, .title') ?? span;
+    const keep = from_ ? this.keep : about ? about.getBoundingClientRect() : { left: x - 24, right: x + 24, top: y - 24, bottom: y + 24 };
     const inside = dictionaryOf(what), tale = what.tale?.();
     // (How a thing came to be there is said after what it is.)
     if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...words(tale.zh)), small(tale.en)));
-    this.show(inside, at < innerHeight * (talk ? 0.62 : 0.45), held);
+    // (What was said, and what I am, are there again when the word is closed.)
+    const under = from_?.matches('.log, .self') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
+    this.show(inside, keep, held);
+    this.under = under;
     if (!span?.isConnected) return;
     const [{ zh, from = what.at }] = Dictionary.around(what.text, what.at), all = [...span.parentNode.children], first = all.indexOf(span) - (what.at - from);
     this.lit = all.slice(first, first + [...zh].length);
     for (const s of this.lit) s.classList.add('lit');
   },
-  show(inside, low = false, held = true) {
+  show(inside, keep = null, held = true) {
+    this.under = null;
     this.shut();
-    this.held = held;
-    $('ui').append(this.card = box(`card ${low ? 'low' : ''} ${held ? '' : 'passing'}`, ...inside));
+    Object.assign(this, { held, keep });
+    $('ui').append(this.card = box(`card ${held ? '' : 'passing'}`, ...inside));
+    if (keep) this.beside(keep);
   },
-  // Closes what is open; true if anything was.
+  // Puts the card where all or most of it has room beside `keep`: over it, under
+  // it, or at a side, and no larger than that room.
+  beside(keep) {
+    const { style } = this.card, gap = 12, foot = $('ui').querySelector('.foot, .keys').getBoundingClientRect(), low = foot.top - gap;
+    const wide = Math.min(420, innerWidth - 2 * gap), middle = (innerWidth - wide) / 2, need = this.card.scrollHeight + 6;
+    const rooms = [
+      { left: middle, wide, top: gap, bottom: Math.min(keep.top - gap, low) },
+      { left: middle, wide, top: Math.max(keep.bottom + gap, gap), bottom: low },
+      { left: gap, wide: Math.min(wide, keep.left - 2 * gap), top: gap, bottom: foot.left < keep.left - gap ? low : innerHeight - gap },
+      { left: innerWidth - gap - Math.min(wide, innerWidth - keep.right - 2 * gap), wide: Math.min(wide, innerWidth - keep.right - 2 * gap), top: gap, bottom: foot.right > keep.right + gap ? low : innerHeight - gap },
+    ].map(r => ({ ...r, good: r.wide < 240 ? 0 : Math.min((r.bottom - r.top) / (need * wide / r.wide), 1) }));
+    const best = rooms.reduce((a, b) => b.good > a.good ? b : a);
+    // (Where there is hardly any, it lies on what was said, as low as it can.)
+    const room = best.good === 1 || best.bottom - best.top > 90 ? best : { left: middle, wide, top: gap, bottom: low };
+    Object.assign(style, { left: `${room.left}px`, right: 'auto', width: `${room.wide}px`, margin: 0, maxHeight: `${room.bottom - room.top}px` });
+    const high = this.card.offsetHeight, top = room === rooms[0] ? room.top : room === rooms[1] ? room.bottom - high : clamp(keep.top, room.top, Math.max(room.bottom - high, room.top));
+    style.top = `${top}px`;
+  },
+  clear() { while (this.shut()); },
+  // Closes what is open, and shows again what a word was opened from; true if
+  // anything was open.
   shut() {
-    const { card } = this;
+    const { card, under } = this;
     card?.remove();
     for (const s of this.lit) s.classList.remove('lit');
-    Object.assign(this, { card: null, held: false, lit: [] });
+    Object.assign(this, { card: null, held: false, lit: [], under: null, keep: null });
     this.point();
+    if (under) {
+      $('ui').append(this.card = under.card);
+      this.held = true;
+      under.card.scrollTop = under.top;
+    }
     return !!card;
   },
 
@@ -356,6 +407,7 @@ const ui = {
 
   // Me: where, when, how well, with what; the map, and all that was said.
   self() {
+    this.turnTo(null);
     const [zh, en] = world.place(), [hour_, when] = hour(turning(world));
     this.show([
       box('head', ...words(zh, 'place'), small(en)), box('head', ...words(hour_), small(when)),
@@ -363,9 +415,10 @@ const ui = {
       box('things', ...Object.values(GEAR).map(g => box('', ...words(g.zh, 'gear', g), small(g.en)))),
       box('keys', this.button('图', 'map', () => (this.shut(), atlas.toggle())), this.button('记', 'said', () => this.log()), this.button('看', 'watch', () => begin(false)), this.button('新', 'new', anew)),
     ]);
+    this.card.classList.add('self');
   },
   log() {
-    this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), small(l.from ?? ''), make('p', { textContent: textOf(l.en) }))));
+    this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), make('small', {}, ...lookable(l.from ?? '', true)), make('p', { textContent: textOf(l.en) }))));
     this.card.classList.add('log');
     this.card.scrollTop = this.card.scrollHeight;
   },

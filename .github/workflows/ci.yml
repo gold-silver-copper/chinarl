@@ -130,7 +130,6 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: pages
   stress:
-    if: startsWith(github.head_ref || github.ref_name, 'every-craft')
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:

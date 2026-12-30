@@ -102,6 +102,43 @@ async function exercise(page, seed, phone) {
     await page.locator('.card').waitFor();
     await press('Escape');
   }
+  act('what is said, and the cards of its words');
+  const amiss = await page.evaluate(() => {
+    const out = [], over = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, all = Object.keys(QUOTES.people);
+    const tap = e => { const b = e.getBoundingClientRect(), at = { bubbles: true, pointerType: 'mouse', pointerId: 7, clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }, on = document.elementFromPoint(at.clientX, at.clientY); for (const type of ['pointerdown', 'pointerup']) on.dispatchEvent(new PointerEvent(type, at)); return on; };
+    for (let k = 0; k < 60; k++) {
+      ui.clear();
+      for (const e of document.querySelectorAll('.speech, .sky, .title, .tag')) e.remove();
+      const who = all[k % all.length], [line] = sayings(who, k);
+      if (!line) continue;
+      const q = recite(line);
+      ui.say({ kind: 'speech', by: { x: world.me.x + k % 3 - 1, y: world.me.y + Math.floor(k / 3) % 5 - 2, who }, from: q.from, zh: [['', ''], ['', ''], ...q.zh], en: [['', ''], ...q.en] });
+      ui.place();
+      const said = document.querySelector('.speech'), spans = [...said.querySelectorAll('.word')], one = spans[k * 7 % spans.length], next = spans[(k * 7 + 3) % spans.length];
+      tap(one);
+      const card = document.querySelector('.card');
+      if (!card?.querySelector('.head').textContent.includes(one.textContent)) out.push(`${one.textContent}: another word's card`);
+      else if (innerHeight > 500 && over(card.getBoundingClientRect(), said.getBoundingClientRect())) out.push(`${one.textContent}: its card hides what was said`);
+      else if (innerHeight > 500 && tap(next) !== next) out.push(`${next.textContent}: cannot be reached`);
+    }
+    ui.clear();
+    // What is seen as a character that is not in its name is told of all the same.
+    for (const noun of [...Object.values(WHO), ...Object.values(THING)]) if (noun.glyph && !noun.zh.includes(noun.glyph)) {
+      ui.open(askedOf({ noun, glyph: noun.glyph }), { y: 300 });
+      if (![...ui.card.querySelectorAll('.head .word')].some(e => e.textContent === noun.glyph)) out.push(`${noun.glyph}: not told of`);
+      ui.clear();
+    }
+    ui.self();
+    ui.log();
+    const log = ui.card;
+    tap(log.querySelector('.word'));
+    ui.shut();
+    if (ui.card !== log) out.push('what was said is lost behind a word');
+    ui.clear();
+    for (const e of document.querySelectorAll('.speech')) e.remove();
+    return out;
+  });
+  if (amiss.length) throw Error(amiss.slice(0, 8).join('; '));
   await tap(1, 1);
   await page.mouse.wheel(0, -120);
   act('walk');
@@ -121,6 +158,14 @@ async function exercise(page, seed, phone) {
   act('rotate');
   const { width, height } = page.viewportSize();
   await page.setViewportSize({ width: height, height: width });
+  act('watch, and come back');
+  const left = await page.evaluate(() => [world.me.x, world.me.y, world.turn]);
+  for (const play of [false, true]) {
+    await press('Enter');
+    await ready();
+    await page.waitForFunction(play => !tour === play, play);
+  }
+  if (String(await page.evaluate(() => [world.me.x, world.me.y, world.turn])) !== String(left)) throw Error('not where I was');
   act('hold verb across Enter');
   const b = await page.locator('.foot .key').first().boundingBox();
   await page.mouse.move(b.x + 10, b.y + 10);

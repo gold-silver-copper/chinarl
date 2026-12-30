@@ -221,6 +221,10 @@ test('a character is looked up in all the words it is in, by its usual reading',
   for (const [c, sound] of Object.entries({ 石: 'shí', 长: 'cháng', 行: 'xíng', 了: 'le', 都: 'dōu', 重: 'zhòng', 乐: 'lè', 中: 'zhōng', 大: 'dà', 少: 'shǎo', 觉: 'jué', 朝: 'cháo' })) assert.equal(G.Dictionary.find(c)[0].pinyin, sound, c);
 });
 
+test('a word that only sends its reader on is followed, and one that has a meaning is not', () => {
+  for (const [zh, on] of [['枇', ['枇杷']], ['蔷', ['蔷薇']], ['筝', ['古筝']], ['茶', []], ['蘑菇', []]]) assert.deepEqual(plain(G.Dictionary.beyond(zh)), on, zh);
+});
+
 test('I can be sent somewhere, and get there or as near as feet can', () => {
   const w = new G.World(8), { me } = w;
   w.known.fill(1);

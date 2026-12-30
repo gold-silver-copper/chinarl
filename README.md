@@ -12,8 +12,8 @@ It begins by showing you the land. Tap 玩, or press any arrow, to walk in it. A
 - **Tap a character** that is written for every word it is in there, the longest first, with all that they mean. A mouse need only point
 - **Tap yourself** for where and how you are, the map, and all that was said
 - **-** and **=**, the wheel, or two fingers: farther and nearer
-- **M**: the map (while watching, click it to go there); **R**: another world; **Tab**: the next sight
-- **Enter**: play, or watch; **Space**: stop the tour; **Esc**: let go
+- **M**: the map (while watching, click it to go there); while watching, **R**: another world, and **Tab**: the next sight
+- **Enter**: play, or watch, and back to where you were; **Space**: stop the tour; **Esc**: let go
 
 What happens is said in Chinese and English made from one meaning, with what matches in the same colour. You see far by day and little at night but by lamplight; places you leave are remembered, not seen. Whatever you can see can see you.
 

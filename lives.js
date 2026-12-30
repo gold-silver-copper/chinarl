@@ -472,11 +472,12 @@ class Lives {
   }
 
   // The arts of a country that has no village of their craft are shown where the
-  // workshops are that know them. (Last of all, so that nothing else moves for it.)
+  // workshops are that know them, in two rows as a village has. (Last of all, so
+  // that nothing else moves for it.)
   lone(spot) {
     const homes = this.homes.filter(h => h?.spot === spot), here = ({ region }) => region === spot.region;
     const arts = RULES.filter(r => r.homed && homes.some(h => h.works.has(r.do) && r.at.some(key => this.masters.has(`${r.n} ${h.tools.get(key)?.i}`))));
-    return [...new Set(arts.map(r => r.do))].filter(verb => !this.spots.some(s => here(s) && SITES[s.site.kind].craft === verb)).map(verb => `=${verb}*4`);
+    return [...new Set(arts.map(r => r.do))].filter(verb => !this.spots.some(s => here(s) && SITES[s.site.kind].craft === verb)).flatMap(verb => [`=${verb}*4`, `=${verb}*4`]);
   }
 
   // What stands in the open at a place: rows of one thing each, that begin at

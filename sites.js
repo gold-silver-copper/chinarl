@@ -692,7 +692,7 @@ const SITES = {
         p.put(u, v, way ? 'steps' : row ? 'slope' : 'balk', !way && row === 1 ? 'tea' : null);
       });
       p.raise({ kind: 'roastery', x: mx - 4, y: my - 4, w: 9, h: 6 });
-      p.arrange(mx, my, '篮 -2 3, 箩 2 3, plantation -3 2');
+      p.arrange(mx, my, '篮 -2 3, 箩 2 3, +园 -3 2');
       p.crowd(['farmer', '妞', 'woman', '佣', 'child', '挑', '贩'], mx - 6, my + 3, 13, 5);
     },
   },
@@ -753,7 +753,7 @@ const SITES = {
       p.each(site, (u, v, dx, dy) => { const lane = dx === 0 || dy % 3 === 0; p.put(u, v, lane ? 'balk' : 'field', !lane && p.random() < 0.9 ? '葡' : null); });
       p.fill(mx - 7, y, 15, 8, 'soil');
       p.raise({ kind: 'brewery', x: mx - 5, y: y + 1, w: 11, h: 6, has: ['篮', '筐', '桶', '桶'] });
-      for (const [thing, a] of [['篮', -6], ['筐', 6], ['桶', -7]]) p.set(mx + a, y + 7, thing);
+      for (const [thing, a] of [['+坊', -6], ['筐', 6], ['桶', -7]]) p.set(mx + a, y + 7, thing);
       gather(p, mx, y + 10, 5, 'farmer', '佣', '妞', 'child', 'merchant', 'donkey');
     },
   },
@@ -951,7 +951,7 @@ const SITES = {
       const { x, y, w, h, mx, my } = site;
       site.gate = [mx, y + h];
       p.fill(x, y, w, h, 'soil');
-      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', 'table', 'teapot', 'bed', '筐', 'bed', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
+      p.raise({ kind: 'inn', x, y, w, h, plan: 'court', wall: 'earth', roof: 'sod', side: 's', has: ['bed', 'table', 'bed', '筐', 'bed', 'bed'], who: ['胡', '胡', 'cook', 'courier', 'swordsman', '舞', 'merchant'] });
       p.set(mx, my, 'well');
       p.arrange(mx, my, 'trough 3 0, hay -4 1, 筐 5 -2, 筐 -5 -2, fire -2 -2');
       for (let i = 0; i < 6; i++) p.live('camel', mx - 5 + p.upto(11), my - 2 + p.upto(5));

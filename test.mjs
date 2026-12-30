@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { audit } from './tools/bake/verify.mjs';
+import { audit, faults } from './tools/bake/verify.mjs';
 
 // (The page tells which scripts there are, and in what order.)
 const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scripts = [...page.matchAll(/script src="([^"]+)"/g)].map(m => m[1]);
@@ -443,6 +443,7 @@ test('drink workshops have sources, and old wine bronzes are grave goods', () =>
       assert.equal(w.site(...t.at).kind, 'tombs');
       if (!trace.unknown) assert.equal(trace.condition, 'buried');
     }
+    assert.deepEqual(faults(G, w, t, trace, G.LEDGER.rules), [], `${w.seed}: ${t.word} at ${t.at}`);
     if (!trace.unknown) seen.add(t.word);
   }
   console.log('drinks with traces in six worlds:', seen.size, [...seen].join(' '));

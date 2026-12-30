@@ -736,7 +736,6 @@ const THINGS_ = `
   祭               jì     offerings                r      blocks     temple
   丹               dān    elixir                   r      -          alchemy
   medicine:药      yào    medicine                 88d888 blocks     alchemy
-  realgar:雄      xióng  realgar                  r      -          alchemy,mine
   硫               liú    sulphur                  y      -          alchemy
   硝               xiāo   saltpetre                w      -          alchemy,mine
   砭               biān   stone_needle             s      -          alchemy

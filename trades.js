@@ -99,10 +99,10 @@ function planting({ cold, dry, warm }, trade, random) {
 const HOUSES = Object.fromEntries(rows(`
   home        tiles,thatch,thatch -         kitchen,ladies -                           父,母,farmer,woman,child,elder,兄,姐,弟,妹,婴,nurse bed,table,柜,椅,chest,篮,bench,盆,杯
   manor       tiles               -         study,ladies   city*2                      scholar,woman,仆,婢,孕,娘              bed,screen,椅,瓶,book,柜,zither,扇
-  inn         tiles               tavern    kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,table,bench,bed
+  inn         tiles               +楼       kitchen        city*2,village,town,harbour merchant,swordsman,beggar          table,bench,table,bench,bed
   smithy      tiles               -         -              city,village,town,fort      smith                              -
   foundry     tiles               -         -              city,town                   smith                              -
-  shop        tiles               -         market         city*2,village              merchant,woman                     shelf,scales,table,teapot
+  shop        tiles               -         market         city*2,village              merchant,woman                     shelf,scales,table
   healer      tiles               medicine  -              city,village,fort           healer                             medicine,shelf,scales,bed,ginseng
   school      tiles               -         study          city,village,town           scholar,child,child                book,book,table,bench,mat,mat
   weaver      thatch              -         -              city                        woman,woman                        -
@@ -121,8 +121,8 @@ const HOUSES = Object.fromEntries(rows(`
   dyeworks    tiles,thatch        -         -              city                        dyer                               -
   pottery     tiles,thatch        -         -              city,town                   potter                             wheel,clayware,clayware,pottery
   chinashop   tiles               porcelain -              city                        merchant                           porcelain,porcelain,pottery,table,porcelain
-  brewery     tiles,thatch        brewery   cellar         city,town                   brewer                             桶,桶
-  teahouse    tiles               teahouse  music          city*2,village,town         elder,merchant,scholar             table,bench,table,bench,zither
+  brewery     tiles,thatch        +坊       cellar         city,town                   brewer                             桶,桶
+  teahouse    tiles               +茶       music          city*2,village,town         elder,merchant,scholar             table,bench,table,bench,zither
   roastery    tiles,thatch        -         -              -                           farmer                             creel,creel
   papermill   tiles,thatch        -         -              -                           farmer                             pulp,pulp,paper,paper
   inkshop     tiles               ink       -              city                        scholar                            ink,inkstone,writing_brush,paper,painting,table
@@ -137,8 +137,8 @@ const HOUSES = Object.fromEntries(rows(`
   theatre     tiles               -         music          city*2                      actor,actor,actor                  drum,painting,zither,mat,mat,mat
   study       tiles               -         study          city,village                scholar                            book,painting,zither,chessboard,writing_brush,inkstone
   mill        thatch              -         -              -                           farmer                             -
-  hut         thatch              -         study          -                           hermit                             mat,book,teapot
-  post        tiles               lantern   tack,kitchen   -                           courier,merchant                   bed,bed,table,bench,teapot,saddle
+  hut         thatch              -         study          -                           hermit                             mat,book
+  post        tiles               lantern   tack,kitchen   -                           courier,merchant                   bed,bed,table,bench,saddle
   tailor      tiles               -         -              city,town                   裁                                  尺
   butcher     tiles,thatch        -         -              city,village,town           屠                                  桶
   bakery      tiles,thatch        -         -              city,village,town           cook                               table
@@ -172,7 +172,7 @@ const HOUSES = Object.fromEntries(rows(`
   cookhouse   tiles               -         kitchen        city,fort                   cook                               篮,盘,杯
   starroom    tiles               -         -              -                           scholar,daoist                     仪,尺,book,painting,仪
   ancestors   tiles               -         temple         city,village,town           耆,elder                            candle,incense,screen
-  cellar      tiles,thatch        cellar    cellar         city,village                brewer                             桶
+  cellar      tiles,thatch        +窖       cellar         city,village                brewer                             桶
   grocer      tiles               -         market,kitchen city,village,town           贾,厮                                shelf,scales
   armourer    tiles               shield    weapons        city                        smith,卫                            shelf
   saddler     tiles,thatch        saddle    tack           city,village,town           工,horse                            hide
@@ -183,7 +183,7 @@ const HOUSES = Object.fromEntries(rows(`
   furrier     tiles,thatch        -         hunt           city,town                   hunter,贾                           hide,hide
   printer     tiles               paper     study          city,town                   工,scholar                          ink,paper,shelf
   musichall   tiles               drum      music          city,town                   乐,舞,actor                          screen,drum
-  dicehouse   tiles,thatch        wineshop  games          city,village,town           贩,俗,beggar                         table,bench
+  dicehouse   tiles,thatch        +肆       games          city,village,town           贩,俗,beggar                         table,bench
   apothecary  tiles               medicine  alchemy        city,village,town           healer,掌                           medicine,shelf
   tacklehouse tiles,thatch        -         boats          -                           fisher                             boat
   bower       tiles               -         ladies         city                        妾,婢                                screen,bed

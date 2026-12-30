@@ -254,9 +254,11 @@ const SITES = {
         }
       } else if (plan === 'yurts') {
         const works = [...trade.works];
-        for (const [dx, dy] of circle(7, 12, 2.25, 11)) {
+        // (Nearer or farther out where there is water in the way.)
+        for (const [ax, ay] of circle(7, 12, 2.25, 11)) {
+          const [dx, dy] = [1, 1.3, 0.75].map(far => [ax * far, ay * far]).find(([a, b]) => p.dry(Math.round(mx + a) - 3, Math.round(my + b) - 3, 7, 7) && p.all(Math.round(mx + a) - 3, Math.round(my + b) - 3, 7, 7, t => t && !t.house)) ?? [];
+          if (dx === undefined) continue;
           const u = Math.round(mx + dx) - 3, v = Math.round(my + dy) - 3;
-          if (!p.dry(u, v, 7, 7)) continue;
           const work = HOUSES[works.pop()];
           p.raise({ kind: 'home', x: u, y: v, w: 7, h: 7, plan: 'octagon', roof: 'felt', wall: 'felt', side: inward(dx / 12, dy / 11), has: work ? ['stove', 'bed', work.has[0], 'mat', '?cooked', '?bedding', '?dairy', '?wear'] : ['stove', 'bed', 'saddle', 'mat', '?cooked', '?bedding', '?dairy', '?tool.stirrup'], who: [p.pick(work ? trade.who : ['farmer', 'woman', 'elder', 'child'])] });
         }

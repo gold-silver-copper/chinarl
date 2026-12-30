@@ -20,6 +20,21 @@ const WHAT = [['云', 'Clouds'], ['鹤', 'Crane'], ['风', 'Wind'], ['泉', 'Spr
 // Whether a site comes within `gap` of a rectangle.
 const touches = (s, [x, y, w, h], gap) => x < s.x + s.w + gap && s.x < x + w + gap && y < s.y + s.h + gap && s.y < y + h + gap;
 
+// What the country about a rectangle is like, wherever that is moved to: `count`
+// is of tiles of a sort in any rectangle, the rest are shares of the ground
+// about it.
+class About {
+  constructor(p, w, h) { Object.assign(this, { p, w, h, x: 0, y: 0, wide: (w + 28) * (h + 28), count: (...r) => p.sum(...r) }); }
+  share(name) { return this.p.sum(name, this.x - 14, this.y - 14, this.w + 28, this.h + 28) / this.wide; }
+  get lake() { return this.p.sum('lake', this.x, this.y, this.w, this.h) / (this.w * this.h); }
+  get high() { return this.share('high'); }
+  get water() { return this.share('water'); }
+  get sea() { return this.share('sea'); }
+  get snow() { return this.share('snow'); }
+  get dry() { return this.share('dry'); }
+  get wood() { return this.share('wood'); }
+}
+
 class Places extends Builder {
   constructor(world, land) {
     super(world, land);
@@ -64,27 +79,23 @@ class Places extends Builder {
     this.wayside();
     this.landmarks();
     this.wall();
-  }
-
-  // What the country about a rectangle is like.
-  about([x, y, w, h]) {
-    const count = (...r) => this.sum(...r), wide = (w + 28) * (h + 28), share = name => count(name, x - 14, y - 14, w + 28, h + 28) / wide;
-    return {
-      count, x, y, w, h, get lake() { return count('lake', x, y, w, h) / (w * h); },
-      get high() { return share('high'); }, get water() { return share('water'); }, get sea() { return share('sea'); }, get snow() { return share('snow'); }, get dry() { return share('dry'); }, get wood() { return share('wood'); },
-    };
+    // (They were only for the choosing.)
+    this.sums = null;
   }
 
   // Everywhere that something so large could be built, and how well each place
   // suits it: [x, y, how well].
   fair(w, h, wet, steep, suits) {
-    const { damp, high, sea } = this.sums, all = [], row = WIDE + 1, count = (sums, i) => sums[i] - sums[i + w] - sums[i + h * row] + sums[i + h * row + w];
-    for (let y = 4; y < DEEP - h - 4; y += 4) for (let x = 4; x < WIDE - w - 4; x += 4) {
-      const i = y * row + x;
-      if (count(sea, i) || count(damp, i) > wet * w * h || count(high, i) > steep * w * h) continue;
-      // (Nobody builds on a mountain of fire, or over a spring.)
-      if (this.land.wonders.some(({ name, radius, at: [a, b] }) => { const far = radius ?? (name === 'volcano' ? 17 : 9); return a > x - far && a < x + w + far && b > y - far && b < y + h + far; })) continue;
-      all.push([x, y, suits(this.about([x, y, w, h]))]);
+    const { damp, high, sea } = this.sums, all = [], row = WIDE + 1, down = h * row, about = new About(this, w, h);
+    // (Nobody builds on a mountain of fire, or over a spring.)
+    const shun = this.land.wonders.map(({ name, radius, at: [a, b] }) => { const far = radius ?? (name === 'volcano' ? 17 : 9); return [a - w - far, a + far, b - h - far, b + far]; });
+    for (let y = 4; y < DEEP - h - 4; y += 4) next: for (let x = 4; x < WIDE - w - 4; x += 4) {
+      const i = y * row + x, j = i + w, k = i + down, l = k + w;
+      if (sea[i] - sea[j] - sea[k] + sea[l] || damp[i] - damp[j] - damp[k] + damp[l] > wet * w * h || high[i] - high[j] - high[k] + high[l] > steep * w * h) continue;
+      for (const s of shun) if (x > s[0] && x < s[1] && y > s[2] && y < s[3]) continue next;
+      about.x = x;
+      about.y = y;
+      all.push([x, y, suits(about)]);
     }
     return all;
   }
@@ -658,7 +669,7 @@ class Places extends Builder {
         if (!h || h.y + h.h >= DEEP) return;
         const rooms = [];
         for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (world.house[y * WIDE + x] === id && world.open('me', x, y)) rooms.push(y * WIDE + x);
-        dig(rooms, id, 160);
+        dig(rooms, id, 500);
       });
       for (const { under, gate } of this.sites) {
         const [x, y] = under ? gate : world.near(...gate);

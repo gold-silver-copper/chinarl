@@ -138,9 +138,20 @@ function grove(seed, salt, x, y, wide) {
   return which;
 }
 
-// The country that a tile is in, as a number from 0 to 1. Each has its own
-// fortune, and its people like, sow and know what others do not (lives.js).
-const regionAt = (seed, x, y) => grove(seed, 117, x, y, REGION);
+// The country that a tile is in, as a number from 0 to 1: that of the nearest of
+// a few middles, one to each REGION of the land, with borders that wander. Each
+// has its own fortune, and its people like, sow and know what others do not
+// (lives.js).
+const ACROSS = Math.round(WIDE / REGION), DOWN = Math.round(DEEP / REGION);
+function regionAt(seed, x, y) {
+  const u = x + 30 * noise(seed, 70, x / 70, y / 70, 2), v = y + 30 * noise(seed, 71, x / 70, y / 70, 2), many = ACROSS * DOWN;
+  let best = Infinity, which = 0;
+  for (let n = 0; n < many; n++) {
+    const h = hash(seed, 117, n, 0), a = (n % ACROSS + 0.2 + 0.6 * (h & 1023) / 1024) * WIDE / ACROSS - u, b = (Math.floor(n / ACROSS) + 0.2 + 0.6 * (h >>> 10 & 1023) / 1024) * DEEP / DOWN - v, far = a * a + b * b;
+    if (far < best) [best, which] = [far, n];
+  }
+  return ((which + hash(seed, 118, 0, 0)) % many + 0.5) / many;
+}
 
 // The same seams run through the face of a mountain and the caves below it.
 function surfaceOre(seed, x, y) {
@@ -422,7 +433,7 @@ function makeLand(seed, put) {
   const lowland = (x, y) => { const i = y * WIDE + x; return !isSea[i] && !water[i] && height[i] < foot; };
   const best = (score, away = 0) => {
     let at = null, top_ = 0.5;
-    for (let y = 22; y < DEEP - 22; y += 2) for (let x = 22; x < WIDE - 22; x += 2) {
+    for (let y = 22; y < DEEP - 22; y += 3) for (let x = 22; x < WIDE - 22; x += 3) {
       // (What comes to nothing much is not looked at any further.)
       const base = score(y * WIDE + x, x, y);
       if (base + 0.12 <= top_) continue;

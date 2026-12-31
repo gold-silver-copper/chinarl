@@ -138,12 +138,11 @@ The review (`approved.tsv`, `decisions.tsv`, `findings.tsv`, `followup.tsv`,
 `catalogue.mjs --legacy` still reads. It is checked against that and changes
 nothing in the game. Most of those items have since been replaced.
 
-What the game has now is checked by itself. `attested.tsv` cites a sense for
-every word of the things that the world makes (`matter.js`). Such an item is
-admitted by its word and reading there; its English is ours. What is cited from
-the shipped dictionary must be at that line, word for word. `retired.tsv` lists
-the reviewed items that are gone: CI fails if anything else is. An item that is
-neither made nor retired must be as it was reviewed.
+What the game has now is checked by itself: its English is made of senses of the
+shipped dictionary by `tools/glosses.py`, and `evidence.py` looks for every part of
+it there again. `attested.tsv` cites a sense for the words of what the world made
+when it was written; what is cited from the shipped dictionary must be at that line,
+word for word.
 
 `later.tsv` holds what the stricter evidence of branch `bakeoff-evidence` (tag
 `bakeoff-evidence-v5`) says of words on the shortlist that it holds back or

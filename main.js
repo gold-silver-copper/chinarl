@@ -253,14 +253,14 @@ function graphics() {
 
 async function start() {
   await Promise.all([...document.fonts].map(async f => {
-    try { await f.load(); } catch (e) { wrong(`Could not load ${f.family}: ${e}`); }
+    try { await f.load(); } catch (e) { wrong(e); }
   }));
   // (So that the page is seen before the world is made.)
   await new Promise(done => setTimeout(done, 40));
   graphics();
   $('map').addEventListener('webglcontextlost', guard(e => {
     e.preventDefault();
-    wrong('WebGL context lost. Waiting for the browser to restore it.');
+    wrong(`等候 ${noun('等候').en}`);
   }));
   $('map').addEventListener('webglcontextrestored', guard(graphics, true));
   atlas = new Atlas($('atlas'));

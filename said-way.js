@@ -2,7 +2,6 @@
 heard('way', `
 @老子/道经/第一章
 =laozi
-名可名，非常名。|The name that can be named is not the enduring and unchanging name.
 无名天地之始，有名万物之母。|(Conceived of as) having no name, it is the Originator of heaven and earth; (conceived of as) having a name, it is the Mother of all things.
 玄之又玄，众妙之门。|Where the Mystery is the deepest is the gate of all that is subtle and wonderful.
 @老子/道经/第二章
@@ -601,7 +600,6 @@ heard('tale', `
 @庄子/内篇/齐物论
 昔者十日并出，万物皆照，而况德之进乎日者乎！|Once upon a time, ten suns came out together, and all things were illuminated thereby. How much more then should virtue excel suns?
 曩子行，今子止；曩子坐，今子起。何其无特操与？|At one moment you move: at another you are at rest. At one moment you sit down: at another you get up. Why this instability of purpose?
-昔者庄周梦为胡蝶，栩栩然胡蝶也。|I, Chuang Tzŭ, dreamt I was a butterfly, fluttering hither and thither, to all intents and purposes a butterfly.
 @庄子/内篇/人间世
 汝不知夫螳螂乎？怒其臂以当车辙，不知其不胜任也，是其才之美者也。|Don't you know the story of the praying mantis? In its rage it stretched out its arms to prevent a chariot from passing, unaware that this was beyond its strength, so admirable was its energy!
 @庄子/内篇/德充符
@@ -1632,7 +1630,6 @@ heard('food', `
 @庄子/内篇/养生主
 臣之所好者道也，进乎技矣。|I have always devoted myself to TAO. It is better than skill.
 始臣之解牛之时，所见无非全牛者；三年之后，未尝见全牛也|When I first began to cut up bullocks, I saw before me simply whole bullocks. After three years' practice, I saw no more whole animals.
-良庖岁更刀，割也；族庖月更刀，折也|A good cook changes his chopper once a year,--because he cuts. An ordinary cook, once a month,--because he hacks.
 今臣之刀十九年矣，所解数千牛矣，而刀刃若新发于硎。|I have had this chopper nineteen years, and although I have cut up many thousand bullocks, its edge is as if fresh from the whetstone.
 每至于族，吾见其难为，怵然为戒，视为止，行为迟|when I come upon a hard part where the blade meets with a difficulty, I am all caution. I fix my eye on it. I stay my hand
 @庄子/内篇/齐物论

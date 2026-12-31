@@ -68,7 +68,7 @@ function recite({ zh, en, from }, who) {
     kind: who ? 'speech' : 'quote',
     zh: [...(who ? [[who.zh, who.tone, who], ['：', 'plain']] : []), [zh, 'quote']],
     from,
-    en: [...(who ? [[`${upper([[who.en]])[0][0]}: `, who.tone]] : []), [en, 'quote']],
+    en: [...(who ? [[`${who.en}: `, who.tone]] : []), [en, 'quote']],
   };
 }
 // Whose sayings each of those are.

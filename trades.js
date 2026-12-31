@@ -157,7 +157,7 @@ const HOUSES = Object.fromEntries(rows(`
   brewery     tiles,thatch        wine      -              city,town                   brewer                             瓮,vat,榨,甑,mat,瓮,=酿*4,=压*2,=澄,=藏,=浸,=馏,?starter,?grain*2,?lees,?crock.winejar
   teahouse    tiles               tea       -              city*2,village,town         elder,merchant,scholar             table,teapot,bench,table,汤瓶,bench,蒸笼,~tea,=点*3,?music,?crock.teabowl*4,?tea,?teawhisk,?cake,?snack,?bread,?nut,?fruit
   roastery    tiles,thatch        -         -              -                           farmer                             茶焙,甑,stove,碾,creel,~tea,=焙*3,=蒸*3,=碾,?tea.bud
-  papermill   tiles,thatch        -         -              city,village                farmer                             mortar,竹帘,桶,竹帘,=抄*7,?oilpaper
+  papermill   tiles,thatch        -         -              city,village                farmer                             mortar,竹帘,桶,竹帘,=捞*7,?oilpaper
   inkshop     tiles               ink       -              city                        scholar                            模子,ink,shelf,writing_brush,table,=压*2,?brush*2,?inkstone*2,?notepaper*2,?paperweight,?sealpaste,?rubbing,?painting
   armoury     tiles               -         weapons        city                        smith                              shelf,chest,?arms*7
   mason       tiles,thatch        -         -              -                           smith                              chisel,statue,stele,hammer,=凿*5
@@ -239,7 +239,7 @@ const HOUSES = Object.fromEntries(rows(`
   return [kind, { roof, sign: sign[0], stock, towns, who, has: has.filter(h => !asks(h)), wants: has.filter(asks) }];
 }));
 // What a house is called by whoever stands in it, where it has a name.
-const CALLED = { inn: ['酒肆', 'Wine Shop'], tavern: ['酒楼', 'Wine House'], brewery: ['酒坊', 'Winery'], cellar: ['酒窖', 'Wine Cellar'], teahouse: ['茶坊', 'Teahouse'] };
+const CALLED = { inn: noun('酒肆'), tavern: noun('酒楼'), brewery: noun('酒坊'), cellar: noun('酒窖'), teahouse: noun('茶坊') };
 // Whose a home is: who lives there, what more stands in it, and what they ask
 // for besides what everybody does.
 const CALLINGS = Object.fromEntries(rows(`

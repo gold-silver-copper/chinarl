@@ -4,18 +4,21 @@
 // and the long wall. Every plan is a figure of geometry (shapes.js) in the
 // manner of whoever built it (styles.js).
 
-const NAMES = [
-  ['青云', 'Azure Cloud'], ['白鹤', 'White Crane'], ['卧龙', 'Sleeping Dragon'], ['黑风', 'Black Wind'], ['落霞', 'Sunset Glow'],
-  ['寒山', 'Cold Mountain'], ['桃花', 'Peach Blossom'], ['黄沙', 'Yellow Sand'], ['清水', 'Clear Water'], ['古柳', 'Old Willow'],
-  ['石门', 'Stone Gate'], ['金鸡', 'Golden Rooster'], ['白石', 'White Stone'], ['双溪', 'Twin Streams'], ['月牙', 'Crescent Moon'],
-  ['飞雪', 'Flying Snow'], ['紫竹', 'Purple Bamboo'], ['铁马', 'Iron Horse'], ['凤凰', 'Phoenix'], ['孤松', 'Lone Pine'],
-  ['玉泉', 'Jade Spring'], ['红叶', 'Red Leaf'], ['天龙', 'Heavenly Dragon'], ['明月', 'Bright Moon'], ['虎跳', 'Leaping Tiger'],
-  ['长风', 'Long Wind'], ['碧波', 'Emerald Wave'], ['鹿鸣', 'Calling Deer'], ['云海', 'Sea of Clouds'], ['听雨', 'Listening Rain'],
-];
-// And made ones: a word for how, and one for what.
-const HOW = [['青', 'Green'], ['白', 'White'], ['黑', 'Black'], ['红', 'Red'], ['金', 'Golden'], ['银', 'Silver'], ['玉', 'Jade'], ['寒', 'Cold'], ['古', 'Ancient'], ['孤', 'Lonely'], ['清', 'Clear'], ['紫', 'Purple'], ['灵', 'Spirit'], ['幽', 'Hidden'], ['碧', 'Emerald'], ['双', 'Twin']];
-const WHAT = [['云', 'Clouds'], ['鹤', 'Crane'], ['风', 'Wind'], ['泉', 'Spring'], ['石', 'Stone'], ['松', 'Pine'], ['竹', 'Bamboo'], ['梅', 'Plum'], ['月', 'Moon'], ['霞', 'Dawn'], ['溪', 'Brook'], ['虎', 'Tiger'], ['鹿', 'Deer'], ['沙', 'Sands'], ['桑', 'Mulberry'], ['雁', 'Goose'], ['枫', 'Maple'], ['井', 'Well']];
-
+// What places are named for: words of the dictionary, for what is fair or far.
+const NAMES = `
+  丹桂 丹凤 井水 仙山 仙岛 仙乐 仙草 仙鹤 光影 冬青 冰原 冰山 冰河 冰湖 冰花 冰雪 原野 古城 吉祥 和平 和风 黄花 城楼 塔楼 夕阳 夜莺 夜鹰 大河
+  大雁 天马 天神 太平 太阳 孤山 孤岛 孤鸟 安乐 寒冬 寒冰 寒夜 寒流 寒潮 寒蝉 寒风 宝剑 宝塔 宝玉 宝石 山坡 山城 山峰 山崖 山岭 山林 山河 山海
+  山神 山谷 山路 平安 幽谷 幽香 彩虹 彩云 日光 日月 日落 明星 明月 明珠 星光 星夜 星月 春光 春日 春秋 春雨 春风 晚霞 晚风 晨星 晨露 暖流 暖风
+  月光 月夜 月桂 望月 望楼 朝日 朝雨 朝露 木兰 杏树 松塔 松柏 松树 松石 枝叶 柏树 柳树 桂花 桃树 桃花 梅花 梅雨 梧桐 森林 枫树 枫叶 乐园 树林
+  水井 水仙 水波 水草 水鸟 江山 江水 江湖 沙洲 沙石 河神 河谷 泉水 波浪 波涛 洞天 流星 流水 流沙 浪花 海岛 海风 海鸟 海鸥 海龟 深山 深秋 深谷
+  清晨 清泉 清风 湖水 溪水 溪流 溪谷 烟波 烟雨 烟霞 瑞雪 田园 白玉 白莲 白雪 白云 白霜 碧玉 神仙 神山 神鸟 祥光 祥瑞 祥云 秋日 秋叶 秋雨 秋霜
+  竹林 红日 红叶 红莲 紫竹 紫草 绿树 绿水 绿洲 绿草 绿叶 繁星 繁花 翠鸟 桑树 花木 花海 花草 花香 草原 草木 荷花 荷叶 菊花 落日 落叶 莲花 蓝天
+  兰花 虹桥 野花 野草 野马 金星 金沙 金玉 金石 金银 金鱼 银光 银杏 银柳 长夜 长河 长青 关山 阳光 阳春 雨夜 雨林 雨水 雨燕 雨露 雪原 雪夜 雪山
+  雪峰 雪松 雪花 雪莲 云海 云烟 云石 云雾 霜晨 霜雪 霜露 露水 露珠 青天 青山 青春 青松 青石 青翠 青草 青云 风沙 风浪 风雨 风雪 风云 风霜 飞天
+  飞鱼 飞鸟 飞鹰 飞龙 香木 香花 香草 高原 高塔 高山 高峰 高楼 凤凰 麒麟 黄玉 黄菊 黄莺 黑夜 龙凤 铁马 金鸡 卧龙 月牙 清水 白鹤 晨曦 曙光 山茶
+  牡丹 杜鹃 紫藤 蔷薇 残月 新月 圆月 碧空 青苔 孔雀 白鹭 鸳鸯 蝴蝶 蜻蜓 仙境 石榴 芦苇 朱雀 牛郎 金乌 玉兔 紫薇 茶花 芙蓉 海棠 芍药 丁香 茉莉
+  百合 白杨 垂柳 翡翠 琥珀 珊瑚 玛瑙 珍珠 水晶
+`.trim().split(/\s+/);
 
 // Whether a site comes within `gap` of a rectangle.
 const touches = (s, [x, y, w, h], gap) => x < s.x + s.w + gap && s.x < x + w + gap && y < s.y + s.h + gap && s.y < y + h + gap;
@@ -39,7 +42,7 @@ class Places extends Builder {
   constructor(world, land) {
     super(world, land);
     Object.assign(this, { sites: [], marks: [], links: new Map(), below: 0, mazes: this.upto(2) });
-    this.names = [...this.shuffled(HOW.flatMap(([a, b]) => WHAT.map(([c, d]) => [a + c, `${b} ${d}`]))), ...this.shuffled(NAMES)];
+    this.names = this.shuffled(NAMES);
     // The plans go round, so that no two neighbours are built alike.
     this.plans = Object.fromEntries(Object.entries({
       // (Great figures want dry ground; by the water there are streets and steps.)
@@ -131,8 +134,8 @@ class Places extends Builder {
   }
 
   found(kind, x, y, w, h, more) {
-    const { name: [zh, en], build } = SITES[kind], [name, called] = this.names.pop();
-    const site = { kind, x, y, w, h, mx: x + (w >> 1), my: y + (h >> 1), zh: name + zh, en: `${called} ${en}`, gate: [x + (w >> 1), y + h - 1], plan: kind, ...more };
+    const { name, build } = SITES[kind];
+    const site = { kind, x, y, w, h, mx: x + (w >> 1), my: y + (h >> 1), ...compound(this.names.pop(), name), gate: [x + (w >> 1), y + h - 1], plan: kind, ...more };
     this.sites.push(site);
     if (kind !== 'village') build?.(this, site);
     this.paint = 0;
@@ -268,9 +271,9 @@ class Places extends Builder {
       if (!been[y * WIDE + x]) continue;
       // (First an old foundry, where what is in the tombs was cast, and a kiln, for
       // every jar was fired somewhere.)
-      const first = tries < 2600 && ['古冶', '炭窑'].filter(zh => !this.marks.some(m => m.zh === zh)), all = first?.length ? by[country]?.filter(({ mark }) => first.includes(mark[2])) : by[country];
+      const first = tries < 2600 && ['古冶', '炭窑'].filter(zh => !this.marks.some(m => m.zh === zh)), all = first?.length ? by[country]?.filter(({ mark }) => first.includes(mark[2].zh)) : by[country];
       if (!all?.length) continue;
-      const [, , zh, en, plan, legend] = drawn_(all, this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
+      const [, , name, plan, legend] = drawn_(all, this.random()).mark, h = plan.length, w = Math.max(...plan.map(l => [...l].length));
       if (this.marks.some(m => Math.hypot(m.x - x, m.y - y) < 26) || this.site_(x, y) || this.site_(x + w, y + h)) continue;
       if (!this.all(x - 1, y - 1, w + 2, h + 2, t => vacant(t) || (country === 'marsh' && t && !t.house && !t.is.blocks && !t.is.road))) continue;
       const mirror = chance(world.seed, 91, x, y) < 0.5;
@@ -281,7 +284,7 @@ class Places extends Builder {
         if (what?.startsWith('_')) this.put(x + u, y + v, what.slice(1));
         else this.stand(x + u, y + v, what);
       }));
-      this.marks.push({ x, y, w, h, zh, en });
+      this.marks.push({ x, y, w, h, ...name });
     }
   }
 

@@ -1607,7 +1607,6 @@ heard('way', `
 飘飘乎如遗世独立，羽化而登仙。|We seemed to be moving in another sphere, sailing through air like the Gods.
 挟飞仙以遨游，抱明月而长终。|Ah, that I might cling to some angel’s wing and roam with him for ever! Ah, that I might clasp the bright moon in my arms and dwell with her for aye!
 盖将自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也|Relatively speaking, Time itself is but an instant of time; absolutely speaking, you and I, in common with all matter, shall exist to all eternity.
-且夫天地之间，物各有主，苟非吾之所有，虽一毫而莫取。|The objects we see around us are one and all the property of individuals. If a thing does not belong to me, not a particle of it may be enjoyed by me.
 惟江上之清风，与山间之明月|But the clear breeze blowing across this stream, the bright moon streaming over yon hills
 @楚辞/屈原/山鬼
 余处幽篁兮终不见天，路险难兮独后来|But dark is the grove wherein I dwell. No light of day reaches it ever. The path thither is dangerous and difficult to climb.

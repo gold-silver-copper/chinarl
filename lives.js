@@ -277,10 +277,10 @@ class Lives {
   // One made so: { type, word, at, rule, parts }. What a workshop makes of a
   // sort is all of one making.
   make(type, offer, spot, i) {
-    if (offer.raw) return { type, word: offer.raw.word, en: offer.raw.en, at: offer.i };
+    if (offer.raw) return { type, word: offer.raw.word, at: offer.i };
     const { way, shop } = offer, at = shop?.i ?? i, id = shop && `${type.n} ${at}`;
     if (this.lots.has(id)) return this.lots.get(id);
-    const lot = { type, word: THING[type.key].zh, en: THING[type.key].en, at, rule: way.rule };
+    const lot = { type, word: THING[type.key].zh, at, rule: way.rule };
     lot.parts = way.parts.map(part => this.make(part, this.offer(part, shop?.spot ?? spot, shop?.home), shop?.spot ?? spot, at));
     if (id) this.lots.set(id, lot);
     return lot;
@@ -548,17 +548,15 @@ class Lives {
 
   // ------------------------------------------------------- the telling of it
 
-  // What can be told of the thing at a tile, in one line of both languages.
+  // What can be told of the thing at a tile: what it is of, from where, what was
+  // done to it there or elsewhere, and how it is now.
   tale(x, y) {
     const good = this.goods.get(y * WIDE + x);
     if (!good) return null;
-    const where = i => this.world.place(i % WIDE, Math.floor(i / WIDE)), { lot, condition } = good;
+    const where = i => toned_(this.world.place(i % WIDE, Math.floor(i / WIDE)), 'place'), { lot, condition } = good;
     let raw = lot;
     while (raw.parts) raw = raw.parts[0];
-    const [zh, en] = where(raw.at), [zh2, en2] = where(lot.at), [how, said] = { worn: ['旧了。', ' Worn.'], mended: ['补过。', ' Mended.'], lost: ['有人丢了。', ' Somebody lost it.'], old: ['很古老。', ' Very old.'], broken: ['坏了。', ' Broken.'] }[condition] ?? ['', ''];
-    return {
-      zh: lot.rule ? `${zh}的${raw.word}，${zh2 === zh ? '就地' : zh2}${lot.rule.do}成。${how}` : `${zh}的${raw.word}。${how}`,
-      en: lot.rule ? `Of ${raw.en} from ${en}, ${lot.rule.done} ${zh2 === zh ? 'there' : 'at ' + en2}.${said}` : `From ${en}.${said}`,
-    };
+    const from = where(raw.at), at = where(lot.at), now = { worn: '旧', mended: '补', lost: '丢', old: '古', broken: '破' }[condition];
+    return told('tale', toned_(noun(raw.word), 'gear'), from, ...(lot.rule ? [toned_(noun(lot.rule.do), 'deed')] : []), ...(at.zh === from.zh ? [] : [at]), ...(now ? [toned_(noun(now), 'plain')] : []));
   }
 }

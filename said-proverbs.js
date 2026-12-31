@@ -669,7 +669,6 @@ heard('learned', `
 天下书同文。|Books are alike the Empire over.
 诗中有画，画中有诗。|There are pictures in poems, and poems in pictures.
 诗书不负三代。|Poetry and letters do not neglect three generations.
-教不严，师之惰。|Undignified teaching proves a lazy master.
 惜钱莫教子，护短莫从师。|If you are a miser do not educate your son; and if you wish to hide his faults pay no heed to his teacher.
 师严则道尊。|When a teacher is dignified, teaching is respected.
 财主败落便教书。|When a rich man becomes poor he becomes a teacher.

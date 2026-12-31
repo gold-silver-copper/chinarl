@@ -416,11 +416,9 @@ heard('learned', `
 heard('young', `
 =trimetric
 @三字经/全文
-性相近，习相远。|Their natures are much the same; their habits become widely different.
 苟不教，性乃迁。|If foolishly there is no teaching, the nature will deteriorate.
 教之道，贵以专。|The right way in teaching is to attach the utmost importance to thoroughness.
 教五子，名俱扬。|He taught five sons, each of whom raised the family reputation.
-玉不琢，不成器。人不学，不知义。|If jade is not polished, it cannot become a thing of use. If a man does not learn, he cannot know his duty towards his neighbour.
 为人子，方少时。亲师友，习礼仪。|He who is the son of a man, when he is young should attach himself to his teachers and friends. and practise ceremonial usages.
 香九龄，能温席。|Hsiang, at nine years of age, could warm (his parents') bed.
 孝于亲，所当执。|Filial piety towards parents is that to which we should hold fast.

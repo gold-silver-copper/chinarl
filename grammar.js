@@ -35,8 +35,8 @@ function pattern(text) {
   return { lends: text[0] === '^', types: [], fits: type => (type.form === all[0] || type.groups.has(all[0]) || all[0][0] === '~') && all.every(t => type.tags.has(t)) && !not.some(t => type.tags.has(t)) };
 }
 
-const RULES = rows(WORKS_).flatMap(([verb, done, at, needs, makes, art]) => (needs.includes('+') ? [needs] : needs.split('/')).map(need => ({
-  do: verb, done: spaced(done), art: parseInt(art), homed: art.endsWith('*'),  // (at home in one country)
+const RULES = rows(WORKS_).flatMap(([verb, at, needs, makes, art]) => (needs.includes('+') ? [needs] : needs.split('/')).map(need => ({
+  do: verb, art: parseInt(art), homed: art.endsWith('*'),  // (at home in one country)
   at: at === '=' ? null : at.split(','),  // (null: it is made where it stands)
   needs: need.split('+').map(pattern),
   makes: makes.split('/').map(out => {
@@ -76,9 +76,9 @@ function type_(form, tags) {
 }
 function learn(type) { if (type.n === undefined) type.n = TYPES.push(type) - 1; }
 
-for (const [word, en, tags, from] of rows(SOURCES_)) {
+for (const [word, tags, from] of rows(SOURCES_)) {
   const [form, ...rest] = tags.split('.'), type = type_(form, rest);
-  type.raw.push({ word, en: spaced(en), from: from.split(',') });
+  type.raw.push({ word, from: from.split(',') });
   learn(type);
 }
 function compose(rule, parts) {
@@ -117,8 +117,8 @@ for (const type of TYPES) {
   type.tells = { dear: type.dear };
   const warm = Math.max(0, ...Object.keys(WARM).map(t => is(type, t) ? WARM[t] : 0));
   if (warm && ['wear', 'bedding', 'cloth', 'felt'].some(t => is(type, t))) type.tells.warm = warm;
-  if (is(type, 'fresh')) type.tells.keeps = 'a day';
-  else if (['.dried', '.salted', 'pickle', '.smoked', '.honeyed'].some(t => is(type, t))) type.tells.keeps = 'months';
+  if (is(type, 'fresh')) type.tells.keeps = 'day';
+  else if (['.dried', '.salted', 'pickle', '.smoked', '.honeyed'].some(t => is(type, t))) type.tells.keeps = 'month';
   if (is(type, '.steel')) type.tells.edge = is(type, '.hundred') ? 3 : 2;
 }
 for (const all of BY_KEY.values()) for (const type of all) type.share = all.length ** -0.8 * Object.keys(OFTEN).reduce((n, t) => is(type, t) ? n * OFTEN[t] : n, 1);

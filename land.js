@@ -520,7 +520,7 @@ function makeLand(seed, put) {
       const c = chance(seed, 46, x, y);
       put(x, y, toWater[i] === 1 ? 'sand' : 'grass', toWater[i] > 1 && c < density * 0.44 ? 'peach' : c > 0.83 ? 'flower' : null);
     });
-    wonders.push({ name: 'blossom', label: ['桃花溪', 'Peach Blossom Brook'], at: peach, radius: 14 });
+    wonders.push({ name: 'blossom', label: noun('桃花溪'), at: peach, radius: 14 });
   }
   // A chain of mineral pools. The lips follow contours of the same inclined
   // basin, so each descending terrace has a shallow rim and a deep side.
@@ -538,7 +538,7 @@ function makeLand(seed, put) {
       if (edge > 12 || depth < 0.24) put(x, y, 'rock', edge > 13 && chance(seed, 49, x, y) < 0.28 ? 'pine' : null);
       else put(x, y, depth < 0.52 ? 'shallow' : depth < 0.84 ? 'pond' : 'pool');
     });
-    wonders.push({ name: 'pools', label: ['彩池', 'Terraced Pools'], at: pools, radius: 12 });
+    wonders.push({ name: 'pools', label: noun('彩池'), at: pools, radius: 12 });
   }
   return { height, warmth, rainfall, flow, wonders, foot, top, sea, toWater, toSea };
 }

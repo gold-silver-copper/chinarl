@@ -24,7 +24,7 @@ jobs:
       - run: python3 -m unittest discover -s tools/lexicon
       - run: python3 tools/lexicon/collect.py --core --folder "$RUNNER_TEMP/lexicon"
       - run: python3 tools/lexicon/smoke.py "$RUNNER_TEMP/lexicon/core.sqlite"
-  # Whatever people say is in the old books, word for word.
+  # Whatever people say is in the old books, and in their translators', word for word.
   sayings:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -33,6 +33,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv run --script tools/sayings.py "$RUNNER_TEMP/books" --fetch
       - run: uv run --script tools/sayings.py "$RUNNER_TEMP/books"
+      - run: python3 tools/human.py
   # The worlds of this branch, measured beside main and as they were before.
   look:
     if: startsWith(github.head_ref || github.ref_name, 'every-craft')

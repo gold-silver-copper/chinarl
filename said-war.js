@@ -19,7 +19,6 @@ heard('arms', `
 计利以听，乃为之势，以佐其外。|While heeding the profit of my counsel, avail yourself also of any helpful circumstances over and beyond the ordinary rules.
 势者，因利而制权也。|According as circumstances are favourable, one should modify one’s plans.
 兵者，诡道也。|All warfare is based on deception.
-近而示之远，远而示之近|when we are near, we must make the enemy believe we are far away; when far away, we must make him believe we are near.
 利而诱之，乱而取之|Hold out baits to entice the enemy. Feign disorder, and crush him.
 实而备之，强而避之|If he is secure at all points, be prepared for him. If he is in superior strength, evade him.
 怒而挠之，卑而骄之|If your opponent is of choleric temper, seek to irritate him. Pretend to be weak, that he may grow arrogant.
@@ -54,8 +53,6 @@ heard('arms', `
 以虞待不虞者胜|He will win who, prepared himself, waits to take the enemy unprepared.
 将能而君不御者胜。|He will win who has military capacity and is not interfered with by the sovereign.
 此五者，知胜之道也。|Victory lies in the knowledge of these five points.
-不知彼而知己，一胜一负|If you know yourself but not the enemy, for every victory gained you will also suffer a defeat.
-不知彼，不知己，每战必殆。|If you know neither the enemy nor yourself, you will succumb in every battle.
 @孙子兵法/军形篇
 昔之善战者，先为不可胜，以待敌之可胜。|The good fighters of old first put themselves beyond the possibility of defeat, and then waited for an opportunity of defeating the enemy.
 不可胜在己，可胜在敌。|To secure ourselves against defeat lies in our own hands, but the opportunity of defeating the enemy is provided by the enemy himself.
@@ -151,7 +148,6 @@ heard('arms', `
 不用乡导者，不能得地利。|We shall be unable to turn natural advantages to account unless we make use of local guides.
 故兵以诈立，以利动|In war, practise dissimulation, and you will succeed. Move only if there is a real advantage to be gained.
 以分合为变者也。|Whether to concentrate or to divide your troops, must be decided by circumstances.
-难知如阴，动如雷震。|Let your plans be dark and impenetrable as night, and when you move, fall like a thunderbolt.
 掠乡分众，廓地分利|When you plunder a countryside, let the spoil be divided amongst your men; when you capture new territory, cut it up into allotments for the benefit of the soldiery.
 悬权而动。|Ponder and deliberate before you make a move.
 先知迂直之计者胜，此军争之法也。|He will conquer who has learnt the artifice of deviation. Such is the art of manœuvering.
@@ -539,7 +535,6 @@ heard('arms', `
 开以阴阳，持以春夏，行以秋冬。|It operates under the influence of the Yin and the Yang. In spring and summer it is at rest. In autumn and winter it moves abroad.
 此剑直之无前，举之无上，案之无下，运之无旁。上决浮云，下绝地纪。|Push it, it does not advance. Raise it, it does not go up. Lower it, it does not go down. Whirl it around, it does not change position. Above, it cleaves the floating clouds; below, it cuts through the density of earth.
 此剑一用，匡诸侯，天下服矣。|One flash of this blade, and the princes of the empire submit.
-以清廉士为锷，以贤良士为脊，以忠圣士为镡，以豪桀士为夹。|The incorruptible are its edge. The virtuous are its back. The loyal are its hilt. The heroic are its sheath.
 上法圆天以顺三光，下法方地以顺四时，中和民意以安四乡。|Above, it models itself upon the round heaven, in order to keep in harmony with the sun, moon, and stars. Below, it models itself upon the square earth, in order to keep in harmony with the four seasons. It adapts itself to the wishes of the people, in order to diffuse peace on all sides.
 此剑一用，如雷霆之震也|One flash of this blade is like a roaring clap of thunder.
 四封之内，无不宾服而听从君命者矣。|Between the boundaries of the State there is not left one but who yields and obeys the command of his prince.

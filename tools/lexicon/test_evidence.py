@@ -1,7 +1,7 @@
 import unittest
 from collect import classifiers
 from families import categories
-from evidence import admit, alternatives, attest, check_batches, check_followup, game, newer, physical_sense, reading, renew, review
+from evidence import admit, alternatives, attest, check_batches, check_followup, glossed, newer, physical_sense, reading, review
 
 
 class Gate(unittest.TestCase):
@@ -120,30 +120,15 @@ class Gate(unittest.TestCase):
         for change in [dict(sense='cloth'), dict(pinyin='mǎbù'), dict(ref='cedict.js:4 sense 1'), dict(source='memory'), dict(ref='')]:
             with self.assertRaises(ValueError):
                 attest([dict(row, **change)], shipped)
-        label = dict(id='thing:麻布', kind='thing', word='麻布', pinyin='mábù', gloss='hemp cloth')
-        self.assertEqual(list(renew([label], [], attested, [])[0]), ['thing:麻布'])
-        self.assertFalse(renew([dict(label, pinyin='mábú')], [], attested, [])[0])
-        gone = dict(label, id='thing:布')
-        self.assertEqual(renew([label], [gone], attested, ['thing:布'])[1], [])
-        for retired in [[], ['thing:布', 'thing:布'], ['thing:布', 'thing:丝']]:
-            with self.assertRaises(ValueError):
-                renew([label], [gone], attested, retired)
 
-    def test_the_review_does_not_admit_what_is_in_the_game(self):
-        old = dict(id='thing:镯', kind='thing', word='镯', pinyin='zhuó', gloss='bracelet')
-        ring = dict(id='thing:环', kind='thing', word='环', pinyin='huán', gloss='ring')
-        proof = {('镯', 'zhuó', 'bracelet'): 'cedict.js:1 sense 1'}
-        yes = [dict(id=old['id'], word='镯', pinyin='zhuó', sense='bracelet')]
-        flag = [dict(id=ring['id'], status='uncertain', reason='check context')]
-        self.assertEqual(game([old, ring], [old, ring], {}, [], yes, flag, proof), {})
-        # A reviewed item may go, if that is said; its review stays in the ledgers.
-        self.assertEqual(game([old], [old, ring], {}, ['thing:环'], yes, flag, proof), {})
-        # One that is made now needs its citation, whatever was said of the old one.
-        jade = dict(old, word='玉环', pinyin='yùhuán', gloss='jade ring')
-        self.assertEqual(game([jade], [old], {('玉环', 'yùhuán'): 'moe /1'}, [], yes, [], proof), {'thing:镯': 'moe /1'})
-        for now in [[jade], [old, dict(ring, id='thing:佩')], []]:
+    def test_the_game_speaks_in_the_words_of_the_dictionary(self):
+        shipped = {'1': ('麻布', 'ma2 bu4', 'hemp cloth; sackcloth'), '2': ('铜', 'tong2', 'copper (chemistry)'), '3': ('镜', 'jing4', 'mirror')}
+        label = dict(id='thing:麻布', word='麻布', gloss='sackcloth')
+        self.assertEqual(glossed([label], shipped), {'thing:麻布': '1'})
+        self.assertEqual(glossed([dict(id='铜镜', word='铜镜', gloss='copper + mirror')], shipped), {'铜镜': '2, 3'})
+        for word, gloss in [('麻布', 'rough cloth'), ('铜镜', 'mirror'), ('铜镜', 'bronze + mirror')]:
             with self.assertRaises(ValueError):
-                game(now, [old], {}, [], yes, [], proof)
+                glossed([dict(label, word=word, gloss=gloss)], shipped)
 
     def test_a_later_verdict_is_told_of_a_reviewed_word(self):
         row, words = dict(word='玉镯', verdict='late or doubtful', reason='Use 玉环.'), [dict(word='玉镯')]

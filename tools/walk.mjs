@@ -15,6 +15,7 @@ for (const [name, of] of [['Lives', G.Lives]]) for (const part of ['traps', 'equ
   of.prototype[part] = function (...a) { if (deep++) { try { return was.apply(this, a); } finally { deep--; } } const t = performance.now(); try { return was.apply(this, a); } finally { deep--; spent[part] = (spent[part] ?? 0) + performance.now() - t; } };
 }
 console.log(`grammar and all: ${Math.round(performance.now() - born)} ms, ${G.TYPES.length} types`);
+const flat = side => side.map(([text]) => text).join('');
 const rules = G.LEDGER.rules, makes = Object.values(rules.steps).reduce((n, s) => n + s.makes.length, 0);
 console.log(`rules: ${Object.keys(rules.yields).length} yields, ${Object.keys(rules.steps).length} works, ${makes} makings`);
 if (process.argv.includes('rules')) for (const [verb, { at, makes }] of Object.entries(rules.steps)) {
@@ -54,12 +55,12 @@ for (const seed of process.argv.slice(2).filter(Number).map(Number)) {
   // What is worth a journey: the work of the few who know how.
   const best = new Map();
   for (const t of made) { const { lot } = w.lives.goods.get(t.id); if (lot.rule?.art > 2 && !best.has(t.word)) best.set(t.word, t); }
-  for (const t of best.values()) console.log(`rare: ${t.word} ${t.at} at ${w.place(...t.at)[0]} | ${w.lives.tale(...t.at).zh}`);
+  for (const t of best.values()) console.log(`rare: ${t.word} ${t.at} at ${w.place(...t.at).zh} | ${flat(w.lives.tale(...t.at).zh)}`);
   const lines = new Map();
   for (const t of made) if (!lines.has(t.word)) lines.set(t.word, t);
   for (const t of [...lines.values()].filter((_, i) => i % 6 === 0)) {
     const { zh, en } = w.lives.tale(...t.at), trace = G.LEDGER.trace(w, t.id);
-    console.log(`${t.word} ${t.at} | ${zh} | ${en} | ${trace.steps.map(s => `${s.do}(${s.in})>${s.out}`).join(' ')} | ${trace.routes.map(r => r.path.reduce((n, [a, b], i, all) => i ? n + Math.abs(a - all[i - 1][0]) + Math.abs(b - all[i - 1][1]) : 0, 0)).join('+')} | ${trace.owner?.who ?? '-'} ${trace.condition}`);
+    console.log(`${t.word} ${t.at} | ${flat(zh)} | ${flat(en)} | ${trace.steps.map(s => `${s.do}(${s.in})>${s.out}`).join(' ')} | ${trace.routes.map(r => r.path.reduce((n, [a, b], i, all) => i ? n + Math.abs(a - all[i - 1][0]) + Math.abs(b - all[i - 1][1]) : 0, 0)).join('+')} | ${trace.owner?.who ?? '-'} ${trace.condition}`);
   }
 }
 const all = new Set(G.TYPES.flatMap(t => [t.key && G.THING[t.key].zh, ...t.raw.map(r => r.word)]).filter(z => z && [...G.KEY_OF.keys()].includes(z)));

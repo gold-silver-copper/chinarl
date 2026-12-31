@@ -58,7 +58,7 @@ small:empty { display: none; }
 .foot { display: grid; gap: 8px; pointer-events: none; }
 .foot .key, .foot .row { pointer-events: auto; }
 .keys { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
-.key { --tone: var(--faint); height: var(--keys); display: grid; grid-template-columns: minmax(0, 1fr); place-content: center; justify-items: center; padding: 0 6px; background: var(--glass); box-shadow: 0 0 0 2px var(--tone); cursor: pointer; }
+.key { --tone: var(--faint); min-height: var(--keys); display: grid; grid-template-columns: minmax(0, 1fr); place-content: center; justify-items: center; padding: 0 6px; background: var(--glass); box-shadow: 0 0 0 2px var(--tone); cursor: pointer; }
 .key b { color: var(--tone); line-height: 34px; }
 /* (What a word means may be longer than there is room for: the card has it whole.) */
 .key small, .row small { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -87,7 +87,8 @@ small:empty { display: none; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; }
 .head > :is(i, b, small) { margin-left: 8px; }
 .life, .things { display: flex; gap: 4px; }
-.things { gap: 18px; }
+.things { gap: 18px; } .things > * { flex: 1 1 0; } .things [lang=zh] { white-space: nowrap; }
+.card .key { padding: 0 2px; } .card .key small { white-space: normal; text-align: center; line-height: 14px; }
 .life span { font-size: 16px; line-height: 20px; color: var(--life); }
 .life .lost { opacity: .18; }
 

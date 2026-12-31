@@ -62,6 +62,19 @@ function heard(kind, text) {
     }
   }
 }
+// Whole books that can be read, by the translator's book: each a list of tales,
+// and of each its title, where it is from, and the Chinese|the English step by
+// step (null where the translator passes something over). One comes when it is
+// first opened, for they are long. `tools/books.py` compares them with the books.
+const SHELF = {};
+function book(by, text) {
+  const tales = SHELF[by] = [];
+  for (const line of text.split('\n')) {
+    if (line[0] === '@') tales.push({ zh: line.split('/').at(-1), from: sourceOf(line.slice(1), by), steps: [] });
+    else if (line[0] === '=') tales.at(-1).en = line.slice(1);
+    else if (line) tales.at(-1).steps.push(line === '~' ? null : line.split('|'));
+  }
+}
 // It as a line of the log; `who` is the one that says it.
 function recite({ zh, en, from }, who) {
   return {

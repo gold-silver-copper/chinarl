@@ -63,7 +63,7 @@ files = sorted(p.name for p in here.glob("said-*.js"))
 bare = lambda name: re.sub(r"[\s　]", "", name)
 
 if asked == ["--fetch"]:
-    wanted = {piece for name in files for _, piece, _, _ in read(name)}
+    wanted = {piece for name in files for _, piece, _, _ in read(name)} | {line[1:].strip() for p in here.glob("book-*.js") for line in p.read_text().splitlines() if line.startswith("@")}
     # (The names of all that there is come first, without what is in them.)
     bones = there / "names.git"
     git = lambda *args: subprocess.run(["git", "--git-dir", str(bones), *args], check=True, capture_output=True).stdout.decode()

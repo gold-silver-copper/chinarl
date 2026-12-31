@@ -139,6 +139,21 @@ async function exercise(page, seed, phone) {
     return out;
   });
   if (amiss.length) throw Error(amiss.slice(0, 8).join('; '));
+  act('read a book, look a word of it up, and turn the page');
+  await page.evaluate(() => ui.read(3));
+  await page.locator('.card.book .zh .word').first().waitFor();
+  const read = await page.evaluate(() => {
+    const { card } = ui, title = card.querySelector('.head').textContent;
+    ui.open(card.querySelector('.zh .word').what, { span: card.querySelector('.zh .word') });
+    if (ui.card === card) return 'no word';
+    ui.shut();
+    if (ui.card !== card) return 'the book is lost behind a word';
+    ui.read(4);
+    const other = ui.card.querySelector('.head').textContent;
+    ui.shut();
+    return other === title ? 'the same page' : '';
+  });
+  if (read) throw Error(read);
   await tap(1, 1);
   await page.mouse.wheel(0, -120);
   act('walk');

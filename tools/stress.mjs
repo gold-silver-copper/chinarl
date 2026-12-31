@@ -104,7 +104,7 @@ async function exercise(page, seed, phone) {
   }
   act('what is said, and the cards of its words');
   const amiss = await page.evaluate(() => {
-    const out = [], over = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, all = Object.keys(QUOTES.people);
+    const out = [], over = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, all = Object.values(SPEAKERS).flat();
     const tap = e => { const b = e.getBoundingClientRect(), at = { bubbles: true, pointerType: 'mouse', pointerId: 7, clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }, on = document.elementFromPoint(at.clientX, at.clientY); for (const type of ['pointerdown', 'pointerup']) on.dispatchEvent(new PointerEvent(type, at)); return on; };
     for (let k = 0; k < 60; k++) {
       ui.clear();

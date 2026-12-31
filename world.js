@@ -56,7 +56,7 @@ class World {
     this.lamp = this.lamps();
     this.shape();
     this.look();
-    this.say(0, recite(QUOTES.start.start));
+    if (QUOTES.start.start) this.say(0, recite(QUOTES.start.start));
   }
 
   random() { return chance(this.seed, 99, this.drawn++); }
@@ -306,7 +306,7 @@ class World {
   }
 
   // Whoever I pass says what such people say, once.
-  greet(one, now) { if (!one.said && QUOTES.people[one.who]) this.tell(one, now); }
+  greet(one, now) { if (!one.said && KIND_OF_SPEAKER[one.who]) this.tell(one, now); }
   // People always have something more to say.
   tell(one, now) {
     const all = sayings(one.who, hash(this.seed, 88, ...one.home)), n = one.said ?? 0;

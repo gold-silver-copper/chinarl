@@ -96,7 +96,7 @@ class Tour {
     if (this.spot.stay) return;
     const site = this.world.site(...this.spot.at), said = saidOf(this.spot.plan ? this.spot : site) ?? QUOTES.land[zh];
     if (said) this.world.say(now, recite(said));
-    if (site?.trade) this.world.say(now, recite(QUOTES.trades[site.trade]));
+    if (QUOTES.trades[site?.trade]) this.world.say(now, recite(QUOTES.trades[site.trade]));
   }
 
   play(now) {

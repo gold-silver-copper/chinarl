@@ -236,18 +236,23 @@ def attest(rows, shipped):
     return attested
 
 
-def renew(labels, legacy, attested, retired):
-    """The items that are made by rules now (matter.js), with their citations,
-    and the legacy that is left. Whatever is gone must be said to be."""
-    current, old = {r['id']: r for r in labels}, {r['id']: r for r in legacy}
-    if len(retired) != len(set(retired)) or set(retired) != old.keys() - current.keys():
-        raise ValueError(f'Retired and missing items differ: {set(retired) ^ (old.keys() - current.keys())}')
-    made = {}
-    for key, r in current.items():
-        cited = attested.get((r['word'], sound(r['pinyin'])))
-        if r['kind'] == 'thing' and old.get(key) != r and cited:
-            made[key] = cited
-    return made, [r for r in legacy if r['id'] not in made and r['id'] in current]
+def glossed(labels, shipped):
+    """{id: citation} of what the game has now: its English is a part of a sense that
+    the shipped dictionary has of that very word, or, on both sides of each ` + `, of
+    a word that it is made of."""
+    senses, out = {}, {}
+    for ref, (word, _, sense) in shipped.items():
+        senses.setdefault(word, []).append((sense, ref))
+    for r in labels:
+        word, parts, refs = r['word'], r['gloss'].split(' + '), []
+        among = [word] if len(parts) == 1 else [word[i:j] for i in range(len(word)) for j in range(i + 1, len(word) + 1)]
+        for part in parts:
+            ref = next((ref for w in among for sense, ref in senses.get(w, []) if part in sense), None)
+            if not ref:
+                raise ValueError(f"Not the dictionary's: {word}: {part}")
+            refs.append(ref)
+        out[r['id']] = ', '.join(refs)
+    return out
 
 
 def newer(rows, shortlist):
@@ -259,16 +264,6 @@ def newer(rows, shortlist):
             raise ValueError(f'Invalid later verdict: {r}')
         seen.add(r['word'])
         yield r
-
-
-def game(labels, legacy, attested, retired, approvals, decisions, dictionary):
-    """The catalogue as it is now: every item is made by a rule and cited, or is
-    an old one, unchanged, that the review approved or flagged."""
-    made, left = renew(labels, legacy, attested, retired)
-    rows = [r for r in labels if r['id'] not in made]
-    here = {r['id'] for r in rows}
-    admit(rows, left, [r for r in approvals if r['id'] in here], [r for r in decisions if r['id'] in here], dictionary)
-    return made
 
 
 # The review is of the catalogue as it was then, which catalogue.mjs keeps, and
@@ -301,7 +296,8 @@ def audit():
                 nouns[w, py, g] = ref
     for (w, py), ref in MOE.items():
         references['moe', ref, w, py] = ('', '')
-    made = game(now, labels, attest(table('attested.tsv'), shipped), [r['id'] for r in table('retired.tsv')], approvals, decisions, dictionary)
+    attest(table('attested.tsv'), shipped)
+    made = glossed(now, shipped)
     approved, blocked = admit(labels, labels, approvals, decisions, dictionary)
     review(labels, labels, approved, blocked, findings, references)
     check_followup(findings, followup, references)
@@ -331,4 +327,4 @@ def audit():
 if __name__ == '__main__':
     labels, approved, blocked, shortlist, proposals, findings, followup, now, made = audit()
     print(f'Reviewed catalogue: {len(labels)} labels, {len(approved)} exact approvals, {len(findings)} reviews, {len(proposals)} alternatives')
-    print(f'Game: {len(now)} labels, {len(made)} attested')
+    print(f"Game: {len(made)} labels, all in the dictionary's words")

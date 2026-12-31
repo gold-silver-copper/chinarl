@@ -73,7 +73,7 @@ function undo(p, { x, y, w, h }, burnt) {
 
 const SITES = {
   sect: {
-    name: ['宗', 'Sect'], hour: 'night', sizes: [[47, 47], [41, 41]], vast: true,
+    name: '宗', hour: 'night', sizes: [[47, 47], [41, 41]], vast: true,
     build(p, site) {
       const { mx, my, w, h } = site, style = p.manner('sword'), plan = site.plan = p.turn('sect'), form = FORMS[style.form], R = w / 2;
       p.each(site, (x, y, dx, dy, u, v) => {
@@ -115,7 +115,7 @@ const SITES = {
     },
   },
   capital: {
-    name: ['京城', 'Capital'], hour: 'noon', sizes: [[75, 69], [67, 61], [59, 55]], vast: true,
+    name: '京城', hour: 'noon', sizes: [[75, 69], [67, 61], [59, 55]], vast: true,
     build(p, site) {
       const { mx, my, w, h } = site, style = p.manner('crown'), plan = site.plan = p.pick(['chess', 'octagon', 'rings', 'canals']);
       const form = FORMS[{ chess: 'square', octagon: 'octagon', rings: 'round', canals: 'square' }[plan]], R = Math.min(w, h) / 2;
@@ -210,7 +210,7 @@ const SITES = {
     },
   },
   village: {
-    name: ['村', 'Village'], hour: 'noon', sizes: [[43, 41], [39, 37]], vast: true,
+    name: '村', hour: 'noon', sizes: [[43, 41], [39, 37]], vast: true,
     build(p, site, facts = farmland(p, site), name = matchTrades([facts])[0]) {
       const { x, y, w, h, mx, my, gate } = site, { land, world } = p;
       const { warm, dry, cold } = facts, wet = p.sum('damp', x, y, w, h);
@@ -354,7 +354,7 @@ const SITES = {
     },
   },
   monastery: {
-    name: ['寺', 'Monastery'], hour: 'night', sizes: [[43, 43], [37, 37]], vast: true,
+    name: '寺', hour: 'night', sizes: [[43, 43], [37, 37]], vast: true,
     build(p, site) {
       const { mx, my, w, h } = site, style = p.manner('dharma'), plan = site.plan = p.turn('monastery');
       const form = FORMS[plan === 'mandala' ? (style.form === 'round' ? 'redented' : style.form) : plan === 'stupa' ? (style.form === 'octagon' ? 'octagon' : 'round') : 'square'], R = w / 2;
@@ -403,7 +403,7 @@ const SITES = {
     },
   },
   shrine: {
-    name: ['观', 'Daoist Temple'], hour: 'dusk', sizes: [[37, 43]], vast: true,
+    name: '观', hour: 'dusk', sizes: [[37, 43]], vast: true,
     build(p, site) {
       const { x, y, w, mx } = site, style = p.manner('dao'), my = y + 25, R = w / 2;
       site.plan = 'taiji';
@@ -436,7 +436,7 @@ const SITES = {
     },
   },
   cult: {
-    name: ['教', 'Cult'], hour: 'night', sizes: [[41, 41], [37, 37]], vast: true,
+    name: '教', hour: 'night', sizes: [[41, 41], [37, 37]], vast: true,
     build(p, site) {
       const { mx, my, w } = site, style = p.manner('cult'), form = FORMS[style.form], R = w / 2;
       site.plan = 'tree';
@@ -458,7 +458,7 @@ const SITES = {
   // Where scholars live: a half-moon pool before the lecture hall, as every
   // academy has, and a tower of books behind it.
   academy: {
-    name: ['书院', 'Academy'], hour: 'noon', sizes: [[35, 39]], vast: true,
+    name: '书院', hour: 'noon', sizes: [[35, 39]], vast: true,
     build(p, site) {
       const { x, y, w, h, mx } = site, style = p.manner('letters');
       p.each(site, (u, v, dx, dy) => {
@@ -474,7 +474,7 @@ const SITES = {
     },
   },
   fortress: {
-    name: ['关', 'Fortress'], hour: 'dusk', sizes: [[43, 43], [37, 37]], vast: true,
+    name: '关', hour: 'dusk', sizes: [[43, 43], [37, 37]], vast: true,
     build(p, site) {
       const { mx, my, w, h } = site, plan = p.pick(['star', 'octagon', 'square']), form = FORMS[plan], R = w / 2;
       if (plan === 'star') site.plan = plan;
@@ -498,7 +498,7 @@ const SITES = {
   },
   // A place that was: a village, a shrine or a monastery, long since.
   ruins: {
-    name: ['废墟', 'Ruins'], hour: 'dusk', sizes: [[39, 37], [33, 31]], vast: true,
+    name: '废墟', hour: 'dusk', sizes: [[39, 37], [33, 31]], vast: true,
     build(p, site) {
       const was = p.pick(['village', 'monastery', 'village', 'fortress']), burnt = p.random() < 0.4;
       if (was === 'fortress') {
@@ -516,7 +516,7 @@ const SITES = {
   },
   // Three round terraces under the open sky, their stones laid in nines.
   altar: {
-    name: ['天坛', 'Altar of Heaven'], hour: 'dusk', sizes: [[31, 31], [27, 27]], vast: true,
+    name: '天坛', hour: 'dusk', sizes: [[31, 31], [27, 27]], vast: true,
     build(p, site) {
       const { mx, my, w } = site, R = w / 2;
       p.manner('crown');
@@ -537,7 +537,7 @@ const SITES = {
   },
   // Huts and heaps before the mouth of a cavern full of ore.
   mine: {
-    name: ['矿山', 'Mine'], hour: 'noon', sizes: [[25, 23]],
+    name: '矿山', hour: 'noon', sizes: [[25, 23]],
     build(p, site) {
       const { x, y, w, h, mx } = site, { world } = p;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.8 + 0.25 * noise(world.seed, 64, u / 5, v / 5, 2) && !world.tile(u, v).is.wet) p.put(u, v, p.random() < 0.6 ? 'soil' : 'rubble'); });
@@ -557,7 +557,7 @@ const SITES = {
     },
   },
   mill: {
-    name: ['磨坊', 'Mill'], hour: 'mist', sizes: [[15, 13]],
+    name: '磨坊', hour: 'mist', sizes: [[15, 13]],
     build(p, site) {
       const { x, y, w, h } = site, { world } = p;
       // The house stands wherever its wheel can be in the brook.
@@ -576,7 +576,7 @@ const SITES = {
     },
   },
   camp: {
-    name: ['寨', 'Stronghold'], hour: 'night', sizes: [[28, 24]],
+    name: '寨', hour: 'night', sizes: [[28, 24]],
     build(p, { x, y, w, h, gate }) {
       const mid = x + (w >> 1);
       gate[0] = mid;
@@ -594,7 +594,7 @@ const SITES = {
     },
   },
   hermitage: {
-    name: ['庐', 'Hermitage'], hour: 'rain', sizes: [[13, 11]],
+    name: '庐', hour: 'rain', sizes: [[13, 11]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.95) p.put(u, v, 'moss'); });
@@ -606,7 +606,7 @@ const SITES = {
   },
   // Two hosts met here.
   battlefield: {
-    name: ['古战场', 'Battlefield'], hour: 'dusk', sizes: [[37, 29]], vast: true,
+    name: '古战场', hour: 'dusk', sizes: [[37, 29]], vast: true,
     build(p, site) {
       const { mx, my } = site, a = p.pick([0, Math.PI / 2]) + 0.3 * (p.random() - 0.5), [cos, sin] = [Math.cos(a), Math.sin(a)];
       // Two ragged fronts, thickest where they met, and open ground elsewhere.
@@ -627,7 +627,7 @@ const SITES = {
   },
   // A market town: four roads into a square, shops about it, houses behind.
   town: {
-    name: ['镇', 'Town'], hour: 'noon', sizes: [[39, 31], [35, 27]], vast: true,
+    name: '镇', hour: 'noon', sizes: [[39, 31], [35, 27]], vast: true,
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p, round = p.random() < 0.5;
       site.plan = round ? 'roundtown' : 'town';
@@ -663,7 +663,7 @@ const SITES = {
   },
   // Where horses are bred: long paddocks, a colour of coat to each.
   stud: {
-    name: ['马场', 'Horse Farm'], hour: 'noon', sizes: [[33, 23]],
+    name: '马场', hour: 'noon', sizes: [[33, 23]],
     build(p, site) {
       const { x, y, w, h, mx } = site;
       p.raise({ kind: 'stables', x: mx - 6, y: y + 1, w: 13, h: 6 });
@@ -680,7 +680,7 @@ const SITES = {
   },
   // Fruit trees, a kind to each quarter, and paths between.
   orchard: {
-    name: ['果园', 'Orchard'], hour: 'noon', sizes: [[25, 21]],
+    name: '果园', hour: 'noon', sizes: [[25, 21]],
     build(p, site) {
       const { mx, my } = site, warm = p.land.warmth[my * WIDE + mx] * 100;
       const fruit = p.shuffled(['peach', 'plum', 'apricot', 'pear', 'persimmon', 'jujube', '李', '楂', '榴', 'tangerine', '柑', '橙', 'lychee', '枇', 'pomelo'].filter(k => [...(FLORA.wood ?? [])].some(e => e.key === k && e.lo - 8 <= warm && warm <= e.hi + 8)));
@@ -695,7 +695,7 @@ const SITES = {
   },
   // Stones that emperors and poets had cut, in rows like an army.
   steles: {
-    name: ['碑林', 'Forest of Steles'], hour: 'mist', sizes: [[23, 21]],
+    name: '碑林', hour: 'mist', sizes: [[23, 21]],
     build(p, site) {
       const { mx, my } = site;
       p.manner('letters');
@@ -708,7 +708,7 @@ const SITES = {
   },
   // Tea in rows that follow the hill round, and the house where it is dried.
   teahill: {
-    name: ['茶园', 'Tea Garden'], hour: 'noon', sizes: [[27, 23]],
+    name: '茶园', hour: 'noon', sizes: [[27, 23]],
     build(p, site) {
       const { mx, my } = site, { world } = p;
       p.each(site, (u, v, dx, dy) => {
@@ -724,7 +724,7 @@ const SITES = {
   },
   // A stronghold on piles in the middle of a lake, its boats inside the wall.
   waterfort: {
-    name: ['水寨', 'Water Fortress'], hour: 'dusk', sizes: [[29, 23]],
+    name: '水寨', hour: 'dusk', sizes: [[29, 23]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p;
       if (p.sum('lake', x, y, w, h) < 0.4 * w * h) return void p.sites.pop();
@@ -741,7 +741,7 @@ const SITES = {
     },
   },
   estate: {
-    name: ['庄', 'Manor'], hour: 'noon', sizes: [[35, 31]],
+    name: '庄', hour: 'noon', sizes: [[35, 31]],
     build(p, site) {
       const { x, y, w, h, mx } = site;
       walled(p, site, 'wall', 'plaza');
@@ -761,7 +761,7 @@ const SITES = {
     },
   },
   nunnery: {
-    name: ['庵', 'Nunnery'], hour: 'dusk', sizes: [[25, 21]],
+    name: '庵', hour: 'dusk', sizes: [[25, 21]],
     build(p, site) {
       const { x, y, w, mx, my } = site;
       walled(p, site, 'wall', 'moss');
@@ -773,7 +773,7 @@ const SITES = {
     },
   },
   vineyard: {
-    name: ['葡萄园', 'Vineyard'], hour: 'noon', sizes: [[29, 22]],
+    name: '葡萄园', hour: 'noon', sizes: [[29, 22]],
     build(p, site) {
       const { mx, y } = site;
       p.each(site, (u, v, dx, dy) => { const lane = dx === 0 || dy % 3 === 0; p.put(u, v, lane ? 'balk' : 'field', !lane && p.random() < 0.9 ? '葡' : null); });
@@ -784,7 +784,7 @@ const SITES = {
     },
   },
   saltworks: {
-    name: ['盐场', 'Salt Works'], hour: 'noon', sizes: [[31, 25], [25, 21]],
+    name: '盐场', hour: 'noon', sizes: [[31, 25], [25, 21]],
     build(p, site) {
       const { x, y, w, mx } = site;
       p.each(site, (u, v) => {
@@ -797,7 +797,7 @@ const SITES = {
     },
   },
   stilts: {
-    name: ['水村', 'Water Village'], hour: 'dusk', sizes: [[31, 15]],
+    name: '水村', hour: 'dusk', sizes: [[31, 15]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
       if (p.sum('lake', x, y, w, h) < 0.2 * w * h) return void p.sites.pop();
@@ -814,7 +814,7 @@ const SITES = {
     },
   },
   pagodas: {
-    name: ['塔林', 'Pagoda Forest'], hour: 'mist', sizes: [[23, 25]],
+    name: '塔林', hour: 'mist', sizes: [[23, 25]],
     build(p, site) {
       const { mx, my } = site;
       p.each(site, (u, v, dx, dy) => {
@@ -826,7 +826,7 @@ const SITES = {
     },
   },
   fair: {
-    name: ['庙会', 'Temple Fair'], hour: 'night', sizes: [[31, 25], [27, 23]],
+    name: '庙会', hour: 'night', sizes: [[31, 25], [27, 23]],
     build(p, site) {
       const { w, h, mx, my } = site;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 1) p.put(u, v, Math.hypot(dx, dy * 1.2) < 7 ? 'plaza' : 'soil'); });
@@ -849,7 +849,7 @@ const SITES = {
   // kiln climbs it; and anywhere all may be about one great kiln. The nearer a town, the more
   // workshops there are.
   kilns: {
-    name: ['窑场', 'Kilns'], hour: 'dusk', sizes: [[31, 23], [27, 21]], craft: '烧',
+    name: '窑场', hour: 'dusk', sizes: [[31, 23], [27, 21]], craft: '烧',
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world, land } = p, high = (u, v) => land.height[clamp(v, 0, DEEP - 1) * WIDE + clamp(u, 0, WIDE - 1)];
       const east = high(mx + 11, my) - high(mx - 11, my), south = high(mx, my + 9) - high(mx, my - 9), climbs = Math.abs(east) > Math.abs(south);
@@ -894,7 +894,7 @@ const SITES = {
     },
   },
   quarry: {
-    name: ['采石场', 'Quarry'], hour: 'noon', sizes: [[25, 21]],
+    name: '采石场', hour: 'noon', sizes: [[25, 21]],
     build(p, site) {
       const { mx, my, y } = site;
       // Cut down in steps, each a little lower, and out by the south.
@@ -909,7 +909,7 @@ const SITES = {
     },
   },
   duel: {
-    name: ['擂台', 'Duelling Stage'], hour: 'noon', sizes: [[25, 21]],
+    name: '擂台', hour: 'noon', sizes: [[25, 21]],
     build(p, site) {
       const { mx, my, y } = site;
       p.each(site, (u, v, dx, dy) => { if (Math.hypot(dx / 12.4, dy / 10.4) < 1) p.put(u, v, Math.abs(dx) <= 5 && Math.abs(dy) <= 4 ? (Math.abs(dx) === 5 || Math.abs(dy) === 4 ? 'stairs' : Math.hypot(dx, dy) < 3.2 ? 'mosaic' : 'terrace') : 'soil'); });
@@ -923,7 +923,7 @@ const SITES = {
     },
   },
   lotusfarm: {
-    name: ['荷塘', 'Lotus Ponds'], hour: 'mist', sizes: [[27, 21]],
+    name: '荷塘', hour: 'mist', sizes: [[27, 21]],
     build(p, site) {
       const { x, y, mx, my } = site;
       p.each(site, (u, v) => {
@@ -938,7 +938,7 @@ const SITES = {
   // A garden of the south: a lake that nobody would think was dug, a walk
   // round it under a roof, and at every turn something to stop for.
   garden: {
-    name: ['园', 'Garden'], hour: 'mist', sizes: [[41, 33], [35, 29]], vast: true,
+    name: '花园', hour: 'mist', sizes: [[41, 33], [35, 29]], vast: true,
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p, style = p.manner('letters');
       const deep = (u, v) => Math.hypot((u - mx) / (w * 0.36), (v - my - 1) / (h * 0.34)) + 0.42 * noise(world.seed, 65, u / 8, v / 8, 2);
@@ -964,7 +964,7 @@ const SITES = {
   },
   // Storehouses along a quay, and piers out to where the water is deep.
   harbour: {
-    name: ['港', 'Harbour'], hour: 'noon', sizes: [[33, 27], [29, 23]], vast: true,
+    name: '港', hour: 'noon', sizes: [[33, 27], [29, 23]], vast: true,
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p;
       p.stream = true;
@@ -993,7 +993,7 @@ const SITES = {
   },
   // Buddhas cut in the living rock, a chamber each, along one face of it.
   grotto: {
-    name: ['石窟', 'Grottoes'], hour: 'dusk', sizes: [[31, 15]],
+    name: '石窟', hour: 'dusk', sizes: [[31, 15]],
     build(p, site) {
       const { x, y, w, h, mx } = site;
       p.manner('dharma');
@@ -1013,7 +1013,7 @@ const SITES = {
   // A round tower to watch the stars from, and the year laid out about it in
   // twelve stones.
   observatory: {
-    name: ['观星台', 'Observatory'], hour: 'night', sizes: [[23, 23]], vast: true,
+    name: '观星台', hour: 'night', sizes: [[23, 23]], vast: true,
     build(p, site) {
       const { mx, my, w } = site, style = p.manner('dao'), R = w / 2;
       p.each(site, (u, v, dx, dy) => { const r = Math.hypot(dx, dy); if (r < R) p.put(u, v, r > R - 3 ? 'grass' : Math.abs(r - R * 0.62) < 0.6 ? 'array' : 'slab'); });
@@ -1024,7 +1024,7 @@ const SITES = {
   },
   // Four walls against the sand, rooms inside them, and camels in the court.
   caravanserai: {
-    name: ['客栈', 'Caravanserai'], hour: 'dusk',
+    name: '客栈', hour: 'dusk',
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
       site.gate = [mx, y + h];
@@ -1037,7 +1037,7 @@ const SITES = {
   },
   // Baths about a hot spring, where the monkeys come too.
   bath: {
-    name: ['汤泉', 'Hot Baths'], hour: 'night',
+    name: '汤泉', hour: 'night',
     build(p, site) {
       const { x, y, w, h, mx, my } = site, { world } = p;
       p.each(site, (u, v, dx, dy) => {
@@ -1053,7 +1053,7 @@ const SITES = {
   },
   // Cabins of whole logs in the deep wood.
   lodge: {
-    name: ['猎屋', 'Hunting Lodge'], hour: 'snow', sizes: [[17, 12]],
+    name: '猎屋', hour: 'snow', sizes: [[17, 12]],
     build(p, site) {
       const { x, y, w, h, mx, my } = site;
       p.each(site, (u, v, dx, dy, ox, oy) => { if (Math.hypot(ox, oy) < 0.95) p.put(u, v, 'soil'); });
@@ -1063,7 +1063,7 @@ const SITES = {
     },
   },
   tombs: {
-    name: ['陵', 'Tombs'], hour: 'night', sizes: [[28, 22]],
+    name: '陵', hour: 'night', sizes: [[28, 22]],
     build(p, { x, y, w, h, gate }) {
       const mid = x + (w >> 1);
       gate[0] = mid; gate[1] = y + h - 1;
@@ -1086,7 +1086,7 @@ const SITES = {
   },
   // Where the couriers change horses.
   post: {
-    name: ['驿', 'Post House'], hour: 'dusk',
+    name: '驿', hour: 'dusk',
     // (By a border it is an inn, between the two places at the `ends` of the road.)
     build(p, { x, y, w, h, side, ends }) {
       p.fill(x, y, w, h, 'soil');
@@ -1096,7 +1096,7 @@ const SITES = {
     },
   },
   cave: {
-    name: ['洞', 'Cavern'], hour: 'under',
+    name: '洞', hour: 'under',
   },
 };
 
@@ -1153,53 +1153,53 @@ const SURVEY = [
 
 // ------------------------------------------------------------ landmarks
 // Small scenes that stand by themselves in the wild: the country, how common,
-// the name in both languages, a plan, and what its letters are (a thing, or
+// what it is called, a plan, and what its letters are (a thing, or
 // a ground after \`_\`).
 // A lost cargo is drawn from the same goods that reach the markets. Split
 // the weight so a new trade does not make wrecks more common.
-function wrecks(country, weight, zh, en, plan, legend) {
+function wrecks(country, weight, name, plan, legend) {
   const goods = Object.values(TRADES).map(t => t.goods);
-  return goods.map(cargo => [country, weight / goods.length, zh, en, plan, { ...legend, c: cargo }]);
+  return goods.map(cargo => [country, weight / goods.length, name, plan, { ...legend, c: cargo }]);
 }
 
 const LANDMARKS = [
-  ['bamboo', 3, '竹林琴台', 'Zither Terrace', ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
-  ['trees', 2, '林间棋局', 'Unfinished Game', ['p . p', '.mcm.', '. t .'], { p: 'pine', m: 'mat', c: 'chessboard', t: 'teapot' }],
-  ['rock', 3, '废矿', 'Abandoned Mine', ['.b.bo', ' c h ', '.t.t.'], { b: 'boulder', o: 'orecart', c: 'coal', h: 'hammer', t: 'timber' }],
-  ['alpine', 3, '山钟', 'Mountain Bell', ['p.s.p', '..b..', '.ici.', '..m..'], { p: 'pine', s: 'statue', b: 'bell', i: 'incense', c: 'censer', m: 'mat' }],
-  ['steppe', 2, '弃营', 'Abandoned Camp', ['h..s.', '.a f.', '... b'], { h: 'helmet', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
+  ['bamboo', 3, noun('琴台'), ['b...b', '.sss.', '.sqs.', '.sms.', 'b...b'], { b: 'bamboo', s: '_slab', q: 'zither', m: 'mat' }],
+  ['trees', 2, noun('棋局'), ['p . p', '.mcm.', '. t .'], { p: 'pine', m: 'mat', c: 'chessboard', t: 'teapot' }],
+  ['rock', 3, noun('废矿'), ['.b.bo', ' c h ', '.t.t.'], { b: 'boulder', o: 'orecart', c: 'coal', h: 'hammer', t: 'timber' }],
+  ['alpine', 3, noun('山钟'), ['p.s.p', '..b..', '.ici.', '..m..'], { p: 'pine', s: 'statue', b: 'bell', i: 'incense', c: 'censer', m: 'mat' }],
+  ['steppe', 2, noun('弃营'), ['h..s.', '.a f.', '... b'], { h: 'helmet', s: 'spear', a: 'shield', f: 'charcoal', b: 'bones' }],
   // Where bronze was cast long ago: what is in the old tombs came from here.
-  ['rock', 6, '古冶', 'Old Foundry', ['.s.e.', 's r s', '. s .'], { s: '炉渣', e: 'embers', r: '炉渣' }],
-  ['alpine', 2, '古冶', 'Old Foundry', ['.s.e.', 's r s', '. s .'], { s: '炉渣', e: 'embers', r: '炉渣' }],
-  ['taiga', 2, '伐木场', 'Logging Camp', ['.s.sa', 't t .', 't t s'], { s: 'stump', a: 'axe', t: 'timber' }],
-  ['jungle', 2, '古井', 'Overgrown Well', ['b.f.b', '.fwf.', '...f.'], { b: 'banyan', f: 'fern', w: 'well' }],
-  ['grass', 2, '药圃', 'Herb Plot', ['mmm.p', ' ... ', 'ccc.b'], { m: 'mugwort', p: 'peony', c: 'chrysanthemum', b: 'creel' }],
-  ['steppe', 4, '敖包', 'Cairn', ['. o .', 'o B o', 'ooooo'], { o: 'boulder', B: '幡' }],
-  ['steppe', 2, '石人', 'Stone Men', ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
-  ['steppe', 2, '马圈', 'Horse Corral', ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
-  ['desert', 3, '枯井', 'Dry Well', ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
-  ...wrecks('desert', 2, '沙中破车', 'Wreck of a Caravan', ['b 轮 . c', '车 筐 b .', '. 袋 骨 c'], { b: 'bones', 轮: 'wheel', 车: '牛车', 骨: 'skull', 袋: '布袋' }),
-  ['desert', 2, '烽燧', 'Beacon Tower', ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
-  ['grass', 3, '古树', 'Ancient Tree', ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
-  ['grass', 3, '土地庙', 'Shrine of the Earth God', [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
-  ['grass', 2, '蜂场', 'Bee Yard', ['h h h', ' f f ', 'h h h'], { h: 'hive', f: 'flower' }],
-  ['grass', 2, '柴堆', 'Woodpile', ['柴柴柴', ' s a'], { s: 'stump', a: 'axe' }],
-  ['grass', 2, '野冢', 'Nameless Graves', ['g s g', '. . .', 'g . g'], { g: 'grave', s: 'stele' }],
-  ['trees', 3, '猎人陷阱', "Hunter's Trap", ['. 夹 .', '夹 骨 夹', '. 罝 .'], { 骨: 'bones' }],
-  ['trees', 2, '炭窑', "Charcoal Burner's Kiln", [' 柴柴 ', ' k c ', ' a s '], { k: 'kiln', c: 'charcoal', a: 'axe', s: 'stump' }],
-  ['trees', 2, '倒树', 'Fallen Giant', ['m TTTT f', ' f TTTTT'], { T: 'timber', m: 'mushroom', f: 'fern' }],
-  ['trees', 2, '仙人圈', 'Fairy Ring', [' m m ', 'm   m', 'm l m', 'm   m', ' m m '], { m: 'mushroom', l: 'lingzhi' }],
-  ['taiga', 3, '雪屋', "Trapper's Shelter", ['LLLL', 'L bL', 'L  L', 'LL L'], { L: '_logs', b: 'hide' }],
-  ['taiga', 2, '狼窝', 'Wolf Den', ['oboo', 'o  b', 'oo o'], { o: 'boulder', b: 'bones' }],
-  ['bamboo', 3, '竹亭', 'Bamboo Arbour', ['b b b', ' p t ', 'b b b'], { b: 'bamboo', p: 'pavilion', t: 'teapot' }],
-  ['jungle', 3, '藤蔓古像', 'Idol in the Vines', ['v o v', 'o B o', 'v i v'], { v: 'vine', o: 'boulder', B: 'buddha', i: 'incense' }],
-  ['alpine', 3, '经幡', 'Prayer Flags', ['幡 幡 幡', ' o o ', '幡 幡 幡'], { o: 'boulder' }],
-  ['rock', 3, '石阵', 'Ring of Stones', [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
-  ['loess', 3, '窑洞', 'Cave Dwelling', ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
-  ['loess', 2, '打谷场', 'Threshing Floor', ['h . h', '. 碾 .', 'j . w'], { h: 'hay', w: 'wheat', j: '簸箕' }],
-  ...wrecks('beach', 4, '搁浅的船', 'Beached Boat', [' 桅 . c', ' b b .', ' 缆 锚 c'], { b: 'boat', 缆: '棕绳', 锚: '铁锚' }),
-  ['beach', 2, '晒鱼架', 'Drying Racks', ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
-  ['beach', 1, '鲸骨', 'Whale Bones', ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
-  ['tundra', 3, '鹿角堆', 'Pile of Antlers', [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],
-  ['marsh', 3, '渔梁', 'Fish Weir', ['笱 r 笱', ' r 罾 r', '笱 r 笱'], { r: 'reed' }],
+  ['rock', 6, noun('古冶'), ['.s.e.', 's r s', '. s .'], { s: '炉渣', e: 'embers', r: '炉渣' }],
+  ['alpine', 2, noun('古冶'), ['.s.e.', 's r s', '. s .'], { s: '炉渣', e: 'embers', r: '炉渣' }],
+  ['taiga', 2, noun('伐木场'), ['.s.sa', 't t .', 't t s'], { s: 'stump', a: 'axe', t: 'timber' }],
+  ['jungle', 2, noun('古井'), ['b.f.b', '.fwf.', '...f.'], { b: 'banyan', f: 'fern', w: 'well' }],
+  ['grass', 2, noun('药圃'), ['mmm.p', ' ... ', 'ccc.b'], { m: 'mugwort', p: 'peony', c: 'chrysanthemum', b: 'creel' }],
+  ['steppe', 4, noun('敖包'), ['. o .', 'o B o', 'ooooo'], { o: 'boulder', B: '幡' }],
+  ['steppe', 2, noun('石人'), ['s . s', '. f .', 's . s'], { s: 'statue', f: '_alpine' }],
+  ['steppe', 2, noun('马圈'), ['fffffff', 'f     f', 'f h t f', 'fff fff'], { f: 'fence', h: 'hay', t: 'trough' }],
+  ['desert', 3, noun('枯井'), ['b . .', '. w .', '. . b'], { b: 'bones', w: 'well' }],
+  ...wrecks('desert', 2, noun('破车'), ['b 轮 . c', '车 筐 b .', '. 袋 骨 c'], { b: 'bones', 轮: 'wheel', 车: '牛车', 骨: 'skull', 袋: '布袋' }),
+  ['desert', 2, noun('烽燧'), ['EEEE', 'E  E', 'E fE', 'EE E'], { E: '_earth', f: 'fire' }],
+  ['grass', 3, noun('古树'), ['. t .', 'tTTTt', '.TTT.', 't T t'], { t: 'pagodaTree', T: 'banyan' }],
+  ['grass', 3, noun('土地庙'), [' W W ', ' WnW ', ' i c '], { W: '_wall', n: 'niche', i: 'incense', c: 'candle' }],
+  ['grass', 2, noun('蜂场'), ['h h h', ' f f ', 'h h h'], { h: 'hive', f: 'flower' }],
+  ['grass', 2, noun('柴堆'), ['柴柴柴', ' s a'], { s: 'stump', a: 'axe' }],
+  ['grass', 2, noun('义冢'), ['g s g', '. . .', 'g . g'], { g: 'grave', s: 'stele' }],
+  ['trees', 3, noun('猎人陷阱'), ['. 夹 .', '夹 骨 夹', '. 罝 .'], { 骨: 'bones' }],
+  ['trees', 2, noun('炭窑'), [' 柴柴 ', ' k c ', ' a s '], { k: 'kiln', c: 'charcoal', a: 'axe', s: 'stump' }],
+  ['trees', 2, noun('倒树'), ['m TTTT f', ' f TTTTT'], { T: 'timber', m: 'mushroom', f: 'fern' }],
+  ['trees', 2, noun('仙人圈'), [' m m ', 'm   m', 'm l m', 'm   m', ' m m '], { m: 'mushroom', l: 'lingzhi' }],
+  ['taiga', 3, noun('雪屋'), ['LLLL', 'L bL', 'L  L', 'LL L'], { L: '_logs', b: 'hide' }],
+  ['taiga', 2, noun('狼窝'), ['oboo', 'o  b', 'oo o'], { o: 'boulder', b: 'bones' }],
+  ['bamboo', 3, noun('竹亭'), ['b b b', ' p t ', 'b b b'], { b: 'bamboo', p: 'pavilion', t: 'teapot' }],
+  ['jungle', 3, noun('古像'), ['v o v', 'o B o', 'v i v'], { v: 'vine', o: 'boulder', B: 'buddha', i: 'incense' }],
+  ['alpine', 3, noun('经幡'), ['幡 幡 幡', ' o o ', '幡 幡 幡'], { o: 'boulder' }],
+  ['rock', 3, noun('石阵'), [' s s ', 's   s', '  c  ', 's   s', ' s s '], { s: 'stele', c: 'censer' }],
+  ['loess', 3, noun('窑洞'), ['EEEEE', 'E bsE', 'E   E', 'EE EE'], { E: '_earth', b: '炕', s: 'stove' }],
+  ['loess', 2, noun('打谷场'), ['h . h', '. 碾 .', 'j . w'], { h: 'hay', w: 'wheat', j: '簸箕' }],
+  ...wrecks('beach', 4, noun('搁浅'), [' 桅 . c', ' b b .', ' 缆 锚 c'], { b: 'boat', 缆: '棕绳', 锚: '铁锚' }),
+  ['beach', 2, noun('晒鱼架'), ['d d d', ' c n ', 'd d d'], { d: 'driedfish', c: 'creel', n: 'net' }],
+  ['beach', 1, noun('鲸骨'), ['b b b b', ' s    b', 'b b b b'], { b: 'bones', s: 'skull' }],
+  ['tundra', 3, noun('鹿角堆'), [' 犄 ', '犄 犄 犄', ' b '], { b: 'bones' }],
+  ['marsh', 3, noun('渔堰'), ['笱 r 笱', ' r 罾 r', '笱 r 笱'], { r: 'reed' }],
 ];

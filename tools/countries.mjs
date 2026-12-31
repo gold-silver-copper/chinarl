@@ -65,6 +65,6 @@ for (const seed of process.argv.slice(2).map(Number)) {
   }
   // The rarest arts, and how far they are from where I begin.
   const rare = new Map();
-  for (const [i, { lot }] of w.lives.goods) if (lot.rule?.art > 2) { const [x, y] = [lot.at % W, Math.floor(lot.at / W)]; rare.set(`${w.thingAt(i).zh} at ${w.place(x, y)[0]} ${Math.round(Math.hypot(x - w.me.x, y - w.me.y))}`, 1); }
+  for (const [i, { lot }] of w.lives.goods) if (lot.rule?.art > 2) { const [x, y] = [lot.at % W, Math.floor(lot.at / W)]; rare.set(`${w.thingAt(i).zh} at ${w.place(x, y).zh} ${Math.round(Math.hypot(x - w.me.x, y - w.me.y))}`, 1); }
   console.log(`rarest: ${[...rare.keys()].join(', ')}`);
 }

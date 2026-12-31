@@ -1,489 +1,86 @@
-// Whatever the game says that is worth saying, somebody has said before. A
-// quote is a pointer into the books of library.js: the piece, the characters
-// it begins and ends with, and our English for it (and who wrote it and what
-// it is called, where the piece is a chapter of many). The Chinese is never
-// written here, so it cannot be misquoted.
-const QUOTES = {
-  places: {
-    chess: ['周礼/冬官考工记/磬氏&车人', '匠人营', '三门', 'The builder lays out the capital nine li square, with three gates in each side.'],
-    octagon: ['唐诗三百首/杜甫/八阵图', '功盖', '阵图', 'His deeds towered over a land in three; his name was made by the Eightfold Array.'],
-    rings: ['唐诗三百首/李白/子夜吴歌·秋歌', '长安', '衣声', 'One moon over all Chang\'an; from ten thousand doors, the sound of clothes being beaten.'],
-    canals: ['花间集/韦庄/菩萨蛮·人人尽说江南好', '春水', '雨眠', 'Spring water bluer than the sky; asleep in a painted boat, listening to the rain.'],
-    street: ['老子/德经/第八十章', '邻国', '相闻', 'The next country is in sight, and one hears its cocks and its dogs.'],
-    spiral: ['唐诗三百首/李白/下终南山过斛斯山人宿置酒', '绿竹', '行衣', 'Green bamboo leads into a hidden path, and vines brush the traveller\'s clothes.'],
-    tulou: ['增广贤文/上集', '远水', '近邻', 'Far water will not put out a near fire; far kin are not as good as near neighbours.'],
-    wheel: ['千家诗/朱熹/观书有感（其一）', '半亩', '徘徊', 'Half an acre of pond, opened like a mirror, where skylight and cloud shadow stroll together.'],
-    terraces: ['唐诗三百首/王维/积雨辋川庄作', '漠漠', '黄鹂', 'Over the misty paddies fly white egrets; in the deep summer trees the orioles sing.'],
-    yurts: ['乐府诗集/卷八十六·杂歌谣辞四', '天似', '四野', 'The sky is like a round tent, covering the plains on every side.'],
-    mandala: ['唐诗三百首/常建/题破山寺后禅院', '曲径', '木深', 'A winding path leads to a hidden place: the monks\' rooms, deep among flowers and trees.'],
-    stupa: ['唐诗三百首/岑参/与高适薛据同登慈恩寺', '塔势', '天宫', 'The pagoda seems to have burst from the ground, alone and high, up to the palace of heaven.'],
-    axis: ['唐诗三百首/张继/枫桥夜泊', '姑苏', '客船', 'From Cold Mountain Temple outside Suzhou, the midnight bell reaches the traveller\'s boat.'],
-    taiji: ['老子/德经/第四十二章', '万物负', '为和', 'All things carry yin on their backs and hold yang in their arms, and the breath between makes them one.'],
-    array: ['老子/德经/第四十二章', '道生', '万物', 'The Way gives birth to one, one to two, two to three, and three to all things.'],
-    blades: ['乐府诗集/卷六十七·杂曲歌辞七', '十步', '留行', 'He kills a man every ten steps, and in a thousand li nobody can stop him.', '李白', '侠客行'],
-    tree: ['唐诗三百首/杜甫/天末怀李白', '文章', '人过', 'Good writing hates good fortune, and demons are glad when somebody passes.'],
-    wall: ['唐诗三百首/王昌龄/出塞·秦时明月汉时关', '秦时', '未还', 'The moon of Qin, the passes of Han; from a march of ten thousand li, no one has come home.'],
-    academy: ['论语/学而篇', '学而', '说乎', 'To learn, and to practise it when the time comes: is that not a joy?'],
-    altar: ['诗经/昊天有成命', '昊天', '受之', 'Great Heaven made its charge, and two kings received it.'],
-    mine: ['天工开物/下篇/五金', '取者', '见金', 'They dig a hundred feet into the mountain, and when they see the stone that goes with gold, they will soon see gold.'],
-    hermitage: ['唐诗三百首/贾岛/寻隐者不遇', '只在', '知处', 'He is somewhere on this mountain, but the clouds are deep, and who knows where.'],
-    mill: ['天工开物/上篇/粹精', '凡水', '为也', 'Water mills are the work of mountain people who live beside a river.'],
-    burnt: ['古文观止/杜牧/阿房宫赋', '楚人', '焦土', 'One torch in the hands of a man of Chu, and alas, scorched earth!'],
-    overgrown: ['唐诗三百首/李白/登金陵凤凰台', '吴宫', '古丘', 'Flowers bury the paths of the palace of Wu, and the great men of Jin are old mounds.'],
-    battlefield: ['唐诗三百首/王昌龄/塞下曲·饮马渡秋水', '黄尘', '蓬蒿', 'Yellow dust, then as now, and white bones scattered in the weeds.'],
-    garden: ['园冶/卷一/园说', '虽由', '天开', 'Though it was made by hands, it seems the work of heaven.'],
-    harbour: ['唐诗三百首/王湾/次北固山下', '潮平', '帆悬', 'The tide is full, the banks far apart; the wind is fair, and one sail hangs.'],
-    grotto: ['大唐西域记/卷一三十四国', '王城', '立像', 'In a fold of the mountain north-east of the royal city there stands a Buddha of stone.'],
-    observatory: ['唐诗三百首/杜牧/秋夕', '天阶', '女星', 'The steps are cool as water in the night; she lies and watches the Herdboy and the Weaving Maid.'],
-    caravanserai: ['唐诗三百首/王之涣/凉州词', '春风', '门关', 'The spring wind never crosses the Jade Gate.'],
-    bath: ['唐诗三百首/白居易/长恨歌', '春寒', '凝脂', 'In the cold of spring she was let bathe in the Huaqing pool, and the smooth warm water washed her skin like cream.'],
-    lodge: ['乐府诗集/卷八十·近代曲辞二', '草枯', '蹄轻', 'The grass is withered and the hawk\'s eye quick; the snow is gone and the hooves are light.', '王维'],
-    town: ['东京梦华录/卷三', '夜市直', '开张', 'The night market lasts till past midnight, and before dawn they are open again.'],
-    roundtown: ['诗经/东门之杨', '东门', '牂牂', 'The poplars at the east gate, how thick their leaves!'],
-    stud: ['诗经/𬳶', '有骊', '彭彭', 'There are blacks and there are bays, and how they thunder before the carriage!'],
-    orchard: ['千家诗/苏轼/冬景', '一年', '绿时', 'Remember, the best of all the year is when the oranges are gold and the tangerines still green.'],
-    steles: ['唐诗三百首/韩愈/石鼓歌', '镌功', '嵯峨', 'They carved the deed to tell ten thousand ages, and broke down cliffs to make drums of stone.'],
-    teahill: ['茶经/一之源', '茶者', '木也', 'Tea is a good tree of the south.'],
-    waterfort: ['水浒传/第一回', '宛子', '飞龙', 'In the citadel fierce tigers hide, and in the marsh the flying dragons gather.'],
-    star: ['孙子兵法/军形篇', '善守', '之上', 'Who is good at defence hides under the ninth earth; who is good at attack moves above the ninth heaven.'],
-    estate: ['唐诗三百首/刘禹锡/乌衣巷', '旧时', '姓家', 'The swallows that nested once in the halls of Wang and Xie fly now into the homes of common people.'],
-    nunnery: ['心经/心经', '色不', '是色', 'Form is no other than emptiness, emptiness no other than form; form is emptiness, and emptiness form.'],
-    vineyard: ['唐诗三百首/王翰/凉州词', '葡萄', '上催', 'Fine wine of the grape in cups that glow by night; I would drink, but the lutes call us to horse.'],
-    saltworks: ['天工开物/上篇/作咸', '凡海', '咸质', 'Sea water has the salt already in it.'],
-    stilts: ['唐诗三百首/王维/山居秋暝', '竹喧', '渔舟', 'The bamboo is loud: the washing girls are going home. The lotus stirs: a fishing boat comes down.'],
-    pagodas: ['千家诗/杜牧/江南春', '南朝', '雨中', 'Four hundred and eighty temples of the southern courts: how many towers there in the misty rain?'],
-    fair: ['宋词三百首/辛弃疾/青玉案', '东风', '千树', 'By night the east wind opens a thousand trees of flowers.'],
-    kilns: ['天工开物/中篇/陶埏', '凡缸、瓶窑', '山冈之上', 'Kilns for vats and bottles are never on level ground, but always on the slope of a hill.'],
-    quarry: ['诗经/鹤鸣', '他山之石，可以攻', '攻玉', 'A stone from another mountain can polish jade.'],
-    duel: ['千家诗/骆宾王/易水送别', '此地', '冲冠', 'Here he took leave of Prince Dan of Yan, and the brave man\'s hair stood up under his cap.'],
-    lotusfarm: ['千家诗/杨万里/晓出净慈寺送林子方', '接天', '样红', 'Lotus leaves to the sky, green without end; lotus flowers in the sun, red as nothing else is.'],
-    cave: ['古文观止/陶渊明/桃花源记', '山有', '有光', 'In the hill was a small opening, and there seemed to be a light in it.'],
-    tombs: ['古文观止/王羲之/兰亭集序', '固知', '虚诞', 'So I know that it is an empty tale, that death and life are one.'],
-    post: ['唐诗三百首/王维/渭城曲', '渭城', '色新', 'Morning rain at Weicheng has wetted the light dust; about the inn, green on green, the willows are new.'],
-    fortress: ['唐诗三百首/卢纶/塞下曲·月黑雁飞高', '月黑', '夜遁逃', 'The moon is dark, and the wild geese fly high; the Khan is fleeing in the night.'],
-    camp: ['水浒传/第四十四回', '路见不平，拔', '相助', 'To see a wrong on the road, and draw one\'s blade to help.'],
-  },
-  trades: {
-    silk: ['唐诗三百首/李商隐/无题·相见时难别亦难', '春蚕', '始干', 'The silkworm spins until it dies, and the candle weeps until it is ash.'],
-    pottery: ['天工开物/中篇/陶埏', '共计', '成器', 'One piece of clay passes through seventy-two hands before it is a cup.'],
-    wine: ['千家诗/杜牧/清明', '借问', '花村', '"Where is there a tavern?" The herdboy points, far off, to Apricot Village.'],
-    tea: ['茶经/一之源', '野者', '者次', 'The wild is best, and that of gardens second.'],
-    paper: ['天工开物/中篇/杀青', '万卷', '此起', 'Ten thousand scrolls and a hundred schools, and this is what they stand on.'],
-    iron: ['论语/卫灵公篇', '工欲', '其器', 'A craftsman who would do his work well must first sharpen his tools.'],
-    cloth: ['诗经/七月', '载玄', '子裳', 'They dye it black, they dye it yellow, and our red is the brightest of all, for the skirts of the lord\'s sons.'],
-    bronze: ['天工开物/下篇/五金', '凡铜供', '赤铜', 'Of all the copper that serves the world, nothing comes from the hill and the furnace but red copper.'],
-    stone: ['诗经/淇奥', '如切', '如磨', 'As if cut, as if filed, as if chiselled, as if polished.'],
-    timber: ['诗经/伐檀', '坎坎', '干兮', 'Kan, kan, they fell the sandalwood, and lay it on the bank of the river.'],
-    fishing: ['古文观止/王勃/滕王阁序', '渔舟', '之滨', 'The fishing boats sing in the evening, and the sound goes to the far shore of the lake.'],
-    salt: ['天工开物/上篇/作咸', '天有', '五味', 'Heaven has five breaths, and from them are born the five tastes.'],
-    herding: ['乐府诗集/卷八十六·杂歌谣辞四', '天苍', '牛羊', 'Blue, blue the sky; wide, wide the plain; the wind bends the grass, and there are the herds.'],
-    healing: ['增广贤文/上集', '良药', '于行', 'Good medicine is bitter, and good for the illness; true words grate on the ear, and are good for the deed.'],
-    orchard: ['诗经/木瓜', '投我以木桃', '琼瑶', 'She threw me a peach, and I gave her fine jade.'],
-  },
-  land: {
-    桃花溪: ['古文观止/陶渊明/桃花源记', '忽逢桃花林', '落英缤纷', 'Suddenly he came upon peach trees lining both banks for hundreds of paces, with no other trees among them. The grass was fresh and lovely; petals fell in profusion.'],
-    大漠: ['唐诗三百首/李颀/古从军行', '野云', '大漠', 'Wild clouds for ten thousand li, no town, no wall; and rain and snow without end to the great desert.'],
-    草原: ['唐诗三百首/白居易/赋得古原草送别', '离离', '枯荣', 'Thick, thick the grass on the plain; each year it withers once and once is green.'],
-    雪原: ['唐诗三百首/柳宗元/江雪', '千山', '踪灭', 'From a thousand mountains the birds are gone; on ten thousand paths, not one footprint.'],
-    冻原: ['唐诗三百首/岑参/白雪歌送武判官归京', '北风', '飞雪', 'The north wind rolls up the earth and breaks the white grass; under these skies it snows in the eighth month.'],
-    冰川: ['唐诗三百首/李白/行路难·金樽清酒斗十千', '欲渡', '满山', 'I would cross the Yellow River, but ice chokes the stream; I would climb the Taihang, but snow fills the mountains.'],
-    火山: ['山海经/海经/大荒西经', '其外', '辄然', 'Beyond it is a mountain of flaming fire: throw a thing in, and it burns.'],
-    大江: ['唐诗三百首/杜甫/登高', '无边', '滚来', 'Leaves without end come rustling down, and the river without end comes rolling on.'],
-    江口: ['唐诗三百首/崔颢/登黄鹤楼', '日暮', '人愁', 'The sun goes down: where is my home? Mist and waves on the river make a man sad.'],
-    湖上: ['唐诗三百首/孟浩然/望洞庭湖赠张丞相', '气蒸', '阳城', 'Its steam covers the marshes of Yunmeng, and its waves shake the walls of Yueyang.'],
-    瀑布: ['唐诗三百首/李白/蜀道难', '飞湍', '壑雷', 'Rapids and falls roar against each other, striking the cliff and rolling the stones, thunder in ten thousand ravines.'],
-    急流: ['唐诗三百首/杜甫/闻官军收河南河北', '即从', '洛阳', 'Straight through the Ba gorge and the Wu gorge, down to Xiangyang and on to Luoyang!'],
-    群山: ['唐诗三百首/杜甫/望岳', '会当', '山小', 'One day I will stand on the very top, and all the other mountains will look small.'],
-    高峰: ['唐诗三百首/杜甫/望岳', '荡胸', '归鸟', 'Rising clouds swell my chest; I strain my eyes to follow the birds home.'],
-    悬崖: ['唐诗三百首/李白/蜀道难', '连峰', '绝壁', 'The peaks are not a foot from heaven; dead pines hang head down against the sheer cliff.'],
-    大海: ['唐诗三百首/张九龄/望月怀远', '海上', '此时', 'A bright moon rises out of the sea; at the ends of the earth we share this hour.'],
-    海滩: ['乐府诗集/卷四十七·清商曲辞四', '春江潮', '海平', 'In spring the river\'s tide is level with the sea.', '张若虚', '春江花月夜'],
-    潮滩: ['唐诗三百首/李益/江南曲', '早知', '潮儿', 'Had I known how the tide keeps its word, I would have married a boy who rides it.'],
-    珊瑚礁: ['唐诗三百首/李商隐/锦瑟', '沧海', '生烟', 'On the blue sea in the bright moon, pearls shed tears; at Lantian in the warm sun, jade gives off smoke.'],
-    竹林: ['唐诗三百首/王维/竹里馆', '独坐', '长啸', 'I sit alone among the dark bamboo, play the zither, and whistle long.'],
-    枫林: ['唐诗选/杜牧/山行', '停车', '月花', 'I stop the cart, for love of maples in the evening; their frosted leaves are redder than spring flowers.'],
-    桃林: ['诗经/桃夭', '桃之', '其华', 'The peach tree is young and fair, and how its blossoms blaze!'],
-    梅林: ['千家诗/林逋/梅花', '疏影', '黄昏', 'Sparse shadows slant over clear shallow water; a hidden scent drifts under the moon at dusk.'],
-    松林: ['论语/子罕篇', '岁寒', '凋也', 'When the year turns cold, then we know that pine and cypress are the last to fade.'],
-    柳林: ['诗经/采薇', '昔我', '依依', 'Long ago, when I set out, the willows swayed as if to hold me.'],
-    桑林: ['诗经/十亩之间', '十亩', '闲兮', 'Between those ten acres the mulberry pickers go at their ease.'],
-    沼泽: ['诗经/蒹葭', '蒹葭', '为霜', 'The reeds are grey and green, and the white dew turns to frost.'],
-    石峰林: ['徐霞客游记/粤西游日记三', '诸峰', '直上', 'The peaks are planted in it like blue lotus rising from the water, slim and straight.'],
-    黄土高原: ['唐诗三百首/王之涣/凉州词', '黄河', '仞山', 'The Yellow River goes far up among white clouds; one lonely town, and mountains ten thousand fathoms high.'],
-    长城: ['唐诗三百首/王昌龄/出塞·秦时明月汉时关', '但使', '阴山', 'If only the Flying General of Dragon Town were here, no foreign horse would cross the Yin mountains.'],
-    大运河: ['乐府诗集/卷九十九·新乐府辞十', '隋堤柳，', '衰朽', 'The willows on the dyke of Sui: the years are long, and they are all decayed.', '白居易', '隋堤柳'],
-    河边: ['唐诗三百首/王维/汉江临眺', '江流', '无中', 'The river flows out beyond heaven and earth; the hills are there, and are not.'],
-    溪边: ['唐诗三百首/王维/山居秋暝', '明月', '上流', 'The bright moon shines between the pines, and the clear spring runs over the stones.'],
-    山涧: ['唐诗三百首/王维/过香积寺', '泉声', '青松', 'The spring sobs among steep rocks, and the sunlight is cold on green pines.'],
-    路上: ['乐府诗集/卷七十一·杂曲歌辞十', '行行重', '重行行', 'On and on, and again on and on.'],
-    大道: ['唐诗三百首/陈子昂/登幽州台歌', '前不', '来者', 'Before me I do not see the ancients; behind me I do not see those to come.'],
-    丘陵: ['唐诗三百首/王维/山居秋暝', '空山', '来秋', 'In the empty hills, after new rain, the evening air has turned to autumn.'],
-    野外: ['唐诗三百首/王维/鹿柴', '空山', '语响', 'On the empty hill there is nobody to see, and yet I hear men\'s voices.'],
-    水边: ['唐诗三百首/韦应物/滁州西涧', '野渡', '自横', 'A wild ferry, nobody there, and the boat swings by itself.'],
-    温泉: ['唐诗三百首/白居易/问刘十九', '晚来', '杯无', 'Evening comes, and it looks like snow: could you drink a cup?'],
-    古树: ['唐诗三百首/杜甫/古柏行', '孔明', '如石', 'Before the shrine of Kongming stands an old cypress, its boughs like bronze, its roots like stone.'],
-    野冢: ['千家诗/杜牧/清明', '清明', '断魂', 'At the Feast of Graves it rains and rains, and the man on the road is sick at heart.'],
-    烽燧: ['唐诗三百首/杜甫/春望', '烽火', '万金', 'For three months the beacons have burned, and a letter from home is worth ten thousand in gold.'],
-    枯井: ['唐诗三百首/陈陶/陇西行', '可怜', '里人', 'Alas, those bones by the river are still, in a chamber in spring, the man of a dream.'],
-    鹿角堆: ['诗经/野有死麕', '林有', '死鹿', 'In the wood there are scrub oaks, and in the wild a dead deer.'],
-    石阵: ['唐诗选/刘禹锡/石头城', '山围', '寞回', 'Mountains still stand about the old kingdom; the tide beats on the empty town and goes back lonely.'],
-  },
-  people: {
-    farmer: ['唐诗选/李绅/悯农（之一）', '谁知', '辛苦', 'Who knows that of the food in the dish, every grain is hard work?'],
-    woman: ['唐诗三百首/孟郊/游子吟', '谁言', '春晖', 'Who says the heart of a blade of grass can pay back the light of three springs?'],
-    elder: ['增广贤文/上集', '少壮', '伤悲', 'If the young and strong do not try, the old will grieve in vain.'],
-    耆: ['唐诗三百首/贺知章/回乡偶书·其一', '少小', '大回', 'Young I left home, and old I come back.'],
-    child: ['三字经/王应麟/三字经', '人之', '本善', 'Men at their birth are good by nature.'],
-    merchant: ['增广贤文/上集', '钱财', '千金', 'Money is like dung; kindness is worth a thousand in gold.'],
-    贩: ['增广贤文/上集', '有钱道', '不真', 'With money your words are true; without it nobody believes them.'],
-    fisher: ['楚辞/屈原/渔父', '沧浪', '吾缨', 'When the water of the Canglang is clear, I can wash the strings of my hat in it.'],
-    woodcutter: ['增广贤文/上集', '近水', '鸟音', 'Live by the water, and you know the fish; live by the hills, and you know the birds.'],
-    healer: ['增广贤文/上集', '救人', '浮屠', 'To save one life is better than to build a pagoda of seven storeys.'],
-    scholar: ['论语/述而篇', '三人', '师焉', 'When three of us walk together, one of them can surely teach me.'],
-    僮: ['论语/为政篇', '学而', '则殆', 'To learn without thinking is to be lost; to think without learning is danger.'],
-    beggar: ['增广贤文/上集', '人情', '局新', 'People\'s kindness is like paper, every sheet thin; the world is like chess, every game new.'],
-    monk: ['心经/心经', '心无', '恐怖', 'The mind has nothing to catch on, and so there is no fear.'],
-    nun: ['心经/心经', '照见', '苦厄', 'She saw that the five heaps are all empty, and crossed over every sorrow.'],
-    daoist: ['老子/道经/第一章', '道可', '常道', 'The way that can be told is not the everlasting way.'],
-    master: ['老子/德经/第六十四章', '千里', '足下', 'A journey of a thousand li begins under your feet.'],
-    disciple: ['老子/德经/第四十一章', '大音', '无形', 'The great sound is hardly heard, and the great image has no shape.'],
-    hermit: ['唐诗三百首/王维/终南别业', '行到', '起时', 'I walk to where the water ends, and sit and watch the clouds rise.'],
-    swordsman: ['乐府诗集/卷六十六·杂曲歌辞六', '相逢', '柳边', 'We meet, we like each other, we drink; our horses are tied by the tall house under the willows.'],
-    soldier: ['孙子兵法/谋攻篇', '知彼', '不殆', 'Know the other and know yourself: a hundred battles, and no danger.'],
-    general: ['孙子兵法/军争篇', '其疾', '如山', 'Swift as the wind, slow as the forest, raiding like fire, unmoving as the mountain.'],
-    king: ['诗经/北山', '溥天', '王土', 'Under the whole sky there is no land that is not the king\'s.'],
-    minister: ['孟子/尽心下', '民为', '次之', 'The people come first, and the altars of the land after them.'],
-    weaver: ['唐诗三百首/孟郊/游子吟', '慈母', '上衣', 'The thread in a loving mother\'s hand; the coat on her wandering son.'],
-    cook: ['论语/乡党篇', '食不', '厌细', 'Rice cannot be too fine, nor meat cut too thin.'],
-    courier: ['唐诗选/高适/别董大', '莫愁', '识君', 'Do not fear that no friend waits on the road ahead: who under heaven does not know you?'],
-    actor: ['唐诗三百首/杜牧/泊秦淮', '商女', '庭花', 'The singing girl knows nothing of a fallen kingdom; over the river she still sings the old song.'],
-    乐: ['唐诗选/杜甫/赠花卿', '此曲', '回闻', 'Such a tune should be only in heaven; how often can we hear it among men?'],
-    shepherd: ['诗经/君子于役', '日之', '下来', 'It is evening, and the sheep and cattle come down.'],
-    brewer: ['增广贤文/上集', '今朝', '朝醉', 'If there is wine today, be drunk today.'],
-    卜: ['增广贤文/上集', '命里', '强求', 'What is in your fate will come; what is not, do not grasp for.'],
-    客: ['论语/学而篇', '有朋', '乐乎', 'To have a friend come from far away: is that not a pleasure?'],
-    旅: ['唐诗三百首/李白/静夜思', '举头', '故乡', 'I lift my head and see the bright moon; I lower it and think of home.'],
-    郎: ['诗经/关雎', '窈窕', '好逑', 'A fair, quiet girl: a good match for a gentleman.'],
-    娘: ['诗经/击鼓', '执子', '偕老', 'I took your hand: together we will grow old.'],
-    佣: ['唐诗选/李绅/悯农（之一）', '锄禾', '下土', 'He hoes the grain in the noon sun, and his sweat drips into the soil below.'],
-    胡: ['唐诗三百首/王维/渭城曲', '劝君', '故人', 'Empty one more cup, I beg you: west of the Yang Pass there are no old friends.'],
-    父: ['三字经/王应麟/三字经', '养不', '之过', 'To raise a child and not teach it is the father\'s fault.'],
-  },
-  // What people say when I talk to them again: anybody the folk's, and some the
-  // sayings of their own kind first.
-  talk: {
-    folk: [
-      ['增广贤文/上集', '路遥', '人心', 'A long road shows the strength of a horse; long days show the heart of a man.'],
-      ['增广贤文/上集', '有意', '成荫', 'Plant flowers with care, and they do not bloom; stick in a willow without a thought, and it gives shade.'],
-      ['增广贤文/上集', '画虎', '知心', 'You can paint a tiger\'s skin but not its bones; you can know a man\'s face but not his heart.'],
-      ['增广贤文/上集', '美不', '乡人', 'Sweet or not, it is the water of home; kin or not, they are people of home.'],
-      ['增广贤文/上集', '近水楼', '逢春', 'The house by the water gets the moon first, and trees that face the sun the spring.'],
-      ['增广贤文/上集', '莫道', '行人', 'Do not say you set out early: somebody set out earlier.'],
-      ['增广贤文/上集', '一年', '于寅', 'The plan of a year is made in spring, and the plan of a day before dawn.'],
-      ['增广贤文/上集', '长江', '旧人', 'On the Yangtze the waves behind push the waves before; in the world the new overtake the old.'],
-      ['增广贤文/上集', '渴时', '如无', 'To the thirsty one drop is sweet dew; to the drunk one cup more is worse than none.'],
-      ['增广贤文/上集', '城门', '池鱼', 'The city gate catches fire, and it is the fish in the moat that suffer.'],
-      ['增广贤文/上集', '水至', '无智', 'Water that is too clear has no fish; a man in too much haste has no sense.'],
-      ['增广贤文/上集', '宁可信', '其无', 'Better to believe that it is so than to believe that it is not.'],
-      ['增广贤文/上集', '墙有', '有耳', 'Walls have cracks, and walls have ears.'],
-      ['增广贤文/上集', '好事不出', '千里', 'Good news does not leave the door; bad news goes a thousand li.'],
-      ['增广贤文/上集', '若要人', '莫为', 'If you would have nobody know of it, do not do it.'],
-      ['增广贤文/上集', '一寸', '买寸光阴', 'An inch of time is an inch of gold, but an inch of gold will not buy an inch of time.'],
-      ['增广贤文/上集', '种麻', '得豆', 'Sow hemp and you get hemp; sow beans and you get beans.'],
-      ['增广贤文/上集', '螳螂', '在后', 'The mantis is after the cicada: does it know that the oriole is behind it?'],
-      ['增广贤文/上集', '未晚', '看天', 'Find a bed before it is dark, and look at the sky when the cock crows.'],
-      ['增广贤文/上集', '有缘', '相逢', 'If it is fated, we meet from a thousand li away; if not, we pass face to face and never meet.'],
-      ['增广贤文/上集', '千里送', '义重', 'A goose feather sent a thousand li: the gift is light, and the feeling heavy.'],
-      ['增广贤文/上集', '凡人', '斗量', 'A man cannot be judged by his looks, nor the sea measured with a bucket.'],
-      ['增广贤文/上集', '屋漏', '头风', 'The roof leaks, and it rains all night; the boat sails, and the wind is against it.'],
-      ['增广贤文/上集', '强中', '人磨', 'Among the strong there is always a stronger, and a bad man is ground down by a bad man.'],
-      ['增广贤文/上集', '明知', '山行', 'If you know that there are tigers on the mountain, do not go up it.'],
-      ['增广贤文/上集', '人无千', '日红', 'Nobody is well for a thousand days; no flower is red for a hundred.'],
-      ['增广贤文/上集', '光阴似', '如梭', 'Time is like an arrow, and the days go by like a shuttle.'],
-      ['增广贤文/上集', '进山', '面刀', 'In the hills I do not fear the tiger that bites, but the friend with two edges.'],
-      ['增广贤文/上集', '一言', '难追', 'Once a word is out, four horses cannot catch it.'],
-      ['增广贤文/上集', '三思', '可矣', '"Think three times, then act." Twice will do.'],
-    ],
-    trade: [
-      ['增广贤文/上集', '人为', '食亡', 'Men die for money, and birds for food.'],
-      ['增广贤文/上集', '君子爱', '有道', 'A gentleman loves money too, but he comes by it honestly.'],
-      ['增广贤文/上集', '世上若', '取钱', 'If you would have everybody like you, sell on credit and never ask for the money.'],
-    ],
-    learned: [
-      ['论语/卫灵公篇', '己所不欲', '于人', 'What you do not want for yourself, do not do to others.'],
-      ['论语/为政篇', '温故而', '为师矣', 'Who warms up the old and knows the new can be a teacher.'],
-      ['论语/子罕篇', '知者不惑', '不惧', 'The wise do not doubt, the good do not worry, the brave do not fear.'],
-      ['论语/子罕篇', '逝者如斯', '昼夜', 'It flows away like this, and does not rest by day or night.'],
-      ['论语/里仁篇', '朝闻道', '可矣', 'If I hear of the Way in the morning, I can die content that evening.'],
-      ['论语/先进篇', '过犹', '不及', 'Too much is as bad as too little.'],
-      ['论语/子路篇', '欲速则', '不成', 'Haste does not get there; eyes on a small gain, and nothing great is done.'],
-      ['论语/述而篇', '饭疏食', '其中矣', 'Coarse rice to eat, water to drink, a bent arm for a pillow: there is joy in that too.'],
-      ['孟子/公孙丑章句下/第一节', '天时不', '人和', 'The right weather is not worth the right ground, and the right ground is not worth people in harmony.'],
-      ['荀子/劝学', '青，取', '于水', 'Blue comes from the indigo plant, and is bluer than the plant; ice is made of water, and is colder than water.'],
-      ['荀子/劝学', '不积跬步', '江海', 'Without heaping up half-steps, no one goes a thousand li; without gathering small streams, there is no river and no sea.'],
-      ['荀子/劝学', '锲而不舍', '可镂', 'Carve and do not leave off, and even metal and stone can be engraved.'],
-      ['礼记/学记', '学然后知', '知困', 'Learn, and you know what you lack; teach, and you know where you are stuck.'],
-      ['千字文/全文', '尺璧', '是竞', 'A foot of jade is no treasure; it is an inch of time that is worth a race.'],
-      ['增广贤文/上集', '书到', '知难', 'Only when you need your books do you find you have read too few; only when you have done a thing do you know that it is hard.'],
-      ['增广贤文/上集', '十年寒', '下知', 'Ten years at a cold window and nobody asks after him; one examination, and the whole world knows his name.'],
-      ['增广贤文/上集', '听君', '年书', 'One talk with you is better than ten years of reading.'],
-    ],
-    old: [
-      ['增广贤文/上集', '记得', '头翁', 'I remember being a boy on a bamboo horse; I turned my eyes, and I was an old man with white hair.'],
-      ['增广贤文/上集', '人生不', '岁忧', 'A life is not a hundred years, and yet we carry the worries of a thousand.'],
-      ['增广贤文/上集', '枯木', '少年', 'A withered tree will put out leaves again in spring, but nobody is young twice.'],
-    ],
-    holy: [
-      ['五灯会元/卷一', '身是菩提树', '惹尘埃', 'The body is a tree of awakening, the mind a bright mirror on its stand. Wipe it and wipe it, all the time, and let no dust settle.'],
-      ['五灯会元/卷一', '菩提本无树', '惹尘埃', 'There never was a tree of awakening, and the bright mirror has no stand. From the first there is not one thing: where would dust settle?'],
-      ['五灯会元/卷一', '世尊在灵山会上', '破颜微笑', 'On Vulture Peak the Buddha held up a flower. Everyone was silent; only Kashyapa smiled.'],
-      ['五灯会元/卷一', '觅心了', '安心竟', '"I have looked for my mind, and cannot find it." The master said: "There. I have set it at rest."'],
-      ['五灯会元/卷二', '如人饮水', '自知', 'It is like drinking water: whether it is cold or warm, only he who drinks it knows.'],
-      ['五灯会元/卷二', '空手把', '桥流水不流', 'Empty-handed, I hold a hoe; on foot, I ride an ox. A man goes over the bridge: the bridge flows, and the water does not.'],
-      ['五灯会元/卷三', '磨砖既不', '作佛', 'If polishing a brick will not make it a mirror, how will sitting still make you a Buddha?'],
-      ['五灯会元/卷三', '饥来吃饭', '即眠', 'When hunger comes I eat, and when I am tired I sleep.'],
-      ['五灯会元/卷三', '一日不作', '不食', 'A day without work is a day without food.'],
-      ['五灯会元/卷三', '神通并', '般柴', 'My magic powers and wonders: carrying water, and hauling firewood.'],
-      ['五灯会元/卷四', '大似骑牛', '觅牛', 'You are like a man riding an ox who looks for the ox.'],
-      ['五灯会元/卷四', '平常心', '是道', 'The ordinary mind is the Way.'],
-      ['五灯会元/卷七', '不是风动', '心动', 'It is not the wind that moves, nor the banner that moves. It is your mind that moves.'],
-      ['五灯会元/卷十七', '未参禅时', '不是水', 'Before I studied Zen, mountains were mountains and waters were waters. Then I met a teacher and found a way in, and mountains were not mountains, nor waters waters.'],
-      ['五灯会元/卷十七', '而今得个', '是水', 'Now I have found my rest, and as before mountains are only mountains, and waters are only waters.'],
-      ['五灯会元/卷二十', '日日是好日', '好日', 'Every day is a good day.'],
-      ['五灯会元/卷二十', '百尺竿头须', '全身', 'At the top of a hundred-foot pole, take one step more: the whole world is your whole body.'],
-      ['金刚经/金刚经', '一切有为法', '如是观', 'All that is made is like a dream, an illusion, a bubble, a shadow, like dew and like lightning. See it so.'],
-      ['金刚经/金刚经', '应无所住而', '其心', 'Let the mind come forth, and rest on nothing.'],
-      ['金刚经/金刚经', '过去心', '未来心不可得', 'The mind of the past cannot be held, the mind of the present cannot be held, the mind to come cannot be held.'],
-      ['金刚经/金刚经', '凡所有相', '虚妄', 'Whatever has a shape is empty and untrue.'],
-      ['四十二章经/四十二章经', '人命在几间？对曰：呼', '之间', '"How long is a man\'s life?" He answered: "From one breath to the next."'],
-      ['无门关/无门关', '春有百花', '好时节', 'Spring has its flowers and autumn its moon, summer its cool wind and winter its snow. If no idle thing hangs on your mind, every season is a good season.'],
-      ['无门关/无门关', '大道无门', '有路', 'The great Way has no gate, and a thousand roads lead to it.'],
-      ['法句经/法句经', '千千为敌', '自胜', 'One man may beat a thousand thousand foes; better is he who has beaten himself.'],
-      ['法句经/法句经', '愠于怨者', '自除', 'Hate those who hate, and there is no end of hate; do not hate, and it goes of itself.'],
-      ['法句经/法句经', '弓工调角', '调身', 'The bowyer bends the horn, the boatman steers the boat, the carpenter shapes the wood; and the wise shape themselves.'],
-      ['法句经/法句经', '水滴虽', '大器', 'A drop of water is small, but drop by drop it fills a great jar.'],
-      ['无量寿经/卷下', '独生独死', '独来', 'Alone we are born and alone we die; alone we go and alone we come.'],
-      ['增广贤文/上集', '点塔', '一灯', 'To light a pagoda of seven storeys is not so good as one lamp in a dark place.'],
-      ['增广贤文/上集', '善有', '恶报', 'Good is repaid with good, and evil with evil.'],
-      ['增广贤文/上集', '灭却', '前灯', 'Put out the fire in your heart, and trim the lamp before the Buddha.'],
-    ],
-    way: [
-      ['老子/道经/第八章', '上善若水', '不争', 'The highest good is like water, which helps all things and strives with none.'],
-      ['老子/德经/第四十四章', '知足不辱', '长久', 'Know what is enough and there is no shame; know when to stop and there is no danger. So one lasts long.'],
-      ['老子/道经/第三十三章', '知人者智', '自胜者强', 'To know others is clever, to know oneself is wise. To beat others takes force, to beat oneself takes strength.'],
-      ['老子/德经/第四十八章', '为学日益', '日损', 'For learning, add something every day; for the Way, every day let something go.'],
-      ['老子/道经/第二十二章', '曲则全', '则新', 'Bend, and be whole; be crooked, and be straight; be hollow, and be filled; be worn, and be new.'],
-      ['老子/道经/第二十三章', '飘风不', '终日', 'A gale does not last the morning, nor a cloudburst the day.'],
-      ['老子/德经/第五十八章', '祸兮福', '所伏', 'Bad luck is what good luck leans on; good luck is where bad luck hides.'],
-      ['老子/德经/第四十五章', '大直若', '若讷', 'Great straightness looks bent, great skill looks clumsy, great speech sounds like a stammer.'],
-      ['老子/德经/第四十三章', '无有入', '有益', 'What is not there goes in where there is no gap. So I know the good of doing nothing.'],
-      ['庄子/内篇/齐物论', '不知周之梦', '为周与', 'Did Zhou dream that he was a butterfly, or does a butterfly dream that it is Zhou?'],
-      ['庄子/内篇/齐物论', '天地与我', '为一', 'Heaven and earth were born with me, and all things and I are one.'],
-      ['庄子/内篇/齐物论', '朝三而暮四', '众狙皆悦', '"Three in the morning and four at night." The monkeys were all angry. "Four in the morning, then, and three at night." And they were all pleased.'],
-      ['庄子/内篇/养生主', '吾生也有涯', '无涯', 'My life has a shore, and what there is to know has none.'],
-      ['庄子/内篇/养生主', '彼节者', '余地矣', 'There are gaps between the joints, and the blade has no thickness. Where what has no thickness goes into a gap, there is room to spare for the knife to dance.'],
-      ['庄子/内篇/人间世', '人皆知有用', '无用之用', 'Everyone knows the use of the useful, and no one the use of the useless.'],
-      ['庄子/内篇/应帝王', '至人之用心', '不藏', 'The perfect man uses his mind like a mirror: it sees nothing off and goes to meet nothing; it answers, and keeps nothing.'],
-      ['庄子/内篇/逍遥游', '鹪鹩', '满腹', 'The wren that nests in the deep forest takes one branch; the mole that drinks from the river takes one bellyful.'],
-      ['庄子/内篇/逍遥游', '至人无己', '无名', 'The perfect man has no self, the holy man no merit, the wise man no name.'],
-      ['庄子/内篇/大宗师', '泉涸', '江湖', 'The spring dries up, and the fish on the ground wet each other with their spit. Better to have forgotten each other in the rivers and lakes.'],
-      ['庄子/内篇/大宗师', '真人之息', '以喉', 'The true man breathes from his heels, and other men from their throats.'],
-      ['庄子/外篇/秋水', '井蛙不', '时也', 'You cannot talk of the sea to a frog in a well: he is kept in by his hole. You cannot talk of ice to a summer insect: he is held fast by his season.'],
-      ['庄子/外篇/秋水', '子非鱼', '鱼之乐', 'You are not a fish: how do you know what fish enjoy?'],
-      ['庄子/外篇/知北游', '人生天地', '忽然而已', 'A man\'s life between heaven and earth is like a white colt that passes a crack in the wall: a flash, and it is over.'],
-      ['庄子/外篇/山木', '君子之交', '若醴', 'The friendship of the wise is plain as water; the friendship of small men is sweet as new wine.'],
-      ['庄子/外篇/刻意', '吹呴', '鸟申', 'Breathe out, breathe in; spit the old breath and take the new; hang like a bear and stretch like a bird.'],
-      ['庄子/杂篇/外物', '荃者所以', '忘言', 'The trap is for the fish: have the fish, and forget the trap. The snare is for the hare: have the hare, and forget the snare. Words are for the meaning: have the meaning, and forget the words.'],
-      ['阴符经/上篇', '宇宙在乎', '生乎身', 'The whole world is in your hand, and all its changes are born in your body.'],
-      ['抱朴子/内篇/黄白', '我命在我', '万年', 'My life is in my own hands, not in heaven\'s. Turn the elixir into gold, and live a hundred million years.'],
-      ['老子/道经/第二十五章', '人法', '自然', 'Man follows the earth, the earth heaven, heaven the Way, and the Way what is so of itself.'],
-      ['老子/道经/第五章', '天地', '刍狗', 'Heaven and earth are not kind: to them all things are dogs of straw.'],
-    ],
-    farm: [
-      ['增广贤文/上集', '年年', '防盗', 'Every year be ready for hunger, and every night for thieves.'],
-      ['增广贤文/上集', '养儿', '防饥', 'Raise sons against old age, and store grain against hunger.'],
-    ],
-    arms: [
-      ['左传/宣公/宣公十二年', '止戈', '为武', 'To stop the spears: so the word for war is written.'],
-      ['吴越春秋/卷九·勾践阴谋外传', '凡手战', '惧虎', 'The way of fighting by hand: be full of spirit within, and show a calm face without. They see a gentle wife; they grapple with a frightened tiger.'],
-      ['吴越春秋/卷九·勾践阴谋外传', '道有门户', '阳兴', 'The way has its doors, and it has its yin and yang. Open the door, shut the door: yin wanes, and yang rises.'],
-      ['庄子/杂篇/说剑', '示之以虚', '先之以至', 'Show him an opening, tempt him with a gain; set out after him, and arrive before him.'],
-      ['庄子/外篇/达生', '望之似木鸡', '德全矣', 'To look at, he is a cock carved of wood. His power is complete.'],
-      ['庄子/外篇/达生', '用志不分', '于神', 'Keep your will undivided, and it gathers into spirit.'],
-      ['列子/汤问', '视小如大', '告我', 'Learn to see the small as large, and the faint as plain; and then come and tell me.'],
-      ['列子/汤问', '得之于手', '于心', 'What the hand has found, the heart answers.'],
-      ['老子/德经/第四十三章', '天下之至柔', '至坚', 'The softest thing under heaven gallops through the hardest.'],
-      ['老子/德经/第七十八章', '天下莫柔', '能胜', 'Nothing under heaven is softer or weaker than water, and nothing is better at breaking what is hard and strong.'],
-      ['老子/德经/第六十八章', '善为士', '不与', 'A good fighter is not fierce, a good warrior is not angry, and who is good at winning does not grapple.'],
-      ['孙子兵法/虚实篇', '兵无常势', '常形', 'War has no constant force, as water has no constant shape.'],
-      ['孙子兵法/谋攻篇', '不战而屈', '善者也', 'To bend the other\'s army without a battle is the best of the best.'],
-      ['孙子兵法/九地篇', '始如处女', '及拒', 'Be at first like a shy girl, and the enemy opens his door; be then like a running hare, and he is too late to shut it.'],
-      ['孙子兵法/始计篇', '能而示', '示之远', 'Able, seem unable; busy, seem idle; near, seem far; far, seem near.'],
-      ['吴子/治兵', '用兵之害', '狐疑', 'Of all that harms an army, wavering is the worst; the ruin of three hosts is born of doubt.'],
-      ['吴子/励士', '一人投命', '千夫', 'One man who has thrown his life away is enough to frighten a thousand.'],
-      ['司马法/仁本', '国虽大', '必危', 'However great the country, if it loves war it falls; however quiet the world, if it forgets war it is in danger.'],
-      ['战国策/西周/苏厉谓周君', '去柳叶', '百中', 'He shot at a willow leaf from a hundred paces, and of a hundred arrows a hundred hit.'],
-      ['论语/宪问篇', '仁者必有勇', '有仁', 'The good are always brave; the brave are not always good.'],
-      ['孟子/公孙丑章句上/第二节', '自反而缩', '往矣', 'If I look into myself and I am right, then against a thousand and ten thousand men I will go.'],
-      ['纪效新书/拳经捷要篇', '学拳要', '飞腾', 'In learning to box, have the body quick, the hands nimble, the feet light and firm; know when to go in and when to go back, and let the legs fly.'],
-      ['纪效新书/拳经捷要篇', '既得艺', '试敌', 'When you have the art, you must try it on an opponent.'],
-      ['纪效新书/拳经捷要篇', '而其柔也', '斜闪', 'As for its softness: know when to slip aside.'],
-      ['增广贤文/上集', '一夫', '莫开', 'One man holds the pass, and ten thousand cannot open it.'],
-      ['增广贤文/上集', '慈不', '掌财', 'The tender should not lead soldiers, nor the generous keep the purse.'],
-      ['增广贤文/上集', '路逢侠', '献诗', 'If you meet a swordsman on the road, show him your sword; if a man is no poet, show him no poems.'],
-    ],
-    court: [
-      ['增广贤文/上集', '八字', '进来', 'The magistrate\'s gate stands wide to the south: if you have right but no money, do not come in.'],
-      ['增广贤文/上集', '见官', '在后', 'Before an official do not be first; as a guest do not be last.'],
-    ],
-    cure: [
-      ['难经/论病/六十一难', '望而知之', '谓之巧', 'Who knows by looking is divine; who knows by listening is a sage; who knows by asking is a craftsman; who knows by feeling the pulse is skilled.'],
-      ['黄帝内经/灵枢/逆顺', '上工治', '已病', 'The best healer treats what is not yet ill, and not what is ill already.'],
-      ['黄帝内经/素问/四气调神大论', '病已成', '晚乎', 'To give the drug when the illness has come is to dig a well when one is thirsty, and to cast weapons when the battle has begun. Is that not late?'],
-      ['黄帝内经/素问/四气调神大论', '春夏养阳', '养阴', 'In spring and summer feed the yang; in autumn and winter feed the yin.'],
-      ['黄帝内经/素问/上古天真论', '恬淡虚无', '从来', 'Be calm, clear and empty, and the true breath goes with you. Keep your spirit within, and where would illness come from?'],
-      ['黄帝内经/素问/上古天真论', '食饮有节', '妄作劳', 'They ate and drank in measure, rose and slept at their hours, and did not wear themselves out for nothing.'],
-      ['黄帝内经/素问/举痛论', '怒则气上', '气下', 'In anger the breath goes up, in joy it slackens, in grief it melts, in fear it goes down.'],
-      ['黄帝内经/素问/刺法论', '正气存内', '不可干', 'Where the right breath is within, the wrong one cannot break in.'],
-      ['黄帝内经/素问/灵兰秘典论', '心者，君主', '出焉', 'The heart is the lord and the ruler: from it comes the light of the spirit.'],
-      ['黄帝内经/素问/宣明五气', '久视伤血', '伤筋', 'Long looking hurts the blood, long lying the breath, long sitting the flesh, long standing the bones, and long walking the sinews.'],
-      ['黄帝内经/素问/藏气法时论', '五谷为养', '为充', 'The five grains to feed, the five fruits to help, the five beasts to add to it, the five greens to fill.'],
-      ['黄帝内经/素问/阴阳应象大论', '善诊者', '阴阳', 'A good healer looks at the colour and feels the pulse, and first of all tells yin from yang.'],
-      ['黄帝内经/素问/生气通天论', '阴平阳秘', '乃治', 'When yin is even and yang is firm, the spirit is in order.'],
-      ['千金方/序/序', '人命至重', '千金', 'A human life is a weighty thing, and dearer than a thousand in gold.'],
-      ['千金方/诸论/论大医精诚第二', '读方三年', '可用', 'He reads for three years, and says there is no illness he cannot cure. He cures for three years, and knows there is no recipe that he can use.'],
-      ['千金方/诸论/论大医精诚第二', '不得问其', '一等', 'Do not ask whether they are high or low, rich or poor, old or young, fair or ugly, foe or friend, of our people or not, foolish or wise. All are the same.'],
-      ['千金方/食治方/序论第一', '安身之本', '凭于药', 'To be well at root, rely on food; to be rescued fast, rely on drugs.'],
-      ['千金方/养性/道林养性第二', '流水不腐', '不蠹', 'Running water does not go bad, and the pin of a door is not eaten by worms.'],
-      ['说苑/正谏', '良药苦', '利于行', 'Good medicine is bitter in the mouth and good for the illness; true words are rough on the ear and good for the deed.'],
-      ['左传/定公/定公十三年', '三折肱', '良医', 'Who has broken his arm three times knows what a good healer knows.'],
-      ['史记/七十列传/扁鹊仓公列传', '信巫', '六不治也', 'He who trusts the shaman and not the healer: that is the sixth kind that cannot be cured.'],
-      ['淮南子/说山训', '良医者', '故无病', 'A good healer always treats the illness that is not there, and so there is no illness.'],
-      ['药性歌括四百味/卷一', '甘草甘温', '诸药', 'Liquorice is sweet and warm, and makes peace among all the other drugs.'],
-      ['药性歌括四百味/卷一', '当归甘温', '补心', 'Angelica is sweet and warm: it makes blood, and mends the heart.'],
-      ['药性歌括四百味/卷二', '菊花味甘', '祛风', 'Chrysanthemum tastes sweet; it takes away heat and drives out wind.'],
-      ['药性歌括四百味/卷四', '生姜性温', '极灵', 'Ginger is warm, and lights up the spirit; for coughs and sickness, and to wake the stomach, it works wonders.'],
-      ['增广贤文/上集', '万金', '无疾', 'Medicine worth ten thousand in gold is not so good as not being ill.'],
-    ],
-    tale: [
-      ['韩非子/五蠹', '兔走触株', '守株', 'A hare ran into a tree stump, broke its neck and died. So he laid down his plough and watched the stump.'],
-      ['韩非子/难一', '吾矛之利', '何如', '"My spear is so sharp, there is nothing it does not pierce." Somebody said: "And your spear against your shield?"'],
-      ['吕氏春秋/览/慎大览', '舟已行矣', '惑乎', 'The boat has moved on, and the sword has not. To look for a sword like that: is that not foolish?'],
-      ['战国策/齐二/昭阳为楚伐魏', '蛇固无足', '为之足', 'A snake has no feet. How can you give it feet?'],
-      ['战国策/楚四/庄辛谓楚襄王', '见兔而', '迟也', 'To call the dog when you see the hare is not too late; to mend the pen when a sheep is lost is not too slow.'],
-      ['列子/天瑞', '杞国有人', '寝食者', 'There was a man of Qi who was afraid that the sky would fall and leave him nowhere to be, and he could not sleep or eat.'],
-      ['列子/汤问', '子子孙孙', '不平', 'My sons and their sons will never come to an end, and the mountain grows no higher. Why should it not be made flat?'],
-      ['淮南子/人间训', '马无故亡', '为福乎', 'His horse ran away to the nomads for no reason, and everyone came to console him. His father said: "Who says that this is not good luck?"'],
-      ['史记/七十列传/李将军列传', '桃李不言', '成蹊', 'The peach and the plum do not speak, and yet a path is worn beneath them.'],
-      ['礼记/檀弓下', '苛政猛', '虎也', 'Cruel government is fiercer than a tiger.'],
-    ],
-  },
-  start: {
-    start: ['楚辞/屈原/离骚', '路漫', '求索', 'Long, long is the road, and far; I will go up and down in search.'],
-  },};
-
-// Where a piece is from, in Chinese and in English.
-function sourceOf(piece, author, title) {
-  const [book, ...rest] = piece.split('/'), named = rest.at(-1), poet = author ?? (rest.length === 2 && POETS.has(book) ? rest[0] : null);
-  const within = (POETS.has(book) && !author ? named : title ?? (book === '诗经' ? `诗经·${named}` : book)).replace(/（.*|′+$/, '');
-  return `${poet ?? ''}《${within}》 ${BOOKS[book]}`;
-}
-const whole = zh => /[。！？]$/.test(zh) ? zh : `${zh}……`;
-// The words of a quote and where they are from. (One of a said-*.js has its words,
-// and its book may be named in another of them.)
-function quoted(quote) {
-  if (quote.zh) return { zh: quote.zh, en: quote.en, from: sourceOf(quote.piece) };
-  const [piece, from, to, en, author, title] = quote, text = LIBRARY.get(piece), a = text.indexOf(from), b = text.indexOf(to, a) + to.length;
-  return { zh: whole(text.slice(a, b + /[。！？]/.test(text[b])).replace(/\n/g, '')), en, from: sourceOf(piece, author, title) };
-}
-// What people of a kind say, from a said-*.js: `#` a book and its English name,
-// `@` the piece that what follows is in, and then the Chinese|the English.
-function heard(kind, text) {
-  let piece = null;
-  for (const line of text.split('\n')) {
-    if (line[0] === '#') { const [book, en] = line.slice(1).split('|'); BOOKS[book] = en; }
-    else if (line[0] === '@') piece = line.slice(1);
-    else if (line) { const [zh, en] = line.split('|'); (QUOTES.talk[kind] ??= []).push({ zh: whole(zh), en, piece }); }
-  }
-}
-// What each book is, for who cannot read its name.
-const BOOKS = {
-  唐诗三百首: 'Tang poem',
-  千家诗: 'old poem',
-  唐诗选: 'Tang poem',
-  宋词三百首: 'Song lyric',
-  花间集: 'Tang lyric',
-  楚辞: 'Songs of Chu',
-  诗经: 'Book of Songs',
-  乐府诗集: 'old ballad',
-  增广贤文: 'old proverb',
-  三字经: 'Three Character Classic',
-  千字文: 'Thousand Character Classic',
-  古文观止: 'old essay',
-  论语: 'Confucius',
-  孟子: 'Mencius, Confucian',
-  荀子: 'Xunzi, Confucian',
-  礼记: 'Book of Rites, Confucian',
-  周礼: 'Rites of Zhou',
-  老子: 'Laozi, Daoist',
-  庄子: 'Zhuangzi, Daoist',
-  列子: 'Liezi, Daoist',
-  阴符经: 'Hidden Talisman, Daoist',
-  抱朴子: 'Ge Hong, Daoist',
-  心经: 'Heart Sutra, Buddhist',
-  金刚经: 'Diamond Sutra, Buddhist',
-  法句经: 'Dharmapada, Buddhist',
-  四十二章经: 'Sutra in Forty-two Chapters, Buddhist',
-  无量寿经: 'Sutra of Endless Life, Buddhist',
-  五灯会元: 'sayings of the Zen masters',
-  无门关: 'Gateless Gate, Zen',
-  黄帝内经: 'Yellow Emperor\'s Classic, medicine',
-  难经: 'Classic of Difficulties, medicine',
-  千金方: 'Sun Simiao, medicine',
-  药性歌括四百味: 'Four Hundred Drugs in Rhyme, medicine',
-  孙子兵法: 'Sunzi, Art of War',
-  吴子: 'Wu Qi, art of war',
-  司马法: 'Methods of the Marshal, art of war',
-  纪效新书: 'Qi Jiguang, boxing',
-  吴越春秋: 'the Maiden of Yue, on the sword',
-  韩非子: 'Han Feizi',
-  吕氏春秋: 'Annals of Lü Buwei',
-  淮南子: 'Huainanzi',
-  说苑: 'Garden of Stories',
-  战国策: 'Plots of the Warring States',
-  左传: 'Zuo\'s Chronicle',
-  史记: 'Sima Qian, history',
-  水浒传: 'Water Margin',
-  山海经: 'Classic of Mountains and Seas',
-  茶经: 'Classic of Tea',
-  园冶: 'Craft of Gardens',
-  天工开物: 'Works of Heaven and Man, crafts',
-  东京梦华录: 'Dreams of the Eastern Capital',
-  大唐西域记: 'Xuanzang\'s journey to the west',
-  徐霞客游记: 'Travels of Xu Xiake',
+// Whatever is said here, somebody has said before. A quote is two passages of old
+// books that say the same: the Chinese of one, and the English of the man who
+// translated it, both word for word. They are in said-*.js, and `tools/sayings.py`
+// and `tools/human.py` compare them with the books. Nothing is written here.
+const QUOTES = { places: {}, trades: {}, land: {}, start: {}, talk: {} };
+// The translators, and their books.
+const TRANSLATIONS = {
+  analects: 'James Legge, Confucian Analects, 1893',
+  learning: 'James Legge, The Great Learning, 1893',
+  mean: 'James Legge, The Doctrine of the Mean, 1893',
+  mencius: 'James Legge, The Works of Mencius, 1895',
+  filial: 'James Legge, The Hsiao King, 1879',
+  documents: 'James Legge, The Shu King, 1879',
+  rites: 'James Legge, The Li Ki, 1885',
+  changes: 'James Legge, The Yi King, 1882',
+  songs: 'James Legge, The Shih King',
+  laozi: 'James Legge, The Tao Teh King, 1891',
+  zhuangzi: 'Herbert Giles, Chuang Tzu, 1889',
+  liezi: 'Lionel Giles, The Book of Lieh Tzu, 1912',
+  sunzi: 'Lionel Giles, Sun Tzu on the Art of War, 1910',
+  calthrop: 'E. F. Calthrop, The Book of War, 1908',
+  diamond: 'William Gemmell, The Diamond Sutra, 1912',
+  gateless: 'Nyogen Senzaki and Paul Reps, The Gateless Gate, 1934',
+  jade: 'Witter Bynner and Kiang Kang-hu, The Jade Mountain, 1929',
+  waley: 'Arthur Waley, A Hundred and Seventy Chinese Poems, 1918',
+  waley2: 'Arthur Waley, More Translations from the Chinese, 1919',
+  gems: 'Herbert Giles, Gems of Chinese Literature, 1922',
+  trimetric: 'Herbert Giles, San Tzu Ching, 1910',
+  strange: 'Herbert Giles, Strange Stories from a Chinese Studio, 1880',
+  scarborough: 'William Scarborough, A Collection of Chinese Proverbs, 1875',
+  smith: 'Arthur H. Smith, Proverbs and Common Sayings from the Chinese, 1914',
+  dhammapada: 'Samuel Beal, Texts from the Buddhist Canon, 1878',
+  xunzi: 'Homer H. Dubs, The Works of Hsuntze, 1928',
+  fortytwo: 'Soyen Shaku and D. T. Suzuki, Sermons of a Buddhist Abbot, 1906',
+  catena: 'Samuel Beal, A Catena of Buddhist Scriptures, 1871',
+  dudgeon: 'John Dudgeon, Kung-fu, or Tauist Medical Gymnastics, 1895',
+  stuart: 'G. A. Stuart, Chinese Materia Medica, 1911',
 };
 // The books whose pieces are named for who wrote them.
 const POETS = new Set(['唐诗三百首', '千家诗', '唐诗选', '宋词三百首', '楚辞', '花间集', '古文观止']);
+// Where a passage is from, and who has translated it.
+function sourceOf(piece, by) {
+  const [book, ...rest] = piece.split('/'), title = rest.at(-1).replace(/（.*|′+$/, ''), theirs = `${TRANSLATIONS[by]}`;
+  if (book === 'printed') return theirs;
+  if (rest.length === 2 && POETS.has(book)) return `${rest[0].replace(/^.*：/, '')}《${title}》 ${theirs}`;
+  return `《${book === '诗经' ? `诗经·${title}` : book}》 ${theirs}`;
+}
+const whole = zh => /[。！？]$/.test(zh) ? zh : `${zh}……`;
+// What is said in a said-*.js by people of a kind; or, under the name of another
+// list of QUOTES, of each thing that is named after a `+`. `@` is the piece that
+// the Chinese is in, `=` the translator's book, and then come the Chinese|the English.
+function heard(kind, text) {
+  let piece = null, by = null, of = null;
+  for (const line of text.split('\n')) {
+    if (line[0] === '@') piece = line.slice(1);
+    else if (line[0] === '=') by = line.slice(1);
+    else if (line[0] === '+') of = line.slice(1);
+    else if (line) {
+      const [zh, en] = line.split('|'), quote = { zh: whole(zh), en, from: sourceOf(piece, by) };
+      if (QUOTES[kind]) QUOTES[kind][of] = quote;
+      else (QUOTES.talk[kind] ??= []).push(quote);
+    }
+  }
+}
 // It as a line of the log; `who` is the one that says it.
-function recite(quote, who) {
-  const { zh, en, from } = quoted(quote);
+function recite({ zh, en, from }, who) {
   return {
     kind: who ? 'speech' : 'quote',
     zh: [...(who ? [[who.zh, who.tone, who], ['：', 'plain']] : []), [zh, 'quote']],
     from,
-    en: [...(who ? [[`${upper([[who.en]])[0][0]}: `, who.tone]] : []), [en, 'quote']],
+    en: [...(who ? [[`${who.en}: `, who.tone]] : []), [en, 'quote']],
   };
 }
-// Whose own sayings each of those are.
+// Whose sayings each of those are.
 const SPEAKERS = {
   trade: ['merchant', '贩', '贾', '掌', '牙', '账', '媒'], learned: ['scholar', '僮', '史'], old: ['elder', '耆', 'nurse', '寡', '孀', '瞎', '聋'], holy: ['monk', 'nun', '香', '弥', '禅', '俗'], way: ['daoist', 'hermit', '巫', '卜', '仙', '疯'],
   farm: ['farmer', '佣', 'shepherd', '淘', '工', '木', '瓦', '裁', 'smith', 'potter', 'miner', 'dyer'], arms: ['master', 'disciple', 'soldier', 'general', 'swordsman', '拳', '镖', '卫', '哨', '卒', '尉', '帅', '弓', '骑', 'hunter'], court: ['minister', 'king', '官', '吏', '捕', '尹', '使', '卿', '侯', '帝', 'queen', '储', '宦', '爵', '驸'], cure: ['healer', '采', '养'], tale: ['说', '耍', '侏', 'beggar', '车', '挑', '轿', '更', 'prisoner'],
   food: ['cook', 'brewer', '屠'], young: ['child', '娃', '妞', '弟', '妹', '孙', '侄', '甥', '孤', '厮', '婴'], home: ['woman', '母', '父', '妻', '夫', '娘', '郎', '妾', '嫂', '媳', '婿', '叔', '婶', '姑', '舅', '姐', '兄', '孕', 'weaver', '浣', '婢', '仆', '奴', '姬', '妃', '嫔'], road: ['旅', '客', 'courier', 'boatman', 'fisher', '钓', 'woodcutter', '胡', '纤', 'actor', '乐', '舞'],
 };
-// All that one may say, in order: his own line and those of his kind, from
-// somewhere among them and from book to book, and then the folk's likewise.
+const KIND_OF_SPEAKER = Object.fromEntries(Object.entries(SPEAKERS).flatMap(([kind, all]) => all.map(who => [who, kind])));
+// All that one may say, in order: those of his kind, from somewhere among them
+// and from book to book, and then the folk's likewise.
 function sayings(who, seed = 0) {
-  const own = QUOTES.people[who], kind = Object.keys(SPEAKERS).find(k => SPEAKERS[k].includes(who));
   // (A stride that shares no factor with how many there are comes to each once.)
   const shared = (a, b) => b ? shared(b, a % b) : a;
   const from = all => {
@@ -491,7 +88,7 @@ function sayings(who, seed = 0) {
     while (shared(stride, all.length) > 1) stride++;
     return all.map((_, i) => all[(seed + i * stride) % all.length]);
   };
-  return [...from([...(own ? [own] : []), ...(QUOTES.talk[kind] ?? [])]), ...from(QUOTES.talk.folk)];
+  return [...from(QUOTES.talk[KIND_OF_SPEAKER[who]] ?? []), ...from(QUOTES.talk.folk)];
 }
 // What is said of a place: of its plan, or of all of its kind.
 const saidOf = site => QUOTES.places[site?.plan] ?? QUOTES.places[site?.kind];

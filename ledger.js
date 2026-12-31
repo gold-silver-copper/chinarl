@@ -95,7 +95,7 @@ const LEDGER = (() => {
 
   const places = world => world.places.sites.map((s, id) => {
     const way = s.under && [...world.places.links.values()].find(([x, y]) => x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h);
-    return { id, name: s.zh, kind: SITES[s.kind].name[1].toLowerCase(), box: [s.x, s.y, s.w, s.h], gate: way ? [...way] : [...s.gate], chief: s.kind === 'capital' };
+    return { id, name: s.zh, kind: s.kind, box: [s.x, s.y, s.w, s.h], gate: way ? [...way] : [...s.gate], chief: s.kind === 'capital' };
   });
 
   // What the rules make, said of the words alone.

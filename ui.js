@@ -55,27 +55,31 @@ function words(text, tone = 'plain', noun = null, named = false) {
 // A running text of both languages, in which what is Chinese can be looked up.
 const lookable = (text, named) => text.split(/(\p{Script=Han}+)/u).flatMap(part => chinese(part) ? words(part, 'plain', null, named) : [part]);
 const wordsIn = line => line.zh.flatMap(run => words(...run));
+// The English of a line under it, each word in the colour that it has above.
+const glossesOf = line => make('small', {}, ...line.en.map(([text, tone]) => make('span', { textContent: text, className: tone })));
+// A word that the page says itself, and what it means.
+const said_ = zh => [hanzi('span', zh), ` ${noun(zh).en}`];
 // (童 on the map is 孩童: it is the 童 of it that was pointed at.)
 const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, glyph, tale });
 
 // Every word that a character is in where it stands, the longest first, with
-// all that the dictionary has; the game's own meaning of one comes before. A
+// all that the dictionary has; the meaning that the game goes by comes before. A
 // thing may be seen as a character that is not in its name (雉 is 野鸡): then that
 // is told of too. What only sends its reader on to another word is followed.
-function dictionaryOf({ text, at, noun, glyph, named }) {
+function dictionaryOf({ text, at, noun: word, glyph, named }) {
   const found = Dictionary.around(text, at);
-  if (noun && !found.some(f => f.zh === noun.zh)) found.unshift({ zh: noun.zh });
+  if (word && !found.some(f => f.zh === word.zh)) found.unshift({ zh: word.zh });
   if (glyph && !text.includes(glyph)) found.splice(1, 0, { zh: glyph });
   for (const { zh } of [...found]) for (const on of Dictionary.beyond(zh)) if (!found.some(f => f.zh === on)) found.push({ zh: on });
   return found.map(({ zh }) => {
-    const own = noun?.zh === zh ? noun : SMALL[zh], all = Dictionary.find(zh), same = f => own && soundOf(f.pinyin) === soundOf(own.pinyin);
+    const own = word?.zh === zh ? word : null, all = Dictionary.find(zh), same = f => own && soundOf(f.pinyin) === soundOf(own.pinyin);
     if (own) all.sort((a, b) => same(b) - same(a));
     // (老子 who wrote the book, before 老子 the father.)
     else if (named) all.sort((a, b) => /^[A-Z]/.test(b.pinyin) - /^[A-Z]/.test(a.pinyin));
     return make('section', {},
-      box('head', ...words(zh, 'gear', own ?? null), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
+      box('head', ...words(zh, 'gear', own), ...(own ? [make('i', { textContent: own.pinyin }), make('b', { textContent: own.en })] : [])),
       ...all.map(f => make('p', {}, ...(same(f) ? [] : [make('i', { textContent: `${f.pinyin} ` })]), ...lookable([...f.meanings, ...f.rest].join(' · ')))),
-      ...(own || all.length ? [] : [make('p', { textContent: Dictionary.words.size ? 'not in the dictionary' : 'the dictionary is still coming' })]));
+      ...(own || all.length ? [] : [make('p', {}, ...said_(Dictionary.words.size ? '无' : '等候'))]));
   });
 }
 
@@ -96,15 +100,15 @@ const ui = {
     Object.assign(this, { turn: null, mode: null, list: null, over: null, quiet: 0, aimed: null, tip: null, card: null, held: false, under: null, keep: null, where: null, hurt: null, sky: null, lit: [] });
     $('ui').replaceChildren();
     if (tour) {
-      $('ui').append(box('keys', this.button('玩', 'play', () => begin(true)), this.button('图', 'map', () => atlas.toggle()), this.button('新', 'new world', anew)));
+      $('ui').append(box('keys', this.button('玩', () => begin(true)), this.button('图', () => atlas.toggle()), this.button('新', anew)));
       return;
     }
     this.verbs = Object.fromEntries(Object.keys(VERBS).map(verb => [verb, this.key(verb)]));
     this.list = box('list');
-    $('ui').append(this.frame = box('frame', make('p', { textContent: 'tap anything to look it up' })), box('foot', this.list, box('keys', ...Object.values(this.verbs))));
+    $('ui').append(this.frame = box('frame', make('p', {}, ...said_('查阅'))), box('foot', this.list, box('keys', ...Object.values(this.verbs))));
   },
 
-  button(zh, en, tap) { return touch(box('key', hanzi('b', zh), small(en)), { tap }); },
+  button(zh, tap) { return touch(box('key', hanzi('b', zh), small(noun(zh).en)), { tap }); },
   later(f, ms) { const t = setTimeout(guard(() => (this.timers.delete(t), f())), ms); this.timers.add(t); },
   // Takes something away when it has been read. What was said stays while I stand
   // where I heard it, or look a word up, or have the mouse on it.
@@ -147,10 +151,10 @@ const ui = {
   say(line) {
     const { kind } = line, e = kind === 'speech' ? this.told(box('speech', box('zh', ...words(textOf(line.zh.slice(2)))), make('small', {}, ...lookable(line.from ?? '', true)), make('p', { textContent: textOf(line.en.slice(1)) })))
       : kind === 'quote' ? this.told(box('said', box('zh', ...wordsIn(line)), make('small', {}, ...lookable(line.from ?? '', true)), make('p', { textContent: textOf(line.en) }))) : null;
-    if (kind === 'place') this.title(textOf(line.zh).replace('。', ''), textOf(line.en).replace('.', ''));
+    if (kind === 'place') this.title(line);
     else if (kind === 'deed') {
       $('ui').querySelector('.blow')?.remove();
-      this.fade(this.pin(box('blow', ...wordsIn(line)), { x: world.me.x, y: world.me.y - 1 }, 22), 1200);
+      this.fade(this.pin(box('blow', box('zh', ...wordsIn(line)), glossesOf(line)), { x: world.me.x, y: world.me.y - 1 }, 22), 1200);
     } else if (kind === 'speech') {
       $('ui').querySelector('.speech')?.remove();
       // (Over his head, or under him who stands lower than I, not to hide me.)
@@ -165,10 +169,10 @@ const ui = {
       if (!tour) this.fade(this.sky, reads(line) + 2200);
     }
   },
-  title(zh, en) {
+  title(line) {
     $('ui').querySelector('.title')?.remove();
     if (tour) (this.sky?.remove(), this.sky = null, this.clear());
-    const e = box('title', box('zh', ...words(zh)), small(en));
+    const e = box('title', box('zh', ...wordsIn(line)), glossesOf(line));
     $('ui').append(e);
     this.fade(e, 2400);
   },
@@ -191,9 +195,9 @@ const ui = {
   },
 
   turned() {
-    const [zh, en] = world.place(), named = world.site();
+    const place = world.place(), { zh } = place, named = world.site();
     // (Open country is not named at every change of it.)
-    if (zh !== this.where && (named || !this.where || world.turn - this.since > 30)) (this.title(zh, en), this.where = zh, this.since = world.turn);
+    if (zh !== this.where && (named || !this.where || world.turn - this.since > 30)) (this.title(arrive(place)), this.where = zh, this.since = world.turn);
     this.near = world.beside();
     this.keys();
     if (this.near.length < 5) this.pass();
@@ -272,8 +276,8 @@ const ui = {
     this.rows();
     this.frame.classList.toggle('on', this.mode === '看');
     for (const [verb, e] of Object.entries(this.verbs)) {
-      const all = this.of(verb), look = verb === '看', { en, many } = VERBS[verb];
-      e.replaceChildren(hanzi('b', verb), small(look ? (this.mode === verb ? 'done' : en) : !all.length ? en : all.length === 1 ? all[0].what.noun.en.split(' ').at(-1) : `${all.length} ${many}`));
+      const all = this.of(verb), look = verb === '看', { en } = VERBS[verb];
+      e.replaceChildren(hanzi('b', verb), small(all.length > 1 ? `${en} · ${all.length}` : !look && all.length ? all[0].what.noun.en : en));
       e.classList.toggle('none', !look && !all.length);
       e.classList.toggle('on', this.mode === verb);
     }
@@ -306,7 +310,7 @@ const ui = {
     this.aimed = span ? { what: span.what, span, y } : seen ? { what: askedOf(seen), y, x } : null;
     if (!this.aimed) return;
     const { what } = this.aimed, zh = what.noun?.zh ?? Dictionary.around(what.text, what.at)[0].zh, [found] = Dictionary.find(zh);
-    const { pinyin, en } = what.noun ?? SMALL[zh] ?? { pinyin: found?.pinyin ?? '', en: found?.meanings[0] ?? '' };
+    const { pinyin, en } = what.noun ?? { pinyin: found?.pinyin ?? '', en: found?.meanings[0] ?? '' };
     this.point(tile, x, y, zh, pinyin, en);
   },
   // The label at a tile, or none.
@@ -315,7 +319,7 @@ const ui = {
     this.ring?.remove();
     this.tip = this.ring = null;
     if (!zh) return;
-    this.tip = box('tip', hanzi('b', zh), make('i', { textContent: pinyin }), small(en.slice(0, 32)));
+    this.tip = box('tip', hanzi('b', zh), make('i', { textContent: pinyin }), small(en));
     $('ui').append(this.tip);
     const w = this.tip.offsetWidth, h = this.tip.offsetHeight;
     this.tip.style.translate = `${clamp(x - w / 2, 6, innerWidth - w - 6)}px ${y - h - 24 < 4 ? y + 34 : y - h - 24}px`;
@@ -338,7 +342,7 @@ const ui = {
     const keep = from_ ? this.keep : about ? about.getBoundingClientRect() : { left: x - 24, right: x + 24, top: y - 24, bottom: y + 24 };
     const inside = dictionaryOf(what), tale = what.tale?.();
     // (How a thing came to be there is said after what it is.)
-    if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...words(tale.zh)), small(tale.en)));
+    if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...wordsIn(tale)), glossesOf(tale)));
     // (What was said, and what I am, are there again when the word is closed.)
     const under = from_?.matches('.log, .self') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
     this.show(inside, keep, held);
@@ -408,17 +412,17 @@ const ui = {
   // Me: where, when, how well, with what; the map, and all that was said.
   self() {
     this.turnTo(null);
-    const [zh, en] = world.place(), [hour_, when] = hour(turning(world));
+    const lines = [arrive(world.place()), hour(turning(world))];
     this.show([
-      box('head', ...words(zh, 'place'), small(en)), box('head', ...words(hour_), small(when)),
+      ...lines.map(line => box('head', ...wordsIn(line), glossesOf(line))),
       box('life', ...Array.from({ length: MY_LIFE }, (_, i) => Object.assign(hanzi('span', '命'), { className: i < world.me.life ? '' : 'lost' }))),
       box('things', ...Object.values(GEAR).map(g => box('', ...words(g.zh, 'gear', g), small(g.en)))),
-      box('keys', this.button('图', 'map', () => (this.shut(), atlas.toggle())), this.button('记', 'said', () => this.log()), this.button('看', 'watch', () => begin(false)), this.button('新', 'new', anew)),
+      box('keys', this.button('图', () => (this.shut(), atlas.toggle())), this.button('记', () => this.log()), this.button('看', () => begin(false)), this.button('新', anew)),
     ]);
     this.card.classList.add('self');
   },
   log() {
-    this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), make('small', {}, ...lookable(l.from ?? '', true)), make('p', { textContent: textOf(l.en) }))));
+    this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), ...(l.from ? [make('small', {}, ...lookable(l.from, true)), make('p', { textContent: textOf(l.en) })] : [glossesOf(l)]))));
     this.card.classList.add('log');
     this.card.scrollTop = this.card.scrollHeight;
   },

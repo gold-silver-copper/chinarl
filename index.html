@@ -11,7 +11,7 @@
   <canvas id="map"></canvas>
   <div id="ui"></div>
   <canvas id="atlas" hidden></canvas>
-  <div id="making"><b lang="zh">开天辟地</b>A world is being made</div>
+  <div id="making"><b lang="zh">开天辟地</b>to split heaven and earth apart</div>
   <script>
     // An error from a local script may reach the window without its message.
     // Catch it at the callback instead, while its stack is still there.
@@ -27,18 +27,19 @@
         document.body.append(note);
       }
       if (restart) note.onclick = () => { location.hash = ''; location.reload(); };
-      note.append(`${text}\n\nTap to ${restart ? 'start anew' : 'dismiss'}.\n`);
+      note.append(`${text}\n\n`);
     }
     function guard(f, restart = false) {
       return (...args) => { try { return f(...args); } catch (e) { wrong(e, restart); } };
     }
     addEventListener('error', e => {
       if (e.target === window) wrong(e.error ?? e.message);
-      else wrong(`Could not load ${e.target.src || e.target.href || e.target.tagName}`);
+      else wrong(e.target.src || e.target.href || e.target.tagName);
     }, true);
     addEventListener('unhandledrejection', e => wrong(e.reason));
   </script>
   <!-- Plain scripts, so that the page opens from a folder with no server. -->
+  <script src="glosses.js"></script>
   <script src="matter.js"></script>
   <script src="catalogue.js"></script>
   <script src="words.js"></script>
@@ -53,16 +54,17 @@
   <script src="trades.js"></script>
   <script src="sites.js"></script>
   <script src="places.js"></script>
-  <script src="library.js"></script>
   <script src="quotes.js"></script>
-  <script src="said-holy.js"></script>
+  <script src="said-classics.js"></script>
   <script src="said-way.js"></script>
-  <script src="said-cure.js"></script>
-  <script src="said-arms.js"></script>
-  <script src="said-learned.js"></script>
-  <script src="said-tales.js"></script>
-  <script src="said-folk.js"></script>
-  <script src="said-days.js"></script>
+  <script src="said-war.js"></script>
+  <script src="said-zen.js"></script>
+  <script src="said-poems.js"></script>
+  <script src="said-songs.js"></script>
+  <script src="said-proverbs.js"></script>
+  <script src="said-stories.js"></script>
+  <script src="said-famous.js"></script>
+  <script src="said-places.js"></script>
   <script src="lives.js"></script>
   <script src="world.js"></script>
   <script src="ledger.js"></script>

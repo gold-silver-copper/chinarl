@@ -20,9 +20,8 @@ const HOME = {
 const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wild'], taiga: [0.4, 'wild'], alpine: [0.6, 'wild'], steppe: [0.5, 'steppe'], desert: [0.35, 'desert'], beach: [2.5, 'coast'], tidal: [2, 'coast'], sand: [5, 'shore'], clay: [5, 'shore'], rock: [0.1, 'peak'] };
 
 
-// What can be done to those beside me: how it is said, what several of them
-// are called, and its colour.
-const VERBS = { 打: { en: 'strike', many: 'foes', tone: 'foe' }, 问: { en: 'talk', many: 'people', tone: 'friend' }, 看: { en: 'look up', many: '', tone: 'gear' } };
+// What can be done to those beside me, and its colour.
+const VERBS = { 打: toned_(noun('打'), 'foe'), 问: toned_(noun('问'), 'friend'), 看: toned_(noun('看'), 'gear') };
 // What stops feet, by the number of a ground or a thing.
 const SHUTS = { ground: Uint8Array.from(GROUNDS, g => g.blocks ? 1 : 0), thing: Uint8Array.from(THINGS, t => t?.blocks ? 1 : 0) };
 
@@ -56,7 +55,7 @@ class World {
     this.lamp = this.lamps();
     this.shape();
     this.look();
-    this.say(0, recite(QUOTES.start.start));
+    if (QUOTES.start.start) this.say(0, recite(QUOTES.start.start));
   }
 
   random() { return chance(this.seed, 99, this.drawn++); }
@@ -306,7 +305,7 @@ class World {
   }
 
   // Whoever I pass says what such people say, once.
-  greet(one, now) { if (!one.said && QUOTES.people[one.who]) this.tell(one, now); }
+  greet(one, now) { if (!one.said && KIND_OF_SPEAKER[one.who]) this.tell(one, now); }
   // People always have something more to say.
   tell(one, now) {
     const all = sayings(one.who, hash(this.seed, 88, ...one.home)), n = one.said ?? 0;
@@ -363,11 +362,11 @@ class World {
     const site = this.site();
     if (site && !this.been.has(site)) {
       this.been.add(site);
-      this.say(now, arrive('你来到', site.zh, 'You come to', site.en));
+      this.say(now, arrive(site));
       this.unsaid = [saidOf(site), QUOTES.trades[site.trade]].filter(Boolean);
     } else if (!site && !this.under(me.y)) {
       // The first time in each kind of country, what has been said of it.
-      const [zh] = this.place();
+      const { zh } = this.place();
       if (QUOTES.land[zh] && !this.been.has(zh)) (this.been.add(zh), this.unsaid = [QUOTES.land[zh]]);
     }
     this.muse(now);
@@ -423,7 +422,7 @@ class World {
     const mine = a === this.me;
     const deed = this.pick(mine ? [DEED.slash, DEED.stab] : a.who === 'bandit' ? [DEED.slash, DEED.stab] : [DEED.bite, DEED.claw]);
     const harm = 1 + Math.floor(this.random() * (mine ? 3 : 2));
-    this.say(now, strike(a.who, deed, b.who, this.pick(PARTS), mine ? GEAR.sword : null));
+    this.say(now, strike(a.who, deed, b.who, mine ? GEAR.sword : null));
     this.pops.push({ x: b.x, y: b.y, when: now, harm, mine: b === this.me });
     a.struck = { when: now, x: b.x, y: b.y };
     b.hurt = now;
@@ -436,7 +435,7 @@ class World {
   think(a, now) {
     const dx = this.me.x - a.x, dy = this.me.y - a.y, far = Math.max(Math.abs(dx), Math.abs(dy));
     const met = !this.open_ && this.sees(a.x, a.y) && !this.roof(a.x, a.y);
-    if (met && far <= 8 && WHO[a.who].one && !this.met.has(a.who)) {
+    if (met && far <= 8 && a !== this.me && !this.met.has(a.who)) {
       this.met.add(a.who);
       this.say(now, sight(a.who));
     }
@@ -506,24 +505,24 @@ class World {
     const a = this.sees(x, y) && this.standing(x, y);
     if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
-    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh, tale: () => this.lives.tale(x, y) };
+    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh ?? drawnAs(this.seed, t.ground, x, y), tale: () => this.lives.tale(x, y) };
   }
 
   // The place that a tile is in, if it has a name.
   site(x = this.me.x, y = this.me.y) {
     return this.places.sites.find(s => x >= s.x && y >= s.y && x < s.x + s.w && y < s.y + s.h && !!s.under === this.under(y));
   }
-  // What it is called there: by its name, or by what grows about.
+  // What it is called there, as a noun: by its name, or by what grows about.
   place(x = this.me.x, y = this.me.y) {
     const site = this.site(x, y), house = CALLED[this.places.houses[this.house[y * WIDE + x]]?.kind];
     if (house) return house;
-    if (site) return [site.zh, site.en];
+    if (site) return site;
     const mark = this.places.marks.find(m => x >= m.x - 1 && y >= m.y - 1 && x <= m.x + m.w && y <= m.y + m.h);
-    if (mark) return [mark.zh, mark.en];
+    if (mark) return mark;
     const wonder = !this.under(y) && this.land.wonders.find(w => Math.hypot(w.at[0] - x, w.at[1] - y) < (w.radius ?? (w.name === 'volcano' ? 16 : 7)));
-    if (wonder) return wonder.label ?? { volcano: ['火山', 'Volcano'], hot: ['温泉', 'Hot Springs'], oasis: ['绿洲', 'Oasis'] }[wonder.name];
-    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return ['长城', 'The Long Wall'];
-    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 5; u <= x + 5; u++) if (this.tile(u, v)?.ground === 'waterway') return ['大运河', 'The Grand Canal'];
+    if (wonder) return wonder.label ?? { volcano: noun('火山'), hot: noun('温泉'), oasis: noun('绿洲') }[wonder.name];
+    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 4; u <= x + 4; u++) if (!this.under(y) && this.tile(u, v)?.ground === 'rampart') return noun('长城');
+    for (let v = y - 4; v <= y + 4; v++) for (let u = x - 5; u <= x + 5; u++) if (this.tile(u, v)?.ground === 'waterway') return noun('大运河');
     const count = {};
     for (let v = y - 6; v <= y + 6; v += 2) for (let u = x - 8; u <= x + 8; u += 2) {
       const t = this.tile(u, v);
@@ -532,7 +531,6 @@ class World {
       count[t.ground] = (count[t.ground] ?? 0) + 1;
     }
     const most = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0];
-    if (THING[most]) return [THING[most].glyph + '林', `${upper([[THING[most].en.replace(/( blossom)?[ _]tree$/, '')]])[0][0]} Forest`];
-    return GROUND[most]?.called ?? ['野外', 'Open Country'];
+    return THING[most] ? compound(THING[most].zh, '林') : GROUND[most]?.called ?? noun('野外');
   }
 }

@@ -22,10 +22,8 @@ function turning(world) {
 }
 
 const hour = ({ night, rain, snow, fog, under }) => {
-  if (under) return ['地下', 'Underground'];
-  const [zh, en] = night < 0.25 ? ['午时', 'Noon'] : night < 0.75 ? ['酉时', 'Dusk'] : ['子时', 'Midnight'];
-  const [falls, what] = rain > 0.3 ? ['雨', 'rain'] : snow > 0.3 ? ['雪', 'snow'] : fog > 0.3 ? ['雾', 'fog'] : ['晴', 'clear'];
-  return [`${zh} · ${falls}`, `${en}, ${what}`];
+  const words = under ? ['地下'] : [night < 0.25 ? '午时' : night < 0.75 ? '酉时' : '子时', rain > 0.3 ? '雨' : snow > 0.3 ? '雪' : fog > 0.3 ? '雾' : '晴'];
+  return told('hour', ...words.map(zh => toned_(noun(zh), 'plain')));
 };
 
 // Where to look: the built places, and between them the finest of each kind
@@ -91,12 +89,12 @@ class Tour {
     this.spot = spot ?? this.list[this.n];
     this.since = now;
     this.world.lifted = !!this.spot.inside;
-    const [zh, en] = this.world.place(...this.spot.at);
-    this.world.say(now, { kind: 'place', zh: [[zh, 'place'], ['。', 'plain']], en: [[en, 'place'], ['.', 'plain']] });
+    const place = this.world.place(...this.spot.at);
+    this.world.say(now, arrive(place, 'place'));
     if (this.spot.stay) return;
-    const site = this.world.site(...this.spot.at), said = saidOf(this.spot.plan ? this.spot : site) ?? QUOTES.land[zh];
+    const site = this.world.site(...this.spot.at), said = saidOf(this.spot.plan ? this.spot : site) ?? QUOTES.land[place.zh];
     if (said) this.world.say(now, recite(said));
-    if (site?.trade) this.world.say(now, recite(QUOTES.trades[site.trade]));
+    if (QUOTES.trades[site?.trade]) this.world.say(now, recite(QUOTES.trades[site.trade]));
   }
 
   play(now) {

@@ -21,7 +21,7 @@ for (let seed = from; seed < from + many; seed++) {
       // (Where its history breaks off.)
       const all = [], tell = lot => { all.push(lot.at); (lot.parts ?? []).forEach(tell); }, good = w.lives.goods.get(t.id);
       if (good) tell(good.lot);
-      console.log(`   ${t.word} ${t.at} in ${w.place(...t.at)[0]}: ${trace.why}; ${[t.id, ...all].map(i => `${i % G.WIDE},${Math.floor(i / G.WIDE)}${w.lives.foot(i) < 0 ? '!' : been(w, w.lives.foot(i)) ? '' : '?'}`).join(' ')}`);
+      console.log(`   ${t.word} ${t.at} in ${w.place(...t.at).zh}: ${trace.why}; ${[t.id, ...all].map(i => `${i % G.WIDE},${Math.floor(i / G.WIDE)}${w.lives.foot(i) < 0 ? '!' : been(w, w.lives.foot(i)) ? '' : '?'}`).join(' ')}`);
     }
     else faults.push(...verify(G, w, t, trace).map(f => `${t.word} ${t.at}: ${f}`));
   }

@@ -1,7 +1,7 @@
 // What a trace claims, looked for on the map as somebody would who knows
 // nothing of how it was made.
 export function verify(G, w, thing, trace) {
-  const { yields, steps } = G.LEDGER.rules, wrong = [], shows = ([x, y]) => { const t = w.tile(x, y); return [t.on?.zh, G.drawnAs(w.seed, t.ground, x, y), t.is.zh]; };
+  const { yields, steps } = G.LEDGER.rules, wrong = [], shows = ([x, y]) => { const t = w.tile(x, y); return [t.on?.zh, G.drawnAs(w.seed, t.ground, x, y), t.is.glyph]; };
   const near = ([x, y], [u, v], n) => Math.abs(x - u) <= n && Math.abs(y - v) <= n, house = ([x, y]) => w.tile(x, y).house;
   const together = (a, b) => near(a, b, 3) || (house(a) && house(a) === house(b));
   const have = [];

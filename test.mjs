@@ -10,7 +10,7 @@ const page = readFileSync(new URL('index.html', import.meta.url), 'utf8'), scrip
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const source = [...scripts.filter(f => !['glyphs.js', 'scene.js', 'render.js', 'ui.js', 'main.js'].includes(f)), 'cedict.js'].map(read).join('\n');
 const G = new Function(`${source}
-;return ({ GROUND, THING, WHO, GEAR, PARTS, DEED, SMALL, NAMES, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, SPEAKERS, BOOKS, QUOTES, LIBRARY, quoted, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, HOW, WHAT, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
+;return ({ GROUND, THING, WHO, GEAR, DEED, NAMES, GLOSS, SOUND, CALLED, SOURCES_, WORKS_, compound, sight, arrive, SITES, SURVEY, rows, GROUNDS_, THINGS_, BEASTS, PEOPLE, LOOK, GROUNDS, THINGS, strike, death, number, toned, Dictionary, lookAround, World, Tour, WIDE, DEEP, HIGH, WAYS, regionAt, hostile, FLORA, FAUNA, FOLK, TEEMING, flora, drawnAs, KIND_OF, STOCK, LANDMARKS, hour, turning, SPEAKERS, QUOTES, recite, sayings, legible, contrast, VERBS, TRADES, matchTrades, planting, floodedCrop, surfaceOre, HOUSES, FORMS, FLOORS, TRIGRAMS, PLANS, taiji, starLines, gcd })`)();
 
 // (Compiled, not run: a name that two of them have stops the page.)
 test('all the scripts of the page can live together', () => { new Script(scripts.map(read).join('\n')); });
@@ -18,13 +18,54 @@ test('all the scripts of the page can live together', () => { new Script(scripts
 const flat = side => side.map(([text]) => text).join('');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('a blow reads as a sentence in both languages', () => {
-  const mine = G.strike('me', G.DEED.slash, 'tiger', G.PARTS[1], G.GEAR.sword);
-  assert.equal(flat(mine.zh), '你用铁剑砍中了老虎的肩膀。');
-  assert.equal(flat(mine.en), "You slash the tiger's shoulder with your iron sword.");
-  assert.equal(flat(G.strike('tiger', G.DEED.bite, 'me', G.PARTS[0]).en), 'The tiger bites your left arm.');
-  const tones = side => [...new Set(side.map(([, tone]) => tone))].sort();
-  assert.deepEqual(tones(plain(mine.zh)), tones(plain(mine.en)));
+// Whether an English is the dictionary's: a run of a sense of that very word, that
+// begins and ends at its marks; or, on both sides of each ` + `, of a word that it is
+// made of, in their order.
+const senses = zh => (G.Dictionary.words.get(zh) ?? []).flatMap(line => line.split('\t')[2].split('/'));
+const verbatim = (zh, en) => senses(zh).some(s => {
+  for (let at = s.indexOf(en); at >= 0; at = s.indexOf(en, at + 1)) if (/(^|[;,()])\s*$/.test(s.slice(0, at)) && /^\s*([;,()]|$)/.test(s.slice(at + en.length))) return true;
+  return false;
+});
+function madeOf(zh, parts) {
+  if (!parts.length) return !zh;
+  for (let n = 1; n <= zh.length; n++) if (verbatim(zh.slice(0, n), parts[0]) && madeOf(zh.slice(n), parts.slice(1))) return true;
+  return false;
+}
+const dictionarys = (zh, en) => !!en && madeOf(zh, en.split(' + '));
+// Every word of a line that is told, with its English under it.
+function assertTold(line, why = '') {
+  assert.equal(line.zh.length, line.en.length, why);
+  line.zh.forEach(([zh, tone], i) => {
+    const [en, same] = line.en[i];
+    assert.equal(tone, same, why);
+    if (zh !== ' · ' || en !== ' · ') assert.ok(dictionarys(zh, en), `${why} ${zh}: ${en}`);
+  });
+}
+
+test('a blow is told in a row of words, who and what and whom', () => {
+  const mine = G.strike('me', G.DEED.slash, 'tiger', G.GEAR.sword), its = G.strike('tiger', G.DEED.bite, 'me');
+  assert.equal(flat(mine.zh), '铁剑 · 砍 · 老虎');
+  assert.equal(flat(mine.en), 'iron + double-edged sword · to chop · tiger');
+  assert.equal(flat(its.zh), '老虎 · 咬 · 你');
+  assert.equal(flat(G.death('tiger').en), 'tiger · to die');
+  for (const line of [mine, its, G.death('me'), G.sight('wolf')]) assertTold(line);
+});
+
+test('what is not in the words of the dictionary is found out', () => {
+  assert.ok(dictionarys('老虎', 'tiger') && dictionarys('铜镜', 'copper + mirror'));
+  for (const [zh, en] of [['老虎', 'the tiger'], ['老虎', 'tig'], ['铜镜', 'bronze mirror'], ['铜镜', 'mirror'], ['铜镜', 'mirror + copper'], ['门', 'gate; doo']]) assert.ok(!dictionarys(zh, en), `${zh}: ${en}`);
+});
+
+test('every gloss is the dictionary\'s, and nothing is called by any other English', () => {
+  for (const [zh, en] of Object.entries(G.GLOSS)) assert.ok(dictionarys(zh, en) && G.SOUND[zh], `${zh}: ${en}`);
+  const all = [G.GROUND, G.THING, G.WHO, G.GEAR, G.DEED, G.KIND_OF, G.VERBS, G.CALLED].flatMap(g => Object.values(g));
+  for (const noun of [...all, ...G.GROUNDS.map(g => g.called).filter(Boolean), ...G.LANDMARKS.map(l => l[2])]) assert.ok(noun.en === G.GLOSS[noun.zh] && noun.pinyin === G.SOUND[noun.zh], noun.zh);
+  for (const zh of [...G.NAMES, ...Object.values(G.SITES).map(s => s.name), ...G.rows(G.SOURCES_).map(r => r[0]), ...G.rows(G.WORKS_).map(r => r[0])]) assert.ok(G.GLOSS[zh], zh);
+});
+
+test('a place is named for a word that is whole in the dictionary', () => {
+  assert.ok(new Set(G.NAMES).size === G.NAMES.length && G.NAMES.length >= 40);
+  for (const zh of G.NAMES) assert.ok(verbatim(zh, G.GLOSS[zh]), zh);
 });
 
 test('numbers are said as they are spoken', () => {
@@ -38,17 +79,17 @@ test('pinyin has its marks where they belong', () => {
 });
 
 test("the game's readings are the dictionary's", () => {
-  const all = [G.GROUND, G.THING, G.WHO, G.GEAR, G.PARTS, G.DEED, G.SMALL, G.KIND_OF].flatMap(g => Object.values(g));
+  const all = [G.GROUND, G.THING, G.WHO, G.GEAR, G.DEED, G.KIND_OF].flatMap(g => Object.values(g));
   const same = s => s.toLowerCase().replace(/[\s'’]/g, '');
   for (const { zh, pinyin } of all) {
     const found = G.Dictionary.find(zh);
-    if (found.length) assert.ok(found.some(f => same(f.pinyin) === same(pinyin)), `${zh} is ${found.map(f => f.pinyin)}, not ${pinyin}`);
-    assert.match(pinyin.normalize('NFD'), zh === '了' || zh === '的' ? /./ : /[\u0300\u0301\u0304\u030c]/, `${zh} has no tone`);
+    if (!G.GLOSS[zh].includes(' + ')) assert.ok(found.some(f => same(f.pinyin) === same(pinyin)), `${zh} is ${found.map(f => f.pinyin)}, not ${pinyin}`);
+    assert.match(pinyin.normalize('NFD'), /[\u0300\u0301\u0304\u030c]/, `${zh} has no tone`);
   }
 });
 
 test('every name of a place can be looked up, a word at a time', () => {
-  for (const [zh] of [...G.NAMES, ...Object.values(G.SITES).map(k => k.name), ...G.HOW, ...G.WHAT, ...G.LANDMARKS.map(l => [l[2]])]) [...zh].forEach((c, at) => {
+  for (const zh of [...G.NAMES, ...Object.values(G.SITES).map(k => k.name), ...G.LANDMARKS.map(l => l[2].zh)]) [...zh].forEach((c, at) => {
     if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.around(zh, at).some(w => G.Dictionary.find(w.zh)[0]?.meanings.length && G.Dictionary.find(w.zh)[0].pinyin), `${c} in ${zh}`);
   });
 });
@@ -176,9 +217,9 @@ test('all that lives has a place that it is met in, and all places have life', (
 });
 
 test('every character on the map has a card that says that character', () => {
-  for (const g of Object.values(G.GROUND)) for (const c of g.drawn) assert.ok(c === g.zh || G.KIND_OF[c] || Object.values(G.GROUND).some(o => o.zh === c), `${c} (${g.en})`);
+  for (const g of Object.values(G.GROUND)) for (const c of g.drawn) assert.ok(c === g.glyph || G.KIND_OF[c] || Object.values(G.GROUND).some(o => o.glyph === c), `${c} (${g.en})`);
   for (const list of Object.values(G.STOCK)) for (const key of list) assert.ok(G.THING[key], key);
-  for (const [country, , zh, , plan, legend] of G.LANDMARKS) {
+  for (const [country, , { zh }, plan, legend] of G.LANDMARKS) {
     assert.ok(G.FAUNA[country], country);
     for (const c of plan.join('').replace(/[ .]/g, '')) assert.ok(legend[c]?.startsWith('_') ? G.GROUND[legend[c].slice(1)] : G.THING[legend[c] ?? c], `${zh}: ${c}`);
   }
@@ -200,24 +241,12 @@ test('nobody is shut up in their house', () => {
   }
 });
 
-test('every quote is in the library, whole and once', () => {
-  const heard = new Set();
-  for (const [kind, list] of Object.entries(G.QUOTES)) for (const [key, quote] of kind === 'talk' ? Object.values(list).flat().filter(Array.isArray).map((q, i) => [i, q]) : Object.entries(list)) {
-    const [piece, from, to, en, author, title] = quote, text = G.LIBRARY.get(piece);
-    assert.ok(text, `${kind} ${key}: no piece ${piece}`);
-    assert.ok(text.includes(from) && text.indexOf(to, text.indexOf(from)) > 0, `${piece}: ${from}…${to}`);
-    const { zh } = G.quoted(quote);
-    assert.ok(zh.length >= 5 && zh.length < 48 && en.length > 9, zh);
-    assert.ok(text.replaceAll('\n', '').includes(zh.replace(/……$/, '')), zh);
-    for (const name of [author, title]) if (name) assert.ok(text.includes(name), `${name} is not in ${piece}`);
-    assert.ok(!heard.has(zh), `twice: ${zh}`);
-    heard.add(zh);
-    for (const c of zh) if (/\p{Script=Han}/u.test(c)) assert.ok(G.Dictionary.find(c)[0].pinyin, `${c} in ${zh}`);
-  }
-  for (const piece of G.LIBRARY.keys()) assert.ok(G.BOOKS[piece.split('/')[0]], `${piece}: a book without a name in English`);
+// (That they are in the books is for tools/sayings.py and tools/human.py, which have them.)
+test('something is said of every place, and of what every village lives by', () => {
   for (const trade in G.TRADES) assert.ok(G.QUOTES.trades[trade], trade);
-  for (const who in G.QUOTES.people) assert.ok(G.WHO[who] && G.WHO[who].tone !== 'foe', who);
-  for (const w of worlds) for (const s of w.places.sites) if (s.plan) assert.ok(G.QUOTES.places[s.plan] ?? G.QUOTES.places[s.kind], `nothing is said of ${s.plan}`);
+  // (No translator's words were found that are true of these: they are silent.)
+  const silent = ['grotto', 'teahill', 'lotusfarm', 'kilns', 'greatkiln', 'dragon', 'washing'];
+  for (const w of worlds) for (const s of w.places.sites) if (s.plan && !silent.includes(s.plan) && !silent.includes(s.kind)) assert.ok(G.QUOTES.places[s.plan] ?? G.QUOTES.places[s.kind], `nothing is said of ${s.plan}`);
 });
 
 test('a character is looked up in all the words it is in, by its usual reading', () => {
@@ -284,9 +313,8 @@ test('people can be talked to again and again, and say something else', () => {
   for (const who in G.WHO) if (G.WHO[who].tone !== 'foe' && G.WHO[who].person) assert.ok(G.sayings(who).length >= 30, who);
 });
 
-// (That it is in the old books is for tools/sayings.py, which has them.)
 test('there are thousands of sayings, each said once, and in words that can be looked up', () => {
-  const heard = new Set(), all = Object.values(G.QUOTES.talk).flat().map(G.quoted);
+  const heard = new Set(), all = Object.values(G.QUOTES.talk).flat();
   for (const { zh, en, from } of all) {
     assert.match(zh, /[。！？…]$/u);
     assert.ok(en?.length > 8 && !/undefined|′/.test(from), zh);
@@ -330,7 +358,7 @@ test('every line of the catalogue is whole, and is there once', () => {
   const is = new Set(['blocks', 'hides', 'wet', 'soft', 'sways', 'tall', 'road', 'span', 'rises', 'high', 'wall', 'rock', 'green', 'shines', 'tree', 'ore', 'dyed', 'foe', 'herd', 'shy', 'flies', 'swims', 'hunts', 'still']);
   for (const [name, all] of Object.entries({ GROUND: G.GROUND, THING: G.THING, WHO: G.WHO })) for (const [key, e] of Object.entries(all)) {
     assert.ok(e.zh && e.pinyin && e.en, `${name}.${key}`);
-    for (const k in e) assert.ok(is.has(k) || ['key', 'n', 'zh', 'pinyin', 'en', 'drawn', 'colors', 'color', 'called', 'glyph', 'one', 'life', 'tone', 'person'].includes(k), `${name}.${key} is ${k}`);
+    for (const k in e) assert.ok(is.has(k) || ['key', 'n', 'zh', 'pinyin', 'en', 'drawn', 'colors', 'color', 'called', 'glyph', 'life', 'tone', 'person'].includes(k), `${name}.${key} is ${k}`);
   }
   const heads = ['GROUNDS_', 'THINGS_', 'BEASTS', 'PEOPLE'].map(t => G.rows(G[t]).map(r => r[0]));
   for (const list of [heads[0], heads[1], [...heads[2], ...heads[3]]]) assert.deepEqual(list.filter((h, i) => list.indexOf(h) !== i), []);
@@ -494,9 +522,10 @@ test('nobody stands where they cannot, and the same moves make the same world', 
 
 test('the tour shows many different places', () => {
   const tour = new G.Tour(new G.World(8)), names = new Set();
-  for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at)[0]), assert.equal(G.hour(tour.sky()).length, 2));
-  for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assert.equal(G.hour(G.turning(tour.world)).length, 2));
+  for (let t = 0; t < 8 * tour.list.length; t += 0.5) (tour.play(t), names.add(tour.world.place(...tour.spot.at).zh), assertTold(G.hour(tour.sky())));
+  for (let turn = 0; turn < 600; turn += 20) (tour.world.turn = turn, assertTold(G.hour(G.turning(tour.world))));
   assert.ok(names.size >= 20, `${names.size} places`);
+  for (const line of tour.world.log) if (line.kind === 'place') assertTold(line);
 });
 
 // ------------------------------------------------------------ cloth, metal and food
@@ -518,9 +547,7 @@ test('the rules are plain data, and all their words can be looked up', () => {
   const { yields, steps } = L.LEDGER.rules;
   assert.deepEqual(JSON_(L.LEDGER.rules), L.LEDGER.rules);
   const words = new Set([...Object.keys(yields), ...Object.keys(steps), ...Object.values(steps).flatMap(s => s.makes.flatMap(m => [...m.in, m.out]))]);
-  const known = new Set(read('tools/lexicon/attested.tsv').split('\n').slice(1).map(l => l.split('\t')[0]));
-  for (const w of words) assert.ok(known.has(w) || L.Dictionary.find(w).length, w);
-  for (const [key, { domain }] of Object.entries(L.LEXICON)) assert.ok(known.has(L.THING[key].zh), `${L.THING[key].zh} (${domain}) is nowhere attested`);
+  for (const w of words) assert.ok(G.GLOSS[w], w);
   for (const [w, from] of Object.entries(yields)) assert.ok(from.length && from.every(c => [...c].length === 1), w);
 });
 
@@ -836,8 +863,9 @@ test('a thing is of the groups of what it is, not of all that it is called', () 
 
 test('what a thing is called makes no difference to what it is', () => {
   const renamed = Object.entries({ '蹴鞠*鞠': '荷包*荷', '箸 ': '年糕', '簸箕 ': '纨扇', '荠菜*荠': '手帕*手' }).reduce((text, [head, to]) => {
-    const line = text.split('\n').find(l => l.trimStart().startsWith(head) && l.trim().split(/\s+/).length === 5), [was, , , ...rest] = line.trim().split(/\s+/);
-    return text.replace(line, `  ${was.split('*')[0]}:${to} mà another_name ${rest.join(' ')}`);
+    // (Each is in the words of matter.js, not only in glosses.js or among the plants.)
+    const from = text.indexOf('const WORDS_ ='), line = text.slice(from).split('\n').find(l => l.trimStart().startsWith(head)), [was, ...rest] = line.trim().split(/\s+/);
+    return text.slice(0, from) + text.slice(from).replace(line, `  ${was.split('*')[0]}:${to} ${rest.join(' ')}`);
   }, source);
   const M = new Function(`${renamed}\n;return { TYPES, THING, LIFE, LEXICON, is }`)(), of = X => Object.fromEntries(X.TYPES.map(t => [t.base.join('.'), t]));
   const [here, there] = [of(L), of(M)];
@@ -915,4 +943,73 @@ test('a ware that has no village is shown besides, and nothing else is moved for
   for (let i = 0; i < w.thing.length; i++) if (w.thing[i] !== without.thing[i]) assert.ok(more.includes(i) && !without.thing[i]);
   assert.ok(more.length && more.every(i => w.lives.goods.get(i).lot.rule.homed));
   console.log(`1: ${was.size} made things as they were, and besides ${more.map(i => `${w.thingAt(i).zh} ${i % L.WIDE},${Math.floor(i / L.WIDE)}`).join(' ')}`);
+});
+
+// ------------------------------------------------------------ what is written
+
+test('all that happens in a world is told in words of the dictionary', () => {
+  const { w, all: [wolf] } = among('wolf');
+  wolf.life = 6;
+  for (let i = 0; i < 40 && wolf.life > 0; i++) (w.hit(wolf, i), w.me.life = 10);
+  assert.ok(wolf.life <= 0);
+  // (And a walk through its gates, by day and by night.)
+  for (const s of w.places.sites.slice(0, 12)) { const [x, y] = w.near(s.mx, s.my), [i, other] = [w.turn, w.standing(x, y)]; if (other) w.leave(a => a === other); w.walk(w.me, x, y, i); w.go(0, 0, i); }
+  const kinds = new Set(w.log.map(l => l.kind));
+  for (const kind of ['deed', 'arrive']) assert.ok(kinds.has(kind), kind);
+  // (What was said before by somebody has its book under it.)
+  for (const line of w.log) line.from ? assert.ok(['quote', 'speech'].includes(line.kind)) : assertTold(line, line.kind);
+  for (const world of worlds.slice(0, 3)) {
+    for (const i of world.lives.goods.keys()) assertTold(world.lives.tale(i % G.WIDE, Math.floor(i / G.WIDE)), 'a tale');
+    for (const s of [...world.places.sites, ...world.places.marks]) assert.ok(dictionarys(s.zh, s.en), `${s.zh}: ${s.en}`);
+    for (let y = 0; y < G.HIGH; y += 9) for (let x = 0; x < G.WIDE; x += 9) { const { zh, en } = world.place(x, y); assert.ok(dictionarys(zh, en), `${zh}: ${en}`); }
+    for (const a of world.actors) assert.ok(dictionarys(G.WHO[a.who].zh, G.WHO[a.who].en));
+  }
+});
+
+// The strings of a script, without its comments; of a template, what is between its `${}`.
+function strings(code) {
+  const out = [];
+  let i = 0, before = '';
+  const template = () => {
+    let text = '';
+    for (i++; code[i] !== '`'; i++) {
+      if (code[i] === '\\') text += code[++i];
+      else if (code[i] === '$' && code[i + 1] === '{') (out.push(text), text = '', i += 2, script('}'));
+      else text += code[i];
+    }
+    out.push(text);
+  };
+  const script = end => {
+    for (let deep = 0; i < code.length; i++) {
+      const c = code[i];
+      if (c === end && !deep) return;
+      if (c === '{') deep++;
+      if (c === '}') deep--;
+      if (c === '/' && code[i + 1] === '/') { while (i < code.length && code[i] !== '\n') i++; continue; }
+      if (c === '/' && code[i + 1] === '*') { i = code.indexOf('*/', i) + 1; continue; }
+      // (A slash after one of these begins a pattern, not a division.)
+      if (c === '/' && '(,=:[!&|?{};'.includes(before)) for (let set = false, open = true; open;) { const d = code[++i]; if (d === '\\') i++; else if (d === '[') set = true; else if (d === ']') set = false; else if (d === '/' && !set) open = false; }
+      else if (c === '`') template();
+      else if (c === "'" || c === '"') { let text = ''; for (i++; code[i] !== c; i++) text += code[i] === '\\' ? code[++i] : code[i]; out.push(text); }
+      if (/\S/.test(c)) before = c;
+    }
+  };
+  script();
+  return out;
+}
+
+test('the page has no words of its own', () => {
+  assert.deepEqual(strings("a('one two', /'/, `b ${c('d')} e`) // 'no'\n/* 'no' */"), ['one two', 'b ', 'd', ' e']);
+  // (Only two classes of one element are two words that are not for anybody to read.)
+  const looks = text => /[a-z]{2,}[ ,]+[a-z]{2,}/i.test(text) && text !== 'row fallen';
+  assert.deepEqual(['ui.js', 'main.js'].flatMap(f => strings(read(f)).filter(looks).map(text => `${f}: ${text}`)), []);
+  // (Of index.html, its own scripts and what is written between its tags.)
+  assert.deepEqual([...page.matchAll(/<script>([^]*?)<\/script>/g)].flatMap(m => strings(m[1]).filter(looks)), []);
+  const body = page.replace(/<script[^]*?<\/script>|<!--[^]*?-->/g, ''), [, zh, en] = /<div id="making"><b lang="zh">([^<]+)<\/b>([^<]+)<\/div>/.exec(body);
+  assert.equal(en, G.GLOSS[zh]);
+  assert.deepEqual([...body.replace(en, '').replace(/<[^>]*>/g, ' ').matchAll(/[a-z]+/gi)].map(String), ['ChinaRL']);
+  assert.doesNotMatch(body, /\b(aria-label|alt|title|placeholder)=/);
+  // What the page says by itself it says by a word, and all of those are there.
+  for (const f of ['ui.js', 'main.js']) for (const [, word] of read(f).matchAll(/(?:\bnoun|\bsaid_|this\.button)\('([^']+)'/g)) assert.ok(dictionarys(word, G.GLOSS[word]), `${f}: ${word}`);
+  for (const word of ['无', '等候', '看见', '死']) assert.ok(G.GLOSS[word], word);
 });

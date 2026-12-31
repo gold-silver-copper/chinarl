@@ -167,14 +167,10 @@ def present(db, labels, now, made):
     old = {r['id']: r for r in labels}
     fresh = [r for r in now if old.get(r['id']) != r]
     for r in fresh:
-        if r['id'] in made:
-            status, reason, citation = 'attested', 'Word, reading and sense cited in attested.tsv.', made[r['id']]
-        else:
-            status, reason, citation = 'new', 'Added to the game since the review.', ''
         db.execute('INSERT INTO label VALUES(:id,:kind,:word,:pinyin,:gloss,:glyph,:classifier,:status,:reason,:evidence,:initial)',
-                   dict(r, id='now:' + r['id'], status=status, reason=reason, evidence=citation, initial=status))
+                   dict(r, id='now:' + r['id'], status='attested', reason='The dictionary says it (tools/glosses.py).', evidence=made[r['id']], initial='attested'))
     gone = len(labels) - (len(now) - len(fresh))
-    return f'The game now: {len(now)} labels, {len(made)} attested, {len(fresh) - len(made)} others new, {gone} of the reviewed ones gone or changed.'
+    return f'The game now: {len(now)} labels, {len(fresh)} new since the review, {gone} of the reviewed ones gone or changed.'
 
 
 def collect(db, paths):

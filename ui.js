@@ -440,7 +440,7 @@ const ui = {
     const at = (n % tales.length + tales.length) % tales.length, { zh, en, from, steps } = tales[at];
     this.show([
       box('head', ...words(zh, 'gear', null, true), make('b', { textContent: en })), make('small', {}, ...lookable(from, true)),
-      ...steps.map(step => step ? make('section', {}, box('zh', ...words(step[0])), make('p', { textContent: step[1] })) : box('gap', '……')),
+      ...steps.map(step => step ? make('section', {}, ...(step[0] ? [box('zh', ...words(step[0]))] : []), make('p', { textContent: step[1] })) : box('gap', '……')),
       ...(tales.length > 1 ? [box('keys', this.button('上页', () => this.read(at - 1, by)), this.button('目录', () => this.contents(by, at)), this.button('下页', () => this.read(at + 1, by)))] : []),
     ]);
     this.card.classList.add('book');

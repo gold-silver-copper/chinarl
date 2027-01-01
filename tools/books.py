@@ -12,7 +12,10 @@ translator's English, word for word, with nothing between left out unsaid.
 
 Of each tale the lines joined must be the translator's whole tale without his notes,
 and the whole Chinese piece but for what is between two lines with `~` between them,
-which he left out. (It needs what tools/sayings.py needs, and nothing more.)
+which he left out. What he says and our Chinese does not is a line `~|English`.
+Where the line is `~~` something is left out of both on purpose: tools/omitted.tsv has each such
+run, where it begins and ends, how long it is and why. Nothing else may be wanting, and what is
+declared there must be gone. (It needs what tools/sayings.py needs, and nothing more.)
 """
 import importlib.util
 import random
@@ -84,12 +87,23 @@ LACKING = {("jade", "TO MY RETIRED FRIEND WÊI")} | {("strange", title) for titl
     "JUDGE LU", "MISS QUARTA HU", "THE MAGNANIMOUS GIRL", "MISS LIEN-HSIANG", "THE DEAD PRIEST",
 )}
 # Books of which each Chinese piece has its title for a first line: that is what `=` translates.
-TITLED = {"sankuo"}
+TITLED = {"sankuo", "sankuo2", "chamber"}
+
+
+def omitted():
+    """What is left out on purpose: of each piece its runs, in their order."""
+    out = {}
+    for line in (here / "tools/omitted.tsv").read_text().splitlines():
+        if not line.startswith("#"):
+            book, piece, zh, zh_end, en, en_end, steps, words, signs, why = line.split("\t")
+            out.setdefault((book, piece), []).append((zh, zh_end, en, en_end, int(steps), int(words), int(signs), why))
+    return out
 
 
 def read(name):
     """The tales of such a file: the book, the piece, the title, and the steps with their
-    line numbers. A `~` is a step of None."""
+    line numbers. A `~` is a step of None, the Chinese of a `~|English` is `~`,
+    and a `~~` has no English."""
     book, tales = None, []
     for n, line in enumerate((here / name).read_text().splitlines(), 1):
         if m := re.match(r"book\('(\w+)', `$", line):
@@ -117,9 +131,10 @@ def chains(tales):
     return out
 
 
-def judge(piece, title, steps, chinese, told, start=0, one_piece=False):
-    """What is wrong with a tale, each with its line, and how much of the Chinese is left out."""
-    wrong, at, gap, out = [], start, False, 0
+def judge(piece, title, steps, chinese, told, start=0, one_piece=False, runs=()):
+    """What is wrong with a tale, each with its line, and how much of the Chinese is left out.
+    `runs` are what is declared to be left out of it on purpose."""
+    wrong, at, gap, out, runs = [], start, False, 0, list(runs)
     if told is None:
         return [(None, f"no such tale: {title}")], 0, start
     if chinese is None:
@@ -136,13 +151,38 @@ def judge(piece, title, steps, chinese, told, start=0, one_piece=False):
                 wrong.append((n, "`~` twice"))
             gap = True
             continue
-        if not zh or not en:
+        if zh == "~~":
+            if gap:
+                wrong.append((n, "`~~` after `~`"))
+            if not runs:
+                wrong.append((n, "`~~`, but tools/omitted.tsv has no such run"))
+                continue
+            first, last, begins, ends_so, _, words, signs, _ = runs.pop(0)
+            end, stop = flat.find(last, at), told.find(ends_so, to)
+            gone, lost = flat[at:end + len(last)], told[to:stop + len(ends_so)]
+            if end < 0 or stop < 0 or not gone.startswith(first) or not lost.startswith(begins):
+                wrong.append((n, f"what is left out here is not what is declared: {first} | {begins}"))
+                continue
+            if (len(gone), len(lost.split())) != (signs, words):
+                wrong.append((n, f"declared with {signs} characters and {words} words, but {len(gone)} and {len(lost.split())} are left out"))
+            if any(zh and (zh in gone and len(zh) > 11 or gone in zh) or en and (len(en) > 40 and en in lost or lost in en) for _, zh, en in steps if zh != "~~"):
+                wrong.append((n, f"declared to be left out, but there: {first}"))
+            at, to = at + len(gone), to + len(lost) + 1
+            continue
+        if zh == "~":
+            # (His words alone: the Chinese goes on as if they were not there.)
+            zh = ""
+        elif not zh:
+            en = ""
+        if not en:
             wrong.append((n, "not `Chinese|English`"))
             continue
         if "|" in en or "${" in en or "`" in zh + en or "\\" in zh + en:
             wrong.append((n, "has a mark that the file cannot hold"))
         found = flat.find(zh, at)
-        if found < 0:
+        if not zh:
+            pass
+        elif found < 0:
             wrong.append((n, f"the Chinese is not there, or not in its order: {zh[:16]}"))
         else:
             if found > at and not gap and not (one_piece and zh is next((z for _, z, _ in steps if z), None)):
@@ -154,7 +194,7 @@ def judge(piece, title, steps, chinese, told, start=0, one_piece=False):
             out, at = out + max(0, found - at), found + len(zh)
             if at < len(flat) and at not in ends and not re.search(r"[。！？…，；：、—][”’」』）]*$", zh):
                 wrong.append((n, f"the Chinese ends amid a phrase: {zh[-16:]}"))
-        gap = False
+        gap = gap and not zh
         if not told.startswith(en, to) or told[to + len(en):][:1].strip():
             wrong.append((n, f"not what is told next: {en[:40]} | {told[to:to + 40]}"))
             back = told.find(en)
@@ -163,6 +203,11 @@ def judge(piece, title, steps, chinese, told, start=0, one_piece=False):
             to += len(en) + 1
         if not re.search(CLOSED, en) and to - 1 not in printed and to < len(told):
             wrong.append((n, f"the English ends amid a sentence: {en[-30:]}"))
+    # (What he says alone may not stand beside Chinese that is left out: that might be what tells it.)
+    for (_, zh, _), (n, other, en) in [*zip(steps, steps[1:]), *zip(steps[1:], steps)]:
+        if zh is None and other == "~":
+            wrong.append((n, f"his words alone beside Chinese left out: {en[:40]}"))
+    wrong += [(None, f"declared to be left out, but with no `~~`: {run[0]}") for run in runs]
     if at < len(flat) and not gap and not one_piece:
         wrong.append((None, f"the Chinese goes on: {flat[at:][:20]}"))
     if at == len(flat) and gap:
@@ -183,7 +228,7 @@ def numbered(chain, text, told):
     faults, out, _ = judge(" + ".join(pieces), " + ".join(titles), steps, "\n".join(texts), "\n".join(says))
     for _, _, piece, title, mine in chain:
         flat, his = text(piece).replace("\n", ""), told[title][0].replace("\n", " ")
-        faults += [(at, "under another's heading") for at, zh, en in mine if zh and (zh not in flat or en not in his)]
+        faults += [(at, "under another's heading") for at, zh, en in mine if zh and (zh.strip("~") not in flat or en not in his)]
     for title in titles:
         told[title].pop(0)
     return faults, out
@@ -193,8 +238,8 @@ def main():
     folder, ask = sys.argv[1], sys.argv[2:]
     human = borrow("human", "--find", "")
     sayings = borrow("sayings", folder, "--list", "none")
-    books, wrong, steps_of, whole, seen, place = {}, 0, [], [0] * 5, set(), {}
-    files = sorted(here.glob("book-*.js"))
+    books, wrong, steps_of, whole, seen, place = {}, 0, [], [0] * 10, set(), {}
+    files, declared, purpose = sorted(here.glob("book-*.js")), omitted(), {}
     for path in files:
         tales = read(path.name)
         if strangers := {t[1] for t in tales} - {path.name[5:-3]}:
@@ -222,17 +267,23 @@ def main():
                 told = next((t for t in same if t.replace("\n", " ").startswith(first)), same[0] if same else None)
                 if told in same:
                     same.remove(told)
-                faults, out, place[piece] = judge(piece, title, steps, chinese, told, place.get(piece, 0) if book in ONE_PIECE else 0, book in ONE_PIECE)
+                faults, out, place[piece] = judge(piece, title, steps, chinese, told, place.get(piece, 0) if book in ONE_PIECE else 0, book in ONE_PIECE, declared.get((book, piece), ()))
+                purpose[book, piece] = declared.pop((book, piece), [])
                 if (book, piece) in seen and book not in ONE_PIECE:
                     faults.append((n, "there already"))
                 seen |= {(book, piece)}
             wrong += len(faults)
-            told = [(zh, en) for _, zh, en in steps if zh is not None]
-            steps_of += [(piece, zh, en) for zh, en in told]
-            sums = [1, len(told), sum(len(en.split()) for _, en in told), sum(len(zh) for zh, _ in told), out]
+            told = [(zh, en) for _, zh, en in steps if zh not in (None, "~~")]
+            runs = purpose.pop((book, piece), [])
+            steps_of += [(piece, zh, en) for zh, en in told if zh != "~"]
+            alone = [en for zh, en in told if zh == "~"]
+            sums = [1, len(told), sum(len(en.split()) for _, en in told), sum(len(zh) for zh, _ in told) - len(alone), out, len(alone), sum(len(en.split()) for en in alone), *(sum(run[k] for run in runs) for k in (4, 5, 6))]
             whole = [a + b for a, b in zip(whole, sums)]
             if not ask:
-                print(f"{piece} | {title}: {sums[1]} steps, {sums[2]} words, {sums[3]} characters, {out / max(1, out + sums[3]):.0%} left out")
+                print(f"{piece} | {title}: {sums[1]} steps, {sums[2]} words, {sums[3]} characters, {out / max(1, out + sums[3]):.0%} left out" + (f", {sums[5]} steps with no Chinese, {sums[6] / sums[2]:.1%} of his words" if alone else "")
+                      + (f", on purpose without {sums[7]} steps, {sums[8]} words, {sums[9]} characters" if runs else ""))
+            for run in runs if not ask else ():
+                print(f"  ~~ {run[0]}……{run[1]} ({run[4]} steps, {run[5]} words, {run[6]} characters): {run[7]}")
             if not ask and (lost := sorted({c for zh, _ in told for c in zh if "\ue000" <= c <= "\uf8ff"})):
                 print(f"  (FOLDER has lost characters here, and no font has what stands for them: {' '.join(f'{ord(c):x}' for c in lost)})")
             for at, why in faults:
@@ -242,13 +293,16 @@ def main():
             for told in left if (book, title) not in LACKING else []:
                 wrong += 1
                 print(f"book-{book}.js: not there: {title} ({told[:40]})".replace("\n", " "))
+    for (book, piece), runs in declared.items():
+        wrong += 1
+        print(f"tools/omitted.tsv: no such tale in the books: {book} {piece}")
     if ask[:1] == ["--read"]:
         for piece, zh, en in random.Random(*ask[2:]).sample(steps_of, min(int(ask[1]), len(steps_of))):
             print(f"{piece}\n{zh}\n{en}\n")
     elif ask[:1] == ["--longest"]:
         for piece, zh, en in sorted(steps_of, key=lambda s: -len(s[1]))[:int(ask[1])]:
             print(len(zh), len(en.split()), piece, zh[:30])
-    print(f"{whole[0]} tales, {whole[1]} steps, {whole[2]} words, {whole[3]} characters, {whole[4] / max(1, whole[3] + whole[4]):.1%} of the Chinese left out |", wrong, "wrong")
+    print(f"{whole[0]} tales, {whole[1]} steps, {whole[2]} words, {whole[3]} characters, {whole[4] / max(1, whole[3] + whole[4]):.1%} of the Chinese left out, {whole[5]} steps with no Chinese, {whole[6] / max(1, whole[2]):.2%} of the words; on purpose left out {whole[7]} steps, {whole[8]} words, {whole[9]} characters |", wrong, "wrong")
     return bool(wrong)
 
 

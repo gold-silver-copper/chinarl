@@ -48,6 +48,8 @@ BOOKS = {
     "trimetric": ("Herbert Giles, San Tzu Ching, 1910", WIKI, r"San Tzu Ching/"),
     "strange": ("Herbert Giles, Strange Stories from a Chinese Studio, 1880", GUTENBERG, "43629"),
     "sankuo": ("C. H. Brewitt-Taylor, San Kuo, or Romance of the Three Kingdoms, 1925", GUTENBERG, "77416"),
+    "sankuo2": ("C. H. Brewitt-Taylor, San Kuo, or Romance of the Three Kingdoms, volume 2, 1925", WIKI, r"San Kuo/Volume 2/Chapter \d+$"),
+    "chamber": ("H. Bencraft Joly, Hung Lou Meng, or, the Dream of the Red Chamber, 1892-93", GUTENBERG, "9603 9604"),
     "scarborough": ("William Scarborough, A Collection of Chinese Proverbs, 1875", SCAN, "collectionofchin00scar cu31924023892981 acollectionchin00scargoog"),
     "smith": ("Arthur H. Smith, Proverbs and Common Sayings from the Chinese, 1914", SCAN, "proverbscommonsa00smitrich cu31924023980836 proverbscommonsa0000smit"),
     "dhammapada": ("Samuel Beal, Texts from the Buddhist Canon, 1878", SCAN, "textsfrombuddhis00beal textsfrombuddhis00bealuoft cu31924023164423"),
@@ -97,7 +99,8 @@ def make(there):
                 text += "\n\n## The translation without the notes\n" + "\n".join(line.replace("\n", " ") for line in lines)
             write(key, f"{title} | en.wikisource.org", text)
         elif kind == GUTENBERG:
-            write(key, f"{title} | gutenberg.org/ebooks/{what}", (there / GUTENBERG / f"{what}.txt").read_text(encoding="utf-8-sig"))
+            # (A book in two volumes is two there.)
+            write(key, f"{title} | gutenberg.org/ebooks/{what}", "\n".join((there / GUTENBERG / f"{one}.txt").read_text(encoding="utf-8-sig") for one in what.split()))
         else:
             for n, one in enumerate([w for w in what.split() if (there / SCAN / f"{w}.txt").exists()], 1):
                 # (A word that a line's end cuts in two is one word.)

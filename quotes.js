@@ -72,12 +72,12 @@ const SHELF = {};
 // and who has which about him. (A book or a bookcase may be any of them.)
 const SHELVED = {
   analects: '论语', mencius: '孟子', learning: '大学', mean: '中庸', filial: '孝经', trimetric: '三字经', laozi: '老子', zhuangzi: '庄子', liezi: '列子',
-  sunzi: '孙子兵法', gateless: '无门关', diamond: '金刚经', jade: '唐诗三百首', strange: '聊斋志异',
+  sunzi: '孙子兵法', gateless: '无门关', diamond: '金刚经', jade: '唐诗三百首', strange: '聊斋志异', sankuo: '三国演义',
 };
 const DIPPED = new Set(['jade', 'gateless', 'strange']);
 const CARRIED = Object.fromEntries([
-  ['说', 'strange'], ['scholar 僮 史', 'analects mencius learning mean filial jade'], ['daoist hermit 仙', 'laozi zhuangzi liezi'], ['monk nun 禅 弥', 'gateless diamond'],
-  ['soldier general master swordsman 拳 尉 帅', 'sunzi'], ['child', 'trimetric'], ['book 写本 书柜', Object.keys(SHELVED).join(' ')],
+  ['说', 'strange sankuo'], ['scholar 僮 史', 'analects mencius learning mean filial jade'], ['daoist hermit 仙', 'laozi zhuangzi liezi'], ['monk nun 禅 弥', 'gateless diamond'],
+  ['soldier general master swordsman 拳 尉 帅', 'sunzi sankuo'], ['child', 'trimetric'], ['book 写本 书柜', Object.keys(SHELVED).join(' ')],
 ].flatMap(([who, books]) => who.split(' ').map(one => [one, books.split(' ')])));
 function book(by, text) {
   const tales = SHELF[by] = [];

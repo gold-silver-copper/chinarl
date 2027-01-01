@@ -38,7 +38,6 @@ class World {
     });
     this.land = makeLand(seed, (x, y, ground, thing) => this.put(x, y, ground, thing));
     this.places = new Places(this, this.land);
-    this.libraries();
     // I set out from a village that is not cut off from the city.
     const city = this.places.sites[0];
     this.places.doorsteps(city.gate);
@@ -46,6 +45,7 @@ class World {
     this.lives = new Lives(this, begin.find(reached) ?? city);
     const starts = begin.map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
+    this.libraries();
     this.wild();
     this.wise();
     // Whoever a wall or a tree was built upon is not there after all.
@@ -173,13 +173,16 @@ class World {
   }
 
   // Every village and town has a library: a small house near its middle, under a roof of
-  // its own, with bookcases along the walls. (It is made of a house that is there, before
-  // anybody has lived in it: land, roads and the other houses are as they would be.)
+  // its own, with bookcases along the walls. (It is made of a house that is there, after
+  // all the rest, and of one that nothing elsewhere was made in: so the land, the other
+  // houses and the history of every thing are as they would be.)
   libraries() {
-    const { places } = this, beside = [...WAYS, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    const { places, lives: { goods } } = this, workshops = new Set(), makers = ({ at, parts = [] }, in_) => { if (this.house[at] !== in_) workshops.add(this.house[at]); for (const part of parts) makers(part, in_); };
+    for (const [i, { lot }] of goods) makers(lot, this.house[i]);
+    const beside = [...WAYS, [1, 1], [1, -1], [-1, 1], [-1, -1]];
     for (const s of places.sites) if (['village', 'town', 'capital', 'harbour'].includes(s.kind)) {
       const far = h => Math.hypot(h.x + h.w / 2 - s.mx, h.y + h.h / 2 - s.my) + 0.3 * h.w * h.h;
-      const all = places.houses.map((h, id) => ({ h, id })).filter(({ h }) => h && h.w > 4 && h.h > 4 && h.x >= s.x && h.y >= s.y && h.x + h.w <= s.x + s.w && h.y + h.h <= s.y + s.h);
+      const all = places.houses.map((h, id) => ({ h, id })).filter(({ h, id }) => h && !workshops.has(id) && h.w > 4 && h.h > 4 && h.x >= s.x && h.y >= s.y && h.x + h.w <= s.x + s.w && h.y + h.h <= s.y + s.h);
       // (In a town nobody has a house but by his trade: one goes that can be spared.)
       const kept = ['court', 'yamen', 'gaol', 'godhouse', 'ancestors', 'inn', 'library'], some = [...['home', 'manor', 'dicehouse', 'gambling', 'umbrellas', 'hatter', 'warehouse'].map(kind => all.filter(({ h }) => h.kind === kind)), all.filter(({ h }) => !kept.includes(h.kind))].find(l => l.length);
       if (!some) continue;
@@ -187,9 +190,11 @@ class World {
       for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (mine(x, y)) {
         const i = y * WIDE + x;
         if (this.thingAt(i)?.key === 'door') doors.push([x, y]);
-        else if (!this.groundAt(i).blocks) (rooms.push([x, y]), this.thing[i] = 0);
+        else if (!this.groundAt(i).blocks) (rooms.push([x, y]), this.thing[i] = 0, goods.delete(i));
       }
-      Object.assign(h, { kind: 'library', roof: 'gilded', who: 'scholar', wants: [], rest: [], spare: [] });
+      Object.assign(h, { kind: 'library', roof: 'gilded' });
+      // (What the household had set out by its walls goes with it.)
+      for (const [i, { by }] of goods) if (by !== undefined && this.house[by] === id && !this.house[i]) (this.thing[i] = 0, goods.delete(i));
       this.leave(a => mine(a.x, a.y));
       const wall = (x, y) => !mine(x, y) || this.groundAt(y * WIDE + x).blocks, way = (x, y) => doors.some(([u, v]) => Math.abs(u - x) + Math.abs(v - y) < 3 && (u === x || v === y));
       for (const [x, y] of rooms) if (!way(x, y) && beside.some(([a, b]) => wall(x + a, y + b))) this.put(x, y, null, '书柜');

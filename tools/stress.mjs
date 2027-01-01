@@ -196,7 +196,8 @@ async function exercise(page, seed, phone) {
   const { width, height } = page.viewportSize();
   await page.setViewportSize({ width: height, height: width });
   act('watch, and come back');
-  const left = await page.evaluate(() => [world.me.x, world.me.y, world.turn]);
+  // (Who is still on his way somewhere would not be where he was.)
+  const left = await page.evaluate(() => (route = null, held.clear(), [world.me.x, world.me.y, world.turn]));
   for (const play of [false, true]) {
     await press('Enter');
     await ready();

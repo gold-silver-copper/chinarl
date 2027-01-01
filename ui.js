@@ -60,7 +60,7 @@ const glossesOf = line => make('small', {}, ...line.en.map(([text, tone]) => mak
 // A word that the page says itself, and what it means.
 const said_ = zh => [hanzi('span', zh), ` ${noun(zh).en}`];
 // (童 on the map is 孩童: it is the 童 of it that was pointed at.)
-const askedOf = ({ noun, glyph, tale }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, glyph, tale });
+const askedOf = ({ noun, glyph, tale, read }) => ({ text: noun.zh, at: Math.max([...noun.zh].indexOf(glyph), 0), noun, glyph, tale, read });
 
 // Every word that a character is in where it stands, the longest first, with
 // all that the dictionary has; the meaning that the game goes by comes before. A
@@ -343,8 +343,9 @@ const ui = {
     const inside = dictionaryOf(what), tale = what.tale?.();
     // (How a thing came to be there is said after what it is.)
     if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...wordsIn(tale)), glossesOf(tale)));
-    // (What was said, and what I am, are there again when the word is closed.)
-    const under = from_?.matches('.log, .self') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
+    if (what.read != null) inside.splice(1, 0, box('keys', this.button('读', () => this.read(what.read))));
+    // (What was said, what I am and what I read are there again when the word is closed.)
+    const under = from_?.matches('.log, .self, .book') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
     this.show(inside, keep, held);
     this.under = under;
     if (!span?.isConnected) return;
@@ -420,6 +421,24 @@ const ui = {
       box('keys', this.button('图', () => (this.shut(), atlas.toggle())), this.button('记', () => this.log()), this.button('看', () => begin(false)), this.button('新', anew)),
     ]);
     this.card.classList.add('self');
+  },
+  // A tale out of a book: which, by a number as large as you like.
+  read(n, by = 'strange') {
+    const tales = SHELF[by];
+    if (!tales) {
+      this.show([box('head', ...said_('等候'))]);
+      const { card } = this;
+      // (Unless something else has been opened since.)
+      return document.body.append(make('script', { src: `book-${by}.js`, onload: guard(() => this.card === card && this.read(n, by)) }));
+    }
+    const at = (n % tales.length + tales.length) % tales.length, { zh, en, from, steps } = tales[at];
+    const turn = () => box('keys', this.button('上页', () => this.read(at - 1, by)), this.button('下页', () => this.read(at + 1, by)));
+    this.show([
+      box('head', ...words(zh, 'gear', null, true), make('b', { textContent: en })), make('small', {}, ...lookable(from, true)),
+      ...steps.map(step => step ? make('section', {}, box('zh', ...words(step[0])), make('p', { textContent: step[1] })) : box('gap', '……')),
+      turn(),
+    ]);
+    this.card.classList.add('book');
   },
   log() {
     this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), ...(l.from ? [make('small', {}, ...lookable(l.from, true)), make('p', { textContent: textOf(l.en) })] : [glossesOf(l)]))));

@@ -34,6 +34,7 @@ jobs:
       - run: uv run --script tools/sayings.py "$RUNNER_TEMP/books" --fetch
       - run: uv run --script tools/sayings.py "$RUNNER_TEMP/books"
       - run: python3 tools/human.py
+      - run: uv run --script tools/books.py "$RUNNER_TEMP/books"
   # The worlds of this branch, measured beside main and as they were before.
   look:
     if: startsWith(github.head_ref || github.ref_name, 'every-craft')

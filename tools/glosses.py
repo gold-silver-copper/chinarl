@@ -20,6 +20,7 @@ read = lambda name: (here / name).read_text()
 # as well, if it means something else there than by itself.
 CHOICES = """
 读: to read
+目录: table of contents
 海: sea
 浅: shallow
 瀑: waterfall
@@ -591,7 +592,7 @@ CHOICES = """
 """
 
 # What the page says of itself: its keys, the hour, the weather, the state of a thing.
-SAID = "读 上页 下页 玩 图 新 记 看 打 问 查阅 无 等候 开天辟地 林 午时 酉时 子时 地下 晴 雨 雪 雾 旧 补 丢 古 破"
+SAID = "读 上页 下页 目录 玩 图 新 记 看 打 问 查阅 无 等候 开天辟地 林 午时 酉时 子时 地下 晴 雨 雪 雾 旧 补 丢 古 破"
 
 # ------------------------------------------------------------ the dictionary
 

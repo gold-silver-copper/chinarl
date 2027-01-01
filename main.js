@@ -119,6 +119,9 @@ class Atlas {
       out[i] = 0xff000000 | ((hex & 255) * by) << 16 | ((hex >> 8 & 255) * by) << 8 | (hex >> 16 & 255) * by;
     }
     pen.putImageData(image, 0, 0);
+    // (Where there are books to read is seen from afar.)
+    pen.fillStyle = '#ffd860';
+    for (const h of w.places.houses) if (h?.kind === 'library' && (w.open_ || w.known[h.y * WIDE + h.x])) pen.fillRect(h.x - 1, h.y - 1, h.w + 2, h.h + 2);
     const [x, y] = tour ? tour.eye(now) : [w.me.x, w.me.y];
     if (Math.floor(now * 3) % 2 || paused) (pen.fillStyle = '#fff', pen.fillRect(x - 3, y, 7, 1), pen.fillRect(x, y - 3, 1, 7));
   }

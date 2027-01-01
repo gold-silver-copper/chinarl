@@ -305,6 +305,21 @@ test('whoever is talked to stays, and goes on when left', () => {
   assert.notDeepEqual([one.x, one.y], [x, y]);
 });
 
+test('every village and town has a library that can be gone into, and its bookcases reached', () => {
+  for (const w of worlds) {
+    const been = w.joined(w.me.x, w.me.y);
+    for (const s of w.places.sites) if (['village', 'town', 'capital', 'harbour'].includes(s.kind)) {
+      const id = w.places.houses.findIndex(h => h?.kind === 'library' && h.x >= s.x && h.y >= s.y && h.x + h.w <= s.x + s.w && h.y + h.h <= s.y + s.h);
+      assert.ok(id > 0, `${w.seed}: no library at ${s.zh} (${s.plan})`);
+      const h = w.places.houses[id], cases = [];
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (w.house[y * G.WIDE + x] === id && w.tile(x, y).thing === '书柜') cases.push([x, y]);
+      const [mx, my] = w.near(s.mx, s.my), near = cases.filter(([x, y]) => G.WAYS.some(([a, b]) => been[(y + b) * G.WIDE + x + a] && w.open('me', x + a, y + b)));
+      assert.ok(cases.length > 3, `${w.seed}: ${cases.length} bookcases at ${s.zh}`);
+      if (been[my * G.WIDE + mx]) assert.ok(near.length > 1, `${w.seed}: shut at ${s.zh}`);
+    }
+  }
+});
+
 test('people can be talked to again and again, and say something else', () => {
   const { w, all: [one] } = among('scholar');
   const said = [];

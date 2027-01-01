@@ -45,6 +45,7 @@ class World {
     this.lives = new Lives(this, begin.find(reached) ?? city);
     const starts = begin.map(s => this.near(s.mx, s.my));
     const [x, y] = starts.find(([u, v]) => joined[v * WIDE + u]) ?? starts.at(-1);
+    this.libraries();
     this.wild();
     this.wise();
     // Whoever a wall or a tree was built upon is not there after all.
@@ -168,6 +169,32 @@ class World {
       if (home !== 'paddy' && towns.some(s => x > s.x - 3 && x < s.x + s.w + 3 && y > s.y - 3 && y < s.y + s.h + 3)) continue;
       if (c < (TEEMING[home] ?? 0) && FAUNA[home]) this.settle(drawn_(FAUNA[home], chance(this.seed, 57, x, y)), x, y);
       else if (d < often) this.settle(drawn_(FOLK[folk], chance(this.seed, 58, x, y)), x, y);
+    }
+  }
+
+  // Every village and town has a library: a small house near its middle, under a roof of
+  // its own, with bookcases along the walls. (It is made of a house that is there, after
+  // all the rest: nothing else is moved for it.)
+  libraries() {
+    const { places } = this, beside = [...WAYS, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    for (const s of places.sites) if (['village', 'town', 'capital', 'harbour'].includes(s.kind)) {
+      const far = h => Math.hypot(h.x + h.w / 2 - s.mx, h.y + h.h / 2 - s.my) + 0.3 * h.w * h.h;
+      const all = places.houses.map((h, id) => ({ h, id })).filter(({ h }) => h && h.w > 4 && h.h > 4 && h.x >= s.x && h.y >= s.y && h.x + h.w <= s.x + s.w && h.y + h.h <= s.y + s.h);
+      // (In a town nobody has a house but by his trade: one goes that can be spared.)
+      const some = ['home', 'manor', 'dicehouse', 'gambling', 'umbrellas', 'hatter', 'warehouse', 'pawnshop'].map(kind => all.filter(({ h }) => h.kind === kind)).find(l => l.length);
+      if (!some) continue;
+      const { h, id } = some.reduce((a, b) => far(b.h) < far(a.h) ? b : a), mine = (x, y) => this.house[y * WIDE + x] === id, doors = [], rooms = [];
+      for (let y = h.y; y < h.y + h.h; y++) for (let x = h.x; x < h.x + h.w; x++) if (mine(x, y)) {
+        const i = y * WIDE + x;
+        if (this.thingAt(i)?.key === 'door') doors.push([x, y]);
+        else if (!this.groundAt(i).blocks) (rooms.push([x, y]), this.thing[i] = 0, this.lives.goods.delete(i));
+      }
+      Object.assign(h, { kind: 'library', roof: 'gilded' });
+      this.leave(a => mine(a.x, a.y));
+      const wall = (x, y) => !mine(x, y) || this.groundAt(y * WIDE + x).blocks, way = (x, y) => doors.some(([u, v]) => Math.abs(u - x) + Math.abs(v - y) < 3 && (u === x || v === y));
+      for (const [x, y] of rooms) if (!way(x, y) && beside.some(([a, b]) => wall(x + a, y + b))) this.put(x, y, null, '书柜');
+      const free = rooms.filter(([x, y]) => this.open('scholar', x, y));
+      if (free.length > 2) this.arrive('scholar', ...free[hash(this.seed, 69, h.x, h.y) % free.length]);
     }
   }
 
@@ -504,9 +531,9 @@ class World {
     const roof = this.roof(x, y), t = this.tile(x, y);
     if (roof) return { noun: KIND_OF[drawnAs(this.seed, roof, x, y)] ?? GROUND[roof], tone: 'plain' };
     const a = this.sees(x, y) && this.standing(x, y);
-    if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone, read: CARRIED[a.who] && { books: CARRIED[a.who], at: hash(this.seed, 68, ...a.home) } };
+    if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
-    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh ?? drawnAs(this.seed, t.ground, x, y), tale: () => this.lives.tale(x, y), read: CARRIED[t.thing] && { books: CARRIED[t.thing], at: hash(this.seed, 68, x, y) } };
+    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh ?? drawnAs(this.seed, t.ground, x, y), tale: () => this.lives.tale(x, y), read: READ.has(t.thing) ? hash(this.seed, 68, x, y) : null };
   }
 
   // The place that a tile is in, if it has a name.

@@ -152,8 +152,8 @@ async function exercise(page, seed, phone) {
     const other = ui.card.querySelector('.head').textContent;
     ui.contents('strange', 4);
     if (ui.card.querySelectorAll('.leaf').length !== SHELF.strange.length) return 'the contents are not whole';
-    ui.shelf({ books: CARRIED.book, at: 7 });
-    if (ui.card.querySelectorAll('.leaf').length !== CARRIED.book.length) return 'a book is not on the shelf';
+    ui.shelf(7);
+    if (ui.card.querySelectorAll('.leaf').length !== Object.keys(SHELVED).length) return 'a book is not on the shelf';
     ui.shut();
     return other === title ? 'the same page' : '';
   });

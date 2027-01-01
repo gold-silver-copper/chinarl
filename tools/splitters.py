@@ -263,4 +263,33 @@ def sunzi(text):
     return [(title, even(" ".join(parts[0::2]))) for title, parts in sunzi_parts(text)]
 
 
-TALES = {"jade": jade, "gateless": gateless, "zhuangzi": zhuangzi, "diamond": diamond, "liezi": liezi, "trimetric": trimetric, "analects": analects, "laozi": laozi, "sunzi": sunzi, "mencius": mencius, "mean": mean, "learning": learning, "filial": filial}
+
+def sankuo2(text):
+    """Volume 2 of the Three Kingdoms, chapters 61 to 120: of each two lines of title, and what it says,
+    without the printer's line at the very end and the marks of two notes that stand below."""
+    tales = {}
+    for page in text.split("\n## ")[1:]:
+        lines = [line.strip() for line in page.split("\n") if line.strip()]
+        n = int(re.match(r"San Kuo/Volume 2/Chapter (\d+) ", lines[0])[1])
+        at = next(i for i, line in enumerate(lines) if re.fullmatch(r"CHAPTER [IVXLC]+\.?", line))
+        told = [line for line in lines[at + 3:] if not line.startswith(("↑", "PRINTED BY "))]
+        tales[n] = (even_space(" ".join(lines[at + 1:at + 3])), even_space(" ".join(told[:-1] if told[-1] == "The End" else told)))
+    return [tales[n] for n in sorted(tales)]
+
+
+def chamber(text):
+    """The chapters of Joly's Dream of the Red Chamber, whose two volumes follow one another."""
+    tales, at = [], 0
+    for n in range(1, 57):
+        head = re.compile(rf"^CHAPTER ([IVXL]+)\.?$", re.M).search(text, at)
+        assert number(head[1]) == n, head[0]
+        end = re.compile(r"^(?:CHAPTER [IVXL]+\.?|END OF BOOK II?\.?)$", re.M).search(text, head.end())
+        title, tale = re.split(r"\n\s*\n", text[head.end():end.start()].strip("\n"), maxsplit=1)
+        # (A paragraph ends a line, and so does a line of verse, which is set in.)
+        tale = "\n".join(re.sub(r"\n(?! )", " ", part) for part in re.split(r"\n\s*\n", tale))
+        tales.append((even_space(title), by_lines(re.sub(r"-{2,}", "—", tale.replace("_", "")))))
+        at = end.start()
+    return tales
+
+
+TALES = {"sankuo2": sankuo2, "jade": jade, "gateless": gateless, "zhuangzi": zhuangzi, "diamond": diamond, "liezi": liezi, "trimetric": trimetric, "analects": analects, "laozi": laozi, "sunzi": sunzi, "mencius": mencius, "mean": mean, "learning": learning, "filial": filial, "chamber": chamber}

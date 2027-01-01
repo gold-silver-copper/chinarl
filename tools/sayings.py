@@ -14,6 +14,7 @@ FOLDER has in it:
   classics  https://github.com/NiuTrans/Classical-Modern
   poetry    https://github.com/chinese-poetry/chinese-poetry
   wiki      made here, of the pages of https://zh.wikisource.org in WIKI
+What is in FROZEN is in tools/chinese, and was made by tools/honglou.py.
 Everything is read in simplified characters.
 """
 import gzip
@@ -89,6 +90,8 @@ if asked == ["--fetch"]:
         print(len(list(many.map(bring, [(CLASSICS, n) for n in names] + [(POETRY, n) for n in POEMS.values()]))), "files")
     sys.exit()
 
+FROZEN = {"红楼梦程甲本": "honglou-chengjia"}
+
 from opencc import OpenCC  # noqa: E402  (Not to be had before --fetch is done with.)
 
 simple = OpenCC("t2s").convert
@@ -146,6 +149,20 @@ for book, file in POEMS.items():
     poems(book, json.loads((there / "poetry" / file).read_text()))
 for piece, revision in WIKI.items():
     keep(piece, wiki(revision))
+
+
+def frozen(book, file):
+    """A book that is kept in tools/chinese, whole, with the variants of its characters beside
+    it: each is read as the form that the dictionary named there has for it."""
+    lines = (here / "tools/chinese" / f"{file}.variants.tsv").read_text().splitlines()
+    forms = str.maketrans(dict(line.split("\t")[:2] for line in lines if not line.startswith("#")))
+    for part in gzip.decompress((here / "tools/chinese" / f"{file}.txt.gz").read_bytes()).decode().split("\n## ")[1:]:
+        head, _, body = part.partition("\n")
+        keep(f"{book}/{head.split(' | ')[0]}", body.translate(forms))
+
+
+for book, file in FROZEN.items():
+    frozen(book, file)
 
 root = there / "classics" / "古文原文"
 paths = {}

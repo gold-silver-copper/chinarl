@@ -28,6 +28,8 @@ const TRANSLATIONS = {
   trimetric: 'Herbert Giles, San Tzu Ching, 1910',
   strange: 'Herbert Giles, Strange Stories from a Chinese Studio, 1880',
   sankuo: 'C. H. Brewitt-Taylor, San Kuo, or Romance of the Three Kingdoms, 1925',
+  sankuo2: 'C. H. Brewitt-Taylor, San Kuo, or Romance of the Three Kingdoms, volume 2, 1925',
+  chamber: 'H. Bencraft Joly, Hung Lou Meng, or, the Dream of the Red Chamber, 1892-93',
   scarborough: 'William Scarborough, A Collection of Chinese Proverbs, 1875',
   smith: 'Arthur H. Smith, Proverbs and Common Sayings from the Chinese, 1914',
   dhammapada: 'Samuel Beal, Texts from the Buddhist Canon, 1878',
@@ -65,13 +67,14 @@ function heard(kind, text) {
 }
 // Whole books that can be read, by the translator's book: each a list of tales,
 // and of each its title, where it is from, and the Chinese|the English step by
-// step (null where the translator passes something over). One comes when it is
+// step (null where the translator passes something over, or something is left out on
+// purpose, which tools/omitted.tsv lists; no Chinese where he says what ours does not). One comes when it is
 // first opened, for they are long. `tools/books.py` compares them with the books.
 const SHELF = {};
 // What they are called, and those that are to be dipped into, and not begun at the beginning.
 const SHELVED = {
   analects: '论语', mencius: '孟子', learning: '大学', mean: '中庸', filial: '孝经', trimetric: '三字经', laozi: '老子', zhuangzi: '庄子', liezi: '列子',
-  sunzi: '孙子兵法', gateless: '无门关', diamond: '金刚经', jade: '唐诗三百首', strange: '聊斋志异', sankuo: '三国演义',
+  sunzi: '孙子兵法', gateless: '无门关', diamond: '金刚经', jade: '唐诗三百首', strange: '聊斋志异', sankuo: '三国演义', chamber: '红楼梦',
 };
 const DIPPED = new Set(['jade', 'gateless', 'strange']);
 // What can be opened: any book may be in it.
@@ -81,7 +84,7 @@ function book(by, text) {
   for (const line of text.split('\n')) {
     if (line[0] === '@') tales.push({ zh: line.split('/').at(-1).replace(/^全文$/, SHELVED[by]), from: sourceOf(line.slice(1), by), steps: [] });
     else if (line[0] === '=') tales.at(-1).en = line.slice(1);
-    else if (line) tales.at(-1).steps.push(line === '~' ? null : line.split('|'));
+    else if (line) tales.at(-1).steps.push(line === '~' || line === '~~' ? null : line.replace(/^~/, '').split('|'));
   }
 }
 // It as a line of the log; `who` is the one that says it.

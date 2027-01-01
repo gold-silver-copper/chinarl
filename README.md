@@ -22,7 +22,7 @@ What happens is told in a row of words, 老虎 · 咬 · 你, with the dictionar
 No text in the game was written for it. What people say, and what is said of places, is old Chinese with the English of a published translator, word for word, and his name is under it (`said-*.js`). Every other word is one of CC-CEDICT, with that dictionary's own English; what it has only in parts is given in parts (铜 + 镜).
 
 - `said-*.js` has a line of Chinese and its translation, under the piece and the translator's book that they are from. `tools/sayings.py` compares the Chinese with the books and `tools/human.py` the English, here and in CI.
-- `book-*.js` is a whole book of tales, both languages step by step, that is read by looking at a book, a bookcase, or a storyteller, scholar or scholar's page. It is fetched when one is first opened; `tools/books.py` proves that nothing of the English is changed or missing, and marks what the translator passed over.
+- `book-*.js` are whole books, both languages step by step: 论语, 孟子, 老子, 庄子, 孙子兵法, 唐诗三百首, 无门关, 聊斋志异 and others. Look at someone who has one about him (a storyteller, scholar, monk, Daoist, soldier or child), or at a book or a bookcase, and press 读. Each is fetched when it is first opened. `tools/books.py` proves that nothing of the English is changed or missing, and marks what the translator passed over.
 - `glosses.js` is made by `python3 tools/glosses.py`, which holds only which sense of a word is meant. Run it after adding a word to a table; a word that is not in it stops the game, and a test fails if any English is not the dictionary's.
 
 Where this goes next, in the order that seems best:

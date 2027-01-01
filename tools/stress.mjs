@@ -150,10 +150,19 @@ async function exercise(page, seed, phone) {
     if (ui.card !== card) return 'the book is lost behind a word';
     ui.read(4);
     const other = ui.card.querySelector('.head').textContent;
+    ui.contents('strange', 4);
+    if (ui.card.querySelectorAll('.leaf').length !== SHELF.strange.length) return 'the contents are not whole';
+    ui.shelf({ books: CARRIED.book, at: 7 });
+    if (ui.card.querySelectorAll('.leaf').length !== CARRIED.book.length) return 'a book is not on the shelf';
     ui.shut();
     return other === title ? 'the same page' : '';
   });
   if (read) throw Error(read);
+  for (const by of await page.evaluate(() => Object.keys(SHELVED))) {
+    await page.evaluate(by => ui.read(0, by), by);
+    await page.locator('.card.book .zh .word').first().waitFor();
+    await page.evaluate(() => ui.shut());
+  }
   await tap(1, 1);
   await page.mouse.wheel(0, -120);
   act('walk');

@@ -22,8 +22,6 @@ const ROAMED = { trees: [0.7, 'wild'], bamboo: [0.8, 'wild'], jungle: [0.7, 'wil
 
 // What can be done to those beside me, and its colour.
 const VERBS = { 打: toned_(noun('打'), 'foe'), 问: toned_(noun('问'), 'friend'), 看: toned_(noun('看'), 'gear') };
-// What can be opened and read, and who has a book about him.
-const READ = new Set(['book', '写本', '书柜']), READERS = new Set(['说', 'scholar', '僮']);
 // What stops feet, by the number of a ground or a thing.
 const SHUTS = { ground: Uint8Array.from(GROUNDS, g => g.blocks ? 1 : 0), thing: Uint8Array.from(THINGS, t => t?.blocks ? 1 : 0) };
 
@@ -506,9 +504,9 @@ class World {
     const roof = this.roof(x, y), t = this.tile(x, y);
     if (roof) return { noun: KIND_OF[drawnAs(this.seed, roof, x, y)] ?? GROUND[roof], tone: 'plain' };
     const a = this.sees(x, y) && this.standing(x, y);
-    if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone, read: READERS.has(a.who) ? hash(this.seed, 68, ...a.home) : null };
+    if (a) return { glyph: WHO[a.who].glyph, noun: WHO[a.who], tone: WHO[a.who].tone, read: CARRIED[a.who] && { books: CARRIED[a.who], at: hash(this.seed, 68, ...a.home) } };
     // (A mountain may be a 岭 or a 嶂: the card tells of the one that is seen.)
-    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh ?? drawnAs(this.seed, t.ground, x, y), tale: () => this.lives.tale(x, y), read: READ.has(t.thing) ? hash(this.seed, 68, x, y) : null };
+    return { noun: this.thingAt(y * WIDE + x) ?? KIND_OF[drawnAs(this.seed, t.ground, x, y)] ?? t.is, tone: 'plain', glyph: t.on?.zh ?? drawnAs(this.seed, t.ground, x, y), tale: () => this.lives.tale(x, y), read: CARRIED[t.thing] && { books: CARRIED[t.thing], at: hash(this.seed, 68, x, y) } };
   }
 
   // The place that a tile is in, if it has a name.

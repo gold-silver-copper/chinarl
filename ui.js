@@ -343,7 +343,7 @@ const ui = {
     const inside = dictionaryOf(what), tale = what.tale?.();
     // (How a thing came to be there is said after what it is.)
     if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...wordsIn(tale)), glossesOf(tale)));
-    if (what.read != null) inside.splice(1, 0, box('keys', this.button('读', () => this.read(what.read))));
+    if (what.read) inside.splice(1, 0, box('keys', this.button('读', () => this.shelf(what.read))));
     // (What was said, what I am and what I read are there again when the word is closed.)
     const under = from_?.matches('.log, .self, .book') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
     this.show(inside, keep, held);
@@ -422,7 +422,14 @@ const ui = {
     ]);
     this.card.classList.add('self');
   },
-  // A tale out of a book: which, by a number as large as you like.
+  // The books that somebody has, to choose one of; `at` is where to open what is dipped into.
+  shelf({ books, at }) {
+    if (books.length === 1) return this.read(DIPPED.has(books[0]) ? at : 0, books[0]);
+    this.show(books.map(by => this.leaf(SHELVED[by], TRANSLATIONS[by], () => this.read(DIPPED.has(by) ? at : 0, by))));
+    this.card.classList.add('book');
+  },
+  leaf(zh, en, tap) { return touch(box('leaf', hanzi('b', zh), small(en)), { tap }); },
+  // A tale of a book: which, by a number as large as you like.
   read(n, by = 'strange') {
     const tales = SHELF[by];
     if (!tales) {
@@ -432,13 +439,17 @@ const ui = {
       return document.body.append(make('script', { src: `book-${by}.js`, onload: guard(() => this.card === card && this.read(n, by)) }));
     }
     const at = (n % tales.length + tales.length) % tales.length, { zh, en, from, steps } = tales[at];
-    const turn = () => box('keys', this.button('上页', () => this.read(at - 1, by)), this.button('下页', () => this.read(at + 1, by)));
     this.show([
       box('head', ...words(zh, 'gear', null, true), make('b', { textContent: en })), make('small', {}, ...lookable(from, true)),
       ...steps.map(step => step ? make('section', {}, box('zh', ...words(step[0])), make('p', { textContent: step[1] })) : box('gap', '……')),
-      turn(),
+      ...(tales.length > 1 ? [box('keys', this.button('上页', () => this.read(at - 1, by)), this.button('目录', () => this.contents(by, at)), this.button('下页', () => this.read(at + 1, by)))] : []),
     ]);
     this.card.classList.add('book');
+  },
+  contents(by, at) {
+    this.show(SHELF[by].map(({ zh, en }, i) => this.leaf(zh, en, () => this.read(i, by))));
+    this.card.classList.add('book');
+    this.card.children[at].scrollIntoView({ block: 'center' });
   },
   log() {
     this.show(world.log.slice(-40).map(l => make('section', {}, box('zh', ...wordsIn(l)), ...(l.from ? [make('small', {}, ...lookable(l.from, true)), make('p', { textContent: textOf(l.en) })] : [glossesOf(l)]))));

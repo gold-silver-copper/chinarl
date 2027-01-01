@@ -47,6 +47,7 @@ BOOKS = {
     "gems": ("Herbert Giles, Gems of Chinese Literature, 1922", WIKI, r"Gems of Chinese Literature/"),
     "trimetric": ("Herbert Giles, San Tzu Ching, 1910", WIKI, r"San Tzu Ching/"),
     "strange": ("Herbert Giles, Strange Stories from a Chinese Studio, 1880", GUTENBERG, "43629"),
+    "sankuo": ("C. H. Brewitt-Taylor, San Kuo, or Romance of the Three Kingdoms, 1925", GUTENBERG, "77416"),
     "scarborough": ("William Scarborough, A Collection of Chinese Proverbs, 1875", SCAN, "collectionofchin00scar cu31924023892981 acollectionchin00scargoog"),
     "smith": ("Arthur H. Smith, Proverbs and Common Sayings from the Chinese, 1914", SCAN, "proverbscommonsa00smitrich cu31924023980836 proverbscommonsa0000smit"),
     "dhammapada": ("Samuel Beal, Texts from the Buddhist Canon, 1878", SCAN, "textsfrombuddhis00beal textsfrombuddhis00bealuoft cu31924023164423"),
@@ -127,7 +128,7 @@ def check():
             if why:
                 wrong += 1
                 print(f"{path.name}:{n} {zh[:12]}: {why}")
-    listed = dict(re.findall(r"^  (\w+): '(.*)',$", (here / "quotes.js").read_text(), re.M))
+    listed = dict(re.findall(r"^  (\w+): '(.*)',$", (here / "quotes.js").read_text().partition("const TRANSLATIONS")[2].partition("};")[0], re.M))
     if {k: v.replace("\\'", "'") for k, v in listed.items()} != {k: v[0] for k, v in BOOKS.items()}:
         wrong += 1
         print("quotes.js: TRANSLATIONS are not the BOOKS here")

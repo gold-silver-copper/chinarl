@@ -84,6 +84,7 @@ small:empty { display: none; }
 .card { z-index: 2; left: 12px; right: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: 420px; max-height: 46dvh; margin: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--paper); box-shadow: 0 0 0 3px var(--faint); scrollbar-color: var(--faint) var(--paper); }
 .card.passing { pointer-events: none; }
 .card.book { max-width: 640px; } .gap { color: var(--faint); }
+.leaf { cursor: pointer; } .leaf b { color: var(--gear); } .leaf small { margin-top: 2px; }
 .card:is(.log, .self, .book) { max-height: calc(100dvh - var(--foot) - var(--keys) - 36px); }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; }
 .head > :is(i, b, small) { margin-left: 8px; }

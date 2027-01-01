@@ -152,8 +152,8 @@ async function exercise(page, seed, phone) {
     const other = ui.card.querySelector('.head').textContent;
     ui.contents('strange', 4);
     if (ui.card.querySelectorAll('.leaf').length !== SHELF.strange.length) return 'the contents are not whole';
-    ui.shelf({ books: CARRIED.book, at: 7 });
-    if (ui.card.querySelectorAll('.leaf').length !== CARRIED.book.length) return 'a book is not on the shelf';
+    ui.shelf(7);
+    if (ui.card.querySelectorAll('.leaf').length !== Object.keys(SHELVED).length) return 'a book is not on the shelf';
     ui.shut();
     return other === title ? 'the same page' : '';
   });
@@ -196,7 +196,8 @@ async function exercise(page, seed, phone) {
   const { width, height } = page.viewportSize();
   await page.setViewportSize({ width: height, height: width });
   act('watch, and come back');
-  const left = await page.evaluate(() => [world.me.x, world.me.y, world.turn]);
+  // (Who is still on his way somewhere would not be where he was.)
+  const left = await page.evaluate(() => (route = null, held.clear(), [world.me.x, world.me.y, world.turn]));
   for (const play of [false, true]) {
     await press('Enter');
     await ready();

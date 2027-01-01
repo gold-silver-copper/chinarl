@@ -343,7 +343,7 @@ const ui = {
     const inside = dictionaryOf(what), tale = what.tale?.();
     // (How a thing came to be there is said after what it is.)
     if (tale) inside.splice(1, 0, make('section', {}, box('zh', ...wordsIn(tale)), glossesOf(tale)));
-    if (what.read) inside.splice(1, 0, box('keys', this.button('读', () => this.shelf(what.read))));
+    if (what.read != null) inside.splice(1, 0, box('keys', this.button('读', () => this.shelf(what.read))));
     // (What was said, what I am and what I read are there again when the word is closed.)
     const under = from_?.matches('.log, .self, .book') ? { card: from_, top: from_.scrollTop } : from_ ? this.under : null;
     this.show(inside, keep, held);
@@ -422,10 +422,9 @@ const ui = {
     ]);
     this.card.classList.add('self');
   },
-  // The books that somebody has, to choose one of; `at` is where to open what is dipped into.
-  shelf({ books, at }) {
-    if (books.length === 1) return this.read(DIPPED.has(books[0]) ? at : 0, books[0]);
-    this.show(books.map(by => this.leaf(SHELVED[by], TRANSLATIONS[by], () => this.read(DIPPED.has(by) ? at : 0, by))));
+  // All the books, to choose one of; `at` is where to open what is dipped into.
+  shelf(at) {
+    this.show(Object.keys(SHELVED).map(by => this.leaf(SHELVED[by], TRANSLATIONS[by], () => this.read(DIPPED.has(by) ? at : 0, by))));
     this.card.classList.add('book');
   },
   leaf(zh, en, tap) { return touch(box('leaf', hanzi('b', zh), small(en)), { tap }); },

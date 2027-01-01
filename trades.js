@@ -239,7 +239,7 @@ const HOUSES = Object.fromEntries(rows(`
   return [kind, { roof, sign: sign[0], stock, towns, who, has: has.filter(h => !asks(h)), wants: has.filter(asks) }];
 }));
 // What a house is called by whoever stands in it, where it has a name.
-const CALLED = { inn: noun('酒肆'), tavern: noun('酒楼'), brewery: noun('酒坊'), cellar: noun('酒窖'), teahouse: noun('茶坊') };
+const CALLED = { inn: noun('酒肆'), tavern: noun('酒楼'), brewery: noun('酒坊'), cellar: noun('酒窖'), teahouse: noun('茶坊'), library: noun('藏书') };
 // Whose a home is: who lives there, what more stands in it, and what they ask
 // for besides what everybody does.
 const CALLINGS = Object.fromEntries(rows(`
